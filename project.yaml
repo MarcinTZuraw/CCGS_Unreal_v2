@@ -30,8 +30,8 @@ genre: ""
 engine:
   name: Unreal
   version: "5.7"   # "5.7" (UE 5.7.4) or "5.8" (UE 5.8.4) - must match the .uproject EngineAssociation and *.Target.cs
-  # Engine install path is NOT stored here: set UE_ROOT, pass --ue-root, or put engine.path in
-  # project.local.yaml (gitignored). Known 5.7 installs differ per machine; the 5.8.4 location is not recorded.
+  # Engine install path is NOT stored here: set UE_ROOT / UE_ROOT_5_7 / UE_ROOT_5_8, pass --ue-root, or put
+  # engine.path_5_7 / engine.path_5_8 in project.local.yaml (gitignored). Check: python tools/ue_engine_path.py
   language: C++
   rendering: ""
   physics: Chaos

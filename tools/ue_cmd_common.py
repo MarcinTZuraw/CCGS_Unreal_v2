@@ -23,8 +23,15 @@ def windows_scratch_contract(path):
     p = PureWindowsPath(ntpath.normpath(str(path)))
     return p.is_absolute() and p.is_relative_to(PureWindowsPath(SCRATCH))
 
-def engine_root(explicit, config):
+PINS = {"5.7": "5.7.4", "5.8": "5.8.4"}  # engine.version -> approved hotfix (docs/engine-reference/unreal/VERSION.md)
+
+
+def engine_root(explicit, config, version=None):
     """Resolve priority; support only literal engine.path in a simple YAML mapping.
+
+    Priority: explicit --ue-root, UE_ROOT, UE_ROOT_5_7 / UE_ROOT_5_8 for the
+    selected engine.version, then engine.path_5_7 / engine.path_5_8, then
+    engine.path in the given file. Install paths are never stored in the repo.
 
     No third-party YAML dependency or guessing. YAML tags, aliases, multiline
     values and inline maps are unsupported and lead to NOT ASSESSED, not guessing.
@@ -33,6 +40,9 @@ def engine_root(explicit, config):
         return Path(explicit)
     if os.environ.get("UE_ROOT"):
         return Path(os.environ["UE_ROOT"])
+    pin_key = "path_" + version.replace(".", "_") if version in PINS else None
+    if pin_key and os.environ.get("UE_ROOT_" + version.replace(".", "_")):
+        return Path(os.environ["UE_ROOT_" + version.replace(".", "_")])
     try:
         text = Path(config).read_text(encoding="utf-8-sig")
     except FileNotFoundError:
@@ -43,6 +53,7 @@ def engine_root(explicit, config):
     root_keys = set()
     engine_keys = set()
     path_value = None
+    pin_value = None
     for line in text.splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
@@ -67,7 +78,7 @@ def engine_root(explicit, config):
         if key in engine_keys:
             raise ValueError("duplicate engine key: " + key)
         engine_keys.add(key)
-        if key != "path":
+        if key not in ("path", "path_5_7", "path_5_8"):
             # Other engine settings are not interpreted. Nested settings, if
             # present, are rejected on the next line rather than silently read.
             continue
@@ -81,14 +92,75 @@ def engine_root(explicit, config):
             value = re.split(r"\s+#", value, maxsplit=1)[0].strip()
             if (not value or value.startswith("#") or value[0] in "!&*[{>|\"'@`"
                     or ": " in value or any(c in value for c in "{}[]")):
-                raise ValueError("unsupported engine.path YAML value")
+                raise ValueError("unsupported engine.%s YAML value" % key)
             if (value.lower() in {"null", "~", "true", "false", "yes", "no", "on", "off", ".nan", ".inf", "-.inf", "+.inf"}
                     or re.fullmatch(r"[-+]?(?:[0-9][0-9A-Za-z_.:+-]*|\.[0-9][0-9eE+_-]*)", value)):
                 raise ValueError("engine.path must be a nonempty literal string, not a typed YAML scalar")
         if not value.strip():
             raise ValueError("engine.path must be a nonempty literal string")
-        path_value = value
+        if key == "path":
+            path_value = value
+        elif key == pin_key:
+            pin_value = value
+    if pin_value is not None:
+        return Path(pin_value)
     return Path(path_value) if path_value is not None else None
+
+
+def engine_version(config):
+    """engine.version from project.yaml ("5.7" or "5.8"); None if absent/unsupported. Not a YAML loader."""
+    try:
+        text = Path(config).read_text(encoding="utf-8-sig")
+    except (FileNotFoundError, OSError):
+        return None
+    block = re.search(r"(?m)^engine:[ \t]*(?:#.*)?$\n((?:^(?:[ \t]+.*|[ \t]*)$\n?)*)", text)
+    if not block:
+        return None
+    m = re.search(r"(?m)^  version:[ ]*[\"']?([0-9]+\.[0-9]+)[\"']?[ ]*(?:#.*)?$", block.group(1))
+    return m.group(1) if m and m.group(1) in PINS else None
+
+
+def resolve_engine_root(explicit, config):
+    """--ue-root, UE_ROOT, UE_ROOT_5_x, project.local.yaml (gitignored), then project.yaml."""
+    version = engine_version(config)
+    if explicit or os.environ.get("UE_ROOT") or (version and os.environ.get("UE_ROOT_" + version.replace(".", "_"))):
+        return engine_root(explicit, config, version)
+    local = Path(config).with_name("project.local.yaml")
+    found = engine_root(None, local, version)
+    return found if found is not None else engine_root(None, config, version)
+
+
+def engine_build_version(root):
+    """Major.Minor.Patch from Engine/Build/Build.version, or None if unreadable."""
+    import json
+    try:
+        data = json.loads((Path(root) / "Engine/Build/Build.version").read_text(encoding="utf-8-sig"))
+        return "%d.%d.%d" % (data["MajorVersion"], data["MinorVersion"], data["PatchVersion"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def engine_association(uproject):
+    """EngineAssociation of a .uproject ('' when absent or unreadable)."""
+    import json
+    try:
+        return str(json.loads(Path(uproject).read_text(encoding="utf-8-sig")).get("EngineAssociation") or "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
+def pin_mismatch(version, build, association):
+    """Message when the engine install or .uproject disagree with engine.version, else None.
+
+    A GUID association (source build) cannot be checked here and is not a mismatch.
+    """
+    if version not in PINS:
+        return None
+    if build and not build.startswith(version + "."):
+        return "engine install is %s but engine.version is %s (pin %s)" % (build, version, PINS[version])
+    if association and not association.startswith("{") and association != version:
+        return ".uproject EngineAssociation %s does not match engine.version %s" % (association, version)
+    return None
 
 RECORD_PATTERN = re.compile(
     r"(?:\[[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]{2}\.[0-9]{2}\.[0-9]{2}:[0-9]{3}\]\[[ ]*[0-9]+\])?"
@@ -121,7 +193,7 @@ def execute(args, commandlet, config_path, *, engine_resolver=None, extra_flags=
     of arbitrary --log-dir/UE caches; output paths require separate approval.
     """
     result = dict(exit_code=3,state='NOT_ASSESSED',message='',command=[],log=None,
-                  console_log=None,engine_exit=None,fresh_log=False)
+                  console_log=None,engine_exit=None,fresh_log=False,engine_build=None)
     def finish(code,state,message):
         result.update(exit_code=code,state=state,message=message)
         return result
@@ -140,7 +212,7 @@ def execute(args, commandlet, config_path, *, engine_resolver=None, extra_flags=
         if not 0 < args.timeout < float('inf'):
             return finish(2,'USAGE','timeout must be finite and positive')
         try:
-            root = (engine_resolver or engine_root)(args.ue_root,config_path)
+            root = (engine_resolver or resolve_engine_root)(args.ue_root,config_path)
         except (ValueError,OSError) as exc:
             return finish(3,'NOT_ASSESSED','engine configuration: '+str(exc))
         if root is None:
@@ -148,6 +220,11 @@ def execute(args, commandlet, config_path, *, engine_resolver=None, extra_flags=
         executable=Path(root).resolve()/'Engine/Binaries/Win64/UnrealEditor-Cmd.exe'
         if not executable.is_file():
             return finish(3,'NOT_ASSESSED','no engine executable at '+str(executable))
+        build=engine_build_version(root)
+        result.update(engine_build=build)
+        mismatch=pin_mismatch(engine_version(config_path),build,engine_association(project))
+        if mismatch:
+            return finish(3,'NOT_ASSESSED',mismatch)
         log_dir=Path(args.log_dir).resolve() if args.log_dir else project.parent/'Saved/CCGSValidation'
         log=log_dir/('ue-'+uuid.uuid4().hex+'.log')
         console=log.with_suffix('.console.log')

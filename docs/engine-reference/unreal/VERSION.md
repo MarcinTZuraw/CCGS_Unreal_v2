@@ -5,6 +5,24 @@
 A project uses one line at a time, chosen by `engine.version` in `project.yaml` (`"5.7"` or `"5.8"`).
 Engine install paths are machine-specific and are not stored in the repo (`UE_ROOT`, `--ue-root`, or `engine.path` in `project.local.yaml`).
 
+### Binding `engine.version` to an installed engine
+
+`python tools/ue_engine_path.py [--uproject Game.uproject]` shows which install the pin selects (read-only, JSON).
+Resolution order: `--ue-root`, `UE_ROOT`, `UE_ROOT_5_7` / `UE_ROOT_5_8` (for the selected version), then
+`engine.path_5_7` / `engine.path_5_8` / `engine.path` in the gitignored `project.local.yaml`, then `project.yaml`.
+Example `project.local.yaml` (paths are per machine, never committed):
+
+```yaml
+engine:
+  path_5_7: '<UE 5.7.4 install root>'
+  path_5_8: '<UE 5.8.4 install root>'
+```
+
+The tool and every `tools/ue_cmd_common.py` command (`ue_data_validation.py`, `ue_bp_compile_report.py`) read
+`Engine/Build/Build.version` and refuse with exit 3 / NOT ASSESSED when the install is not the selected line, or when the
+`.uproject` `EngineAssociation` is not `"5.7"` / `"5.8"` as chosen (a `{GUID}` source-build association is not checked).
+`python tools/ue_api_anchor_check.py [--skill ue-cpp-state-trees]` checks the C++ names a skill uses against the selected engine tree.
+
 | Field | Value |
 |-------|-------|
 | **Engine Version** | Unreal Engine 5.7 (hotfix 5.7.4) or 5.8 (hotfix 5.8.4) - one per project, set in `project.yaml` `engine.version` (`"5.7"` or `"5.8"`) |
