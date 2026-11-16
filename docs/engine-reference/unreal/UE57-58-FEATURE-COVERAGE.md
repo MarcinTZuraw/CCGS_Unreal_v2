@@ -87,3 +87,12 @@ Details and the 5.8-only names: `docs/UE_SKILLS_IMPORTED.md`.
 
 - Smart Objects, navigation per-mesh areas, platform/XR-specific changes, Interchange 5.8 additions, media playback (Tiled Mipmap Video, Experimental), Horde analytics (Experimental): release notes reviewed, no dedicated skill yet.
 - Topic list from the separate reference-repo audit: pending.
+
+## Own CCGS skills on topics from unlicensed sources (provenance `wlasny_PP`)
+
+| Topic | Skill | Pins | Source |
+|---|---|---|---|
+| Programming subsystems | `ue-subsystems` | 5.7.4 + 5.8.4 (same Epic page text; identifiers in both trees) | [5.7](https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-subsystems-in-unreal-engine?application_version=5.7), [5.8](https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-subsystems-in-unreal-engine?application_version=5.8) |
+| Logging and asserts | `ue-logging-and-assertions` | 5.7.4 + 5.8.4 (same Epic page text) | [Logging 5.8](https://dev.epicgames.com/documentation/en-us/unreal-engine/logging-in-unreal-engine?application_version=5.8), [Asserts 5.8](https://dev.epicgames.com/documentation/en-us/unreal-engine/asserts-in-unreal-engine?application_version=5.8) |
+
+Topic list: `KEVINPBUCKLEY-TOPIC-MAP.md` (no text copied). The other gaps there are open.

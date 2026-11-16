@@ -180,7 +180,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-camera-systems`, `disc-input-systems`, `disc-physics-tuning`, `disc-save-systems`, `genre-fps-shooter`, `genre-platformer`, `ue-cpp-animation-system`, `ue-cpp-data-assets-tables`, `ue-cpp-gameplay-cameras`, `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames`, `ue-cpp-sequencer-cinematics`, `ue-enhanced-input`, `ue-motion-matching`, `ue-mover`
+**Owner of:** `disc-camera-systems`, `disc-input-systems`, `disc-physics-tuning`, `disc-save-systems`, `genre-fps-shooter`, `genre-platformer`, `ue-cpp-animation-system`, `ue-cpp-data-assets-tables`, `ue-cpp-gameplay-cameras`, `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames`, `ue-cpp-sequencer-cinematics`, `ue-enhanced-input`, `ue-motion-matching`, `ue-mover`, `ue-subsystems`
 
-**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-mutable`, `ue-physics-chaos`, `wf-prototype-fast`
+**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-logging-and-assertions`, `ue-mutable`, `ue-physics-chaos`, `wf-prototype-fast`
 <!-- skill-routing:end -->

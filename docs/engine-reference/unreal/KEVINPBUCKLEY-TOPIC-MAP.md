@@ -2,7 +2,9 @@
 
 Checked 2026-11-16: https://github.com/kevinpbuckley/unreal-engine-skills (commit `bbddc3c`) has **no LICENSE file**, no licence field in any SKILL.md, and GitHub reports no licence. Without a licence the content is all rights reserved, so **nothing was copied** (same rule as gcampton and chongdashu). Its README says the library targets **UE 5.9**. This page only maps its topic names to CCGS skills so gaps are visible; filling a gap means writing an original CCGS skill from Epic's versioned 5.7/5.8 docs.
 
-Owner decision needed (the owner): ask the author for a licence (e.g. MIT) before any import, or keep topics-only.
+Rule from the owner (2026-11-16): never copy text or code from unlicensed repos or proprietary plugins; original CCGS skills on the same topics are allowed, labelled provenance `wlasny_PP`, with the topic source named but not quoted.
+
+Owner decision still open (the owner): ask the author for a licence (e.g. MIT) before any import, or keep topics-only.
 
 | Upstream topic | CCGS coverage | Note |
 |---|---|---|
@@ -16,13 +18,13 @@ Owner decision needed (the owner): ask the author for a licence (e.g. MIT) befor
 | `ue-memory-and-gc` | ue-cpp-gameplay (GC section) |  |
 | `ue-core-types-and-containers` | GAP | no CCGS skill yet |
 | `ue-delegates-and-events` | ue-cpp-gameplay-tags-messaging (partial) |  |
-| `ue-logging-and-assertions` | GAP | no CCGS skill yet |
+| `ue-logging-and-assertions` | ue-logging-and-assertions (own, `wlasny_PP`) |  |
 | `ue-gameplay-framework` | ue-cpp-gameplay |  |
 | `ue-actors-and-components` | ue-cpp-gameplay |  |
 | `ue-character-and-movement` | ue-mover |  |
 | `ue-mover-movement-system` | ue-mover |  |
 | `ue-enhanced-input` | ue-enhanced-input (same name) |  |
-| `ue-subsystems` | GAP | no CCGS skill yet |
+| `ue-subsystems` | ue-subsystems (own, `wlasny_PP`) |  |
 | `ue-timers-and-async` | ue-cpp-async-threading |  |
 | `ue-gameplay-tags` | ue-cpp-gameplay-tags-messaging |  |
 | `ue-gameplay-ability-system` | ue-gas-setup |  |

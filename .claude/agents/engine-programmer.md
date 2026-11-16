@@ -136,7 +136,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `ue-cpp-async-threading`, `ue-cpp-game-features`, `ue-cpp-module-build-system`, `ue-fast-geometry-streaming`, `ue-physics-chaos`
+**Owner of:** `ue-cpp-async-threading`, `ue-cpp-game-features`, `ue-cpp-module-build-system`, `ue-fast-geometry-streaming`, `ue-logging-and-assertions`, `ue-physics-chaos`
 
-**Also uses:** `code-review`, `disc-physics-tuning`, `disc-shader-programming`, `perf-profile`, `ue-cpp-conventions`, `ue-cpp-materials-rendering`, `ue-cpp-savegames`, `ue-dataflow`, `ue-insights-profile`, `ue-mass-ai`, `ue-mcp-toolsets`, `ue-megalights`, `ue-metasound-node-config`, `ue-plugin-dev`, `ue-world-partition`
+**Also uses:** `code-review`, `disc-physics-tuning`, `disc-shader-programming`, `perf-profile`, `ue-cpp-conventions`, `ue-cpp-materials-rendering`, `ue-cpp-savegames`, `ue-dataflow`, `ue-insights-profile`, `ue-mass-ai`, `ue-mcp-toolsets`, `ue-megalights`, `ue-metasound-node-config`, `ue-plugin-dev`, `ue-subsystems`, `ue-world-partition`
 <!-- skill-routing:end -->

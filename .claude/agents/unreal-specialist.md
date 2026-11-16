@@ -265,5 +265,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `ue-cpp-gameplay`, `ue-cpp-project-context`
 
-**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-editor-bridge-574`, `ue-live-link-hub`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-packaging`, `ue-unreal-mcp`
+**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-editor-bridge-574`, `ue-live-link-hub`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-packaging`, `ue-subsystems`, `ue-unreal-mcp`
 <!-- skill-routing:end -->
