@@ -20,3 +20,21 @@
 # predates the rule -- run `git add --renormalize .` for that.
 .claude/**/*.md text eol=lf
 *.py text eol=lf
+
+# 2026-11-16: authored text is LF everywhere (docs, YAML, JSON, CSV, text).
+# Python rewrites of CRLF docs otherwise produce whole-file diffs.
+*.md   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf
+*.csv  text eol=lf
+*.txt  text eol=lf
+# Kept byte-exact on purpose (hashed, approved or replayed):
+PROJECT_TRUTH.md -text
+production/truth/** -text
+tools/fixtures/** -text
+*.patch -text
+# Binary assets are never converted.
+*.uasset binary
+*.umap   binary
+*.obj    binary

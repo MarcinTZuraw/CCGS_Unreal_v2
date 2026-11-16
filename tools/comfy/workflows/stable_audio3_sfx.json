@@ -1,118 +1,118 @@
-{
-  "_ccgs": {
-    "comfyui_core": "0.34.2 (Comfy Desktop 'ComfyUI (2)')",
-    "format": "ComfyUI API (POST /prompt)",
-    "cloud_nodes": "none",
-    "purpose": "sfx: opis -> efekt dzwiekowy",
-    "owner": [
-      "sound-designer",
-      "audio-director"
-    ],
-    "models": [
-      "checkpoints/stable_audio_3_medium.safetensors",
-      "text_encoders/t5gemma_b_b_ul2.safetensors"
-    ],
-    "licence": "Stability AI Community License: darmowa do uzytku komercyjnego ponizej 1 mln USD rocznego przychodu, ale uzytek komercyjny WYMAGA rejestracji u Stability AI (stability.ai/community-license). Przed uzyciem w produkcie wydawanym: potwierdz rejestracje u wlasciciela (the owner).",
-    "params": {
-      "prompt": "6.text",
-      "negative": "7.text",
-      "seed": "3.seed",
-      "seconds": "11.seconds",
-      "prefix": "19.filename_prefix"
-    }
-  },
-  "prompt": {
-    "4": {
-      "class_type": "CheckpointLoaderSimple",
-      "inputs": {
-        "ckpt_name": "stable_audio_3_medium.safetensors"
-      }
-    },
-    "10": {
-      "class_type": "CLIPLoader",
-      "inputs": {
-        "clip_name": "t5gemma_b_b_ul2.safetensors",
-        "type": "stable_audio",
-        "device": "default"
-      }
-    },
-    "6": {
-      "class_type": "CLIPTextEncode",
-      "inputs": {
-        "clip": [
-          "10",
-          0
-        ],
-        "text": "heavy wooden door creaks open, stone hall reverb"
-      }
-    },
-    "7": {
-      "class_type": "CLIPTextEncode",
-      "inputs": {
-        "clip": [
-          "10",
-          0
-        ],
-        "text": "music, speech, noise, low quality"
-      }
-    },
-    "11": {
-      "class_type": "EmptyLatentAudio",
-      "inputs": {
-        "seconds": 5.0,
-        "batch_size": 1
-      }
-    },
-    "3": {
-      "class_type": "KSampler",
-      "inputs": {
-        "model": [
-          "4",
-          0
-        ],
-        "positive": [
-          "6",
-          0
-        ],
-        "negative": [
-          "7",
-          0
-        ],
-        "latent_image": [
-          "11",
-          0
-        ],
-        "seed": 1,
-        "steps": 8,
-        "cfg": 1.0,
-        "sampler_name": "lcm",
-        "scheduler": "simple",
-        "denoise": 1.0
-      }
-    },
-    "12": {
-      "class_type": "VAEDecodeAudio",
-      "inputs": {
-        "samples": [
-          "3",
-          0
-        ],
-        "vae": [
-          "4",
-          2
-        ]
-      }
-    },
-    "19": {
-      "class_type": "SaveAudioMP3",
-      "inputs": {
-        "audio": [
-          "12",
-          0
-        ],
-        "filename_prefix": "ccgs/audio/sfx",
-        "quality": "V0"
-      }
-    }
-  }
-}
+{
+  "_ccgs": {
+    "comfyui_core": "0.34.2 (Comfy Desktop 'ComfyUI (2)')",
+    "format": "ComfyUI API (POST /prompt)",
+    "cloud_nodes": "none",
+    "purpose": "sfx: opis -> efekt dzwiekowy",
+    "owner": [
+      "sound-designer",
+      "audio-director"
+    ],
+    "models": [
+      "checkpoints/stable_audio_3_medium.safetensors",
+      "text_encoders/t5gemma_b_b_ul2.safetensors"
+    ],
+    "licence": "Stability AI Community License: darmowa do uzytku komercyjnego ponizej 1 mln USD rocznego przychodu, ale uzytek komercyjny WYMAGA rejestracji u Stability AI (stability.ai/community-license). Przed uzyciem w produkcie wydawanym: potwierdz rejestracje u wlasciciela (the owner).",
+    "params": {
+      "prompt": "6.text",
+      "negative": "7.text",
+      "seed": "3.seed",
+      "seconds": "11.seconds",
+      "prefix": "19.filename_prefix"
+    }
+  },
+  "prompt": {
+    "4": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "stable_audio_3_medium.safetensors"
+      }
+    },
+    "10": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "t5gemma_b_b_ul2.safetensors",
+        "type": "stable_audio",
+        "device": "default"
+      }
+    },
+    "6": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "10",
+          0
+        ],
+        "text": "heavy wooden door creaks open, stone hall reverb"
+      }
+    },
+    "7": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "10",
+          0
+        ],
+        "text": "music, speech, noise, low quality"
+      }
+    },
+    "11": {
+      "class_type": "EmptyLatentAudio",
+      "inputs": {
+        "seconds": 5.0,
+        "batch_size": 1
+      }
+    },
+    "3": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "4",
+          0
+        ],
+        "positive": [
+          "6",
+          0
+        ],
+        "negative": [
+          "7",
+          0
+        ],
+        "latent_image": [
+          "11",
+          0
+        ],
+        "seed": 1,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "lcm",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "12": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "3",
+          0
+        ],
+        "vae": [
+          "4",
+          2
+        ]
+      }
+    },
+    "19": {
+      "class_type": "SaveAudioMP3",
+      "inputs": {
+        "audio": [
+          "12",
+          0
+        ],
+        "filename_prefix": "ccgs/audio/sfx",
+        "quality": "V0"
+      }
+    }
+  }
+}
