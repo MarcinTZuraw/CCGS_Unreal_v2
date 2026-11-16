@@ -1,0 +1,87 @@
+---
+name: ue-pcg-framework
+description: "PCG Framework: 5.7 Production Ready (Editor Mode, standalone graphs, custom types, Polygon2D, GPU nodes, FastGeo interop, Python node); 5.8 manual editing, complex attributes, embedded subgraphs, parameter editor."
+user-invocable: false
+allowed-tools: Read, Glob, Grep
+model: inherit
+owners: [world-builder, level-designer, technical-artist, tools-programmer]
+engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
+---
+
+> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Właściciele / owners:** world-builder, level-designer, technical-artist, tools-programmer
+> **Pin:** Unreal Engine 5.7.4 and 5.8.4
+
+# PCG Framework (5.7 Production Ready, 5.8 additions)
+
+PCG is Epic's procedural content framework (graphs evaluated in-editor or at runtime). This skill covers what changed in 5.7/5.8; the kit's district generator and level tools should prefer these documented nodes over custom code.
+
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Production Ready (plugin PCG not enabled by default on 5.7.4). PCG Python Interop and PCG Geometry Script Interop are separate plugins. |
+| UE 5.8.4 | Production Ready (PCG enabled by default on 5.8.4); manual editing, complex attributes, embedded subgraphs, Graph Parameters Editor, faster GPU runtime scatter. |
+
+Plugins (read-only check of the `.uplugin` files in the installed 5.7.4 and 5.8.4 engine trees, 2026-11-16; plugin behaviour NOT verified against an install):
+
+| Plugin (`.uplugin`) | Name in Edit > Plugins | Present in | EnabledByDefault |
+|---|---|---|---|
+| `PCG` | Procedural Content Generation Framework (PCG) | 5.7.4 and 5.8.4 | 5.7.4: false; 5.8.4: true |
+| `PCGPythonInterop` | Procedural Content Generation Framework (PCG) Python Interop | 5.7.4 and 5.8.4 | 5.7.4: false; 5.8.4: false |
+| `PCGGeometryScriptInterop` | Procedural Content Generation Framework (PCG) Geometry Script Interop | 5.7.4 and 5.8.4 | 5.7.4: false; 5.8.4: false |
+| `PCGFastGeoInterop` | Procedural Content Generation Framework (PCG) FastGeo Interop | 5.7.4 and 5.8.4 | 5.7.4: false; 5.8.4: false |
+
+## Before you start (CCGS rules)
+
+1. Read `project.yaml` `engine.version` and the `.uproject` `EngineAssociation`; never hardcode an engine path. Use the row for the active pin above; a 5.8-only step on a 5.7 pin is `NOT ASSESSED`.
+2. Experimental or Beta status: production use needs `technical-director` sign-off through `/architecture-decision`.
+3. Enabling a plugin or changing config edits the `.uproject` or `Config/*.ini`: take a lock (`python tools/locks.py acquire <path> --owner <agent> --task <id>`) and ask "May I write this to [path]?" first.
+4. This skill is read-only guidance (`allowed-tools: Read, Glob, Grep`); it never approves `PROJECT_TRUTH.md` and never invents lore, mechanics or assets.
+
+## When to use
+
+- Designing procedural placement, roads/city blocks, scatter, or asset-generation graphs.
+- Choosing between CPU and GPU PCG execution.
+
+## When not to use
+
+Terrain generation on Mesh Terrain -> `ue-mesh-terrain`. Vegetation asset creation -> `ue-procedural-vegetation`.
+
+## Workflow
+
+1. Enable PCG if on 5.7 (plugin off by default there).
+2. 5.7 PCG Editor Mode: library of tools (draw spline, paint, create volume) each backed by a PCG graph you can copy and extend.
+3. Standalone graphs (5.7): set *Is Standalone Graph* in graph settings to execute without a world/component - for asset creation (meshes, textures, PCG Data Assets).
+4. Polygon2D (5.7): Create Polygon 2D, Polygon Operations (union/intersection/difference, cut with splines - e.g. city blocks), Clip Paths, Offset Polygon, Create Surface From Polygon2D + Surface Sampler.
+5. GPU (5.7): Scene Capture, Save Texture to Asset, overrides on GPU nodes. Dense static mesh scatter: enable PCG FastGeo Interop and set `pcg.RuntimeGeneration.ISM.ComponentlessPrimitives 1`.
+6. Python (5.7): PCG Python Interop adds an *Execute Python Script* node (editor scripting - review like any script).
+7. 5.8: mark nodes for non-destructive manual editing (Data Overrides window); complex attributes (arrays, structs, sets, maps; Create/Add Complex Constant); embedded subgraphs; Graph Parameters Editor; new nodes such as Align Points, Apply Spline to Component, Teleport Actors and Components, Get Editor Cameras, metadata array operations.
+
+## Verify
+
+- Generate in a test level and inspect with the data viewport; time graph execution; deterministic seeds for reproducible output.
+- Runtime generation: profile on lowest target platform.
+
+## Gotchas
+
+- If PCG Editor Mode shows an error after the 5.7 preview, Epic's note says to reset its settings via the Plugins - PCG Editor Mode entry.
+- 5.7 -> 5.8 graphs: retest after upgrade; do not assume node parity backwards.
+
+## Verdict
+
+Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the evidence (doc URL, log line, capture). Anything not run or not documented is `NOT ASSESSED` / `NOT SOURCEABLE`, never PASS.
+
+## References
+
+- [UE 5.7 release notes - PCG](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#proceduralcontentgeneration(pcg))
+- [UE 5.8 release notes - PCG](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#proceduralcontentgeneration(pcg))
+- [PCG Overview (5.7)](https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview?application_version=5.7)
+- [PCG Overview (5.8)](https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview?application_version=5.8)
+
+## Related skills
+
+- `ue-mesh-terrain`
+- `ue-procedural-vegetation`
+- `ue-world-partition`
+- `ue-fast-geometry-streaming`
