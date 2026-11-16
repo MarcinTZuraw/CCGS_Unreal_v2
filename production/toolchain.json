@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "spec": "1.2",
+  "note": "Rejestr podpięć programów do tworzenia zasobów. Edytuj przez tools/toolchain.py; nigdy nie wpisuj haseł.",
+  "entries": [
+    {
+      "id": "modeling",
+      "category": "modeling",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "texturing",
+      "category": "texturing",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "animation",
+      "category": "animation",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "audio",
+      "category": "audio",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "music",
+      "category": "music",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "vfx",
+      "category": "vfx",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "ui-art",
+      "category": "ui-art",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "concept-art",
+      "category": "concept-art",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "video",
+      "category": "video",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "version-control",
+      "category": "version-control",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    },
+    {
+      "id": "other",
+      "category": "other",
+      "program": "",
+      "license": "unknown",
+      "status": "unassigned",
+      "login_confirmed": false,
+      "owner_agents": [],
+      "path_or_launcher": "",
+      "notes": "",
+      "last_checked": ""
+    }
+  ]
+}

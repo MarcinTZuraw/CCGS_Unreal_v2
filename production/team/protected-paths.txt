@@ -1,0 +1,15 @@
+# Project additions to the default protected paths (docs/TEAM-SYSTEM-SPEC.md section 5.6). Optional; UTF-8.
+# One pattern per line. Edits to a protected path are blocked for an identified agent unless it holds an explicit lock on that path
+# (python tools/locks.py acquire <path> --owner <agent> --task <id>). List the active set: python tools/locks.py protected
+#
+# Syntax (matched case-insensitively on the repo-relative path):
+#   name.ext          file name at any depth          Config/DefaultEngine.ini   anchored at the project root
+#   **/Saved/         directory at any depth          build/                     everything below the root-level directory
+#   !*.key            removes an identical default pattern, or (when it is not a default) adds an exception
+#
+# Defaults (always on): .env .env.* *.pem *.key *.p12 *.pfx *.jks *.keystore id_rsa* id_ed25519* credentials.json secrets/ .git/ .ssh/
+# Never protected by the defaults: .env.example .env.sample .env.template *.pub
+#
+# Examples (uncomment to use):
+# Config/DefaultEngine.ini
+# Config/DefaultGame.ini

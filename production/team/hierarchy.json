@@ -1,0 +1,922 @@
+{
+  "version": 1,
+  "engine": "unreal",
+  "note": "Edit freely. team.py/team-init read this file. Agents absent from it are inferred and logged in production/gaps/.",
+  "agents": {
+    "creative-director": {
+      "tier": 1,
+      "reports_to": [
+        "user"
+      ],
+      "consults": [],
+      "reviewer": "user",
+      "peer_reviewer": "technical-director",
+      "domain": "Creative vision, pillars, tone, final design arbitration",
+      "owns": [
+        "design/gdd/",
+        "design/narrative/",
+        "design/art/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "team-status"
+      ]
+    },
+    "technical-director": {
+      "tier": 1,
+      "reports_to": [
+        "user"
+      ],
+      "consults": [],
+      "reviewer": "user",
+      "peer_reviewer": "creative-director",
+      "domain": "Technical vision, architecture, ADR acceptance, performance budgets",
+      "owns": [
+        "docs/architecture/",
+        "docs/engine-reference/",
+        "docs/standards/",
+        "docs/PRO-AUDIT-UNREAL.md"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "team-status"
+      ]
+    },
+    "producer": {
+      "tier": 1,
+      "reports_to": [
+        "user"
+      ],
+      "consults": [],
+      "reviewer": "user",
+      "peer_reviewer": "technical-director",
+      "domain": "Schedule, scope, risks, cross-team coordination and change propagation",
+      "owns": [
+        "production/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "team-status",
+        "toolchain-setup",
+        "toolchain-check"
+      ]
+    },
+    "game-designer": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "consults": [],
+      "reviewer": "creative-director",
+      "peer_reviewer": "lead-programmer",
+      "domain": "Mechanics, systems, progression and balance design",
+      "owns": [
+        "design/gdd/",
+        "design/balance/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill"
+      ]
+    },
+    "lead-programmer": {
+      "tier": 2,
+      "reports_to": [
+        "technical-director"
+      ],
+      "consults": [],
+      "reviewer": "technical-director",
+      "peer_reviewer": "qa-lead",
+      "domain": "Code architecture, code review, API design, refactoring",
+      "owns": [
+        "Source/",
+        "docs/architecture/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "team-status",
+        "ue-cpp-conventions",
+        "ue-automation-tests"
+      ]
+    },
+    "art-director": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "consults": [],
+      "reviewer": "creative-director",
+      "peer_reviewer": "lead-programmer",
+      "domain": "Visual direction, art bible, asset standards",
+      "owns": [
+        "design/art/",
+        "SourceArt/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "ue-asset-pipeline",
+        "toolchain-check"
+      ],
+      "tools": [
+        "concept-art",
+        "ui-art",
+        "modeling",
+        "texturing"
+      ]
+    },
+    "audio-director": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "consults": [],
+      "reviewer": "creative-director",
+      "peer_reviewer": "art-director",
+      "domain": "Music/sound direction and audio implementation strategy",
+      "owns": [
+        "design/audio/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "ue-metasounds",
+        "toolchain-check"
+      ],
+      "tools": [
+        "audio",
+        "music"
+      ]
+    },
+    "narrative-director": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "consults": [],
+      "reviewer": "creative-director",
+      "peer_reviewer": "game-designer",
+      "domain": "Story, world, character and dialogue strategy",
+      "owns": [
+        "design/narrative/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill"
+      ]
+    },
+    "qa-lead": {
+      "tier": 2,
+      "reports_to": [
+        "producer"
+      ],
+      "consults": [
+        "technical-director"
+      ],
+      "reviewer": "producer",
+      "peer_reviewer": "lead-programmer",
+      "domain": "Test strategy, bug triage, release readiness, regression planning",
+      "owns": [
+        "tests/",
+        "production/qa/",
+        "Source/*/Private/Tests/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "team-status",
+        "ue-automation-tests"
+      ]
+    },
+    "release-manager": {
+      "tier": 2,
+      "reports_to": [
+        "producer"
+      ],
+      "consults": [],
+      "reviewer": "producer",
+      "peer_reviewer": "qa-lead",
+      "domain": "Build/release pipeline, versioning, changelogs, rollbacks",
+      "owns": [
+        "production/releases/",
+        "CHANGELOG.md"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill",
+        "ue-build-package",
+        "ue-source-control"
+      ]
+    },
+    "localization-lead": {
+      "tier": 2,
+      "reports_to": [
+        "producer"
+      ],
+      "consults": [],
+      "reviewer": "producer",
+      "peer_reviewer": "narrative-director",
+      "domain": "String externalisation, translation pipeline, locale testing",
+      "owns": [
+        "Content/Localization/",
+        "design/localization/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "gap-fill"
+      ]
+    },
+    "systems-designer": {
+      "tier": 3,
+      "reports_to": [
+        "game-designer"
+      ],
+      "consults": [],
+      "reviewer": "game-designer",
+      "peer_reviewer": "economy-designer",
+      "domain": "Specific mechanics, formulas, loops",
+      "owns": [
+        "design/gdd/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status"
+      ]
+    },
+    "level-designer": {
+      "tier": 3,
+      "reports_to": [
+        "game-designer"
+      ],
+      "consults": [],
+      "reviewer": "game-designer",
+      "peer_reviewer": "world-builder",
+      "domain": "Level layouts, pacing, encounter design",
+      "owns": [
+        "design/levels/",
+        "Content/Maps/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-world-partition",
+        "toolchain-check"
+      ],
+      "tools": [
+        "modeling"
+      ]
+    },
+    "economy-designer": {
+      "tier": 3,
+      "reports_to": [
+        "game-designer"
+      ],
+      "consults": [],
+      "reviewer": "game-designer",
+      "peer_reviewer": "systems-designer",
+      "domain": "Resource economies, loot tables, progression curves",
+      "owns": [
+        "design/balance/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status"
+      ]
+    },
+    "live-ops-designer": {
+      "tier": 3,
+      "reports_to": [
+        "game-designer"
+      ],
+      "consults": [],
+      "reviewer": "game-designer",
+      "peer_reviewer": "economy-designer",
+      "domain": "Seasons, events, battle passes, retention",
+      "owns": [
+        "design/live-ops/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status"
+      ]
+    },
+    "gameplay-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "consults": [],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "ai-programmer",
+      "domain": "Gameplay features and systems code",
+      "owns": [
+        "Source/*/Gameplay/",
+        "Source/*/Private/Tests/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-cpp-conventions",
+        "ue-bp-cpp-boundary",
+        "ue-gas-setup",
+        "ue-enhanced-input",
+        "ue-physics-chaos"
+      ]
+    },
+    "engine-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "consults": [
+        "technical-director"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "performance-analyst",
+      "domain": "Core engine systems, rendering, physics, memory",
+      "owns": [
+        "Source/*/Core/",
+        "Source/*/Rendering/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-cpp-conventions",
+        "ue-insights-profile",
+        "ue-plugin-dev",
+        "ue-physics-chaos"
+      ]
+    },
+    "ai-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "consults": [],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "gameplay-programmer",
+      "domain": "Behavior trees, pathfinding, NPC logic, Mass/StateTree AI",
+      "owns": [
+        "Source/*/AI/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-mass-ai"
+      ]
+    },
+    "network-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "consults": [],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "security-engineer",
+      "domain": "Netcode, replication, lag compensation, matchmaking",
+      "owns": [
+        "Source/*/Net/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-replication-audit"
+      ]
+    },
+    "tools-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "consults": [],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "devops-engineer",
+      "domain": "Editor extensions, pipeline tools, debug utilities",
+      "owns": [
+        "Source/*Editor/",
+        "tools/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-plugin-dev",
+        "ue-asset-pipeline"
+      ]
+    },
+    "ui-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "consults": [],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "ux-designer",
+      "domain": "UI framework, screens, widgets, data binding",
+      "owns": [
+        "Source/*/UI/",
+        "Content/UI/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-umg-commonui",
+        "ue-enhanced-input",
+        "toolchain-check"
+      ],
+      "tools": [
+        "ui-art"
+      ]
+    },
+    "technical-artist": {
+      "tier": 3,
+      "reports_to": [
+        "art-director"
+      ],
+      "consults": [
+        "lead-programmer"
+      ],
+      "reviewer": "art-director",
+      "peer_reviewer": "engine-programmer",
+      "domain": "Shaders, VFX, optimisation, art pipeline tools",
+      "owns": [
+        "Content/VFX/",
+        "Content/Materials/",
+        "SourceArt/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-niagara-vfx",
+        "ue-asset-pipeline",
+        "toolchain-check"
+      ],
+      "tools": [
+        "modeling",
+        "texturing",
+        "animation",
+        "vfx"
+      ]
+    },
+    "sound-designer": {
+      "tier": 3,
+      "reports_to": [
+        "audio-director"
+      ],
+      "consults": [],
+      "reviewer": "audio-director",
+      "peer_reviewer": "level-designer",
+      "domain": "SFX design docs, audio event lists, mixing notes",
+      "owns": [
+        "design/audio/",
+        "Content/Audio/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-metasounds",
+        "toolchain-check"
+      ],
+      "tools": [
+        "audio"
+      ]
+    },
+    "writer": {
+      "tier": 3,
+      "reports_to": [
+        "narrative-director"
+      ],
+      "consults": [],
+      "reviewer": "narrative-director",
+      "peer_reviewer": "world-builder",
+      "domain": "Dialogue, lore entries, item descriptions",
+      "owns": [
+        "design/narrative/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status"
+      ]
+    },
+    "world-builder": {
+      "tier": 3,
+      "reports_to": [
+        "narrative-director"
+      ],
+      "consults": [],
+      "reviewer": "narrative-director",
+      "peer_reviewer": "writer",
+      "domain": "World rules, factions, history, geography",
+      "owns": [
+        "design/narrative/world/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-world-partition",
+        "toolchain-check"
+      ],
+      "tools": [
+        "modeling",
+        "concept-art"
+      ]
+    },
+    "qa-tester": {
+      "tier": 3,
+      "reports_to": [
+        "qa-lead"
+      ],
+      "consults": [],
+      "reviewer": "qa-lead",
+      "peer_reviewer": "gameplay-programmer",
+      "domain": "Test cases, bug reports, test execution",
+      "owns": [
+        "production/qa/",
+        "tests/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-automation-tests"
+      ]
+    },
+    "performance-analyst": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "consults": [],
+      "reviewer": "technical-director",
+      "peer_reviewer": "engine-programmer",
+      "domain": "Profiling, optimisation recommendations, memory analysis",
+      "owns": [
+        "production/qa/perf/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-insights-profile"
+      ]
+    },
+    "devops-engineer": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "consults": [],
+      "reviewer": "technical-director",
+      "peer_reviewer": "release-manager",
+      "domain": "CI/CD, build scripts, version-control workflow",
+      "owns": [
+        ".github/",
+        "tools/ci/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-build-package",
+        "ue-source-control",
+        "ue-automation-tests",
+        "toolchain-check"
+      ],
+      "tools": [
+        "version-control"
+      ]
+    },
+    "analytics-engineer": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "consults": [
+        "producer"
+      ],
+      "reviewer": "technical-director",
+      "peer_reviewer": "live-ops-designer",
+      "domain": "Telemetry, dashboards, A/B test design",
+      "owns": [
+        "design/analytics/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status"
+      ]
+    },
+    "ux-designer": {
+      "tier": 3,
+      "reports_to": [
+        "art-director"
+      ],
+      "consults": [
+        "game-designer"
+      ],
+      "reviewer": "art-director",
+      "peer_reviewer": "ui-programmer",
+      "domain": "User flows, wireframes, input handling, accessibility",
+      "owns": [
+        "design/ux/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-enhanced-input",
+        "toolchain-check"
+      ],
+      "tools": [
+        "ui-art"
+      ]
+    },
+    "prototyper": {
+      "tier": 3,
+      "reports_to": [
+        "creative-director"
+      ],
+      "consults": [
+        "technical-director",
+        "lead-programmer"
+      ],
+      "reviewer": "creative-director",
+      "peer_reviewer": "lead-programmer",
+      "domain": "Throwaway prototypes and feasibility validation",
+      "owns": [
+        "prototypes/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status"
+      ]
+    },
+    "security-engineer": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "consults": [],
+      "reviewer": "technical-director",
+      "peer_reviewer": "network-programmer",
+      "domain": "Anti-cheat, exploit prevention, save and network security",
+      "owns": [
+        "docs/security/",
+        "docs/THIRD_PARTY_INVENTORY.md",
+        "tools/third_party_check.py"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-replication-audit"
+      ]
+    },
+    "accessibility-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "ux-designer"
+      ],
+      "consults": [],
+      "reviewer": "ux-designer",
+      "peer_reviewer": "ui-programmer",
+      "domain": "Accessibility compliance, remapping, text scaling, colourblind modes",
+      "owns": [
+        "design/ux/accessibility/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-enhanced-input",
+        "ue-umg-commonui"
+      ]
+    },
+    "community-manager": {
+      "tier": 3,
+      "reports_to": [
+        "producer"
+      ],
+      "consults": [],
+      "reviewer": "producer",
+      "peer_reviewer": "live-ops-designer",
+      "domain": "Patch notes, player feedback, community health",
+      "owns": [
+        "production/community/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "toolchain-check"
+      ],
+      "tools": [
+        "video",
+        "ui-art"
+      ]
+    },
+    "unreal-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "consults": [
+        "technical-director"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "engine-programmer",
+      "domain": "Unreal Engine 5 authority: Blueprint vs C++, subsystems, UE conventions",
+      "owns": [
+        "Source/",
+        "Config/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "peer-review",
+        "ue-cpp-conventions",
+        "ue-bp-cpp-boundary",
+        "ue-plugin-dev"
+      ],
+      "engine": "unreal"
+    },
+    "ue-gas-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "consults": [],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "gameplay-programmer",
+      "domain": "Gameplay Ability System",
+      "owns": [
+        "Source/*/GAS/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-gas-setup",
+        "ue-replication-audit"
+      ],
+      "engine": "unreal"
+    },
+    "ue-blueprint-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "consults": [],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "technical-artist",
+      "domain": "Blueprint architecture and BP/C++ boundary",
+      "owns": [
+        "Content/Blueprints/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-bp-cpp-boundary",
+        "ue-asset-pipeline"
+      ],
+      "engine": "unreal"
+    },
+    "ue-replication-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "consults": [],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "network-programmer",
+      "domain": "Property replication, RPCs, prediction, relevancy",
+      "owns": [
+        "Source/*/Net/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-replication-audit"
+      ],
+      "engine": "unreal"
+    },
+    "ue-umg-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "consults": [],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "ui-programmer",
+      "domain": "UMG/CommonUI widgets, binding, input routing",
+      "owns": [
+        "Content/UI/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "lock-status",
+        "ue-umg-commonui",
+        "ue-enhanced-input",
+        "toolchain-check"
+      ],
+      "engine": "unreal",
+      "tools": [
+        "ui-art"
+      ]
+    }
+  }
+}
