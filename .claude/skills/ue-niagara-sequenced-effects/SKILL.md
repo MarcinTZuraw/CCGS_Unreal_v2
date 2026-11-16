@@ -38,7 +38,7 @@ Basic spawning (`ue-niagara`); custom module code (`ue-niagara-custom-modules`);
 2. For event chains set the source emitter to CPU sim with Requires Persistent IDs, add the Generate * Event module in Particle Update, and add an Event Handler in the receiver with explicit Max Events Per Frame.
 3. For cinematics add the system to the Level Sequence, set the Life Cycle track Age Update Mode to Desired Age, and enable deterministic emitters where repeatability matters.
 4. Set Warmup Time for effects that must be mid-flight at the first frame; in MRQ use Render Warm Up Frames (needed for depth-buffer collisions) or Use Camera Cut for Warm Up.
-5. When the result must never change, record a Niagara Sim Cache (enable the Niagara Sim Caching plugin) and store it in the sequence or as a separate asset.
+5. When the result must never change, record a Niagara Sim Cache (Niagara Sim Caching plugin, EnabledByDefault in both installed trees; confirm it is not disabled in the .uproject) and store it in the sequence or as a separate asset.
 6. Use cache interpolation/extrapolation for temporal samples only on point simulations (Epic restriction).
 7. Render two takes and compare frames to prove determinism before sign-off.
 
@@ -93,7 +93,7 @@ You MUST use this skill when Niagara effects are timed to Sequencer or chained i
 3. For event chains set the source emitter to CPU sim with Requires Persistent IDs, add the Generate * Event module in Particle Update, and add an Event ...
 4. For cinematics add the system to the Level Sequence, set the Life Cycle track Age Update Mode to Desired Age, and enable deterministic emitters where ...
 5. Set Warmup Time for effects that must be mid-flight at the first frame; in MRQ use Render Warm Up Frames (needed for depth-buffer collisions) or Use ...
-6. When the result must never change, record a Niagara Sim Cache (enable the Niagara Sim Caching plugin) and store it in the sequence or as a separate ...
+6. When the result must never change, record a Niagara Sim Cache (Niagara Sim Caching plugin, EnabledByDefault in both installed trees; confirm it is ...
 7. Use cache interpolation/extrapolation for temporal samples only on point simulations (Epic restriction).
 8. Render two takes and compare frames to prove determinism before sign-off.
 9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.

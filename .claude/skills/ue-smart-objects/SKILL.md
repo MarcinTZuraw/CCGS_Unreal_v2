@@ -52,6 +52,7 @@ Player-only interaction prompts (`ue-cpp-gameplay`); Behavior Tree or State Tree
 
 ## Gotchas
 
+- `GameplayBehaviorSmartObjects` is flagged experimental in its .uplugin on both pins and `SmartObjects` is not enabled by default: record both in the plugin sign-off.
 - Actors with a SmartObject component spawned at runtime are not kept when unloaded unless in a persistent collection (Epic).
 - A behavior that never ends keeps the slot occupied forever; end on both completed and interrupted (Quick Start).
 - Invalid claim handles must be handled: another agent may have claimed the slot first.
@@ -120,7 +121,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Behaviors end on completion and interruption
 - [ ] PIE test log with N agents and fewer slots: every claim is released, no slot stays claimed after agents leave, on the active pin.
 - [ ] The `.uproject` lists the enabled plugins.
-- [ ] Actors with a SmartObject component spawned at runtime are not kept when unloaded unless in a persistent collection (Epic).
+- [ ] `GameplayBehaviorSmartObjects` is flagged experimental in its .uplugin on both pins and `SmartObjects` is not enabled by default: record both in the ...
 
 ### 6. Availability per engine pin
 

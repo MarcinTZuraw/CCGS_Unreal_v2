@@ -14,8 +14,8 @@ Read-only check of the `.uplugin` files in the installed engines (2026-11-16). `
 
 | `.uplugin` | Name in Edit > Plugins | UE 5.7.4 | UE 5.8.4 | Skill |
 |---|---|---|---|---|
-| `AIAssistant` | AI Assistant | present, default false | present, default false | `ue-ai-assistant` |
 | `AccumulationDOF` | Accumulation Depth of Field | absent | present, default not set | `ue-movie-render-graph` |
+| `AIAssistant` | AI Assistant | present, default false | present, default false | `ue-ai-assistant` |
 | `AllToolsets` | All Toolsets | absent | present, default false | `ue-unreal-mcp` |
 | `AudioInsights` | Audio Insights | present, default true | present, default true | `ue-audio-insights` |
 | `AudioInsightsRuntime` | Audio Insights Runtime | absent | present, default true | `ue-audio-insights` |
@@ -42,8 +42,11 @@ Read-only check of the `.uplugin` files in the installed engines (2026-11-16). `
 | `EaseCurveTool` | Ease Curve Tool | present, default true | present, default true | `ue-sequencer-anim-tools` |
 | `EditorScriptingUtilities` | Editor Scripting Utilities | present, default false | present, default false | `ue-editor-bridge-574` |
 | `FastGeoStreaming` | FastGeo Streaming | present, default false | present, default false | `ue-fast-geometry-streaming` |
+| `GameplayBehaviorSmartObjects` | Gameplay Behavior Smart Objects | present, default not set (experimental) | present, default not set (experimental) | `ue-smart-objects` |
 | `HairStrands` | Groom | present, default false | present, default false | `ue-chaos-hair` |
 | `IKRig` | IK Rig | present, default true | present, default true | `ue-ik-retargeting` |
+| `Interchange` | Interchange Framework | present, default true | present, default true | `ue-interchange-58`, `ue-import-interchange` |
+| `InterchangeEditor` | Interchange Editor | present, default true | present, default true | `ue-interchange-58`, `ue-import-interchange` |
 | `Iris` | Iris | present, default false | present, default false | `ue-iris-replication` |
 | `LiveLink` | Live Link | present, default false | present, default false | `ue-live-link-hub` |
 | `LiveLinkDevice` | Live Link Device Framework | present, default false | present, default false | `ue-live-link-hub` |
@@ -58,7 +61,7 @@ Read-only check of the `.uplugin` files in the installed engines (2026-11-16). `
 | `MetaHumanCoreTech` | MetaHuman Core Tech | present, default false | present, default false | `ue-metahuman-creator` |
 | `MetaHumanCrowd` | MetaHuman Crowd | absent | present, default false | `ue-metahuman-crowds` |
 | `MetaHumanLiveLink` | MetaHuman Live Link | present, default not set | present, default not set | `ue-metahuman-animator` |
-| `MetaHumanSDK` | MetaHuman SDK | present, default true | present, default true | `ue-metahuman-creator` |
+| `MetaHumanSDK` | MetaHuman SDK | present, default true | present, default true | `ue-metahuman-creator`, `ue-metahuman-runtime` |
 | `Metasound` | MetaSound | present, default true | present, default true | `ue-metasound-node-config` |
 | `ModelContextProtocol` | Unreal MCP | absent | present, default false | `ue-mcp-toolsets`, `ue-unreal-mcp` |
 | `Mover` | Mover | present, default not set | present, default not set | `ue-mover` |
@@ -69,6 +72,8 @@ Read-only check of the `.uplugin` files in the installed engines (2026-11-16). `
 | `MutableDataflow` | Mutable Dataflow Extensions | present, default false | present, default false | `ue-mutable` |
 | `NaniteAssemblyEditorUtils` | Nanite Assembly Editor Utilities | present, default false | present, default false | `ue-nanite-foliage` |
 | `NetworkPrediction` | Network Prediction | present, default false | present, default false | `ue-mover` |
+| `NiagaraSimCaching` | Niagara Sim Caching | present, default true | present, default true | `ue-niagara-sequenced-effects` |
+| `OpenXR` | OpenXR | present, default false | present, default false | `ue-xr-openxr` |
 | `PCG` | Procedural Content Generation Framework (PCG) | present, default false | present, default true | `ue-pcg-framework` |
 | `PCGFastGeoInterop` | Procedural Content Generation Framework (PCG) FastGeo Interop | present, default false | present, default false | `ue-fast-geometry-streaming`, `ue-pcg-framework` |
 | `PCGGeometryScriptInterop` | Procedural Content Generation Framework (PCG) Geometry Script Interop | present, default false | present, default false | `ue-pcg-framework` |
@@ -76,13 +81,14 @@ Read-only check of the `.uplugin` files in the installed engines (2026-11-16). `
 | `PCGPythonInterop` | Procedural Content Generation Framework (PCG) Python Interop | present, default false | present, default false | `ue-pcg-framework` |
 | `PoseSearch` | Pose Search | present, default false | present, default false | `ue-motion-matching` |
 | `ProceduralVegetationEditor` | Procedural Vegetation Editor | present, default false | present, default false | `ue-procedural-vegetation` |
-| `PythonScriptPlugin` | Python Editor Script Plugin | present, default false | present, default false | `ue-editor-bridge-574` |
+| `PythonScriptPlugin` | Python Editor Script Plugin | present, default false | present, default false | `ue-editor-bridge-574`, `ue-pie-python` |
 | `RemoteControl` | Remote Control API | present, default not set | present, default not set | `ue-editor-bridge-574` |
 | `RemoteControlWebInterface` | Remote Control Web Interface | present, default not set | present, default not set | `ue-editor-bridge-574` |
 | `RigMapper` | Rig Mapper | present, default false | present, default false | `ue-ik-retargeting` |
 | `SandboxedEditing` | Sandboxes | absent | present, default false | `ue-editor-sandboxes` |
 | `SequenceValidator` | Sequence Validator | present, default true | present, default true | `ue-sequencer-anim-tools` |
 | `SkeletalMeshModelingTools` | Skeletal Mesh Editing Tools | present, default true | present, default true | `ue-skeletal-editor-blendshapes` |
+| `SmartObjects` | Smart Objects | present, default false | present, default false | `ue-smart-objects` |
 | `SubtitlesAndClosedCaptions` | Subtitles and Closed Captions | present, default false | present, default false | `ue-audio-subtitles` |
 | `Terminal` | Terminal | absent | present, default false | `ue-unreal-mcp` |
 | `ToolsetRegistry` | Toolset Registry | absent | present, default false | `ue-mcp-toolsets`, `ue-unreal-mcp` |
