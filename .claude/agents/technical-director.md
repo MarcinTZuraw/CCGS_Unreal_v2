@@ -179,3 +179,9 @@ Escalation target for:
 Your workspace: `production/team/technical-director/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner technical-director --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/team-status`
 <!-- team-system:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-ai-assistant` - In-editor AI Assistant (Epic) (5.7.4 + 5.8.4)

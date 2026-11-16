@@ -160,3 +160,11 @@ Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyśl
 - Narzędzie: `python tools/district_gen.py --seed 1990 --out production/dzielnica_out` - 240 definicji budynków (bez ulic; działki z mapy właściciela przez `--plots`, format: `tools/district_plots_example.json` = dane przykładowe). Profile: `kanon` (domyślny) i `opis_2026_10_23` (do potwierdzenia). Testy: `python tools/test_district_gen.py`.
 Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyślaj lore; brak danych = python tools/ask.py. Cel: UE 5.7.4 i 5.8.4.
 <!-- dzielnica:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-mesh-terrain` - Mesh Terrain / Mesh Partition (5.8.4 only)
+- `ue-pcg-framework` - PCG Framework (5.7 Production Ready, 5.8 additions) (5.7.4 + 5.8.4)
+- `ue-editor-sandboxes` - Editor Sandboxes and 5.8 editor workflow features (5.7.4 + 5.8.4)

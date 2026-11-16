@@ -1580,6 +1580,578 @@ skills:
     priority: medium
     category: pipeline
 
+  - name: ue-unreal-mcp
+    spec: CCGS Skill Testing Framework/skills/reference/ue-unreal-mcp.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mcp-toolsets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-mcp-toolsets.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mesh-terrain
+    spec: CCGS Skill Testing Framework/skills/reference/ue-mesh-terrain.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-crowds
+    spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-crowds.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-creator
+    spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-creator.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-animator
+    spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-animator.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-procedural-vegetation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-procedural-vegetation.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-composure
+    spec: CCGS Skill Testing Framework/skills/reference/ue-composure.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-live-link-hub
+    spec: CCGS Skill Testing Framework/skills/reference/ue-live-link-hub.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-megalights
+    spec: CCGS Skill Testing Framework/skills/reference/ue-megalights.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-lumen-gi
+    spec: CCGS Skill Testing Framework/skills/reference/ue-lumen-gi.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-substrate
+    spec: CCGS Skill Testing Framework/skills/reference/ue-substrate.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nanite-foliage
+    spec: CCGS Skill Testing Framework/skills/reference/ue-nanite-foliage.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-volumetrics
+    spec: CCGS Skill Testing Framework/skills/reference/ue-volumetrics.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-framework
+    spec: CCGS Skill Testing Framework/skills/reference/ue-pcg-framework.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-dataflow
+    spec: CCGS Skill Testing Framework/skills/reference/ue-dataflow.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-cloth
+    spec: CCGS Skill Testing Framework/skills/reference/ue-chaos-cloth.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-hair
+    spec: CCGS Skill Testing Framework/skills/reference/ue-chaos-hair.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-fast-geometry-streaming
+    spec: CCGS Skill Testing Framework/skills/reference/ue-fast-geometry-streaming.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-matching
+    spec: CCGS Skill Testing Framework/skills/reference/ue-motion-matching.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mover
+    spec: CCGS Skill Testing Framework/skills/reference/ue-mover.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-iris-replication
+    spec: CCGS Skill Testing Framework/skills/reference/ue-iris-replication.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-control-rig-physics
+    spec: CCGS Skill Testing Framework/skills/reference/ue-control-rig-physics.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ik-retargeting
+    spec: CCGS Skill Testing Framework/skills/reference/ue-ik-retargeting.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-skeletal-editor-blendshapes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-skeletal-editor-blendshapes.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mutable
+    spec: CCGS Skill Testing Framework/skills/reference/ue-mutable.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-sequencer-anim-tools
+    spec: CCGS Skill Testing Framework/skills/reference/ue-sequencer-anim-tools.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-movie-render-graph
+    spec: CCGS Skill Testing Framework/skills/reference/ue-movie-render-graph.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-insights
+    spec: CCGS Skill Testing Framework/skills/reference/ue-audio-insights.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-subtitles
+    spec: CCGS Skill Testing Framework/skills/reference/ue-audio-subtitles.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metasound-node-config
+    spec: CCGS Skill Testing Framework/skills/reference/ue-metasound-node-config.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cook-iteration
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cook-iteration.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ai-assistant
+    spec: CCGS Skill Testing Framework/skills/reference/ue-ai-assistant.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-design
+    spec: CCGS Skill Testing Framework/skills/reference/ue-motion-design.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-editor-sandboxes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-editor-sandboxes.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-animation-system
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-mover
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-gameplay-cameras
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-game-features
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-sequencer-cinematics
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-savegames
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-state-trees
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-async-threading
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-project-context
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-data-assets-tables
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-gameplay-tags-messaging
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-module-build-system
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-editor-tools
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-physics-collision
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-materials-rendering
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-procedural-generation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-editor-bridge-574
+    spec: CCGS Skill Testing Framework/skills/reference/ue-editor-bridge-574.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

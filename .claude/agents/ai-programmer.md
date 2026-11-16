@@ -116,3 +116,15 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-mass
 ## Knowledge skills (Unreal)
 
 Prefer `ue-behavior-trees`, `disc-game-ai`, `disc-ai-behavior-trees-utility-ai`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-metahuman-crowds` - MetaHuman Crowds (5.8.4 only)
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-state-trees`

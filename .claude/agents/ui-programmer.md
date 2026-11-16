@@ -135,3 +135,10 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-umg-
 ## Stanowisko w hierarchii: toolchain
 Toolchain: przed zadaniem wymagającym zasobu (ui-art) uruchom `python tools/toolchain.py require --agent ui-programmer --category <kategoria>`; kod 3 = NIE podejmuj pracy, zapisz GAP (`team.py gap add`), wyślij wpis do producenta i poproś o podpięcie/logowanie (`.claude/rules/toolchain-protocol.md`, `/toolchain-check`).
 <!-- toolchain:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-audio-subtitles` - Audio subtitles and closed captions (5.7.4 + 5.8.4)
+- `ue-motion-design` - Motion Design (Avalanche) (5.7.4 + 5.8.4)

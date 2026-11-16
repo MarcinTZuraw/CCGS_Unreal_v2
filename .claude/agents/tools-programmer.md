@@ -126,3 +126,23 @@ mark it unverified rather than asserting it from memory.
 Your workspace: `production/team/tools-programmer/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner tools-programmer --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-plugin-dev`, `/ue-asset-pipeline`
 <!-- team-system:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-unreal-mcp` - Unreal MCP (Model Context Protocol server in the editor) (5.8.4 only)
+- `ue-mcp-toolsets` - Authoring Unreal MCP toolsets (Toolset Registry) (5.8.4 only)
+- `ue-pcg-framework` - PCG Framework (5.7 Production Ready, 5.8 additions) (5.7.4 + 5.8.4)
+- `ue-cook-iteration` - Incremental cooking and Zen cooked output (5.7.4 + 5.8.4)
+- `ue-ai-assistant` - In-editor AI Assistant (Epic) (5.7.4 + 5.8.4)
+- `ue-editor-sandboxes` - Editor Sandboxes and 5.8 editor workflow features (5.7.4 + 5.8.4)
+- `ue-editor-bridge-574` - Editor bridge on UE 5.7.4 (no official MCP): Python and Remote Control (5.7.4 + 5.8.4)
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-data-assets-tables`
+- `ue-cpp-editor-tools`
+- `ue-cpp-procedural-generation`

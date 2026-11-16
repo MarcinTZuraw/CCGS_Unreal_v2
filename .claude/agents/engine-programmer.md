@@ -128,3 +128,24 @@ for optimization targets, `ui-programmer` for the UI framework's engine hooks
 Your workspace: `production/team/engine-programmer/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner engine-programmer --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-conventions`, `/ue-insights-profile`, `/ue-plugin-dev`, `/ue-physics-chaos`
 <!-- team-system:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-mcp-toolsets` - Authoring Unreal MCP toolsets (Toolset Registry) (5.8.4 only)
+- `ue-megalights` - MegaLights (5.7.4 + 5.8.4)
+- `ue-dataflow` - Dataflow graphs (Chaos assets) and Chaos Flesh (5.7.4 + 5.8.4)
+- `ue-fast-geometry-streaming` - Fast Geometry Streaming (FastGeo) (5.7.4 + 5.8.4)
+- `ue-metasound-node-config` - MetaSound Node Configuration, Templates and CAT (5.7.4 + 5.8.4)
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-async-threading`
+- `ue-cpp-game-features`
+- `ue-cpp-materials-rendering`
+- `ue-cpp-module-build-system`
+- `ue-cpp-physics-collision`
+- `ue-cpp-savegames`

@@ -117,3 +117,12 @@ Workflowy (`tools/comfy/workflows/`):
 - `stable_audio3_sfx`: SFX z opisu; `6.text`, `11.seconds`. Licencja: Stability AI Community License, uzytek komercyjny WYMAGA rejestracji u Stability AI; przed wydaniem potwierdz u wlasciciela.
 
 <!-- comfy:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-sequencer-anim-tools` - Sequencer and animation-mode tools (5.7/5.8) (5.7.4 + 5.8.4)
+- `ue-audio-insights` - Audio Insights, Waveform Editor and WASAPI (5.7.4 + 5.8.4)
+- `ue-audio-subtitles` - Audio subtitles and closed captions (5.7.4 + 5.8.4)
+- `ue-metasound-node-config` - MetaSound Node Configuration, Templates and CAT (5.7.4 + 5.8.4)

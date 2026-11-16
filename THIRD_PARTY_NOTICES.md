@@ -2,7 +2,8 @@
 
 The Unreal skills added in this repo (`.claude/skills/ue-*`) and the team system (`day-start`, `day-end`, `handoff`,
 `peer-review`, `gap-fill`, `lock-status`, `team-status`, `tools/locks.py`, `tools/team.py`, `tools/team-init.py`)
-are **original work written for this repository in the CCGS skill format**. No text or code was copied from the
+are **original work written for this repository in the CCGS skill format**, except the rows below marked
+**Adopted**, whose files are copied with their licence text and attribution. Nothing else was copied from the
 sources below. They were surveyed (2026-10-18) to decide topic coverage; where a project uses a permissive licence
 its notice is reproduced here as a courtesy, and if any passage is ever copied in the future the notice must be kept.
 
@@ -10,8 +11,9 @@ Base framework: Claude Code Game Studios by Donchitos (see `LICENSE`).
 
 | Source | Licence (GitHub API, 2026-10-18) | Use in this repo |
 |---|---|---|
-| EpicGames/unreal-engine-skills-for-claude-code-plugin (https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | MIT | Surveyed only. Recommended as an optional install, NOT bundled: it drives the editor over Unreal MCP, which the vendor documents for UE 5.8 (this project supports UE 5.7.4 and UE 5.8.4). |
-| quodsoler/unreal-engine-skills (https://github.com/quodsoler/unreal-engine-skills) | MIT | Topic coverage survey (31 UE C++ skills, targets UE 5.8). Not copied; our skills target UE 5.7.4 and UE 5.8.4 and the CCGS format. |
+| EpicGames/unreal-engine-skills-for-claude-code-plugin (https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin), commit `0e27bde2b55c5d3f6948532f4296aaa3654d8f4b` | MIT, Copyright (c) 2026 Epic Games, Inc. | **Adopted 2026-11-16:** `skills/unreal-mcp/SKILL.md` and its `references/setup.md`, `references/operations.md` copied unchanged to `.claude/skills/ue-unreal-mcp/references/epic-*.md`; `skills/create-toolset/SKILL.md` and `skills/unreal-skill/SKILL.md` to `.claude/skills/ue-mcp-toolsets/references/epic-*.md`. Licence: `docs/third-party-licenses/LICENSE-unreal-engine-skills-for-claude-code-plugin-MIT.txt`. Unreal MCP is UE 5.8-only. |
+| quodsoler/unreal-engine-skills (https://github.com/quodsoler/unreal-engine-skills), commit `f3742d7b688690810df369802b90430324e380b9` | MIT, Copyright (c) 2025 quodsoler | **Adopted 2026-11-16:** 16 skills copied with unchanged bodies as `.claude/skills/ue-cpp-*` (list: `docs/UE_SKILLS_IMPORTED.md`), CCGS frontmatter and a per-pin identifier section added. Licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`. |
+| Donchitos/Claude-Code-Game-Studios v1.3.0 (https://github.com/Donchitos/Claude-Code-Game-Studios), tag `v1.3.0` (commit `abc0de7`) | MIT, Copyright (c) 2026 Donchitos | **Adopted 2026-11-16:** 14 hook/script files this kit had not modified since v1.1.3 updated to v1.3.0 (list: `docs/UPSTREAM-SYNC-1.3.0.md`). Same licence as the base framework (`LICENSE`). |
 | JetBrains/rider-skills (https://github.com/JetBrains/rider-skills), `ue-test-authoring` | Apache-2.0 | Topic survey for UE test types (Automation, CQTest, Functional, Gauntlet). Not copied. |
 | tumourlove/monolith (https://github.com/tumourlove/monolith) | MIT | Surveyed (UE 5.7/5.8 MCP plugin). Not used. |
 | Sophriel/Claude-Code-Skill-for-Unreal-Engine, ibrews/ue5-mcp, DSTN2000/claude-unreal-engine-skill | No licence detected | **Not reused** (no licence = all rights reserved). |
@@ -30,3 +32,7 @@ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEM
 
 ## Apache-2.0
 JetBrains/rider-skills is Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0). Nothing from it is redistributed here.
+
+## Topics only (no text or code taken)
+
+gcampton/claude-skill-unreal-engine-full, chongdashu/unreal-mcp, tahooki/unreal-blender-mcp and kevinpbuckley/unreal-engine-skills (topic map: `docs/engine-reference/unreal/KEVINPBUCKLEY-TOPIC-MAP.md`) have no licence file: nothing is copied; they were only used as topic lists.

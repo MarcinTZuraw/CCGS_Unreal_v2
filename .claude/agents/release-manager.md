@@ -216,3 +216,10 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 ## Knowledge skills (Unreal)
 
 Prefer `ue-packaging`, `wf-steam-publish`, `wf-itch-publish`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-movie-render-graph` - Movie Render Graph / Movie Render Queue (5.7.4 + 5.8.4)
+- `ue-cook-iteration` - Incremental cooking and Zen cooked output (5.7.4 + 5.8.4)

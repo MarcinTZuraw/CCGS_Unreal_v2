@@ -146,3 +146,20 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-insi
 - **PL:** `python tools/wgl.py <polecenie> --json`: `load` (doradczo), `playtest --dry`. Narzędzie nigdy nie uruchamia gry ani Unreala; kod 3 = brak local bridge / most nie działa / brak danych - zadaj pytanie przez `tools/ask.py`. Raporty: `production/qa/wgl/`. UE 5.7.x: wyniki playtestu mogą zasilać blokujące bramki przez istniejące zapisy smoke/playtest; 5.8.x: tylko doradczo.
 - **EN:** `python tools/wgl.py <command> --json`: `load` (advisory), `playtest --dry`. The tool never starts the game or Unreal; exit 3 = local bridge missing / bridge not running / data missing - ask through `tools/ask.py`. Reports: `production/qa/wgl/`. UE 5.7.x: playtest results may feed blocking gates through the existing smoke/playtest records; 5.8.x: advisory only.
 <!-- wgl:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-megalights` - MegaLights (5.7.4 + 5.8.4)
+- `ue-lumen-gi` - Lumen GI scalability and Lumen Lite (5.7.4 + 5.8.4)
+- `ue-nanite-foliage` - Nanite Foliage, Assemblies, Voxels and Dynamic Wind (5.7.4 + 5.8.4)
+- `ue-volumetrics` - Heterogeneous Volumes and Fog Screen Space Scattering (5.7.4 + 5.8.4)
+- `ue-fast-geometry-streaming` - Fast Geometry Streaming (FastGeo) (5.7.4 + 5.8.4)
+- `ue-audio-insights` - Audio Insights, Waveform Editor and WASAPI (5.7.4 + 5.8.4)
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-async-threading`

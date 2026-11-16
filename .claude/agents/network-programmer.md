@@ -122,3 +122,16 @@ for netcode integration, `security-engineer` for anti-cheat and network security
 Your workspace: `production/team/network-programmer/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner network-programmer --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-replication-audit`
 <!-- team-system:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-mover` - Mover plugin (next-gen character movement) (5.7.4 + 5.8.4)
+- `ue-iris-replication` - Iris replication system (5.7.4 + 5.8.4)
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-mover`

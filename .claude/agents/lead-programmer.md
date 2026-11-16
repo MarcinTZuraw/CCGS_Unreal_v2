@@ -137,3 +137,9 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 - **PL:** `python tools/wgl.py <polecenie> --json`: `pulapki`, `wzorce`, `keep`. Narzędzie nigdy nie uruchamia gry ani Unreala; kod 3 = brak local bridge / most nie działa / brak danych - zadaj pytanie przez `tools/ask.py`. Raporty: `production/qa/wgl/`. UE 5.7.x: wyniki playtestu mogą zasilać blokujące bramki przez istniejące zapisy smoke/playtest; 5.8.x: tylko doradczo.
 - **EN:** `python tools/wgl.py <command> --json`: `pulapki`, `wzorce`, `keep`. The tool never starts the game or Unreal; exit 3 = local bridge missing / bridge not running / data missing - ask through `tools/ask.py`. Reports: `production/qa/wgl/`. UE 5.7.x: playtest results may feed blocking gates through the existing smoke/playtest records; 5.8.x: advisory only.
 <!-- wgl:end -->
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-project-context`

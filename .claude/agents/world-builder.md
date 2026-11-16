@@ -161,3 +161,20 @@ Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyśl
 - Narzędzie: `python tools/district_gen.py --seed 1990 --out production/dzielnica_out` - 240 definicji budynków (bez ulic; działki z mapy właściciela przez `--plots`, format: `tools/district_plots_example.json` = dane przykładowe). Profile: `kanon` (domyślny) i `opis_2026_10_23` (do potwierdzenia). Testy: `python tools/test_district_gen.py`.
 Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyślaj lore; brak danych = python tools/ask.py. Cel: UE 5.7.4 i 5.8.4.
 <!-- dzielnica:end -->
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-mesh-terrain` - Mesh Terrain / Mesh Partition (5.8.4 only)
+- `ue-metahuman-crowds` - MetaHuman Crowds (5.8.4 only)
+- `ue-procedural-vegetation` - Procedural Vegetation Editor (PVE) (5.7.4 + 5.8.4)
+- `ue-nanite-foliage` - Nanite Foliage, Assemblies, Voxels and Dynamic Wind (5.7.4 + 5.8.4)
+- `ue-pcg-framework` - PCG Framework (5.7 Production Ready, 5.8 additions) (5.7.4 + 5.8.4)
+- `ue-fast-geometry-streaming` - Fast Geometry Streaming (FastGeo) (5.7.4 + 5.8.4)
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-procedural-generation`

@@ -172,3 +172,29 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-
 ## Knowledge skills (Unreal)
 
 Prefer `ue-cpp-gameplay`, `ue-enhanced-input`, `ue-bp-cpp-boundary`, `disc-game-feel`, genre skills as needed. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
+
+## UE 5.7 / 5.8 feature skills
+
+Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+- `ue-chaos-cloth` - Chaos Cloth (panel cloth editor, outfits) (5.7.4 + 5.8.4)
+- `ue-motion-matching` - Motion Matching (Pose Search) and Chooser integration (5.7.4 + 5.8.4)
+- `ue-mover` - Mover plugin (next-gen character movement) (5.7.4 + 5.8.4)
+- `ue-control-rig-physics` - Control Rig Physics, Dynamics and Direct Mesh Controls (5.7.4 + 5.8.4)
+- `ue-ik-retargeting` - IK Rig retargeting (5.7/5.8 changes) (5.7.4 + 5.8.4)
+- `ue-mutable` - Mutable (Customizable Objects) (5.7.4 + 5.8.4)
+
+## UE C++ skills (quodsoler, MIT)
+
+Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+
+- `ue-cpp-animation-system`
+- `ue-cpp-data-assets-tables`
+- `ue-cpp-game-features`
+- `ue-cpp-gameplay-cameras`
+- `ue-cpp-gameplay-tags-messaging`
+- `ue-cpp-mover`
+- `ue-cpp-physics-collision`
+- `ue-cpp-savegames`
+- `ue-cpp-sequencer-cinematics`
+- `ue-cpp-state-trees`
