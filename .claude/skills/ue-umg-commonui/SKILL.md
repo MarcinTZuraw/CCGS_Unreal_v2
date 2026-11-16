@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-umg-commonui
 
-**Responsible agents:** `ue-umg-specialist`, `ui-programmer`, `accessibility-specialist`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `ue-umg-specialist`, `ui-programmer`, `accessibility-specialist`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -35,7 +35,7 @@ model: sonnet
 Per-screen table (screen, stack, focus target, bindings, tick/perf notes, issues) and verdict. Implementation in `setup` mode is proposed first and written only after "May I write this to [paths]?".
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - CommonUI and the MVVM plugin (`ModelViewViewModel`) are Beta in 5.7; mark view-model based designs as Beta risk in the verdict. `ModelViewViewModel.uplugin` exists in the install.
 
 ## Approval
@@ -44,7 +44,7 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-enhanced-input`.
 
-## UE 5.7.4 vs 5.8.3 (from Epic release notes; not verified against a 5.8 install)
+## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
 
 - 5.8 renames Slate `EWindowType::GameWindow` usage to `EWindowType::Normal` and "OnlyGameWindow" CVars to "OnlyProjectContent"; a `.Build.cs` depending on `SlateRHIRenderer` may also need `SlateBaseRenderer`.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md

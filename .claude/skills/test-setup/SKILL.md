@@ -65,5 +65,3 @@ A test framework installed at sprint four costs 3 sprints.
   stop and redirect to `/setup-engine`. Do not guess.
 - **`force` flag skips the "already exists" early-exit but never overwrites.**
   It means "create any missing files even if the directory already exists."
-- For Unity CI, note that the `UNITY_LICENSE` secret must be configured
-  manually. Do not attempt to automate license management.

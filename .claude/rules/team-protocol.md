@@ -20,9 +20,11 @@ You act as one agent from `.claude/agents/`; its workspace is `production/team/<
 without a named role you act as `producer`.
 
 ## Daily cycle
-1. **Start:** `/day-start` (previous-day memory, inbox, locks, gaps, plan). The SessionStart hook prints a banner and refreshes the memory.
+1. **Start:** `/day-start` (three-level briefing: personal, team, project; plus the English previous-day digest, inbox, locks, gaps, plan). The SessionStart hook prints a banner and refreshes the English digest only.
 2. **Work:** only inside the paths you own (`production/team/<agent>/README.md`, `production/team/hierarchy.json` `owns`). Other paths need a handoff or delegation.
-3. **End:** `/day-end` (journal, release locks, tomorrow's memory).
+   Responsibility boundaries (`.claude/rules/responsibility-boundaries.md`) are stricter than `owns` for two crossings: a C++ agent does not edit `design/narrative/`, and `ai-programmer` does not edit audio paths until `audio-director` grants an agreement. `technical-director` reads the project-wide effect, including refused writes: `python tools/team.py boundary impacts`.
+   Departments live in `production/team/departments.json`. They do not replace `reports_to`. Approved facts live only in `PROJECT_TRUTH.md` (`python tools/team.py truth check`). WuGieL reports to the directorate, not to programmers, and does not edit product files. A task is not done until its reviewer accepts it and its own `depends_on` are done (`python tools/team.py task`). A gap is filled only with `--source user` or an existing path. `python tools/team.py gap propose` does not fill it.
+3. **End:** `/day-end` (journal, release locks, tomorrow's digest, three-level briefing).
 
 ## Readiness gate (before any task) / Bramka gotowości (przed każdym zadaniem)
 Run first, before reading or writing anything for the task (cheap; no model work):
@@ -45,8 +47,9 @@ fields, rules and the Polish names: `docs/TASK-CARD.md`. An incomplete card is r
 - PL: Gdy brakuje danych lub coś jest niejasne, przerwij i zadaj producentowi JEDNO konkretne pytanie - nigdy nie zgaduj. Najpierw `python tools/ask.py find "<słowa>"`; jeśli jest odpowiedź, użyj jej. Nowe pytanie: `python tools/ask.py ask --section <s> --question "..." --by <ty> --why "..."`. Rejestr: `production/questions/<sekcja>.md`.
 
 ## Locks (before editing any project file)
-- `python tools/locks.py acquire <path>... --owner <agent> --task <id> [--ttl 120] [--purpose "..."]`; exit code 1 = locked by someone else: do not edit, do not wait silently - message the owner (`team.py msg`) or pick other work.
-- Edit, test, then `python tools/locks.py release <path>... --owner <agent>`. Renew a long job by acquiring again. Locks expire (default 120 min, max 1440); expired locks are ignored and removed by `gc`.
+- `python tools/locks.py acquire <path>... --owner <agent> --task <id> [--ttl 120] [--purpose "..."] [--state editing|locked]`; exit code 1 = locked by someone else: you are queued, you still do not edit, and you do not wait silently - message the owner (`team.py msg`) or pick other work.
+- Edit, test, then `python tools/locks.py release <path>... --owner <agent>`. An empty queue frees the file. A queue hands it to the first waiter. Renew a long job by acquiring again (the queue stays). Locks expire (default 120 min, max 1440); expired locks are ignored and removed by `gc`, and the queue is not promoted.
+- The registry is the lock. A git worktree only isolates a working tree; this kit does not create one. See the board: `python tools/locks.py board`. Before merging paths, `python tools/locks.py pre-merge <path>... --owner <agent>` (exit 1 = stop). While your change is still open, `python tools/locks.py rollback CH-id --owner <agent>` restores the pre-acquire bytes. After release, rollback refuses.
 - Binary UE assets (`.uasset`, `.umap`) additionally need the VCS lock (`/ue-source-control`); the registry records the intent, the VCS enforces it.
 - Enforcement: the `PreToolUse` hook `.claude/hooks/lock-guard.sh` blocks Write/Edit AND shell writes (`>`, `>>`, `tee`, `sed -i`, `cp`/`mv`, `rm`, `Set-Content` ...) on a file another agent holds, and edits of protected paths (`.env`, keys, `secrets/`, `.git/`; `python tools/locks.py protected`) without your own lock (exit 2) - but ONLY when the caller is identifiable (subagent `agent_type`, or env `CCGS_AGENT=<you>`). For an unidentified main session it is advisory only and blocks nothing. It cannot force you to acquire - acquiring is your duty. Never edit around it (e.g. through `python -c` or a script): that is a violation even though the hook cannot see it. `CCGS_LOCK_MODE=require` makes missing locks blocking too; `off` disables the hook.
 - Exempt (no lock needed): `production/{locks,team,journal,handoffs,reviews,gaps,questions,memory,session-state,session-logs}/`, `.claude/agent-memory/`. Appending to your own journal section, inbox archive and outbox never needs a lock.

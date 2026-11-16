@@ -2,7 +2,7 @@
 
 **Last verified:** 2026-02-13
 
-> **Engine lines:** this kit supports UE **5.7.4** and **5.8.3**. This file describes 5.7; for what changes on 5.8 (toolchain, Target.cs, removed deprecations, Enhanced Input, Lumen, MetaHuman) read [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md) and check `project.yaml` `engine.version` first.
+> **Engine lines:** this kit supports UE **5.7.4** and **5.8.4**. This file describes 5.7; for what changes on 5.8 (toolchain, Target.cs, removed deprecations, Enhanced Input, Lumen, MetaHuman) read [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md) and check `project.yaml` `engine.version` first.
 
 Modern UE5 patterns that may not be in the LLM's training data.
 These are production-ready recommendations as of UE 5.7.

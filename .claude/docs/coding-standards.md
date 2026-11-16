@@ -94,5 +94,3 @@ falling back to the defaults above when it is absent.
 - Never disable or skip failing tests to make CI pass — fix the underlying issue
 - Engine-specific CI commands:
   - **Godot**: `godot --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode`
-  - **Unity**: `game-ci/unity-test-runner@v4` (GitHub Actions)
-  - **Unreal**: headless runner with `-nullrhi` flag

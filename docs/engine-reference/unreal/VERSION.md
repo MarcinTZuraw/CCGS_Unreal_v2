@@ -1,10 +1,15 @@
 # Unreal Engine — Version Reference
 
+**Pinned for CCGS_Unreal_v2:** two fully supported engine lines, Unreal Engine **5.7.4** and Unreal Engine **5.8.4**
+(owner decision 2026-11-16: "CCGS MA W PEŁNI OBSŁUGIWAĆ OBA SILNIKI"; the second line is exactly 5.8.4).
+A project uses one line at a time, chosen by `engine.version` in `project.yaml` (`"5.7"` or `"5.8"`).
+Engine install paths are machine-specific and are not stored in the repo (`UE_ROOT`, `--ue-root`, or `engine.path` in `project.local.yaml`).
+
 | Field | Value |
 |-------|-------|
-| **Engine Version** | Unreal Engine 5.7 (hotfix 5.7.4) or 5.8 (hotfix 5.8.3) - one per project, set in `project.yaml` `engine.version` (`"5.7"` or `"5.8"`) |
+| **Engine Version** | Unreal Engine 5.7 (hotfix 5.7.4) or 5.8 (hotfix 5.8.4) - one per project, set in `project.yaml` `engine.version` (`"5.7"` or `"5.8"`) |
 | **Installed at pin time** | NOT DETERMINED — `/setup-engine` §3 probes the installed editor and records the result here. |
-| **Release Date** | 5.7: November 2025 (5.7.4: 2026-03-10); 5.8: June 2026 (5.8.3: 2026-09-22) |
+| **Release Date** | 5.7: November 2025 (5.7.4: 2026-03-10); 5.8: June 2026 (5.8.3: 2026-09-22; 5.8.4: 2026-10-20, per ENGINE-COMPATIBILITY.md) |
 | **Project Pinned** | 2026-02-13 |
 | **Last Docs Verified** | 2026-02-13 (5.7); 2026-10-20 (5.8 release notes, see ENGINE-COMPATIBILITY.md) |
 | **LLM Knowledge Cutoff** | May 2025 |
@@ -48,12 +53,26 @@ version-qualified claim** — `NOT DETERMINED` means the gap is unknown, not abs
 - **Legacy Material System**: Migrate to Substrate for new projects
 - **Old PCG API**: Use new production-ready PCG API (5.7+)
 
-## Supported engine lines (5.7.4 and 5.8.3)
+## Supported engine lines (5.7.4 and 5.8.4)
 
 The differences that matter for code, builds and content (toolchain, `Target.cs`, removed
 deprecations, Enhanced Input, Lumen, MetaHuman, Python) are in
 [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md). The rest of this directory was written for
 5.7; on a 5.8 project read that file first.
+
+The 5.8 line is pinned at hotfix **5.8.4** by owner decision (2026-11-16). The 5.8 facts in
+ENGINE-COMPATIBILITY.md were checked against the 5.8 release notes and the 5.8.3 hotfix; the 5.8.4
+hotfix notes have not been reviewed in this repo yet (NOT ASSESSED until someone reads them).
+
+## Kit rules for both lines (merged from the nested CCGS line, 2026-11-16)
+
+- Knowledge skills (`ue-*` from awesome-gamedev-agent-skills v2.0.0) were written upstream against UE 5.8 (checked upstream 2026-11-11). On a 5.7.4 project, treat a 5.8-only claim in them as unverified and check ENGINE-COMPATIBILITY.md.
+- If the local project `.uproject` `EngineAssociation` differs from `engine.version`, prefer the project's engine and flag API drift in a gap (`team.py gap add`).
+- Do not invent Engine plugins outside the project allowlist. Per-engine plugin lists live in `project.yaml` `engine_plugins` (`ue_5_7_4`, `ue_5_8_4`), empty until the owner decides.
+- UnrealClaude is an allowed third-party editor plugin, documented as vendored at `Plugins/UnrealClaude`. Its `.uplugin` declares EngineVersion 5.7.0. That declaration does not change the pins above. As of the 2026-11-16 merge the `Plugins/` folder is not present in this repo. See [../../UNREALCLAUDE.md](../../UNREALCLAUDE.md).
+- Geopogo OSMLoader is not on this allowlist and is not installed. The vendor documents UE 5.3 or 5.7, Windows 64-bit. See [../../GEOPOGO.md](../../GEOPOGO.md).
+- UnrealMCP is not on this allowlist and is not installed. The community repo's requirements say UE 5.7. The Python package `unrealmcp` is refused. See [../../UNREALMCP.md](../../UNREALMCP.md).
+- DemoPacks / cooked `.pak` are KEEP sources — extract to SourceArt; do not mount cooked content as the editable project core.
 
 ## Verified Sources
 

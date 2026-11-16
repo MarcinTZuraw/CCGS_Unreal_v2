@@ -13,8 +13,7 @@ It creates `tests/README.md`, `tests/smoke/critical-paths.md`,
 `production/qa/evidence/`, `.github/workflows/tests.yml`, and the engine's test
 root: for Godot `tests/unit/` and `tests/integration/` (placeholder files, and
 no runner script — gdUnit4's `addons/gdUnit4/bin/GdUnitCmdTool.gd` is the
-runner); for Unity `Assets/Tests/EditMode/` and `Assets/Tests/PlayMode/` with
-their `.asmdef` files; for Unreal `Source/<Module>/Private/Tests/`. When the
+runner). When the
 infrastructure already exists it exits early unless `force` is passed, and
 `force` only creates missing files — it never overwrites. No director gates
 apply. The verdict is COMPLETE when the scaffold is in place.
@@ -72,38 +71,6 @@ None. `/test-setup` is a scaffolding utility. No director gates apply.
 - [ ] No custom runner script is written (the old hand-written runner loaded a file gdUnit4 never shipped and failed every run)
 - [ ] The test command matches the coding-standards.md CI command
 - [ ] Approval is asked before any file is created
-- [ ] Verdict is COMPLETE
-
----
-
-### Case 2: Unity Project — Scaffolds Unity Test Runner with asmdef
-
-**Fixture:**
-- `project.yaml` has `engine.name: Unity`
-- `Packages/manifest.json` lists `com.unity.test-framework`
-- No `Assets/Tests/`; the user approves the plan
-
-**Input:** `/test-setup`
-
-**Expected behavior:**
-1. Skill reads engine → Unity; the Test Framework package check passes
-2. The plan places unit and integration tests under `Assets/Tests/` — Unity
-   compiles only `Assets/` and `Packages/` — not under `tests/unit/`
-3. Skill generates `Assets/Tests/EditMode/EditModeTests.asmdef` (Editor-only)
-   and `Assets/Tests/PlayMode/PlayModeTests.asmdef`
-4. `.github/workflows/tests.yml` runs `game-ci/unity-test-runner@v4` for
-   `editmode` and `playmode`, and the `UNITY_LICENSE` secret is noted
-5. The README's Running Unity tests note gives two runs — Edit Mode into
-   `test-results/editmode.xml`, Play Mode into `test-results/playmode.xml`
-6. The Phase 6 gate note names Unity's test root (`Assets/Tests/EditMode/` and
-   `Assets/Tests/PlayMode/`), not `tests/unit/` and `tests/integration/`
-7. Approval is asked before writing; verdict COMPLETE
-
-**Assertions:**
-- [ ] Tests are under `Assets/Tests/`, never `tests/` or a top-level `Tests/` (neither is compiled: 0 tests, "Passed")
-- [ ] `.asmdef` files are generated
-- [ ] EditMode and PlayMode runner config is present, in CI and as two local runs with separate results files
-- [ ] The gate note names the Unity test root
 - [ ] Verdict is COMPLETE
 
 ---
@@ -174,7 +141,7 @@ None. `/test-setup` is a scaffolding utility. No director gates apply.
 
 - [ ] Reads the engine (`project.yaml`, then `technical-preferences.md`) before generating any scaffold
 - [ ] Generates engine-appropriate test runner config and CI workflow (not generic)
-- [ ] Puts unit and integration tests in the engine's test root (`tests/` for Godot, `Assets/Tests/` for Unity, `Source/<Module>/Private/Tests/` for Unreal)
+- [ ] Puts unit and integration tests in the engine's test root (`tests/`)
 - [ ] Creates `production/qa/evidence/` — the path the Phase 6 summary reports
 - [ ] Asks approval before creating files
 - [ ] Exits early when infrastructure exists; `force` creates only missing files and never overwrites
@@ -184,11 +151,5 @@ None. `/test-setup` is a scaffolding utility. No director gates apply.
 
 ## Coverage Notes
 
-- Unreal Engine test scaffolding (`Source/<Module>/Private/Tests/README.md`, a
-  self-hosted Windows CI runner) is not separately fixture-tested.
 - The `force` path on a partial scaffold (create only the missing files) is
   covered by protocol compliance, not by its own case.
-- The case where tests/ exists but is from a different engine (e.g., Unity tests
-  in a now-Godot project) is not tested.
-- A Unity project without `com.unity.test-framework` (the skill asks to add the
-  version the installed editor bundles, never a copied number) is not tested.

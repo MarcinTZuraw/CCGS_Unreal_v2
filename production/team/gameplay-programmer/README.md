@@ -20,6 +20,11 @@ Gameplay features and systems code
 Editing outside these paths needs an explicit handoff or delegation from the owner
 (coordination rule 5). Any file edit needs a lock: `python tools/locks.py acquire <path> --owner gameplay-programmer --task <id>`.
 
+## Responsibility boundaries
+
+- **Forbidden** (`cpp-no-story-docs`): do not edit `design/narrative/`. Agent od C++ nie zmienia samodzielnie dokumentacji fabuły. Sens fabuły zostaje u narrative-director. Zmiana w kodzie, która rusza ten sens, idzie jako luka, nie jako edycja dokumentu.
+- Effects on the whole project, including a refused write, go to `technical-director` (`production/impacts/_BOARD.md`).
+
 ## Workspace
 - `inbox/` messages addressed to you (read at /day-start; archived to `inbox/read/`)
 - `outbox/` copies of messages you sent
@@ -32,4 +37,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-gas-setup`, `/ue-enhanced-input`, `/ue-physics-chaos`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-gas-setup`, `/ue-enhanced-input`, `/ue-physics-chaos`, `/peer-review`, `/gap-fill`, `/team-status`, `/disc-camera-systems`, `/disc-game-feel`, `/disc-input-systems`, `/disc-physics-tuning`, `/disc-save-systems`, `/genre-fps-shooter`, `/genre-platformer`, `/ue-blueprints`, `/ue-cpp-gameplay`, `/wf-prototype-fast`, `/ue5-cpp-programmer`

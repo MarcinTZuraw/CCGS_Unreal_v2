@@ -469,7 +469,7 @@ team.size::individual|small|studio
 performance.enforce::warn|block|off
 platform.cert_tier::none|itch|steam|console
 accessibility.target::none|standard|aaa
-engine.name::Godot|Unity|Unreal
+engine.name::Godot
 project.stage::Concept|Systems Design|Technical Setup|Pre-Production|Production|Polish|Release
 testing.strict.logic::true|false
 testing.strict.integration::true|false
@@ -1192,21 +1192,14 @@ resolve_setting() {
 #   source: engine.name | <legacy path> | detected | unset
 #   exit:   always 0
 #
-# WHY THIS EXISTS. `.claude/docs/directory-structure.md` is explicit that the
-# code root is not a style preference but a hard toolchain constraint: Unity
-# compiles only `Assets/` and `Packages/`, and UnrealBuildTool discovers modules
-# under `Source/`. `src/` is that table's GODOT row, not a universal path.
-#
-# Every hook that filtered staged or on-disk files with a literal `^src/`
-# therefore matched NOTHING on a Unity or Unreal project — and matching nothing
-# is indistinguishable from scanning cleanly. That is the exact row
-# `.claude/rules/skill-authoring.md` records for `/security-audit`
-# ("Godot-only greps returned zero hits on Unity/Unreal, and zero hits read as
-# clean"), reproduced in four more places.
+# WHY THIS EXISTS. `.claude/docs/directory-structure.md` names the code root
+# (`src/` for Godot). Hooks resolve it in one place so that a check anchored to a
+# root the project does not use cannot silently match nothing — matching nothing
+# is indistinguishable from scanning cleanly.
 #
 # UNSET DOES NOT DEFAULT TO `src`. Obligation 2 of skill-authoring.md: an absent
 # value may not default to the permissive one. Defaulting here would re-create
-# the Godot bias this function exists to remove, and would do it invisibly. An
+# a silent assumption, and would do it invisibly. An
 # unresolvable root returns empty, and the CALLER must announce that its check
 # did not run — see the `_no_code_root` reporting in validate-commit.sh.
 #
@@ -1245,20 +1238,15 @@ resolve_code_root() {
 
   case "$(printf '%s' "$ename" | tr '[:upper:]' '[:lower:]')" in
     godot)   root="src" ;;
-    unity)   root="Assets" ;;
-    unreal*) root="Source" ;;
     *)       root="" ;;
   esac
 
   # 3. No usable engine value — believe the tree, but only if it is unambiguous.
-  #    Names are compared exactly, against the directory listing: `[ -d Assets ]`
-  #    is also true for Godot's own `assets/` on a case-insensitive filesystem
-  #    (Windows, default macOS), which made src/ + assets/ "ambiguous" and a lone
-  #    assets/ a Unity project.
+  #    Names are compared exactly, against the directory listing.
   if [ -z "$root" ]; then
     for d in "$_YH_ROOT"/*/; do
       d="${d%/}"; d="${d##*/}"
-      case "$d" in src|Assets|Source) found="$d"; n=$((n + 1)) ;; esac
+      case "$d" in src) found="$d"; n=$((n + 1)) ;; esac
     done
     if [ "$n" = 1 ]; then root="$found"; src="detected"; else root=""; src=""; fi
   fi

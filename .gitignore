@@ -172,6 +172,21 @@ $RECYCLE.BIN/
 /reports/
 /test-results/
 
+# UnrealClaude local build output and bridge dependencies
+Plugins/UnrealClaude/Binaries/
+Plugins/UnrealClaude/Intermediate/
+Plugins/UnrealClaude/Resources/mcp-bridge/node_modules/
+
+# Blender MCP local environments
+third_party/blender_mcp/**/.venv/
+third_party/blender_mcp/**/*.egg-info/
+production/blender/ccgs-blender-52.json
+
+# === Safe-delete / Python ===
+_DO_USUNIECIA/
+__pycache__/
+*.pyc
+
 # team system runtime state
 production/locks/*.lock
 production/locks/*.tmp
@@ -180,6 +195,15 @@ production/locks/*.takeover
 production/locks/*.lck
 production/locks/.guard-heartbeat
 production/memory/previous-day.md
+production/memory/briefing/
+production/locks/changes/
+production/impacts/IM-*.json
+production/impacts/_BOARD.md
+production/impacts/.write.lck
+production/impacts/*.tmp
+production/agreements/AG-*.json
+production/agreements/*.tmp
+
 production/*.tmp
 production/*.lck
 production/checkpoints/*.tmp

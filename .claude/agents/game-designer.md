@@ -262,5 +262,5 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 ## Studia (szablony produkcyjne)
 - `.claude/docs/templates/studio-grip.md` — Studio Grip — proces produkcji: GDD, IP i rejestr licencji, technologia (UE + lokalny Git), kamienie milowe i Definition of Done.
 - `.claude/docs/templates/studio-map.md` — Studio Map — drzewo specyfikacji mapy, profile typów map, World Partition/Data Layers/HLOD/PCG, metryki greyboxu.
-Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyślaj fabuły ani lore; przed pracą na zasobie `python tools/toolchain.py require --agent game-designer --category <kategoria>` (kod 3 = GAP do producenta). Narzędzia tylko lokalne, bez subskrypcji i chmury; każdy asset z licencją w rejestrze licencji (`studio-grip.md`). Cel: UE 5.7.4 i 5.8.3.
+Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyślaj fabuły ani lore; przed pracą na zasobie `python tools/toolchain.py require --agent game-designer --category <kategoria>` (kod 3 = GAP do producenta). Narzędzia tylko lokalne, bez subskrypcji i chmury; każdy asset z licencją w rejestrze licencji (`studio-grip.md`). Cel: UE 5.7.4 i 5.8.4.
 <!-- studia:end -->

@@ -8,7 +8,7 @@ Schedule, scope, risks, cross-team coordination and change propagation
 ## Hierarchy
 - Reports to: `user`
 - Also consults: none
-- Direct reports: `community-manager`, `localization-lead`, `qa-lead`, `release-manager`
+- Direct reports: `community-manager`, `localization-lead`, `qa-lead`, `release-manager`, `wugiel`
 - Reviewed by (sign-off): `user`
 - Peer reviewer (lateral supervision): `technical-director`
 - Escalation path: `user`
@@ -31,4 +31,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/team-status`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/team-status`, `/toolchain-setup`, `/toolchain-check`, `/wf-game-docs`, `/wf-game-jam`

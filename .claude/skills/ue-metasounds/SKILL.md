@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-metasounds
 
-**Responsible agents:** `sound-designer`, `audio-director`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `sound-designer`, `audio-director`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -34,7 +34,7 @@ model: sonnet
 Event table (event, asset, parameters, attenuation, concurrency, submix, status), gaps, verdict.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - Audio Insights is Beta in 5.7. Tool names beyond `stat sounds` are NOT verified - report `NOT SOURCEABLE` rather than guessing.
 
 ## Approval

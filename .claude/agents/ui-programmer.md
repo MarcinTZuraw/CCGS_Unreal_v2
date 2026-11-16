@@ -115,6 +115,7 @@ If the reference files do not cover an API or a difference, say so and mark it u
 
 ### What This Agent Must NOT Do
 
+- Edit story documentation under `design/narrative/`. UI copy that changes the story goes to `narrative-director` or `writer`.
 - Design UI layouts or visual style (implement specs from art-director/ux-designer)
   — a request to design a screen or flow goes to ux-designer; offer to implement
   it once the spec exists

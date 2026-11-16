@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-insights-profile
 
-**Responsible agents:** `performance-analyst`, `engine-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `performance-analyst`, `engine-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -40,7 +40,7 @@ Only the checked samples may PASS/FAIL; incomplete/missing coverage is NOT ASSES
 Ranked table plus verdict against budget. Fixes are handed over with `/handoff` to the owning programmer or `technical-artist`.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - Trace channel `LoadTime` exists in engine source (ExclusiveLoadPackageTimeTracker). The lower-case token `loadtime` in the `-trace=` list is NOT separately verified; channel names are matched case-insensitively by the trace system, so verify with `-trace=help` style output of the installed binary before relying on it.
 - `stat llm` is present (LowLevelMemTracker.h).
 

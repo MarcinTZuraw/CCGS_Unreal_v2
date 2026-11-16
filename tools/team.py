@@ -5,14 +5,24 @@
   journal <agent> "<text>" [--kind K]    append an entry to today's journal section of <agent> (unknown agent => exit 2)
   index                                  rebuild production/journal/_INDEX.md
   memory [--date YYYY-MM-DD]             build production/memory/previous-day.md from the last journal before date
+  briefing <agent>                       write production/memory/briefing/<agent>.md (personal, team, project)
+  note <personal|team|project> --agent A --kind K --text T
   msg --from A --to B[,C|@reports|@leads|@directors|@all] --subject S [--body T | stdin]
   inbox <agent> [--mark-read]            list (and archive) unread messages
   handoff new|list|set|check ...         full task handoffs (production/handoffs/); set accepted|done|rejected needs complete sections + --by <receiver>
   review  new|list|set|who|check ...     peer-supervision records (production/reviews/); set needs complete Findings/Verdict + --by <reviewer>
-  gap     add|list|set ...               missing-data log (production/gaps/)
+  gap     add|list|set|propose ...       missing-data log (production/gaps/); set filled needs --source
+  task    new|list|accept|finish         owner, reviewer, acceptance, depends_on
+  truth   check|approve                  PROJECT_TRUTH.md against production/truth/approval.json
+  comply  <agent> <path>                 exit 1 when department rules forbid the write
+  wugiel  report                         scenario, defect, exactly four proposals, to the directorate
   status                                 one-screen team dashboard
-  validate                               check hierarchy.json (one reports-to, no cycles, valid reviewers/skills, optional 'tools')
+  validate                               check hierarchy.json (one reports-to, no cycles, valid reviewers/skills, optional 'tools') and, when present, departments.json
   brief [--refresh]                      short banner for session start (used by the SessionStart hook)
+  boundary check <agent> <path>          exit 1 when a responsibility rule forbids the write or still needs agreement
+  boundary request --from A --with B --path P --task T --summary S
+  boundary grant|refuse <AG-id> --by B   audio-director decides an NPC audio agreement
+  boundary impacts                       project-wide effect board for technical-director
 """
 import argparse
 import contextlib
@@ -26,6 +36,9 @@ import uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import locks as L  # noqa: E402
+import boundaries as B  # noqa: E402
+import memory_levels as M  # noqa: E402
+import governance as G  # noqa: E402
 
 KINDS = ("done", "decision", "blocker", "next", "note", "handoff", "review", "gap")
 ENC = "utf-8"
@@ -393,6 +406,8 @@ def readme(root, n, v, R):
     esc = " -> ".join("`%s`" % r for r in v["reports_to"] + v.get("consults", [])[:0]) + (" (unresolved: technical conflicts -> `technical-director`, design conflicts -> `creative-director`)" if v["tier"] > 1 else "")
     owns = "\n".join("- `%s`" % o for o in v["owns"]) or "- (not defined - add via /gap-fill)"
     sk = ", ".join("`/%s`" % s for s in v["skills"])
+    bound = B.readme_lines(root, n).rstrip("\n")
+    bound = ("\n" + bound) if bound else ""
     return f"""# {n}
 
 **{tier}** | agent definition: `.claude/agents/{n}.md`
@@ -412,7 +427,7 @@ def readme(root, n, v, R):
 {owns}
 
 Editing outside these paths needs an explicit handoff or delegation from the owner
-(coordination rule 5). Any file edit needs a lock: `python tools/locks.py acquire <path> --owner {n} --task <id>`.
+(coordination rule 5). Any file edit needs a lock: `python tools/locks.py acquire <path> --owner {n} --task <id>`.{bound}
 
 ## Workspace
 - `inbox/` messages addressed to you (read at /day-start; archived to `inbox/read/`)
@@ -575,6 +590,25 @@ def cmd_memory(a):
     out.append("- Live locks: " + (", ".join("%s (%s)" % (x["path"], x["owner"]) for x in lk) or "none"))
     wr(P(root, "production", "memory", "previous-day.md"), "\n".join(out) + "\n")
     print("memory: production/memory/previous-day.md (source journal %s)" % (prev[-1] if prev else "none"))
+    return 0
+
+
+def cmd_note(a):
+    root = L.find_root(a.root)
+    check_name(a.agent)
+    rec = M.add_note(root, a.level, a.agent, a.kind, a.text)
+    print("NOTED %s %s by %s" % (a.level, a.kind, rec["agent"]))
+    return 0
+
+
+def cmd_briefing(a):
+    root = L.find_root(a.root)
+    check_name(a.agent)
+    text = M.render(root, a.agent)
+    dest = P(root, "production", "memory", "briefing", a.agent + ".md")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    wr(dest, text)
+    print("briefing: production/memory/briefing/%s.md" % a.agent)
     return 0
 
 
@@ -901,6 +935,12 @@ def cmd_handoff(a):
         if miss:
             print("ERROR: handoff %s cannot become %s: empty or placeholder section(s): %s (write 'none - <why>' if there is nothing to say)" % (f[:-3], a.value, ", ".join(miss)), file=sys.stderr)
             return 2
+        task = fm.get("task") or "-"
+        if a.value == "done" and G.TASK_RE.match(task) and G.task_exists(root, task):
+            rc, msg, _moved = G.task_finish(root, task, fm.get("from") or "")
+            print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+            if rc:
+                return rc
         set_field(P(d, f), "status", a.value)
         set_field(P(d, f), "status_set_by", who)
         print("%s -> %s (by %s)" % (f[:-3], a.value, who))
@@ -1063,7 +1103,24 @@ def cmd_gap(a):
             return 2
         gap_add(root, a.level, a.owner, a.by, a.title, a.need or "-")
         return 0
-    return doc_list_set(root, d, "GAP-", a, ("open", "assigned", "filled", "wontfill"))
+    if a.action == "propose":
+        rc, msg = G.propose_gap(root, a.id, a.by, getattr(a, "text", None))
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    source_note = None
+    if a.action == "set" and a.value == "filled":
+        ok, why = G.source_ok(root, getattr(a, "source", None) or "")
+        if not ok:
+            print("ERROR: " + why, file=sys.stderr)
+            return 2 if not (getattr(a, "source", None) or "").strip() else 1
+        source_note = why
+    rc = doc_list_set(root, d, "GAP-", a, ("open", "assigned", "filled", "wontfill"))
+    if rc == 0 and source_note:
+        docs = list_docs(d, "GAP-")
+        name = G.match_name([f for f, _, _ in docs], a.id)
+        if name:
+            set_field(P(d, name), "source", source_note)
+    return rc
 
 
 def doc_list_set(root, d, prefix, a, states):
@@ -1160,6 +1217,10 @@ def validate(root):
     for n, v in h.items():
         if v.get("tier") == 1 and v.get("reports_to") != ["user"]:
             err.append("%s: tier 1 must report to user" % n)
+    be, bw = B.validate_doc(root, set(h))
+    err.extend(be)
+    warn.extend(bw)
+    err.extend(G.validate_org(root, h))
     return sorted(set(err)), warn
 
 
@@ -1207,6 +1268,7 @@ def cmd_status(a):
     mp = P(root, "production", "memory", "previous-day.md")
     gen = parse_fm(rd(mp))[0].get("generated_for", "?") if os.path.exists(mp) else None
     print("Previous-day memory: %s" % (("generated for " + gen) if gen else "MISSING (run /day-start or team.py memory)"))
+    print("Morning briefing: production/memory/briefing/<agent>.md (python tools/team.py briefing <agent>)")
     now = L.utcnow()
     lk = [x for _, x in L.all_locks(root) if x]
     live = [x for x in lk if not L.is_expired(x, now)]
@@ -1217,6 +1279,8 @@ def cmd_status(a):
     print(guard_identity_line())
     print("Open handoffs: %d | open gaps: %d | pending reviews: %d" % (len(ho), len(gp), len(rv)))
     print("Podpięcia programów: %s" % toolchain_line(root))
+    print("Boundaries: %s" % B.summary_line(root))
+    print("Project truth: %s" % G.truth_line(root))
     unr = {n: len(unread(root, n)) for n in R}
     busy = {n: c for n, c in unr.items() if c}
     print("Unread inbox: %s" % (", ".join("%s=%d" % kv for kv in sorted(busy.items())) or "none"))
@@ -1238,6 +1302,127 @@ def guard_identity_line():
             "(subagents via agent_type, or set CCGS_AGENT=<agent> before starting). Locks stay cooperative otherwise.")
 
 
+def cmd_boundary(a):
+    root = L.find_root(a.root)
+    try:
+        if a.action == "impacts":
+            sys.stdout.write(B.render_board(root))
+            return 0
+        if a.action == "check":
+            if not a.id or not a.target:
+                print("usage: boundary check <agent> <path>", file=sys.stderr)
+                return 2
+            check_name(a.id)
+            rel = L.norm_rel(root, a.target)
+            dec = B.decide(root, a.id, rel)
+            print(B.explain(dec, a.id))
+            return 0 if dec["verdict"] == "allow" else 1
+        if a.action == "request":
+            if not (a.sender and a.counterparty and a.path):
+                print("usage: boundary request --from A --with B --path P --task T --summary S", file=sys.stderr)
+                return 2
+            check_name(a.sender)
+            check_name(a.counterparty)
+            doc, created = B.request_agreement(root, a.sender, a.counterparty, a.path, a.task, a.summary)
+            print("%s %s (%s -> %s, %s)" % ("REQUESTED" if created else "OPEN", doc["id"], doc["from"], doc["with"], doc["path"]))
+            return 0
+        if a.action in ("grant", "refuse"):
+            if not a.id or not a.by:
+                print("usage: boundary %s <AG-id> --by <counterparty>" % a.action, file=sys.stderr)
+                return 2
+            check_name(a.by)
+            status = "granted" if a.action == "grant" else "refused"
+            doc = B.decide_agreement(root, a.id, a.by, status, a.reason)
+            print("%s %s by %s (expires %s)" % (doc["status"].upper(), doc["id"], a.by, doc.get("expires") or "-"))
+            return 0
+    except ValueError as e:
+        print("ERROR: %s" % e, file=sys.stderr)
+        return 2
+    print("usage: boundary check|request|grant|refuse|impacts", file=sys.stderr)
+    return 2
+
+
+def cmd_task(a):
+    root = L.find_root(a.root)
+    if a.action == "list":
+        rows = G.list_tasks(root)
+        if not rows:
+            print("no tasks")
+            return 0
+        for doc in rows:
+            print("%s %s owner=%s reviewer=%s deps=%s" % (
+                doc.get("id"), doc.get("status"), doc.get("owner"), doc.get("reviewer"),
+                ",".join(doc.get("depends_on") or []) or "-"))
+        return 0
+    if a.action == "new":
+        rc, msg, _tid = G.task_new(root, a.owner, a.reviewer, a.title, a.acceptance, a.depends)
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    if a.action == "accept":
+        rc, msg, _moved = G.task_accept(root, a.id, a.by)
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    if a.action == "finish":
+        rc, msg, _moved = G.task_finish(root, a.id, a.by)
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    print("usage: task new|list|accept|finish", file=sys.stderr)
+    return 2
+
+
+def cmd_truth(a):
+    root = L.find_root(a.root)
+    if a.action == "check":
+        rc, msg = G.truth_check(root)
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    if a.action == "approve":
+        if not a.by:
+            print("usage: truth approve --by <directorate-member|user>", file=sys.stderr)
+            return 2
+        rc, msg = G.truth_approve(root, a.by)
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    return 2
+
+
+def cmd_comply(a):
+    root = L.find_root(a.root)
+    if not a.agent or not a.target:
+        print("usage: comply <agent> <path>", file=sys.stderr)
+        return 2
+    try:
+        check_name(a.agent)
+        rel = L.norm_rel(root, a.target)
+        dec = G.decide(root, a.agent, rel)
+    except ValueError as e:
+        print("ERROR: %s" % e, file=sys.stderr)
+        return 2
+    print(G.explain(dec))
+    return 0 if dec["verdict"] == "allow" else 1
+
+
+def cmd_wugiel(a):
+    root = L.find_root(a.root)
+    if a.action != "report":
+        print("usage: wugiel report --scenario S --defect D --proposal P --proposal P --proposal P --proposal P", file=sys.stderr)
+        return 2
+    rc, msg, doc = G.write_report(root, a.scenario, a.defect, a.proposal)
+    if rc:
+        print(msg, file=sys.stderr)
+        return rc
+    body = "WuGieL %s\nScenariusz: %s\nDefekt: %s\nPropozycje:\n%s\nPlik: production/wugiel/%s.json" % (
+        doc["id"], doc["scenario"], doc["defect"],
+        "\n".join("%d. %s" % (i, p) for i, p in enumerate(doc["proposals"], 1)), doc["id"])
+    for who in doc["to"]:
+        try:
+            send(root, "wugiel", who, "WuGieL %s" % doc["id"], body, kind="review", ref=doc["id"])
+        except (OSError, ValueError) as e:
+            print("WARN: inbox %s: %s" % (who, e), file=sys.stderr)
+    print("%s to %s" % (doc["id"], ", ".join(doc["to"])))
+    return 0
+
+
 def cmd_brief(a):
     root = L.find_root(a.root)
     if not os.path.isdir(P(root, "production", "team")):
@@ -1257,6 +1442,7 @@ def cmd_brief(a):
         ("production/memory/previous-day.md (for %s)" % gen) if gen else "none yet", len(live), len(ho), len(gp), len(rv), unr))
     print("Rules: .claude/rules/team-protocol.md | lock before edit: python tools/locks.py acquire <path> --owner <agent> --task <id>")
     print(guard_identity_line())
+    print("Project truth: %s" % G.truth_line(root))
     return 0
 
 
@@ -1273,6 +1459,10 @@ def main(argv=None):
     s = sub.add_parser("journal"); s.add_argument("agent"); s.add_argument("text"); s.add_argument("--kind", default="note"); s.add_argument("--date"); s.set_defaults(fn=cmd_journal)
     s = sub.add_parser("index"); s.set_defaults(fn=cmd_index)
     s = sub.add_parser("memory"); s.add_argument("--date"); s.set_defaults(fn=cmd_memory)
+    s = sub.add_parser("briefing"); s.add_argument("agent"); s.set_defaults(fn=cmd_briefing)
+    s = sub.add_parser("note"); s.add_argument("level", choices=("personal", "team", "project"))
+    s.add_argument("--agent", required=True); s.add_argument("--kind", required=True); s.add_argument("--text", required=True)
+    s.set_defaults(fn=cmd_note)
     s = sub.add_parser("msg"); s.add_argument("--from", dest="sender", required=True); s.add_argument("--to", required=True)
     s.add_argument("--subject", required=True); s.add_argument("--body"); s.add_argument("--ref"); s.set_defaults(fn=cmd_msg)
     s = sub.add_parser("inbox"); s.add_argument("agent"); s.add_argument("--mark-read", action="store_true"); s.set_defaults(fn=cmd_inbox)
@@ -1283,11 +1473,30 @@ def main(argv=None):
     s.set_defaults(fn=cmd_handoff)
     s = sub.add_parser("review"); s.add_argument("action", choices=("new", "list", "set", "who", "check")); s.add_argument("id", nargs="?"); s.add_argument("value", nargs="?")
     s.add_argument("--by"); s.add_argument("--from", dest="sender"); s.add_argument("--agent"); s.add_argument("--slug", default="work"); s.add_argument("--subject"); s.add_argument("--status"); s.set_defaults(fn=cmd_review)
-    s = sub.add_parser("gap"); s.add_argument("action", choices=("add", "list", "set")); s.add_argument("id", nargs="?"); s.add_argument("value", nargs="?")
-    s.add_argument("--level", default="project"); s.add_argument("--owner", default="producer"); s.add_argument("--by", default="user"); s.add_argument("--title"); s.add_argument("--need"); s.add_argument("--status"); s.set_defaults(fn=cmd_gap)
+    s = sub.add_parser("gap"); s.add_argument("action", choices=("add", "list", "set", "propose")); s.add_argument("id", nargs="?"); s.add_argument("value", nargs="?")
+    s.add_argument("--level", default="project"); s.add_argument("--owner", default="producer"); s.add_argument("--by", default="user"); s.add_argument("--title"); s.add_argument("--need"); s.add_argument("--status"); s.add_argument("--source"); s.add_argument("--text"); s.set_defaults(fn=cmd_gap)
+    s = sub.add_parser("task"); s.add_argument("action", choices=("new", "list", "accept", "finish")); s.add_argument("id", nargs="?")
+    s.add_argument("--owner"); s.add_argument("--reviewer"); s.add_argument("--title"); s.add_argument("--acceptance", action="append")
+    s.add_argument("--depends", default=""); s.add_argument("--by"); s.set_defaults(fn=cmd_task)
+    s = sub.add_parser("truth"); s.add_argument("action", choices=("check", "approve")); s.add_argument("--by"); s.set_defaults(fn=cmd_truth)
+    s = sub.add_parser("comply"); s.add_argument("agent"); s.add_argument("target"); s.set_defaults(fn=cmd_comply)
+    s = sub.add_parser("wugiel"); s.add_argument("action", choices=("report",)); s.add_argument("--scenario"); s.add_argument("--defect")
+    s.add_argument("--proposal", action="append"); s.set_defaults(fn=cmd_wugiel)
     s = sub.add_parser("status"); s.set_defaults(fn=cmd_status)
     s = sub.add_parser("validate"); s.set_defaults(fn=cmd_validate)
     s = sub.add_parser("brief"); s.add_argument("--refresh", action="store_true"); s.set_defaults(fn=cmd_brief)
+    s = sub.add_parser("boundary")
+    s.add_argument("action", choices=("check", "request", "grant", "refuse", "impacts"))
+    s.add_argument("id", nargs="?")
+    s.add_argument("target", nargs="?")
+    s.add_argument("--from", dest="sender")
+    s.add_argument("--with", dest="counterparty")
+    s.add_argument("--by")
+    s.add_argument("--path")
+    s.add_argument("--task", default="-")
+    s.add_argument("--summary", default="")
+    s.add_argument("--reason", default="")
+    s.set_defaults(fn=cmd_boundary)
     a = ap.parse_args(argv)
     if a.cmd == "handoff" and a.action == "new" and not (a.sender and a.to):
         ap.error("handoff new needs --from and --to")
@@ -1297,6 +1506,8 @@ def main(argv=None):
         a.agent = a.agent or a.id
     if a.cmd == "gap" and a.action == "add" and not a.title:
         ap.error("gap add needs --title")
+    if a.cmd == "gap" and a.action == "propose" and not (a.id and a.text):
+        ap.error("gap propose needs an id and --text")
     try:
         return a.fn(a)
     except (OSError, ValueError) as e:

@@ -57,7 +57,9 @@ class Base(unittest.TestCase):
         for d in ("gaps", "journal"):
             os.makedirs(os.path.join(self.root, "production", d))
         os.makedirs(os.path.join(self.root, "production", "team"))
-        shutil.copy(os.path.join(KIT, "production", "toolchain.json"), os.path.join(self.root, "production", "toolchain.json"))
+        # Fresh template registry, not the shipped one: the shipped registry carries owner
+        # assignments (modeling/concept-art = Blender 5.2) that these tests must not depend on.
+        run(TC, "--root", self.root, "init")
 
     def tearDown(self):
         shutil.rmtree(self.root, ignore_errors=True)

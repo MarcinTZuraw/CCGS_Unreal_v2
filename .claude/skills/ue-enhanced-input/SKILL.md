@@ -9,7 +9,9 @@ model: sonnet
 
 # ue-enhanced-input
 
-**Responsible agents:** `gameplay-programmer`, `ui-programmer`, `ue-umg-specialist`, `ux-designer`, `accessibility-specialist`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+> **Knowledge reference (merged 2026-11-16):** the nested CCGS line shipped a non-invocable knowledge skill with this same name. Its full text, including its source and licence header, is kept unchanged in `references/knowledge.md` in this folder. Read it as background; this SKILL.md stays the procedure.
+
+**Responsible agents:** `gameplay-programmer`, `ui-programmer`, `ue-umg-specialist`, `ux-designer`, `accessibility-specialist`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -36,7 +38,7 @@ model: sonnet
 Input table (action, value type, contexts, triggers, owner) plus findings and verdict.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - `bEnableUserSettings` exists in `EnhancedInputDeveloperSettings` (5.7).
 
 ## Approval
@@ -45,7 +47,7 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-umg-commonui`.
 
-## UE 5.7.4 vs 5.8.3 (from Epic release notes; not verified against a 5.8 install)
+## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
 
 - 5.7: legacy input mappings warn (`bEnabledLegacyMappingDeprecationWarnings`); `ENHANCED_INPUT_ALLOW_LEGACY_BINDING` in `.Build.cs` keeps legacy key bindings during migration.
 - 5.8: Raw Input plugin deprecated in favour of "Game Input for Windows"; fixes behind CVars `EnhancedInput.IgnoreHeldKeysOnFlush` and `EnhancedInput.CorrectTouchBoolActionKeys` (default on); `UE_USE_LEGACY_INPUT_DEVICE_SCOPE` restores `FInputDeviceScope`.

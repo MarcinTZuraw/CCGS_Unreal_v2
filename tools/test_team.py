@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for tools/team.py, tools/team-init.py and the hook scripts. Temp sandboxes only.
 Usage: python tools/test_team.py"""
+import datetime as dt
 import json
 import os
 import shutil
@@ -198,7 +199,7 @@ class TeamTests(unittest.TestCase):
 
     def test_set_status_and_lists(self):
         self.t("gap", "add", "--title", "g1", "--owner", "producer", "--by", "qa-tester")
-        self.assertEqual(self.t("gap", "set", "GAP-001", "filled")[0], 0)
+        self.assertEqual(self.t("gap", "set", "GAP-001", "filled", "--source", "user")[0], 0)
         self.assertIn("filled", self.t("gap", "list")[1])
         self.assertEqual(self.t("gap", "set", "GAP-001", "bogus")[0], 2)
         self.assertEqual(self.t("gap", "set", "GAP-999", "open")[0], 2)
@@ -530,7 +531,7 @@ class ReviewFixesTests(unittest.TestCase):
         self.assertEqual(self.t("gap", "add", "--owner", "producer")[0], 2)    # no title: exit 2, not a traceback
         for i in range(2, 11):
             self.t("gap", "add", "--title", "g%d" % i, "--owner", "producer")
-        self.assertEqual(self.t("gap", "set", "GAP-001", "filled")[0], 0)      # GAP-001 vs GAP-010: exact id wins
+        self.assertEqual(self.t("gap", "set", "GAP-001", "filled", "--source", "user")[0], 0)      # GAP-001 vs GAP-010: exact id wins (filled needs a source)
         self.assertIn("status: filled", rf(os.path.join(gd, [n for n in os.listdir(gd) if n.startswith("GAP-001-")][0])))
 
     def test_fix_mutex_never_removes_a_foreign_guard(self):
@@ -660,7 +661,9 @@ class InitTests(unittest.TestCase):
         for p in ("tools/locks.py", "tools/team.py", ".claude/skills/day-start/SKILL.md", "production/team/hierarchy.json", "production/journal/_INDEX.md",
                   ".claude/hooks/lock-guard.sh", "CLAUDE.md", ".gitignore", ".claude/settings.json"):
             self.assertTrue(os.path.isfile(os.path.join(self.root, p)), p)
-        self.assertEqual(os.listdir(os.path.join(self.root, "production", "team")).count("ue-gas-specialist"), 1)  # agents of the project engine (unreal) get a workspace
+        team_dirs = os.listdir(os.path.join(self.root, "production", "team"))
+        self.assertEqual(team_dirs.count("ue-gas-specialist"), 1)  # agents of the project engine (unreal) get a workspace
+        self.assertEqual(sum(1 for n in team_dirs if n.startswith("godot-")), 0)  # disabled Godot agents are not invented
         s = json.loads(rf(os.path.join(self.root, ".claude", "settings.json")))
         self.assertEqual(len(s["hooks"]["PreToolUse"]), 3)  # Write/Edit/NotebookEdit, MCP write tools, Bash/PowerShell
         guards = [h for g in s["hooks"]["PreToolUse"] for h in g["hooks"] if "lock-guard.sh" in h["command"]]
@@ -922,7 +925,7 @@ class HookTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(prefix="hook test ")
         self.root = self.tmp.name
         make_project(self.root)
-        for f in ("tools/locks.py", "tools/team.py", ".claude/hooks/lock-guard.sh", ".claude/hooks/team-start.sh"):
+        for f in ("tools/locks.py", "tools/team.py", "tools/boundaries.py", "tools/memory_levels.py", "tools/governance.py", ".claude/hooks/lock-guard.sh", ".claude/hooks/team-start.sh"):
             os.makedirs(os.path.dirname(os.path.join(self.root, f)), exist_ok=True)
             shutil.copy(os.path.join(KIT, f), os.path.join(self.root, f))
 

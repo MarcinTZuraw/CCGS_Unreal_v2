@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-world-partition
 
-**Responsible agents:** `world-builder`, `level-designer`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `world-builder`, `level-designer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -35,7 +35,7 @@ model: sonnet
 Per-map table (partitioned?, grid, HLOD built?, layers, open issues), verdict, tasks per owner. Level layout decisions stay with `level-designer`; streaming/tech config with `world-builder` plus `lead-programmer` review.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - `HLODsBuilder` exists (WorldPartitionHLODsBuilder.cpp).
 - OFPA + Git LFS: thousands of external-actor files make `git status`/checkout slow (each file = LFS pointer + index entry). Prefer Perforce for large OFPA worlds, or lock per actor file; source: https://usourcecontrol.com/guides/one-file-per-actor-source-control (secondary).
 
@@ -45,7 +45,7 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-source-control`.
 
-## UE 5.7.4 vs 5.8.3 (from Epic release notes; not verified against a 5.8 install)
+## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
 
 - 5.8 adds World Partition / World Streaming Insights (experimental), HLOD build for a selected region and Mesh Terrain (experimental, WP/OFPA aware); 5.7 has the Custom HLOD actor class and reworked HLOD layers. Do not prescribe 5.8-only tools in a 5.7 project.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md

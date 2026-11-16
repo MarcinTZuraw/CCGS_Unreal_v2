@@ -15,9 +15,14 @@
 #   v2.1.295+) so a hook that cannot start or times out blocks too. Deliberate bypass: CCGS_LOCK_MODE=off.
 # Env: CCGS_LOCK_MODE = block (default) | warn | require | off;  CCGS_PROTECTED_MODE = block (default) | warn | off.
 # Input: JSON on stdin. Logic: tools/locks.py guard | guard-bash.
-case "${CCGS_LOCK_MODE:-}" in [Oo][Ff][Ff]) exit 0 ;; esac   # builtins only: works even with an empty PATH
+# CCGS_LOCK_MODE=off skips the lock checks and the fail-closed rule (any problem => exit 0), but tools/locks.py still runs
+# when it can: responsibility boundaries and the truth check apply to an identified caller even then
+# (CCGS_BOUNDARY_MODE=off / CCGS_TRUTH_MODE=off skip only their own check; spec TEAM-SYSTEM-SPEC 5.4, locks.py guard).
+OFF=0
+case "${CCGS_LOCK_MODE:-}" in [Oo][Ff][Ff]) OFF=1 ;; esac   # builtins only: works even with an empty PATH
 ROOT="${CLAUDE_PROJECT_DIR:-$(pwd -W 2>/dev/null || pwd)}"
 if [ ! -f "$ROOT/tools/locks.py" ]; then
+  [ "$OFF" = 1 ] && exit 0
   echo "lock-guard: $ROOT/tools/locks.py not found - blocked (fail-closed). Restore the kit (python tools/team-init.py) or set CCGS_LOCK_MODE=off deliberately." >&2
   exit 2
 fi
@@ -27,10 +32,12 @@ for PY in python py python3; do
     RC=$?
     case "$RC" in
       0|2) exit "$RC" ;;
-      *) echo "lock-guard: tools/locks.py ${1:-guard} failed with exit code $RC - blocked (fail-closed). Set CCGS_LOCK_MODE=off to bypass deliberately." >&2
+      *) [ "$OFF" = 1 ] && exit 0
+         echo "lock-guard: tools/locks.py ${1:-guard} failed with exit code $RC - blocked (fail-closed). Set CCGS_LOCK_MODE=off to bypass deliberately." >&2
          exit 2 ;;
     esac
   fi
 done
+[ "$OFF" = 1 ] && exit 0
 echo "lock-guard: Python >= 3.8 not found - blocked (fail-closed); the lock guard cannot run. Install Python 3.8+ or set CCGS_LOCK_MODE=off deliberately." >&2
 exit 2

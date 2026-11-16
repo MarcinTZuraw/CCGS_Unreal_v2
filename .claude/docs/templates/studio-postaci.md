@@ -11,7 +11,7 @@ Szablon do wypełniania pole po polu. Studio Postaci opisuje WYGLĄD i WDROŻENI
 > - Puste pole = PYTANIE do autora: `python tools/ask.py find "<słowa>"`; brak odpowiedzi → `python tools/ask.py ask --section <sekcja> --question "..." --by <agent> --why "..."` i pole zostaje puste do odpowiedzi. Zakaz wymyślania fabuły, lore, postaci i danych spoza projektu.
 > - Każde wypełnione pole ma potwierdzenie: `[potwierdzone: <autor|agent> RRRR-MM-DD, Q-<ID>]`. Wartość bez potwierdzenia liczy się jako pusta.
 > - Przed pracą na zasobie: `python tools/toolchain.py require --agent <agent> --category <kategoria>`; kod 3 = nie zaczynaj, zapisz GAP (`python tools/team.py gap add`) i zgłoś producentowi.
-> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.3**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
+> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.4**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
 
 ## 1. Wprowadzenie i koncept
 
@@ -123,13 +123,13 @@ Szablon do wypełniania pole po polu. Studio Postaci opisuje WYGLĄD i WDROŻENI
 
 *Warianty tylko te, które autor wymienił. Brak wariantu = brak wiersza, nie wymyślaj.*
 
-## 8. Wdrożenie w Unreal Engine (5.7.4 / 5.8.3)
+## 8. Wdrożenie w Unreal Engine (5.7.4 / 5.8.4)
 
 ### 8.1 Ścieżka produkcji
 - **Źródło**: — *(MetaHuman Creator / MetaHuman z mesha / własny Skeletal Mesh z Blendera / asset Daz)* [potwierdzone: ]
 - **Szkielet**: — *(UE5 Manny/Quinn / MetaHuman body / własny + IK Retargeter)* [potwierdzone: ]
 - **Eksport**: — *(FBX z Blendera: skala 1.0, Z-up→UE, Apply Transform; nazwa `SK_<Postać>`)* [potwierdzone: ]
-- **Uwagi wersji 5.7.4 vs 5.8.3**: — *(np. zmiany MetaHuman/Mutable; sprawdzić w release notes, nie zgadywać)* [potwierdzone: ]
+- **Uwagi wersji 5.7.4 vs 5.8.4**: — *(np. zmiany MetaHuman/Mutable; sprawdzić w release notes, nie zgadywać)* [potwierdzone: ]
 
 ### 8.2 LOD i budżety
 | LOD | Trójkąty (max) | Tekstury (max) | Ekran (screen size) | Potwierdzone |
@@ -170,7 +170,7 @@ Szablon do wypełniania pole po polu. Studio Postaci opisuje WYGLĄD i WDROŻENI
 - [ ] LOD-y i budżety z 8.2 dotrzymane (stat, profiler)
 - [ ] Sloty materiałów zgodne z 8.3, nazewnictwo `SK_/MI_/T_`
 - [ ] Każdy asset ma licencję w rejestrze; Daz Interactive License potwierdzona
-- [ ] Sprawdzone w UE 5.7.4 i 5.8.3
+- [ ] Sprawdzone w UE 5.7.4 i 5.8.4
 - [ ] Recenzja: art-director (wygląd), technical-artist (technika), producent (licencje)
 
 ## 9. Narzędzia i agenci

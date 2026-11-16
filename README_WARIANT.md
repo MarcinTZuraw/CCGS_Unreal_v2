@@ -1,6 +1,6 @@
 # CCGS_Unreal – wariant tylko pod Unreal Engine
 
-Samodzielna wersja CCGS 1.1.3 dla Unreal Engine 5.7 / 5.8 (5.7.4 i 5.8.3, patrz `docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md`) z systemem zespolu (dziennik prac, blokady plikow, hierarchia). Bez powiazan z jakimkolwiek projektem na tym komputerze. Folder `.git` skopiowany razem z historią. Pominięto wygenerowane pliki `production/qa/evidence`.
+Samodzielna wersja CCGS 1.1.3 dla Unreal Engine 5.7 / 5.8 (5.7.4 i 5.8.4, patrz `docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md`) z systemem zespolu (dziennik prac, blokady plikow, hierarchia). Bez powiazan z jakimkolwiek projektem na tym komputerze. Folder `.git` skopiowany razem z historią. Pominięto wygenerowane pliki `production/qa/evidence`.
 `.claude/settings.local.json`: w tej kopii `Bash(git *)` zastąpiono przez `git status *`, `git diff *`, `git log *`.
 
 ## Co usunięto (przeniesione, nie skasowane, do `_wylaczone_agenci/`)

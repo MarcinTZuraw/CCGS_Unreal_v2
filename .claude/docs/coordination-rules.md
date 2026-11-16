@@ -16,6 +16,15 @@
    hands tasks over with `/handoff`, is supervised through `/peer-review`, and
    logs missing data with `/gap-fill`. Mandatory rule: `.claude/rules/team-protocol.md`.
    Spec: `docs/TEAM-SYSTEM-SPEC.md`.
+6. **C++ does not edit story documentation**. Agents with discipline `cpp`
+   must not modify `design/narrative/`. A code change that implies a story
+   change is a gap for `narrative-director`, not a doc edit.
+7. **NPC AI does not touch audio without agreement**. `ai-programmer` must
+   not modify audio paths until `audio-director` grants it
+   (`python tools/team.py boundary grant`). `technical-director` reads the
+   effect on the whole project, including a refused write
+   (`python tools/team.py boundary impacts`). A row on that board is not
+   permission to edit.
 
 ## Model Tier Assignment
 

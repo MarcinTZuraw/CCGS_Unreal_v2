@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-asset-pipeline
 
-**Responsible agents:** `technical-artist`, `tools-programmer`, `art-director`, `ue-blueprint-specialist`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `technical-artist`, `tools-programmer`, `art-director`, `ue-blueprint-specialist`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -49,7 +49,7 @@ Before accepting Content/ or SourceArt/ files, record provenance in docs/ASSET_P
 Violation table (path, rule, suggested fix), counts per rule, verdict, tasks per owner.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - `UEditorValidatorBase` is present in the DataValidation plugin (verified by file reference). Never move or rename `.uasset`/`.umap` with shell commands: references break; use the editor or commandlets, then fix redirectors with `ResavePackages -fixupredirects` (Epic docs; source: https://indexagentica.com/skills/unreal-engine-dev/ summarising Epic docs - secondary source, unverified in the install).
 
 ## Approval

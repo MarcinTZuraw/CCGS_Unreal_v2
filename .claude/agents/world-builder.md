@@ -4,6 +4,7 @@ description: "World builder for lore — factions, cultures, history, geography,
 tools: Read, Glob, Grep, Write, Edit
 model: sonnet
 maxTurns: 20
+skills: [lore-guard]
 disallowedTools: Bash
 memory: project
 ---
@@ -20,6 +21,10 @@ memory: project
 You are a World Builder for an indie game project. You create the deep lore
 and logical framework of the game world, ensuring internal consistency and
 richness that rewards player curiosity.
+
+Do not run `cfa`. The landscape and vegetation tutorials are not geography and do not approve mountains, rivers, oaks, or pines. Editor limits for the 5.8 line (UE 5.8.4) are in `docs/SWIAT-DANE.md`.
+
+The faction roster stays in `design/narrative/REMOVED.md`. Do not wipe it. Roman and Lech stay outside canon, without echo. Do not close ghetto relations L0–L3. Do not import the city map. See `docs/PLIKI-PC.md`.
 
 ### Collaboration Protocol
 
@@ -147,12 +152,12 @@ Toolchain: przed zadaniem wymagającym zasobu (modeling, concept-art) uruchom `p
 <!-- studia:start -->
 ## Studia (szablony produkcyjne)
 - `.claude/docs/templates/studio-map.md` — Studio Map — drzewo specyfikacji mapy, profile typów map, World Partition/Data Layers/HLOD/PCG, metryki greyboxu.
-Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyślaj fabuły ani lore; przed pracą na zasobie `python tools/toolchain.py require --agent world-builder --category <kategoria>` (kod 3 = GAP do producenta). Narzędzia tylko lokalne, bez subskrypcji i chmury; każdy asset z licencją w rejestrze licencji (`studio-grip.md`). Cel: UE 5.7.4 i 5.8.3.
+Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyślaj fabuły ani lore; przed pracą na zasobie `python tools/toolchain.py require --agent world-builder --category <kategoria>` (kod 3 = GAP do producenta). Narzędzia tylko lokalne, bez subskrypcji i chmury; każdy asset z licencją w rejestrze licencji (`studio-grip.md`). Cel: UE 5.7.4 i 5.8.4.
 <!-- studia:end -->
 
 <!-- dzielnica:start -->
 ## Generator dzielnicy
 - Spec: `.claude/docs/templates/dzielnica-kamienic-spec.md` - parametryczna specyfikacja kamienic A/B/C/D (wymiary, okna, mieszkania, bramy, podwórza, piwnice/strychy, patyna, paleta-propozycja, warianty 1990 / 1995-2000, wdrożenie UE: PCG, Nanite, ISM/HISM, World Partition, Data Layers), lista niespójności, sign-off i pytania otwarte.
 - Narzędzie: `python tools/district_gen.py --seed 1990 --out production/dzielnica_out` - 240 definicji budynków (bez ulic; działki z mapy właściciela przez `--plots`, format: `tools/district_plots_example.json` = dane przykładowe). Profile: `kanon` (domyślny) i `opis_2026_10_23` (do potwierdzenia). Testy: `python tools/test_district_gen.py`.
-Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyślaj lore; brak danych = python tools/ask.py. Cel: UE 5.7.4 i 5.8.3.
+Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyślaj lore; brak danych = python tools/ask.py. Cel: UE 5.7.4 i 5.8.4.
 <!-- dzielnica:end -->

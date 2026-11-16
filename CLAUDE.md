@@ -1,18 +1,20 @@
 # Claude Code Game Studios -- Game Studio Agent Architecture
 
-Indie game development managed through 39 coordinated Claude Code subagents.
-Each agent owns a specific domain, enforcing separation of concerns and quality.
+Indie game development managed through 40 coordinated Claude Code subagents
+(**CCGS_Unreal_v2**). Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Technology Stack
 
-- **Engine**: [CHOOSE: Godot 4 / Unity / Unreal Engine 5]
-- **Language**: [CHOOSE: GDScript / C# / C++ / Blueprint]
+- **Engine**: Unreal Engine 5, two fully supported lines: **UE 5.7.4** and **UE 5.8.4** (owner decision 2026-11-16). The project picks one with `engine.version` in `project.yaml` ("5.7" or "5.8"); details in `docs/engine-reference/unreal/VERSION.md` and `ENGINE-COMPATIBILITY.md`. Engine install paths are not stored in the repo (`UE_ROOT` / `project.local.yaml`).
+- **Language**: C++ + Blueprints (boundary: skill `ue-bp-cpp-boundary`)
 - **Version Control**: Git, local only (no remote, no push, no GitHub, no cloud - owner decision), trunk-based; tests run locally (`docs/standards/local-only-vcs.md`)
-- **Build System**: [SPECIFY after choosing engine]
-- **Asset Pipeline**: [SPECIFY after choosing engine]
+- **Build System**: UBT / Live Coding; packaging via `ue-build-package` / `ue-packaging` (RunUAT BuildCookRun)
+- **Asset Pipeline**: SourceArt / KEEP first (nie wymyślaj uassetów); Blender/FBX → Content; tekstury/audio wg standardów projektu
 
 > **Note**: This is the Unreal-only variant (CCGS_Unreal): Godot and Unity agents are in
-> _wylaczone_agenci/. See README_WARIANT.md.
+> `_wylaczone_agenci/` (Godot: `_wylaczone_agenci/agents_godot/`). See README_WARIANT.md and `README_UNREAL_EDITION.md`.
+> UE specialists: `unreal-specialist`, `ue-blueprint-specialist`, `ue-gas-specialist`,
+> `ue-replication-specialist`, `ue-umg-specialist`. Knowledge skills: `docs/UE_SKILLS_IMPORTED.md`.
 
 ## Project Structure
 
@@ -28,6 +30,24 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
      demand regardless of this import. -->
 @docs/engine-reference/unreal/VERSION.md
 
+
+## Bezpieczeństwo (twarde reguły)
+
+- Hook `.claude/hooks/guard-paths.py` blokuje polecenia kasujące (`rm -r/-f`, `del`, `Remove-Item`, `rd/rmdir`, `robocopy /MIR`, `Clear-RecycleBin`, `git clean`, `git branch -D`, `git checkout -- .`, `git restore .`, `git reset --hard`). Blokady → `production/session-state/security.log`.
+- Zamiast kasować: `/safe-delete` (przenosi do `_DO_USUNIECIA/`). Kosz i trwałe usunięcie wykonuje wyłącznie użytkownik.
+- Nie rozszerzaj `permissions.allow` o szerokie wzorce typu `Bash(git *)`; dozwolone jest tylko `git status/diff/log/show`. Nie edytuj `.claude/security/protected-paths.txt` (opcjonalna lista chronionych lokalizacji; domyślnie pusta) ani reguł `deny` bez polecenia użytkownika.
+
+## Standardy PRO
+
+Definicje „done”, budżety wydajności, CI, licencje zewnętrzne, kierowanie braków danych i onboarding: `docs/standards/` (skrót: `.claude/rules/pro-standards.md`). Audyt Unreal: `docs/UE_SKILLS_IMPORTED.md` + `README_UNREAL_EDITION.md`.
+
+## Narzędzia do zasobów
+
+Rejestr: `production/toolchain.json` (SPEC v1.2 §17; CLI `python tools/toolchain.py`, kody 0/1/2, **3 = niegotowe**). Reguła: `.claude/rules/toolchain-protocol.md` — agent bez statusu `ready` (program podpięty + logowanie potwierdzone przez producenta) **nie podejmuje pracy**, zapisuje lukę (`gap add`), pisze do producenta i nie obchodzi blokady. Płatny/darmowy program nie blokuje (tylko przypomnienie o płatności). Hasła i tokeny nigdy nie trafiają do repo. Producent: `/toolchain-setup`; podgląd: `/toolchain-check`. Opis: `docs/TOOLCHAIN.md`.
+
+## Język
+
+Rozmowa po polsku; kod, identyfikatory i komentarze techniczne po angielsku; nazwy plików ASCII (`.claude/rules/polish.md`).
 
 ## Technical Preferences
 
@@ -88,7 +108,7 @@ elsewhere in the repo, so they are restated here rather than lost:
 ## Team System (work journal, file locks, handoffs, supervision)
 
 Every agent has a workspace `production/team/<agent>/` (role, authority, reports-to, inbox/outbox, notes).
-**Start each session with `/day-start`, end with `/day-end`.** Lock files before editing
+**Start each session with `/day-start`, end with `/day-end`.** `/day-start` reads `production/memory/briefing/<agent>.md` (personal, team, project). Lock files before editing
 (`python tools/locks.py acquire <path> --owner <agent> --task <id>`), hand over with `/handoff`, get reviewed with
 `/peer-review`, log missing data with `/gap-fill`, see `/team-status` and `/lock-status`.
 Rules: `.claude/rules/team-protocol.md`. Spec: `docs/TEAM-SYSTEM-SPEC.md`. User doc: `docs/TEAM-SYSTEM.md`.
@@ -97,4 +117,6 @@ Small steps with a 2-attempt limit: `python tools/step.py begin|attempt|fail|ok 
 **Before any task:** `python tools/step.py status --strict`, `python tools/step.py validate`, `python tools/gate_precheck.py step --agent <you>`; any non-zero exit = stop, report what is missing, log a gap. `step.py ok` needs proof (`--files`, `--evidence` or `--verify "<cmd>"`). Handoffs are task cards (`docs/TASK-CARD.md`).
 **Questions, not guesses / Pytania zamiast zgadywania:** missing or unclear data = one specific question to the producer via `python tools/ask.py find|ask` (register `production/questions/<section>.md`; reuse an existing answer).
 **No invention / Zakaz wymyślania:** create only what the task card and existing design docs/assets define; never invent roles, mechanics, content or assets or bring them from outside the project - log a gap and escalate; refuse a card whose output is outside the project. / Twórz tylko to, co określa karta zadania i istniejące dokumenty/zasoby projektu; brak = luka i eskalacja, nigdy zmyślanie.
+C++ agents do not edit `design/narrative/`. `ai-programmer` does not edit audio paths without a grant from `audio-director` (`python tools/team.py boundary`). `technical-director` reads the effect on the whole project: `python tools/team.py boundary impacts`.
+Approved facts live in `PROJECT_TRUTH.md` (`python tools/team.py truth check`). WuGieL reports to the directorate, not to programmers. Fill a gap only with `--source`. UnrealClaude source is vendored for the editor bridge; its `.uplugin` says EngineVersion 5.7.0 and that is not the project pin. Bridge dependencies: `python tools/install_unrealclaude.py`. Seven Agent Skill packages load when the task matches (`docs/AGENT-SKILLS.md`); they do not add project facts.
 Writes under `production/{team,journal,handoffs,reviews,gaps,memory,locks}/` made through these tools need no separate approval prompt.

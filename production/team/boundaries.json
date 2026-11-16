@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "note": "Granice odpowiedzialności, osobno od owns. owns mówi, co agent prowadzi. Te reguły mówią, czego nie wolno ruszyć samemu i co wymaga uzgodnienia. Każda próba — także zatrzymana — trafia na tablicę production/impacts/_BOARD.md, którą czyta technical-director.",
+  "rules": [
+    {
+      "id": "cpp-no-story-docs",
+      "kind": "forbid",
+      "disciplines": ["cpp"],
+      "agents": [
+        "lead-programmer",
+        "gameplay-programmer",
+        "engine-programmer",
+        "network-programmer",
+        "tools-programmer",
+        "ui-programmer",
+        "unreal-specialist",
+        "ue-gas-specialist",
+        "ue-replication-specialist"
+      ],
+      "paths": ["design/narrative/"],
+      "counterparty": ["narrative-director"],
+      "notify": ["technical-director", "narrative-director"],
+      "affected": ["narrative", "code", "project"],
+      "reason": "Agent od C++ nie zmienia samodzielnie dokumentacji fabuły. Sens fabuły zostaje u narrative-director. Zmiana w kodzie, która rusza ten sens, idzie jako luka, nie jako edycja dokumentu.",
+      "project_effect": "Dokument fabuły pozostaje nietknięty, więc dialog, lore i systemy, które go czytają, nie zmieniają się tym zapisem. Kod C++ może mimo to zmienić zachowanie, którego fabuła nie opisuje — rozjazd widzi kierownik techniczny, a lukę uzupełnia narrative-director, nie agent C++."
+    },
+    {
+      "id": "npc-audio-agreement",
+      "kind": "agree",
+      "disciplines": ["npc"],
+      "agents": ["ai-programmer"],
+      "paths": ["design/audio/", "assets/audio/", "Content/Audio/", "Source/Audio/", "src/audio/"],
+      "counterparty": ["audio-director"],
+      "notify": ["technical-director", "audio-director"],
+      "affected": ["npc", "audio", "project"],
+      "reason": "Agent AI NPC nie ingeruje w system audio bez uzgodnienia z audio-director.",
+      "project_effect": "Logika NPC i bank audio są sprzężone: cue, bark albo bus zmienione z poziomu AI ruszają zachowanie postaci, miks i każdy system, który to zdarzenie odtwarza. Dopóki audio-director nie uzgodni, zapis stoi. Po uzgodnieniu oba obszary idą razem, a skutek dla całego projektu zostaje na tablicy kierownika technicznego."
+    }
+  ]
+}

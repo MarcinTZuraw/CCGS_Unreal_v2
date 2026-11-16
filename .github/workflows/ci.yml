@@ -17,11 +17,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  UE_VERSION: "5.7"   # "5.7" (5.7.4) lub "5.8" (5.8.3); zgodnie z project.yaml engine.version i docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+  UE_VERSION: "5.7"   # "5.7" (5.7.4) lub "5.8" (5.8.4); zgodnie z project.yaml engine.version i docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
 
 jobs:
   team-system:
-    name: Team system, toolchain and licence checks
+    name: Team system, toolchain, security hook and licence checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -43,12 +43,30 @@ jobs:
           python tools/test_ask.py
           python tools/test_agent_mech.py
           python tools/test_wgl.py
+          python tools/test_boundaries.py
+          python tools/test_memory_levels.py
+          python tools/test_governance.py
+          python tools/test_team_flow.py
+          python tools/test_unrealclaude.py
+          python tools/test_blender_mcp.py
+          python tools/test_configure_blender_52.py
+          python tools/test_agent_skills.py
+      - name: Security hook tests
+        run: |
+          python tests/security/test_guard_paths.py
+          python tests/security/test_third_party_check.py
       - name: Hierarchy validation
         run: python tools/team.py validate
       - name: Toolchain registry validation
         run: python tools/toolchain.py validate
       - name: Third-party inventory
         run: python tools/third_party_check.py
+      - name: Repo lint regression tests
+        run: |
+          pip install pyyaml
+          python tests/lint/test_repo_lint.py
+          python tests/lint/test_no_personal_refs.py
+          python tools/test_repo_integrity.py
 
   unreal-build:
     name: UE build + Automation tests (self-hosted)

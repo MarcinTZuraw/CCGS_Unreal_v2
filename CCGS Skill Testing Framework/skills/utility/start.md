@@ -110,43 +110,6 @@ point this skill runs.
 
 ---
 
-### Case 3: Existing Work on Unity — Path D2, stage and rigor already set
-
-**Fixture:**
-- `project.yaml` has `engine.name: Unity`, `modes.rigor: standard` and
-  `modes.automation: collaborative`
-- C# scripts exist under `Assets/Scripts/`; `design/gdd/` holds 3 system GDDs;
-  no `design/gdd/game-concept.md`, no `docs/architecture/`
-- The user picks `D) Existing work` and approves the `project.yaml` write
-
-**Input:** `/start`
-
-**Expected behavior:**
-1. Phase 1 resolves the code root as `Assets/` for Unity and finds source files
-   there (it does not scan `src/` and conclude there is no code)
-2. Phase 3 D shares what it found (source files, 3 design docs, engine Unity)
-3. Sub-case D2: recommends `/project-stage-detect` then `/adopt`, naming
-   `/project-stage-detect` as the immediate step; the tiered path waits for
-   Phase 4
-4. Phase 3c asks "May I write `project.stage: Systems Design` to
-   `project.yaml` (and the legacy mirror `production/stage.txt`)?", then writes `Systems Design` (GDDs, no architecture) to the
-   existing `project.yaml` (read first, then edited) and to `production/stage.txt`
-5. Phase 3d prints "Rigor is set to `standard`." and Phase 3e "Automation is set
-   to `collaborative`." — neither question is asked
-6. Phase 4 prints the D2 retrofit path at `standard`: `/project-stage-detect`,
-   `/adopt`, `/design-system retrofit`, `/architecture-decision retrofit`,
-   `/architecture-review`, `/gate-check`
-
-**Assertions:**
-- [ ] Source files are found under `Assets/`, not reported as absent
-- [ ] `/project-stage-detect` and `/adopt` are recommended for D2
-- [ ] Stage `Systems Design` is written to both `project.yaml` and `production/stage.txt`, after the "May I write" ask
-- [ ] The rigor and automation questions are skipped because both keys are set
-- [ ] The D2 retrofit path is printed in Phase 4, including the GDD, ADR and registry retrofit steps
-- [ ] Verdict is COMPLETE
-
----
-
 ### Case 4: Clone Still Wired to the Template Repo — remote note, never run
 
 **Fixture:**

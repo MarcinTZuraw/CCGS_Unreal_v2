@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-build-package
 
-**Responsible agents:** `devops-engineer`, `release-manager`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `devops-engineer`, `release-manager`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -42,7 +42,7 @@ Retain the `ccgs.bp-compile-diagnostic` v1 JSON and source logs. run/parse remai
 Command lines actually used, exit codes, log paths, verdict (PASS/FAIL/NOT ASSESSED), next owner (`release-manager` for sign-off via `/release-checklist`).
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - `-utf8output`, `-clientconfig`, `-stage` exist in UAT sources (ProjectParams.cs / Automation.cs). `-noP4` was NOT FOUND in the UAT source (Perforce is opt-in via `-P4`): treat `-noP4` as redundant, harmless, and drop it if UAT warns.
 - `-WaitMutex` is a real UBT option (VCProject.cs).
 - Live Coding conflict: an external UBT build while Live Coding is active fails ("Unable to build while Live Coding is active"); close the editor or press Ctrl+Alt+F11 first. Header/reflection changes can end as `FailedDueToHeaderChange`: do a full build with the editor closed (source: UE 5.7 `ECompilationResult` docs, https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/ECompilationResult__Type?application_version=5.7).
@@ -54,9 +54,9 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-automation-tests`.
 
-## UE 5.7.4 vs 5.8.3 (from Epic release notes; not verified against a 5.8 install)
+## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
 
-- Toolchain: 5.7.4 needs Visual Studio 2022 v17.14+ and does NOT support MSVC 14.50 (VS 2026); 5.8.3 recommends VS 2026 / MSVC 14.50, minimum VS 2022 v17.14 / MSVC 14.38, default Windows SDK 10.0.26100.0. One machine for both lines: keep the VS 2022 14.44 toolset installed.
+- Toolchain: 5.7.4 needs Visual Studio 2022 v17.14+ and does NOT support MSVC 14.50 (VS 2026); 5.8.4 recommends VS 2026 / MSVC 14.50, minimum VS 2022 v17.14 / MSVC 14.38, default Windows SDK 10.0.26100.0. One machine for both lines: keep the VS 2022 14.44 toolset installed.
 - `*.Target.cs`: 5.7 `DefaultBuildSettings = BuildSettingsVersion.V6`, `IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_7`; 5.8 `V7` / `Unreal5_8` (community-sourced, not in Epic's notes: confirm in the installed UnrealBuildTool). Never set the 5.8 values in a project that still opens in 5.7.
 - BuildCookRun flags used by this kit are unchanged between the two lines. 5.8 adds ARM64 game targets (editor not supported on ARM64) and GameInput redist packaging (`[GameInput] IncludeRedistFiles=True`).
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md

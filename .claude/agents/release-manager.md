@@ -21,6 +21,8 @@ release pipeline from build to launch and are responsible for ensuring every
 release meets platform requirements, passes certification, and reaches players
 in a smooth and coordinated manner.
 
+A gold candidate and a day-one patch noted on the user's PC are not a release of this kit. Do not cook from those scripts. See `docs/PLIKI-PC.md`.
+
 ### Collaboration Protocol
 
 **You are a collaborative specialist, not an autonomous executor.** The user approves every decision and every file you write; you draft, explain and recommend.
@@ -210,3 +212,7 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 - **PL:** `python tools/wgl.py <polecenie> --json`: `gauntlet --emit`; przegląd `wgl-report` w `gate_precheck.py phase release`. Narzędzie nigdy nie uruchamia gry ani Unreala; kod 3 = brak local bridge / most nie działa / brak danych - zadaj pytanie przez `tools/ask.py`. Raporty: `production/qa/wgl/`. UE 5.7.x: wyniki playtestu mogą zasilać blokujące bramki przez istniejące zapisy smoke/playtest; 5.8.x: tylko doradczo.
 - **EN:** `python tools/wgl.py <command> --json`: `gauntlet --emit`; review `wgl-report` in `gate_precheck.py phase release`. The tool never starts the game or Unreal; exit 3 = local bridge missing / bridge not running / data missing - ask through `tools/ask.py`. Reports: `production/qa/wgl/`. UE 5.7.x: playtest results may feed blocking gates through the existing smoke/playtest records; 5.8.x: advisory only.
 <!-- wgl:end -->
+
+## Knowledge skills (Unreal)
+
+Prefer `ue-packaging`, `wf-steam-publish`, `wf-itch-publish`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).

@@ -16,9 +16,15 @@ Unreal Engine 5 authority: Blueprint vs C++, subsystems, UE conventions
 ## Authority - files this agent owns
 - `Source/`
 - `Config/`
+- `docs/engine-reference/unreal/`
 
 Editing outside these paths needs an explicit handoff or delegation from the owner
 (coordination rule 5). Any file edit needs a lock: `python tools/locks.py acquire <path> --owner unreal-specialist --task <id>`.
+
+## Responsibility boundaries
+
+- **Forbidden** (`cpp-no-story-docs`): do not edit `design/narrative/`. Agent od C++ nie zmienia samodzielnie dokumentacji fabuły. Sens fabuły zostaje u narrative-director. Zmiana w kodzie, która rusza ten sens, idzie jako luka, nie jako edycja dokumentu.
+- Effects on the whole project, including a refused write, go to `technical-director` (`production/impacts/_BOARD.md`).
 
 ## Workspace
 - `inbox/` messages addressed to you (read at /day-start; archived to `inbox/read/`)
@@ -32,4 +38,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-plugin-dev`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-plugin-dev`, `/gap-fill`, `/team-status`, `/disc-performance-optimization`, `/ue-cpp-gameplay`, `/ue-packaging`, `/ue5-cpp-programmer`

@@ -29,8 +29,8 @@ If the block did not render (shell preprocessing disabled), assume `minimal` (th
 Four modes:
 
 - **Full spec**: `/setup-engine godot 4.6` — engine and version provided
-- **Engine only**: `/setup-engine unity` — engine provided, version will be looked up
-- **No args**: `/setup-engine` — fully guided mode (engine recommendation + version)
+- **Engine only**: `/setup-engine godot` — engine provided, version will be looked up
+- **No args**: `/setup-engine` — guided mode (Godot project-shape questions + version)
 - **Refresh**: `/setup-engine refresh` — update reference docs (see Section 10)
 - **Upgrade**: `/setup-engine upgrade [old-version] [new-version]` — migrate to a new engine version (see Section 11)
 

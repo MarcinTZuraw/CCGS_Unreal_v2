@@ -15,6 +15,8 @@ Anti-cheat, exploit prevention, save and network security
 
 ## Authority - files this agent owns
 - `docs/security/`
+- `docs/THIRD_PARTY_INVENTORY.md`
+- `tools/third_party_check.py`
 
 Editing outside these paths needs an explicit handoff or delegation from the owner
 (coordination rule 5). Any file edit needs a lock: `python tools/locks.py acquire <path> --owner security-engineer --task <id>`.
@@ -31,4 +33,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-replication-audit`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-replication-audit`, `/peer-review`, `/gap-fill`, `/team-status`

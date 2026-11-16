@@ -3,15 +3,15 @@
   <p align="center">
     Turn a single Claude Code session into a full game development studio.
     <br />
-    39 agents. 98 skills. One coordinated AI team.
+    40 agents. 143 skills (109 slash commands + 34 knowledge skills). One coordinated AI team.
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-39-blueviolet" alt="39 Agents"></a>
-  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-98-green" alt="98 Skills"></a>
-  <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-14-orange" alt="14 Hooks"></a>
+  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-40-blueviolet" alt="40 Agents"></a>
+  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-143-green" alt="143 Skills"></a>
+  <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-16-orange" alt="16 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-13-red" alt="13 Rules"></a>
   <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
 </p>
@@ -22,7 +22,7 @@
 
 Building a game solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There's no QA pass, no design review, no one asking "does this actually fit the game's vision?"
 
-**Claude Code Game Studios** solves this by giving your AI session the structure of a real studio. Instead of one general-purpose assistant, you get 39 specialized agents organized into a studio hierarchy — directors who guard the vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
+**Claude Code Game Studios** solves this by giving your AI session the structure of a real studio. Instead of one general-purpose assistant, you get 40 specialized agents organized into a studio hierarchy — directors who guard the vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
 
 The result: you still make every decision, but now you have a team that asks the right questions, catches mistakes early, and keeps your project organized from first brainstorm to launch.
 
@@ -52,8 +52,8 @@ The result: you still make every decision, but now you have a team that asks the
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| **Agents** | 39 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 98 | Slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) |
+| **Agents** | 40 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
+| **Skills** | 143 | 109 slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) plus 34 knowledge skills |
 | **Hooks** | 14 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit trail, and gap detection |
 | **Rules** | 13 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
 | **Templates** | 39 | Document templates for GDDs, UX specs, ADRs, sprint plans, HUD design, accessibility, and more |
@@ -97,7 +97,7 @@ The template includes agent sets for all three major engines. Use the set that m
 
 ## Slash Commands
 
-Type `/` in Claude Code to access all 98 skills:
+Type `/` in Claude Code to access the 109 slash commands (the 34 knowledge skills load automatically):
 
 **Onboarding & Navigation**
 `/start` `/help` `/project-stage-detect` `/setup-engine` `/adopt` `/settings`
@@ -181,6 +181,7 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 1. **Clone or use as template**:
    ```bash
    git clone <set before sale: repository URL> my-game
+   git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
    cd my-game
    ```
 
@@ -259,9 +260,9 @@ versions, and which files are safe to overwrite vs. which need a manual merge.
 CLAUDE.md                           # Master configuration
 .claude/
   settings.json                     # Hooks, permissions, safety rules
-  agents/                           # 39 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 98 slash commands (subdirectory per skill)
-  hooks/                            # 16 scripts (bash) — 14 event hooks, yaml-helper.sh,
+  agents/                           # 40 agent definitions (markdown + YAML frontmatter)
+  skills/                           # 143 skills (109 slash commands + 34 knowledge skills; subdirectory per skill)
+  hooks/                            # 18 scripts (bash) + guard-paths.py — 16 event hooks, yaml-helper.sh,
                                     #   and one opt-in diagnostic you wire yourself
   rules/                            # 13 path-scoped coding standards
   statusline.sh                     # Status line script (context%, model, stage, epic breadcrumb)
@@ -285,7 +286,7 @@ CCGS Skill Testing Framework/       # QA for the skills and agents themselves �
 
 CCGS is a template you are meant to edit. `CCGS Skill Testing Framework/` is how
 you check that an edited or newly written skill still holds up — a catalog of all
-74 skills and 39 agents (the 24 team/Unreal skills added in v2 have no spec/catalog entry yet), per-category quality rubrics, behavioral specs, and
+143 skills and 40 agents (all catalogued with a spec since the 2026-11-16 merge), per-category quality rubrics, behavioral specs, and
 templates for writing specs of your own.
 
 ```
@@ -421,7 +422,9 @@ Support and funding: <set before sale>.
 - **Team system**: per-agent workspaces `production/team/<agent>/`, daily journal `production/journal/`, file locks `production/locks/` (`tools/locks.py`), handoffs, peer reviews, gap log, previous-day memory.
   Skills `/day-start`, `/day-end`, `/handoff`, `/peer-review`, `/gap-fill`, `/lock-status`, `/team-status`. Docs: `docs/TEAM-SYSTEM.md` (PL), `docs/TEAM-SYSTEM-SPEC.md` (EN). Add it to any project: `python tools/team-init.py --target <dir> --patch-agents`.
   v1.3.0 draft: checkpoints with a 2-attempt limit and STOP (`tools/step.py`) and scripted gate evidence (`tools/gate_precheck.py`), both with `--json`; see spec section 21.
-- **17 Unreal Engine 5.7 skills** (`/ue-cpp-conventions`, `/ue-gas-setup`, `/ue-automation-tests`, `/ue-build-package`, ...) mapped to agents in `docs/UNREAL-SKILLS.md`. Sources and licences: `THIRD_PARTY_NOTICES.md`.
+- **18 Unreal procedure skills for both engine lines, UE 5.7.4 and UE 5.8.4** (`/ue-cpp-conventions`, `/ue-gas-setup`, `/ue-automation-tests`, `/ue-build-package`, ...) mapped to agents in `docs/UNREAL-SKILLS.md`. Sources and licences: `THIRD_PARTY_NOTICES.md`. The project picks its line in `project.yaml` (`engine.version` "5.7" or "5.8"); differences: `docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md`.
+- **Merged from the nested line (2026-11-16):** knowledge skills (`ue-*`, `disc-*`, `genre-*`, `wf-*`; map in `docs/UE_SKILLS_IMPORTED.md`), seven Agent Skill packages (`docs/AGENT-SKILLS.md`), responsibility boundaries and the impact board (`python tools/team.py boundary`), three memory levels (`python tools/team.py briefing <agent>`), departments, the WuGieL test team and the approved project state `PROJECT_TRUTH.md` (`python tools/team.py truth check`), and the lock queue, board, pre-merge and rollback (`python tools/locks.py board`). Spec sections 5.7 and 25-28.
+- **Per-engine plugin lists**: `project.yaml` `engine_plugins` (`ue_5_7_4`, `ue_5_8_4`) and the same block in `production/toolchain.json`. Empty until the owner decides; nothing is pre-filled.
 
 ## License
 

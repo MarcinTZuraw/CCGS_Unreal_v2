@@ -31,4 +31,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-enhanced-input`, `/ue-umg-commonui`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-enhanced-input`, `/ue-umg-commonui`, `/peer-review`, `/gap-fill`, `/team-status`

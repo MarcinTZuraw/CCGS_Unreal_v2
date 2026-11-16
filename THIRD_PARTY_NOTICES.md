@@ -10,8 +10,8 @@ Base framework: Claude Code Game Studios by Donchitos (see `LICENSE`).
 
 | Source | Licence (GitHub API, 2026-10-18) | Use in this repo |
 |---|---|---|
-| EpicGames/unreal-engine-skills-for-claude-code-plugin (https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | MIT | Surveyed only. Recommended as an optional install, NOT bundled: it drives the editor over Unreal MCP, which the vendor documents for UE 5.8 (this project is pinned to 5.7). |
-| quodsoler/unreal-engine-skills (https://github.com/quodsoler/unreal-engine-skills) | MIT | Topic coverage survey (31 UE C++ skills, targets UE 5.8). Not copied; our skills target 5.7 and the CCGS format. |
+| EpicGames/unreal-engine-skills-for-claude-code-plugin (https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | MIT | Surveyed only. Recommended as an optional install, NOT bundled: it drives the editor over Unreal MCP, which the vendor documents for UE 5.8 (this project supports UE 5.7.4 and UE 5.8.4). |
+| quodsoler/unreal-engine-skills (https://github.com/quodsoler/unreal-engine-skills) | MIT | Topic coverage survey (31 UE C++ skills, targets UE 5.8). Not copied; our skills target UE 5.7.4 and UE 5.8.4 and the CCGS format. |
 | JetBrains/rider-skills (https://github.com/JetBrains/rider-skills), `ue-test-authoring` | Apache-2.0 | Topic survey for UE test types (Automation, CQTest, Functional, Gauntlet). Not copied. |
 | tumourlove/monolith (https://github.com/tumourlove/monolith) | MIT | Surveyed (UE 5.7/5.8 MCP plugin). Not used. |
 | Sophriel/Claude-Code-Skill-for-Unreal-Engine, ibrews/ue5-mcp, DSTN2000/claude-unreal-engine-skill | No licence detected | **Not reused** (no licence = all rights reserved). |

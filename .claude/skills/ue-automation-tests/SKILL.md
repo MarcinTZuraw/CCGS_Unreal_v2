@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-automation-tests
 
-**Responsible agents:** `qa-lead`, `qa-tester`, `devops-engineer`, `lead-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `qa-lead`, `qa-tester`, `devops-engineer`, `lead-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -40,7 +40,7 @@ model: sonnet
 Test list (name, criterion, type, result or NOT ASSESSED), evidence paths, verdict.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - `CQTest` plugin exists in the install (`Plugins/Tests/CQTest`).
 
 ## Approval

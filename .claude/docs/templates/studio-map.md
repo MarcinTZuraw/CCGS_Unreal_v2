@@ -9,7 +9,7 @@
 > - Puste pole = PYTANIE do autora: `python tools/ask.py find "<słowa>"`; brak odpowiedzi → `python tools/ask.py ask --section <sekcja> --question "..." --by <agent> --why "..."` i pole zostaje puste do odpowiedzi. Zakaz wymyślania fabuły, lore, postaci i danych spoza projektu.
 > - Każde wypełnione pole ma potwierdzenie: `[potwierdzone: <autor|agent> RRRR-MM-DD, Q-<ID>]`. Wartość bez potwierdzenia liczy się jako pusta.
 > - Przed pracą na zasobie: `python tools/toolchain.py require --agent <agent> --category <kategoria>`; kod 3 = nie zaczynaj, zapisz GAP (`python tools/team.py gap add`) i zgłoś producentowi.
-> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.3**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
+> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.4**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
 
 ## 1. Drzewo specyfikacji mapy
 
@@ -81,13 +81,13 @@ Mapa
 
 *Skale orientacyjne — wartości dla projektu potwierdza game-designer/level-designer.*
 
-## 4. Wdrożenie w Unreal Engine (5.7.4 / 5.8.3)
+## 4. Wdrożenie w Unreal Engine (5.7.4 / 5.8.4)
 - **World Partition**: — *(włączony? rozmiar komórki, zasięg ładowania; dla map < ~1 km często zbędny)* [potwierdzone: ]
 - **Data Layers**: — *(np. Gameplay, Dekor, Pora_dnia, Etap_fabuły; runtime vs editor)* [potwierdzone: ]
 - **HLOD**: — *(warstwy HLOD, metoda: Instancing/Merged/Simplified; build lokalnie)* [potwierdzone: ]
 - **PCG**: — *(grafy: rozrzut skał, roślin, rekwizytów; seed zapisany; reguły wykluczeń przy ścieżkach i strefach 2.3)* [potwierdzone: ]
 - **One File Per Actor**: — *(wymagane przy WP; pracuj z lokalnym Git + LFS)* [potwierdzone: ]
-- **Uwagi wersji 5.7.4 vs 5.8.3**: — [potwierdzone: ]
+- **Uwagi wersji 5.7.4 vs 5.8.4**: — [potwierdzone: ]
 
 ### 4.1 Metryki greyboxu (1 uu = 1 cm)
 | Element | Wartość domyślna (do potwierdzenia) | Potwierdzone |
@@ -116,19 +116,19 @@ Mapa
 - [ ] Greybox zgodny z 4.1, przejście trasy głównej zmierzone
 - [ ] Spawny A/B przetestowane pod kątem równowagi (czas dojścia do strefy neutralnej)
 - [ ] WP/Data Layers/HLOD zbudowane lokalnie bez błędów
-- [ ] Sprawdzone w UE 5.7.4 i 5.8.3
+- [ ] Sprawdzone w UE 5.7.4 i 5.8.4
 - [ ] Recenzja: level-designer, game-designer, technical-director (wydajność)
 
 ## 7. Przepis: mapa terenowa
 
-*Cel: UE 5.7.4 i 5.8.3. Każdy krok kończy się wpisem `[potwierdzone: ]`; wartości liczbowe potwierdza level-designer/technical-director, nie zgaduj.*
+*Cel: UE 5.7.4 i 5.8.4. Każdy krok kończy się wpisem `[potwierdzone: ]`; wartości liczbowe potwierdza level-designer/technical-director, nie zgaduj.*
 
 **Wykluczone (płatne/chmurowe, nie rekomendujemy):** World Machine, Houdini, Adobe Firefly, Polycam, Substance.
 
 1. **Heightmapa** — min. 4K (np. 4033 × 4033), 16-bit `.raw` lub `.png`. Źródło: UE Landscape (sculpt), Gaea w edycji darmowej (licencja do sprawdzenia przed użyciem komercyjnym) lub Blender (displace/sculpt + eksport 16-bit). Skala Z wyliczona z zakresu wysokości. — [potwierdzone: ]
 2. **Automatyczny Landscape Material** — warstwy mieszane wg nachylenia i wysokości (skała na stokach, trawa na płaskim, śnieg/żwir wg wysokości); PBR: albedo, normal, roughness (ORM). Tekstury: Material Maker, Krita, lokalny ComfyUI + Flux (tylko 127.0.0.1). — [potwierdzone: ]
 3. **Roślinność PCG** — rozrzut wg nachylenia i wysokości, reguły gęstości per biom, wykluczenia na ścieżkach gracza (spline/maska trasy_główna i trasa_alternatywna), zapisany seed. — [potwierdzone: ]
-4. **Nanite** — dla skał i roślin; LOD-y obsługuje Nanite. Uwaga: Nanite foliage i World Position Offset (wiatr) mają koszt i ograniczenia zależne od wersji — sprawdź w 5.7.4 i 5.8.3, mierz koszt WPO, ustaw dystans wyłączenia WPO. — [potwierdzone: ]
+4. **Nanite** — dla skał i roślin; LOD-y obsługuje Nanite. Uwaga: Nanite foliage i World Position Offset (wiatr) mają koszt i ograniczenia zależne od wersji — sprawdź w 5.7.4 i 5.8.4, mierz koszt WPO, ustaw dystans wyłączenia WPO. — [potwierdzone: ]
 5. **Światło** — Lumen GI, Sky Atmosphere, Volumetric Clouds, cykl dnia (kierunkowe światło + Sky Light real-time capture). — [potwierdzone: ]
 6. **Nawigacja** — NavMesh na całym obszarze grywalnym, dynamiczne przebudowy wokół obiektów niszczalnych (Runtime Generation: Dynamic Modifiers Only lub Dynamic — decyzja wydajnościowa), Nav Modifier Volumes dla stref zakazanych (głęboka woda), testy AI w trudnym terenie (strome stoki, gęsta roślinność). — [potwierdzone: ]
 7. **Spawny** — reguły spawnu wrogów i lootu powiązane z poziomem trudności strefy (`studio-map.md` 2.3); zakaz spawnu w geometrii (EQS + line/shape trace + test NavMesh); unikalne surowce per biom — lista tylko z GDD. — [potwierdzone: ]
@@ -175,7 +175,7 @@ Mapa
 - [ ] Wnętrza/cubemapy bez błędów paralaksy
 - [ ] Mass Entity i Chaos Cloth w budżecie CPU
 - [ ] Audio Volumes pokrywają ulice i podwórka
-- [ ] Nanite/ISM/HISM zweryfikowane w UE 5.7.4 i 5.8.3; recenzja: level-designer, technical-artist, technical-director
+- [ ] Nanite/ISM/HISM zweryfikowane w UE 5.7.4 i 5.8.4; recenzja: level-designer, technical-artist, technical-director
 - [ ] Brak treści fabularnych i lokacji kanonicznych wprowadzonych przez agenta
 
 ## Otwarte pytania

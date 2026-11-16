@@ -5,6 +5,7 @@
 `/gap-fill` - Find missing data at every hierarchy level (project, department, agent workspace, tasks) and log, assign and track each gap with an owner — never invent the missing facts. It takes `[scope: project | department:<lead> | agent:<name>]`. Model tier: `sonnet`. May write files: writes go through `tools/team.py` (exempt records) or follow "May I write this to [path]?".
 
 Steps: Scan by level; Log each gap; Fill what is fillable from sources; Close; Report.
+Closing: `gap set <id> filled --source user|<existing-path>` or `wontfill` with a reason. A proposal (`gap propose`) does not close the gap.
 
 Verdict vocabulary: COMPLETE / BLOCKED.
 

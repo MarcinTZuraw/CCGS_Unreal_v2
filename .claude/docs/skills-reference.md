@@ -150,7 +150,7 @@ Coordinate multiple agents on a single feature area:
 | `/lock-status` | Show/clean file locks (`production/locks/`) |
 | `/team-status` | Team dashboard: journal, locks, handoffs, reviews, gaps, inboxes |
 
-## Unreal Engine (5.7.4 / 5.8.3)
+## Unreal Engine (5.7.4 / 5.8.4)
 
 | Command | Purpose |
 |---------|---------|

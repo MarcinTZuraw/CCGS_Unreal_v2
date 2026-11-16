@@ -9,7 +9,7 @@
 > - Puste pole = PYTANIE do autora: `python tools/ask.py find "<słowa>"`; brak odpowiedzi → `python tools/ask.py ask --section <sekcja> --question "..." --by <agent> --why "..."` i pole zostaje puste do odpowiedzi. Zakaz wymyślania fabuły, lore, postaci i danych spoza projektu.
 > - Każde wypełnione pole ma potwierdzenie: `[potwierdzone: <autor|agent> RRRR-MM-DD, Q-<ID>]`. Wartość bez potwierdzenia liczy się jako pusta.
 > - Przed pracą na zasobie: `python tools/toolchain.py require --agent <agent> --category <kategoria>`; kod 3 = nie zaczynaj, zapisz GAP (`python tools/team.py gap add`) i zgłoś producentowi.
-> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.3**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
+> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.4**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
 
 **Zasada narzędzi:** tylko programy bez subskrypcji i bez chmury. Wykluczone: World Creator, World Machine (płatne), SpeedTree (zastąpione PCG/Foliage), Substance (zastąpione Material Maker + Krita), Miro (chmura).
 
@@ -43,7 +43,7 @@
 - **Zakres wysokości (min–max m)**: — [potwierdzone: ]
 - **Rozdzielczość Landscape / komponenty**: — [potwierdzone: ]
 - **Biomy i ich udział %**: — [potwierdzone: ]
-- **Uwagi wersji 5.7.4 vs 5.8.3**: — [potwierdzone: ]
+- **Uwagi wersji 5.7.4 vs 5.8.4**: — [potwierdzone: ]
 
 ## 4. Greybox — assety skali i limity nachylenia
 | Asset skali | Wymiar (do potwierdzenia) | Cel |
@@ -77,7 +77,7 @@ python tools/toolchain.py validate
 - [ ] Teren przechodzi testy nachylenia z sekcji 4 (debug slope)
 - [ ] PCG deterministyczny (zapisany seed), wykluczenia ścieżek i stref działają
 - [ ] Wydajność w budżecie technical-director
-- [ ] Sprawdzone w UE 5.7.4 i 5.8.3
+- [ ] Sprawdzone w UE 5.7.4 i 5.8.4
 - [ ] Recenzja: level-designer, technical-artist, art-director
 
 ## Otwarte pytania

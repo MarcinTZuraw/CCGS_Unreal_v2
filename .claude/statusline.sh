@@ -123,10 +123,8 @@ if [ -z "$stage" ]; then
   fi
 
   # Count source files (language-agnostic) under the engine's code root --
-  # src/, Assets/ or Source/ (directory-structure.md). Counting src/ alone left
-  # every Unity and Unreal project at 0, so this ladder never reached
-  # Production. Capped at the threshold below: the status line runs on every
-  # turn, and Unity's Assets/ can hold thousands of files, so find stops at 10.
+  # src/ (directory-structure.md). Capped at the threshold below: the status line
+  # runs on every turn, so find stops at 10.
   code_root=""
   if [ "$helper" = true ] && command -v resolve_code_root >/dev/null 2>&1; then
     code_root=$(cd "$cwd" 2>/dev/null && resolve_code_root 2>/dev/null | cut -f1)

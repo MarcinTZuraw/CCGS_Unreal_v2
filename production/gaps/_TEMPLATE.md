@@ -17,4 +17,4 @@ created: {{created}}
 {{need}}
 
 ## Resolution
-(Filled by the owner: where the data now lives. Then: `python tools/team.py gap set <id> filled`. Never fill a gap by inventing facts.)
+(Filled by the owner: where the data now lives. Then: `python tools/team.py gap set <id> filled --source user` or `--source <existing-path>`. A proposal is not a source. Never fill a gap by inventing facts.)

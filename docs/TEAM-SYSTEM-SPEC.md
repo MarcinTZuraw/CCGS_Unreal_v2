@@ -1,4 +1,4 @@
-# TEAM-SYSTEM-SPEC (v1.2.1; sections 21-22 = v1.3.0 DRAFT) - engine-neutral team/agent management system
+# TEAM-SYSTEM-SPEC (v1.2.1; sections 21-24 = v1.3.0 DRAFT; sections 5.7 and 25-28 merged from the nested line 2026-11-16) - engine-neutral team/agent management system
 
 > **Owner decision - local only:** no GitHub, no cloud, no remote. Use local Git only (`git init`, `git add`, `git commit`, branches, tags); never `git remote add`, `git push`, `gh`, pull requests, the GitHub API or GitHub Actions. Run tests locally: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
 
@@ -13,6 +13,7 @@ production/
   team/
     hierarchy.json                  # section 3 (source of truth for the org chart)
     protected-paths.txt             # OPTIONAL (v1.2.1): project additions/relaxations of the default protected paths (section 5.6)
+    boundaries.json                 # section 25 (responsibility boundaries; optional, absent = no extra rule)
     _HIERARCHY.md                   # generated tree view
     <agent-name>/                   # one per file in .claude/agents/<agent-name>.md  (section 4)
       README.md  notes.md  inbox/  outbox/
@@ -28,22 +29,26 @@ production/
   memory/
     previous-day.md                 # auto-generated summary of the previous journal day (section 7)
   toolchain.json                    # programs hooked to asset creation (section 17, v1.2)
+  impacts/        # IM-*.json + _BOARD.md, generated (section 25); README.md is the kit file
+  agreements/     # AG-*.json, generated (section 25); README.md is the kit file
 tools/
   locks.py        # lock registry CLI + PreToolUse guard (Python >= 3.8, stdlib only)
-  team.py         # journal / memory / messages / handoff / review / gap / status helper
+  boundaries.py   # responsibility decisions, agreements, impact board (section 25)
+  team.py         # journal / memory / messages / handoff / review / gap / status / boundary helper
   team-init.py    # idempotent bootstrap for any project (section 14)
   test_locks.py   # unit tests, run only in a temp sandbox
+  test_boundaries.py  # section 25 tests, temp sandbox only
   toolchain.py    # program hook-up registry CLI (section 17, v1.2)
   test_toolchain.py  # its tests
 .claude/skills/{day-start,day-end,handoff,peer-review,gap-fill,lock-status,team-status,toolchain-setup,toolchain-check}/SKILL.md
-.claude/rules/{team-protocol,toolchain-protocol}.md
+.claude/rules/{team-protocol,toolchain-protocol,responsibility-boundaries}.md
 .claude/hooks/{lock-guard.sh,team-start.sh}
 docs/TEAM-SYSTEM.md (Polish user doc)   docs/TEAM-SYSTEM-SPEC.md (this file)
 ```
 
 Agent names are the file stems in `.claude/agents/`. Folders under `production/` created on demand contain a `.gitkeep`.
-Git: `production/locks/*.lock`, `production/locks/*.tmp` and `production/memory/previous-day.md` are ignored (runtime state);
-everything else is versioned.
+Git: `production/locks/*.lock`, `production/locks/*.tmp`, `production/locks/changes/`, `production/memory/previous-day.md` and `production/memory/briefing/` are ignored (runtime state).
+Note files under `production/memory/notes/` are versioned. Everything else in this tree is versioned.
 
 ## 2. Roles and identity
 An agent identity is a string equal to an agent name. The main session without a named role acts as `producer`
@@ -57,6 +62,7 @@ The environment variable `CCGS_AGENT` (or the hook payload field `agent_type`) i
   "agents": { "<name>": {
       "tier": 1|2|3,                       // 1 director, 2 department lead, 3 specialist
       "reports_to": ["<name>|user"],       // EXACTLY one entry (v1.1; v1 allowed a list)
+      "discipline": "cpp|npc",                 // optional (section 25): which responsibility rules name this agent
       "consults": ["<name>", ...],         // optional (v1.1): lateral consultation partners, not reporting lines
       "engine": "unreal|godot|...",        // optional (v1.1): engine-specific agent; no workspace is created in a project without that engine
       "reviewer": "<name>|user",           // hierarchy sign-off (default reports_to[0]); never the agent itself
@@ -94,15 +100,18 @@ Content (JSON, UTF-8):
 
 ### 5.2 Semantics
 - **Acquire** is atomic (`O_CREAT|O_EXCL`). Same owner re-acquiring renews `expires` (keeps `started`). A live lock of another owner => conflict (exit 1).
+  Before the lock file is created, section 25 is applied: a forbidden path or a path that still needs agreement exits 1 and writes no lock. A missing `boundaries.json` changes nothing. An unreadable `boundaries.json` exits 2 (fail closed on the explicit command).
   Expired lock => atomic takeover under a guard file `<name>.takeover` (re-read inside the guard, then rename to tombstone, then create). A corrupt/half-written lock younger than 10 s counts as a live conflict (v1.1 grace); older corrupt locks are taken over. Guard/temp files `*.takeover`, `*.lck`, `*.tmp`, `*.dead-*` and `.guard-heartbeat` are runtime state and are gitignored. Multiple paths are all-or-nothing.
-- **Overlap:** a directory lock conflicts with any lock below it and vice versa; after creating, an acquirer yields to an older overlapping foreign lock.
+- **Overlap:** a directory lock conflicts with any lock below it and vice versa; after creating, an acquirer yields to an older overlapping foreign lock. Acquires take `production/locks/.overlap.lck` for that check, so a directory lock and a file under it are not both left behind.
 - **TTL:** default 120 min, maximum 1440 min. Expired locks are ignored everywhere and removed by `gc`.
-- **Release** only by the owner (`--force` for a lead on dead/expired locks). Releasing a free path is a no-op success.
+- **Release** only by the owner (`--force` for a lead on dead/expired locks). Releasing a free path is a no-op success. An empty queue deletes the lock. A non-empty queue passes it to the first waiter (section 5.7). `gc` of an expired lock does not pass the queue.
 - Paths outside the project root and the root itself are rejected (exit 2).
 
 ### 5.3 CLI `tools/locks.py` (global option `--root DIR`; default: `CCGS_ROOT`/`CLAUDE_PROJECT_DIR`/walk up to a dir with `.claude` or `project.yaml`)
-`acquire <path>... --owner A --task T [--ttl MIN] [--purpose TEXT]` | `release <path>...|--all --owner A [--force]` | `status [<path>] [--owner A]` |
+`acquire <path>... --owner A --task T [--ttl MIN] [--purpose TEXT] [--state editing|locked]` | `release <path>...|--all --owner A [--force]` | `status [<path>] [--owner A]` |
 `list [--all] [--json]` | `gc [--dry-run] [--quiet]` | `guard` (hook mode) | `guard-bash` (hook mode, v1.1) | `protected [<path>]` (v1.2.1: print the protected-paths list; with a path exit 1 when protected). Exit: 0 ok, 1 conflict/locked by other, 2 usage or I/O error.
+`board [<path>...]` | `pre-merge <path>... --owner A` | `changes [--status S] [--json]` | `rollback <CH-id> --owner A [--force]` (section 5.7). Exit 1 also covers a pre-merge block and a refused rollback.
+A conflict still prints `LOCKED` on stderr. Queue, board, pre-merge and rollback are section 5.7.
 Owner defaults to `CCGS_AGENT`, else `session`.
 
 ### 5.4 Enforcement hook `guard`
@@ -113,6 +122,7 @@ Owner defaults to `CCGS_AGENT`, else `session`.
 - No lock: allow silently (v1.1; v1 emitted an advisory). Mode `warn`: allow with advisory. Mode `require` + caller known: block.
 - Every run writes `production/locks/.guard-heartbeat` (UTC time) so `team.py status` can show whether the hook runs at all (v1.1).
 - Env `CCGS_LOCK_MODE` = `block` (default) | `warn` | `require` | `off`. (v1.3.0 draft) Fail-closed: an unreadable payload, a missing project root or any internal error => exit 2 with the reason on stderr; see 21.7.
+- When the caller is known, the same hook also enforces section 25 (exit 2, no write) even if `CCGS_LOCK_MODE=off`. `CCGS_BOUNDARY_MODE=off` skips only that check. An unknown caller is not blocked by the boundary (same limit as locks). A missing `boundaries.json` is not a boundary. An unreadable one fail-opens inside the hook and fail-closes on `acquire`.
 `agent_type` is present in hook input only inside subagents or with `claude --agent` (Claude Code hooks docs); otherwise the caller is identified by env `CCGS_AGENT` (v1.1 clarification).
 `guard-bash` (v1.1, extended v1.2.1): `PreToolUse` matcher `Bash|PowerShell`, JSON `tool_input.command` (+ optional `cwd`, used to resolve relative paths).
 1. Always blocks (exit 2): `find ... -delete`, `find ... -exec rm|del...`, `xargs rm|del...`; quoted strings and heredoc bodies are ignored.
@@ -131,6 +141,36 @@ Semantics: an edit (Write/Edit/MultiEdit or a shell write) to a protected path i
 ## 5.5 Validation and name rules (v1.1)
 Agent names `^[a-z0-9][a-z0-9-]{0,63}$`; dates `YYYY-MM-DD` and real calendar dates; invalid input => exit 2 (no path traversal). `team.py validate` checks hierarchy rules and exits 1 on errors. New files created by `journal`/`gap add`/`handoff`/`review`/`msg` use exclusive create; a name clash gets a `-N` suffix instead of overwriting. `journal`, `_INDEX.md` updates and `gap add` (numbering + dedupe) run under a file mutex, so parallel writers lose no entries and never duplicate GAP numbers. Handoff to an unknown agent => exit 2. (v1.2.1) `journal` for an agent that has no `.claude/agents/<name>.md` (and is not `user`) => exit 2 and nothing is written; a handoff from an agent to itself => exit 2.
 
+## 5.7 Concurrency registry (queue, pre-merge, change log)
+
+Git worktrees isolate a working tree. They are not a file lock. This section is the lock: one registry inside the project, enforced by `acquire` and the PreToolUse guard. The tool does not create or manage worktrees.
+
+Extra keys on the lock JSON (older locks without them mean `editing`, an empty queue and no change):
+
+```json
+{ "path": "NPC_Controller.cpp", "owner": "ai-programmer", "task": "T",
+  "purpose": "", "started": "2026-11-15T09:00:00Z", "expires": "2026-11-15T11:00:00Z",
+  "state": "editing", "queue": [{"agent": "gameplay-programmer", "task": "T2", "since": "2026-11-15T09:10:00Z"}],
+  "change_id": "CH-0001" }
+```
+
+- **Owner** is the agent id. **started** and **expires** stay UTC. **state** is `editing` (the holder is editing) or `locked` (reserved; `acquire --state locked`).
+- **Queue.** A conflicting `acquire` still exits 1 and still prints `LOCKED` on stderr. It also appends the caller (`QUEUED <waiter> behind <owner>`) unless that agent is already queued. The same waiter is not stored twice. A lost race while appending the queue does not change the exit code.
+- **Release.** Owner release with an empty queue deletes the lock (`RELEASED`). Owner release with a queue rewrites the same lock for the head of the queue (`PASSED <path> to <agent>`), gives that agent a fresh 120-minute window and a new change record, and leaves the rest of the queue in order. `--force` by someone who is not the owner drops the lock and the queue. An expired lock is never passed on: `gc` deletes it and records `queue_dropped` on the change. Waiters acquire again.
+- **Board.** `locks.py board [path...]` prints `Plik  Właściciel  Stan  Kolejka`. Stan is `Edycja` when the holder is editing and nobody is waiting, `Zablokowany` when `state` is `locked` or the queue is not empty, and `Wolny` for a path argument that no live lock covers. The free row's owner is the hierarchy `owns` prefix (longest match), shown as a role label (`ai-programmer` -> `AI Programmer`). A free path with no owner prints `—`. The four-row example is a board, not files in the kit:
+
+  | Plik | Właściciel | Stan |
+  |---|---|---|
+  | NPC_Controller.cpp | AI Programmer | Edycja |
+  | WorldManager.cpp | Lead Programmer | Zablokowany |
+  | Sector_01.json | Level Designer | Edycja |
+  | design/narrative/Proteus_Lore.md | Narrative Director | Wolny |
+
+  `design/narrative/` is what `narrative-director` owns, so the free lore path has to sit under that prefix. The command does not create those paths.
+- **Change log.** A created lock writes `production/locks/changes/CH-NNNN.json` (gitignored). A text file of at most 1 MiB is copied to `CH-NNNN.before`. A missing file, a directory lock, a binary file (NUL in the first 8 KiB) and a larger file get a record with `snapshot: false` and a `reason` (`absent`, `directory`, `binary`, `too-large`, `not-a-file`). Renewal does not take a new snapshot. `locks.py changes` lists the records.
+- **Rollback.** `locks.py rollback CH-NNNN --owner A` restores the snapshot while the record is `open` and A is the owner (or `--force`). If the file did not exist at acquire, rollback removes that file and nothing else. No snapshot means exit 1 and the file is left as it is. Release, pass, expiry and takeover set the record to `released`, `expired` or `superseded`; rollback then refuses, so a later holder is not overwritten. This is the working-tree undo for the lock. Git history stays in git.
+- **Pre-merge.** `locks.py pre-merge <path>... --owner A` exits 1 when any path overlaps a live lock or an `open` change owned by someone else (`PRE-MERGE BLOCKED` on stderr). A's own lock and A's own open change do not block A. Exit 0 prints `PRE-MERGE OK`.
+
 ## 6. Journal `production/journal/YYYY-MM-DD.md` (local date)
 ```
 # Work journal - YYYY-MM-DD
@@ -147,6 +187,7 @@ Generated by `team.py memory [--date D]` (also by the SessionStart hook when `ge
 Front matter: `generated_for`, `source_journal` (latest journal date < `generated_for`, or `none`), `days_since_source` (integer, v1.1; a NOTE line in the body when > 1), `generated_at`.
 Body: sections Done, Decisions, Blockers, Carry-over (next), Handoffs/reviews/gaps raised (per agent), agents with no entry, and "Still open now"
 (handoffs, gaps, reviews, live locks). Consumers MUST verify any path/state it names before relying on it.
+The next-day report an agent actually reads is section 26. This file stays the English team digest. `team.py memory` does not copy every journal line into the note store.
 
 ## 8. Messages
 File `production/team/<to>/inbox/YYYYMMDD-HHMMSS-<from>-<subject-slug>[-N].md`, copy in `<from>/outbox/`.
@@ -176,7 +217,7 @@ Engine skills are separate and mapped to agents through `hierarchy.json` `skills
 
 ## 13. Session start
 Hook `team-start.sh` (SessionStart): runs `team.py brief --refresh` - removes expired locks, regenerates the memory if stale, prints a banner
-that tells the agent to run `/day-start` and (v1.2.1) one line stating whether the lock guard can identify the caller (`CCGS_AGENT`) - without it the guard is ADVISORY ONLY; v1.2 adds one line with the number of unassigned toolchain categories (silent at 0). `CLAUDE.md` carries the same pointer. Fail-open, no stdin read.
+that tells the agent to run `/day-start` and (v1.2.1) one line stating whether the lock guard can identify the caller (`CCGS_AGENT`) - without it the guard is ADVISORY ONLY; v1.2 adds one line with the number of unassigned toolchain categories (silent at 0). `CLAUDE.md` carries the same pointer. Fail-open, no stdin read. `CLAUDE.md` carries the same pointer.
 
 ## 14. Bootstrap `tools/team-init.py [--target DIR] [--patch-agents] [--no-hooks] [--force]`
 Idempotent, never overwrites existing files (except with `--force`, which still skips `hierarchy.json`): copies the kit files from the repo it lives in,
@@ -216,6 +257,7 @@ Variant note (Unreal): UE is more demanding (DCC such as Blender/Maya + FBX/glTF
   } ] }
 ```
 The shipped template has one entry per category (`id` = category), all `unassigned`, `login_confirmed: false`. More entries per category are allowed (e.g. two programs); ids stay unique.
+The kit then assigns `modeling` (and `concept-art`) to Blender 5.2 through `tools/toolchain.py assign` and leaves login unconfirmed. See `docs/BLENDER-MCP.md`. `production/toolchain.json` also carries `engine_plugins` (per-engine plugin lists for UE 5.7.4 and UE 5.8.4), empty until the owner decides.
 Consistency rules (`toolchain.py validate`, exit 1): all fields present; enums valid; `assigned|login-required|ready` need a non-empty `program`; `ready` needs `login_confirmed: true` and non-empty `owner_agents`; `login_confirmed: true` is invalid in any other status; any key that looks like a secret (`pass`, `secret`, `token`, `hasło`, `credential`, `api key`, `pwd`) is an error. Unknown keys and missing categories are warnings.
 
 ### 17.2 `tools/toolchain.py` (global `--root DIR`, same root resolution as locks.py)
@@ -370,3 +412,116 @@ Optional bridge to a local local bridge install (playtest bot and static scans).
 
 Rules: no `--uruchom*`, `--uruchom-gre` or `--pozwol-uruchomic` is ever passed (refused before the call); paths on drive E: or naming the forbidden project are refused (exit 1 `forbidden_path`); excluded local bridge parts: the WGLVirtualPlayerProteusz player, `auto_naprawa`, `informator`, `porzadkowanie`. The WGLVP panel is a GUI for manual use only; the wrapper uses its engine modules. Reports: `production/qa/wgl/<kind>-<stamp>.json` (bugs also `.md`), never overwritten. Bugs are a report for qa-lead and are never written to `production/qa/bugs/`.
 Gate policy (`data.gate_policy`, from the `.uproject` `EngineAssociation`, else `engine.version`): 5.7.x = `blocking-eligible` - playtest results may feed the blocking polish/release gates through the existing smoke/playtest records; 5.8.x = `advisory`. `gate_precheck.py` phases production, polish and release carry an advisory `wgl-report` row (INFO); it is FAIL only in polish when the newest pulapki report has a top-severity item (severity S1/critical). `pulapki_lite.py` items carry no severity (`unrated`), so they never block. Agents and skills with a local bridge note: see CHANGELOG. Tests: `tools/test_wgl.py` (fake local bridge tree).
+
+<!-- Sections 25-28 come from the nested CCGS line (numbered 19-22 there), merged 2026-11-16. -->
+
+## 25. Responsibility boundaries
+
+`owns` is authority. It does not stop a C++ agent from editing story documentation, and it does not stop the NPC agent from editing audio. `production/team/boundaries.json` is that stop. A missing file means this section does not apply (older checkouts keep the previous behaviour). `team.py validate` checks the file when it is present.
+
+### 25.1 Rules
+```json
+{ "version": 1,
+  "rules": [ {
+      "id": "cpp-no-story-docs",          // ^[a-z0-9][a-z0-9-]{0,63}$, unique
+      "kind": "forbid",                   // forbid | agree
+      "disciplines": ["cpp"],             // optional; cpp | npc. Matched against hierarchy.json discipline
+      "agents": ["gameplay-programmer"],  // optional; a hit if the agent is listed OR the discipline matches
+      "paths": ["design/narrative/"],     // repo-relative prefixes. design/narrative does not cover design/narrative-old
+      "counterparty": ["narrative-director"],
+      "notify": ["technical-director", "narrative-director"],
+      "affected": ["narrative", "code", "project"],
+      "reason": "why the write stops",
+      "project_effect": "what the rest of the project feels, including when the write did not land"
+  } ] }
+```
+`kind: agree` requires a non-empty `counterparty`. `notify` MUST include `technical-director`. An agent and a discipline may both be set; either match applies the rule. `forbid` wins over `agree` when both match.
+
+Shipped rules:
+- **cpp-no-story-docs** (`forbid`). Discipline `cpp`: `lead-programmer`, `gameplay-programmer`, `engine-programmer`, `network-programmer`, `tools-programmer`, `ui-programmer`, `unreal-specialist`, `ue-gas-specialist`, `ue-replication-specialist`. Path `design/narrative/`. They do not edit story documentation. A code change that implies a story change is a gap for `narrative-director`. `ue-blueprint-specialist` is not in this discipline.
+- **npc-audio-agreement** (`agree`). `ai-programmer` (discipline `npc`). Paths `design/audio/`, `assets/audio/`, `Content/Audio/`, `Source/Audio/`, `src/audio/`. No write until `audio-director` grants an agreement.
+
+`hierarchy.json` `discipline` is optional and, when set, MUST be `cpp` or `npc`. `team.py validate` errors on any other value.
+
+### 25.2 Decisions
+`boundaries.decide(root, agent, path)` returns `allow`, `forbid`, or `needs-agreement`. A granted, unexpired agreement whose path is a prefix of the requested path turns `needs-agreement` into `allow`.
+
+`locks.py acquire` calls it before creating a lock (exit 1, no lock file, impact recorded). The PreToolUse guard calls it when `agent_type` or `CCGS_AGENT` names the caller (exit 2). Unknown caller: not blocked. `CCGS_BOUNDARY_MODE=off` skips the guard check only.
+
+`team.py boundary check <agent> <path>` is the same decision and does not record an impact (exit 0 allow, 1 forbid or needs-agreement, 2 usage).
+
+### 25.3 Agreements
+`production/agreements/AG-NNNN.json` (runtime, gitignored):
+```json
+{ "id": "AG-0001", "rule": "npc-audio-agreement", "from": "ai-programmer", "with": "audio-director",
+  "path": "design/audio/sfx/bark.md", "task": "STORY-4", "summary": "why",
+  "status": "requested", "requested_at": "2026-11-15T12:00:00Z", "decided_at": "", "expires": "", "reason": "" }
+```
+`status` is `requested`, `granted` or `refused`. Only `with` may grant or refuse, and that agent MUST NOT be `from`. A grant expires 72 hours after the decision (`expires`, UTC). A repeated open request for the same agent, counterparty, rule and path returns the existing id.
+
+```
+team.py boundary request --from ai-programmer --with audio-director --path <path> --task <id> --summary "<why>"
+team.py boundary grant AG-0001 --by audio-director
+team.py boundary refuse AG-0001 --by audio-director [--reason "..."]
+```
+Exit 0 decided or already open, 2 usage or a refused caller. A grant covers that path and everything below it, not a sibling file.
+
+### 25.4 Impact board
+Every forbid, needs-agreement (from acquire or the guard), request, grant, refuse and agreed write appends `production/impacts/IM-NNNN.json` and regenerates `production/impacts/_BOARD.md`. Both are gitignored. The same agent, path, rule, verdict and task on the same UTC day updates nothing (one row).
+
+The board is for `technical-director`. It states the effect on the whole project — story readers, NPC behaviour, the audio bank — including when the write was stopped. A row is not permission to retry. `team.py boundary impacts` prints the board. `team.py status` prints a one-line count.
+
+On a new event the tool also drops an unread inbox note to the rule's `notify` list when that workspace already exists. It does not create workspaces. Grant and refuse notify the requester and `technical-director`.
+
+### 25.5 What this section does not do
+It does not replace `owns`, handoff or the lock registry. It does not block an unknown caller. It does not let `technical-director` edit story documents or audio assets on another agent's behalf. Deleting `boundaries.json` turns the checks back into the previous allow.
+
+## 26. Three memory levels
+
+An agent starting the next day reads one generated report instead of reconstructing the chat. `team.py briefing <agent>` writes `production/memory/briefing/<agent>.md` (gitignored, regenerated, Polish). `/day-start` runs it. `/day-end` runs it again after the journal entries for that day. `team.py memory` (section 7) is unchanged.
+
+The report has three parts. Empty sections stay empty; the tool does not invent architecture, files or decisions.
+
+1. **Personal** — role and skills from `hierarchy.json` (competencies), open tasks (`next` journal lines and open handoffs addressed to the agent), decisions, mistakes and blockers, experience. Explicit notes: `team.py note personal --agent A --kind competence|task|decision|mistake|experience --text "..."`.
+2. **Team** — the department. A tier-3 agent shares the id of `reports_to[0]` (when that is not `user`). Tier 1 and 2 use their own id. Members are that id plus the agents who report to it. The section lists department knowledge, agreements, dependencies (`reports_to`, `consults`, reviewer) and handoffs whose `from` or `to` is in the department. Explicit notes: `team.py note team --agent A --kind knowledge|agreement|dependency|handoff --text "..."`. The note is stored on the department file, so a sibling in the same department sees it.
+3. **Project** — `project.yaml` engine name and version when that block is present, whether `project.yaml`, `design/` and `docs/` exist, names of files directly in `docs/architecture/` when that directory exists (otherwise the report says the directory is absent), decisions from tier-1 journal entries, open gaps, and the count of live locks. Explicit notes: `team.py note project --agent A --kind state|architecture|documentation|decision|problem --text "..."`.
+
+Notes are JSON lines under `production/memory/notes/` (durable, not gitignored): `personal/<agent>.jsonl`, `team/<department>.jsonl`, `project.jsonl`. Text is one line, 1..500 characters. A team note for an agent who is not in `hierarchy.json` exits 2. Journal lines are read live for the last 7 days (at most 6 per subsection). The report tells the reader to verify every path it names. It points at `production/memory/previous-day.md` and at `python tools/locks.py board`. It does not treat a git worktree as the lock registry.
+
+`team.py status` prints where the briefing file is written. The SessionStart banner still refreshes section 7 only; it does not know which agent the session is. When `PROJECT_TRUTH.md` exists, level 3 names that file. It does not copy the file into the briefing.
+
+## 27. Departments, WuGieL, and the five checks
+
+`production/team/departments.json` is an overlay on `hierarchy.json`. `reports_to` stays a single parent. A missing departments file is valid: `team.py validate` does not add org errors, and `governance.py` `decide` allows the write. An unreadable departments file is an error on validate and on acquire (exit 2).
+
+The directorate is exactly the tier-1 agents. WuGieL is tier 2, `reports_to` the chair (`producer`), reviewer a directorate member, and the only member of the `wugiel` department. That chair must not sit in `technical`, `gameplay`, or `quality`. `audio-director` and `sound-designer` stay in the `audio` department when those agents exist. Every hierarchy agent is in exactly one department.
+
+The five checks live in `tools/governance.py` and are reached from `tools/team.py` and from `tools/locks.py`.
+
+1. **Knowledge registry.** `PROJECT_TRUTH.md` is the approved state. `production/truth/approval.json` stores its SHA-256 (newlines normalized to LF). `team.py truth check` exits 1 when the file is missing, the approval is missing, or the hash differs. `team.py truth approve --by <who>` rewrites the hash. `who` is `user` or a directorate member. Anyone else exits 1.
+2. **Dependencies.** `team.py task new` writes `production/tasks/TK-NNNN.json` with `depends_on`. Status is `blocked` while any dependency is not `done`, otherwise `ready`. `task finish` exits 1 while one of those dependencies is unfinished, and sets the task back to `blocked`. Finishing a task that others depend on is allowed. Dependents whose dependencies are then all `done` move from `blocked` to `ready`. The command prints `unblocked:` and those ids. Finish does not wait for the dependents themselves.
+3. **Responsibility.** `task new` exits 2 without a known owner, a known reviewer who is not the owner, a title, and at least one acceptance criterion (`--acceptance`, repeatable, `|` splits one argument). `task accept --by` must be the reviewer and exits 1 while dependencies are unfinished. `task finish --by` must be the owner and exits 1 until the status is `accepted`. Setting a handoff to `done` runs the same finish gate when its `task` field is a `TK-NNNN` that exists. Any other handoff task value is left alone.
+4. **Missing information.** `team.py gap propose <id> --text ...` appends a proposal and does not change `status`. Text is one line, 1..500 characters. A proposal on a `filled` or `wontfill` gap exits 1. `gap set <id> filled` exits 2 without `--source` and exits 1 when `--source` is not `user` and not an existing path inside the project. The source is then written into the gap front matter. `wontfill` does not require a source.
+5. **Compliance.** On `locks.py acquire` and on the Write/Edit guard, when the caller is known: only the directorate or `user` may write `PROJECT_TRUTH.md` and `production/truth/`; only `wugiel` may write `production/wugiel/`; `wugiel` may not write `Source/`, `src/`, `Content/`, `design/`, `Config/`, or `docs/architecture/`. A refusal prints `FORBID`, exits 1 from acquire (no lock) and 2 from the guard. `CCGS_TRUTH_MODE=off` skips only this check. Section 19 still applies. Paths the lock guard already exempts (`production/journal/` and the other exempt prefixes) are not rechecked.
+
+`team.py wugiel report --scenario S --defect D --proposal P` four times writes `production/wugiel/WG-NNNN.json` and a markdown twin. Exit 1 when the proposal count is not 4. Recipients are the directorate list, not a programmer. The proposals are labeled as not facts.
+
+`team.py comply <agent> <path>` prints the same verdict without taking a lock. `team.py status` and the session banner print one project-truth line.
+
+The approved engine pins are Unreal Engine 5.7.4 and Unreal Engine 5.8.4 (owner decision 2026-11-16; `docs/engine-reference/unreal/VERSION.md`, `project.yaml` `engine.version` picks the line). GAP-001 is closed by that decision. Another engine version is still a gap, not an edit to the pins. Map sectors, crafting rules, and Proteus lore are department scope until a sourced decision is approved into `PROJECT_TRUTH.md`. The tools do not create those assets.
+
+## 28. Agent Skill packages
+
+Seven packages follow the Agent Skills layout (`SKILL.md`, `references/`, `scripts/`). The `name` and `description` are the part an agent sees up front. The procedure loads when the task matches. Reference files and scripts load at the step that names them. The index is `docs/AGENT-SKILLS.md`. Gates: `python tools/test_agent_skills.py`.
+
+| Package | Directory | Loaded for |
+|---|---|---|
+| UE5_CPP_PROGRAMMER | `.claude/skills/ue5-cpp-programmer/` | lead-programmer, gameplay-programmer, engine-programmer, unreal-specialist |
+| UE5_BLUEPRINT_SPECIALIST | `.claude/skills/ue5-blueprint-specialist/` | ue-blueprint-specialist |
+| BLENDER_CITY_BUILDER | `.claude/skills/blender-city-builder/` | art-director, level-designer, technical-artist |
+| NPC_AI_ENGINEER | `.claude/skills/npc-ai-engineer/` | ai-programmer |
+| WORLD_OPTIMIZATION | `.claude/skills/world-optimization/` | performance-analyst, technical-artist |
+| LORE_GUARD | `.claude/skills/lore-guard/` | narrative-director, writer, world-builder |
+| WU GIEL_TESTING_PROTOCOL | `.claude/skills/wugiel-testing-protocol/` | wugiel |
+
+A package does not add a project fact. The engine pins stay Unreal Engine 5.7.4 and 5.8.4. `scripts/pin.py` prints them and the project line. Sector names, crafting rules, and Proteus text stay out of `PROJECT_TRUTH.md` until a sourced decision is approved. WuGieL still files exactly four proposals to the directorate. NPC audio edits still need an agreement file under `production/agreements/`. Blueprint and C++ script execution keep `bAutoApproveScripts` false.

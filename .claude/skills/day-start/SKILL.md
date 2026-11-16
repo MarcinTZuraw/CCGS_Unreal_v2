@@ -1,6 +1,6 @@
 ---
 name: day-start
-description: "Start of the working day for an agent — read previous-day memory, inbox, live locks and open gaps/handoffs/reviews, then write today's plan into the journal."
+description: "Start of the working day for an agent — read the three-level briefing (personal, team, project), inbox, live locks and open gaps/handoffs/reviews, then write today's plan into the journal."
 argument-hint: "[as:<agent-name>] (default: the agent you are, else producer)"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *), Bash(python tools/toolchain.py *), Bash(python3 tools/toolchain.py *), Bash(py tools/toolchain.py *)
@@ -16,16 +16,20 @@ Identity: `as:<agent>` argument, else your own agent name, else `producer`. Call
 
 ## Steps
 
-1. **Refresh state.** Run `python tools/locks.py gc` (drops expired locks) and `python tools/team.py memory`
-   (rebuilds `production/memory/previous-day.md` from the latest journal before today).
+1. **Refresh state.** Run `python tools/locks.py gc` (drops expired locks; it does not hand a lock to whoever was waiting), `python tools/team.py memory`
+   (rebuilds `production/memory/previous-day.md` from the latest journal before today) and `python tools/team.py briefing ME`
+   (writes `production/memory/briefing/ME.md`: personal memory, team memory, project memory).
 2. **Read, in this order** (stop reading a file that does not exist; say so in the report):
-   - `production/memory/previous-day.md` — what was done / decided / blocked / carried over yesterday
+   - `PROJECT_TRUTH.md` — the approved project state. Run `python tools/team.py truth check`. A failed check means the file is not current. A missing file is NOT READ.
+   - `production/memory/briefing/ME.md` — the three levels. An empty line means nothing was recorded, not a fact about the project. Verify every path it names. The briefing points at `PROJECT_TRUTH.md` when that file exists.
+   - `production/memory/previous-day.md` — the English team digest of the previous journal day
    - `production/team/ME/README.md` and `notes.md` — your role, authority, reports-to, owned paths
    - `python tools/team.py inbox ME` — unread messages (add `--mark-read` once handled)
    - `python tools/locks.py list` — live locks; note any held by ME (resume or release) and any blocking your files
    - `python tools/team.py gap list --status open`, `handoff list --status open`, `review list --status pending` — filter to items owned by or addressed to ME
    - `production/session-state/active.md` if present (ephemeral checkpoint)
    - `python tools/toolchain.py report` — missing program hook-ups for asset creation (unassigned categories, logins not confirmed, agents that cannot work); show them in the report and, for the producer, suggest `/toolchain-setup`
+   - If ME is `technical-director`: `python tools/team.py boundary impacts` — project-wide effects of C++ attempts on story docs and of NPC attempts on audio, including attempts that were refused. A row is not permission to edit.
 3. **Triage.** Order work: (a) handoffs addressed to ME, (b) reviews ME owes, (c) carry-over [next] items, (d) gaps owned by ME, (e) new sprint work (`production/sprints/`, `/sprint-status`).
 4. **Write the plan.** Show the plan to the user, then record it:
    `python tools/team.py journal ME "Plan: <1-3 lines>" --kind next` and one `--kind blocker` entry per blocker.

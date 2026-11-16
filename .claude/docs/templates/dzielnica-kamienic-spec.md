@@ -1,6 +1,6 @@
 # Dzielnica kamienic — specyfikacja parametryczna A/B/C/D + generator budynków
 
-> **Status:** SPEC ROBOCZA 2026-10-23 — wymaga sign-off (§13). Cel: UE 5.7.4 i 5.8.3.
+> **Status:** SPEC ROBOCZA 2026-10-23 — wymaga sign-off (§13). Cel: UE 5.7.4 i 5.8.4.
 > **Narzędzie:** `tools/district_gen.py` (offline, deterministyczne, bez zależności) + testy `tools/test_district_gen.py`.
 > **Hierarchia źródeł:** (1) kanon projektu — `Docs/Generator_Dzielnicy.md` §1/§1a (dalej **G**), `Docs/Lokacje.md` (**L**), `Docs/ArtDirection/KAMIENICE_TYP_D/kamienica_d_spec.md` (**DS**), wszystko tylko do odczytu; (2) pliki `_POPRAWIONE` + `RAPORT_DZIELNICA.txt` (**R**); (3) opis właściciela projektu z 2026-10-23 (**O**); (4) dane z sieci — oznaczone **„z sieci”** + URL, wyłącznie wymiary/realia, nigdy fabuła. Przy konflikcie wygrywa kanon/właściciel; sieć tylko wypełnia luki.
 > **Zakres generatora (zmiana 2026-10-23):** generator **NIE tworzy ulic**. Mapę/działki dostarcza właściciel projektu. Generator tworzy **240 definicji budynków** do osadzenia na działkach.
@@ -119,7 +119,7 @@ Jezdnia arteria 12 m / boczna 6 m, chodniki 1 m × 2 (G). Bruk kamienny/kostka n
 - **1990 (bazowy):** szyldy malowane, oprawy rtęciowe/świetlówkowe, mało reklam.
 - **1995–2000 (dressing):** nowsze oprawy sodowe, szyldy podświetlane, anteny satelitarne, plastikowe okna punktowo, reklamy wielkoformatowe. Pole `era_variant` w generatorze. Szczegóły — PYTANIE OTWARTE nr 9.
 
-## 10. Implementacja UE (5.7.4 / 5.8.3)
+## 10. Implementacja UE (5.7.4 / 5.8.4)
 - **Wejście:** `production/dzielnica_out/district_buildings.json` (+ CSV jako DataTable). Działki z mapy właściciela → `--plots plik.json` (format: `tools/district_plots_example.json` — **DANE PRZYKŁADOWE**). Wymagane dokładnie 240 działek; klasa z działki: `corner`→D, `courtyard`→C, `street_type=main`→A, `side`→B.
 - **PCG:** graf `PCG_Kamienica_<Klasa>`: DataTable → punkty osi okien → Static Mesh Spawner modułów; podgraf `PCG_Podworze` (drzewa, warsztaty, śmietniki) z `courtyard_trees`; podgraf `PCG_Dressing_<Era>`.
 - **Nazewnictwo kitu:** `SM_KAM_<Klasa>_<Element>_<Wariant>` (np. `SM_KAM_A_OknoPietro_01`, `SM_KAM_B_Suterena_01`, `SM_KAM_D_OknoNarozne_01`, `SM_KAM_X_Gzyms_01`), materiały `MI_KAM_<Tynk|Cegla>_<Kolor>_<Zuzycie>`, decale `DI_KAM_<Zaciek|Kule|Tynk>`.

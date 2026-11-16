@@ -23,7 +23,7 @@ Requirement fulfilled: **7 (fill in missing data on every level)** and 6 (projec
 2. **Log each gap** (skip duplicates; `gap list` first): `python tools/team.py gap add --level <director|lead|specialist|team> --owner <agent that must supply it> --by ME --title "<what is missing>" --need "<exact input required>"`.
    The owner is the agent whose `owns` covers the missing artifact, else that agent's reports-to. Owner gets an inbox message.
 3. **Fill what is fillable from sources**: derive from existing project files only (cite the path). Anything that needs a human or design decision stays open and goes to the user as a question — never fabricate. In Unreal projects a gap in `Content/` is filled by pointing to an existing asset, not by creating one.
-4. **Close**: `python tools/team.py gap set <id> filled` (and write the resolution path in the gap file) or `wontfill` with a reason.
+4. **Close**: `python tools/team.py gap set <id> filled --source user` or `--source <existing-path>` (and write that source in the gap file) or `wontfill` with a reason. A proposal (`gap propose`) does not fill the gap. Closing without `--source` is refused.
 5. **Report:** table of gaps by level (new / still open / filled), owners, and the 3 most blocking.
 
 ## Rules

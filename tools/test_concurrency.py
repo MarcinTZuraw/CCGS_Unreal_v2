@@ -50,7 +50,7 @@ class Concurrency(unittest.TestCase):
                 f.write("---\nname: %s\n---\n" % a)
         self.tools = os.path.join(self.root, "tools")
         os.makedirs(self.tools)
-        for f in ("team.py", "locks.py"):
+        for f in ("team.py", "locks.py", "boundaries.py", "memory_levels.py", "governance.py"):
             shutil.copy2(os.path.join(HERE, f), self.tools)
 
     def tearDown(self):
@@ -160,7 +160,7 @@ class StepConcurrency(unittest.TestCase):
         shutil.copy(os.path.join(kit, "production", "toolchain.json"), os.path.join(self.root, "production", "toolchain.json"))
         self.tools = os.path.join(self.root, "tools")
         os.makedirs(self.tools)
-        for f in ("team.py", "locks.py", "toolchain.py", "step.py", "gate_precheck.py"):
+        for f in ("team.py", "locks.py", "boundaries.py", "memory_levels.py", "governance.py", "toolchain.py", "step.py", "gate_precheck.py"):
             shutil.copy2(os.path.join(HERE, f), self.tools)
         self.step = os.path.join(self.tools, "step.py")
 

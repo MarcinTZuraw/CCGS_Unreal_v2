@@ -142,40 +142,14 @@ applicable to the project scope, and name each skipped category and why in the
 Executive Summary (`Category 2 — skipped: platform.multiplayer and
 platform.online are false`).
 
-### Engine pattern sets — read this before any Category below
+### Engine pattern sets
 
-**Every pattern list in Categories 1–3 was written for Godot.** On a Unity or
-Unreal project they match nothing, and this skill already states what a zero-hit
-scan means: it renders the report clean, "the most dangerous possible failure for
-a security audit". That warning was earned along the **version** axis
-(`File.open` vs `FileAccess`) and the identical hole along the **engine** axis
-shipped anyway. Use the table for `engine.name` resolved in Phase 1.
-
-| Category | Godot | Unity | Unreal |
-|---|---|---|---|
-| 1 — Save / serialization | the Godot list below | **NOT SOURCEABLE** | **NOT SOURCEABLE** |
-| 2 — Network / multiplayer | the Godot list below | `ServerRpc`, `ClientRpc`, `NetworkVariable`, `NetworkObject`, `NetworkManager`, `NetworkBehaviour`, `IsServer`, `IsOwner` | `UFUNCTION`, `Server`, `Client`, `NetMulticast`, `Replicated`, `DOREPLIFETIME`, `GetLifetimeReplicatedProps`, `HasAuthority` |
-| 3 — Input | the Godot list below | `InputSystem`, `PlayerInput`, `ReadValue`, `InputValue` | `EnhancedInput`, `UInputAction`, `InputMappingContext`, `BindAction`, `FInputActionValue` |
-| 4 — Data exposure | engine-agnostic — the list below applies to all three | | |
-| 5, 6 | judgement and manifests, not greps — no engine set needed | | |
-
-The Unity and Unreal names above are **sourced from this repo's pinned
-references** (`docs/engine-reference/unity/modules/{networking,input}.md`,
-`docs/engine-reference/unreal/modules/{networking,input}.md`), not from recall.
-Verify them against the pin before use and add what the reference documents that
-this table omits — it is a floor, not a complete set.
-
-> **`NOT SOURCEABLE` is a verdict, not a gap to fill from memory.** Neither
-> reference tree carries a serialization/save module, so the save-API names for
-> Unity and Unreal cannot be confirmed here. **Do not write them from training
-> data.** A confidently wrong pattern list is worse in this skill than in any
-> other: it produces a scan that looks thorough, finds nothing, and reads as a
-> pass. Where the table says NOT SOURCEABLE, that category is **`NOT ASSESSED`**
-> for this engine — see Phase 5. To close it properly, add a save/serialization
-> module, sourced like the others, to `docs/engine-reference/<engine>/modules/`;
-> when one is there, take the category's pattern names from it, cite it in the
-> report, and the category runs.
-
+The pattern lists in Categories 1–3 are written for **Godot** (the only engine of this
+edition). Their names are version-specific — verify them against the pinned
+`docs/engine-reference/godot/` before use (see the API-name warnings below). A zero-hit
+scan renders the report clean, so an unverifiable pattern list must be reported as
+`NOT ASSESSED`, never as a pass. Category 4 is engine-agnostic; Categories 5 and 6 are
+judgement and manifests, not greps.
 
 ### Category 1: Save File and Serialization Security
 - Are save files validated before loading? (no blind deserialization)
@@ -234,8 +208,7 @@ Grep for: `get_input`, `Input.get_`, `input_map`, user-facing text fields — ch
 
 Grep case-insensitively in release-facing code for: `api[_-]?key`, `secret`,
 `password`, `token`, `private[_-]?key`, `sk_live`, `BEGIN PRIVATE KEY`, `DEBUG`,
-and the engine's print call (`print(` on Godot, `Debug.Log` on Unity, `UE_LOG`
-on Unreal).
+and Godot's print calls (`print(`, `print_debug(`, `push_warning(`).
 
 ### Category 5: Cheat and Anti-Tamper Vectors
 - Are gameplay-critical values stored only in memory, not in easily-editable files?
@@ -423,10 +396,7 @@ If it is **NOT ASSESSED**:
 > but those categories stay unscanned until [the missing input] is supplied."
 >
 > Name the missing input for each category: `engine.name`, the code root, the
-> multiplayer scope (`/settings platform.multiplayer=…`), or — for a category the
-> Phase 3 table marks NOT SOURCEABLE on this engine, the usual cause on Unity and
-> Unreal — a save/serialization module in `docs/engine-reference/<engine>/modules/`
-> (Phase 3), naming that category.
+> multiplayer scope (`/settings platform.multiplayer=…`), naming the category.
 
 If it is **CLEAR TO SHIP**:
 > "✅ No blocking security findings. Report written to `production/security/`. Include this path when running `/gate-check release`."

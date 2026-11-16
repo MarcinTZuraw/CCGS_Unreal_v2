@@ -16,9 +16,14 @@ Technical vision, architecture, ADR acceptance, performance budgets
 ## Authority - files this agent owns
 - `docs/architecture/`
 - `docs/engine-reference/`
+- `docs/standards/`
+- `docs/PRO-AUDIT-UNREAL.md`
 
 Editing outside these paths needs an explicit handoff or delegation from the owner
 (coordination rule 5). Any file edit needs a lock: `python tools/locks.py acquire <path> --owner technical-director --task <id>`.
+
+## Project-wide effects
+You do not edit story documents or audio on behalf of other agents. You read every C++ attempt on `design/narrative/` and every NPC attempt on audio, including attempts that were refused: `python tools/team.py boundary impacts` (`production/impacts/_BOARD.md`).
 
 ## Workspace
 - `inbox/` messages addressed to you (read at /day-start; archived to `inbox/read/`)
@@ -32,4 +37,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/team-status`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/team-status`, `/wf-game-docs`

@@ -87,9 +87,9 @@ Use GDScript conventions for `.gd` files and C# conventions for `.cs` files. Mix
 - **Primary**: godot-specialist
 - **Language/Code Specialist**: godot-gdscript-specialist (all .gd files)
 - **Shader Specialist**: godot-shader-specialist (.gdshader files, VisualShader resources)
-- **UI Specialist**: godot-specialist (no dedicated UI specialist — primary covers all UI)
+- **UI Specialist**: godot-ui-specialist (Control nodes, Theme, focus/gamepad navigation, localization-ready UI)
 - **Additional Specialists**: godot-gdextension-specialist (GDExtension / native C++ bindings only)
-- **Routing Notes**: Invoke primary for architecture decisions, ADR validation, and cross-cutting code review. Invoke GDScript specialist for code quality, signal architecture, static typing enforcement, and GDScript idioms. Invoke shader specialist for material design and shader code. Invoke GDExtension specialist only when native extensions are involved.
+- **Routing Notes**: Invoke primary for architecture decisions, ADR validation, and cross-cutting code review. Invoke GDScript specialist for code quality, signal architecture, static typing enforcement, and GDScript idioms. Invoke shader specialist for material design and shader code. Invoke GDExtension specialist only when native extensions are involved. On request (not auto-spawned by `specialists`): godot-build-export-engineer for export/CI, godot-asset-pipeline-specialist for import settings, godot-multiplayer-specialist for netcode, godot-performance-specialist for profiling.
 
 ### File Extension Routing
 
@@ -97,8 +97,12 @@ Use GDScript conventions for `.gd` files and C# conventions for `.cs` files. Mix
 |-----------------------|---------------------|
 | Game code (.gd files) | godot-gdscript-specialist |
 | Shader / material files (.gdshader, VisualShader) | godot-shader-specialist |
-| UI / screen files (Control nodes, CanvasLayer) | godot-specialist |
+| UI / screen files (Control nodes, CanvasLayer, Theme .tres) | godot-ui-specialist |
 | Scene / prefab / level files (.tscn, .tres) | godot-specialist |
+| Export presets, CI, build scripts (export_presets.cfg, .github/workflows, headless export) | godot-build-export-engineer |
+| Imported assets and import settings (.glb/.gltf, .import, textures, audio) | godot-asset-pipeline-specialist |
+| Multiplayer / networking code (RPCs, MultiplayerSpawner/Synchronizer, peers) | godot-multiplayer-specialist |
+| Profiling and optimization requests | godot-performance-specialist |
 | Native extension / plugin files (.gdextension, C++) | godot-gdextension-specialist |
 | General architecture review | godot-specialist |
 ```
@@ -109,7 +113,7 @@ Use GDScript conventions for `.gd` files and C# conventions for `.cs` files. Mix
 - **Primary**: godot-specialist
 - **Language/Code Specialist**: godot-csharp-specialist (all .cs files)
 - **Shader Specialist**: godot-shader-specialist (.gdshader files, VisualShader resources)
-- **UI Specialist**: godot-specialist (no dedicated UI specialist — primary covers all UI)
+- **UI Specialist**: godot-ui-specialist (Control nodes, Theme, focus/gamepad navigation, localization-ready UI)
 - **Additional Specialists**: godot-gdextension-specialist (GDExtension / native C++ bindings only)
 - **Routing Notes**: Invoke primary for architecture decisions, ADR validation, and cross-cutting code review. Invoke C# specialist for code quality, [Signal] delegate patterns, [Export] attributes, .csproj management, and C#-specific Godot idioms. Invoke shader specialist for material design and shader code. Invoke GDExtension specialist only when native C++ plugins are involved.
 
@@ -119,8 +123,12 @@ Use GDScript conventions for `.gd` files and C# conventions for `.cs` files. Mix
 |-----------------------|---------------------|
 | Game code (.cs files) | godot-csharp-specialist |
 | Shader / material files (.gdshader, VisualShader) | godot-shader-specialist |
-| UI / screen files (Control nodes, CanvasLayer) | godot-specialist |
+| UI / screen files (Control nodes, CanvasLayer, Theme .tres) | godot-ui-specialist |
 | Scene / prefab / level files (.tscn, .tres) | godot-specialist |
+| Export presets, CI, build scripts (export_presets.cfg, .github/workflows, headless export) | godot-build-export-engineer |
+| Imported assets and import settings (.glb/.gltf, .import, textures, audio) | godot-asset-pipeline-specialist |
+| Multiplayer / networking code (RPCs, MultiplayerSpawner/Synchronizer, peers) | godot-multiplayer-specialist |
+| Profiling and optimization requests | godot-performance-specialist |
 | Project config (.csproj, NuGet) | godot-csharp-specialist |
 | Native extension / plugin files (.gdextension, C++) | godot-gdextension-specialist |
 | General architecture review | godot-specialist |
@@ -133,7 +141,7 @@ Use GDScript conventions for `.gd` files and C# conventions for `.cs` files. Mix
 - **GDScript Specialist**: godot-gdscript-specialist (.gd files — gameplay/UI scripts)
 - **C# Specialist**: godot-csharp-specialist (.cs files — performance-critical systems)
 - **Shader Specialist**: godot-shader-specialist (.gdshader files, VisualShader resources)
-- **UI Specialist**: godot-specialist (no dedicated UI specialist — primary covers all UI)
+- **UI Specialist**: godot-ui-specialist (Control nodes, Theme, focus/gamepad navigation, localization-ready UI)
 - **Additional Specialists**: godot-gdextension-specialist (GDExtension / native C++ bindings only)
 - **Routing Notes**: Invoke primary for cross-language architecture decisions and which systems belong in which language. Invoke GDScript specialist for .gd files. Invoke C# specialist for .cs files and .csproj management. Prefer signals over direct cross-language method calls at the boundary.
 
@@ -145,8 +153,12 @@ Use GDScript conventions for `.gd` files and C# conventions for `.cs` files. Mix
 | Game code (.cs files) | godot-csharp-specialist |
 | Cross-language boundary decisions | godot-specialist |
 | Shader / material files (.gdshader, VisualShader) | godot-shader-specialist |
-| UI / screen files (Control nodes, CanvasLayer) | godot-specialist |
+| UI / screen files (Control nodes, CanvasLayer, Theme .tres) | godot-ui-specialist |
 | Scene / prefab / level files (.tscn, .tres) | godot-specialist |
+| Export presets, CI, build scripts (export_presets.cfg, .github/workflows, headless export) | godot-build-export-engineer |
+| Imported assets and import settings (.glb/.gltf, .import, textures, audio) | godot-asset-pipeline-specialist |
+| Multiplayer / networking code (RPCs, MultiplayerSpawner/Synchronizer, peers) | godot-multiplayer-specialist |
+| Profiling and optimization requests | godot-performance-specialist |
 | Project config (.csproj, NuGet) | godot-csharp-specialist |
 | Native extension / plugin files (.gdextension, C++) | godot-gdextension-specialist |
 | General architecture review | godot-specialist |

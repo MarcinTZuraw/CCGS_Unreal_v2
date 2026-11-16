@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-mass-ai
 
-**Responsible agents:** `ai-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `ai-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -34,7 +34,7 @@ model: sonnet
 Decision record, fragment/processor/BT table, risks, verdict.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - Maturity: `MassEntity`, `MassGameplay`, `MassAI`, `MassCrowd` are Beta or Experimental in 5.7 (read the `.uplugin` `Beta/Experimental` flags before committing a design). State this in the verdict.
 - Console names: `mass.*` commands exist but the exact names are NOT verified here; list them from the engine (`Source`/`Plugins/Runtime/MassGameplay`) or report `NOT SOURCEABLE`. `mass.debug` was NOT FOUND.
 - Mass Debugger crashed in the editor on environment switch fixed in 5.7.1 (UE-314837, hotfix notes).

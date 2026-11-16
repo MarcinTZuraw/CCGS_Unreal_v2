@@ -55,19 +55,21 @@ session's model.
 | `live-ops-designer` | Live operations | Seasons, events, battle passes, retention, live economy |
 | `community-manager` | Community | Patch notes, player feedback, crisis comms, community health |
 
-## Engine-Specific Agents (use the set matching your engine)
+## Engine-Specific Agents (Unreal edition — active)
 
-### Engine Leads
+### Engine Lead
 
 | Agent | Engine | When to Use |
 | ---- | ---- | ---- |
-| `unreal-specialist` | Unreal Engine 5 | Blueprint vs C++, GAS overview, UE subsystems, Unreal optimization |
+| `unreal-specialist` | Unreal Engine 5 (UE 5.7.4 and UE 5.8.4) | Blueprint vs C++, GAS overview, UE subsystems, module layout, Unreal optimization |
 
 ### Unreal Engine Sub-Specialists
 
-| Agent | Subsystem | When to Use |
-| ---- | ---- | ---- |
-| `ue-gas-specialist` | Gameplay Ability System | Abilities, gameplay effects, attribute sets, tags, prediction |
-| `ue-blueprint-specialist` | Blueprint Architecture | BP/C++ boundary, graph standards, naming, BP optimization |
-| `ue-replication-specialist` | Networking/Replication | Property replication, RPCs, prediction, relevancy, bandwidth |
-| `ue-umg-specialist` | UMG/CommonUI | Widget hierarchy, data binding, CommonUI input, UI performance |
+| Agent | Subsystem | When to Use | Knowledge skills |
+| ---- | ---- | ---- | ---- |
+| `ue-gas-specialist` | Gameplay Ability System | Abilities, gameplay effects, attribute sets, tags, prediction; BT/EQS/StateTree | `ue-behavior-trees`, `disc-game-ai` |
+| `ue-blueprint-specialist` | Blueprint Architecture | BP/C++ boundary, graph standards, naming, BP optimization | `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-enhanced-input` |
+| `ue-replication-specialist` | Networking/Replication | Property replication, RPCs, prediction, relevancy, bandwidth | (network-programmer + `ue-cpp-gameplay`) |
+| `ue-umg-specialist` | UMG/CommonUI | Widget hierarchy, data binding, CommonUI input, UI performance | `disc-game-ui-ux`, `ue-niagara` (VFX hooks) |
+
+Godot specialists are disabled under `_wylaczone_agenci/agents_godot/`. Full imported skill map: `docs/UE_SKILLS_IMPORTED.md`.

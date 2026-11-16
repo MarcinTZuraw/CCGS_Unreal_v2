@@ -9,7 +9,7 @@ model: sonnet
 
 # ue-gas-setup
 
-**Responsible agents:** `ue-gas-specialist`, `gameplay-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+**Responsible agents:** `ue-gas-specialist`, `gameplay-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
 ## Before you start (all UE skills)
 
@@ -38,7 +38,7 @@ model: sonnet
 `setup`: proposed file list and class skeleton, then ask "May I write this to [paths]?". `audit`: checklist table (step, status, `file:line`) and verdict.
 
 ## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
-- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.4 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
 - `InitGlobalData` is automatic in 5.7 (see Pre-flight). Console `showdebug abilitysystem` exists (AbilitySystemComponent.cpp).
 - Plugin `GameplayAbilities` ships as a stock engine plugin; confirm it against the project allowlist.
 
@@ -48,7 +48,7 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-replication-audit`.
 
-## UE 5.7.4 vs 5.8.3 (from Epic release notes; not verified against a 5.8 install)
+## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
 
 - 5.8 deprecates the `FActiveGameplayEffectHandle(int32)` constructor; use `FActiveGameplayEffectHandle::GetInstantExecutedHandle`. Both forms compile on 5.7.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md

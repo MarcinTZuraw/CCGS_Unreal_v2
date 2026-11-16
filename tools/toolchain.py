@@ -483,7 +483,7 @@ def parse_agents(s):
 
 
 def cmd_assign(a, root):
-    producer_only(a.by)
+    by = producer_only(a.by)
     if a.category and a.category not in CATEGORIES:
         raise ValueError("nieznana kategoria %r (dozwolone: %s)" % (a.category, ", ".join(CATEGORIES)))
     if a.license and a.license not in LICENSES:

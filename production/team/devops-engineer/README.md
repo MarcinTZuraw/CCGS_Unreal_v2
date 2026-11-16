@@ -32,4 +32,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-build-package`, `/ue-source-control`, `/ue-automation-tests`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-build-package`, `/ue-source-control`, `/ue-automation-tests`, `/toolchain-check`, `/peer-review`, `/gap-fill`, `/team-status`, `/ue-packaging`, `/wf-steam-publish`

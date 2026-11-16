@@ -1,17 +1,17 @@
-# Unreal Engine compatibility: 5.7.4 and 5.8.3
+# Unreal Engine compatibility: 5.7.4 and 5.8.4
 
 This kit supports two engine lines. Pick one per project (`project.yaml` `engine.version`: `"5.7"` or `"5.8"`) and keep it in step with the project's `.uproject` `EngineAssociation` and `*.Target.cs`.
 
 | Line | Hotfix supported | Released (Epic) |
 |------|------------------|-----------------|
 | 5.7  | **5.7.4** | 5.7: November 2025; 5.7.4: 10 March 2026 |
-| 5.8  | **5.8.3** | 5.8: June 2026; 5.8.3: 22 September 2026 |
+| 5.8  | **5.8.4** | 5.8: June 2026; 5.8.3: 22 September 2026; 5.8.4: 20 October 2026 |
 
-Status: compiled from Epic's release notes (sources below), **not** checked against a 5.8 install. Earlier "verified against the UE 5.7.4 install" notes in skills still hold for 5.7.4 only. 5.8.4 was released on 20 October 2026 and is not covered here.
+Status: compiled from Epic's release notes (sources below), **not** checked against a 5.8 install. Earlier "verified against the UE 5.7.4 install" notes in skills still hold for 5.7.4 only. 5.8.4 was released on 20 October 2026. It is the pinned 5.8 hotfix by owner decision (2026-11-16), but its hotfix notes have not been reviewed here: the 5.8 column below comes from the 5.8 release notes and the 5.8.3 headline notes (NOT ASSESSED for 5.8.4-specific changes).
 
 ## Differences that affect a project built with this kit
 
-| Area | UE 5.7.4 | UE 5.8.3 | Source |
+| Area | UE 5.7.4 | UE 5.8 line (pin 5.8.4; column checked up to 5.8.3) | Source |
 |------|----------|----------|--------|
 | Windows toolchain | Visual Studio 2022 v17.14 or newer, Windows SDK 10.0.22621.0 or newer, .NET 8.0. MSVC 14.50 (bundled with VS 2026) **is not supported** | Recommended VS 2026 / MSVC 14.50; minimum VS 2022 v17.14, MSVC 14.38; default Windows SDK 10.0.26100.0, minimum 10.0.22621.0; .NET 10.0 for VS 2026 | [5.7 notes], [5.8 notes] "Platform SDK Upgrades" |
 | Build farm reference | VS 2022 17.14, toolchain 14.44.35207, SDK 10.0.22621.0 | same | [5.7 notes], [5.8 notes] |

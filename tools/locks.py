@@ -6,10 +6,14 @@ file (or directory prefix when the path ends with '/'). Locks expire; expired lo
 are ignored and removed by `gc`. See docs/TEAM-SYSTEM-SPEC.md section 5.
 
 Commands:
-  acquire <path>... --owner A --task T [--ttl MIN] [--purpose TEXT]
+  acquire <path>... --owner A --task T [--ttl MIN] [--purpose TEXT] [--state editing|locked]
   release <path>... | --all   --owner A [--force]
   status  [<path>] [--owner A]
   list    [--all] [--json]
+  board   [<path>...]          Polish table: Plik, Właściciel, Stan (Edycja / Zablokowany / Wolny)
+  pre-merge <path>... --owner A
+  changes [--status S] [--json]
+  rollback <CH-id> --owner A [--force]
   gc      [--dry-run] [--quiet]
   guard   (PreToolUse hook mode for Write/Edit/MultiEdit: JSON on stdin)
   guard-bash (PreToolUse hook for Bash/PowerShell: blocks bulk deletes AND shell writes (sed -i, tee, >, >>, cp/mv/rm,
@@ -21,7 +25,15 @@ Without an identity it is advisory only. Shell analysis is a best-effort text sc
 Fail-closed (v1.3.0 draft): an unreadable hook payload, a missing project root or an internal error in guard/guard-bash
 exits 2 (the tool call is blocked) with a message on stderr; CCGS_LOCK_MODE=off switches the guard off deliberately.
 
-Exit codes: 0 ok, 1 conflict / locked by another owner, 2 usage or I/O error.
+Exit codes: 0 ok, 1 conflict / locked by another owner / responsibility boundary / pre-merge block / rollback refused,
+2 usage or I/O error.
+A conflict still prints LOCKED on stderr and exits 1. The caller is appended to that lock's queue.
+Release with an empty queue deletes the lock. Release with a queue passes it to the first waiter.
+Git worktrees are not this registry: they isolate a working tree, they do not lock a path. See section 5.6.
+A boundary refusal (docs/TEAM-SYSTEM-SPEC.md section 19) writes no lock. The guard enforces the same
+rules when the caller is known, including when CCGS_LOCK_MODE=off. CCGS_BOUNDARY_MODE=off skips only that check.
+A governance refusal (section 21) also writes no lock. CCGS_TRUTH_MODE=off skips only that check.
+Missing production/team/departments.json allows the write.
 """
 import argparse
 import contextlib
@@ -37,9 +49,16 @@ import time
 import unicodedata
 import uuid
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import boundaries as B  # noqa: E402
+import governance as G  # noqa: E402
+
 LOCK_DIR = os.path.join("production", "locks")
+CHANGE_DIR = os.path.join(LOCK_DIR, "changes")
 DEFAULT_TTL_MIN = 120
 MAX_TTL_MIN = 1440
+SNAPSHOT_MAX = 1 << 20
+LOCK_STATES = ("editing", "locked")
 GUARD_GRACE_S = 10   # a lock file younger than this that cannot be parsed is "being written", not corrupt
 EXEMPT_PREFIXES = (
     "production/locks/", "production/team/", "production/journal/",
@@ -252,15 +271,270 @@ def replace_data(fp, data):
     safe_replace(tmp, fp)
 
 
-def acquire_one(root, rel, owner, task, ttl, purpose):
+def role_label(agent):
+    if not agent or agent == "—":
+        return "—"
+    acronyms = {"ai": "AI", "qa": "QA", "ui": "UI", "ux": "UX", "npc": "NPC",
+                "ue": "UE", "vfx": "VFX", "gas": "GAS"}
+    parts = []
+    for p in str(agent).split("-"):
+        if p:
+            parts.append(acronyms.get(p, p[:1].upper() + p[1:]))
+    return " ".join(parts) or "—"
+
+
+def fresh_lock(rel, owner, task, purpose, now, ttl, state):
+    return {
+        "path": rel, "owner": owner, "task": task, "purpose": purpose,
+        "started": iso(now), "expires": iso(now + dt.timedelta(minutes=ttl)),
+        "state": state if state in LOCK_STATES else "editing",
+        "queue": [], "change_id": "",
+    }
+
+
+def carry_hold(data, cur, state):
+    """Renewal keeps the original start, the wait queue and the open change."""
+    data["started"] = cur.get("started", data["started"])
+    data["queue"] = [x for x in (cur.get("queue") or []) if isinstance(x, dict) and x.get("agent")]
+    data["change_id"] = cur.get("change_id") or ""
+    if state not in LOCK_STATES:
+        prev = cur.get("state")
+        data["state"] = prev if prev in LOCK_STATES else "editing"
+    return data
+
+
+def board_state(d):
+    waiting = [x for x in (d.get("queue") or []) if isinstance(x, dict) and x.get("agent")]
+    if waiting or d.get("state") == "locked":
+        return "Zablokowany"
+    return "Edycja"
+
+
+def changes_dir(root):
+    d = os.path.join(root, CHANGE_DIR)
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def next_change_id(root):
+    n = 0
+    d = os.path.join(root, CHANGE_DIR)
+    if os.path.isdir(d):
+        for name in os.listdir(d):
+            m = re.match(r"CH-(\d+)\.json$", name)
+            if m:
+                n = max(n, int(m.group(1)))
+    return "CH-%04d" % (n + 1)
+
+
+def read_change(root, cid):
+    if not isinstance(cid, str) or not re.fullmatch(r"CH-\d+", cid):
+        return None
+    fp = os.path.join(root, CHANGE_DIR, cid + ".json")
+    try:
+        with open(fp, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict) or d.get("id") != cid:
+        return None
+    return d
+
+
+def write_change(root, rec):
+    replace_data(os.path.join(changes_dir(root), rec["id"] + ".json"), rec)
+
+
+def close_change(root, cid, status, extra=None):
+    rec = read_change(root, cid) if cid else None
+    if not rec or rec.get("status") != "open":
+        return
+    rec["status"] = status
+    rec["closed"] = iso(utcnow())
+    if extra:
+        rec.update(extra)
+    try:
+        write_change(root, rec)
+    except OSError:
+        pass
+
+
+def drop_change(root, cid):
+    if not cid:
+        return
+    base = os.path.join(root, CHANGE_DIR, cid)
+    safe_remove(base + ".json")
+    safe_remove(base + ".before")
+
+
+def iter_changes(root):
+    d = os.path.join(root, CHANGE_DIR)
+    if not os.path.isdir(d):
+        return
+    for name in sorted(os.listdir(d)):
+        if name.endswith(".json"):
+            rec = read_change(root, name[:-5])
+            if rec:
+                yield rec
+
+
+def abs_inside(root, rel):
+    rel = fix_path(rel).rstrip("/")
+    if not rel or rel.startswith("../") or "/../" in "/%s/" % rel:
+        raise ValueError("path is outside the project root")
+    target = os.path.abspath(os.path.join(root, *rel.split("/")))
+    base = os.path.abspath(root)
+    if os.path.commonpath([base, target]) != base:
+        raise ValueError("path is outside the project root")
+    return target
+
+
+def open_change(root, rel, owner, task):
+    """Snapshot a small text file. Missing, binary, huge and directory paths get a record without bytes."""
+    try:
+        rec = {
+            "path": rel, "owner": owner, "task": task, "status": "open",
+            "started": iso(utcnow()), "snapshot": False, "existed": False, "reason": "",
+        }
+        blob = None
+        if rel.endswith("/"):
+            rec["reason"] = "directory"
+        else:
+            target = abs_inside(root, rel)
+            if os.path.isfile(target):
+                if os.path.getsize(target) > SNAPSHOT_MAX:
+                    rec["reason"] = "too-large"
+                    rec["existed"] = True
+                else:
+                    with open(target, "rb") as f:
+                        blob = f.read()
+                    if b"\x00" in blob[:8192]:
+                        rec["reason"] = "binary"
+                        rec["existed"] = True
+                        blob = None
+                    else:
+                        rec["snapshot"] = True
+                        rec["existed"] = True
+            elif os.path.exists(target):
+                rec["reason"] = "not-a-file"
+            else:
+                rec["reason"] = "absent"
+        for _ in range(5):
+            cid = next_change_id(root)
+            rec["id"] = cid
+            if rec["snapshot"] and blob is not None:
+                with open(os.path.join(changes_dir(root), cid + ".before"), "wb") as f:
+                    f.write(blob)
+            try:
+                write_new(os.path.join(changes_dir(root), cid + ".json"), rec)
+                return cid
+            except FileExistsError:
+                continue
+    except (OSError, ValueError):
+        return ""
+    return ""
+
+
+def supersede_foreign_changes(root, rel, owner):
+    for rec in list(iter_changes(root) or []):
+        if rec.get("status") == "open" and rec.get("owner") != owner and overlaps(rec.get("path", ""), rel):
+            close_change(root, rec.get("id"), "superseded")
+
+
+def attach_change(root, rel, owner, task):
+    supersede_foreign_changes(root, rel, owner)
+    cid = open_change(root, rel, owner, task)
+    if not cid:
+        return ""
+    fp = os.path.join(locks_dir(root), lock_name(rel))
+    cur = read_lock(fp)
+    if cur and cur.get("owner") == owner:
+        cur["change_id"] = cid
+        try:
+            replace_data(fp, cur)
+        except OSError:
+            pass
+    return cid
+
+
+def enqueue(root, rel, waiter, task):
+    """Append waiter to the live overlapping lock. Best-effort: a lost race still leaves the LOCKED result."""
+    try:
+        now = utcnow()
+        for fp, d in all_locks(root):
+            if not d or is_expired(d, now) or not overlaps(d["path"], rel) or d.get("owner") == waiter:
+                continue
+            q = [x for x in (d.get("queue") or []) if isinstance(x, dict) and x.get("agent")]
+            if any(x.get("agent") == waiter for x in q):
+                return d
+            q.append({"agent": waiter, "task": (task or "-")[:80], "since": iso(now)})
+            d["queue"] = q
+            replace_data(fp, d)
+            return d
+    except OSError:
+        return None
+    return None
+
+
+def hierarchy_owner(root, rel):
+    fp = os.path.join(root, "production", "team", "hierarchy.json")
+    try:
+        with open(fp, encoding="utf-8") as f:
+            doc = json.load(f)
+    except (OSError, ValueError):
+        return "—"
+    agents = doc.get("agents") if isinstance(doc, dict) else None
+    if not isinstance(agents, dict):
+        return "—"
+    rel_key = fix_path(rel).lower().rstrip("/")
+    best, best_len = "—", -1
+    for name, v in agents.items():
+        if not isinstance(v, dict):
+            continue
+        for prefix in v.get("owns") or []:
+            p = fix_path(str(prefix)).lower().rstrip("/")
+            if p and (rel_key == p or rel_key.startswith(p + "/")) and len(p) > best_len:
+                best, best_len = str(name), len(p)
+    return best
+
+
+@contextlib.contextmanager
+def overlap_guard(root, wait=8.0):
+    """One acquirer at a time, so a directory lock and a file under it cannot both survive."""
+    g = os.path.join(locks_dir(root), ".overlap.lck")
+    end = time.time() + wait
+    held = False
+    while time.time() < end:
+        try:
+            fd = os.open(g, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.close(fd)
+            held = True
+            break
+        except FileExistsError:
+            if not young(g, 10):
+                safe_remove(g)
+                continue
+            time.sleep(0.01)
+    try:
+        yield held
+    finally:
+        if held:
+            safe_remove(g)
+
+
+def acquire_one(root, rel, owner, task, ttl, purpose, state=None):
+    with overlap_guard(root) as held:
+        if not held:
+            return "conflict", {"owner": "?", "path": rel, "expires": "?", "task": "?"}
+        return acquire_one_locked(root, rel, owner, task, ttl, purpose, state)
+
+
+def acquire_one_locked(root, rel, owner, task, ttl, purpose, state=None):
     """Returns (status, data) status in created|renewed|conflict."""
     ld = locks_dir(root)
     fp = os.path.join(ld, lock_name(rel))
     now = utcnow()
-    data = {
-        "path": rel, "owner": owner, "task": task, "purpose": purpose,
-        "started": iso(now), "expires": iso(now + dt.timedelta(minutes=ttl)),
-    }
+    data = fresh_lock(rel, owner, task, purpose, now, ttl, state)
     conf = foreign_conflicts(root, rel, owner)
     if conf:
         return "conflict", conf[0]
@@ -277,7 +551,7 @@ def acquire_one(root, rel, owner, task, ttl, purpose):
                     return "conflict", {"owner": "?", "path": rel, "expires": "?", "task": "?"}
             elif not is_expired(cur, now):
                 if cur["owner"] == owner:
-                    data["started"] = cur.get("started", data["started"])
+                    carry_hold(data, cur, state)
                     replace_data(fp, data)
                     return "renewed", data
                 return "conflict", cur
@@ -289,7 +563,7 @@ def acquire_one(root, rel, owner, task, ttl, purpose):
                 if (again is None and not young(fp)) or (again is not None and is_expired(again, utcnow())):
                     safe_remove(fp)
                 elif again is not None and again["owner"] == owner:
-                    data["started"] = again.get("started", data["started"])
+                    carry_hold(data, again, state)
                     replace_data(fp, data)
                     return "renewed", data
                 elif again is not None:
@@ -309,6 +583,7 @@ def cmd_acquire(a):
     root = find_root(a.root)
     owner = a.owner or os.environ.get("CCGS_AGENT") or "session"
     ttl = max(1, min(a.ttl, MAX_TTL_MIN))
+    state = getattr(a, "state", None)
     done, rc = [], 0
     for p in a.paths:
         try:
@@ -317,18 +592,87 @@ def cmd_acquire(a):
             print("ERROR: %s" % e, file=sys.stderr)
             rc = 2
             break
-        st, d = acquire_one(root, rel, owner, a.task or "-", ttl, a.purpose or "")
+        try:
+            dec = B.decide(root, owner, rel)
+        except ValueError as e:
+            print("ERROR: %s" % e, file=sys.stderr)
+            rc = 2
+            break
+        if dec["verdict"] != "allow":
+            try:
+                B.note_decision(root, owner, rel, dec, task=a.task or "-")
+            except (OSError, ValueError) as e:
+                print("ERROR: impact log: %s" % e, file=sys.stderr)
+            print(B.explain(dec, owner), file=sys.stderr)
+            rc = 1
+            break
+        elif dec.get("via") == "agreement":
+            try:
+                B.note_decision(root, owner, rel, dec, task=a.task or "-")
+            except (OSError, ValueError) as e:
+                print("ERROR: impact log: %s" % e, file=sys.stderr)
+        if (os.environ.get("CCGS_TRUTH_MODE") or "enforce").lower() != "off":
+            try:
+                gdec = G.decide(root, owner, rel)
+            except ValueError as e:
+                print("ERROR: %s" % e, file=sys.stderr)
+                rc = 2
+                break
+            if gdec["verdict"] != "allow":
+                print(G.explain(gdec), file=sys.stderr)
+                rc = 1
+                break
+        st, d = acquire_one(root, rel, owner, a.task or "-", ttl, a.purpose or "", state)
         if st == "conflict":
+            if d.get("owner") not in (None, "", "?", owner):
+                queued = enqueue(root, rel, owner, a.task or "-")
+                if queued and any(isinstance(x, dict) and x.get("agent") == owner for x in (queued.get("queue") or [])):
+                    print("QUEUED %s behind %s" % (owner, queued.get("owner")), file=sys.stderr)
             print("LOCKED %s by %s (task %s) until %s" % (rel, d.get("owner"), d.get("task"), d.get("expires")), file=sys.stderr)
             rc = 1
             break
-        done.append((rel, st))
+        cid = attach_change(root, rel, owner, a.task or "-") if st == "created" else ""
+        done.append((rel, st, cid))
         print("%s %s (owner=%s, expires %s)" % (st.upper(), rel, owner, d["expires"]))
-    if rc:  # all-or-nothing: undo the locks created in this call
-        for rel, st in done:
+    if rc:  # all-or-nothing: undo the locks created in this call (a renewed lock stays)
+        for rel, st, cid in done:
             if st == "created":
                 safe_remove(os.path.join(locks_dir(root), lock_name(rel)))
+                drop_change(root, cid)
     return rc
+
+
+def queue_agents(d):
+    return [x.get("agent") for x in (d.get("queue") or []) if isinstance(x, dict) and x.get("agent") and x.get("agent") != d.get("owner")]
+
+
+def release_held(root, fp, d, force_drop):
+    """Empty queue: delete the lock. A live queue passes the file to the first waiter. Expiry never promotes."""
+    queue = queue_agents(d)
+    cid = d.get("change_id") or ""
+    if force_drop or is_expired(d) or not queue:
+        extra = {"queue_dropped": queue} if queue else None
+        close_change(root, cid, "expired" if is_expired(d) else "released", extra)
+        safe_remove(fp)
+        return "RELEASED %s" % d["path"]
+    close_change(root, cid, "released")
+    nxt = queue[0]
+    rest = queue[1:]
+    nxt_item = next(x for x in (d.get("queue") or []) if isinstance(x, dict) and x.get("agent") == nxt)
+    now = utcnow()
+    data = fresh_lock(d["path"], nxt, nxt_item.get("task") or "-", "passed from %s" % d.get("owner"), now, DEFAULT_TTL_MIN, "editing")
+    data["queue"] = [x for x in (d.get("queue") or []) if isinstance(x, dict) and x.get("agent") in rest]
+    replace_data(fp, data)
+    cid2 = open_change(root, d["path"], nxt, data["task"])
+    if cid2:
+        cur = read_lock(fp)
+        if cur and cur.get("owner") == nxt:
+            cur["change_id"] = cid2
+            try:
+                replace_data(fp, cur)
+            except OSError:
+                pass
+    return "PASSED %s to %s" % (d["path"], nxt)
 
 
 def cmd_release(a):
@@ -338,8 +682,7 @@ def cmd_release(a):
     if a.all:
         for fp, d in all_locks(root):
             if d is not None and d["owner"] == owner:
-                safe_remove(fp)
-                print("RELEASED %s" % d["path"])
+                print(release_held(root, fp, d, force_drop=False))
         return 0
     for p in a.paths:
         try:
@@ -351,12 +694,14 @@ def cmd_release(a):
         d = read_lock(fp) if os.path.exists(fp) else None
         if not os.path.exists(fp):
             print("NOT LOCKED %s" % rel)
-        elif d is not None and d["owner"] != owner and not a.force and not is_expired(d):
+        elif d is None:
+            safe_remove(fp)
+            print("RELEASED %s" % rel)
+        elif d["owner"] != owner and not a.force and not is_expired(d):
             print("REFUSED %s is held by %s (use --force as an authorised lead)" % (rel, d["owner"]), file=sys.stderr)
             rc = 1
         else:
-            safe_remove(fp)
-            print("RELEASED %s" % rel)
+            print(release_held(root, fp, d, force_drop=d["owner"] != owner))
     return rc
 
 
@@ -426,6 +771,10 @@ def cmd_gc(a):
                         continue
                     again = read_lock(fp)  # re-check: the owner may have renewed it meanwhile
                     if (again is None and not young(fp, 60)) or (again is not None and is_expired(again, utcnow())):
+                        # Expiry does not promote the queue. Waiters must acquire again.
+                        if again and again.get("change_id"):
+                            dropped = queue_agents(again)
+                            close_change(root, again.get("change_id"), "expired", {"queue_dropped": dropped} if dropped else None)
                         if safe_remove(fp):
                             n += 1
                             if not a.quiet:
@@ -598,21 +947,49 @@ def guard_paths(data):
     return out
 
 
+def boundary_and_truth(root, caller, rel):
+    """Responsibility boundaries (section 19) and governance (section 21) for an identified caller.
+    Returns None (allowed) or a refusal message. Runs even when CCGS_LOCK_MODE=off; CCGS_BOUNDARY_MODE=off and
+    CCGS_TRUTH_MODE=off skip only their own check. Exempt team-record paths are not checked."""
+    if not caller or any(rel.lower().startswith(x) for x in EXEMPT_PREFIXES):
+        return None
+    if (os.environ.get("CCGS_BOUNDARY_MODE") or "enforce").lower() != "off":
+        dec = B.decide(root, caller, rel)
+        if dec["verdict"] != "allow" or dec.get("via") == "agreement":
+            try:
+                B.note_decision(root, caller, rel, dec, task="-")
+            except (OSError, ValueError):
+                pass
+        if dec["verdict"] != "allow":
+            return B.explain(dec, caller)
+    if (os.environ.get("CCGS_TRUTH_MODE") or "enforce").lower() != "off":
+        gdec = G.decide(root, caller, rel)
+        if gdec["verdict"] != "allow":
+            return G.explain(gdec)
+    return None
+
+
 def cmd_guard(a):
     """PreToolUse hook for Write/Edit/MultiEdit/NotebookEdit and MCP write tools. Fail-closed (v1.3.0 draft): an unreadable
     payload, a missing project root or any internal error => exit 2 with the reason on stderr. A payload without a write
-    target, and a target outside the project, are allowed (nothing to guard)."""
+    target, and a target outside the project, are allowed (nothing to guard). Responsibility boundaries and governance
+    (boundaries.py, governance.py) are enforced for an identified caller even when CCGS_LOCK_MODE=off."""
     try:
         mode = (os.environ.get("CCGS_LOCK_MODE") or "block").lower()
-        if mode == "off":
-            return 0
         heartbeat(a)
-        data = read_hook_input()
+        try:
+            data = read_hook_input()
+        except HookInputError:
+            if mode == "off":
+                return 0
+            raise
         paths = guard_paths(data)
         if not paths:
             return 0
         root = find_root(a.root)
         if not os.path.isdir(root):
+            if mode == "off":
+                return 0
             raise OSError("project root %r does not exist" % root)
         caller = caller_of(data)
         notes = []
@@ -622,17 +999,20 @@ def cmd_guard(a):
                 rels.append(norm_rel(root, p))
             except ValueError:
                 pass
+        for rel in rels:
+            refusal = boundary_and_truth(root, caller, rel)
+            if refusal:
+                print(refusal, file=sys.stderr)
+                return 2
+        if mode == "off":
+            return 0
         st = stop_check(root, caller, rels=rels) if rels else None
         if st and st[0] == "block":
             print(st[1], file=sys.stderr)
             return 2
         if st:
             notes.append(st[1])
-        for p in paths:
-            try:
-                rel = norm_rel(root, p)
-            except ValueError:
-                continue  # outside the project root: not ours to guard
+        for rel in rels:
             res = evaluate(root, rel, caller, mode)
             if res is None:
                 continue
@@ -1078,6 +1458,130 @@ def emit_context(text):
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": text}}))
 
 
+def cmd_board(a):
+    root = find_root(a.root)
+    now = utcnow()
+    rows, covered = [], []
+    for _fp, d in all_locks(root):
+        if not d or is_expired(d, now):
+            continue
+        q = [role_label(x.get("agent")) for x in (d.get("queue") or []) if isinstance(x, dict) and x.get("agent")]
+        rows.append((d["path"], role_label(d.get("owner")), board_state(d), ", ".join(q) if q else "—"))
+        covered.append(d["path"])
+    for p in a.paths or []:
+        rel = norm_rel(root, p)
+        if any(overlaps(c, rel) for c in covered):
+            continue
+        who = hierarchy_owner(root, rel)
+        rows.append((rel, role_label(who), "Wolny", "—"))
+        covered.append(rel)
+    if not rows:
+        print("(brak blokad)")
+        return 0
+    headers = ("Plik", "Właściciel", "Stan", "Kolejka")
+    widths = [len(h) for h in headers]
+    for row in rows:
+        for i, cell in enumerate(row):
+            widths[i] = max(widths[i], len(cell))
+
+    def line(cells):
+        return "  ".join(cells[i].ljust(widths[i]) for i in range(len(cells))).rstrip()
+
+    print(line(headers))
+    print(line(tuple("-" * w for w in widths)))
+    for row in rows:
+        print(line(row))
+    return 0
+
+
+def cmd_pre_merge(a):
+    root = find_root(a.root)
+    owner = a.owner or os.environ.get("CCGS_AGENT") or "session"
+    now = utcnow()
+    bad = []
+    for p in a.paths:
+        rel = norm_rel(root, p)
+        for _fp, d in all_locks(root):
+            if d and not is_expired(d, now) and d.get("owner") != owner and overlaps(d.get("path", ""), rel):
+                bad.append("LOCK %s held by %s until %s" % (d.get("path"), d.get("owner"), d.get("expires")))
+        for rec in iter_changes(root):
+            if rec.get("status") == "open" and rec.get("owner") != owner and overlaps(rec.get("path", ""), rel):
+                bad.append("CHANGE %s open by %s on %s" % (rec.get("id"), rec.get("owner"), rec.get("path")))
+    if bad:
+        for line in bad:
+            print(line, file=sys.stderr)
+        print("PRE-MERGE BLOCKED", file=sys.stderr)
+        return 1
+    print("PRE-MERGE OK")
+    return 0
+
+
+def cmd_changes(a):
+    root = find_root(a.root)
+    rows = [r for r in iter_changes(root) if not a.status or r.get("status") == a.status]
+    if a.json:
+        print(json.dumps({"changes": rows}, indent=2, ensure_ascii=False))
+        return 0
+    if not rows:
+        print("No change records.")
+        return 0
+    for r in rows:
+        snap = "snapshot" if r.get("snapshot") else (r.get("reason") or "no-snapshot")
+        print("%s  %-12s %-18s %s  %s" % (r.get("id"), r.get("status"), r.get("owner"), r.get("path"), snap))
+    return 0
+
+
+def cmd_rollback(a):
+    root = find_root(a.root)
+    owner = a.owner or os.environ.get("CCGS_AGENT") or "session"
+    rec = read_change(root, a.change_id)
+    if not rec:
+        print("ERROR: no change record %s" % a.change_id, file=sys.stderr)
+        return 2
+    if rec.get("status") != "open":
+        print("REFUSED %s is %s (rollback only while the change is open)" % (rec["id"], rec.get("status")), file=sys.stderr)
+        return 1
+    if rec.get("owner") != owner and not a.force:
+        print("REFUSED %s belongs to %s" % (rec["id"], rec.get("owner")), file=sys.stderr)
+        return 1
+    rel = rec.get("path") or ""
+    now = utcnow()
+    for _fp, d in all_locks(root):
+        if d and not is_expired(d, now) and overlaps(d.get("path", ""), rel) and d.get("owner") != owner and not a.force:
+            print("REFUSED %s is held by %s" % (rel, d.get("owner")), file=sys.stderr)
+            return 1
+    try:
+        target = abs_inside(root, rel) if not str(rel).endswith("/") else None
+    except ValueError as e:
+        print("ERROR: %s" % e, file=sys.stderr)
+        return 2
+    if not rec.get("snapshot"):
+        if rec.get("reason") == "absent" and target and not os.path.isdir(target):
+            if os.path.isfile(target):
+                os.remove(target)
+            rec["status"] = "reverted"
+            rec["closed"] = iso(utcnow())
+            write_change(root, rec)
+            print("REVERTED %s %s (removed; it did not exist at acquire)" % (rec["id"], rel))
+            return 0
+        print("REFUSED %s has no snapshot (%s)" % (rec["id"], rec.get("reason") or "no-snapshot"), file=sys.stderr)
+        return 1
+    blob_path = os.path.join(root, CHANGE_DIR, rec["id"] + ".before")
+    if not os.path.isfile(blob_path):
+        print("REFUSED %s snapshot file is missing" % rec["id"], file=sys.stderr)
+        return 1
+    with open(blob_path, "rb") as f:
+        blob = f.read()
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "wb") as f:
+        f.write(blob)
+    rec["status"] = "reverted"
+    rec["closed"] = iso(utcnow())
+    write_change(root, rec)
+    print("REVERTED %s %s" % (rec["id"], rel))
+    return 0
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):  # Polish characters must not crash a cp1250/cp852 console
         try:
@@ -1089,11 +1593,16 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("acquire"); s.add_argument("paths", nargs="+"); s.add_argument("--owner"); s.add_argument("--task")
     s.add_argument("--ttl", type=int, default=DEFAULT_TTL_MIN, help="minutes (default 120, max 1440)"); s.add_argument("--purpose")
+    s.add_argument("--state", choices=LOCK_STATES, default=None, help="editing (Edycja) or locked (Zablokowany)")
     s.set_defaults(fn=cmd_acquire)
     s = sub.add_parser("release"); s.add_argument("paths", nargs="*"); s.add_argument("--owner"); s.add_argument("--all", action="store_true"); s.add_argument("--force", action="store_true")
     s.set_defaults(fn=cmd_release)
     s = sub.add_parser("status"); s.add_argument("path", nargs="?"); s.add_argument("--owner"); s.set_defaults(fn=cmd_status)
     s = sub.add_parser("list"); s.add_argument("--all", action="store_true"); s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_list)
+    s = sub.add_parser("board"); s.add_argument("paths", nargs="*"); s.set_defaults(fn=cmd_board)
+    s = sub.add_parser("pre-merge"); s.add_argument("paths", nargs="+"); s.add_argument("--owner"); s.set_defaults(fn=cmd_pre_merge)
+    s = sub.add_parser("changes"); s.add_argument("--status", default=""); s.add_argument("--json", action="store_true"); s.set_defaults(fn=cmd_changes)
+    s = sub.add_parser("rollback"); s.add_argument("change_id"); s.add_argument("--owner"); s.add_argument("--force", action="store_true"); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser("gc"); s.add_argument("--dry-run", action="store_true"); s.add_argument("--quiet", action="store_true"); s.set_defaults(fn=cmd_gc)
     s = sub.add_parser("guard"); s.set_defaults(fn=cmd_guard)
     s = sub.add_parser("guard-bash"); s.set_defaults(fn=cmd_guard_bash)

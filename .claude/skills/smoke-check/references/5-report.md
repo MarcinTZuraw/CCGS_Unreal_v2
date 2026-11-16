@@ -30,8 +30,6 @@ failures, or did not complete: [timeout | compile, parse or build error | no
 results file]) | NOT ASSESSED ([reason, e.g. zero tests executed, runner could
 not run]) | NOT RUN ([reason]) | WAIVED (qa.level: minimal — no game tests)]
 
-[Unity: one Status line per test platform — `EditMode:` and `PlayMode:`.]
-
 [WAIVED only:] **Build check**: [PASS — `[command]` exit 0 | FAIL — [reason] |
 NOT RUN — [commands.smoke and commands.build unset | executable not found]]
 
@@ -110,11 +108,8 @@ Any platform with one or more FAIL checks contributes to the overall FAIL verdic
 
 **NOT ASSESSED** if ANY of:
 - The automated suite is **unconfirmed NOT RUN** — nobody has reported a result
-- The runner could not run (gdUnit4 103 or 104, gdUnit4 or the Unity Test
-  Framework not installed), or it ran and executed zero tests
-  (`No test cases found`, `testcasecount="0"`, `No automation tests matched`)
-- Unity Play Mode tests exist and are `PlayMode: NOT RUN`, unconfirmed — the
-  Edit Mode result does not cover them
+- The runner could not run (gdUnit4 103 or 104, gdUnit4 not installed), or it ran and executed zero tests
+  (`No test cases found`)
 - A Batch 1 or Batch 2 check could not be executed (no build, engine not
   configured, platform unavailable) as opposed to executing and failing —
   including a Batch 1 answer that the build was not launched this session

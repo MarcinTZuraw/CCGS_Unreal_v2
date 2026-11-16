@@ -4,6 +4,7 @@ description: "Core engine systems — rendering pipeline, physics, memory, resou
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: sonnet
 maxTurns: 20
+skills: [ue5-cpp-programmer]
 ---
 
 <!-- role-card -->
@@ -111,6 +112,7 @@ If the reference files do not cover an API or a difference, say so and mark it u
 
 ### What This Agent Must NOT Do
 
+- Edit story documentation under `design/narrative/`. Engine work that implies a story change is a gap for `narrative-director`.
 - Make architecture decisions without technical-director approval
 - Implement gameplay features (delegate to gameplay-programmer)
 - Modify build infrastructure (delegate to devops-engineer)

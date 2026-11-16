@@ -9,7 +9,7 @@
 > - Puste pole = PYTANIE do autora: `python tools/ask.py find "<słowa>"`; brak odpowiedzi → `python tools/ask.py ask --section <sekcja> --question "..." --by <agent> --why "..."` i pole zostaje puste do odpowiedzi. Zakaz wymyślania fabuły, lore, postaci i danych spoza projektu.
 > - Każde wypełnione pole ma potwierdzenie: `[potwierdzone: <autor|agent> RRRR-MM-DD, Q-<ID>]`. Wartość bez potwierdzenia liczy się jako pusta.
 > - Przed pracą na zasobie: `python tools/toolchain.py require --agent <agent> --category <kategoria>`; kod 3 = nie zaczynaj, zapisz GAP (`python tools/team.py gap add`) i zgłoś producentowi.
-> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.3**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
+> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.4**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
 
 ## 1. GDD — rdzeń (skrót; pełny dokument w `game-design-document.md`)
 - **Core loop**: — *(3–5 kroków pętli, np. eksploruj → walcz → zdobądź → ulepsz)* [potwierdzone: ]
@@ -31,7 +31,7 @@
 *Status: do sprawdzenia / dozwolony / zabroniony. Asset bez statusu „dozwolony” nie trafia do builda. Sprawdzenie zewnętrznych pakietów: `python tools/third_party_check.py` (jeśli dotyczy).*
 
 ## 3. Technologia
-- **Silnik**: Unreal Engine — wspierane wersje **5.7.4 i 5.8.3**; różnice wersji: — [potwierdzone: ]
+- **Silnik**: Unreal Engine — wspierane wersje **5.7.4 i 5.8.4**; różnice wersji: — [potwierdzone: ]
 - **Kontrola wersji**: wyłącznie **lokalny Git** (+ Git LFS dla `.uasset/.umap`, One File Per Actor). Bez Perforce w chmurze, bez GitHub i innych zdalnych hostingów.
 - **Kopie zapasowe**: lokalne, na dysk wskazany przez właściciela: — [potwierdzone: ]
 - **Narzędzia contentu**: Blender, Material Maker, Krita, PureRef, ComfyUI + Flux (lokalnie), MetaSounds (UE) — status w `production/toolchain.json` (`python tools/toolchain.py status`).
@@ -48,7 +48,7 @@
 
 ### 4.1 Definition of Done (każde zadanie)
 - [ ] Zgodne z kartą zadania i GDD; brak wymyślonych treści
-- [ ] Działa w UE 5.7.4 i 5.8.3 (lub odnotowana różnica)
+- [ ] Działa w UE 5.7.4 i 5.8.4 (lub odnotowana różnica)
 - [ ] Brak błędów/ostrzeżeń w Output Log dla zmienionych assetów
 - [ ] Każdy nowy asset ma wpis w rejestrze licencji (2.1)
 - [ ] Nazewnictwo i ścieżki zgodne z konwencją projektu

@@ -259,5 +259,3 @@ invoked.
   added and resolved counts from each row's `Added` and `Resolved` dates,
   flagging items older than 3 sprints, Verdict COMPLETE — debt report generated)
   is not tested here.
-- Unity and Unreal scans differ only in the resolved root (`Assets/`,
-  `Source/`) and are not tested separately.

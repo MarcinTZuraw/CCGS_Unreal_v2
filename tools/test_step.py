@@ -44,7 +44,9 @@ def make_project(root):
         os.makedirs(os.path.join(root, "production", d), exist_ok=True)
     os.makedirs(os.path.join(root, "production", "team"), exist_ok=True)
     shutil.copy(os.path.join(KIT, "production", "team", "hierarchy.json"), os.path.join(root, "production", "team", "hierarchy.json"))
-    shutil.copy(os.path.join(KIT, "production", "toolchain.json"), os.path.join(root, "production", "toolchain.json"))
+    # Fresh template registry, not the shipped one: the shipped registry carries owner
+    # assignments (modeling/concept-art = Blender 5.2) that these tests must not depend on.
+    run(TC, "--root", root, "init")
     for a in AGENTS:
         for s in ("inbox", "outbox"):
             os.makedirs(os.path.join(root, "production", "team", a, s), exist_ok=True)

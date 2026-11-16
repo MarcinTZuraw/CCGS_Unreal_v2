@@ -1,5 +1,67 @@
 # Changelog
 
+## CCGS_Unreal_v2 — merge of both lines — 2026-11-16
+
+One repository again. The nested copy's line (team system with boundaries, memory levels, governance, WuGieL, seven Agent Skills packages, imported UE knowledge skills) is merged into `ccgs-aaa-ue574-20261107` (UE 5.7.4 AAA line, task cards, step/gate prechecks, asset provenance, UE command tools). Nothing from either line is dropped on purpose; Godot and Unity stay disabled under `_wylaczone_agenci/`.
+
+### Engines
+- Both engines fully supported, by the owner's decision of 2026-11-16: Unreal Engine **5.7.4** and Unreal Engine **5.8.4**. The 5.8 line moved from 5.8.3 to exactly 5.8.4. `project.yaml` `engine.version` picks the line ("5.7" or "5.8"); install paths stay out of the repo (`UE_ROOT`, `--ue-root`, `project.local.yaml`).
+- GAP-001 (engine pin) filled with `--source user`; `PROJECT_TRUTH.md` updated and re-approved.
+- Per-engine plugin lists added as empty placeholders: `project.yaml` `engine_plugins` and `production/toolchain.json` `engine_plugins` (`ue_5_7_4`, `ue_5_8_4`). Which plugins to enable is an open owner decision.
+
+### Merge decisions
+- Hardening from this line wins where the two disagree: the fail-closed path guard, the MCP write matcher on the lock guard, task cards on handoffs, the loose-allow-rule check.
+- Same-named skills (`ue-bp-cpp-boundary`, `ue-cpp-conventions`, `ue-enhanced-input`): this line's procedure stays in `SKILL.md`; the nested knowledge text moves to `references/knowledge.md`.
+- Testing-framework catalog: union, 143 skills and 40 agents; the Godot knowledge spec moves to `_wylaczone_agenci/skill-tests/godot/`; the utility `peer-review` spec is superseded by `review/peer-review.md`.
+- Nested tests adapted where this line's stricter contracts apply (task cards, `--source` on filled gaps, the template toolchain registry in fixtures, the Unreal `Plugins/` layout for the third-party check, the MCP lock-guard matcher).
+
+### Known open items
+- `Plugins/UnrealClaude/` and `third_party/blender_mcp/` are not in the repository (they were absent in the nested copy too); their tests stay red until the sources are added.
+- The nested personal-reference lint flags this line's scratch-sandbox paths and the AAA plan briefs; the nested history-author check flags existing authors.
+
+## CCGS_Unreal_v2 — 2026-11-15
+
+### Added
+- Three memory levels. `python tools/team.py briefing <agent>` writes a Polish next-day report (personal, team, project) to `production/memory/briefing/<agent>.md`. Explicit notes: `team.py note`. `/day-start` and `/day-end` generate it. The English `previous-day.md` digest stays.
+- File-lock concurrency on the existing registry: owner, start, expiry, edit vs locked state, waiter queue, Polish `locks.py board`, `pre-merge`, and a change log with `rollback`. Expiry does not hand the lock to the queue. Git worktrees are not this mechanism.
+- Responsibility boundaries (`production/team/boundaries.json`): C++ agents cannot edit `design/narrative/`; `ai-programmer` cannot edit audio paths until `audio-director` grants an agreement.
+- Impact board for `technical-director` (`python tools/team.py boundary impacts`), including writes that were refused.
+- Enforcement on `locks.py acquire` and the PreToolUse guard when the caller is known.
+- Departments (`production/team/departments.json`) over the existing hierarchy. WuGieL reports to the directorate and does not edit product files. Every WuGieL report carries exactly four repair proposals.
+- Five checks: `PROJECT_TRUTH.md` plus `production/truth/approval.json`, task `depends_on` (you cannot finish while your own dependencies are open), owner plus reviewer plus acceptance, gap proposals that do not fill a gap, and a source required before `gap set filled`. Compliance runs on `locks.py acquire` and the guard. `CCGS_TRUTH_MODE=off` skips only that check. A missing `departments.json` allows the write.
+- Blender 5.2 is the modeling program, wired to the official Blender Lab MCP and then to the CCGS toolchain. The add-on minimum is Blender 5.1.0. Login stays unconfirmed until Blender 5.2 is open. Note: `docs/BLENDER-MCP.md`.
+- `tools/configure_blender_52.py` installs that add-on only into Blender 5.2. Blender 4.10 and 5.1 are left as they are.
+- OpenRouter is not part of the kit. Free Blender 5.2 is the concept-art program in its place. Login stays unconfirmed.
+- UnrealMCP (community CodeFizz, MPL-2.0) was checked and left uninstalled. The Python package `unrealmcp` and `execute_python` are refused. The repo's requirements say UE 5.7. Note: `docs/UNREALMCP.md`.
+- A 25-command Gameplay Ability catalog (`cfa`) was refused. Engine facts for the 5.8 pin stay. No health, stamina, or ability assets are added. Note: `docs/GAS-POLECENIA.md`.
+- A Blueprint plan tutorial and 10 struct and enum commands (`cfa`) were refused. Editor rules for the 5.8 pin stay. No spawner, menu, movement, or loot assets are added. Note: `docs/BLUEPRINT-POLECENIA.md`.
+- A CodeFizz editor catalog for Blueprints, materials, Niagara, Control Rig, animation, MetaSound, and Sound Cue was refused. Editor rules for the 5.8 pin stay. No material, effect, character, animation, or sound assets are added. Audio stays with `audio-director`. Note: `docs/EDYTOR-POLECENIA.md`.
+- A CodeFizz catalog for Mutable, procedural vegetation, landscape, world partition, Enhanced Input, UMG, data tables, and curves was refused. Engine rules for the 5.8 pin stay. No character, tree, river, input action, or table is added. Note: `docs/SWIAT-DANE.md`.
+- The Character Skills marketplace manual (UE4, version 1.0) was refused as a content pack. No skill component, mannequin, animation, sound, or enemy content is added. The skill constructor stays: adapted to the 5.8 pin, it feeds a skill tree. The stock water volume rule stays. Note: `docs/CHARACTER-SKILLS.md`.
+- A CodeFizz catalog for the console, traces, packaging, editor UI, OpenRouter images, and in-editor Python was refused. Console safety rules for the 5.8 pin stay. No cvar, package, or generated image is added. Note: `docs/NARZEDZIA-EDYTORA.md`.
+- The checked catalogs now have one map. Each row names what stays, what is refused, and the owner. Note: `docs/KATALOGI.md`.
+- The active roster is 40 agents and 128 skills (91 slash commands). The root README and the skill-testing catalog quote that roster. Godot agents and `gd-*` skills stay disabled. Skill frontmatter may carry `engine-pin` and `upstream-name`. The personal-path scan skips `node_modules`.
+- History headed for a public host keeps the studio identity. The personal-path check also rejects any other mailbox on a commit.
+- Prompt notes from 16 November 2026 stay as six short prompts. The editor-driving product, generated assets, the mannequin, and the inventory scaffold are refused. the private game stays on the user's PC. Note: `docs/PROMPTY.md`.
+- Files from that PC stay there. The module name and the subtitle stay as labels. Plot, the map, build scripts, the gold notes, the Cesium cache, and the wipe alarm stay out. the editor product is not installed. Note: `docs/PLIKI-PC.md`.
+- The user kept the kanon text. Plot, dialogue rules, names, and the faction roster stay in `design/narrative/REMOVED.md`. The wipe is not carried out. The map, the scripts, and the gold notes stay out.
+- Geopogo OSM City Data Loader was checked against the kit and left uninstalled. The vendor documents UE 5.3 or 5.7, Windows 64-bit. The approved pin stays UE 5.8. Note: `docs/GEOPOGO.md`.
+- Seven Agent Skill packages (`SKILL.md`, `references/`, `scripts/`): UE5_CPP_PROGRAMMER, UE5_BLUEPRINT_SPECIALIST, BLENDER_CITY_BUILDER, NPC_AI_ENGINEER, WORLD_OPTIMIZATION, LORE_GUARD, WU GIEL_TESTING_PROTOCOL. They load when the task matches. They do not add project facts. Gates: `python tools/test_agent_skills.py`.
+- UnrealClaude 1.5.1 (Natfii, MIT) vendored at `Plugins/UnrealClaude`, commit `1f978379f0ff9d3af2b3e4032131cc003fa04dcb`, with the MCP bridge `ue5-mcp-server` 1.5.0. `python tools/install_unrealclaude.py` installs bridge dependencies. The plugin declares EngineVersion 5.7.0 and does not change the UE 5.8 pin. Script auto-approve stays off. The editor plugin is not compiled here.
+
+## CCGS_Unreal_v2 overlay 2.0.0 — 2026-11-12
+
+### Added
+- Unreal edition overlay: engine pin **UE 5.8**, active `unreal-*` / `ue-*` agents
+- 35 skills imported from gamedev-skills/awesome-gamedev-agent-skills **v2.0.0** (Apache-2.0): `ue-*`, `disc-*`, `genre-*`, `wf-*`
+- Studio skills `ue-bp-cpp-boundary`, `ue-cpp-conventions`
+- Docs: `README_UNREAL_EDITION.md`, `docs/UE_SKILLS_IMPORTED.md`, `docs/engine-reference/unreal/VERSION.md`
+
+### Changed
+- Godot agents and `gd-*` skills moved under `_wylaczone_agenci/`
+- `project.yaml` / `CLAUDE.md` / agent roster retargeted to Unreal
+
+
 What's new in Claude Code Game Studios, written for the people using it.
 
 See [UPGRADING.md](UPGRADING.md) for step-by-step upgrade instructions, and
@@ -425,7 +487,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   command-line editor inside `UnrealEditor.app`. `/smoke-check` picks the
   commands for the machine it runs on and reports NOT ASSESSED for Unreal tests
   on macOS until `commands.test` is set. The sources are in
-  `docs/engine-reference/unreal/current-best-practices.md`.
+  `_wylaczone_agenci/engine-reference/unreal/current-best-practices.md`.
 
 ### Checks and hooks
 

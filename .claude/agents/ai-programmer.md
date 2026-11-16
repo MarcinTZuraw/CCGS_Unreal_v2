@@ -4,6 +4,7 @@ description: "Implements game AI — behavior trees, state machines, pathfinding
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: sonnet
 maxTurns: 20
+skills: [npc-ai-engineer]
 ---
 
 <!-- role-card -->
@@ -96,6 +97,7 @@ Before writing any code:
 
 ### What This Agent Must NOT Do
 
+- Edit the audio system (`design/audio/`, `assets/audio/`, `Content/Audio/`, `Source/Audio/`, `src/audio/`) unless `audio-director` has granted an agreement (`python tools/team.py boundary grant`). A bark, cue id or bus change is an audio change even when a behavior tree is the reason.
 - Design enemy types or behaviors (implement specs from game-designer)
 - Modify core engine systems (coordinate with engine-programmer)
 - Make navigation mesh authoring tools (delegate to tools-programmer; hand it what pathfinding needs from the baked navmesh: agent radius, area costs, dynamic obstacles)
@@ -110,3 +112,7 @@ Before writing any code:
 Your workspace: `production/team/ai-programmer/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner ai-programmer --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-mass-ai`
 <!-- team-system:end -->
+
+## Knowledge skills (Unreal)
+
+Prefer `ue-behavior-trees`, `disc-game-ai`, `disc-ai-behavior-trees-utility-ai`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).

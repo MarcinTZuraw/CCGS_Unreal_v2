@@ -174,10 +174,8 @@ fi
 
 # Code health quick check.
 #
-# Reads the ENGINE-SPECIFIC code root, not a literal `src/`. Hardcoding `src/`
-# made this line Godot-only: on a Unity or Unreal project the directory test
-# failed, the banner printed no code-health line at all, and a clean project and
-# an unreadable one looked identical. See resolve_code_root in yaml-helper.sh.
+# Reads the resolved code root, not a literal `src/`, so an unreadable project
+# never looks like a clean one. See resolve_code_root in yaml-helper.sh.
 #
 # Sourcing here is defensive: the two source sites above are both conditional,
 # so by this point the function may or may not exist.
@@ -189,11 +187,10 @@ if command -v resolve_code_root >/dev/null 2>&1; then
 else
     CODE_ROOT=""
 fi
-# Source files only, binaries skipped. Unity's code root is Assets/, which also
-# holds every texture, model and audio file: an unfiltered grep read all of
-# them, twice, inside this hook's 10s budget -- ahead of the session-state
-# block below, so a timeout here lost the recovery too -- and counted each
-# "Binary file ... matches" line as a TODO.
+# Source files only, binaries skipped: an unfiltered grep that reads textures,
+# models and audio inside this hook's 10s budget could time out ahead of the
+# session-state block below, and would count each "Binary file ... matches"
+# line as a TODO.
 if [ -n "$CODE_ROOT" ] && [ -d "$CODE_ROOT" ]; then
     _SS_SRC=(--include='*.gd' --include='*.cs' --include='*.cpp' --include='*.h' --include='*.hpp'
              --include='*.c' --include='*.py' --include='*.rs' --include='*.lua')
@@ -218,7 +215,7 @@ if [ -f project.yaml ] && [ -f CLAUDE.md ]; then
           | sed -n 's|^@docs/engine-reference/\([a-z]*\)/VERSION\.md.*|\1|p')
     # engine.name, not the first `name:` line: `project.name: Marrow` above the
     # engine block read as engine "marrow" and warned on a correct project. The
-    # first word only, so "Unreal Engine 5" is the unreal reference folder.
+    # first word only.
     CFG=$(awk '/^engine:/ { e = 1; next } e && /^[^[:space:]#]/ { exit }
                e && /^[[:space:]]+name:/ { sub(/^[[:space:]]+name:[[:space:]]*/, ""); gsub(/["'"'"']/, "");
                                            split($0, w, /[[:space:]#]/); print w[1]; exit }' \

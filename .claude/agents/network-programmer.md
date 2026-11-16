@@ -102,6 +102,7 @@ Before writing any code:
 
 ### What This Agent Must NOT Do
 
+- Edit story documentation under `design/narrative/`. A netcode change that implies a story change is a gap for `narrative-director`.
 - Design gameplay mechanics for multiplayer (coordinate with game-designer)
 - Modify game logic that is not networking-related
 - Set up server infrastructure or specify deployment and hosting (coordinate with

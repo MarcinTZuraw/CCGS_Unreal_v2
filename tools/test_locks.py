@@ -192,7 +192,12 @@ class AdversarialLockTests(unittest.TestCase):
         self.assertEqual(run(self.root, "acquire", "Source\\Game\\Hero.cpp", "--owner", "a", "--task", "T")[0], 0)
         self.assertEqual(run(self.root, "acquire", "source/game/HERO.CPP", "--owner", "b", "--task", "T")[0], 1)
         self.assertEqual(len(self.lockfiles()), 1)
-        self.assertEqual(run(self.root, "release", "SOURCE/GAME/hero.cpp", "--owner", "a")[0], 0)
+        # b is queued on that same lock, so a's release passes it on instead of deleting it
+        rc, out, _ = run(self.root, "release", "SOURCE/GAME/hero.cpp", "--owner", "a")
+        self.assertEqual(rc, 0)
+        self.assertIn("PASSED", out)
+        self.assertEqual(len(self.lockfiles()), 1)
+        self.assertEqual(run(self.root, "release", "source/game/hero.cpp", "--owner", "b")[0], 0)
         self.assertEqual(len(self.lockfiles()), 0)
 
     def test_polish_characters_and_spaces(self):
@@ -613,6 +618,166 @@ class ProtectedPathsTests(unittest.TestCase):
         ev = json.dumps({"tool_input": {"command": "rm %s" % rel}, "agent_type": "b-agent"})
         self.assertEqual(run(self.root, "guard-bash", stdin=ev)[0], 2)
         self.assertEqual(self.edit("production/locks/new~00000000.lock", agent="b-agent")[0], 0)  # no foreign record: nothing to protect
+
+
+class ConcurrencyTests(unittest.TestCase):
+    """Queue, pass-on-release, expiry without promotion, snapshot rollback, pre-merge, Polish board."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+        os.makedirs(os.path.join(self.root, ".claude"))
+        os.makedirs(os.path.join(self.root, "Source", "Game"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def locks_json(self):
+        return json.loads(run(self.root, "list", "--json")[1])["locks"]
+
+    def test_conflict_still_says_locked_and_queues(self):
+        f = "Source/Game/Q.cpp"
+        self.assertEqual(run(self.root, "acquire", f, "--owner", "a", "--task", "T1")[0], 0)
+        rc, _, err = run(self.root, "acquire", f, "--owner", "b", "--task", "T2")
+        self.assertEqual(rc, 1)
+        self.assertIn("LOCKED", err)
+        self.assertIn("QUEUED b behind a", err)
+        self.assertEqual(run(self.root, "acquire", f, "--owner", "a", "--task", "T1")[0], 0)  # renew keeps the queue
+        self.assertEqual([x["agent"] for x in self.locks_json()[0]["queue"]], ["b"])
+        rc, _, err = run(self.root, "acquire", f, "--owner", "b", "--task", "T2")
+        self.assertEqual(rc, 1)
+        self.assertEqual(len(self.locks_json()[0]["queue"]), 1)  # the same waiter is not queued twice
+
+    def test_release_passes_queue_and_empty_queue_stays_free(self):
+        f = "Source/Game/Q.cpp"
+        run(self.root, "acquire", f, "--owner", "a", "--task", "T1")
+        run(self.root, "acquire", f, "--owner", "b", "--task", "T2")
+        run(self.root, "acquire", f, "--owner", "c", "--task", "T3")
+        rc, out, _ = run(self.root, "release", f, "--owner", "a")
+        self.assertEqual(rc, 0)
+        self.assertIn("PASSED %s to b" % f, out)
+        row = self.locks_json()[0]
+        self.assertEqual(row["owner"], "b")
+        self.assertEqual([x["agent"] for x in row["queue"]], ["c"])
+        run(self.root, "release", f, "--owner", "b")
+        run(self.root, "release", f, "--owner", "c")
+        self.assertIn("No live locks", run(self.root, "list")[1])
+        rc, out, _ = run(self.root, "acquire", "Source/Game/Solo.cpp", "--owner", "a", "--task", "T")
+        self.assertEqual(rc, 0)
+        rc, out, _ = run(self.root, "release", "Source/Game/Solo.cpp", "--owner", "a")
+        self.assertIn("RELEASED", out)
+        self.assertNotIn("PASSED", out)
+        self.assertIn("No live locks", run(self.root, "list")[1])
+
+    def test_expiry_does_not_promote_the_queue(self):
+        f = "Source/Game/Q.cpp"
+        run(self.root, "acquire", f, "--owner", "a", "--task", "T1")
+        self.assertEqual(run(self.root, "acquire", f, "--owner", "b", "--task", "T2")[0], 1)
+        ld = os.path.join(self.root, "production", "locks")
+        fp = os.path.join(ld, [n for n in os.listdir(ld) if n.endswith(".lock")][0])
+        d = rj(fp)
+        d["expires"] = "2000-01-01T00:00:00Z"
+        wj(fp, d)
+        run(self.root, "gc")
+        self.assertIn("No live locks", run(self.root, "list")[1])
+        self.assertEqual(run(self.root, "status", f)[0], 0)
+        owners = [row["owner"] for row in self.locks_json()]
+        self.assertNotIn("b", owners)
+
+    def test_rollback_restores_snapshot_and_refuses_the_other_owner(self):
+        rel = "Source/Game/Note.txt"
+        fp = os.path.join(self.root, "Source", "Game", "Note.txt")
+        with open(fp, "w", encoding="utf-8", newline="\n") as f:
+            f.write("old\n")
+        self.assertEqual(run(self.root, "acquire", rel, "--owner", "a", "--task", "T")[0], 0)
+        with open(fp, "w", encoding="utf-8", newline="\n") as f:
+            f.write("new\n")
+        cid = run(self.root, "changes")[1].split()[0]
+        rc, _, err = run(self.root, "rollback", cid, "--owner", "b")
+        self.assertEqual(rc, 1, err)
+        with open(fp, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "new\n")
+        self.assertEqual(run(self.root, "rollback", cid, "--owner", "a")[0], 0)
+        with open(fp, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "old\n")
+        self.assertEqual(run(self.root, "rollback", cid, "--owner", "a")[0], 1)
+
+    def test_rollback_of_a_missing_file_removes_only_that_file(self):
+        rel = "Source/Game/New.txt"
+        self.assertEqual(run(self.root, "acquire", rel, "--owner", "a", "--task", "T")[0], 0)
+        fp = os.path.join(self.root, "Source", "Game", "New.txt")
+        with open(fp, "w", encoding="utf-8") as f:
+            f.write("created after acquire\n")
+        cid = run(self.root, "changes")[1].split()[0]
+        self.assertEqual(run(self.root, "rollback", cid, "--owner", "a")[0], 0)
+        self.assertFalse(os.path.exists(fp))
+
+    def test_binary_has_no_snapshot(self):
+        rel = "Source/Game/Blob.bin"
+        fp = os.path.join(self.root, "Source", "Game", "Blob.bin")
+        with open(fp, "wb") as f:
+            f.write(b"a\0b")
+        self.assertEqual(run(self.root, "acquire", rel, "--owner", "a", "--task", "T")[0], 0)
+        text = run(self.root, "changes")[1]
+        self.assertIn("binary", text)
+        cid = text.split()[0]
+        self.assertEqual(run(self.root, "rollback", cid, "--owner", "a")[0], 1)
+        with open(fp, "rb") as f:
+            self.assertEqual(f.read(), b"a\0b")
+
+    def test_pre_merge_blocks_a_foreign_lock_only(self):
+        f = "Source/Game/Merge.cpp"
+        run(self.root, "acquire", f, "--owner", "a", "--task", "T")
+        self.assertEqual(run(self.root, "pre-merge", f, "--owner", "a")[0], 0)
+        rc, _, err = run(self.root, "pre-merge", f, "--owner", "b")
+        self.assertEqual(rc, 1)
+        self.assertIn("PRE-MERGE BLOCKED", err)
+        self.assertIn("LOCK", err)
+        run(self.root, "release", f, "--owner", "a")
+        self.assertEqual(run(self.root, "pre-merge", f, "--owner", "b")[0], 0)
+
+    def test_failed_acquire_does_not_keep_the_undone_change(self):
+        run(self.root, "acquire", "Source/Game/B.cpp", "--owner", "x", "--task", "T")
+        self.assertEqual(run(self.root, "acquire", "Source/Game/A.cpp", "Source/Game/B.cpp", "--owner", "y", "--task", "T")[0], 1)
+        self.assertNotIn("A.cpp", run(self.root, "changes")[1])
+        self.assertEqual(run(self.root, "status", "Source/Game/A.cpp")[0], 0)
+
+    def test_board_matches_the_example_states(self):
+        os.makedirs(os.path.join(self.root, "production", "team"))
+        wj(os.path.join(self.root, "production", "team", "hierarchy.json"), {
+            "agents": {
+                "narrative-director": {"tier": 2, "owns": ["design/narrative/"], "reports_to": ["creative-director"]},
+                "lead-programmer": {"tier": 2, "owns": ["src/"], "reports_to": ["technical-director"]},
+                "level-designer": {"tier": 3, "owns": ["design/levels/"], "reports_to": ["game-designer"]},
+                "ai-programmer": {"tier": 3, "owns": ["src/ai/"], "reports_to": ["lead-programmer"]},
+            }
+        })
+        self.assertEqual(run(self.root, "acquire", "NPC_Controller.cpp", "--owner", "ai-programmer", "--task", "T")[0], 0)
+        self.assertEqual(run(self.root, "acquire", "WorldManager.cpp", "--owner", "lead-programmer", "--task", "T", "--state", "locked")[0], 0)
+        self.assertEqual(run(self.root, "acquire", "Sector_01.json", "--owner", "level-designer", "--task", "T")[0], 0)
+        rc, out, err = run(self.root, "board", "design/narrative/Proteus_Lore.md")
+        self.assertEqual(rc, 0, err)
+
+        def row(name):
+            for line in out.splitlines():
+                if name in line:
+                    return line
+            self.fail(name + " missing from\n" + out)
+
+        self.assertIn("Plik", out)
+        self.assertIn("Właściciel", out)
+        self.assertIn("Stan", out)
+        self.assertIn("AI Programmer", row("NPC_Controller.cpp"))
+        self.assertIn("Edycja", row("NPC_Controller.cpp"))
+        self.assertNotIn("Zablokowany", row("NPC_Controller.cpp"))
+        self.assertIn("Lead Programmer", row("WorldManager.cpp"))
+        self.assertIn("Zablokowany", row("WorldManager.cpp"))
+        self.assertIn("Level Designer", row("Sector_01.json"))
+        self.assertIn("Edycja", row("Sector_01.json"))
+        lore = row("Proteus_Lore.md")
+        self.assertIn("Narrative Director", lore)
+        self.assertIn("Wolny", lore)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "NPC_Controller.cpp")))
 
 
 if __name__ == "__main__":

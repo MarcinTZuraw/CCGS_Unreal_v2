@@ -1,6 +1,6 @@
 ---
 name: day-end
-description: "End of the working day — write the journal, release or hand over all locks, route open items, and generate the previous-day memory for tomorrow."
+description: "End of the working day — write the journal, release or hand over all locks, route open items, and refresh the previous-day digest and the three-level briefing."
 argument-hint: "[as:<agent-name>] [--all-agents]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *)
@@ -25,7 +25,8 @@ Identity as in `/day-start` (`ME`). With `--all-agents` (producer/lead only) rep
    work unfinished → `/handoff` it (receiver acquires) or renew with a short TTL and write a `next` entry naming the file. Never leave a lock without a journal line.
 3. **Open items.** Unanswered inbox messages: reply or journal why not. Unfilled gaps you found: `/gap-fill`. Review you started: set its status.
 4. **Memory.** Run `python tools/team.py memory --date <tomorrow YYYY-MM-DD>` so `production/memory/previous-day.md` is for tomorrow
-   (the SessionStart hook also regenerates it if it is stale). Run `python tools/team.py index`.
+   (the SessionStart hook also regenerates it if it is stale). Then `python tools/team.py briefing ME` so the three-level report includes today's journal. Run `python tools/team.py index`.
+   A mistake, a decision or a piece of experience that is not already a journal line: `python tools/team.py note personal --agent ME --kind mistake|decision|experience --text "..."`. Do not copy every journal line into a note; the briefing reads the journal itself.
 5. **Report** (max 15 lines): journal entries written, locks released/handed over/kept (with reason), open items carried, memory file path.
 
 ## Rules

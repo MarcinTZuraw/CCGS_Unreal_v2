@@ -34,7 +34,10 @@ def make_project(root):
         os.makedirs(os.path.join(root, "production", d), exist_ok=True)
     os.makedirs(os.path.join(root, "production", "team"), exist_ok=True)
     shutil.copy(os.path.join(KIT, "production", "team", "hierarchy.json"), os.path.join(root, "production", "team", "hierarchy.json"))
-    shutil.copy(os.path.join(KIT, "production", "toolchain.json"), os.path.join(root, "production", "toolchain.json"))
+    sys.path.insert(0, HERE)
+    import toolchain
+    with open(os.path.join(root, "production", "toolchain.json"), "w", encoding="utf-8") as f:
+        json.dump(toolchain.template_data(), f)
     for a in AGENTS:
         for s in ("inbox", "outbox"):
             os.makedirs(os.path.join(root, "production", "team", a, s), exist_ok=True)
@@ -185,11 +188,20 @@ class TestValidate(Base):
         self.assertEqual(len(self.data()["entries"]), 11)
         self.assertTrue(all(e["status"] == "unassigned" and e["login_confirmed"] is False for e in self.data()["entries"]))
 
-    def test_shipped_template_equals_code_template(self):
+    def test_shipped_registry_is_the_template_plus_blender(self):
         sys.path.insert(0, HERE)
+        import install_blender_mcp
         import toolchain
         with open(os.path.join(KIT, "production", "toolchain.json"), encoding="utf-8") as f:
-            self.assertEqual(json.load(f), toolchain.template_data())
+            shipped = json.load(f)
+        template = toolchain.template_data()
+        self.assertEqual((shipped["version"], shipped["spec"], shipped["note"]),
+                         (template["version"], template["spec"], template["note"]))
+        self.assertEqual([e["id"] for e in shipped["entries"]], [e["id"] for e in template["entries"]])
+        for got, want in zip(shipped["entries"], template["entries"]):
+            if got["id"] not in ("modeling", "concept-art"):
+                self.assertEqual(got, want)
+        self.assertEqual(install_blender_mcp.check(), [])
 
     def _mut(self, fn):
         d = self.data()
@@ -198,6 +210,8 @@ class TestValidate(Base):
             json.dump(d, f, ensure_ascii=False)
 
     def test_detects_errors(self):
+        sys.path.insert(0, HERE)
+        import toolchain
         cases = {
             "bad category": lambda d: d["entries"][0].__setitem__("category", "zzz"),
             "bad license": lambda d: d["entries"][0].__setitem__("license", "gratis"),
@@ -214,7 +228,8 @@ class TestValidate(Base):
             "bad version": lambda d: d.__setitem__("version", 7),
         }
         for name, fn in cases.items():
-            shutil.copy(os.path.join(KIT, "production", "toolchain.json"), self.fp)
+            with open(self.fp, "w", encoding="utf-8") as f:
+                json.dump(toolchain.template_data(), f)
             self._mut(fn)
             rc, out, _ = self.tc("validate")
             self.assertEqual(rc, 1, "%s -> %s" % (name, out))
@@ -360,7 +375,7 @@ class TestReportAndBrief(Base):
         if not bash:
             self.skipTest("bash not available")
         os.makedirs(os.path.join(self.root, "tools"), exist_ok=True)
-        for f in ("locks.py", "team.py", "toolchain.py"):
+        for f in ("locks.py", "team.py", "boundaries.py", "memory_levels.py", "governance.py", "toolchain.py"):
             shutil.copy(os.path.join(HERE, f), os.path.join(self.root, "tools", f))
         hook = os.path.join(KIT, ".claude", "hooks", "team-start.sh")
         env = dict(os.environ, CLAUDE_PROJECT_DIR=self.root)

@@ -1,5 +1,6 @@
 # CCGS - Unreal Engine 5.7 / 5.8 project template (neutral, standalone).
-# Supported engine lines: 5.7 (5.7.4) and 5.8 (5.8.3); see docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+# Supported engine lines (both fully supported, owner decision 2026-11-16): 5.7 (UE 5.7.4) and 5.8 (UE 5.8.4);
+# see docs/engine-reference/unreal/VERSION.md and ENGINE-COMPATIBILITY.md
 # Schema: .claude/docs/effects-map.md
 # Personal overrides: project.local.yaml (gitignored; review_mode, testing.strict, automation)
 # Run /setup-engine or /settings to fill in the project facts below.
@@ -17,6 +18,9 @@ schema_version: 1
 
 framework:
   version: 1.1.3
+  edition: "Unreal_v2"
+  overlay_version: "2.0.0"
+  last_upgraded: 2026-11-16
 
 name: MyUnrealGame
 kind: game
@@ -25,7 +29,9 @@ genre: ""
 
 engine:
   name: Unreal
-  version: "5.7"   # "5.7" or "5.8" - must match the .uproject EngineAssociation and *.Target.cs
+  version: "5.7"   # "5.7" (UE 5.7.4) or "5.8" (UE 5.8.4) - must match the .uproject EngineAssociation and *.Target.cs
+  # Engine install path is NOT stored here: set UE_ROOT, pass --ue-root, or put engine.path in
+  # project.local.yaml (gitignored). Known 5.7 installs differ per machine; the 5.8.4 location is not recorded.
   language: C++
   rendering: ""
   physics: Chaos
@@ -56,3 +62,14 @@ workflow_overrides:
 # commands:   (optional; when absent the engine-typical defaults are used)
 #   build: { default: "<your build command>" }
 #   test:  { default: "<your test command>" }
+
+# Per-engine plugin lists - EMPTY ON PURPOSE (owner decision pending, 2026-11-16).
+# Which plugins a project enables is the owner's decision; no entry is invented here.
+# Fill each list only from a sourced decision. Installed-plugin inventory taken on the
+# owner's PC, kept outside this repo in the scratch folder `_SCRATCH_AI/wtyczki_ue_20261116/`
+# (engine_plugins.csv, engine_plugins_57_vs_58_gaps.csv, marketplace_fab_plugins.csv,
+# marketplace_57_vs_58_gaps.csv).
+# Mirror: production/toolchain.json -> engine_plugins.
+engine_plugins:
+  ue_5_7_4: []
+  ue_5_8_4: []
