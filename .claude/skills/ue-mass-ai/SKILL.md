@@ -1,6 +1,7 @@
 ---
 name: ue-mass-ai
 description: "Choose and set up Unreal game AI technology - Behavior Trees/EQS/Perception for few smart agents, StateTree, Mass Entity for crowds - with fragment/processor design and safety rules."
+owners: [ai-programmer, engine-programmer]
 argument-hint: "[agent-count / feature]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

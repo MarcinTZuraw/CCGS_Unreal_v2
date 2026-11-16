@@ -1,6 +1,7 @@
 ---
 name: design-review
 description: "Reviews one design document for completeness, internal consistency, implementability, and design standards. Before handing to programmers."
+owners: [creative-director, game-designer, systems-designer]
 argument-hint: "[path-to-design-doc] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(bash .claude/scripts/gdd-structure-check.sh *), Bash(bash .claude/scripts/review-receipts.sh *), Agent, AskUserQuestion, Bash(bash "*/.claude/skills/design-review/../../hooks/yaml-helper.sh" resolve_config *)

@@ -1,4 +1,4 @@
----
+<!-- Merged ue-cpp-mover into ue-mover on 2026-11-16 (one canonical skill per topic). Original frontmatter:
 name: ue-cpp-mover
 description: "Use when writing or debugging movement built on the Mover plugin: custom movement modes, layered moves, movement modifiers, instant effects, mode transitions, input production, or rollback networking for a Mover pawn. Also use when the user mentions 'Mover plugin', 'MoverComponent', 'CharacterMoverComponent', 'UBaseMovementMode', 'FLayeredMoveBase', 'FMoverSyncState', 'FMoverInputCmdContext', 'FProposedMove', 'ProduceInput', 'QueueNextMode', 'QueueLayeredMove', 'MovementModifier', 'InstantMovementEffect', 'ChaosMover', 'NetworkPrediction backend', or 'MoverExamples'. For UCharacterMovementComponent, see ue-character-movement; for replication mechanics, see ue-networking-replication."
 user-invocable: false
@@ -10,7 +10,8 @@ license: MIT
 copyright: "Copyright (c) 2025 quodsoler"
 upstream-name: ue-mover
 engine-pin: "Unreal Engine 5.8.4 (upstream target); 5.7.4 differences listed below"
----
+-->
+
 
 > **Źródło / Source:** `ue-mover` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-mover`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header and the availability section; the upstream body below is unchanged. Upstream says its APIs were checked against UE 5.8 headers; CCGS did not re-verify behaviour.
 > **Właściciele / owners:** gameplay-programmer, network-programmer
@@ -59,7 +60,7 @@ Identify the area from the request and the codebase. Ask only when two plausible
 | Reading velocity/mode, binding delegates, gameplay tags | [Reading State and Events](#reading-state-and-events) |
 | Motion matching, trajectory, AI pathfollowing, Mass | [Integration Points](#integration-points) |
 
-Full templates live in [mover-recipes.md](references/mover-recipes.md); the default movement set catalogue, data-model detail, utility libraries and debugging live in [mover-reference.md](references/mover-reference.md).
+Full templates live in [mover-recipes.md](mover-recipes.md); the default movement set catalogue, data-model detail, utility libraries and debugging live in [mover-reference.md](mover-reference.md).
 
 ## CMC vs Mover
 
@@ -156,7 +157,7 @@ virtual void SimulationTick_Implementation(const FSimulationTickParams& Params, 
 
 `GenerateMove` is `const` and decides *what* motion is wanted; `SimulationTick` performs it (sweeps, floor checks) and writes the ending `FMoverDefaultSyncState`. Call `Super::` on `OnRegistered`, `OnUnregistered`, `Activate` and `Deactivate` — the base implementations manage owned transitions and fire the Blueprint events. Set `bSupportsAsync = true` only when `GenerateMove`/`SimulationTick` touch no scene components or other game-thread state.
 
-Default set: `UWalkingMode`, `UFallingMode`, `UFlyingMode`, `USwimmingMode`, `UNavWalkingMode`, plus the async variants `UAsyncWalkingMode`, `UAsyncFallingMode`, `UAsyncFlyingMode`, `UAsyncNavWalkingMode` and the simplified `USimpleWalkingMode`, `USimpleFlyingMode`, `USimpleSpringWalkingMode`, `USmoothWalkingMode`. Default mode names are `DefaultModeNames::Walking`, `::Falling`, `::Flying`, `::Swimming`. Full catalogue in [mover-reference.md](references/mover-reference.md).
+Default set: `UWalkingMode`, `UFallingMode`, `UFlyingMode`, `USwimmingMode`, `UNavWalkingMode`, plus the async variants `UAsyncWalkingMode`, `UAsyncFallingMode`, `UAsyncFlyingMode`, `UAsyncNavWalkingMode` and the simplified `USimpleWalkingMode`, `USimpleFlyingMode`, `USimpleSpringWalkingMode`, `USmoothWalkingMode`. Default mode names are `DefaultModeNames::Walking`, `::Falling`, `::Flying`, `::Swimming`. Full catalogue in [mover-reference.md](mover-reference.md).
 
 Register and switch at runtime:
 
@@ -274,7 +275,7 @@ void AMyMoverPawn::ProduceInput_Implementation(int32 SimTimeMs, FMoverInputCmdCo
 }
 ```
 
-With fixed ticking, several render frames can feed one input cmd (or one frame can feed several ticks), so accumulate rather than sample. `FCharacterDefaultInputs` also carries `SuggestedMovementMode`, `MovementBase`/`MovementBaseBoneName`/`bUsingMovementBase`. `FMoverAIInputs` carries `RVOVelocityDelta` for AI. Full pawn in [mover-recipes.md](references/mover-recipes.md).
+With fixed ticking, several render frames can feed one input cmd (or one frame can feed several ticks), so accumulate rather than sample. `FCharacterDefaultInputs` also carries `SuggestedMovementMode`, `MovementBase`/`MovementBaseBoneName`/`bUsingMovementBase`. `FMoverAIInputs` carries `RVOVelocityDelta` for AI. Full pawn in [mover-recipes.md](mover-recipes.md).
 
 ## Input and Sync State
 

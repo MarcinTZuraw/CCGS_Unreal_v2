@@ -179,3 +179,13 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-gas-
 - `disc-game-ai` — utility AI / general patterns
 - `disc-ai-behavior-trees-utility-ai` — discipline depth
 - `ue-cpp-gameplay` — C++ tasks / AIController hooks
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `ue-gas-setup`
+
+**Also uses:** `ue-behavior-trees`
+<!-- skill-routing:end -->

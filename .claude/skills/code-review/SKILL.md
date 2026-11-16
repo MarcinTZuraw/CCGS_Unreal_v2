@@ -1,6 +1,7 @@
 ---
 name: code-review
 description: "Architectural code review — coding standards, SOLID, testability, performance concerns."
+owners: [lead-programmer, gameplay-programmer, engine-programmer]
 argument-hint: "[path-to-file-or-directory]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash "*/.claude/skills/code-review/../../hooks/yaml-helper.sh" resolve_config *)

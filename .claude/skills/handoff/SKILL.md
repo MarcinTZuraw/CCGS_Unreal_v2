@@ -1,6 +1,7 @@
 ---
 name: handoff
 description: "Hand a task to another agent as a validated task card (who, supervisor, goal, input/output files, done-when, out of scope, hand-to, escalate-to, attempt budget)."
+owners: [producer]
 argument-hint: "to:<agent> task:<id-or-title> [files:<paths>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *)

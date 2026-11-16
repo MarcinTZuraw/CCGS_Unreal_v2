@@ -127,22 +127,12 @@ Your workspace: `production/team/tools-programmer/` (role, authority, reports-to
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-plugin-dev`, `/ue-asset-pipeline`
 <!-- team-system:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-unreal-mcp` - Unreal MCP (Model Context Protocol server in the editor) (5.8.4 only)
-- `ue-mcp-toolsets` - Authoring Unreal MCP toolsets (Toolset Registry) (5.8.4 only)
-- `ue-pcg-framework` - PCG Framework (5.7 Production Ready, 5.8 additions) (5.7.4 + 5.8.4)
-- `ue-cook-iteration` - Incremental cooking and Zen cooked output (5.7.4 + 5.8.4)
-- `ue-ai-assistant` - In-editor AI Assistant (Epic) (5.7.4 + 5.8.4)
-- `ue-editor-sandboxes` - Editor Sandboxes and 5.8 editor workflow features (5.7.4 + 5.8.4)
-- `ue-editor-bridge-574` - Editor bridge on UE 5.7.4 (no official MCP): Python and Remote Control (5.7.4 + 5.8.4)
+**Owner of:** `skill-improve`, `ue-cpp-editor-tools`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-mcp-toolsets`, `ue-plugin-dev`, `ue-unreal-mcp`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-data-assets-tables`
-- `ue-cpp-editor-tools`
-- `ue-cpp-procedural-generation`
+**Also uses:** `skill-test`, `test-helpers`, `toolchain-check`, `toolchain-setup`, `ue-ai-assistant`, `ue-asset-pipeline`, `ue-automation-tests`, `ue-cook-iteration`, `ue-cpp-data-assets-tables`, `ue-import-interchange`, `ue-pcg-framework`
+<!-- skill-routing:end -->

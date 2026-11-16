@@ -135,3 +135,13 @@ Workflowy (`tools/comfy/workflows/`):
 - Concept art / tekstury / UI (Flux 2 Klein 4B): workflow NIEDOSTEPNY, brakuje enkodera `text_encoders/qwen_3_4b.safetensors`. Do czasu instalacji: GAP, nie zastepuj innym modelem bez zgody art-directora.
 
 <!-- comfy:end -->
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `disc-game-ui-ux`, `team-ui`, `ux-design`, `ux-review`
+
+**Also uses:** `disc-input-systems`, `playtest-report`
+<!-- skill-routing:end -->

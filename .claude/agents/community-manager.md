@@ -191,3 +191,13 @@ Workflowy (`tools/comfy/workflows/`):
 - `wan22_ti2v_5b`: krotkie wideo z opisu (Apache-2.0); parametry: `6.text`, `55.width/height/length`, `57.fps`. Material promocyjny zawsze do akceptacji wlasciciela przed publikacja.
 
 <!-- comfy:end -->
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `patch-notes`
+
+**Also uses:** `team-live-ops`
+<!-- skill-routing:end -->

@@ -1,6 +1,7 @@
 ---
 name: ue-niagara-vfx
 description: "Niagara VFX integration and budget audit - system selection from existing assets, user parameters, scalability/effect types, pooling, spawning from C++, GPU vs CPU, profiling."
+owners: [technical-artist, performance-analyst]
 argument-hint: "[system-or-effect]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

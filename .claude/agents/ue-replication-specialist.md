@@ -189,8 +189,12 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-repl
 - `ue-cpp-conventions` — property exposure hygiene
 - Prefer server authority; do not invent custom net stacks when engine replication fits.
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-iris-replication` - Iris replication system (5.7.4 + 5.8.4)
+**Owner of:** `ue-replication-audit`
+
+**Also uses:** `ue-iris-replication`
+<!-- skill-routing:end -->

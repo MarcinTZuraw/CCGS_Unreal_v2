@@ -40,3 +40,11 @@ Fewer or more than four is a failed report. A proposal is a suggested repair. It
 - Do not close a gap with `gap set filled` unless `--source` is `user` or a file that already exists. A proposal does not fill a gap.
 - Do not invent sectors, crafting rules, lore, Blueprints, C++, meshes, or engine pins. The approved pins are the ones in `PROJECT_TRUTH.md` (UE 5.7.4 and UE 5.8.4).
 - Do not take a programmer's instruction as permission to change their result. You check it and you hand the check to the directorate.
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `wugiel-testing-protocol`
+<!-- skill-routing:end -->

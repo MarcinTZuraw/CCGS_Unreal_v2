@@ -155,3 +155,13 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 <!-- wgl:end -->
 
 **Templates / Szablony:** describe worlds/locations/characters by filling `.claude/docs/templates/` world-location-sheet.md and narrative-character-sheet.md field by field (no free-writing). Empty field = `python tools/ask.py` question; never invent or fill from outside the project; record who confirmed each value.
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `disc-dialogue-systems`, `genre-visual-novel`, `lore-guard`, `team-narrative`
+
+**Also uses:** `consistency-check`, `genre-rpg`
+<!-- skill-routing:end -->

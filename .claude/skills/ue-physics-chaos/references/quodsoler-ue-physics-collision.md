@@ -1,4 +1,4 @@
----
+<!-- Merged ue-cpp-physics-collision into ue-physics-chaos on 2026-11-16 (one canonical skill per topic). Original frontmatter:
 name: ue-cpp-physics-collision
 description: "Use when setting up collision channels and profiles, running line/sweep/overlap queries, wiring hit and overlap events, or simulating rigid bodies in Unreal Engine C++. Also use when the user mentions 'collision channel', 'collision profile', 'LineTraceSingleByChannel', 'SweepSingleByChannel', 'OverlapMultiByObjectType', 'FHitResult', 'FCollisionQueryParams', 'FCollisionShape', 'OnComponentHit', 'OnComponentBeginOverlap', 'SetCollisionProfileName', 'SetSimulatePhysics', 'AddRadialImpulse', 'ragdoll', 'Chaos solver', 'ECC_GameTraceChannel1', or 'my overlap never fires'. For component attachment, see ue-actor-component-architecture; for capsule floor checks, see ue-character-movement."
 user-invocable: false
@@ -10,7 +10,8 @@ license: MIT
 copyright: "Copyright (c) 2025 quodsoler"
 upstream-name: ue-physics-collision
 engine-pin: "Unreal Engine 5.8.4 (upstream target); 5.7.4 differences listed below"
----
+-->
+
 
 > **Źródło / Source:** `ue-physics-collision` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-physics-collision`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header and the availability section; the upstream body below is unchanged. Upstream says its APIs were checked against UE 5.8 headers; CCGS did not re-verify behaviour.
 > **Właściciele / owners:** gameplay-programmer, engine-programmer
@@ -101,7 +102,7 @@ Custom channels and profiles are config-only — there is no runtime API to crea
 
 `bTraceType=True` declares a trace channel, `False` an object channel. `+Profiles=` adds or replaces a whole profile; `+EditProfiles=` only patches responses on an existing one (`Engine/CollisionProfile.h:160-190`). `UCollisionProfile::Get()` reads the table and `UCollisionProfile::LoadProfileConfig(bool bForceInit)` (`Engine/CollisionProfile.h:237`) re-reads it after a config change.
 
-See [collision-channel-setup.md](references/collision-channel-setup.md) for full profile sets, the ini reference and a debugging checklist.
+See [collision-channel-setup.md](collision-channel-setup.md) for full profile sets, the ini reference and a debugging checklist.
 
 ## Trace Sweep and Overlap Queries
 
@@ -201,7 +202,7 @@ if (GetWorld()->QueryTraceData(Handle, Datum) && Datum.OutHits.Num() > 0)
 
 Passing a `FTraceDelegate*` (`DECLARE_DELEGATE_TwoParams(FTraceDelegate, const FTraceHandle&, FTraceDatum&)`) instead calls you back when the batch completes.
 
-See [trace-patterns.md](references/trace-patterns.md) for hitscan, melee sweep, interaction, ground check, AoE, line-of-sight and async sensor patterns, plus the Blueprint-layer `UKismetSystemLibrary` wrappers and performance guidance.
+See [trace-patterns.md](trace-patterns.md) for hitscan, melee sweep, interaction, ground check, AoE, line-of-sight and async sensor patterns, plus the Blueprint-layer `UKismetSystemLibrary` wrappers and performance guidance.
 
 ## FHitResult
 

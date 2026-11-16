@@ -1,6 +1,7 @@
 ---
 name: ue-insights-profile
 description: "Profile an Unreal build with stat commands and Unreal Insights traces - capture, analyse CPU/GPU/memory/loading, compare with budgets, produce ranked fixes."
+owners: [performance-analyst, engine-programmer]
 argument-hint: "[system | full] [cpu|gpu|memory|loading|net]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)

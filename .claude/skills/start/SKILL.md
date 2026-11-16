@@ -1,6 +1,7 @@
 ---
 name: start
 description: "First-time onboarding — asks where you are, then guides you to the right workflow."
+owners: [producer]
 argument-hint: "[no arguments]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion

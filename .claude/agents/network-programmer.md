@@ -123,15 +123,12 @@ Your workspace: `production/team/network-programmer/` (role, authority, reports-
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-replication-audit`
 <!-- team-system:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-mover` - Mover plugin (next-gen character movement) (5.7.4 + 5.8.4)
-- `ue-iris-replication` - Iris replication system (5.7.4 + 5.8.4)
+**Owner of:** `ue-iris-replication`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-mover`
+**Also uses:** `security-audit`, `ue-mover`, `ue-replication-audit`
+<!-- skill-routing:end -->

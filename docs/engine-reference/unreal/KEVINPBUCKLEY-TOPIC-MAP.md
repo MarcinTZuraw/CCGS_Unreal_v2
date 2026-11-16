@@ -19,8 +19,8 @@ Owner decision needed (the owner): ask the author for a licence (e.g. MIT) befor
 | `ue-logging-and-assertions` | GAP | no CCGS skill yet |
 | `ue-gameplay-framework` | ue-cpp-gameplay |  |
 | `ue-actors-and-components` | ue-cpp-gameplay |  |
-| `ue-character-and-movement` | ue-cpp-mover, ue-mover |  |
-| `ue-mover-movement-system` | ue-mover, ue-cpp-mover |  |
+| `ue-character-and-movement` | ue-mover |  |
+| `ue-mover-movement-system` | ue-mover |  |
 | `ue-enhanced-input` | ue-enhanced-input (same name) |  |
 | `ue-subsystems` | GAP | no CCGS skill yet |
 | `ue-timers-and-async` | ue-cpp-async-threading |  |
@@ -61,7 +61,7 @@ Owner decision needed (the owner): ask the author for a licence (e.g. MIT) befor
 | `ue-audio-and-metasounds` | ue-metasounds, ue-audio-insights |  |
 | `ue-umg-and-slate` | ue-umg-commonui |  |
 | `ue-networking-and-replication` | ue-replication-audit, ue-iris-replication |  |
-| `ue-physics-and-chaos` | ue-physics-chaos, ue-cpp-physics-collision |  |
+| `ue-physics-and-chaos` | ue-physics-chaos |  |
 | `ue-ai-and-navigation` | ue-behavior-trees, ue-mass-ai |  |
 | `ue-statetree` | ue-cpp-state-trees, ue-behavior-trees |  |
 | `ue-save-and-load` | ue-cpp-savegames |  |

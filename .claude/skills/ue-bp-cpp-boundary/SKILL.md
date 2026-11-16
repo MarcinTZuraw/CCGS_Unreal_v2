@@ -1,6 +1,7 @@
 ---
 name: ue-bp-cpp-boundary
 description: "Decide and enforce the Blueprint/C++ boundary - what stays native, what becomes a data-only Blueprint, how to expose C++ (UFUNCTION/UPROPERTY specifiers, native events, async actions)."
+owners: [ue-blueprint-specialist, lead-programmer, gameplay-programmer]
 argument-hint: "[system-or-class]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

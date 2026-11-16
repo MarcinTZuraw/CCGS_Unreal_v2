@@ -191,11 +191,12 @@ Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyśl
 Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyślaj lore; brak danych = python tools/ask.py. Cel: UE 5.7.4 i 5.8.4.
 <!-- dzielnica:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-metahuman-creator` - MetaHuman Creator in Unreal Engine (5.7.4 + 5.8.4)
-- `ue-composure` - Composure (real-time compositing) (5.7.4 + 5.8.4)
-- `ue-substrate` - Substrate materials (5.7.4 + 5.8.4)
-- `ue-motion-design` - Motion Design (Avalanche) (5.7.4 + 5.8.4)
+**Owner of:** `art-bible`, `asset-spec`, `blender-city-builder`, `disc-create-game-assets`, `ue-metahuman-creator`
+
+**Also uses:** `asset-audit`, `ue-composure`, `ue-motion-design`, `ue-substrate`
+<!-- skill-routing:end -->

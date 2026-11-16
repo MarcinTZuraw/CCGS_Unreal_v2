@@ -4,6 +4,8 @@ skills:
   # Critical — gate skills that control phase transitions
   - name: gate-check
     spec: CCGS Skill Testing Framework/skills/gate/gate-check.md
+    owner: producer
+    consumers: [technical-director, creative-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -15,6 +17,8 @@ skills:
 
   - name: design-review
     spec: CCGS Skill Testing Framework/skills/review/design-review.md
+    owner: creative-director
+    consumers: [game-designer, systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -26,6 +30,8 @@ skills:
 
   - name: story-readiness
     spec: CCGS Skill Testing Framework/skills/readiness/story-readiness.md
+    owner: producer
+    consumers: [lead-programmer, qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -37,6 +43,8 @@ skills:
 
   - name: story-done
     spec: CCGS Skill Testing Framework/skills/readiness/story-done.md
+    owner: lead-programmer
+    consumers: [producer, qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -48,6 +56,8 @@ skills:
 
   - name: review-all-gdds
     spec: CCGS Skill Testing Framework/skills/review/review-all-gdds.md
+    owner: creative-director
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -59,6 +69,8 @@ skills:
 
   - name: architecture-review
     spec: CCGS Skill Testing Framework/skills/review/architecture-review.md
+    owner: technical-director
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -71,6 +83,8 @@ skills:
   # High — pipeline-critical skills
   - name: create-epics
     spec: CCGS Skill Testing Framework/skills/pipeline/create-epics.md
+    owner: producer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -82,6 +96,8 @@ skills:
 
   - name: create-stories
     spec: CCGS Skill Testing Framework/skills/pipeline/create-stories.md
+    owner: producer
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -93,6 +109,8 @@ skills:
 
   - name: dev-story
     spec: CCGS Skill Testing Framework/skills/pipeline/dev-story.md
+    owner: lead-programmer
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -104,6 +122,8 @@ skills:
 
   - name: create-control-manifest
     spec: CCGS Skill Testing Framework/skills/pipeline/create-control-manifest.md
+    owner: lead-programmer
+    consumers: [technical-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -115,6 +135,8 @@ skills:
 
   - name: propagate-design-change
     spec: CCGS Skill Testing Framework/skills/pipeline/propagate-design-change.md
+    owner: game-designer
+    consumers: [producer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -126,6 +148,8 @@ skills:
 
   - name: architecture-decision
     spec: CCGS Skill Testing Framework/skills/authoring/architecture-decision.md
+    owner: technical-director
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -137,6 +161,8 @@ skills:
 
   - name: map-systems
     spec: CCGS Skill Testing Framework/skills/pipeline/map-systems.md
+    owner: game-designer
+    consumers: [systems-designer, technical-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -148,6 +174,8 @@ skills:
 
   - name: vertical-slice
     spec: CCGS Skill Testing Framework/skills/pipeline/vertical-slice.md
+    owner: producer
+    consumers: [prototyper, creative-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -159,6 +187,8 @@ skills:
 
   - name: design-system
     spec: CCGS Skill Testing Framework/skills/authoring/design-system.md
+    owner: game-designer
+    consumers: [systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -170,6 +200,8 @@ skills:
 
   - name: consistency-check
     spec: CCGS Skill Testing Framework/skills/analysis/consistency-check.md
+    owner: game-designer
+    consumers: [narrative-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -182,6 +214,8 @@ skills:
   # Medium — team and sprint management skills
   - name: sprint-plan
     spec: CCGS Skill Testing Framework/skills/sprint/sprint-plan.md
+    owner: producer
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -193,6 +227,8 @@ skills:
 
   - name: sprint-status
     spec: CCGS Skill Testing Framework/skills/sprint/sprint-status.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -204,6 +240,8 @@ skills:
 
   - name: team-ui
     spec: CCGS Skill Testing Framework/skills/team/team-ui.md
+    owner: ux-designer
+    consumers: [ui-programmer, ue-umg-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -215,6 +253,8 @@ skills:
 
   - name: team-combat
     spec: CCGS Skill Testing Framework/skills/team/team-combat.md
+    owner: game-designer
+    consumers: [gameplay-programmer, systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -226,6 +266,8 @@ skills:
 
   - name: team-narrative
     spec: CCGS Skill Testing Framework/skills/team/team-narrative.md
+    owner: narrative-director
+    consumers: [writer, world-builder]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -237,6 +279,8 @@ skills:
 
   - name: team-audio
     spec: CCGS Skill Testing Framework/skills/team/team-audio.md
+    owner: audio-director
+    consumers: [sound-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -248,6 +292,8 @@ skills:
 
   - name: team-level
     spec: CCGS Skill Testing Framework/skills/team/team-level.md
+    owner: level-designer
+    consumers: [world-builder]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -259,6 +305,8 @@ skills:
 
   - name: team-polish
     spec: CCGS Skill Testing Framework/skills/team/team-polish.md
+    owner: producer
+    consumers: [performance-analyst, qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -270,6 +318,8 @@ skills:
 
   - name: team-release
     spec: CCGS Skill Testing Framework/skills/team/team-release.md
+    owner: release-manager
+    consumers: [devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -281,6 +331,8 @@ skills:
 
   - name: team-live-ops
     spec: CCGS Skill Testing Framework/skills/team/team-live-ops.md
+    owner: live-ops-designer
+    consumers: [economy-designer, community-manager, analytics-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -292,6 +344,8 @@ skills:
 
   - name: team-qa
     spec: CCGS Skill Testing Framework/skills/team/team-qa.md
+    owner: qa-lead
+    consumers: [qa-tester]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -304,6 +358,8 @@ skills:
   # Low — analysis, reporting, utility skills
   - name: skill-test
     spec: CCGS Skill Testing Framework/skills/utility/skill-test.md
+    owner: qa-lead
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -315,6 +371,8 @@ skills:
 
   - name: skill-improve
     spec: CCGS Skill Testing Framework/skills/utility/skill-improve.md
+    owner: tools-programmer
+    consumers: [qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -326,6 +384,8 @@ skills:
 
   - name: start
     spec: CCGS Skill Testing Framework/skills/utility/start.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -337,6 +397,8 @@ skills:
 
   - name: help
     spec: CCGS Skill Testing Framework/skills/utility/help.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -348,6 +410,8 @@ skills:
 
   - name: brainstorm
     spec: CCGS Skill Testing Framework/skills/utility/brainstorm.md
+    owner: creative-director
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -359,6 +423,8 @@ skills:
 
   - name: project-stage-detect
     spec: CCGS Skill Testing Framework/skills/utility/project-stage-detect.md
+    owner: producer
+    consumers: [technical-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -370,6 +436,8 @@ skills:
 
   - name: setup-engine
     spec: CCGS Skill Testing Framework/skills/utility/setup-engine.md
+    owner: technical-director
+    consumers: [unreal-specialist, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -381,6 +449,8 @@ skills:
 
   - name: quick-design
     spec: CCGS Skill Testing Framework/skills/authoring/quick-design.md
+    owner: game-designer
+    consumers: [systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -392,6 +462,8 @@ skills:
 
   - name: ux-design
     spec: CCGS Skill Testing Framework/skills/authoring/ux-design.md
+    owner: ux-designer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -403,6 +475,8 @@ skills:
 
   - name: ux-review
     spec: CCGS Skill Testing Framework/skills/authoring/ux-review.md
+    owner: ux-designer
+    consumers: [accessibility-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -414,6 +488,8 @@ skills:
 
   - name: art-bible
     spec: CCGS Skill Testing Framework/skills/authoring/art-bible.md
+    owner: art-director
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -425,6 +501,8 @@ skills:
 
   - name: create-architecture
     spec: CCGS Skill Testing Framework/skills/authoring/create-architecture.md
+    owner: technical-director
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -436,6 +514,8 @@ skills:
 
   - name: code-review
     spec: CCGS Skill Testing Framework/skills/analysis/code-review.md
+    owner: lead-programmer
+    consumers: [gameplay-programmer, engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -447,6 +527,8 @@ skills:
 
   - name: balance-check
     spec: CCGS Skill Testing Framework/skills/analysis/balance-check.md
+    owner: systems-designer
+    consumers: [economy-designer, game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -458,6 +540,8 @@ skills:
 
   - name: asset-audit
     spec: CCGS Skill Testing Framework/skills/analysis/asset-audit.md
+    owner: technical-artist
+    consumers: [art-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -469,6 +553,8 @@ skills:
 
   - name: content-audit
     spec: CCGS Skill Testing Framework/skills/analysis/content-audit.md
+    owner: producer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -480,6 +566,8 @@ skills:
 
   - name: tech-debt
     spec: CCGS Skill Testing Framework/skills/analysis/tech-debt.md
+    owner: lead-programmer
+    consumers: [technical-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -491,6 +579,8 @@ skills:
 
   - name: scope-check
     spec: CCGS Skill Testing Framework/skills/analysis/scope-check.md
+    owner: producer
+    consumers: [creative-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -502,6 +592,8 @@ skills:
 
   - name: estimate
     spec: CCGS Skill Testing Framework/skills/analysis/estimate.md
+    owner: producer
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -513,6 +605,8 @@ skills:
 
   - name: perf-profile
     spec: CCGS Skill Testing Framework/skills/analysis/perf-profile.md
+    owner: performance-analyst
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -524,6 +618,8 @@ skills:
 
   - name: security-audit
     spec: CCGS Skill Testing Framework/skills/analysis/security-audit.md
+    owner: security-engineer
+    consumers: [network-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -535,6 +631,8 @@ skills:
 
   - name: test-evidence-review
     spec: CCGS Skill Testing Framework/skills/analysis/test-evidence-review.md
+    owner: qa-lead
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -546,6 +644,8 @@ skills:
 
   - name: test-flakiness
     spec: CCGS Skill Testing Framework/skills/analysis/test-flakiness.md
+    owner: qa-lead
+    consumers: [devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -557,6 +657,8 @@ skills:
 
   - name: reverse-document
     spec: CCGS Skill Testing Framework/skills/utility/reverse-document.md
+    owner: technical-director
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -568,6 +670,8 @@ skills:
 
   - name: bug-report
     spec: CCGS Skill Testing Framework/skills/utility/bug-report.md
+    owner: qa-tester
+    consumers: [qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -579,6 +683,8 @@ skills:
 
   - name: hotfix
     spec: CCGS Skill Testing Framework/skills/utility/hotfix.md
+    owner: release-manager
+    consumers: [lead-programmer, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -590,6 +696,8 @@ skills:
 
   - name: prototype
     spec: CCGS Skill Testing Framework/skills/utility/prototype.md
+    owner: prototyper
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -601,6 +709,8 @@ skills:
 
   - name: playtest-report
     spec: CCGS Skill Testing Framework/skills/utility/playtest-report.md
+    owner: qa-lead
+    consumers: [game-designer, ux-designer, analytics-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -612,6 +722,8 @@ skills:
 
   - name: milestone-review
     spec: CCGS Skill Testing Framework/skills/sprint/milestone-review.md
+    owner: producer
+    consumers: [creative-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -623,6 +735,8 @@ skills:
 
   - name: retrospective
     spec: CCGS Skill Testing Framework/skills/sprint/retrospective.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -634,6 +748,8 @@ skills:
 
   - name: changelog
     spec: CCGS Skill Testing Framework/skills/sprint/changelog.md
+    owner: release-manager
+    consumers: [producer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -645,6 +761,8 @@ skills:
 
   - name: patch-notes
     spec: CCGS Skill Testing Framework/skills/sprint/patch-notes.md
+    owner: community-manager
+    consumers: [release-manager]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -656,6 +774,8 @@ skills:
 
   - name: onboard
     spec: CCGS Skill Testing Framework/skills/utility/onboard.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -667,6 +787,8 @@ skills:
 
   - name: localize
     spec: CCGS Skill Testing Framework/skills/utility/localize.md
+    owner: localization-lead
+    consumers: [writer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -678,6 +800,8 @@ skills:
 
   - name: launch-checklist
     spec: CCGS Skill Testing Framework/skills/utility/launch-checklist.md
+    owner: release-manager
+    consumers: [producer, qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -689,6 +813,8 @@ skills:
 
   - name: release-checklist
     spec: CCGS Skill Testing Framework/skills/utility/release-checklist.md
+    owner: release-manager
+    consumers: [qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -700,6 +826,8 @@ skills:
 
   - name: adopt
     spec: CCGS Skill Testing Framework/skills/utility/adopt.md
+    owner: technical-director
+    consumers: [producer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -711,6 +839,8 @@ skills:
 
   - name: smoke-check
     spec: CCGS Skill Testing Framework/skills/utility/smoke-check.md
+    owner: qa-tester
+    consumers: [qa-lead, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -722,6 +852,8 @@ skills:
 
   - name: soak-test
     spec: CCGS Skill Testing Framework/skills/utility/soak-test.md
+    owner: qa-lead
+    consumers: [performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -733,6 +865,8 @@ skills:
 
   - name: test-setup
     spec: CCGS Skill Testing Framework/skills/utility/test-setup.md
+    owner: qa-lead
+    consumers: [devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -744,6 +878,8 @@ skills:
 
   - name: test-helpers
     spec: CCGS Skill Testing Framework/skills/utility/test-helpers.md
+    owner: qa-tester
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -755,6 +891,8 @@ skills:
 
   - name: regression-suite
     spec: CCGS Skill Testing Framework/skills/utility/regression-suite.md
+    owner: qa-lead
+    consumers: [qa-tester]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -766,6 +904,8 @@ skills:
 
   - name: qa-plan
     spec: CCGS Skill Testing Framework/skills/utility/qa-plan.md
+    owner: qa-lead
+    consumers: [qa-tester]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -777,6 +917,8 @@ skills:
 
   - name: bug-triage
     spec: CCGS Skill Testing Framework/skills/utility/bug-triage.md
+    owner: qa-lead
+    consumers: [producer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -788,6 +930,8 @@ skills:
 
   - name: asset-spec
     spec: CCGS Skill Testing Framework/skills/utility/asset-spec.md
+    owner: art-director
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -799,6 +943,8 @@ skills:
 
   - name: day-one-patch
     spec: CCGS Skill Testing Framework/skills/utility/day-one-patch.md
+    owner: release-manager
+    consumers: [devops-engineer, qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -810,6 +956,8 @@ skills:
 
   - name: settings
     spec: CCGS Skill Testing Framework/skills/utility/settings.md
+    owner: devops-engineer
+    consumers: [technical-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -822,6 +970,8 @@ skills:
   # Team system (7) and Unreal (17) skills added in v2
   - name: day-start
     spec: CCGS Skill Testing Framework/skills/utility/day-start.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -833,6 +983,8 @@ skills:
 
   - name: day-end
     spec: CCGS Skill Testing Framework/skills/utility/day-end.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -844,6 +996,8 @@ skills:
 
   - name: gap-fill
     spec: CCGS Skill Testing Framework/skills/utility/gap-fill.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -855,6 +1009,8 @@ skills:
 
   - name: handoff
     spec: CCGS Skill Testing Framework/skills/utility/handoff.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -866,6 +1022,8 @@ skills:
 
   - name: lock-status
     spec: CCGS Skill Testing Framework/skills/utility/lock-status.md
+    owner: producer
+    consumers: [devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -877,6 +1035,8 @@ skills:
 
   - name: peer-review
     spec: CCGS Skill Testing Framework/skills/review/peer-review.md
+    owner: lead-programmer
+    consumers: [qa-lead]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -888,6 +1048,8 @@ skills:
 
   - name: team-status
     spec: CCGS Skill Testing Framework/skills/utility/team-status.md
+    owner: producer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -899,6 +1061,8 @@ skills:
 
   - name: toolchain-setup
     spec: CCGS Skill Testing Framework/skills/utility/toolchain-setup.md
+    owner: devops-engineer
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -910,6 +1074,8 @@ skills:
 
   - name: toolchain-check
     spec: CCGS Skill Testing Framework/skills/utility/toolchain-check.md
+    owner: devops-engineer
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -921,6 +1087,8 @@ skills:
 
   - name: ue-asset-pipeline
     spec: CCGS Skill Testing Framework/skills/analysis/ue-asset-pipeline.md
+    owner: technical-artist
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -932,6 +1100,8 @@ skills:
 
   - name: ue-automation-tests
     spec: CCGS Skill Testing Framework/skills/analysis/ue-automation-tests.md
+    owner: qa-lead
+    consumers: [tools-programmer, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -943,6 +1113,8 @@ skills:
 
   - name: ue-bp-cpp-boundary
     spec: CCGS Skill Testing Framework/skills/analysis/ue-bp-cpp-boundary.md
+    owner: ue-blueprint-specialist
+    consumers: [lead-programmer, gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -954,6 +1126,8 @@ skills:
 
   - name: ue-build-package
     spec: CCGS Skill Testing Framework/skills/pipeline/ue-build-package.md
+    owner: devops-engineer
+    consumers: [release-manager, unreal-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -965,6 +1139,8 @@ skills:
 
   - name: ue-cpp-conventions
     spec: CCGS Skill Testing Framework/skills/review/ue-cpp-conventions.md
+    owner: lead-programmer
+    consumers: [gameplay-programmer, engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -976,6 +1152,8 @@ skills:
 
   - name: ue-enhanced-input
     spec: CCGS Skill Testing Framework/skills/authoring/ue-enhanced-input.md
+    owner: gameplay-programmer
+    consumers: [ui-programmer, accessibility-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -987,6 +1165,8 @@ skills:
 
   - name: ue-gas-setup
     spec: CCGS Skill Testing Framework/skills/authoring/ue-gas-setup.md
+    owner: ue-gas-specialist
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -998,6 +1178,8 @@ skills:
 
   - name: ue-insights-profile
     spec: CCGS Skill Testing Framework/skills/analysis/ue-insights-profile.md
+    owner: performance-analyst
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1009,6 +1191,8 @@ skills:
 
   - name: ue-mass-ai
     spec: CCGS Skill Testing Framework/skills/analysis/ue-mass-ai.md
+    owner: ai-programmer
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1020,6 +1204,8 @@ skills:
 
   - name: ue-metasounds
     spec: CCGS Skill Testing Framework/skills/authoring/ue-metasounds.md
+    owner: sound-designer
+    consumers: [audio-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1031,6 +1217,8 @@ skills:
 
   - name: ue-niagara-vfx
     spec: CCGS Skill Testing Framework/skills/authoring/ue-niagara-vfx.md
+    owner: technical-artist
+    consumers: [performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1042,6 +1230,8 @@ skills:
 
   - name: ue-physics-chaos
     spec: CCGS Skill Testing Framework/skills/analysis/ue-physics-chaos.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1053,6 +1243,8 @@ skills:
 
   - name: ue-plugin-dev
     spec: CCGS Skill Testing Framework/skills/authoring/ue-plugin-dev.md
+    owner: tools-programmer
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1064,6 +1256,8 @@ skills:
 
   - name: ue-replication-audit
     spec: CCGS Skill Testing Framework/skills/review/ue-replication-audit.md
+    owner: ue-replication-specialist
+    consumers: [network-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1075,6 +1269,8 @@ skills:
 
   - name: ue-source-control
     spec: CCGS Skill Testing Framework/skills/review/ue-source-control.md
+    owner: devops-engineer
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1086,6 +1282,8 @@ skills:
 
   - name: ue-umg-commonui
     spec: CCGS Skill Testing Framework/skills/authoring/ue-umg-commonui.md
+    owner: ue-umg-specialist
+    consumers: [ui-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1097,6 +1295,8 @@ skills:
 
   - name: ue-world-partition
     spec: CCGS Skill Testing Framework/skills/analysis/ue-world-partition.md
+    owner: level-designer
+    consumers: [engine-programmer, technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1108,6 +1308,8 @@ skills:
 
   - name: safe-delete
     spec: CCGS Skill Testing Framework/skills/utility/safe-delete.md
+    owner: devops-engineer
+    consumers: [producer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1119,6 +1321,8 @@ skills:
 
   - name: ue5-cpp-programmer
     spec: CCGS Skill Testing Framework/skills/pipeline/ue5-cpp-programmer.md
+    owner: lead-programmer
+    consumers: [gameplay-programmer, engine-programmer, unreal-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1130,6 +1334,8 @@ skills:
 
   - name: ue5-blueprint-specialist
     spec: CCGS Skill Testing Framework/skills/pipeline/ue5-blueprint-specialist.md
+    owner: ue-blueprint-specialist
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1141,6 +1347,8 @@ skills:
 
   - name: blender-city-builder
     spec: CCGS Skill Testing Framework/skills/pipeline/blender-city-builder.md
+    owner: art-director
+    consumers: [level-designer, technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1152,6 +1360,8 @@ skills:
 
   - name: npc-ai-engineer
     spec: CCGS Skill Testing Framework/skills/pipeline/npc-ai-engineer.md
+    owner: ai-programmer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1163,6 +1373,8 @@ skills:
 
   - name: world-optimization
     spec: CCGS Skill Testing Framework/skills/pipeline/world-optimization.md
+    owner: performance-analyst
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1174,6 +1386,8 @@ skills:
 
   - name: lore-guard
     spec: CCGS Skill Testing Framework/skills/pipeline/lore-guard.md
+    owner: narrative-director
+    consumers: [writer, world-builder]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1185,6 +1399,8 @@ skills:
 
   - name: wugiel-testing-protocol
     spec: CCGS Skill Testing Framework/skills/pipeline/wugiel-testing-protocol.md
+    owner: wugiel
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1198,6 +1414,8 @@ skills:
 
   - name: disc-ai-behavior-trees-utility-ai
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: ai-programmer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1209,6 +1427,8 @@ skills:
 
   - name: disc-audio-design
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: audio-director
+    consumers: [sound-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1220,6 +1440,8 @@ skills:
 
   - name: disc-camera-systems
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: gameplay-programmer
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1231,6 +1453,8 @@ skills:
 
   - name: disc-create-game-assets
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: art-director
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1242,6 +1466,8 @@ skills:
 
   - name: disc-dialogue-systems
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: narrative-director
+    consumers: [writer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1253,6 +1479,8 @@ skills:
 
   - name: disc-game-ai
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: ai-programmer
+    consumers: [systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1264,6 +1492,8 @@ skills:
 
   - name: disc-game-feel
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: game-designer
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1275,6 +1505,8 @@ skills:
 
   - name: disc-game-ui-ux
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: ux-designer
+    consumers: [ui-programmer, ue-umg-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1286,6 +1518,8 @@ skills:
 
   - name: disc-input-systems
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: gameplay-programmer
+    consumers: [ux-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1297,6 +1531,8 @@ skills:
 
   - name: disc-level-design
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: level-designer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1308,6 +1544,8 @@ skills:
 
   - name: disc-performance-optimization
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: performance-analyst
+    consumers: [unreal-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1319,6 +1557,8 @@ skills:
 
   - name: disc-physics-tuning
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1330,6 +1570,8 @@ skills:
 
   - name: disc-procedural-gen
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: level-designer
+    consumers: [systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1341,6 +1583,8 @@ skills:
 
   - name: disc-save-systems
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: gameplay-programmer
+    consumers: [systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1352,6 +1596,8 @@ skills:
 
   - name: disc-shader-programming
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: technical-artist
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1363,6 +1609,8 @@ skills:
 
   - name: genre-card-game
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: systems-designer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1374,6 +1622,8 @@ skills:
 
   - name: genre-fps-shooter
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: gameplay-programmer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1385,6 +1635,8 @@ skills:
 
   - name: genre-platformer
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: gameplay-programmer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1396,6 +1648,8 @@ skills:
 
   - name: genre-puzzle
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: game-designer
+    consumers: [systems-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1407,6 +1661,8 @@ skills:
 
   - name: genre-roguelike
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: systems-designer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1418,6 +1674,8 @@ skills:
 
   - name: genre-rpg
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: systems-designer
+    consumers: [narrative-director, game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1429,6 +1687,8 @@ skills:
 
   - name: genre-survival-crafting
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: systems-designer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1440,6 +1700,8 @@ skills:
 
   - name: genre-tower-defense
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: systems-designer
+    consumers: [game-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1451,6 +1713,8 @@ skills:
 
   - name: genre-visual-novel
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: narrative-director
+    consumers: [writer, ue-umg-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1462,6 +1726,8 @@ skills:
 
   - name: ue-behavior-trees
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: ai-programmer
+    consumers: [ue-gas-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1473,6 +1739,8 @@ skills:
 
   - name: ue-blueprints
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: ue-blueprint-specialist
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1484,6 +1752,8 @@ skills:
 
   - name: ue-cpp-gameplay
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: unreal-specialist
+    consumers: [gameplay-programmer, lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1495,6 +1765,8 @@ skills:
 
   - name: ue-niagara
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: technical-artist
+    consumers: [ue-umg-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1506,6 +1778,8 @@ skills:
 
   - name: ue-packaging
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: devops-engineer
+    consumers: [release-manager, unreal-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1517,6 +1791,8 @@ skills:
 
   - name: wf-game-docs
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: producer
+    consumers: [technical-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1528,6 +1804,8 @@ skills:
 
   - name: wf-game-jam
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: producer
+    consumers: [prototyper]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1539,6 +1817,8 @@ skills:
 
   - name: wf-itch-publish
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: release-manager
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1550,6 +1830,8 @@ skills:
 
   - name: wf-prototype-fast
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: prototyper
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1561,6 +1843,8 @@ skills:
 
   - name: wf-steam-publish
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    owner: release-manager
+    consumers: [devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1571,6 +1855,8 @@ skills:
     category: reference
   - name: ue-import-interchange
     spec: CCGS Skill Testing Framework/skills/pipeline/ue-import-interchange.md
+    owner: technical-artist
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1582,6 +1868,8 @@ skills:
 
   - name: ue-unreal-mcp
     spec: CCGS Skill Testing Framework/skills/reference/ue-unreal-mcp.md
+    owner: tools-programmer
+    consumers: [unreal-specialist, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1593,6 +1881,8 @@ skills:
 
   - name: ue-mcp-toolsets
     spec: CCGS Skill Testing Framework/skills/reference/ue-mcp-toolsets.md
+    owner: tools-programmer
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1604,6 +1894,8 @@ skills:
 
   - name: ue-mesh-terrain
     spec: CCGS Skill Testing Framework/skills/reference/ue-mesh-terrain.md
+    owner: world-builder
+    consumers: [level-designer, technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1615,6 +1907,8 @@ skills:
 
   - name: ue-metahuman-crowds
     spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-crowds.md
+    owner: ai-programmer
+    consumers: [technical-artist, world-builder]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1626,6 +1920,8 @@ skills:
 
   - name: ue-metahuman-creator
     spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-creator.md
+    owner: art-director
+    consumers: [technical-artist, unreal-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1637,6 +1933,8 @@ skills:
 
   - name: ue-metahuman-animator
     spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-animator.md
+    owner: technical-artist
+    consumers: [unreal-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1648,6 +1946,8 @@ skills:
 
   - name: ue-procedural-vegetation
     spec: CCGS Skill Testing Framework/skills/reference/ue-procedural-vegetation.md
+    owner: technical-artist
+    consumers: [world-builder]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1659,6 +1959,8 @@ skills:
 
   - name: ue-composure
     spec: CCGS Skill Testing Framework/skills/reference/ue-composure.md
+    owner: technical-artist
+    consumers: [art-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1670,6 +1972,8 @@ skills:
 
   - name: ue-live-link-hub
     spec: CCGS Skill Testing Framework/skills/reference/ue-live-link-hub.md
+    owner: technical-artist
+    consumers: [unreal-specialist, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1681,6 +1985,8 @@ skills:
 
   - name: ue-megalights
     spec: CCGS Skill Testing Framework/skills/reference/ue-megalights.md
+    owner: technical-artist
+    consumers: [engine-programmer, performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1692,6 +1998,8 @@ skills:
 
   - name: ue-lumen-gi
     spec: CCGS Skill Testing Framework/skills/reference/ue-lumen-gi.md
+    owner: technical-artist
+    consumers: [performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1703,6 +2011,8 @@ skills:
 
   - name: ue-substrate
     spec: CCGS Skill Testing Framework/skills/reference/ue-substrate.md
+    owner: technical-artist
+    consumers: [art-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1714,6 +2024,8 @@ skills:
 
   - name: ue-nanite-foliage
     spec: CCGS Skill Testing Framework/skills/reference/ue-nanite-foliage.md
+    owner: technical-artist
+    consumers: [world-builder, performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1725,6 +2037,8 @@ skills:
 
   - name: ue-volumetrics
     spec: CCGS Skill Testing Framework/skills/reference/ue-volumetrics.md
+    owner: technical-artist
+    consumers: [performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1736,6 +2050,8 @@ skills:
 
   - name: ue-pcg-framework
     spec: CCGS Skill Testing Framework/skills/reference/ue-pcg-framework.md
+    owner: world-builder
+    consumers: [level-designer, technical-artist, tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1747,6 +2063,8 @@ skills:
 
   - name: ue-dataflow
     spec: CCGS Skill Testing Framework/skills/reference/ue-dataflow.md
+    owner: technical-artist
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1758,6 +2076,8 @@ skills:
 
   - name: ue-chaos-cloth
     spec: CCGS Skill Testing Framework/skills/reference/ue-chaos-cloth.md
+    owner: technical-artist
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1769,6 +2089,8 @@ skills:
 
   - name: ue-chaos-hair
     spec: CCGS Skill Testing Framework/skills/reference/ue-chaos-hair.md
+    owner: technical-artist
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1780,6 +2102,8 @@ skills:
 
   - name: ue-fast-geometry-streaming
     spec: CCGS Skill Testing Framework/skills/reference/ue-fast-geometry-streaming.md
+    owner: engine-programmer
+    consumers: [world-builder, performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1791,6 +2115,8 @@ skills:
 
   - name: ue-motion-matching
     spec: CCGS Skill Testing Framework/skills/reference/ue-motion-matching.md
+    owner: gameplay-programmer
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1802,6 +2128,8 @@ skills:
 
   - name: ue-mover
     spec: CCGS Skill Testing Framework/skills/reference/ue-mover.md
+    owner: gameplay-programmer
+    consumers: [network-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1813,6 +2141,8 @@ skills:
 
   - name: ue-iris-replication
     spec: CCGS Skill Testing Framework/skills/reference/ue-iris-replication.md
+    owner: network-programmer
+    consumers: [ue-replication-specialist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1824,6 +2154,8 @@ skills:
 
   - name: ue-control-rig-physics
     spec: CCGS Skill Testing Framework/skills/reference/ue-control-rig-physics.md
+    owner: technical-artist
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1835,6 +2167,8 @@ skills:
 
   - name: ue-ik-retargeting
     spec: CCGS Skill Testing Framework/skills/reference/ue-ik-retargeting.md
+    owner: technical-artist
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1846,6 +2180,8 @@ skills:
 
   - name: ue-skeletal-editor-blendshapes
     spec: CCGS Skill Testing Framework/skills/reference/ue-skeletal-editor-blendshapes.md
+    owner: technical-artist
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1857,6 +2193,8 @@ skills:
 
   - name: ue-mutable
     spec: CCGS Skill Testing Framework/skills/reference/ue-mutable.md
+    owner: technical-artist
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1868,6 +2206,8 @@ skills:
 
   - name: ue-sequencer-anim-tools
     spec: CCGS Skill Testing Framework/skills/reference/ue-sequencer-anim-tools.md
+    owner: technical-artist
+    consumers: [game-designer, sound-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1879,6 +2219,8 @@ skills:
 
   - name: ue-movie-render-graph
     spec: CCGS Skill Testing Framework/skills/reference/ue-movie-render-graph.md
+    owner: technical-artist
+    consumers: [release-manager]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1890,6 +2232,8 @@ skills:
 
   - name: ue-audio-insights
     spec: CCGS Skill Testing Framework/skills/reference/ue-audio-insights.md
+    owner: audio-director
+    consumers: [sound-designer, performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1901,6 +2245,8 @@ skills:
 
   - name: ue-audio-subtitles
     spec: CCGS Skill Testing Framework/skills/reference/ue-audio-subtitles.md
+    owner: ui-programmer
+    consumers: [audio-director, sound-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1912,6 +2258,8 @@ skills:
 
   - name: ue-metasound-node-config
     spec: CCGS Skill Testing Framework/skills/reference/ue-metasound-node-config.md
+    owner: audio-director
+    consumers: [engine-programmer, sound-designer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1923,6 +2271,8 @@ skills:
 
   - name: ue-cook-iteration
     spec: CCGS Skill Testing Framework/skills/reference/ue-cook-iteration.md
+    owner: devops-engineer
+    consumers: [release-manager, tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1934,6 +2284,8 @@ skills:
 
   - name: ue-ai-assistant
     spec: CCGS Skill Testing Framework/skills/reference/ue-ai-assistant.md
+    owner: technical-director
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1945,6 +2297,8 @@ skills:
 
   - name: ue-motion-design
     spec: CCGS Skill Testing Framework/skills/reference/ue-motion-design.md
+    owner: ui-programmer
+    consumers: [technical-artist, art-director]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1956,6 +2310,8 @@ skills:
 
   - name: ue-editor-sandboxes
     spec: CCGS Skill Testing Framework/skills/reference/ue-editor-sandboxes.md
+    owner: tools-programmer
+    consumers: [level-designer, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1967,6 +2323,8 @@ skills:
 
   - name: ue-cpp-animation-system
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1976,19 +2334,11 @@ skills:
     priority: low
     category: reference
 
-  - name: ue-cpp-mover
-    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: reference
 
   - name: ue-cpp-gameplay-cameras
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2000,6 +2350,8 @@ skills:
 
   - name: ue-cpp-game-features
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2011,6 +2363,8 @@ skills:
 
   - name: ue-cpp-sequencer-cinematics
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [technical-artist]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2022,6 +2376,8 @@ skills:
 
   - name: ue-cpp-savegames
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2033,6 +2389,8 @@ skills:
 
   - name: ue-cpp-state-trees
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2044,6 +2402,8 @@ skills:
 
   - name: ue-cpp-async-threading
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: engine-programmer
+    consumers: [performance-analyst]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2055,6 +2415,8 @@ skills:
 
   - name: ue-cpp-project-context
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: unreal-specialist
+    consumers: [lead-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2066,6 +2428,8 @@ skills:
 
   - name: ue-cpp-data-assets-tables
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [tools-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2077,6 +2441,8 @@ skills:
 
   - name: ue-cpp-gameplay-tags-messaging
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2088,6 +2454,8 @@ skills:
 
   - name: ue-cpp-module-build-system
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: engine-programmer
+    consumers: [devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2099,6 +2467,8 @@ skills:
 
   - name: ue-cpp-editor-tools
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: tools-programmer
+    consumers: []
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2108,19 +2478,11 @@ skills:
     priority: low
     category: reference
 
-  - name: ue-cpp-physics-collision
-    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: reference
 
   - name: ue-cpp-materials-rendering
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: technical-artist
+    consumers: [engine-programmer]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2130,19 +2492,11 @@ skills:
     priority: low
     category: reference
 
-  - name: ue-cpp-procedural-generation
-    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: reference
 
   - name: ue-editor-bridge-574
     spec: CCGS Skill Testing Framework/skills/reference/ue-editor-bridge-574.md
+    owner: tools-programmer
+    consumers: [unreal-specialist, devops-engineer]
     last_static: ""
     last_static_result: ""
     last_spec: ""

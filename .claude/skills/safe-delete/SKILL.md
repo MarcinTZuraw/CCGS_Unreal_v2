@@ -1,6 +1,7 @@
 ---
 name: safe-delete
 description: "Bezpieczne „usuwanie” plików i katalogów — PRZENOSI je do _DO_USUNIECIA/ w projekcie (z manifestem), zamiast kasować. Kosz i trwałe usunięcie wykonuje wyłącznie użytkownik."
+owners: [devops-engineer, producer]
 argument-hint: "<ścieżka> [<ścieżka>...] [reason:<powód>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash(mkdir *), Bash(mv *), Bash(git mv *), Bash(git status *), Bash(python tools/locks.py *), Bash(python3 tools/locks.py *), Bash(py tools/locks.py *)

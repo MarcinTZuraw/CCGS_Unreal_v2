@@ -61,7 +61,7 @@ Built 2026-11-16 from the official release notes ([5.7](https://dev.epicgames.co
 ## Imported C++ skills (quodsoler, MIT)
 
 - `ue-cpp-animation-system` (upstream `ue-animation-system`): 112 identifiers checked, 2 only in 5.8.4
-- `ue-cpp-mover` (upstream `ue-mover`): 191 identifiers checked, 11 only in 5.8.4
+- `ue-mover` (merged from `ue-cpp-mover`; `references/quodsoler-ue-mover.md`) (upstream `ue-mover`): 191 identifiers checked, 11 only in 5.8.4
 - `ue-cpp-gameplay-cameras` (upstream `ue-gameplay-cameras`): 309 identifiers checked, 7 only in 5.8.4
 - `ue-cpp-game-features` (upstream `ue-game-features`): 91 identifiers checked, 3 only in 5.8.4
 - `ue-cpp-sequencer-cinematics` (upstream `ue-sequencer-cinematics`): 128 identifiers checked, 0 only in 5.8.4
@@ -73,9 +73,9 @@ Built 2026-11-16 from the official release notes ([5.7](https://dev.epicgames.co
 - `ue-cpp-gameplay-tags-messaging` (upstream `ue-gameplay-tags-messaging`): 103 identifiers checked, 0 only in 5.8.4
 - `ue-cpp-module-build-system` (upstream `ue-module-build-system`): 153 identifiers checked, 2 only in 5.8.4
 - `ue-cpp-editor-tools` (upstream `ue-editor-tools`): 169 identifiers checked, 0 only in 5.8.4
-- `ue-cpp-physics-collision` (upstream `ue-physics-collision`): 114 identifiers checked, 4 only in 5.8.4
+- `ue-physics-chaos` (merged from `ue-cpp-physics-collision`; `references/quodsoler-ue-physics-collision.md`) (upstream `ue-physics-collision`): 114 identifiers checked, 4 only in 5.8.4
 - `ue-cpp-materials-rendering` (upstream `ue-materials-rendering`): 97 identifiers checked, 1 only in 5.8.4
-- `ue-cpp-procedural-generation` (upstream `ue-procedural-generation`): 259 identifiers checked, 4 only in 5.8.4
+- `ue-pcg-framework` (merged from `ue-cpp-procedural-generation`; `references/quodsoler-ue-procedural-generation.md`) (upstream `ue-procedural-generation`): 259 identifiers checked, 4 only in 5.8.4
 
 Details and the 5.8-only names: `docs/UE_SKILLS_IMPORTED.md`.
 

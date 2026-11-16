@@ -1,6 +1,7 @@
 ---
 name: ue-build-package
 description: "Build, Live Coding, cook and package an Unreal project from the command line (UBT, UAT BuildCookRun) with preflight checks, background execution and packaged-build verification."
+owners: [devops-engineer, release-manager, unreal-specialist]
 argument-hint: "[editor|game|package] [platform] [config]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *), Write

@@ -180,8 +180,12 @@ Your workspace: `production/team/technical-director/` (role, authority, reports-
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/team-status`
 <!-- team-system:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-ai-assistant` - In-editor AI Assistant (Epic) (5.7.4 + 5.8.4)
+**Owner of:** `adopt`, `architecture-decision`, `architecture-review`, `create-architecture`, `reverse-document`, `setup-engine`, `ue-ai-assistant`
+
+**Also uses:** `create-control-manifest`, `gate-check`, `map-systems`, `project-stage-detect`, `settings`, `tech-debt`, `wf-game-docs`
+<!-- skill-routing:end -->

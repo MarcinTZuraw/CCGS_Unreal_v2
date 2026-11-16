@@ -199,3 +199,13 @@ Toolchain: przed zadaniem wymagającym zasobu (ui-art) uruchom `python tools/too
 - `ue-enhanced-input` — UI input contexts
 - `ue-niagara` — cosmetic VFX tied to widgets/HUD
 - `genre-visual-novel` — dialogue-heavy UI flows when relevant
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `ue-umg-commonui`
+
+**Also uses:** `disc-game-ui-ux`, `genre-visual-novel`, `team-ui`, `ue-niagara`
+<!-- skill-routing:end -->

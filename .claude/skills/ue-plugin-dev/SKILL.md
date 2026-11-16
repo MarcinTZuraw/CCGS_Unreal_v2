@@ -1,6 +1,7 @@
 ---
 name: ue-plugin-dev
 description: "Create and maintain Unreal plugins and modules - .uplugin descriptor, Build.cs dependencies, runtime/editor module split, loading phases, packaging with BuildPlugin, allowlist rules."
+owners: [tools-programmer, engine-programmer]
 argument-hint: "[plugin-name] [new|audit|package]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)

@@ -1,6 +1,7 @@
 ---
 name: story-done
 description: "End-of-story completion review — verifies each acceptance criterion, checks GDD/ADR deviations, prompts code review, updates status."
+owners: [lead-programmer, producer, qa-lead]
 argument-hint: "[story-file-path] [--review full|lean|solo]"
 user-invocable: true
 disable-model-invocation: true

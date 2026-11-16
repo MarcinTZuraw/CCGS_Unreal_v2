@@ -1,6 +1,7 @@
 ---
 name: settings
 description: "View or change project config — effective merged values, or set locally in project.local.yaml."
+owners: [devops-engineer, technical-director]
 argument-hint: "[key | key=value | --local key=value]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), AskUserQuestion

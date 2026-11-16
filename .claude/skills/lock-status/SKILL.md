@@ -1,6 +1,7 @@
 ---
 name: lock-status
 description: "Show the file-lock board — owner, state (Edycja / Zablokowany / Wolny), queue — and clean expired locks. Does not pass a queue on expiry."
+owners: [producer, devops-engineer]
 argument-hint: "[path | --all | gc]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(python tools/locks.py *), Bash(python3 tools/locks.py *), Bash(py tools/locks.py *)

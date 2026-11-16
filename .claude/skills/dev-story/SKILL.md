@@ -1,6 +1,7 @@
 ---
 name: dev-story
 description: "Implement a story: ADR guidelines, right programmer agent, code plus test. Then /story-done (/story-readiness before, /code-review after, at standard/full)."
+owners: [lead-programmer, gameplay-programmer]
 argument-hint: "[story-path]"
 user-invocable: true
 disable-model-invocation: true

@@ -1,6 +1,7 @@
 ---
 name: estimate
 description: "Estimate task effort from complexity, dependencies, velocity, risk. Structured estimate with confidence levels."
+owners: [producer, lead-programmer]
 argument-hint: "[task-description]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep

@@ -1,6 +1,7 @@
 ---
 name: ue-umg-commonui
 description: "UMG and CommonUI workflow - activatable widget stacks, input routing and focus, styling, event-driven binding (MVVM), UI performance checks."
+owners: [ue-umg-specialist, ui-programmer]
 argument-hint: "[audit|setup] [screen-or-widget]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

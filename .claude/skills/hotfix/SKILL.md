@@ -1,6 +1,7 @@
 ---
 name: hotfix
 description: "Emergency fix bypassing normal sprint process — hotfix branch, approvals tracked, backport verified, full audit trail."
+owners: [release-manager, lead-programmer, devops-engineer]
 argument-hint: "[bug-id or description]"
 user-invocable: true
 disable-model-invocation: true

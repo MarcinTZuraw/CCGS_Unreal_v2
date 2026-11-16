@@ -1,6 +1,7 @@
 ---
 name: ue-physics-chaos
 description: "Chaos physics and collision workflow - channels/profiles, traces and overlaps, hit events, substepping and async physics, destruction/cloth/vehicle caveats, Chaos Visual Debugger and cost control."
+owners: [engine-programmer, gameplay-programmer]
 argument-hint: "[system | feature]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)
@@ -48,3 +49,10 @@ Recommended next: `/ue-replication-audit`.
 
 - 5.8 points PhysicsMover users to the ChaosMover plugin and adds Chaos Modular Vehicles; check `engine.version` before recommending either.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+## Merged references (quodsoler, MIT)
+
+The former `ue-cpp-physics-collision` skill (quodsoler/unreal-engine-skills `ue-physics-collision`, MIT, Copyright (c) 2025 quodsoler) was merged here so this topic has one canonical skill. Its C++ guidance and per-pin availability table are in [references/quodsoler-ue-physics-collision.md](references/quodsoler-ue-physics-collision.md); the files it pointed to are next to it:
+
+- [references/collision-channel-setup.md](references/collision-channel-setup.md)
+- [references/trace-patterns.md](references/trace-patterns.md)

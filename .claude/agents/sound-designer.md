@@ -118,11 +118,12 @@ Workflowy (`tools/comfy/workflows/`):
 
 <!-- comfy:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-sequencer-anim-tools` - Sequencer and animation-mode tools (5.7/5.8) (5.7.4 + 5.8.4)
-- `ue-audio-insights` - Audio Insights, Waveform Editor and WASAPI (5.7.4 + 5.8.4)
-- `ue-audio-subtitles` - Audio subtitles and closed captions (5.7.4 + 5.8.4)
-- `ue-metasound-node-config` - MetaSound Node Configuration, Templates and CAT (5.7.4 + 5.8.4)
+**Owner of:** `ue-metasounds`
+
+**Also uses:** `disc-audio-design`, `team-audio`, `ue-audio-insights`, `ue-audio-subtitles`, `ue-metasound-node-config`, `ue-sequencer-anim-tools`
+<!-- skill-routing:end -->

@@ -1,6 +1,7 @@
 ---
 name: architecture-decision
 description: "Create an ADR documenting a technical decision: context, alternatives considered, consequences."
+owners: [technical-director, lead-programmer]
 argument-hint: "[title | retrofit <path> | accept <ADR-id>] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(wc -c *), Bash(bash "*/.claude/skills/architecture-decision/../../hooks/yaml-helper.sh" resolve_config *)

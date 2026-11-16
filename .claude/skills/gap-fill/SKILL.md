@@ -1,6 +1,7 @@
 ---
 name: gap-fill
 description: "Find missing data at every hierarchy level (project, department, agent workspace, tasks) and log, assign and track each gap with an owner — never invent the missing facts."
+owners: [producer]
 argument-hint: "[scope: project | department:<lead> | agent:<name>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *), Bash(python tools/toolchain.py *), Bash(python3 tools/toolchain.py *), Bash(py tools/toolchain.py *)

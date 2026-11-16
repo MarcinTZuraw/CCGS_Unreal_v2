@@ -136,9 +136,12 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-umg-
 Toolchain: przed zadaniem wymagającym zasobu (ui-art) uruchom `python tools/toolchain.py require --agent ui-programmer --category <kategoria>`; kod 3 = NIE podejmuj pracy, zapisz GAP (`team.py gap add`), wyślij wpis do producenta i poproś o podpięcie/logowanie (`.claude/rules/toolchain-protocol.md`, `/toolchain-check`).
 <!-- toolchain:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-audio-subtitles` - Audio subtitles and closed captions (5.7.4 + 5.8.4)
-- `ue-motion-design` - Motion Design (Avalanche) (5.7.4 + 5.8.4)
+**Owner of:** `ue-audio-subtitles`, `ue-motion-design`
+
+**Also uses:** `disc-game-ui-ux`, `team-ui`, `ue-enhanced-input`, `ue-umg-commonui`
+<!-- skill-routing:end -->

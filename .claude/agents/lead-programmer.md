@@ -138,8 +138,12 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 - **EN:** `python tools/wgl.py <command> --json`: `pulapki`, `wzorce`, `keep`. The tool never starts the game or Unreal; exit 3 = local bridge missing / bridge not running / data missing - ask through `tools/ask.py`. Reports: `production/qa/wgl/`. UE 5.7.x: playtest results may feed blocking gates through the existing smoke/playtest records; 5.8.x: advisory only.
 <!-- wgl:end -->
 
-## UE C++ skills (quodsoler, MIT)
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-cpp-project-context`
+**Owner of:** `code-review`, `create-control-manifest`, `dev-story`, `peer-review`, `story-done`, `tech-debt`, `ue-cpp-conventions`, `ue5-cpp-programmer`
+
+**Also uses:** `architecture-decision`, `architecture-review`, `create-architecture`, `create-stories`, `estimate`, `hotfix`, `sprint-plan`, `story-readiness`, `ue-bp-cpp-boundary`, `ue-cpp-gameplay`, `ue-cpp-project-context`, `ue-source-control`
+<!-- skill-routing:end -->

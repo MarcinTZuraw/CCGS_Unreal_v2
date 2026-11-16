@@ -1,6 +1,7 @@
 ---
 name: ue-source-control
 description: "Unreal source control setup and audit for Git + LFS and Perforce - ignore files, LFS patterns, exclusive checkout of binary assets, OFPA workflow, safe daily routines."
+owners: [devops-engineer, lead-programmer]
 argument-hint: "[git|perforce] [audit|setup]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *), Write, Edit

@@ -129,23 +129,12 @@ Your workspace: `production/team/engine-programmer/` (role, authority, reports-t
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-conventions`, `/ue-insights-profile`, `/ue-plugin-dev`, `/ue-physics-chaos`
 <!-- team-system:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-mcp-toolsets` - Authoring Unreal MCP toolsets (Toolset Registry) (5.8.4 only)
-- `ue-megalights` - MegaLights (5.7.4 + 5.8.4)
-- `ue-dataflow` - Dataflow graphs (Chaos assets) and Chaos Flesh (5.7.4 + 5.8.4)
-- `ue-fast-geometry-streaming` - Fast Geometry Streaming (FastGeo) (5.7.4 + 5.8.4)
-- `ue-metasound-node-config` - MetaSound Node Configuration, Templates and CAT (5.7.4 + 5.8.4)
+**Owner of:** `ue-cpp-async-threading`, `ue-cpp-game-features`, `ue-cpp-module-build-system`, `ue-fast-geometry-streaming`, `ue-physics-chaos`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-async-threading`
-- `ue-cpp-game-features`
-- `ue-cpp-materials-rendering`
-- `ue-cpp-module-build-system`
-- `ue-cpp-physics-collision`
-- `ue-cpp-savegames`
+**Also uses:** `code-review`, `disc-physics-tuning`, `disc-shader-programming`, `perf-profile`, `ue-cpp-conventions`, `ue-cpp-materials-rendering`, `ue-cpp-savegames`, `ue-dataflow`, `ue-insights-profile`, `ue-mass-ai`, `ue-mcp-toolsets`, `ue-megalights`, `ue-metasound-node-config`, `ue-plugin-dev`, `ue-world-partition`, `ue5-cpp-programmer`
+<!-- skill-routing:end -->

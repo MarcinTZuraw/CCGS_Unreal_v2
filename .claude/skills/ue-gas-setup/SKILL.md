@@ -1,6 +1,7 @@
 ---
 name: ue-gas-setup
 description: "Set up or audit the Gameplay Ability System - ASC placement, replication mode, attribute sets, tags, effects, ability granting, cues, prediction, debugging."
+owners: [ue-gas-specialist, gameplay-programmer]
 argument-hint: "[setup|audit] [system]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)

@@ -177,3 +177,11 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-repl
 - **EN:** Before any LLM work, run (deterministic): the same commands. Exit 3 = data missing: ask the `data.questions` through `python tools/ask.py` and wait; never guess or invent. You decide only: the severity of every finding, the audit itself, remediation and the sweep for a pattern.
 - Full list / pełna lista: `python tools/agent_mech.py route --agent security-engineer` (spec: `docs/TEAM-SYSTEM-SPEC.md` 23).
 <!-- mech-scripts:end -->
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `security-audit`
+<!-- skill-routing:end -->

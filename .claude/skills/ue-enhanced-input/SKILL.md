@@ -1,6 +1,7 @@
 ---
 name: ue-enhanced-input
 description: "Enhanced Input workflow - Input Actions, Mapping Contexts, triggers/modifiers, C++ binding, runtime remapping and UI/CommonUI interplay."
+owners: [gameplay-programmer, ui-programmer, accessibility-specialist]
 argument-hint: "[setup|audit|remap]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

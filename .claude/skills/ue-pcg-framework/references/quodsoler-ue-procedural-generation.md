@@ -1,4 +1,4 @@
----
+<!-- Merged ue-cpp-procedural-generation into ue-pcg-framework on 2026-11-16 (one canonical skill per topic). Original frontmatter:
 name: ue-cpp-procedural-generation
 description: "Use when generating world content or geometry procedurally in Unreal Engine: PCG graphs, custom PCG nodes in C++, runtime mesh building, instancing and seeded noise. Also use when the user mentions 'PCG', 'UPCGComponent', 'UPCGSettings', 'IPCGElement', 'UPCGBasePointData', 'surface sampler', 'static mesh spawner', 'runtime generation', 'CreateMeshSection', 'UProceduralMeshComponent', 'UDynamicMeshComponent', 'Geometry Script', 'AddInstance', 'HISM', 'spline mesh', 'PerlinNoise', 'FRandomStream', 'scatter foliage' or 'marching cubes'. For collision on generated geometry, see ue-physics-collision; for instance materials, see ue-materials-rendering; for background work, see ue-async-threading."
 user-invocable: false
@@ -10,7 +10,8 @@ license: MIT
 copyright: "Copyright (c) 2025 quodsoler"
 upstream-name: ue-procedural-generation
 engine-pin: "Unreal Engine 5.8.4 (upstream target); 5.7.4 differences listed below"
----
+-->
+
 
 > **Źródło / Source:** `ue-procedural-generation` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-procedural-generation`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header and the availability section; the upstream body below is unchanged. Upstream says its APIs were checked against UE 5.8 headers; CCGS did not re-verify behaviour.
 > **Właściciele / owners:** tools-programmer, world-builder
@@ -48,13 +49,13 @@ Identify the area from the request and the codebase. Ask only when two plausible
 | Driving generation from an actor, runtime generation, partitioning | [PCG component and runtime generation](#pcg-component-and-runtime-generation) |
 | Reading/writing points inside a graph | [Point data](#point-data) |
 | Writing a new PCG node in C++ | [Custom PCG node in C++](#custom-pcg-node-in-c) |
-| Which node does X, pin labels, node settings fields | [PCG node reference](references/pcg-node-reference.md) |
+| Which node does X, pin labels, node settings fields | [PCG node reference](pcg-node-reference.md) |
 | Building triangles at runtime | [ProceduralMeshComponent](#proceduralmeshcomponent) |
 | Boolean ops, primitives, baking to a static mesh | [Dynamic Mesh and Geometry Script](#dynamic-mesh-and-geometry-script) |
 | Thousands of repeated meshes | [Instanced static meshes](#instanced-static-meshes) |
 | Roads, rivers, fences, cables | [Splines](#splines) |
 | Heightfields, scatter, reproducible results | [Noise and deterministic random](#noise-and-deterministic-random) |
-| Marching cubes, BSP dungeons, WFC, Poisson disc | [Procedural mesh patterns](references/procedural-mesh-patterns.md) |
+| Marching cubes, BSP dungeons, WFC, Poisson disc | [Procedural mesh patterns](procedural-mesh-patterns.md) |
 
 ## PCG setup
 
@@ -279,7 +280,7 @@ Rules that fall out of the headers:
 - Pin labels come from `PCGPinConstants::DefaultInputLabel` (`"In"`), `DefaultOutputLabel` (`"Out"`), `DefaultParamsLabel` (`"Overrides"`), `DefaultExecutionDependencyLabel`.
 - Blueprint nodes derive from `UPCGBlueprintBaseElement` and override the `Execute(const FPCGDataCollection&, FPCGDataCollection&)` BlueprintNativeEvent; seed helpers are `GetSeedWithContext(GetContextHandle())` and `GetRandomStreamWithContext(GetContextHandle())`.
 
-See [PCG node reference](references/pcg-node-reference.md) for node settings classes, pin behaviour, metadata attributes and GPU nodes.
+See [PCG node reference](pcg-node-reference.md) for node settings classes, pin behaviour, metadata attributes and GPU nodes.
 
 ## ProceduralMeshComponent
 
@@ -315,7 +316,7 @@ Collision:
 - `bUseComplexAsSimpleCollision` (default true) uses the rendered triangles for collision. Accurate, expensive, and cannot be simulated — set it to `false` and feed `AddCollisionConvexMesh` when the mesh must be dynamic.
 - `bUseAsyncCooking` moves physics cooking off the game thread. Collision lags a frame or more behind the visual mesh; use it for far-away streamed geometry.
 
-`UpdateMeshSection_LinearColor` moves existing vertices and refreshes collision, but cannot change vertex or triangle count — call `CreateMeshSection_LinearColor` when topology changes. Build the arrays on a worker thread, then call the component on the game thread; see [async mesh generation](references/procedural-mesh-patterns.md#async-mesh-generation-pattern).
+`UpdateMeshSection_LinearColor` moves existing vertices and refreshes collision, but cannot change vertex or triangle count — call `CreateMeshSection_LinearColor` when topology changes. Build the arrays on a worker thread, then call the component on the game thread; see [async mesh generation](procedural-mesh-patterns.md#async-mesh-generation-pattern).
 
 ## Dynamic Mesh and Geometry Script
 
@@ -333,7 +334,7 @@ PublicDependencyModuleNames.AddRange(new string[] { "GeometryFramework", "Geomet
 | `UGeometryScriptLibrary_MeshNormalsFunctions` | `RecomputeNormals(TargetMesh, CalculateOptions, bDeferChangeNotifications, Debug)`, `SetPerFaceNormals` |
 | `UGeometryScriptLibrary_StaticMeshFunctions` | `CopyMeshToStaticMesh`, `CopyMeshFromStaticMeshV2` |
 
-A worked example is in [dynamic mesh with Geometry Script](references/procedural-mesh-patterns.md#dynamic-mesh-with-geometry-script).
+A worked example is in [dynamic mesh with Geometry Script](procedural-mesh-patterns.md#dynamic-mesh-with-geometry-script).
 
 Collision on `UDynamicMeshComponent`: `EnableComplexAsSimpleCollision()`, `SetComplexAsSimpleCollisionEnabled(bool bEnabled, bool bImmediateUpdate)`, `SetSimpleCollisionShapes(const FKAggregateGeom&, bool bUpdateCollision)`, `bDeferCollisionUpdates` + `UpdateCollision(bool bOnlyIfPending)`. `ADynamicMeshActor` ships a component at the root via `GetDynamicMeshComponent()`.
 
@@ -368,7 +369,7 @@ const TArray<FBodyInstance*>& GetInstanceBodies() const;
 
 Per-instance floats set with `SetNumCustomDataFloats` / `SetCustomDataValue` are read in materials through the PerInstanceCustomData node. Cull properties: `InstanceStartCullDistance`, `InstanceEndCullDistance`, `InstanceLODDistanceScale`, `bUseGpuLodSelection`.
 
-Batch large populations: `PreAllocateInstancesMemory` first, build the whole `TArray<FTransform>`, then one `AddInstances` call. A full seeded scatter that traces onto terrain and fills per-instance custom data is in [vegetation scatter](references/procedural-mesh-patterns.md#vegetation-scatter-hism).
+Batch large populations: `PreAllocateInstancesMemory` first, build the whole `TArray<FTransform>`, then one `AddInstances` call. A full seeded scatter that traces onto terrain and fills per-instance custom data is in [vegetation scatter](procedural-mesh-patterns.md#vegetation-scatter-hism).
 
 Foliage (module `Foliage`): painted foliage lives on `AInstancedFoliageActor` backed by `UFoliageInstancedStaticMeshComponent`; simulation-driven placement uses `UProceduralFoliageComponent` with a `UProceduralFoliageSpawner`. PCG's Static Mesh Spawner node is usually the better fit for graph-driven scatter.
 
@@ -450,7 +451,7 @@ Determinism rules:
 - For networked generation, replicate the seed (GameState or spawn parameter) and use `Generate(bForce)`; `GenerateLocal` never replicates.
 - Sort inputs before consuming them when order affects the result — iteration order of gathered actor data is not guaranteed stable.
 
-Octave/fractal noise, Poisson disc sampling, marching cubes, BSP dungeons and wave function collapse are implemented in [procedural mesh patterns](references/procedural-mesh-patterns.md).
+Octave/fractal noise, Poisson disc sampling, marching cubes, BSP dungeons and wave function collapse are implemented in [procedural mesh patterns](procedural-mesh-patterns.md).
 
 ## Deprecated — do not use
 

@@ -1,6 +1,7 @@
 ---
 name: ue-automation-tests
 description: "Write and run Unreal automated tests - Automation Spec, simple tests, CQTest, Functional Tests, Gauntlet - tied to story acceptance criteria, with evidence capture."
+owners: [qa-lead, tools-programmer, devops-engineer]
 argument-hint: "[story-path | system] [write|run]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)

@@ -1,6 +1,7 @@
 ---
 name: ue-metasounds
 description: "MetaSounds and Unreal audio integration - source/patch/preset structure, parameter control from C++/Blueprint, attenuation, concurrency, submixes, Quartz sync, Audio Insights checks."
+owners: [sound-designer, audio-director]
 argument-hint: "[audit|spec] [sound-event]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

@@ -221,3 +221,11 @@ Workflowy (`tools/comfy/workflows/`):
 - Transkrypcja Whisper: workflow NIEDOSTEPNY (jest tylko `audio_encoders/whisper_large_v3_fp16.safetensors` dla enkodera, brak wezla/modelu transkrypcji w core). Zapisz GAP zamiast obchodzic.
 
 <!-- comfy:end -->
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `localize`
+<!-- skill-routing:end -->

@@ -76,3 +76,10 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-iris-replication`
 - `ue-motion-matching`
 - `ue-replication-audit`
+
+## Merged references (quodsoler, MIT)
+
+The former `ue-cpp-mover` skill (quodsoler/unreal-engine-skills `ue-mover`, MIT, Copyright (c) 2025 quodsoler) was merged here so this topic has one canonical skill. Its C++ guidance and per-pin availability table are in [references/quodsoler-ue-mover.md](references/quodsoler-ue-mover.md); the files it pointed to are next to it:
+
+- [references/mover-recipes.md](references/mover-recipes.md)
+- [references/mover-reference.md](references/mover-reference.md)

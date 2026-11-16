@@ -1,6 +1,7 @@
 ---
 name: ue-asset-pipeline
 description: "Asset naming, folder structure, soft-reference loading and validation audit for Unreal Content - consistent prefixes, Asset Manager types, redirectors, validators, reuse-first."
+owners: [technical-artist, tools-programmer]
 argument-hint: "[Content-subpath]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

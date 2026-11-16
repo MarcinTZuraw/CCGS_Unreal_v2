@@ -1,6 +1,7 @@
 ---
 name: day-end
 description: "End of the working day — write the journal, release or hand over all locks, route open items, and refresh the previous-day digest and the three-level briefing."
+owners: [producer]
 argument-hint: "[as:<agent-name>] [--all-agents]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *)

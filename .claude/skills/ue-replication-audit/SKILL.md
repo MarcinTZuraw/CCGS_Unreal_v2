@@ -1,6 +1,7 @@
 ---
 name: ue-replication-audit
 description: "Audit Unreal multiplayer code - property replication, RPC rules, ownership/authority, relevancy and dormancy, push model/Iris readiness, bandwidth and prediction testing."
+owners: [ue-replication-specialist, network-programmer]
 argument-hint: "[class-or-system]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)

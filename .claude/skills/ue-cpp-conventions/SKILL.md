@@ -1,6 +1,7 @@
 ---
 name: ue-cpp-conventions
 description: "Unreal C++ conventions audit and authoring guide - prefixes, UPROPERTY/GC rules, TObjectPtr, constructors vs BeginPlay, includes (IWYU), logging, asserts. Use before writing or reviewing UE C++."
+owners: [lead-programmer, gameplay-programmer, engine-programmer]
 argument-hint: "[file-or-directory] [review|write]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)

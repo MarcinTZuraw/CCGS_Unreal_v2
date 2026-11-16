@@ -178,39 +178,12 @@ Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyśl
 
 Prefer `ue-niagara`, `disc-shader-programming`, `disc-create-game-assets`, `disc-performance-optimization`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-mesh-terrain` - Mesh Terrain / Mesh Partition (5.8.4 only)
-- `ue-metahuman-crowds` - MetaHuman Crowds (5.8.4 only)
-- `ue-metahuman-creator` - MetaHuman Creator in Unreal Engine (5.7.4 + 5.8.4)
-- `ue-metahuman-animator` - MetaHuman Animator and Live Link Face (5.7.4 + 5.8.4)
-- `ue-procedural-vegetation` - Procedural Vegetation Editor (PVE) (5.7.4 + 5.8.4)
-- `ue-composure` - Composure (real-time compositing) (5.7.4 + 5.8.4)
-- `ue-live-link-hub` - Live Link Hub and Mocap Manager (5.7.4 + 5.8.4)
-- `ue-megalights` - MegaLights (5.7.4 + 5.8.4)
-- `ue-lumen-gi` - Lumen GI scalability and Lumen Lite (5.7.4 + 5.8.4)
-- `ue-substrate` - Substrate materials (5.7.4 + 5.8.4)
-- `ue-nanite-foliage` - Nanite Foliage, Assemblies, Voxels and Dynamic Wind (5.7.4 + 5.8.4)
-- `ue-volumetrics` - Heterogeneous Volumes and Fog Screen Space Scattering (5.7.4 + 5.8.4)
-- `ue-pcg-framework` - PCG Framework (5.7 Production Ready, 5.8 additions) (5.7.4 + 5.8.4)
-- `ue-dataflow` - Dataflow graphs (Chaos assets) and Chaos Flesh (5.7.4 + 5.8.4)
-- `ue-chaos-cloth` - Chaos Cloth (panel cloth editor, outfits) (5.7.4 + 5.8.4)
-- `ue-chaos-hair` - Groom and Chaos Hair (5.7.4 + 5.8.4)
-- `ue-motion-matching` - Motion Matching (Pose Search) and Chooser integration (5.7.4 + 5.8.4)
-- `ue-control-rig-physics` - Control Rig Physics, Dynamics and Direct Mesh Controls (5.7.4 + 5.8.4)
-- `ue-ik-retargeting` - IK Rig retargeting (5.7/5.8 changes) (5.7.4 + 5.8.4)
-- `ue-skeletal-editor-blendshapes` - Skeletal Editor: blendshapes, sculpting, skinning (5.7.4 + 5.8.4)
-- `ue-mutable` - Mutable (Customizable Objects) (5.7.4 + 5.8.4)
-- `ue-sequencer-anim-tools` - Sequencer and animation-mode tools (5.7/5.8) (5.7.4 + 5.8.4)
-- `ue-movie-render-graph` - Movie Render Graph / Movie Render Queue (5.7.4 + 5.8.4)
-- `ue-motion-design` - Motion Design (Avalanche) (5.7.4 + 5.8.4)
+**Owner of:** `asset-audit`, `disc-shader-programming`, `ue-asset-pipeline`, `ue-chaos-cloth`, `ue-chaos-hair`, `ue-composure`, `ue-control-rig-physics`, `ue-cpp-materials-rendering`, `ue-dataflow`, `ue-ik-retargeting`, `ue-import-interchange`, `ue-live-link-hub`, `ue-lumen-gi`, `ue-megalights`, `ue-metahuman-animator`, `ue-movie-render-graph`, `ue-mutable`, `ue-nanite-foliage`, `ue-niagara`, `ue-niagara-vfx`, `ue-procedural-vegetation`, `ue-sequencer-anim-tools`, `ue-skeletal-editor-blendshapes`, `ue-substrate`, `ue-volumetrics`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-animation-system`
-- `ue-cpp-materials-rendering`
-- `ue-cpp-sequencer-cinematics`
+**Also uses:** `art-bible`, `asset-spec`, `blender-city-builder`, `disc-camera-systems`, `disc-create-game-assets`, `ue-cpp-animation-system`, `ue-cpp-sequencer-cinematics`, `ue-mesh-terrain`, `ue-metahuman-creator`, `ue-metahuman-crowds`, `ue-motion-design`, `ue-motion-matching`, `ue-pcg-framework`, `ue-world-partition`, `world-optimization`
+<!-- skill-routing:end -->

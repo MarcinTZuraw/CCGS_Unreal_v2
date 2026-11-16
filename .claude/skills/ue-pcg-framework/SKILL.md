@@ -85,3 +85,10 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-procedural-vegetation`
 - `ue-world-partition`
 - `ue-fast-geometry-streaming`
+
+## Merged references (quodsoler, MIT)
+
+The former `ue-cpp-procedural-generation` skill (quodsoler/unreal-engine-skills `ue-procedural-generation`, MIT, Copyright (c) 2025 quodsoler) was merged here so this topic has one canonical skill. Its C++ guidance and per-pin availability table are in [references/quodsoler-ue-procedural-generation.md](references/quodsoler-ue-procedural-generation.md); the files it pointed to are next to it:
+
+- [references/pcg-node-reference.md](references/pcg-node-reference.md)
+- [references/procedural-mesh-patterns.md](references/procedural-mesh-patterns.md)

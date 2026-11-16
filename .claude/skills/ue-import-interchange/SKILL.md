@@ -1,6 +1,7 @@
 ---
 name: ue-import-interchange
 description: Inspect Interchange plans or explicitly run the experimental static-only importer in an already authorized isolated fixture; never on live assets.
+owners: [technical-artist, tools-programmer]
 ---
 # Experimental static-fixture Interchange workflow
 

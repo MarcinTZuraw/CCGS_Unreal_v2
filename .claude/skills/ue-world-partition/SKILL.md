@@ -1,6 +1,7 @@
 ---
 name: ue-world-partition
 description: "World Partition setup and audit - grid and streaming config, spatial loading flags, Data Layers, HLOD, One File Per Actor and team workflow, builders and commandlets."
+owners: [level-designer, engine-programmer, technical-artist]
 argument-hint: "[map-name] [audit|convert|hlod]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)

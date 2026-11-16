@@ -294,3 +294,13 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-auto
 - **PL:** `python tools/wgl.py <polecenie> --json`: `playtest --dry`, `playtest` (gra już uruchomiona z -WGLBot), `scenario --file F`, `checklista`. Narzędzie nigdy nie uruchamia gry ani Unreala; kod 3 = brak local bridge / most nie działa / brak danych - zadaj pytanie przez `tools/ask.py`. Raporty: `production/qa/wgl/`. UE 5.7.x: wyniki playtestu mogą zasilać blokujące bramki przez istniejące zapisy smoke/playtest; 5.8.x: tylko doradczo.
 - **EN:** `python tools/wgl.py <command> --json`: `playtest --dry`, `playtest` (game already running with -WGLBot), `scenario --file F`, `checklista`. The tool never starts the game or Unreal; exit 3 = local bridge missing / bridge not running / data missing - ask through `tools/ask.py`. Reports: `production/qa/wgl/`. UE 5.7.x: playtest results may feed blocking gates through the existing smoke/playtest records; 5.8.x: advisory only.
 <!-- wgl:end -->
+
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
+
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+
+**Owner of:** `bug-report`, `smoke-check`, `test-helpers`
+
+**Also uses:** `qa-plan`, `regression-suite`, `team-qa`
+<!-- skill-routing:end -->

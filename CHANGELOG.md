@@ -3,7 +3,8 @@
 ## Unreleased - 2026-11-16 (UE 5.7/5.8 skills, engine binding)
 
 - 36 knowledge skills for UE 5.7/5.8 features written from Epic's versioned docs and release notes, each with status per pin, plugins and sources (`docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`), incl. `ue-unreal-mcp` (5.8) with Epic's MIT Unreal MCP skill files and `ue-editor-bridge-574`.
-- 16 C++ skills from quodsoler/unreal-engine-skills (MIT) as `ue-cpp-*`, each with identifiers found only in the 5.8.4 tree.
+- 16 C++ skills from quodsoler/unreal-engine-skills (MIT): 13 as `ue-cpp-*`, 3 merged into the canonical CCGS skill for the topic (`ue-mover`, `ue-physics-chaos`, `ue-pcg-framework`, content under `references/quodsoler-*.md`); each lists identifiers found only in the 5.8.4 tree.
+- Every skill has `owners: [owner, consumers...]`; `catalog.yaml` mirrors them (`owner`, `consumers`); every agent has a generated "Skill routing" block; `tools/test_skill_ownership.py` enforces it.
 - `tools/ue_engine_path.py`: `engine.version` -> installed engine (`UE_ROOT_5_7` / `UE_ROOT_5_8`, `engine.path_5_7` / `engine.path_5_8` in `project.local.yaml`), Build.version and `.uproject` EngineAssociation checks; `ue_cmd_common` refuses a mismatched engine (NOT ASSESSED).
 - `tools/ue_api_anchor_check.py`: skill identifiers vs an installed engine tree.
 - Selective upstream sync to CCGS v1.3.0 for 14 hook/script files (`docs/UPSTREAM-SYNC-1.3.0.md`).

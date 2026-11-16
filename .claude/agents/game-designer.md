@@ -265,8 +265,12 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyślaj fabuły ani lore; przed pracą na zasobie `python tools/toolchain.py require --agent game-designer --category <kategoria>` (kod 3 = GAP do producenta). Narzędzia tylko lokalne, bez subskrypcji i chmury; każdy asset z licencją w rejestrze licencji (`studio-grip.md`). Cel: UE 5.7.4 i 5.8.4.
 <!-- studia:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-sequencer-anim-tools` - Sequencer and animation-mode tools (5.7/5.8) (5.7.4 + 5.8.4)
+**Owner of:** `consistency-check`, `design-system`, `disc-game-feel`, `genre-puzzle`, `map-systems`, `propagate-design-change`, `quick-design`, `team-combat`
+
+**Also uses:** `balance-check`, `brainstorm`, `content-audit`, `create-epics`, `design-review`, `genre-card-game`, `genre-fps-shooter`, `genre-platformer`, `genre-roguelike`, `genre-rpg`, `genre-survival-crafting`, `genre-tower-defense`, `playtest-report`, `prototype`, `reverse-document`, `review-all-gdds`, `ue-sequencer-anim-tools`, `ux-design`
+<!-- skill-routing:end -->

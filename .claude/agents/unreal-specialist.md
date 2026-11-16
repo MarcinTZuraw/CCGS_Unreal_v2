@@ -256,64 +256,12 @@ Load these `user-invocable: false` skills when relevant (Read the SKILL.md):
 
 Full map: `docs/UE_SKILLS_IMPORTED.md`. Pin: UE **5.8** (`docs/engine-reference/unreal/VERSION.md`).
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-unreal-mcp` - Unreal MCP (Model Context Protocol server in the editor) (5.8.4 only)
-- `ue-mcp-toolsets` - Authoring Unreal MCP toolsets (Toolset Registry) (5.8.4 only)
-- `ue-mesh-terrain` - Mesh Terrain / Mesh Partition (5.8.4 only)
-- `ue-metahuman-crowds` - MetaHuman Crowds (5.8.4 only)
-- `ue-metahuman-creator` - MetaHuman Creator in Unreal Engine (5.7.4 + 5.8.4)
-- `ue-metahuman-animator` - MetaHuman Animator and Live Link Face (5.7.4 + 5.8.4)
-- `ue-procedural-vegetation` - Procedural Vegetation Editor (PVE) (5.7.4 + 5.8.4)
-- `ue-composure` - Composure (real-time compositing) (5.7.4 + 5.8.4)
-- `ue-live-link-hub` - Live Link Hub and Mocap Manager (5.7.4 + 5.8.4)
-- `ue-megalights` - MegaLights (5.7.4 + 5.8.4)
-- `ue-lumen-gi` - Lumen GI scalability and Lumen Lite (5.7.4 + 5.8.4)
-- `ue-substrate` - Substrate materials (5.7.4 + 5.8.4)
-- `ue-nanite-foliage` - Nanite Foliage, Assemblies, Voxels and Dynamic Wind (5.7.4 + 5.8.4)
-- `ue-volumetrics` - Heterogeneous Volumes and Fog Screen Space Scattering (5.7.4 + 5.8.4)
-- `ue-pcg-framework` - PCG Framework (5.7 Production Ready, 5.8 additions) (5.7.4 + 5.8.4)
-- `ue-dataflow` - Dataflow graphs (Chaos assets) and Chaos Flesh (5.7.4 + 5.8.4)
-- `ue-chaos-cloth` - Chaos Cloth (panel cloth editor, outfits) (5.7.4 + 5.8.4)
-- `ue-chaos-hair` - Groom and Chaos Hair (5.7.4 + 5.8.4)
-- `ue-fast-geometry-streaming` - Fast Geometry Streaming (FastGeo) (5.7.4 + 5.8.4)
-- `ue-motion-matching` - Motion Matching (Pose Search) and Chooser integration (5.7.4 + 5.8.4)
-- `ue-mover` - Mover plugin (next-gen character movement) (5.7.4 + 5.8.4)
-- `ue-iris-replication` - Iris replication system (5.7.4 + 5.8.4)
-- `ue-control-rig-physics` - Control Rig Physics, Dynamics and Direct Mesh Controls (5.7.4 + 5.8.4)
-- `ue-ik-retargeting` - IK Rig retargeting (5.7/5.8 changes) (5.7.4 + 5.8.4)
-- `ue-skeletal-editor-blendshapes` - Skeletal Editor: blendshapes, sculpting, skinning (5.7.4 + 5.8.4)
-- `ue-mutable` - Mutable (Customizable Objects) (5.7.4 + 5.8.4)
-- `ue-sequencer-anim-tools` - Sequencer and animation-mode tools (5.7/5.8) (5.7.4 + 5.8.4)
-- `ue-movie-render-graph` - Movie Render Graph / Movie Render Queue (5.7.4 + 5.8.4)
-- `ue-audio-insights` - Audio Insights, Waveform Editor and WASAPI (5.7.4 + 5.8.4)
-- `ue-audio-subtitles` - Audio subtitles and closed captions (5.7.4 + 5.8.4)
-- `ue-metasound-node-config` - MetaSound Node Configuration, Templates and CAT (5.7.4 + 5.8.4)
-- `ue-cook-iteration` - Incremental cooking and Zen cooked output (5.7.4 + 5.8.4)
-- `ue-ai-assistant` - In-editor AI Assistant (Epic) (5.7.4 + 5.8.4)
-- `ue-motion-design` - Motion Design (Avalanche) (5.7.4 + 5.8.4)
-- `ue-editor-sandboxes` - Editor Sandboxes and 5.8 editor workflow features (5.7.4 + 5.8.4)
-- `ue-editor-bridge-574` - Editor bridge on UE 5.7.4 (no official MCP): Python and Remote Control (5.7.4 + 5.8.4)
+**Owner of:** `ue-cpp-gameplay`, `ue-cpp-project-context`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-animation-system`
-- `ue-cpp-async-threading`
-- `ue-cpp-data-assets-tables`
-- `ue-cpp-editor-tools`
-- `ue-cpp-game-features`
-- `ue-cpp-gameplay-cameras`
-- `ue-cpp-gameplay-tags-messaging`
-- `ue-cpp-materials-rendering`
-- `ue-cpp-module-build-system`
-- `ue-cpp-mover`
-- `ue-cpp-physics-collision`
-- `ue-cpp-procedural-generation`
-- `ue-cpp-project-context`
-- `ue-cpp-savegames`
-- `ue-cpp-sequencer-cinematics`
-- `ue-cpp-state-trees`
+**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-editor-bridge-574`, `ue-live-link-hub`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-packaging`, `ue-unreal-mcp`, `ue5-cpp-programmer`
+<!-- skill-routing:end -->

@@ -1,6 +1,7 @@
 ---
 name: content-audit
 description: "Audit GDD content counts against what's implemented — planned vs built."
+owners: [producer, game-designer]
 argument-hint: "[system-name | --summary | (no arg = full audit)]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash(bash "*/.claude/skills/content-audit/../../hooks/yaml-helper.sh" resolve_config *)

@@ -173,28 +173,12 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-
 
 Prefer `ue-cpp-gameplay`, `ue-enhanced-input`, `ue-bp-cpp-boundary`, `disc-game-feel`, genre skills as needed. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-chaos-cloth` - Chaos Cloth (panel cloth editor, outfits) (5.7.4 + 5.8.4)
-- `ue-motion-matching` - Motion Matching (Pose Search) and Chooser integration (5.7.4 + 5.8.4)
-- `ue-mover` - Mover plugin (next-gen character movement) (5.7.4 + 5.8.4)
-- `ue-control-rig-physics` - Control Rig Physics, Dynamics and Direct Mesh Controls (5.7.4 + 5.8.4)
-- `ue-ik-retargeting` - IK Rig retargeting (5.7/5.8 changes) (5.7.4 + 5.8.4)
-- `ue-mutable` - Mutable (Customizable Objects) (5.7.4 + 5.8.4)
+**Owner of:** `disc-camera-systems`, `disc-input-systems`, `disc-physics-tuning`, `disc-save-systems`, `genre-fps-shooter`, `genre-platformer`, `ue-cpp-animation-system`, `ue-cpp-data-assets-tables`, `ue-cpp-gameplay-cameras`, `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames`, `ue-cpp-sequencer-cinematics`, `ue-enhanced-input`, `ue-motion-matching`, `ue-mover`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-animation-system`
-- `ue-cpp-data-assets-tables`
-- `ue-cpp-game-features`
-- `ue-cpp-gameplay-cameras`
-- `ue-cpp-gameplay-tags-messaging`
-- `ue-cpp-mover`
-- `ue-cpp-physics-collision`
-- `ue-cpp-savegames`
-- `ue-cpp-sequencer-cinematics`
-- `ue-cpp-state-trees`
+**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-mutable`, `ue-physics-chaos`, `ue5-cpp-programmer`, `wf-prototype-fast`
+<!-- skill-routing:end -->

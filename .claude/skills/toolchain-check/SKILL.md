@@ -1,6 +1,7 @@
 ---
 name: toolchain-check
 description: "Quick read-only report of missing program hook-ups for asset creation: unassigned categories, logins not confirmed, agents that cannot work."
+owners: [devops-engineer, tools-programmer]
 argument-hint: "[agent:<name>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(python tools/toolchain.py *), Bash(python3 tools/toolchain.py *), Bash(py tools/toolchain.py *)

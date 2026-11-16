@@ -162,19 +162,12 @@ Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyśl
 Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyślaj lore; brak danych = python tools/ask.py. Cel: UE 5.7.4 i 5.8.4.
 <!-- dzielnica:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-mesh-terrain` - Mesh Terrain / Mesh Partition (5.8.4 only)
-- `ue-metahuman-crowds` - MetaHuman Crowds (5.8.4 only)
-- `ue-procedural-vegetation` - Procedural Vegetation Editor (PVE) (5.7.4 + 5.8.4)
-- `ue-nanite-foliage` - Nanite Foliage, Assemblies, Voxels and Dynamic Wind (5.7.4 + 5.8.4)
-- `ue-pcg-framework` - PCG Framework (5.7 Production Ready, 5.8 additions) (5.7.4 + 5.8.4)
-- `ue-fast-geometry-streaming` - Fast Geometry Streaming (FastGeo) (5.7.4 + 5.8.4)
+**Owner of:** `ue-mesh-terrain`, `ue-pcg-framework`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-procedural-generation`
+**Also uses:** `lore-guard`, `team-level`, `team-narrative`, `ue-fast-geometry-streaming`, `ue-metahuman-crowds`, `ue-nanite-foliage`, `ue-procedural-vegetation`
+<!-- skill-routing:end -->

@@ -149,18 +149,12 @@ Toolchain: przed zadaniem wymagającym zasobu (version-control) uruchom `python 
 - **EN:** `python tools/wgl.py <command> --json`: `doctor`, `gauntlet --emit` (generates scripts only). The tool never starts the game or Unreal; exit 3 = local bridge missing / bridge not running / data missing - ask through `tools/ask.py`. Reports: `production/qa/wgl/`. UE 5.7.x: playtest results may feed blocking gates through the existing smoke/playtest records; 5.8.x: advisory only.
 <!-- wgl:end -->
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-unreal-mcp` - Unreal MCP (Model Context Protocol server in the editor) (5.8.4 only)
-- `ue-live-link-hub` - Live Link Hub and Mocap Manager (5.7.4 + 5.8.4)
-- `ue-cook-iteration` - Incremental cooking and Zen cooked output (5.7.4 + 5.8.4)
-- `ue-editor-sandboxes` - Editor Sandboxes and 5.8 editor workflow features (5.7.4 + 5.8.4)
-- `ue-editor-bridge-574` - Editor bridge on UE 5.7.4 (no official MCP): Python and Remote Control (5.7.4 + 5.8.4)
+**Owner of:** `safe-delete`, `settings`, `toolchain-check`, `toolchain-setup`, `ue-build-package`, `ue-cook-iteration`, `ue-packaging`, `ue-source-control`
 
-## UE C++ skills (quodsoler, MIT)
-
-Upstream-written for UE 5.8; each lists its 5.8-only identifiers for a 5.7 pin.
-
-- `ue-cpp-module-build-system`
+**Also uses:** `day-one-patch`, `hotfix`, `lock-status`, `setup-engine`, `smoke-check`, `team-release`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-cpp-module-build-system`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-live-link-hub`, `ue-unreal-mcp`, `wf-steam-publish`
+<!-- skill-routing:end -->

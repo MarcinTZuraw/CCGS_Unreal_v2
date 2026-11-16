@@ -1,6 +1,7 @@
 ---
 name: toolchain-setup
 description: "Producer-guided setup of programs hooked to asset creation (modeling, texturing, audio, VFX...): asks which program, free or paid, which agents, login confirmation; modes setup and check."
+owners: [devops-engineer, tools-programmer]
 argument-hint: "[setup | check | category:<name>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(python tools/toolchain.py *), Bash(python tools/team.py *), Bash(python3 tools/toolchain.py *), Bash(python3 tools/team.py *), Bash(py tools/toolchain.py *), Bash(py tools/team.py *)

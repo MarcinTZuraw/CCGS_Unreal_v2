@@ -1,6 +1,7 @@
 ---
 name: day-start
 description: "Start of the working day for an agent — read the three-level briefing (personal, team, project), inbox, live locks and open gaps/handoffs/reviews, then write today's plan into the journal."
+owners: [producer]
 argument-hint: "[as:<agent-name>] (default: the agent you are, else producer)"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *), Bash(python tools/toolchain.py *), Bash(python3 tools/toolchain.py *), Bash(py tools/toolchain.py *)

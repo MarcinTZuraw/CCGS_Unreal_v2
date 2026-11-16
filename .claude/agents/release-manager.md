@@ -217,9 +217,12 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 
 Prefer `ue-packaging`, `wf-steam-publish`, `wf-itch-publish`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
 
-## UE 5.7 / 5.8 feature skills
+<!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
+## Skill routing
 
-Knowledge skills (`user-invocable: false`; Read the SKILL.md) for features new or changed in UE 5.7 / 5.8. Each lists status per pin; check `project.yaml` `engine.version` first. Map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
+Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-- `ue-movie-render-graph` - Movie Render Graph / Movie Render Queue (5.7.4 + 5.8.4)
-- `ue-cook-iteration` - Incremental cooking and Zen cooked output (5.7.4 + 5.8.4)
+**Owner of:** `changelog`, `day-one-patch`, `hotfix`, `launch-checklist`, `release-checklist`, `team-release`, `wf-itch-publish`, `wf-steam-publish`
+
+**Also uses:** `patch-notes`, `ue-build-package`, `ue-cook-iteration`, `ue-movie-render-graph`, `ue-packaging`
+<!-- skill-routing:end -->

@@ -45,7 +45,7 @@ Upstream targets UE 5.8; each skill lists the identifiers found only in the inst
 | Skill CCGS | Upstream | Owners | Identifiers checked | Only in 5.8.4 | Only in 5.7.4 |
 |---|---|---|---|---|---|
 | `ue-cpp-animation-system` | `ue-animation-system` | gameplay-programmer, technical-artist | 112 | `UUAFComponent`, `UUAFRigVMAsset` | `AMyCharacter` |
-| `ue-cpp-mover` | `ue-mover` | gameplay-programmer, network-programmer | 191 | `FFloorCheckSettings`, `FLayeredMove_AnimRootMotion_SimDriven`, `FLinearVelocityMoveData`, `FMoverEventContext`, `FMoverGameplayTagChangeEventData`, `FMoverSimContext`, `FMoverTime`, `IMovementInterface`, `ULinearVelocityMoveLogic`, `UMassMoverInputComponent`, `USimpleFlyingMode` | - |
+| `ue-mover` (merged from `ue-cpp-mover`; `references/quodsoler-ue-mover.md`) | `ue-mover` | gameplay-programmer, network-programmer | 191 | `FFloorCheckSettings`, `FLayeredMove_AnimRootMotion_SimDriven`, `FLinearVelocityMoveData`, `FMoverEventContext`, `FMoverGameplayTagChangeEventData`, `FMoverSimContext`, `FMoverTime`, `IMovementInterface`, `ULinearVelocityMoveLogic`, `UMassMoverInputComponent`, `USimpleFlyingMode` | - |
 | `ue-cpp-gameplay-cameras` | `ue-gameplay-cameras` | gameplay-programmer | 309 | `FCameraActionEvaluator`, `FCameraActionInstanceID`, `FCameraActionService`, `FCameraBuildContext`, `UCameraAction`, `UEasingBlendCameraNode`, `UFirstPersonCameraNode` | `AMyCharacter` |
 | `ue-cpp-game-features` | `ue-game-features` | engine-programmer, gameplay-programmer | 91 | `FPluginString`, `UE_GAME_FEATURE_PLUGIN_DETAILS_USE_UTF8_STRING`, `UIrisFilterGameFeatureAction` | - |
 | `ue-cpp-sequencer-cinematics` | `ue-sequencer-cinematics` | gameplay-programmer, technical-artist | 128 | - | - |
@@ -57,9 +57,9 @@ Upstream targets UE 5.8; each skill lists the identifiers found only in the inst
 | `ue-cpp-gameplay-tags-messaging` | `ue-gameplay-tags-messaging` | gameplay-programmer | 103 | - | `UGameplayMessageSubsystem` |
 | `ue-cpp-module-build-system` | `ue-module-build-system` | engine-programmer, devops-engineer | 153 | `UEBuildModule`, `UE_ENABLE_INCLUDE_ORDER_DEPRECATED_IN_5_8` | - |
 | `ue-cpp-editor-tools` | `ue-editor-tools` | tools-programmer | 169 | - | - |
-| `ue-cpp-physics-collision` | `ue-physics-collision` | gameplay-programmer, engine-programmer | 114 | `AMyPickup`, `ECC_GameTraceChannel50`, `FSceneQueryCommonParams`, `ICollisionQueryFilterCallback` | `AMyCharacter` |
+| `ue-physics-chaos` (merged from `ue-cpp-physics-collision`; `references/quodsoler-ue-physics-collision.md`) | `ue-physics-collision` | gameplay-programmer, engine-programmer | 114 | `AMyPickup`, `ECC_GameTraceChannel50`, `FSceneQueryCommonParams`, `ICollisionQueryFilterCallback` | `AMyCharacter` |
 | `ue-cpp-materials-rendering` | `ue-materials-rendering` | technical-artist, engine-programmer | 97 | `FSubstrateTranslatorDataInterface` | - |
-| `ue-cpp-procedural-generation` | `ue-procedural-generation` | tools-programmer, world-builder | 259 | `FPCGCreateAccessorWithAttributeCreationParams`, `UPCGAlignPointsSettings`, `UPCGDownloadFromGPUSettings`, `UPCGMeshSelectorPrimitiveData` | - |
+| `ue-pcg-framework` (merged from `ue-cpp-procedural-generation`; `references/quodsoler-ue-procedural-generation.md`) | `ue-procedural-generation` | tools-programmer, world-builder | 259 | `FPCGCreateAccessorWithAttributeCreationParams`, `UPCGAlignPointsSettings`, `UPCGDownloadFromGPUSettings`, `UPCGMeshSelectorPrimitiveData` | - |
 
 ## Written for CCGS from Epic docs (2026-11-16)
 

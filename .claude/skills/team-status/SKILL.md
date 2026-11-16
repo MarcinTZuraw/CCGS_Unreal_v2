@@ -1,6 +1,7 @@
 ---
 name: team-status
 description: "Team dashboard — journal activity, locks, handoffs, reviews, gaps, unread inboxes and silent agents across the whole hierarchy."
+owners: [producer]
 argument-hint: "[department:<lead>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *), Bash(python tools/toolchain.py *), Bash(python3 tools/toolchain.py *), Bash(py tools/toolchain.py *)

@@ -10,7 +10,6 @@ Upstream pisany pod UE 5.8; piny projektu UE 5.7.4 i UE 5.8.4. Licencja: `docs/t
 
 ## Lista w tym wpisie
 - `ue-cpp-animation-system`
-- `ue-cpp-mover`
 - `ue-cpp-gameplay-cameras`
 - `ue-cpp-game-features`
 - `ue-cpp-sequencer-cinematics`
@@ -22,6 +21,6 @@ Upstream pisany pod UE 5.8; piny projektu UE 5.7.4 i UE 5.8.4. Licencja: `docs/t
 - `ue-cpp-gameplay-tags-messaging`
 - `ue-cpp-module-build-system`
 - `ue-cpp-editor-tools`
-- `ue-cpp-physics-collision`
 - `ue-cpp-materials-rendering`
-- `ue-cpp-procedural-generation`
+
+Merged on 2026-11-16 into one canonical skill per topic (content kept in the canonical skill's `references/`): `ue-cpp-mover` -> `ue-mover`, `ue-cpp-physics-collision` -> `ue-physics-chaos`, `ue-cpp-procedural-generation` -> `ue-pcg-framework`.

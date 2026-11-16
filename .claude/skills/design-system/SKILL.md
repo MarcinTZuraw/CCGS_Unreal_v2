@@ -1,6 +1,7 @@
 ---
 name: design-system
 description: "Section-by-section GDD authoring for one system — walks through each required section, cross-references dependencies."
+owners: [game-designer, systems-designer]
 argument-hint: "<system-name> [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, TaskCreate, TaskGet, TaskList, TaskUpdate, Bash(bash "*/.claude/skills/design-system/../../hooks/yaml-helper.sh" resolve_config *)

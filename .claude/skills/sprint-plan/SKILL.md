@@ -1,6 +1,7 @@
 ---
 name: sprint-plan
 description: "New or updated sprint plan from the current milestone, completed work, and available capacity."
+owners: [producer, lead-programmer]
 argument-hint: "[new|update|status] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/sprint-plan/../../hooks/yaml-helper.sh" resolve_config *)
