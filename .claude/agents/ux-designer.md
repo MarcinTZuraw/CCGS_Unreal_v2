@@ -141,7 +141,9 @@ Workflowy (`tools/comfy/workflows/`):
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
 **Owner of:** `disc-game-ui-ux`, `team-ui`, `ux-design`, `ux-review`
 
-**Also uses:** `disc-input-systems`, `playtest-report`
+**Also uses:** `disc-input-systems`, `playtest-report`, `ue-xr-openxr`
 <!-- skill-routing:end -->

@@ -261,9 +261,11 @@ Full map: `docs/UE_SKILLS_IMPORTED.md`. Pin: UE **5.8** (`docs/engine-reference/
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
 **Owner of:** `ue-cpp-gameplay`, `ue-cpp-project-context`
 
-**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-editor-bridge-574`, `ue-live-link-hub`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-packaging`, `ue-subsystems`, `ue-unreal-mcp`
+**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-core-types-and-containers`, `ue-editor-bridge-574`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-metahuman-runtime`, `ue-navigating-engine-source`, `ue-packaging`, `ue-pie-python`, `ue-subsystems`, `ue-unreal-mcp`
 <!-- skill-routing:end -->

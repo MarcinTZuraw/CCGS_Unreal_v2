@@ -134,9 +134,11 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `ue-cpp-async-threading`, `ue-cpp-game-features`, `ue-cpp-module-build-system`, `ue-fast-geometry-streaming`, `ue-logging-and-assertions`, `ue-physics-chaos`
+**Owner of:** `ue-cpp-async-threading`, `ue-cpp-game-features`, `ue-cpp-module-build-system`, `ue-fast-geometry-streaming`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-physics-chaos`, `ue-xr-openxr`
 
-**Also uses:** `code-review`, `disc-physics-tuning`, `disc-shader-programming`, `perf-profile`, `ue-cpp-conventions`, `ue-cpp-materials-rendering`, `ue-cpp-savegames`, `ue-dataflow`, `ue-insights-profile`, `ue-mass-ai`, `ue-mcp-toolsets`, `ue-megalights`, `ue-metasound-node-config`, `ue-plugin-dev`, `ue-subsystems`, `ue-world-partition`
+**Also uses:** `code-review`, `disc-physics-tuning`, `disc-shader-programming`, `perf-profile`, `ue-core-types-and-containers`, `ue-cpp-conventions`, `ue-cpp-materials-rendering`, `ue-cpp-savegames`, `ue-dataflow`, `ue-insights-profile`, `ue-mass-ai`, `ue-mcp-toolsets`, `ue-megalights`, `ue-metasound-node-config`, `ue-niagara-custom-modules`, `ue-platform-targets`, `ue-plugin-dev`, `ue-subsystems`, `ue-world-partition`
 <!-- skill-routing:end -->

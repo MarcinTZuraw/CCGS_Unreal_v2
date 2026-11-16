@@ -35,4 +35,4 @@ JetBrains/rider-skills is Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.
 
 ## Topics only (no text or code taken)
 
-gcampton/claude-skill-unreal-engine-full, chongdashu/unreal-mcp, tahooki/unreal-blender-mcp and kevinpbuckley/unreal-engine-skills (topic map: `docs/engine-reference/unreal/KEVINPBUCKLEY-TOPIC-MAP.md`) have no licence file: nothing is copied; they were only used as topic lists.
+gcampton/claude-skill-unreal-engine-full, chongdashu/unreal-mcp, tahooki/unreal-blender-mcp and kevinpbuckley/unreal-engine-skills (topic map: `docs/engine-reference/unreal/KEVINPBUCKLEY-TOPIC-MAP.md`) have no licence file: nothing is copied; they were only used as topic lists. Original CCGS skills written on such topics from Epic documentation are tagged provenance `wlasny_PP` (list: `CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md`).

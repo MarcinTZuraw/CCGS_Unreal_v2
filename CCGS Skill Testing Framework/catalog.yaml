@@ -6,6 +6,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/gate/gate-check.md
     owner: producer
     consumers: [technical-director, creative-director]
+    plugin: "none"
+    role: ["production", "programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["gate", "check", "ready", "advance", "between", "development", "phases", "pass", "concerns", "assessed", "fail", "blockers", "required", "artifacts"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -19,6 +24,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/review/design-review.md
     owner: creative-director
     consumers: [game-designer, systems-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["design", "review", "reviews", "document", "completeness", "internal", "consistency", "implementability", "standards", "handing", "programmers", "reviewed", "clarity"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -32,6 +42,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/readiness/story-readiness.md
     owner: producer
     consumers: [lead-programmer, qa-lead]
+    plugin: "none"
+    role: ["production", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["story", "readiness", "implementation", "ready", "checks", "clear", "acceptance", "criteria", "open", "questions", "refs", "needs", "work", "blocked"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -45,6 +60,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/readiness/story-done.md
     owner: lead-programmer
     consumers: [producer, qa-lead]
+    plugin: "none"
+    role: ["programming", "production", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["story", "done", "completion", "review", "verifies", "acceptance", "criterion", "checks", "deviations", "prompts", "code", "updates", "status", "claimed"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -58,6 +78,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/review/review-all-gdds.md
     owner: creative-director
     consumers: [game-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["review", "gdds", "holistic", "cross", "contradictions", "between", "systems", "dominant", "strategies", "economic", "imbalance", "cognitive", "overload", "pillar"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -71,6 +96,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/review/architecture-review.md
     owner: technical-director
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["architecture", "review", "traceability", "matrix", "mapping", "requirements", "adrs", "finds", "gaps", "cross", "conflicts", "compatibility", "document", "checked"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -85,6 +115,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/create-epics.md
     owner: producer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["production", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["create", "epics", "turn", "gdds", "plus", "architecture", "architectural", "module", "untraced", "requirements", "stories", "epic", "slug", "approved"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -98,6 +133,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/create-stories.md
     owner: producer
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["create", "stories", "break", "epic", "implementable", "embedding", "guidance", "acceptance", "criteria", "reads", "control", "manifest", "epics", "broken"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -111,6 +151,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/dev-story.md
     owner: lead-programmer
     consumers: [gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["dev", "story", "implement", "guidelines", "right", "programmer", "code", "plus", "test", "done", "readiness", "review", "standard", "full"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -124,6 +169,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/create-control-manifest.md
     owner: lead-programmer
     consumers: [technical-director]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["create", "control", "manifest", "flat", "rules", "sheet", "system", "layer", "extracted", "accepted", "adrs", "explain", "actionable", "implementation"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -137,6 +187,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/propagate-design-change.md
     owner: game-designer
     consumers: [producer]
+    plugin: "none"
+    role: ["game-design", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["propagate", "design", "change", "changed", "scan", "adrs", "traceability", "index", "stale", "architectural", "decisions", "impact", "report", "guides"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -150,6 +205,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/architecture-decision.md
     owner: technical-director
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["architecture", "decision", "create", "documenting", "technical", "context", "alternatives", "considered", "consequences", "choice", "changes", "features", "module", "boundaries"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -163,6 +223,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/map-systems.md
     owner: game-designer
     consumers: [systems-designer, technical-director]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["map", "systems", "decompose", "concept", "individual", "dependencies", "prioritize", "design", "order", "create", "index", "list", "game", "mapped"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -176,6 +241,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/vertical-slice.md
     owner: producer
     consumers: [prototyper, creative-director]
+    plugin: "none"
+    role: ["production", "programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["vertical", "slice", "production", "validation", "build", "confirm", "full", "loop", "achievable", "committing", "gdds", "architecture", "specs", "planned"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -189,6 +259,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/design-system.md
     owner: game-designer
     consumers: [systems-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["design", "system", "section", "authoring", "walks", "required", "cross", "references", "dependencies", "single", "game", "designed", "redesigned"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -202,6 +277,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/consistency-check.md
     owner: game-designer
     consumers: [narrative-director]
+    plugin: "none"
+    role: ["game-design", "narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["consistency", "check", "scan", "gdds", "against", "entity", "registry", "cross", "document", "conflicts", "grep", "first", "approach", "targets"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -216,6 +296,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/sprint/sprint-plan.md
     owner: producer
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["sprint", "plan", "updated", "current", "milestone", "completed", "work", "available", "capacity", "planned", "backlog"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -229,6 +314,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/sprint/sprint-status.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["sprint", "status", "fast", "concise", "snapshot", "burndown", "emerging", "risks", "situational", "awareness", "going", "state", "current", "reported"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -242,6 +332,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-ui.md
     owner: ux-designer
     consumers: [ui-programmer, ue-umg-specialist]
+    plugin: "none"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["team", "ui", "orchestrate", "pipeline", "authoring", "visual", "design", "implementation", "review", "polish", "studio", "templates", "feature", "needs"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -255,6 +350,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-combat.md
     owner: game-designer
     consumers: [gameplay-programmer, systems-designer]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["team", "combat", "orchestrate", "game", "designer", "gameplay", "programmer", "technical", "artist", "sound", "tester", "design", "implement", "validate"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -268,6 +368,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-narrative.md
     owner: narrative-director
     consumers: [writer, world-builder]
+    plugin: "none"
+    role: ["narrative", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["team", "narrative", "orchestrate", "director", "writer", "world", "builder", "level", "designer", "story", "lore", "driven", "levels", "content"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -281,6 +386,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-audio.md
     owner: audio-director
     consumers: [sound-designer]
+    plugin: "none"
+    role: ["audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["team", "audio", "orchestrate", "director", "sound", "designer", "technical", "artist", "gameplay", "programmer", "direction", "implementation", "feature", "needs"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -294,6 +404,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-level.md
     owner: level-designer
     consumers: [world-builder]
+    plugin: "none"
+    role: ["level-design", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["team", "level", "orchestrate", "designer", "narrative", "director", "world", "builder", "systems", "tester", "complete", "area", "creation", "needs"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -307,6 +422,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-polish.md
     owner: producer
     consumers: [performance-analyst, qa-lead]
+    plugin: "none"
+    role: ["production", "tech-art/perf", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["team", "polish", "orchestrate", "performance", "analyst", "technical", "artist", "sound", "designer", "tester", "optimize", "harden", "feature", "area"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -320,6 +440,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-release.md
     owner: release-manager
     consumers: [devops-engineer]
+    plugin: "none"
+    role: ["production", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["team", "release", "orchestrate", "manager", "lead", "devops", "engineer", "producer", "execute", "candidate", "deployment", "needs", "build", "store"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -333,6 +458,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-live-ops.md
     owner: live-ops-designer
     consumers: [economy-designer, community-manager, analytics-engineer]
+    plugin: "none"
+    role: ["game-design", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["team", "live", "ops", "orchestrate", "designer", "economy", "analytics", "engineer", "community", "manager", "writer", "season", "event", "content"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -346,6 +476,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/team/team-qa.md
     owner: qa-lead
     consumers: [qa-tester]
+    plugin: "none"
+    role: ["QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["team", "qa", "orchestrate", "full", "testing", "cycle", "lead", "strategy", "test", "plan", "tester", "case", "writing", "execution"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -360,6 +495,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/skill-test.md
     owner: qa-lead
     consumers: [tools-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["test", "validate", "files", "structural", "compliance", "behavioral", "correctness", "four", "modes", "static", "linter", "spec", "category", "rubric"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -373,6 +513,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/skill-improve.md
     owner: tools-programmer
     consumers: [qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["improve", "test", "retest", "loop", "static", "checks", "targeted", "fixes", "keep", "revert", "score", "change", "improved"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -386,6 +531,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/start.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["start", "first", "time", "onboarding", "asks", "guides", "right", "workflow", "someone", "opens"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -399,6 +549,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/help.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["help", "next", "stuck", "know"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -412,6 +567,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/brainstorm.md
     owner: creative-director
     consumers: [game-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["brainstorm", "guided", "concept", "ideation", "professional", "studio", "techniques", "player", "psychology", "creative", "exploration", "game", "feature", "idea"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -425,6 +585,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/project-stage-detect.md
     owner: producer
     consumers: [technical-director]
+    plugin: "none"
+    role: ["production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["stage", "detect", "analyze", "state", "identify", "gaps", "recommend", "next", "steps", "development", "current", "determined"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -438,6 +603,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/setup-engine.md
     owner: technical-director
     consumers: [unreal-specialist, devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["setup", "configure", "version", "pins", "claude", "websearch", "fills", "reference", "docs", "beyond", "training", "data", "chosen", "configured"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -451,6 +621,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/quick-design.md
     owner: game-designer
     consumers: [systems-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["quick", "design", "lightweight", "spec", "small", "changes", "tuning", "adjustments", "minor", "mechanics", "embeds", "directly", "stories", "skips"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -464,6 +639,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ux-design.md
     owner: ux-designer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["ui/ux", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ux", "design", "section", "spec", "authoring", "screen", "flow", "reads", "player", "journey", "provide", "context", "wide", "accessibility"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -477,6 +657,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ux-review.md
     owner: ux-designer
     consumers: [accessibility-specialist]
+    plugin: "none"
+    role: ["ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ux", "review", "validate", "spec", "design", "pattern", "library", "accessibility", "alignment", "readiness", "approved", "assessed", "needs", "revision"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -490,6 +675,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/art-bible.md
     owner: art-director
     consumers: [technical-artist]
+    plugin: "none"
+    role: ["env-art", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["art", "bible", "author", "visual", "identity", "gating", "asset", "production", "systems", "palette", "shapes", "materials", "lighting", "style"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -503,6 +693,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/create-architecture.md
     owner: technical-director
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint]
+    keywords: ["create", "architecture", "author", "blueprint", "code", "written", "validates", "decisions", "against", "pinned", "flags", "knowledge", "gaps", "game"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -516,6 +711,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/code-review.md
     owner: lead-programmer
     consumers: [gameplay-programmer, engine-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint]
+    keywords: ["code", "review", "architectural", "coding", "standards", "solid", "testability", "performance", "concerns", "changes", "blueprint", "scripts", "tools", "reviewed"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -529,6 +729,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/balance-check.md
     owner: systems-designer
     consumers: [economy-designer, game-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["balance", "check", "find", "outliers", "broken", "progressions", "degenerate", "strategies", "economy", "imbalances", "formulas", "data", "numbers", "progression"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -542,6 +747,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/asset-audit.md
     owner: technical-artist
     consumers: [art-director]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["asset", "audit", "assets", "against", "naming", "conventions", "file", "size", "budgets", "format", "standards", "finds", "orphaned", "missing"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -555,6 +765,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/content-audit.md
     owner: producer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["production", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["content", "audit", "counts", "against", "implemented", "planned", "built", "amount", "state", "produced", "measured"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -568,6 +783,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/tech-debt.md
     owner: lead-programmer
     consumers: [technical-director]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["tech", "debt", "track", "categorize", "prioritize", "technical", "across", "codebase", "scans", "indicators", "maintains", "register", "recorded", "prioritised"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -581,6 +801,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/scope-check.md
     owner: producer
     consumers: [creative-director]
+    plugin: "none"
+    role: ["production", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["scope", "check", "creep", "current", "versus", "original", "plan", "flags", "additions", "quantifies", "bloat", "recommends", "cuts", "planned"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -594,6 +819,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/estimate.md
     owner: producer
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["estimate", "effort", "complexity", "dependencies", "velocity", "risk", "structured", "confidence", "levels", "work", "estimated", "planning"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -607,6 +837,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/perf-profile.md
     owner: performance-analyst
     consumers: [engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["perf", "profile", "performance", "profiling", "find", "bottlenecks", "measure", "against", "budgets", "produce", "ranked", "optimization", "recommendations", "build"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -620,6 +855,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/security-audit.md
     owner: security-engineer
     consumers: [network-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["security", "audit", "save", "tampering", "cheat", "vectors", "network", "exploits", "data", "exposure", "input", "validation", "public", "multiplayer"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -633,6 +873,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/test-evidence-review.md
     owner: qa-lead
     consumers: []
+    plugin: "none"
+    role: ["QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["test", "evidence", "review", "quality", "files", "goes", "beyond", "existence", "evaluates", "assertion", "coverage", "adequate", "incomplete", "missing"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -646,6 +891,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/test-flakiness.md
     owner: qa-lead
     consumers: [devops-engineer]
+    plugin: "none"
+    role: ["QA", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["test", "flakiness", "find", "flaky", "tests", "logs", "aggregates", "pass", "rates", "spots", "intermittent", "failures", "recommends", "quarantine"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -659,6 +909,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/reverse-document.md
     owner: technical-director
     consumers: [game-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["reverse", "document", "generate", "missing", "design", "architecture", "docs", "existing", "implementation", "works", "backwards", "code", "prototypes", "content"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -672,6 +927,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/bug-report.md
     owner: qa-tester
     consumers: [qa-lead]
+    plugin: "none"
+    role: ["QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["bug", "report", "structured", "description", "analyze", "code", "potential", "bugs", "reproduction", "steps", "severity", "defect", "found", "filed"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -685,6 +945,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/hotfix.md
     owner: release-manager
     consumers: [lead-programmer, devops-engineer]
+    plugin: "none"
+    role: ["production", "programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["hotfix", "emergency", "bypassing", "normal", "sprint", "process", "branch", "approvals", "tracked", "backport", "verified", "full", "audit", "trail"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -698,6 +963,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/prototype.md
     owner: prototyper
     consumers: [game-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["prototype", "concept", "gdds", "throwaway", "html", "paper", "build", "proceed", "pivot", "kill", "assessed", "brainstorm", "setup", "idea"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -711,6 +981,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/playtest-report.md
     owner: qa-lead
     consumers: [game-designer, ux-designer, analytics-engineer]
+    plugin: "none"
+    role: ["QA", "game-design", "ui/ux", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["playtest", "report", "structured", "template", "turn", "existing", "notes", "feedback", "session", "written"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -724,6 +999,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/sprint/milestone-review.md
     owner: producer
     consumers: [creative-director]
+    plugin: "none"
+    role: ["production", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["milestone", "review", "progress", "completeness", "quality", "metrics", "risk", "recommendation", "checkpoints", "deadline", "reviewed", "against", "goals"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -737,6 +1017,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/sprint/retrospective.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["retrospective", "sprint", "milestone", "completed", "work", "velocity", "blockers", "actionable", "insights", "next", "iteration", "held"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -750,6 +1035,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/sprint/changelog.md
     owner: release-manager
     consumers: [producer]
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["changelog", "auto", "generate", "commits", "sprint", "data", "internal", "player", "facing", "versions", "release", "milestone", "needs", "generated"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -763,6 +1053,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/sprint/patch-notes.md
     owner: community-manager
     consumers: [release-manager]
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["patch", "notes", "player", "facing", "history", "changelogs", "translates", "developer", "language", "communication", "written", "release"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -776,6 +1071,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/onboard.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["onboard", "onboarding", "contributor", "state", "conventions", "priorities", "relevant", "specified", "role", "needs", "document"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -789,6 +1089,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/localize.md
     owner: localization-lead
     consumers: [writer]
+    plugin: "none"
+    role: ["narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["localize", "localization", "pipeline", "find", "hardcoded", "strings", "extract", "string", "tables", "cultural", "review", "enforce", "freeze", "extracted"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -802,6 +1107,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/launch-checklist.md
     owner: release-manager
     consumers: [producer, qa-lead]
+    plugin: "none"
+    role: ["production", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["launch", "checklist", "readiness", "across", "department", "code", "content", "store", "marketing", "community", "infrastructure", "legal", "sign", "offs"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -815,6 +1125,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/release-checklist.md
     owner: release-manager
     consumers: [qa-lead]
+    plugin: "none"
+    role: ["production", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["release", "checklist", "build", "verification", "certification", "requirements", "store", "metadata", "launch", "readiness", "candidate", "checked", "shipping"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -828,6 +1143,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/adopt.md
     owner: technical-director
     consumers: [producer]
+    plugin: "none"
+    role: ["programming", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["adopt", "brownfield", "audit", "existing", "artifacts", "actually", "work", "numbered", "migration", "plan", "unlike", "stage", "detect", "take"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -841,6 +1161,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/smoke-check.md
     owner: qa-tester
     consumers: [qa-lead, devops-engineer]
+    plugin: "none"
+    role: ["QA", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["smoke", "check", "critical", "path", "gate", "hand", "automated", "suite", "failed", "means", "build", "ready", "checked", "quickly"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -854,6 +1179,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/soak-test.md
     owner: qa-lead
     consumers: [performance-analyst]
+    plugin: "none"
+    role: ["QA", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["soak", "test", "protocol", "extended", "play", "observe", "slow", "leaks", "fatigue", "late", "appearing", "edge", "cases", "build"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -867,6 +1197,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/test-setup.md
     owner: qa-lead
     consumers: [devops-engineer]
+    plugin: "none"
+    role: ["QA", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["test", "setup", "scaffold", "framework", "tests", "directory", "runner", "github", "actions", "workflow", "once", "first", "sprint"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -880,6 +1215,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/test-helpers.md
     owner: qa-tester
     consumers: [tools-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["test", "helpers", "generate", "specific", "helper", "libraries", "assertion", "utilities", "factory", "functions", "mocks", "folder", "reduces", "boilerplate"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -893,6 +1233,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/regression-suite.md
     owner: qa-lead
     consumers: [qa-tester]
+    plugin: "none"
+    role: ["QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["regression", "suite", "test", "coverage", "critical", "paths", "find", "fixed", "bugs", "lacking", "tests", "flag", "drift", "features"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -906,6 +1251,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/qa-plan.md
     owner: qa-lead
     consumers: [qa-tester]
+    plugin: "none"
+    role: ["QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["qa", "plan", "test", "sprint", "classifies", "stories", "logic", "integration", "visual", "covers", "automated", "tests", "manual", "cases"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -919,6 +1269,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/bug-triage.md
     owner: qa-lead
     consumers: [producer]
+    plugin: "none"
+    role: ["QA", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["bug", "triage", "evaluate", "open", "bugs", "priority", "severity", "assign", "sprints", "surface", "systemic", "trends", "count", "grows"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -932,6 +1287,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/asset-spec.md
     owner: art-director
     consumers: [technical-artist]
+    plugin: "none"
+    role: ["env-art", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, texture, material, sound, animation]
+    keywords: ["asset", "spec", "visual", "specs", "plus", "generation", "prompts", "gdds", "character", "profiles", "bible", "mesh", "texture", "material"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -945,6 +1305,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/day-one-patch.md
     owner: release-manager
     consumers: [devops-engineer, qa-lead]
+    plugin: "none"
+    role: ["production", "build/devops", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["day", "patch", "launch", "focused", "known", "issues", "found", "gold", "master", "mini", "sprint", "gate", "rollback", "planned"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -958,6 +1323,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/settings.md
     owner: devops-engineer
     consumers: [technical-director]
+    plugin: "none"
+    role: ["build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["settings", "view", "change", "config", "effective", "merged", "values", "locally", "local", "yaml", "configuration", "viewed", "changed"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -972,6 +1342,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/day-start.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["day", "start", "working", "read", "three", "level", "briefing", "personal", "team", "inbox", "live", "locks", "open", "gaps"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -985,6 +1360,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/day-end.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["day", "end", "working", "write", "journal", "release", "hand", "locks", "route", "open", "items", "refresh", "previous", "digest"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -998,6 +1378,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/gap-fill.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["gap", "fill", "find", "missing", "data", "hierarchy", "level", "department", "workspace", "found", "logged"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1011,6 +1396,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/handoff.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["handoff", "hand", "another", "validated", "card", "supervisor", "goal", "input", "output", "files", "done", "scope", "escalate", "attempt"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1024,6 +1414,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/lock-status.md
     owner: producer
     consumers: [devops-engineer]
+    plugin: "none"
+    role: ["production", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["lock", "status", "show", "file", "board", "owner", "state", "edycja", "zablokowany", "wolny", "queue", "clean", "expired", "locks"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1037,6 +1432,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/review/peer-review.md
     owner: lead-programmer
     consumers: [qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["peer", "review", "mutual", "supervision", "work", "open", "perform", "record", "routed", "hierarchy", "reviewer", "sign", "lateral", "concrete"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1050,6 +1450,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/team-status.md
     owner: producer
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["team", "status", "dashboard", "journal", "activity", "locks", "handoffs", "reviews", "gaps", "unread", "inboxes", "silent", "across", "whole"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1063,6 +1468,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/toolchain-setup.md
     owner: devops-engineer
     consumers: [tools-programmer]
+    plugin: "none"
+    role: ["build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx, sound, config]
+    keywords: ["toolchain", "setup", "producer", "guided", "programs", "hooked", "asset", "creation", "modeling", "texturing", "audio", "asks", "program", "free"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1076,6 +1486,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/toolchain-check.md
     owner: devops-engineer
     consumers: [tools-programmer]
+    plugin: "none"
+    role: ["build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["toolchain", "check", "quick", "read", "report", "missing", "program", "hook", "asset", "creation", "unassigned", "categories", "logins", "confirmed"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1089,6 +1504,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/ue-asset-pipeline.md
     owner: technical-artist
     consumers: [tools-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["asset", "pipeline", "naming", "folder", "structure", "soft", "reference", "loading", "validation", "audit", "content", "consistent", "prefixes", "manager"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1102,6 +1522,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/ue-automation-tests.md
     owner: qa-lead
     consumers: [tools-programmer, devops-engineer]
+    plugin: "none"
+    role: ["QA", "programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["automation", "tests", "write", "automated", "spec", "simple", "cqtest", "functional", "gauntlet", "tied", "story", "acceptance", "criteria", "evidence"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1115,6 +1540,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/ue-bp-cpp-boundary.md
     owner: ue-blueprint-specialist
     consumers: [lead-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint]
+    keywords: ["bp", "boundary", "decide", "enforce", "blueprint", "stays", "native", "becomes", "data", "expose", "ufunction", "uproperty", "specifiers", "events"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1128,6 +1558,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/ue-build-package.md
     owner: devops-engineer
     consumers: [release-manager, unreal-specialist]
+    plugin: "none"
+    role: ["build/devops", "production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["build", "package", "live", "coding", "cook", "command", "line", "buildcookrun", "preflight", "checks", "built", "cooked", "packaged"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1141,6 +1576,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/review/ue-cpp-conventions.md
     owner: lead-programmer
     consumers: [gameplay-programmer, engine-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["conventions", "audit", "authoring", "guide", "prefixes", "uproperty", "rules", "tobjectptr", "constructors", "beginplay", "includes", "iwyu", "logging", "asserts"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1154,6 +1594,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ue-enhanced-input.md
     owner: gameplay-programmer
     consumers: [ui-programmer, accessibility-specialist]
+    plugin: "EnhancedInput"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["enhanced", "input", "workflow", "actions", "mapping", "contexts", "triggers", "modifiers", "binding", "runtime", "remapping", "commonui", "interplay"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1167,6 +1612,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ue-gas-setup.md
     owner: ue-gas-specialist
     consumers: [gameplay-programmer]
+    plugin: "GameplayAbilities"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["gas", "setup", "audit", "gameplay", "ability", "system", "placement", "replication", "mode", "attribute", "sets", "tags", "effects", "granting"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1180,6 +1630,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/ue-insights-profile.md
     owner: performance-analyst
     consumers: [engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["insights", "profile", "build", "stat", "commands", "traces", "capture", "analyse", "memory", "loading", "compare", "budgets", "produce", "ranked"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1193,6 +1648,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/ue-mass-ai.md
     owner: ai-programmer
     consumers: [engine-programmer]
+    plugin: "MassAI"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["mass", "ai", "choose", "game", "technology", "behavior", "trees", "perception", "smart", "statetree", "entity", "crowds", "fragment", "processor"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1206,6 +1666,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ue-metasounds.md
     owner: sound-designer
     consumers: [audio-director]
+    plugin: "Metasound"
+    role: ["audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint, sound]
+    keywords: ["metasounds", "audio", "integration", "source", "patch", "preset", "structure", "parameter", "control", "blueprint", "attenuation", "concurrency", "submixes", "quartz"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1219,6 +1684,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ue-niagara-vfx.md
     owner: technical-artist
     consumers: [performance-analyst]
+    plugin: "Niagara"
+    role: ["tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, vfx]
+    keywords: ["niagara", "vfx", "integration", "budget", "audit", "system", "selection", "existing", "assets", "user", "parameters", "scalability", "effect", "types"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1232,6 +1702,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/ue-physics-chaos.md
     owner: engine-programmer
     consumers: [gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["physics", "chaos", "collision", "workflow", "channels", "profiles", "traces", "overlaps", "events", "substepping", "async", "destruction", "cloth", "vehicle"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1245,6 +1720,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ue-plugin-dev.md
     owner: tools-programmer
     consumers: [engine-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["plugin", "dev", "create", "maintain", "plugins", "modules", "uplugin", "descriptor", "build", "dependencies", "runtime", "editor", "module", "split"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1258,6 +1738,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/review/ue-replication-audit.md
     owner: ue-replication-specialist
     consumers: [network-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["replication", "audit", "multiplayer", "code", "property", "rules", "ownership", "authority", "relevancy", "dormancy", "push", "model", "iris", "readiness"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1271,6 +1756,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/review/ue-source-control.md
     owner: devops-engineer
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["source", "control", "setup", "audit", "perforce", "ignore", "files", "patterns", "exclusive", "checkout", "binary", "assets", "ofpa", "workflow"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1284,6 +1774,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/authoring/ue-umg-commonui.md
     owner: ue-umg-specialist
     consumers: [ui-programmer]
+    plugin: "CommonUI"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["umg", "commonui", "workflow", "activatable", "widget", "stacks", "input", "routing", "focus", "styling", "event", "driven", "binding", "mvvm"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1297,6 +1792,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/analysis/ue-world-partition.md
     owner: level-designer
     consumers: [engine-programmer, technical-artist]
+    plugin: "none"
+    role: ["level-design", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level, config]
+    keywords: ["world", "partition", "setup", "audit", "grid", "streaming", "config", "spatial", "loading", "flags", "data", "layers", "hlod", "file"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1310,6 +1810,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/utility/safe-delete.md
     owner: devops-engineer
     consumers: [producer]
+    plugin: "none"
+    role: ["build/devops", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["safe", "delete", "bezpieczne", "usuwanie", "plik", "katalog", "przenosi", "usuniecia", "projekcie", "manifestem", "zamiast", "kasowa", "kosz", "trwa"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1323,6 +1828,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/ue5-cpp-programmer.md
     owner: lead-programmer
     consumers: [gameplay-programmer, engine-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["ue5", "programmer", "repeatable", "procedure", "writing", "reviewing", "compiling", "gameplay", "actors", "code"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1336,6 +1846,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/ue5-blueprint-specialist.md
     owner: ue-blueprint-specialist
     consumers: []
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint]
+    keywords: ["ue5", "blueprint", "specialist", "repeatable", "procedure", "editing", "graph", "boundary"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1349,6 +1864,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/blender-city-builder.md
     owner: art-director
     consumers: [level-designer, technical-artist]
+    plugin: "none"
+    role: ["env-art", "level-design", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["blender", "city", "builder", "repeatable", "procedure", "building", "changing", "location", "official", "invent", "sector", "list"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1362,6 +1882,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/npc-ai-engineer.md
     owner: ai-programmer
     consumers: []
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["npc", "ai", "engineer", "repeatable", "procedure", "implementing", "behavior", "perception", "navigation", "trees", "audio", "paths", "need", "director"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1375,6 +1900,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/world-optimization.md
     owner: performance-analyst
     consumers: [technical-artist]
+    plugin: "none"
+    role: ["tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["world", "optimization", "repeatable", "level", "procedure", "profiling", "optimizing", "city", "frame", "time", "number", "requires", "existing", "measurement"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1388,6 +1918,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/lore-guard.md
     owner: narrative-director
     consumers: [writer, world-builder]
+    plugin: "none"
+    role: ["narrative", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["lore", "guard", "repeatable", "writing", "editing", "checking", "story", "dialogue", "file", "design", "narrative", "sentence", "without", "source"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1401,6 +1936,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/wugiel-testing-protocol.md
     owner: wugiel
     consumers: []
+    plugin: "none"
+    role: ["env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["wugiel", "testing", "protocol", "repeatable", "test", "giel", "walks", "scenario", "files", "defect", "sends", "four", "repair", "proposals"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1416,6 +1956,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: ai-programmer
     consumers: []
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "ai", "behavior", "trees", "utility", "neutral", "tree", "code", "npcs", "language", "blackboard", "reactive", "composites", "decorators"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1429,6 +1974,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: audio-director
     consumers: [sound-designer]
+    plugin: "none"
+    role: ["audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["disc", "audio", "design", "neutral", "game", "technique", "layout", "volume", "sliders", "decibels", "loudness", "ducking", "music", "dialogue"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1442,6 +1992,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: gameplay-programmer
     consumers: [technical-artist]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["disc", "camera", "systems", "builds", "tunes", "game", "cameras", "neutral", "godot", "cinemachine", "mappings", "follow", "deadzone", "look"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1455,6 +2010,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: art-director
     consumers: [technical-artist]
+    plugin: "none"
+    role: ["env-art", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [texture, sound, animation]
+    keywords: ["disc", "create", "game", "assets", "plans", "generates", "sources", "validates", "consistent", "style", "guides", "sprites", "pixel", "tilesets"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1468,6 +2028,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: narrative-director
     consumers: [writer]
+    plugin: "none"
+    role: ["narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "dialogue", "systems", "builds", "neutral", "branching", "yarn", "spinner", "small", "json", "graph", "runner", "lines", "choices"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1481,6 +2046,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: ai-programmer
     consumers: [systems-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "game", "ai", "designs", "neutral", "enemy", "picks", "behavior", "tree", "utility", "goap", "builds", "perception", "steering"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1494,6 +2064,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: game-designer
     consumers: [gameplay-programmer]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "game", "feel", "adds", "neutral", "juice", "working", "mechanic", "trauma", "based", "screen", "shake", "stop", "eased"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1507,6 +2082,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: ux-designer
     consumers: [ui-programmer, ue-umg-specialist]
+    plugin: "none"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "game", "ui", "ux", "neutral", "design", "rules", "huds", "menus", "anchors", "containers", "scaling", "safe", "areas"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1520,6 +2100,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: gameplay-programmer
     consumers: [ux-designer]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "input", "systems", "neutral", "architecture", "godot", "inputmap", "code", "named", "actions", "stick", "deadzones", "buffered", "presses"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1533,6 +2118,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: level-designer
     consumers: []
+    plugin: "none"
+    role: ["level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["disc", "level", "design", "neutral", "godot", "checks", "player", "metrics", "real", "controller", "ability", "gating", "soft", "lock"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1546,6 +2136,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: performance-analyst
     consumers: [unreal-specialist]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "performance", "optimization", "finds", "fixes", "game", "frame", "rate", "problems", "measurement", "godot", "unity", "roblox", "bound"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1559,6 +2154,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: gameplay-programmer
     consumers: [engine-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["disc", "physics", "tuning", "neutral", "godot", "checks", "fixed", "timestep", "interpolation", "against", "tunnelling", "damping", "solver", "iterations"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1572,6 +2172,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: level-designer
     consumers: [systems-designer]
+    plugin: "none"
+    role: ["level-design", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, python]
+    keywords: ["disc", "procedural", "gen", "neutral", "generation", "python", "godot", "unity", "mappings", "seeded", "dungeon", "layouts", "wave", "function"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1585,6 +2190,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: gameplay-programmer
     consumers: [systems-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["disc", "save", "systems", "neutral", "load", "godot", "python", "code", "serialize", "slots", "autosave", "atomic", "writes", "versioned"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1598,6 +2208,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: technical-artist
     consumers: [engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material, vfx]
+    keywords: ["disc", "shader", "programming", "neutral", "technique", "glsl", "hlsl", "equivalents", "dissolve", "outline", "fresnel", "post", "effects", "work"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1611,6 +2226,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: systems-designer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["genre", "card", "game", "designs", "games", "deckbuilders", "cards", "data", "effect", "interpreter", "deck", "zones", "trigger", "stack"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1624,6 +2244,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: gameplay-programmer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["genre", "fps", "shooter", "designs", "first", "person", "combat", "hitscan", "projectiles", "time", "kill", "damage", "falloff", "recoil"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1637,6 +2262,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: gameplay-programmer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["genre", "platformer", "designs", "platformers", "jump", "feel", "coyote", "time", "buffering", "variable", "height", "fall", "gravity", "corner"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1650,6 +2280,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: game-designer
     consumers: [systems-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["genre", "puzzle", "designs", "grid", "logic", "games", "match", "cascades", "sokoban", "pushing", "unique", "solution", "grids", "nonogram"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1663,6 +2298,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: systems-designer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["genre", "roguelike", "designs", "based", "roguelikes", "roguelites", "structure", "permadeath", "meta", "progression", "seeded", "daily", "turn", "order"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1676,6 +2316,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: systems-designer
     consumers: [narrative-director, game-designer]
+    plugin: "none"
+    role: ["game-design", "narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["genre", "rpg", "designs", "progression", "combat", "numbers", "stats", "modifier", "stack", "curves", "damage", "formulas", "items", "equipment"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1689,6 +2334,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: systems-designer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["genre", "survival", "crafting", "designs", "loops", "gathering", "recipes", "tech", "trees", "carry", "weight", "spoilage", "hunger", "temperature"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1702,6 +2352,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: systems-designer
     consumers: [game-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["genre", "tower", "defense", "designs", "games", "lane", "maze", "pathing", "wave", "pacing", "targeting", "priorities", "armoured", "flying"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1715,6 +2370,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: narrative-director
     consumers: [writer, ue-umg-specialist]
+    plugin: "none"
+    role: ["narrative", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["genre", "visual", "novel", "builds", "novels", "choice", "driven", "stories", "routes", "endings", "save", "anywhere", "backlog", "skip"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1728,6 +2388,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: ai-programmer
     consumers: [ue-gas-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["behavior", "trees", "blackboards", "statetree", "decorators", "observer", "aborts", "bttask", "nodes", "running", "aicontroller", "enemy", "assets", "just"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1741,6 +2406,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: ue-blueprint-specialist
     consumers: [gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint, level]
+    keywords: ["blueprints", "blueprint", "visual", "scripting", "classes", "level", "event", "graph", "cast", "interfaces", "dispatchers", "graphs", "calls", "another"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1754,6 +2424,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: unreal-specialist
     consumers: [gameplay-programmer, lead-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint]
+    keywords: ["gameplay", "code", "uclass", "uproperty", "reflection", "framework", "safe", "pointers", "build", "command", "line", "builds", "generated", "body"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1767,6 +2442,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: technical-artist
     consumers: [ue-umg-specialist]
+    plugin: "Niagara"
+    role: ["tech-art/perf", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint, vfx]
+    keywords: ["niagara", "systems", "emitters", "user", "parameters", "spawning", "blueprints", "bounds", "particle", "effect", "assets", "muzzle", "flashes", "impacts"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1780,6 +2460,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: devops-engineer
     consumers: [release-manager, unreal-specialist]
+    plugin: "none"
+    role: ["build/devops", "production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["packaging", "packages", "ships", "shipping", "builds", "cooking", "iostore", "runuat", "buildcookrun", "cook", "reading", "packaged", "game", "black"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1793,6 +2478,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: producer
     consumers: [technical-director]
+    plugin: "none"
+    role: ["production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["wf", "game", "docs", "writes", "maintains", "design", "page", "feature", "index", "short", "notes", "kept", "true", "code"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1806,6 +2496,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: producer
     consumers: [prototyper]
+    plugin: "none"
+    role: ["production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["wf", "game", "jam", "plans", "ships", "entry", "against", "fixed", "deadline", "reads", "rules", "scopes", "clock", "keeps"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1819,6 +2514,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: release-manager
     consumers: []
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["wf", "itch", "publish", "publishes", "updates", "games", "butler", "push", "user", "game", "channel", "platform", "tags", "html5"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1832,6 +2532,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: prototyper
     consumers: [gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["wf", "prototype", "fast", "builds", "throwaway", "playable", "hour", "answer", "question", "usually", "mechanic", "brief", "greybox", "debug"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1845,6 +2550,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
     owner: release-manager
     consumers: [devops-engineer]
+    plugin: "none"
+    role: ["production", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["wf", "steam", "publish", "publishes", "updates", "game", "steamworks", "steampipe", "depots", "build", "scripts", "steamcmd", "uploads", "beta"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1857,6 +2567,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/pipeline/ue-import-interchange.md
     owner: technical-artist
     consumers: [tools-programmer]
+    plugin: "Interchange"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["import", "interchange", "inspect", "plans", "explicitly", "experimental", "static", "importer", "already", "authorized", "isolated", "fixture", "live", "assets"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1870,6 +2585,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-unreal-mcp.md
     owner: tools-programmer
     consumers: [unreal-specialist, devops-engineer]
+    plugin: "UnrealMCP"
+    role: ["programming", "build/devops"]
+    engine: ["5.8"]
+    content_kind: [docs]
+    keywords: ["mcp", "experimental", "enable", "modelcontextprotocol", "alltoolsets", "plugins", "start", "editor", "server", "generate", "json", "claude", "code", "drive"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1883,6 +2603,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-mcp-toolsets.md
     owner: tools-programmer
     consumers: [engine-programmer]
+    plugin: "ToolsetRegistry"
+    role: ["programming"]
+    engine: ["5.8"]
+    content_kind: [cpp, python]
+    keywords: ["mcp", "toolsets", "toolset", "registry", "author", "tools", "python", "toolsetdefinition", "utoolsetdefinition", "aicallable", "refresh", "test", "inspector", "plugin"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1896,6 +2621,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-mesh-terrain.md
     owner: world-builder
     consumers: [level-designer, technical-artist]
+    plugin: "MeshPartition"
+    role: ["env-art", "level-design", "tech-art/perf"]
+    engine: ["5.8"]
+    content_kind: [mesh, level]
+    keywords: ["mesh", "terrain", "experimental", "based", "destructive", "modifiers", "priority", "layers", "weight", "channels", "query", "write", "nodes", "world"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1909,6 +2639,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-crowds.md
     owner: ai-programmer
     consumers: [technical-artist, world-builder]
+    plugin: "MetaHumanCrowd"
+    role: ["programming", "tech-art/perf", "env-art"]
+    engine: ["5.8"]
+    content_kind: [mesh, animation, config]
+    keywords: ["metahuman", "crowds", "crowd", "plugin", "experimental", "pipeline", "collections", "instances", "mass", "entity", "config", "spawner", "card", "hair"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1922,6 +2657,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-creator.md
     owner: art-director
     consumers: [technical-artist, unreal-specialist]
+    plugin: "MetaHumanCharacter"
+    role: ["env-art", "tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, mesh, material, animation, python]
+    keywords: ["metahuman", "creator", "plugin", "metahumancharacter", "create", "conform", "assemble", "metahumans", "python", "blueprint", "automation", "linux", "macos", "full"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1935,6 +2675,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-metahuman-animator.md
     owner: technical-artist
     consumers: [unreal-specialist]
+    plugin: "MetaHumanAnimator"
+    role: ["tech-art/perf", "programming", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, animation]
+    keywords: ["metahuman", "animator", "plugin", "stereo", "calibration", "live", "link", "real", "time", "blueprint", "single", "camera", "body", "capture"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1948,6 +2693,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-procedural-vegetation.md
     owner: technical-artist
     consumers: [world-builder]
+    plugin: "ProceduralVegetationEditor"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["procedural", "vegetation", "editor", "experimental", "plugin", "proceduralvegetationeditor", "based", "graphs", "exporting", "nanite", "foliage", "importer", "workflow", "generated"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1961,6 +2711,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-composure.md
     owner: technical-artist
     consumers: [art-director]
+    plugin: "Composite"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["composure", "plugin", "composite", "experimental", "beta", "legacy", "actor", "layers", "passes", "keyer", "shadow", "reflection", "catchers", "sequencer"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1974,6 +2729,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-live-link-hub.md
     owner: technical-artist
     consumers: [unreal-specialist, devops-engineer]
+    plugin: "LiveLinkHub"
+    role: ["tech-art/perf", "programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["live", "link", "hub", "plugin", "livelinkhub", "stream", "record", "mocap", "editors", "data", "preview", "broadcast", "component", "pausable"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1987,6 +2747,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-megalights.md
     owner: technical-artist
     consumers: [engine-programmer, performance-analyst]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["megalights", "direct", "lighting", "beta", "production", "ready", "many", "shadowed", "area", "lights", "hardware", "tracing", "enable", "settings"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2000,6 +2765,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-lumen-gi.md
     owner: technical-artist
     consumers: [performance-analyst]
+    plugin: "none"
+    role: ["tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["lumen", "gi", "global", "illumination", "scalability", "high", "medium", "lite", "irradiance", "field", "gather", "beta", "finalgathermethod", "reflections"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2013,6 +2783,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-substrate.md
     owner: technical-artist
     consumers: [art-director]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["substrate", "production", "ready", "default", "adaptive", "blendable", "gbuffer", "opting", "existing", "settings", "rite", "import", "experimental", "toon"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2026,6 +2801,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-nanite-foliage.md
     owner: technical-artist
     consumers: [world-builder, performance-analyst]
+    plugin: "DynamicWind"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["nanite", "foliage", "experimental", "assemblies", "skinning", "voxels", "dynamic", "wind", "plugin", "enable", "settings", "rendering", "restart", "skeletal"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2039,6 +2819,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-volumetrics.md
     owner: technical-artist
     consumers: [performance-analyst]
+    plugin: "none"
+    role: ["tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["volumetrics", "niagara", "heterogeneous", "volumes", "beta", "cascaded", "directional", "shadows", "beer", "shadow", "maps", "screen", "space", "scattering"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2052,6 +2837,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-pcg-framework.md
     owner: world-builder
     consumers: [level-designer, technical-artist, tools-programmer]
+    plugin: "PCG"
+    role: ["env-art", "level-design", "tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level, python]
+    keywords: ["pcg", "framework", "production", "ready", "editor", "mode", "standalone", "graphs", "custom", "types", "polygon2d", "nodes", "fastgeo", "interop"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2065,6 +2855,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-dataflow.md
     owner: technical-artist
     consumers: [engine-programmer]
+    plugin: "Dataflow"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["dataflow", "chaos", "node", "graphs", "cloth", "destruction", "hair", "flesh", "metahuman", "setups", "timeline", "controls", "paint", "skin"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2078,6 +2873,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-chaos-cloth.md
     owner: technical-artist
     consumers: [gameplay-programmer]
+    plugin: "ChaosCloth"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["chaos", "cloth", "asset", "panel", "editor", "beta", "production", "ready", "skeletal", "mesh", "clothing", "data", "referencebone", "accessory"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2091,6 +2891,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-chaos-hair.md
     owner: technical-artist
     consumers: []
+    plugin: "HairStrands"
+    role: ["tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["chaos", "hair", "groom", "plugin", "hairstrands", "dataflow", "setup", "guide", "spline", "simulation", "kinematic", "blending", "painting", "nanite"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2104,6 +2909,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-fast-geometry-streaming.md
     owner: engine-programmer
     consumers: [world-builder, performance-analyst]
+    plugin: "FastGeoStreaming"
+    role: ["programming", "env-art", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["fast", "geometry", "streaming", "plugin", "experimental", "world", "partition", "runtime", "cell", "transformer", "turning", "static", "components", "lightweight"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2117,6 +2927,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-motion-matching.md
     owner: gameplay-programmer
     consumers: [technical-artist]
+    plugin: "PoseSearch"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["motion", "matching", "pose", "search", "plugin", "schema", "database", "node", "debugging", "character", "locomotion", "choosers"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2130,6 +2945,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-mover.md
     owner: gameplay-programmer
     consumers: [network-programmer]
+    plugin: "Mover"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["mover", "plugin", "experimental", "modular", "movement", "modes", "rollback", "network", "prediction", "chaos", "networked", "physics", "navwalking", "detour"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2143,6 +2963,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-iris-replication.md
     owner: network-programmer
     consumers: [ue-replication-specialist]
+    plugin: "Iris"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["iris", "replication", "beta", "production", "ready", "licensees", "notes", "enable", "uproject", "plugin", "setupirissupport", "buseiris", "useirisreplication", "system"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2156,6 +2981,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-control-rig-physics.md
     owner: technical-artist
     consumers: [gameplay-programmer]
+    plugin: "ControlRig"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, vfx, animation]
+    keywords: ["control", "rig", "physics", "world", "collisions", "beta", "forces", "layered", "dynamics", "particle", "solver", "direct", "mesh", "controls"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2169,6 +2999,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-ik-retargeting.md
     owner: technical-artist
     consumers: [gameplay-programmer]
+    plugin: "IKRig"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["ik", "retargeting", "retargeter", "updates", "fbik", "perf", "stretch", "limb", "floor", "constraint", "crotch", "height", "spatially", "aware"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2182,6 +3017,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-skeletal-editor-blendshapes.md
     owner: technical-artist
     consumers: []
+    plugin: "SkeletalMeshModelingTools"
+    role: ["tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["skeletal", "editor", "blendshapes", "tools", "plugin", "skeletalmeshmodelingtools", "morph", "target", "sculpting", "viewer", "mirror", "split", "lattice", "joint"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2195,6 +3035,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-mutable.md
     owner: technical-artist
     consumers: [gameplay-programmer]
+    plugin: "Mutable"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["mutable", "runtime", "skeletal", "mesh", "customization", "dataless", "customizable", "objects", "experimental", "production", "ready", "parallel", "updates", "crowds"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2208,6 +3053,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-sequencer-anim-tools.md
     owner: technical-artist
     consumers: [game-designer, sound-designer]
+    plugin: "SequenceValidator"
+    role: ["tech-art/perf", "game-design", "audio", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["sequencer", "anim", "tools", "tooling", "sequence", "validator", "experimental", "ease", "curve", "plugin", "beta", "selection", "sets", "constraint"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2221,6 +3071,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-movie-render-graph.md
     owner: technical-artist
     consumers: [release-manager]
+    plugin: "MovieRenderPipeline"
+    role: ["tech-art/perf", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["movie", "render", "graph", "production", "ready", "plugin", "movierenderpipeline", "configs", "modifier", "output", "burn", "naming", "tokens", "metadata"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2234,6 +3089,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-audio-insights.md
     owner: audio-director
     consumers: [sound-designer, performance-analyst]
+    plugin: "AudioInsights"
+    role: ["audio", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["audio", "insights", "beta", "production", "ready", "live", "monitoring", "loudness", "metering", "signal", "flow", "event", "plots", "waveform"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2247,6 +3107,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-audio-subtitles.md
     owner: ui-programmer
     consumers: [audio-director, sound-designer]
+    plugin: "SubtitlesAndClosedCaptions"
+    role: ["programming", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound]
+    keywords: ["audio", "subtitles", "closed", "captions", "plugin", "improvements", "beta", "soundbase", "driven", "timing", "multiple", "asset", "uengine", "bsubtitlesenabled"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2260,6 +3125,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-metasound-node-config.md
     owner: audio-director
     consumers: [engine-programmer, sound-designer]
+    plugin: "Metasound"
+    role: ["audio", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound, config]
+    keywords: ["metasound", "node", "config", "programmer", "features", "configuration", "experimental", "expansions", "fclassinterface", "stable", "templates"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2273,6 +3143,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cook-iteration.md
     owner: devops-engineer
     consumers: [release-manager, tools-programmer]
+    plugin: "none"
+    role: ["build/devops", "production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["cook", "iteration", "incremental", "cooking", "beta", "against", "server", "zenserver", "cooked", "output", "store", "default", "autolaunch", "limitprocesslifetime"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2286,6 +3161,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-ai-assistant.md
     owner: technical-director
     consumers: [tools-programmer]
+    plugin: "AIAssistant"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["ai", "assistant", "epic", "panel", "editor", "experimental", "plugin", "aiassistant", "questions", "step", "guidance", "code", "examples", "chat"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2299,6 +3179,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-motion-design.md
     owner: ui-programmer
     consumers: [technical-artist, art-director]
+    plugin: "Avalanche"
+    role: ["programming", "tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["motion", "design", "toolset", "plugin", "avalanche", "production", "ready", "text3d", "rich", "text", "transition", "logic", "default", "scene"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2312,6 +3197,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-editor-sandboxes.md
     owner: tools-programmer
     consumers: [level-designer, devops-engineer]
+    plugin: "SandboxedEditing"
+    role: ["programming", "level-design", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["editor", "sandboxes", "plugin", "sandboxedediting", "isolated", "experiments", "plus", "gizmo", "system", "shortcut", "manager", "details", "favorites", "user"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2325,6 +3215,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: gameplay-programmer
     consumers: [technical-artist]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, animation]
+    keywords: ["animation", "system", "writing", "debugging", "animinstance", "subclasses", "thread", "safe", "update", "faniminstanceproxy", "montage", "playback", "delegates", "anim"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2339,6 +3234,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: gameplay-programmer
     consumers: []
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, animation]
+    keywords: ["gameplay", "cameras", "building", "fixing", "spring", "third", "person", "rigs", "first", "view", "target", "blends", "camera", "shakes"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2352,6 +3252,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: engine-programmer
     consumers: [gameplay-programmer]
+    plugin: "GameFeatures"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["game", "features", "building", "activating", "debugging", "feature", "plugins", "modular", "gameplay", "user", "mentions", "gamefeatureaction", "ugamefeaturedata", "gamefeaturessubsystem"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2365,6 +3270,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: gameplay-programmer
     consumers: [technical-artist]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound, animation, level]
+    keywords: ["sequencer", "cinematics", "playing", "level", "sequences", "building", "cutscenes", "game", "camera", "moments", "binding", "actors", "sequence", "tracks"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2378,6 +3288,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: gameplay-programmer
     consumers: [engine-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, level, config]
+    keywords: ["savegames", "implementing", "save", "load", "player", "progress", "persistence", "slot", "management", "binary", "serialization", "user", "mentions", "game"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2391,6 +3306,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: ai-programmer
     consumers: [gameplay-programmer]
+    plugin: "StateTree"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["state", "trees", "writing", "debugging", "tree", "logic", "conditions", "evaluators", "considerations", "schemas", "transitions", "events", "mass", "behaviours"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2404,6 +3324,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: engine-programmer
     consumers: [performance-analyst]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["async", "threading", "offloading", "work", "game", "thread", "dispatching", "results", "back", "running", "data", "parallel", "loops", "scheduling"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2417,6 +3342,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: unreal-specialist
     consumers: [lead-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, config]
+    keywords: ["context", "creating", "refreshing", "repairing", "document", "reads", "first", "user", "says", "scan", "onboard", "update", "configure", "version"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2430,6 +3360,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: gameplay-programmer
     consumers: [tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, level]
+    keywords: ["data", "assets", "tables", "modelling", "designer", "authored", "game", "loading", "curve", "soft", "references", "asset", "streaming", "user"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2443,6 +3378,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: gameplay-programmer
     consumers: []
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, config]
+    keywords: ["gameplay", "tags", "messaging", "defining", "querying", "replicating", "wiring", "decoupled", "event", "between", "systems", "user", "mentions", "fgameplaytag"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2456,6 +3396,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: engine-programmer
     consumers: [devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["module", "build", "system", "writing", "fixing", "target", "uproject", "uplugin", "files", "creating", "plugin", "resolving", "error", "user"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2469,6 +3414,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: tools-programmer
     consumers: []
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["editor", "tools", "extending", "detail", "customizations", "utility", "widgets", "menus", "modes", "asset", "definitions", "subsystems", "user", "mentions"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2483,6 +3433,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
     owner: technical-artist
     consumers: [engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, mesh, texture, material, vfx]
+    keywords: ["materials", "rendering", "writing", "dynamic", "material", "instances", "parameter", "collections", "render", "targets", "scene", "capture", "post", "process"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2497,6 +3452,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-editor-bridge-574.md
     owner: tools-programmer
     consumers: [unreal-specialist, devops-engineer]
+    plugin: "PythonScriptPlugin"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["editor", "bridge", "574", "driving", "without", "epic", "python", "script", "plugin", "pythonscript", "drives", "remote", "control"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2510,6 +3470,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: gameplay-programmer
     consumers: [engine-programmer, tools-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint, python]
+    keywords: ["subsystems", "programming", "editor", "gameinstance", "localplayer", "subsystem", "lifetimes", "access", "blueprint", "python", "adding", "manager", "service", "plugin"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2523,6 +3488,335 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: engine-programmer
     consumers: [gameplay-programmer, lead-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["logging", "assertions", "logfmt", "custom", "categories", "verbosity", "logcmds", "asserts", "check", "verify", "ensure", "families", "adding", "diagnostics"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-navigating-engine-source
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [unreal-specialist, tools-programmer, lead-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["engine source", "header", "build.cs", "module", "directory structure", "where is", "navigating", "source", "installed", "trees", "directories", "runtime", "editor", "developer"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-core-types-and-containers
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, ai-programmer, network-programmer, ui-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["fname", "ftext", "fstring", "tarray", "tmap", "tset", "container", "string type", "core", "types", "containers", "string", "conversions", "localization"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pie-python
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-tester, unreal-specialist, devops-engineer, qa-lead]
+    plugin: "PythonScriptPlugin"
+    role: ["programming", "QA", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level, python]
+    keywords: ["python", "pie", "play in editor", "editor script", "pythonscript", "automation script", "driving", "play", "editor", "leveleditorsubsystem", "begin", "unrealeditorsubsystem", "game", "world"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-debugging-techniques
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [ai-programmer, qa-tester, performance-analyst, network-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["debug", "gameplay debugger", "visual logger", "vislog", "stat unit", "stat commands", "bug", "debugging", "techniques", "runtime", "gameplay", "debugger", "categories", "visual"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-material-graph-effects
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [art-director, performance-analyst, unreal-specialist]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, material]
+    keywords: ["material effect", "material function", "world position offset", "panner", "dissolve", "shader graph", "material", "graph", "effects", "without", "functions", "world", "aligned", "texturing"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-master-material-authoring
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [art-director, world-builder, performance-analyst, unreal-specialist]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["master material", "parent material", "material instance", "mi_", "material library", "master", "material", "authoring", "parent", "instance", "architecture", "parameterization", "naming", "constants"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-landscape-and-foliage
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [level-designer, technical-artist, performance-analyst]
+    plugin: "none"
+    role: ["env-art", "level-design", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["landscape", "terrain", "heightmap", "sculpt", "foliage", "edit layers", "mode", "create", "import", "heightmaps", "edit", "layers", "nanite", "landscapes"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-auto-landscape-materials
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [world-builder, art-director, performance-analyst]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, material, level]
+    keywords: ["landscape material", "auto material", "slope", "layer blend", "terrain material", "auto", "landscape", "materials", "blend", "layers", "automatically", "layer", "weight", "alpha"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-landscape-rvt-and-grass
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [world-builder, performance-analyst, level-designer]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, texture, material, level]
+    keywords: ["runtime virtual texture", "rvt", "grass", "landscape grass", "ground cover", "landscape", "runtime", "virtual", "texturing", "asset", "volume", "material", "types", "output"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-niagara-flamethrower
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [gameplay-programmer, performance-analyst, sound-designer]
+    plugin: "Niagara"
+    role: ["tech-art/perf", "programming", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, vfx]
+    keywords: ["flamethrower", "fire stream", "spray", "flame", "continuous stream", "niagara", "style", "continuous", "stream", "documented", "modules", "cone", "spawn", "velocity"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-niagara-sequenced-effects
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [art-director, performance-analyst, narrative-director]
+    plugin: "Niagara"
+    role: ["tech-art/perf", "env-art", "narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx, animation]
+    keywords: ["sequencer", "cinematic effect", "sim cache", "pre-roll", "event handler", "niagara sequence", "niagara", "sequenced", "effects", "timed", "chained", "events", "system", "life"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-niagara-custom-modules
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [engine-programmer, tools-programmer, performance-analyst]
+    plugin: "Niagara"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, vfx, python]
+    keywords: ["custom module", "niagara module", "niagara script", "module versioning", "niagara", "custom", "modules", "writing", "script", "editor", "module", "usage", "bitmask", "dependencies"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-niagara-mesh-disintegration
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [gameplay-programmer, performance-analyst, art-director]
+    plugin: "Niagara"
+    role: ["tech-art/perf", "programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, mesh, material, vfx]
+    keywords: ["disintegrate", "disintegration", "dissolves", "dissolve", "dissolve into particles", "mesh particles", "teleport effect", "niagara", "mesh", "reconstruction", "documented", "modules", "skeletal", "static"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-runtime
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [gameplay-programmer, performance-analyst, unreal-specialist, producer]
+    plugin: "MetaHumanSDK"
+    role: ["tech-art/perf", "programming", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["metahuman", "lodsync", "metahuman lod", "digital human", "assembly", "runtime", "assembled", "metahumans", "pipeline", "choice", "component", "thresholds", "drive", "passive"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-smart-objects
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, level-designer, game-designer]
+    plugin: "SmartObjects"
+    role: ["programming", "level-design", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["smart object", "smart objects", "claim slot", "npc interaction", "reservation", "smart", "objects", "plugin", "setup", "definition", "slots", "tags", "smartobject", "component"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-interchange-58
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [technical-artist, world-builder, devops-engineer, unreal-specialist]
+    plugin: "Interchange"
+    role: ["programming", "tech-art/perf", "env-art", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, python]
+    keywords: ["interchange", "import pipeline", "fbx import", "usd import", "gltf", "reimport", "58", "import", "framework", "knowledge", "pipelines", "stacks", "factories", "preview"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-platform-targets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: devops-engineer
+    consumers: [release-manager, performance-analyst, engine-programmer, technical-director]
+    plugin: "none"
+    role: ["build/devops", "production", "tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["device profile", "platform", "android", "ios", "arm64", "autosdk", "memory bucket", "targets", "target", "setup", "device", "profiles", "memory", "buckets"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-xr-openxr
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, performance-analyst, ux-designer, technical-artist]
+    plugin: "OpenXR"
+    role: ["programming", "tech-art/perf", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["vr", "xr", "openxr", "headset", "quest", "stereo layer", "ar", "head", "mounted", "plugin", "priority", "extension", "plugins", "supported"]
     last_static: ""
     last_static_result: ""
     last_spec: ""

@@ -143,9 +143,11 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
 **Owner of:** `code-review`, `create-control-manifest`, `dev-story`, `peer-review`, `story-done`, `ue-cpp-conventions`
 
-**Also uses:** `architecture-decision`, `architecture-review`, `create-architecture`, `create-stories`, `estimate`, `hotfix`, `sprint-plan`, `story-readiness`, `ue-bp-cpp-boundary`, `ue-cpp-gameplay`, `ue-cpp-project-context`, `ue-logging-and-assertions`, `ue-source-control`
+**Also uses:** `architecture-decision`, `architecture-review`, `create-architecture`, `create-stories`, `estimate`, `hotfix`, `sprint-plan`, `story-readiness`, `ue-bp-cpp-boundary`, `ue-cpp-gameplay`, `ue-cpp-project-context`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-source-control`
 <!-- skill-routing:end -->

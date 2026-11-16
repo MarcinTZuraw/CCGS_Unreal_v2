@@ -9,14 +9,14 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | Upstream topic | CCGS coverage | Note |
 |---|---|---|
 | `ue-gameplay-architecture-planning` | ue-cpp-project-context, /create-architecture |  |
-| `ue-navigating-engine-source` | GAP | no CCGS skill yet |
+| `ue-navigating-engine-source` | ue-navigating-engine-source (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-coding-standards` | ue-cpp-conventions |  |
 | `ue-ai-toolsets` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
 | `ue-cpp-fundamentals` | ue-cpp-gameplay |  |
 | `ue-module-and-build-system` | ue-cpp-module-build-system |  |
 | `ue-project-structure` | ue-cpp-project-context |  |
 | `ue-memory-and-gc` | ue-cpp-gameplay (GC section) |  |
-| `ue-core-types-and-containers` | GAP | no CCGS skill yet |
+| `ue-core-types-and-containers` | ue-core-types-and-containers (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-delegates-and-events` | ue-cpp-gameplay-tags-messaging (partial) |  |
 | `ue-logging-and-assertions` | ue-logging-and-assertions (own, `wlasny_PP`) |  |
 | `ue-gameplay-framework` | ue-cpp-gameplay |  |
@@ -35,8 +35,8 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-meshes-static-and-skeletal` | ue-skeletal-editor-blendshapes (partial) |  |
 | `ue-hair-and-grooms` | ue-chaos-hair |  |
 | `ue-materials-and-shaders` | ue-cpp-materials-rendering, ue-substrate |  |
-| `ue-material-graph-effects` | GAP | no CCGS skill yet |
-| `ue-master-material-authoring` | GAP | no CCGS skill yet |
+| `ue-material-graph-effects` | ue-material-graph-effects (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
+| `ue-master-material-authoring` | ue-master-material-authoring (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-data-driven-design` | ue-cpp-data-assets-tables |  |
 | `ue-animation-system` | ue-cpp-animation-system |  |
 | `ue-control-rig-and-ik` | ue-control-rig-physics, ue-ik-retargeting |  |
@@ -46,20 +46,20 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-sequencer-python` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
 | `ue-metahuman-creator` | ue-metahuman-creator (same name) |  |
 | `ue-metahuman-animator` | ue-metahuman-animator (same name) |  |
-| `ue-metahuman-runtime` | GAP (upstream marks parts 5.9) | no CCGS skill yet |
+| `ue-metahuman-runtime` | ue-metahuman-runtime (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-metahuman-live-link` | ue-metahuman-animator, ue-live-link-hub |  |
 | `ue-levels-and-world-partition` | ue-world-partition |  |
-| `ue-landscape-and-foliage` | GAP (ue-nanite-foliage, ue-mesh-terrain cover new parts) | no CCGS skill yet |
-| `ue-auto-landscape-materials` | GAP | no CCGS skill yet |
-| `ue-landscape-rvt-and-grass` | GAP | no CCGS skill yet |
+| `ue-landscape-and-foliage` | ue-landscape-and-foliage (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
+| `ue-auto-landscape-materials` | ue-auto-landscape-materials (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
+| `ue-landscape-rvt-and-grass` | ue-landscape-rvt-and-grass (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-lighting-and-lumen` | ue-lumen-gi, ue-megalights |  |
 | `ue-nanite-and-rendering` | ue-nanite-foliage (partial) |  |
 | `ue-niagara-vfx` | ue-niagara-vfx (same name), ue-niagara |  |
-| `ue-niagara-flamethrower` | GAP (recipe) | no CCGS skill yet |
+| `ue-niagara-flamethrower` | ue-niagara-flamethrower (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-niagara-renderers-and-materials` | ue-niagara (partial) |  |
-| `ue-niagara-sequenced-effects` | GAP (recipe) | no CCGS skill yet |
-| `ue-niagara-custom-modules` | GAP | no CCGS skill yet |
-| `ue-niagara-mesh-disintegration` | GAP (recipe) | no CCGS skill yet |
+| `ue-niagara-sequenced-effects` | ue-niagara-sequenced-effects (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
+| `ue-niagara-custom-modules` | ue-niagara-custom-modules (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
+| `ue-niagara-mesh-disintegration` | ue-niagara-mesh-disintegration (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-audio-and-metasounds` | ue-metasounds, ue-audio-insights |  |
 | `ue-umg-and-slate` | ue-umg-commonui |  |
 | `ue-networking-and-replication` | ue-replication-audit, ue-iris-replication |  |
@@ -68,14 +68,14 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-statetree` | ue-cpp-state-trees, ue-behavior-trees |  |
 | `ue-save-and-load` | ue-cpp-savegames |  |
 | `ue-editor-scripting-and-python` | ue-editor-bridge-574, ue-cpp-editor-tools |  |
-| `ue-pie-python` | GAP (upstream marks 5.9 contract) | no CCGS skill yet |
+| `ue-pie-python` | ue-pie-python (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-plugins-and-modules` | ue-plugin-dev |  |
 | `ue-automation-and-testing` | ue-automation-tests |  |
 | `ue-profiling-and-optimization` | ue-insights-profile |  |
 | `ue-game-thread-performance` | ue-insights-profile (partial) |  |
 | `ue-packaging-and-deployment` | ue-packaging, ue-build-package, ue-cook-iteration |  |
 | `ue-web-wasm-webgpu` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
-| `ue-debugging-techniques` | GAP | no CCGS skill yet |
+| `ue-debugging-techniques` | ue-debugging-techniques (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 
 Marketplace asset pack topics (Ultra Dynamic Sky / Weather - a paid third-party pack, not part of Unreal Engine; no CCGS skill, and none should be written without the owner deciding to use that pack):
 

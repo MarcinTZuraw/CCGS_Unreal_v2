@@ -154,7 +154,9 @@ Toolchain: przed zadaniem wymagającym zasobu (version-control) uruchom `python 
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-**Owner of:** `safe-delete`, `settings`, `toolchain-check`, `toolchain-setup`, `ue-build-package`, `ue-cook-iteration`, `ue-packaging`, `ue-source-control`
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
 
-**Also uses:** `day-one-patch`, `hotfix`, `lock-status`, `setup-engine`, `smoke-check`, `team-release`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-cpp-module-build-system`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-live-link-hub`, `ue-unreal-mcp`, `wf-steam-publish`
+**Owner of:** `safe-delete`, `settings`, `toolchain-check`, `toolchain-setup`, `ue-build-package`, `ue-cook-iteration`, `ue-packaging`, `ue-platform-targets`, `ue-source-control`
+
+**Also uses:** `day-one-patch`, `hotfix`, `lock-status`, `setup-engine`, `smoke-check`, `team-release`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-cpp-module-build-system`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-interchange-58`, `ue-live-link-hub`, `ue-pie-python`, `ue-unreal-mcp`, `wf-steam-publish`
 <!-- skill-routing:end -->

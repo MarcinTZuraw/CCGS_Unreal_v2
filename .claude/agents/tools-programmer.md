@@ -132,7 +132,9 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-plug
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-**Owner of:** `skill-improve`, `ue-cpp-editor-tools`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-mcp-toolsets`, `ue-plugin-dev`, `ue-unreal-mcp`
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
 
-**Also uses:** `skill-test`, `test-helpers`, `toolchain-check`, `toolchain-setup`, `ue-ai-assistant`, `ue-asset-pipeline`, `ue-automation-tests`, `ue-cook-iteration`, `ue-cpp-data-assets-tables`, `ue-import-interchange`, `ue-pcg-framework`, `ue-subsystems`
+**Owner of:** `skill-improve`, `ue-cpp-editor-tools`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-interchange-58`, `ue-mcp-toolsets`, `ue-pie-python`, `ue-plugin-dev`, `ue-unreal-mcp`
+
+**Also uses:** `skill-test`, `test-helpers`, `toolchain-check`, `toolchain-setup`, `ue-ai-assistant`, `ue-asset-pipeline`, `ue-automation-tests`, `ue-cook-iteration`, `ue-cpp-data-assets-tables`, `ue-import-interchange`, `ue-navigating-engine-source`, `ue-niagara-custom-modules`, `ue-pcg-framework`, `ue-subsystems`
 <!-- skill-routing:end -->

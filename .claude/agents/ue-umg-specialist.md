@@ -205,6 +205,8 @@ Toolchain: przed zadaniem wymagającym zasobu (ui-art) uruchom `python tools/too
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
 **Owner of:** `ue-umg-commonui`
 
 **Also uses:** `disc-game-ui-ux`, `genre-visual-novel`, `team-ui`, `ue-niagara`

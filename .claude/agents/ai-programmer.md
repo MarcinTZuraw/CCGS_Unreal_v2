@@ -122,7 +122,11 @@ Prefer `ue-behavior-trees`, `disc-game-ai`, `disc-ai-behavior-trees-utility-ai`.
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-ai-behavior-trees-utility-ai`, `disc-game-ai`, `ue-behavior-trees`, `ue-cpp-state-trees`, `ue-mass-ai`, `ue-metahuman-crowds`
+**Owner of:** `disc-ai-behavior-trees-utility-ai`, `disc-game-ai`, `ue-behavior-trees`, `ue-cpp-state-trees`, `ue-mass-ai`, `ue-metahuman-crowds`, `ue-smart-objects`
+
+**Also uses:** `ue-core-types-and-containers`, `ue-debugging-techniques`
 <!-- skill-routing:end -->

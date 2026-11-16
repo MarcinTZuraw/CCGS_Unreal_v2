@@ -178,9 +178,11 @@ Prefer `ue-cpp-gameplay`, `ue-enhanced-input`, `ue-bp-cpp-boundary`, `disc-game-
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-camera-systems`, `disc-input-systems`, `disc-physics-tuning`, `disc-save-systems`, `genre-fps-shooter`, `genre-platformer`, `ue-cpp-animation-system`, `ue-cpp-data-assets-tables`, `ue-cpp-gameplay-cameras`, `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames`, `ue-cpp-sequencer-cinematics`, `ue-enhanced-input`, `ue-motion-matching`, `ue-mover`, `ue-subsystems`
+**Owner of:** `disc-camera-systems`, `disc-input-systems`, `disc-physics-tuning`, `disc-save-systems`, `genre-fps-shooter`, `genre-platformer`, `ue-core-types-and-containers`, `ue-cpp-animation-system`, `ue-cpp-data-assets-tables`, `ue-cpp-gameplay-cameras`, `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames`, `ue-cpp-sequencer-cinematics`, `ue-debugging-techniques`, `ue-enhanced-input`, `ue-motion-matching`, `ue-mover`, `ue-subsystems`
 
-**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-logging-and-assertions`, `ue-mutable`, `ue-physics-chaos`, `wf-prototype-fast`
+**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-logging-and-assertions`, `ue-metahuman-runtime`, `ue-mutable`, `ue-navigating-engine-source`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-physics-chaos`, `ue-smart-objects`, `ue-xr-openxr`, `wf-prototype-fast`
 <!-- skill-routing:end -->
