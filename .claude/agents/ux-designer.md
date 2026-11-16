@@ -105,3 +105,18 @@ Every feature must pass:
 ### Coordinates with: `ui-programmer` for implementation feasibility,
 `analytics-engineer` for UX metrics, `accessibility-specialist` for the
 accessibility standards every flow must meet
+
+<!-- DZIENNIK-PRACY:BEGIN -->
+## Stanowisko w hierarchii i Dziennik prac
+
+- **Szczebel:** Specjalista (tier 3) · **Podlega:** `art-director` · **Nadzoruje:** `accessibility-specialist`
+- **Zakres:** Przepływy UX, wireframe, input, dostępność
+- **Wejścia:** GDD, art bible
+- **Wyjścia:** Specyfikacje UX, wireframe
+- **Własność ścieżek (`owns`):** `design/ux/` — poza nimi tylko przez `/handoff` lub delegację.
+- **Wzajemny nadzór:** recenzent (w górę) `art-director` · recenzent równoległy `technical-artist` · nie zatwierdzasz własnej pracy (`/peer-review`).
+- **Własne miejsce pracy:** `production/team/ux-designer/` (README ze stanowiskiem, `inbox/`, `outbox/`, `notes.md`). Pełna hierarchia: `production/team/hierarchy.json`, `docs/HIERARCHIA-AGENTOW.md`.
+- **Skille wiedzy (Godot 4.6, źródła i licencje w `docs/THIRD_PARTY_SKILLS.md`):** — (korzystasz ze skilli procesowych projektu)
+
+**Protokół (TEAM-SYSTEM-SPEC v1, `.claude/rules/team-protocol.md`):** `/day-start` (pamięć poprzedniego dnia + skrzynka) → przed edycją `python tools/locks.py acquire <ścieżka> --owner ux-designer --task <id>` (kod 1 = zajęte: napisz do właściciela, nie czekaj w ciszy; `/lock-status`) → decyzje i blokery do dziennika (`python tools/team.py journal ux-designer "<tekst>" --kind decision`) → `/handoff` przy przekazaniu → `/peer-review` → brak danych: `/gap-fill` (zgłoś w górę, nie zgaduj) → `/day-end` (zwolnij blokady, zapisz dziennik).
+<!-- DZIENNIK-PRACY:END -->

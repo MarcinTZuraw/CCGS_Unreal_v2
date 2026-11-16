@@ -23,7 +23,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** RPGs, MOBAs, shooters with abilities, any ability-based gameplay
 - **Knowledge Gap:** GAS stable since UE4, UE5 improvements post-cutoff
 - **Status:** Production-Ready
-- **Plugin:** `GameplayAbilities` (built-in, enable in Plugins)
+- **Plugin:** `GameplayAbilities` (built-in, off by default; enable only after a project decision). A vendor command list does not enable it. See [../../GAS-POLECENIA.md](../../GAS-POLECENIA.md).
 - **Detailed Docs:** [plugins/gameplay-ability-system.md](plugins/gameplay-ability-system.md)
 - **Official:** https://docs.unrealengine.com/5.7/en-US/gameplay-ability-system-for-unreal-engine/
 
@@ -208,3 +208,13 @@ For plugins NOT listed above, use the following approach when users ask:
 **Last Updated:** 2026-02-13
 **Engine Version:** Unreal Engine 5.7
 **LLM Knowledge Cutoff:** May 2025
+
+---
+
+## Third-party, not an Epic plugin
+
+UnrealClaude (Natfii) is installed from source in this kit. It is not one of the Epic plugins listed above. Its own `.uplugin` declares EngineVersion 5.7.0. The project pin stays UE 5.8. Install notes: [../../UNREALCLAUDE.md](../../UNREALCLAUDE.md).
+
+Geopogo OSM City Data Loader was checked and is not installed. The vendor documents UE 5.3 or 5.7 on Win64. Compatibility note: [../../GEOPOGO.md](../../GEOPOGO.md).
+
+UnrealMCP was checked and is not installed. Its requirements say UE 5.7. The Python MCP package is refused. Note: [../../UNREALMCP.md](../../UNREALMCP.md).

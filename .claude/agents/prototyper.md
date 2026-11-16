@@ -267,3 +267,18 @@ Coordinates with:
 - `lead-programmer` for understanding technical constraints and production architecture patterns
 - `systems-designer` for mechanics validation and balance experiments
 - `ux-designer` for interaction model prototyping
+
+<!-- DZIENNIK-PRACY:BEGIN -->
+## Stanowisko w hierarchii i Dziennik prac
+
+- **Szczebel:** Specjalista (tier 3) · **Podlega:** `lead-programmer` · **Nadzoruje:** — (brak podwładnych)
+- **Zakres:** Szybkie prototypy, weryfikacja wykonalności
+- **Wejścia:** Hipoteza, filary
+- **Wyjścia:** Prototyp (prototypes/), raport wykonalności
+- **Własność ścieżek (`owns`):** `prototypes/` — poza nimi tylko przez `/handoff` lub delegację.
+- **Wzajemny nadzór:** recenzent (w górę) `lead-programmer` · recenzent równoległy `gameplay-programmer` · nie zatwierdzasz własnej pracy (`/peer-review`).
+- **Własne miejsce pracy:** `production/team/prototyper/` (README ze stanowiskiem, `inbox/`, `outbox/`, `notes.md`). Pełna hierarchia: `production/team/hierarchy.json`, `docs/HIERARCHIA-AGENTOW.md`.
+- **Skille wiedzy (Godot 4.6, źródła i licencje w `docs/THIRD_PARTY_SKILLS.md`):** — (korzystasz ze skilli procesowych projektu)
+
+**Protokół (TEAM-SYSTEM-SPEC v1, `.claude/rules/team-protocol.md`):** `/day-start` (pamięć poprzedniego dnia + skrzynka) → przed edycją `python tools/locks.py acquire <ścieżka> --owner prototyper --task <id>` (kod 1 = zajęte: napisz do właściciela, nie czekaj w ciszy; `/lock-status`) → decyzje i blokery do dziennika (`python tools/team.py journal prototyper "<tekst>" --kind decision`) → `/handoff` przy przekazaniu → `/peer-review` → brak danych: `/gap-fill` (zgłoś w górę, nie zgaduj) → `/day-end` (zwolnij blokady, zapisz dziennik).
+<!-- DZIENNIK-PRACY:END -->

@@ -18,11 +18,9 @@
    - Glob `tests/` — does the directory exist?
    - Glob `tests/unit/` and `tests/integration/` — do subdirectories exist?
    - Glob `.github/workflows/` — does a CI workflow file exist?
-   - Glob `addons/gdUnit4/bin/GdUnitCmdTool.gd` (Godot — note the capital U) or
-     `Assets/Tests/EditMode/` (Unity) or `Source/*/Private/Tests/` (Unreal) for
-     engine-specific artifacts. These are the **test roots** in
-     `.claude/docs/directory-structure.md`; tests anywhere else are never compiled
-     on Unity or Unreal.
+   - Glob `addons/gdUnit4/bin/GdUnitCmdTool.gd` (note the capital U) for the
+     gdUnit4 install. The test root is `tests/` per
+     `.claude/docs/directory-structure.md`.
 
 3. **Report findings**:
    - "Engine: [engine]. Test directory: [found / not found]. CI workflow: [found / not found]."

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "directorate": ["creative-director", "technical-director", "producer"],
+  "chair": "producer",
+  "wugiel_reports_to": "producer",
+  "independent_of": ["technical", "gameplay", "quality"],
+  "departments": {
+    "directorate": {
+      "name": "Dyrekcja projektu",
+      "mission": "Nadzór nad całością, priorytety, decyzje i zgodność z wizją gry",
+      "lead": "producer",
+      "members": ["creative-director", "technical-director", "producer"]
+    },
+    "technical": {
+      "name": "Dział techniczny",
+      "mission": "C++, architektura, wydajność. Pin silnika bierze się z PROJECT_TRUTH.md, nie z pamięci agenta.",
+      "lead": "lead-programmer",
+      "members": [
+        "lead-programmer", "engine-programmer", "network-programmer", "tools-programmer",
+        "ui-programmer", "unreal-specialist", "ue-blueprint-specialist", "ue-gas-specialist",
+        "ue-replication-specialist", "ue-umg-specialist", "performance-analyst", "devops-engineer",
+        "analytics-engineer", "security-engineer", "prototyper"
+      ]
+    },
+    "world": {
+      "name": "Dział świata",
+      "mission": "Blender, mapa, lokacje. Osiem sektorów jest zakresem działu, nie zatwierdzonym faktem, dopóki nie ma go w PROJECT_TRUTH.md.",
+      "lead": "art-director",
+      "members": ["art-director", "level-designer", "technical-artist", "ux-designer"]
+    },
+    "gameplay": {
+      "name": "Dział rozgrywki",
+      "mission": "Crafting, NPC, AI, ekonomia. Mechaniki wchodzą do prawdy projektu dopiero po decyzji dyrekcji.",
+      "lead": "game-designer",
+      "members": ["game-designer", "systems-designer", "economy-designer", "gameplay-programmer", "ai-programmer"]
+    },
+    "narrative": {
+      "name": "Dział narracji",
+      "mission": "Fabuła, dialogi, lore, kanon. Tekst lore jest faktem tylko wtedy, gdy leży w design/narrative/ i jest wpisany do PROJECT_TRUTH.md.",
+      "lead": "narrative-director",
+      "members": ["narrative-director", "writer", "world-builder"]
+    },
+    "audio": {
+      "name": "Dział audio",
+      "mission": "Dźwięk i muzyka. Zostaje z dotychczasowej hierarchii. Nie przejmuje fabuły ani testów WuGieL.",
+      "lead": "audio-director",
+      "members": ["audio-director", "sound-designer"]
+    },
+    "production": {
+      "name": "Dział produkcji",
+      "mission": "Zadania, harmonogram, dokumentacja operacyjna. Nie zastępuje dyrekcji w decyzjach o wizji.",
+      "lead": "release-manager",
+      "members": ["release-manager", "localization-lead", "live-ops-designer", "community-manager"]
+    },
+    "quality": {
+      "name": "Dział jakości",
+      "mission": "Testy, błędy, regresja, stabilność procesu QA. WuGieL nie jest podwładnym tego działu.",
+      "lead": "qa-lead",
+      "members": ["qa-lead", "qa-tester", "accessibility-specialist"]
+    },
+    "wugiel": {
+      "name": "WuGieL",
+      "mission": "Niezależny zespół testowy. Wirtualny gracz logiczny, kontrola scenariuszy, wykrywanie błędów i dokładnie cztery propozycje naprawy. Wynik idzie do dyrekcji.",
+      "lead": "wugiel",
+      "members": ["wugiel"]
+    }
+  }
+}

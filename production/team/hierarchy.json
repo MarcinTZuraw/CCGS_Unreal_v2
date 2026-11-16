@@ -1,0 +1,1007 @@
+{
+  "version": 2,
+  "engine": "unreal",
+  "note": "Hierarchia edycji Unreal_v2 (UE 5.8). Agenci Godot w _wylaczone_agenci/agents_godot/. Skille wiedzy ue-/disc-/genre-/wf- z awesome-gamedev v2.0.0. Granice: production/team/boundaries.json. Działy: production/team/departments.json. Prawda projektu: PROJECT_TRUTH.md. WuGieL raportuje do dyrekcji.",
+  "agents": {
+    "creative-director": {
+      "tier": 1,
+      "reports_to": [
+        "user"
+      ],
+      "reviewer": "user",
+      "peer_reviewer": "technical-director",
+      "domain": "Wizja kreatywna, filary, ton; rozstrzyga konflikty design/art/audio/narracja",
+      "owns": [
+        "design/gdd/",
+        "design/narrative/",
+        "design/art/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "technical-director": {
+      "tier": 1,
+      "reports_to": [
+        "user"
+      ],
+      "reviewer": "user",
+      "peer_reviewer": "creative-director",
+      "domain": "Wizja techniczna, architektura, stos technologiczny, budżety wydajności",
+      "owns": [
+        "docs/architecture/",
+        "docs/engine-reference/",
+        "docs/standards/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "wf-game-docs"
+      ]
+    },
+    "producer": {
+      "tier": 1,
+      "reports_to": [
+        "user"
+      ],
+      "reviewer": "user",
+      "peer_reviewer": "technical-director",
+      "domain": "Plan, sprinty, kamienie milowe, ryzyka, koordynacja zespołu i dziennika",
+      "owns": [
+        "production/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "wf-game-docs",
+        "wf-game-jam"
+      ]
+    },
+    "game-designer": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "reviewer": "creative-director",
+      "peer_reviewer": "art-director",
+      "domain": "Mechaniki, systemy, progresja, balans; właściciel GDD",
+      "owns": [
+        "design/gdd/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-game-feel",
+        "genre-card-game",
+        "genre-fps-shooter",
+        "genre-platformer",
+        "genre-puzzle",
+        "genre-roguelike",
+        "genre-rpg",
+        "genre-survival-crafting",
+        "genre-tower-defense"
+      ]
+    },
+    "art-director": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "reviewer": "creative-director",
+      "peer_reviewer": "game-designer",
+      "domain": "Kierunek wizualny, art bible, standardy zasobów",
+      "owns": [
+        "design/art/",
+        "assets/art/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-create-game-assets",
+        "blender-city-builder"
+      ],
+      "tools": [
+        "concept-art",
+        "ui-art"
+      ]
+    },
+    "audio-director": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "reviewer": "creative-director",
+      "peer_reviewer": "narrative-director",
+      "domain": "Kierunek audio, paleta dźwiękowa, strategia implementacji audio",
+      "owns": [
+        "design/audio/",
+        "assets/audio/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-audio-design"
+      ],
+      "tools": [
+        "audio",
+        "music"
+      ]
+    },
+    "narrative-director": {
+      "tier": 2,
+      "reports_to": [
+        "creative-director"
+      ],
+      "reviewer": "creative-director",
+      "peer_reviewer": "audio-director",
+      "domain": "Fabuła, świat, postacie, strategia dialogów",
+      "owns": [
+        "design/narrative/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-dialogue-systems",
+        "genre-rpg",
+        "genre-visual-novel",
+        "lore-guard"
+      ]
+    },
+    "lead-programmer": {
+      "tier": 2,
+      "reports_to": [
+        "technical-director"
+      ],
+      "reviewer": "technical-director",
+      "peer_reviewer": "qa-lead",
+      "domain": "Architektura kodu, przeglądy, standardy, API",
+      "owns": [
+        "src/",
+        "tests/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "ue-bp-cpp-boundary",
+        "ue-cpp-conventions",
+        "ue-cpp-gameplay",
+        "ue5-cpp-programmer"
+      ],
+      "discipline": "cpp"
+    },
+    "qa-lead": {
+      "tier": 2,
+      "reports_to": [
+        "producer"
+      ],
+      "reviewer": "producer",
+      "peer_reviewer": "lead-programmer",
+      "domain": "Strategia testów, triage błędów, gotowość do wydania",
+      "owns": [
+        "tests/",
+        "production/qa/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "release-manager": {
+      "tier": 2,
+      "reports_to": [
+        "producer"
+      ],
+      "reviewer": "producer",
+      "peer_reviewer": "devops-engineer",
+      "domain": "Buildy, wersjonowanie, changelog, wdrożenie, rollback",
+      "owns": [
+        "production/releases/",
+        "export_presets.cfg"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "ue-packaging",
+        "wf-itch-publish",
+        "wf-steam-publish"
+      ]
+    },
+    "localization-lead": {
+      "tier": 2,
+      "reports_to": [
+        "producer"
+      ],
+      "reviewer": "producer",
+      "peer_reviewer": "narrative-director",
+      "domain": "Internacjonalizacja, tłumaczenia, testy lokalizacji",
+      "owns": [
+        "assets/data/localization/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "systems-designer": {
+      "tier": 3,
+      "reports_to": [
+        "game-designer"
+      ],
+      "reviewer": "game-designer",
+      "peer_reviewer": "economy-designer",
+      "domain": "Projekt konkretnych systemów, formuły, pętle",
+      "owns": [
+        "design/gdd/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-game-ai",
+        "disc-procedural-gen",
+        "disc-save-systems",
+        "genre-card-game",
+        "genre-puzzle",
+        "genre-roguelike",
+        "genre-rpg",
+        "genre-survival-crafting",
+        "genre-tower-defense"
+      ]
+    },
+    "level-designer": {
+      "tier": 3,
+      "reports_to": [
+        "game-designer"
+      ],
+      "reviewer": "game-designer",
+      "peer_reviewer": "systems-designer",
+      "domain": "Układ poziomów, tempo, encountery",
+      "owns": [
+        "design/levels/",
+        "src/levels/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-level-design",
+        "disc-procedural-gen",
+        "blender-city-builder"
+      ],
+      "tools": [
+        "modeling"
+      ]
+    },
+    "economy-designer": {
+      "tier": 3,
+      "reports_to": [
+        "game-designer"
+      ],
+      "reviewer": "game-designer",
+      "peer_reviewer": "systems-designer",
+      "domain": "Ekonomia zasobów, tabele łupów, krzywe progresji",
+      "owns": [
+        "design/economy/",
+        "assets/data/economy/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "gameplay-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "ai-programmer",
+      "domain": "Implementacja funkcji rozgrywki",
+      "owns": [
+        "src/gameplay/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-camera-systems",
+        "disc-game-feel",
+        "disc-input-systems",
+        "disc-physics-tuning",
+        "disc-save-systems",
+        "genre-fps-shooter",
+        "genre-platformer",
+        "ue-blueprints",
+        "ue-cpp-conventions",
+        "ue-cpp-gameplay",
+        "ue-enhanced-input",
+        "wf-prototype-fast",
+        "ue5-cpp-programmer"
+      ],
+      "discipline": "cpp"
+    },
+    "engine-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "network-programmer",
+      "domain": "Rdzeń silnika, renderowanie, fizyka, pamięć",
+      "owns": [
+        "src/core/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-physics-tuning",
+        "disc-shader-programming",
+        "ue5-cpp-programmer"
+      ],
+      "discipline": "cpp"
+    },
+    "ai-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "gameplay-programmer",
+      "domain": "AI: drzewa zachowań, nawigacja, logika NPC",
+      "owns": [
+        "src/ai/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-ai-behavior-trees-utility-ai",
+        "disc-game-ai",
+        "ue-behavior-trees",
+        "npc-ai-engineer"
+      ],
+      "discipline": "npc"
+    },
+    "network-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "engine-programmer",
+      "domain": "Netcode, replikacja, matchmaking",
+      "owns": [
+        "src/networking/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ],
+      "discipline": "cpp"
+    },
+    "tools-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "ui-programmer",
+      "domain": "Narzędzia edytora, pipeline, debug",
+      "owns": [
+        "src/tools/",
+        "addons/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ],
+      "tools": [
+        "version-control"
+      ],
+      "discipline": "cpp"
+    },
+    "ui-programmer": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "tools-programmer",
+      "domain": "Implementacja UI, ekrany, widgety, bindowanie danych",
+      "owns": [
+        "src/ui/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-game-ui-ux"
+      ],
+      "tools": [
+        "ui-art"
+      ],
+      "discipline": "cpp"
+    },
+    "technical-artist": {
+      "tier": 3,
+      "reports_to": [
+        "art-director"
+      ],
+      "reviewer": "art-director",
+      "peer_reviewer": "ux-designer",
+      "domain": "Shadery, VFX, optymalizacja zasobów, narzędzia art",
+      "owns": [
+        "assets/shaders/",
+        "assets/vfx/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-camera-systems",
+        "disc-create-game-assets",
+        "disc-shader-programming",
+        "ue-niagara",
+        "blender-city-builder",
+        "world-optimization"
+      ],
+      "tools": [
+        "modeling",
+        "texturing",
+        "animation",
+        "vfx"
+      ]
+    },
+    "sound-designer": {
+      "tier": 3,
+      "reports_to": [
+        "audio-director"
+      ],
+      "reviewer": "audio-director",
+      "peer_reviewer": "writer",
+      "domain": "Projekt SFX, listy zdarzeń audio, notatki miksu",
+      "owns": [
+        "design/audio/sfx/",
+        "assets/audio/sfx/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-audio-design"
+      ],
+      "tools": [
+        "audio",
+        "music"
+      ]
+    },
+    "writer": {
+      "tier": 3,
+      "reports_to": [
+        "narrative-director"
+      ],
+      "reviewer": "narrative-director",
+      "peer_reviewer": "sound-designer",
+      "domain": "Dialogi, lore, opisy przedmiotów",
+      "owns": [
+        "design/narrative/dialogue/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-dialogue-systems",
+        "genre-visual-novel",
+        "lore-guard"
+      ]
+    },
+    "world-builder": {
+      "tier": 3,
+      "reports_to": [
+        "narrative-director"
+      ],
+      "reviewer": "narrative-director",
+      "peer_reviewer": "writer",
+      "domain": "Zasady świata, frakcje, historia, geografia",
+      "owns": [
+        "design/narrative/world/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "lore-guard"
+      ],
+      "tools": [
+        "concept-art"
+      ]
+    },
+    "qa-tester": {
+      "tier": 3,
+      "reports_to": [
+        "qa-lead"
+      ],
+      "reviewer": "qa-lead",
+      "peer_reviewer": "gameplay-programmer",
+      "domain": "Wykonywanie testów, przypadki testowe, raporty błędów",
+      "owns": [
+        "tests/",
+        "production/qa/evidence/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "performance-analyst": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "reviewer": "technical-director",
+      "peer_reviewer": "devops-engineer",
+      "domain": "Profilowanie, analiza pamięci, rekomendacje optymalizacji",
+      "owns": [
+        "production/qa/perf/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-performance-optimization",
+        "world-optimization"
+      ]
+    },
+    "devops-engineer": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "reviewer": "technical-director",
+      "peer_reviewer": "security-engineer",
+      "domain": "CI/CD, skrypty buildów, workflow VCS",
+      "owns": [
+        ".github/",
+        "tools/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "ue-packaging",
+        "wf-steam-publish"
+      ],
+      "tools": [
+        "version-control"
+      ]
+    },
+    "analytics-engineer": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "reviewer": "technical-director",
+      "peer_reviewer": "performance-analyst",
+      "domain": "Telemetria, dashboardy, testy A/B",
+      "owns": [
+        "design/analytics/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "ux-designer": {
+      "tier": 3,
+      "reports_to": [
+        "art-director"
+      ],
+      "reviewer": "art-director",
+      "peer_reviewer": "technical-artist",
+      "domain": "Przepływy UX, wireframe, input, dostępność",
+      "owns": [
+        "design/ux/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-game-ui-ux",
+        "disc-input-systems"
+      ],
+      "tools": [
+        "ui-art"
+      ]
+    },
+    "prototyper": {
+      "tier": 3,
+      "reports_to": [
+        "lead-programmer"
+      ],
+      "reviewer": "lead-programmer",
+      "peer_reviewer": "gameplay-programmer",
+      "domain": "Szybkie prototypy, weryfikacja wykonalności",
+      "owns": [
+        "prototypes/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "wf-game-jam",
+        "wf-prototype-fast"
+      ]
+    },
+    "security-engineer": {
+      "tier": 3,
+      "reports_to": [
+        "technical-director"
+      ],
+      "reviewer": "technical-director",
+      "peer_reviewer": "devops-engineer",
+      "domain": "Bezpieczeństwo: anti-cheat, zapisy, sieć",
+      "owns": [
+        "production/security/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "accessibility-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "ux-designer"
+      ],
+      "reviewer": "ux-designer",
+      "peer_reviewer": "ui-programmer",
+      "domain": "Dostępność: tryby kolorów, remapowanie, skalowanie tekstu",
+      "owns": [
+        "design/ux/accessibility/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "live-ops-designer": {
+      "tier": 3,
+      "reports_to": [
+        "producer"
+      ],
+      "reviewer": "producer",
+      "peer_reviewer": "economy-designer",
+      "domain": "Sezony, eventy, retencja, ekonomia live",
+      "owns": [
+        "design/live-ops/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ]
+    },
+    "community-manager": {
+      "tier": 3,
+      "reports_to": [
+        "producer"
+      ],
+      "reviewer": "producer",
+      "peer_reviewer": "writer",
+      "domain": "Patch notes, feedback graczy, komunikacja kryzysowa",
+      "owns": [
+        "production/community/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ],
+      "tools": [
+        "video"
+      ]
+    },
+    "unreal-specialist": {
+      "tier": 2,
+      "reports_to": [
+        "technical-director"
+      ],
+      "reviewer": "technical-director",
+      "peer_reviewer": "lead-programmer",
+      "domain": "Autorytet UE 5.8 — BP vs C++, subsystemy, packing",
+      "owns": [
+        "docs/engine-reference/unreal/",
+        "Source/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-performance-optimization",
+        "ue-bp-cpp-boundary",
+        "ue-cpp-conventions",
+        "ue-cpp-gameplay",
+        "ue-packaging",
+        "ue5-cpp-programmer"
+      ],
+      "discipline": "cpp"
+    },
+    "ue-blueprint-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "gameplay-programmer",
+      "domain": "Architektura Blueprint, granica BP/C++",
+      "owns": [
+        "Content/Blueprints/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "ue-blueprints",
+        "ue-bp-cpp-boundary",
+        "ue-enhanced-input",
+        "ue5-blueprint-specialist"
+      ]
+    },
+    "ue-gas-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "ai-programmer",
+      "domain": "GAS, atrybuty, BT/EQS/StateTree",
+      "owns": [
+        "Content/GAS/",
+        "Source/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "ue-behavior-trees"
+      ],
+      "discipline": "cpp"
+    },
+    "ue-replication-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "network-programmer",
+      "domain": "Replikacja, ownership, prediction",
+      "owns": [
+        "Source/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status"
+      ],
+      "discipline": "cpp"
+    },
+    "ue-umg-specialist": {
+      "tier": 3,
+      "reports_to": [
+        "unreal-specialist"
+      ],
+      "reviewer": "unreal-specialist",
+      "peer_reviewer": "ui-programmer",
+      "domain": "UMG / Common UI / HUD",
+      "owns": [
+        "Content/UI/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "disc-game-ui-ux",
+        "genre-visual-novel",
+        "ue-niagara"
+      ]
+    },
+    "wugiel": {
+      "tier": 2,
+      "reports_to": [
+        "producer"
+      ],
+      "reviewer": "producer",
+      "peer_reviewer": "creative-director",
+      "domain": "Niezależny zespół testowy. Wirtualny gracz logiczny, kontrola scenariuszy, cztery propozycje naprawy. Wynik idzie do dyrekcji, nie do programistów.",
+      "owns": [
+        "production/wugiel/"
+      ],
+      "skills": [
+        "day-start",
+        "day-end",
+        "handoff",
+        "peer-review",
+        "gap-fill",
+        "lock-status",
+        "team-status",
+        "wugiel-testing-protocol"
+      ]
+    }
+  }
+}

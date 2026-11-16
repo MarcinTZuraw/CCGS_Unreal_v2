@@ -407,3 +407,7 @@ void AMyCharacter::OnHealthChanged(const FOnAttributeChangeData& Data) {
 - https://docs.unrealengine.com/5.7/en-US/gameplay-ability-system-for-unreal-engine/
 - Clamping: *Gameplay Attributes and Attribute Sets* https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine ; `UAttributeSet` API https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UAttributeSet ; `PreAttributeChange` https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UAttributeSet/PreAttributeChange
 - https://github.com/tranek/GASDocumentation (community guide)
+
+## Pin 5.8
+
+The project pin is Unreal Engine 5.8. A 25-command `cfa` catalog for this system was refused. It does not enable `GameplayAbilities` and it does not create health, stamina, or ability assets. Engine facts that survive that refusal: [../../../GAS-POLECENIA.md](../../../GAS-POLECENIA.md).

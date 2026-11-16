@@ -41,7 +41,7 @@ below), and the agents that work at them are team members, not director gates.
 **`team.size`**: which agents are active (orthogonal to review_mode gate-depth and workflow docs).
 - **`individual`** (default): `performance-analyst` + `technical-artist`. Other agents consulted via these two, not spawned separately. No programmer is active, so the optimisation list's programmer items are not implemented in this run — the report names the list as handed to `/dev-story` (Phase 2).
 - **`small`**: + `sound-designer` + `qa-tester` + `engine-programmer`, and `tools-programmer` when Phase 1 traces a cause to a content authoring tool (the full pipeline as documented).
-- **`studio`**: the `small` set, `engine-programmer` included, + an adversarial review pass: Phase 5's qa-tester is told "your job is not to confirm this holds — find how it breaks", and the report says the pass ran. This pipeline has no engine specialist to widen; engine-level work stays with `engine-programmer`.
+- **`studio`**: the `small` set, `engine-programmer` included, + an adversarial review pass: Phase 5's qa-tester is told "your job is not to confirm this holds — find how it breaks", and the report says the pass ran. On Godot projects the `godot-performance-specialist` joins Phase 1 alongside performance-analyst (it recommends, writes no code); engine-level implementation stays with `engine-programmer`.
 A non-core agent needed at `individual` routes through the nearest active core agent with an informational note. **"Phase gate" means any phase that ends in an `AskUserQuestion` decision point this pipeline itself lists** — a transition under Decision Points above, or a **Gate** step written into the pipeline below — **whatever the `automation` mode.** `guided` and `autonomous` change how a gate is passed (it auto-advances, or is recorded with `log_decision`), not whether it is one, so bounded-exception condition (3) below holds at it in every mode. An agent restricted to "phase gates only" is spawned at those points and no others. This active-set scoping applies throughout the pipeline below: any phase that names an agent outside the active set routes through the nearest core agent rather than spawning it.
 
 **Announce the active set before Phase 1 — never let the collapse be silent.**
@@ -71,6 +71,7 @@ enforced.**
 
 ## Team Composition
 - **performance-analyst** — Profiling, memory analysis, frame budget, and the optimisation list — it writes no game code
+- **godot-performance-specialist** *(Godot projects)* — Godot-tool diagnosis (Profiler, Monitors, Visual Profiler) supporting performance-analyst's Phase 1; recommends only
 - **engine-programmer** — Implements the optimisation list's engine-level items: rendering pipeline, memory, resource loading, hot paths (invoke when performance-analyst identifies low-level root causes)
 - **technical-artist** — VFX polish, shader optimization, visual quality
 - **sound-designer** — Audio polish, mixing, ambient layers, feedback sounds
@@ -81,6 +82,7 @@ enforced.**
 
 Use the `Agent` tool to spawn each team member as a subagent:
 - `subagent_type: performance-analyst` — Profiling, memory analysis, the optimisation list
+- `subagent_type: godot-performance-specialist` — Godot-specific profiling diagnosis for performance-analyst (Godot projects, `studio` set; consulted via performance-analyst below `studio`)
 - `subagent_type: engine-programmer` — Engine-level fixes from the optimisation list: rendering, memory, resource loading
 - `subagent_type: technical-artist` — VFX polish, shader optimization, visual quality
 - `subagent_type: sound-designer` — Audio polish, mixing, ambient layers

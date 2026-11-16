@@ -212,7 +212,7 @@ pre-compact.sh, session-stop.sh
                                                which is yours and unchanged in
                                                1.1.3
 docs/WORKFLOW-GUIDE.md, docs/CLAUDE.md, docs/COLLABORATIVE-DESIGN-PRINCIPLE.md,
-docs/engine-reference/unreal/plugins/gameplay-ability-system.md
+_wylaczone_agenci/engine-reference/unreal/plugins/gameplay-ability-system.md
 README.md, CHANGELOG.md, UPGRADING.md        ← keep your README if it is your
                                                game's
 CCGS Skill Testing Framework/
@@ -310,10 +310,10 @@ docs/WORKFLOW-GUIDE.md, docs/skill-flow-diagrams.md,
 docs/COLLABORATIVE-DESIGN-PRINCIPLE.md, docs/engine-reference/README.md
 docs/engine-reference/godot/current-best-practices.md, breaking-changes.md,
 deprecated-apis.md, modules/rendering.md;
-docs/engine-reference/unity/current-best-practices.md,
+_wylaczone_agenci/engine-reference/unity/current-best-practices.md,
 plugins/addressables.md;
-docs/engine-reference/unreal/modules/networking.md,
-docs/engine-reference/unreal/current-best-practices.md,
+_wylaczone_agenci/engine-reference/unreal/modules/networking.md,
+_wylaczone_agenci/engine-reference/unreal/current-best-practices.md,
 plugins/gameplay-ability-system.md
                                              ← corrected examples; the Godot, Unity
                                                and Unreal references gain Command Line

@@ -45,8 +45,7 @@ specialist implements here" — resolved from the engine *and the language*, whi
    **`specialists.ui`** when the story's Type is `UI` — in addition to, not
    instead of, `specialists.code`.
 3. **The generic `<engine>-specialist`** — derived from `engine.name`
-   (Godot→`godot-specialist`, Unity→`unity-specialist`,
-   Unreal→`unreal-specialist`) — for architecture-level and broad engine
+   (Godot→`godot-specialist`) — for architecture-level and broad engine
    concerns, and as the fallback when the `specialists` block is absent.
 4. If `engine.name` is also absent or empty, read the Primary line of the
    `## Engine Specialists` section of `.claude/docs/technical-preferences.md`.
@@ -64,9 +63,7 @@ The full roster, for reference when no `specialists` block exists:
 
 | Engine | Specialist agents available |
 |--------|----------------------------|
-| Godot 4 | `godot-specialist`, `godot-gdscript-specialist`, `godot-csharp-specialist`, `godot-shader-specialist`, `godot-gdextension-specialist` |
-| Unity | `unity-specialist`, `unity-ui-specialist`, `unity-shader-specialist`, `unity-dots-specialist`, `unity-addressables-specialist` |
-| Unreal Engine | `unreal-specialist`, `ue-gas-specialist`, `ue-blueprint-specialist`, `ue-umg-specialist`, `ue-replication-specialist` |
+| Godot 4 | `godot-specialist`, `godot-gdscript-specialist`, `godot-csharp-specialist`, `godot-shader-specialist`, `godot-gdextension-specialist`, `godot-ui-specialist`, `godot-multiplayer-specialist`, `godot-performance-specialist`, `godot-asset-pipeline-specialist`, `godot-build-export-engineer` |
 
 > **Do not pick from this table when `specialists` is set.** The table lists what
 > *exists* for an engine; the block records what this project *chose*. Reading the

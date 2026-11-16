@@ -9,7 +9,9 @@ be committed to version control. Add it to `.gitignore`.
 {
   "permissions": {
     "allow": [
-      "Bash(git *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
       "Bash(npm *)",
       "Read",
       "Glob",

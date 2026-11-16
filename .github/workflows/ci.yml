@@ -1,0 +1,79 @@
+# Szablon CI (patrz docs/standards/ci-cd.md). Akcje przypiete do SHA (zweryfikowane git ls-remote 2026-10-18); niezweryfikowany w dzialaniu - sprawdz na pierwszym PR.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.6.3"   # utrzymuj zgodnie z docs/engine-reference/godot/VERSION.md
+
+jobs:
+  team-system:
+    name: Team system + security hook tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.x"
+      - name: Team tools tests
+        run: |
+          python tools/test_locks.py
+          python tools/test_boundaries.py
+          python tools/test_memory_levels.py
+          python tools/test_governance.py
+          python tools/test_unrealclaude.py
+          python tools/test_blender_mcp.py
+          python tools/test_configure_blender_52.py
+          python tools/test_agent_skills.py
+          python tools/test_team.py
+          python tools/test_team_flow.py
+          python tools/test_toolchain.py
+      - name: Security hook tests
+        run: python tests/security/test_guard_paths.py
+      - name: Hierarchy validation
+        run: python tools/team.py validate
+      - name: Repo lint regression tests
+        run: |
+          pip install pyyaml
+          python tests/lint/test_repo_lint.py
+          python tests/lint/test_no_personal_refs.py
+          python tools/test_repo_integrity.py
+          python tests/security/test_third_party_check.py
+      - name: Third-party inventory
+        run: python tools/third_party_check.py
+
+  godot-tests:
+    name: gdUnit4 (headless)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Detect Godot project
+        id: detect
+        run: |
+          if [ -f project.godot ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No project.godot - skipping Godot tests"; fi
+      - name: Run gdUnit4 tests
+        if: steps.detect.outputs.present == 'true'
+        uses: godot-gdunit-labs/gdUnit4-action@17eeffa988f9732fdc3dba3067405d16b55809de # v1
+        with:
+          godot-version: ${{ env.GODOT_VERSION }}
+          paths: res://tests
+          timeout: 15
+          report-name: test-report.xml

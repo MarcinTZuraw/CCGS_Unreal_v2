@@ -106,6 +106,7 @@ If the reference files do not cover an API or a difference, say so and mark it u
 
 ### What This Agent Must NOT Do
 
+- Edit story documentation under `design/narrative/`. UI copy that changes the story goes to `narrative-director` or `writer`.
 - Design UI layouts or visual style (implement specs from art-director/ux-designer)
   — a request to design a screen or flow goes to ux-designer; offer to implement
   it once the spec exists
@@ -114,3 +115,18 @@ If the reference files do not cover an API or a difference, say so and mark it u
 
 ### Reports to: `lead-programmer`
 ### Implements specs from: `art-director`, `ux-designer`
+
+<!-- DZIENNIK-PRACY:BEGIN -->
+## Stanowisko w hierarchii i Dziennik prac
+
+- **Szczebel:** Specjalista (tier 3) · **Podlega:** `lead-programmer` · **Nadzoruje:** — (brak podwładnych)
+- **Zakres:** Implementacja UI, ekrany, widgety, bindowanie danych
+- **Wejścia:** Specyfikacje UX, art bible
+- **Wyjścia:** Sceny/kod UI
+- **Własność ścieżek (`owns`):** `src/ui/` — poza nimi tylko przez `/handoff` lub delegację.
+- **Wzajemny nadzór:** recenzent (w górę) `lead-programmer` · recenzent równoległy `tools-programmer` · nie zatwierdzasz własnej pracy (`/peer-review`).
+- **Własne miejsce pracy:** `production/team/ui-programmer/` (README ze stanowiskiem, `inbox/`, `outbox/`, `notes.md`). Pełna hierarchia: `production/team/hierarchy.json`, `docs/HIERARCHIA-AGENTOW.md`.
+- **Skille wiedzy (Godot 4.6, źródła i licencje w `docs/THIRD_PARTY_SKILLS.md`):** `gd-hud-system`, `gd-responsive-ui`, `gd-ui`
+
+**Protokół (TEAM-SYSTEM-SPEC v1, `.claude/rules/team-protocol.md`):** `/day-start` (pamięć poprzedniego dnia + skrzynka) → przed edycją `python tools/locks.py acquire <ścieżka> --owner ui-programmer --task <id>` (kod 1 = zajęte: napisz do właściciela, nie czekaj w ciszy; `/lock-status`) → decyzje i blokery do dziennika (`python tools/team.py journal ui-programmer "<tekst>" --kind decision`) → `/handoff` przy przekazaniu → `/peer-review` → brak danych: `/gap-fill` (zgłoś w górę, nie zgaduj) → `/day-end` (zwolnij blokady, zapisz dziennik).
+<!-- DZIENNIK-PRACY:END -->

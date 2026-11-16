@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "unrealclaude": {
+      "command": "node",
+      "args": [
+        "Plugins/UnrealClaude/Resources/mcp-bridge/index.js"
+      ],
+      "env": {
+        "UNREAL_MCP_URL": "http://localhost:3000"
+      }
+    },
+    "blender": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "third_party/blender_mcp/mcp",
+        "run",
+        "blender-mcp"
+      ],
+      "env": {
+        "BLENDER_MCP_PORT": "9876"
+      }
+    }
+  }
+}

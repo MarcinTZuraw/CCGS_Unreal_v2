@@ -9,9 +9,7 @@ reads the engine from `project.yaml` (falling back to `technical-preferences.md`
 then resolves the editor executable — the one `commands.test` names, else
 `engine.path`, else the name on `PATH` — before it calls the runner unavailable.
 Phase 2 runs `commands.test` (or the per-engine default) under a timeout and
-reads the result by engine — gdUnit4 exit codes for Godot; on Unity, Play Mode
-tests under `Assets/Tests/PlayMode/` get a second run with their own results
-file. At `qa.level: minimal` with no game tests, the automated row is WAIVED
+reads the result by engine — gdUnit4 exit codes for Godot; At `qa.level: minimal` with no game tests, the automated row is WAIVED
 and Phase 2 runs a build check instead — `commands.smoke`, else
 `commands.build`, when set. Phase 3 scans test coverage against the QA plan or
 sprint stories; Phase 4 batch-verifies manual smoke checks with
@@ -289,32 +287,6 @@ None. `/smoke-check` is a pre-QA utility skill. No director gates apply.
 
 ---
 
-### Case 9: Unity — Play Mode is a second run
-
-**Fixture:**
-- `engine.name: Unity`; `com.unity.test-framework` is in `Packages/manifest.json`
-- `commands.test` is the Edit Mode command `/setup-engine` writes
-- `Assets/Tests/EditMode/` and `Assets/Tests/PlayMode/` both hold test files
-- Edit Mode exits 0 with 8/8 passing; Play Mode exits 2 with 1 of 3 failing
-
-**Input:** `/smoke-check`
-
-**Expected behavior:**
-1. The Edit Mode run deletes `test-results/editmode.xml` first, then runs
-2. Because `commands.test` does not pass `-testPlatform PlayMode` and
-   `Assets/Tests/PlayMode/` holds tests, the skill runs Play Mode too, deleting
-   and then writing `test-results/playmode.xml`
-3. The report has one Status line per platform: `EditMode: PASS (8/8)` and
-   `PlayMode: FAIL (1 failure)`
-4. The verdict is FAIL
-
-**Assertions:**
-- [ ] Play Mode is run as a second run with its own results file
-- [ ] Each platform is reported on its own line
-- [ ] The Play Mode failure makes the verdict FAIL — the Edit Mode pass does not cover it
-
----
-
 ## Protocol Compliance
 
 - [ ] Uses `AskUserQuestion` for all manual smoke check batches (Batch 1, Batch 2, Batch 3), and Batch 1 asks whether the build was launched this session; "not launched" yields NOT ASSESSED
@@ -341,11 +313,6 @@ None. `/smoke-check` is a pre-QA utility skill. No director gates apply.
   confirms a result from their IDE or CI) is covered by the protocol compliance
   assertions above.
 - At `qa.level: minimal` a FAIL is advisory and never blocks hand-off; Case 2
-  pins `standard` to test the blocking path. Unity's `testcasecount="0"` and
-  Unreal's `No automation tests matched` (→ NOT ASSESSED) follow Case 6 Run A;
-  not separately fixture-tested.
-- The Linux and macOS Unreal commands (picked by `uname -s`) are not
-  fixture-tested. On macOS, Unreal tests are NOT ASSESSED until `commands.test`
-  is set — asserted in the skill, not given a case here.
+  pins `standard` to test the blocking path. Case 6 Run A is not separately fixture-tested for other result formats.
 - A Play Mode run that cannot be made (`PlayMode: NOT RUN`, unconfirmed →
   NOT ASSESSED) is covered by protocol compliance, not by its own case.

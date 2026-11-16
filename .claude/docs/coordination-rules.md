@@ -11,6 +11,15 @@
    `producer` agent coordinates the propagation.
 5. **No Unilateral Cross-Domain Changes**: An agent must never modify files
    outside its designated directories without explicit delegation.
+6. **C++ does not edit story documentation**. Agents with discipline `cpp`
+   must not modify `design/narrative/`. A code change that implies a story
+   change is a gap for `narrative-director`, not a doc edit.
+7. **NPC AI does not touch audio without agreement**. `ai-programmer` must
+   not modify audio paths until `audio-director` grants it
+   (`python tools/team.py boundary grant`). `technical-director` reads the
+   effect on the whole project, including a refused write
+   (`python tools/team.py boundary impacts`). A row on that board is not
+   permission to edit.
 
 ## Model Tier Assignment
 
@@ -53,3 +62,16 @@ When an orchestration skill spawns multiple independent agents:
 2. Collect all results before proceeding to dependent phases
 3. If any agent is BLOCKED, surface it immediately — do not silently skip
 4. Always produce a partial report if some agents complete and others block
+
+## Godot Specialist Handoffs (Godot-only edition)
+
+Generic agents keep ownership of the discipline; the Godot specialist supplies engine-specific
+diagnosis and implementation guidance, and never overrides a director or lead.
+
+| Generic owner | Godot specialist it consults | Boundary |
+|---------------|------------------------------|----------|
+| `ui-programmer` | `godot-ui-specialist` (`specialists.ui`) | specialist validates Control/Theme/focus patterns; ui-programmer implements |
+| `network-programmer` | `godot-multiplayer-specialist` | specialist owns MultiplayerAPI usage; network-programmer owns netcode design and sign-off; `security-engineer` reviews authority/validation |
+| `performance-analyst` | `godot-performance-specialist` | specialist diagnoses with Godot tools; analyst owns budgets and metric history; neither rewrites game systems |
+| `technical-artist` | `godot-asset-pipeline-specialist` | specialist owns import settings and conventions; look/feel decisions stay with `art-director` |
+| `devops-engineer` / `release-manager` | `godot-build-export-engineer` | specialist owns export presets, headless export and test runs in CI; devops owns hosting/deployment; release-manager owns version and go/no-go |

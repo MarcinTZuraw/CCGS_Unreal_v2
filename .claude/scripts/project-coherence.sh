@@ -72,8 +72,8 @@ summarise() {
   exit 0
 }
 
-# major.minor of the first version in $1, with Unity's 6000.N read as 6.N.
-vmm() { printf '%s' "$1" | grep -oE '[0-9]+\.[0-9]+' | head -1 | sed -E 's/^6000\./6./'; }
+# major.minor of the first version in $1.
+vmm() { printf '%s' "$1" | grep -oE '[0-9]+\.[0-9]+' | head -1; }
 
 say "=== project coherence ==="
 
@@ -114,8 +114,7 @@ else
 
   # --- 2. project.yaml version vs the pinned reference ------------------------
   # Compared on major.minor, as check 3 does: engine.version is usually the full
-  # release (4.6.1, 6000.3.23f1) and the pin the series (Godot 4.6, Unity 6.3
-  # LTS). Unity numbers the same editor two ways -- 6000.3 is marketed as 6.3.
+  # release (4.6.1) and the pin the series (Godot 4.6).
   WANT2="$(vmm "$VERSION")"; GOT2="$(vmm "$PINNED")"
   if [ -z "$PINNED" ]; then
     skipped "project.yaml version vs pinned reference — no Engine Version row in $VERFILE"
@@ -151,69 +150,11 @@ case "$ENGINE_LC" in
     done
     [ -n "$GEXE" ] && PROBE="$("$GEXE" --version 2>/dev/null | head -1)"
     ;;
-  unity)
-    # The editor named in commands.test (/setup-engine writes its full, quoted
-    # path), else the Hub folder for engine.version, picked by OS -- Unity's
-    # Hub installs to a different path on each. Never bare `Unity`: on PATH
-    # that is often Unity's separate CLI, which rejects -version with exit 2.
-    UEXE="$(yaml_block_value commands test | grep -oE '"[^"]*/Unity(\.exe)?"' | head -1 | tr -d '"')"
-    if [ -z "$UEXE" ] && [ -n "$VERSION" ]; then
-      case "$(uname -s)" in
-        Darwin) UEXE="/Applications/Unity/Hub/Editor/$VERSION/Unity.app/Contents/MacOS/Unity" ;;
-        Linux)  UEXE="$HOME/Unity/Hub/Editor/$VERSION/Editor/Unity" ;;
-        *)      UEXE="C:/Program Files/Unity/Hub/Editor/$VERSION/Editor/Unity.exe" ;;
-      esac
-    fi
-    [ -n "$UEXE" ] && [ -x "$UEXE" ] && PROBE="$("$UEXE" -version 2>/dev/null | head -1)"
-    ;;
-  unreal)
-    # Never start the editor to learn its version: UnrealEditor-Cmd has no
-    # -version flag (UE 5.8), so it opened the editor and ran until killed, and
-    # /smoke-check's step 0 waited for ever. Read the engine's own
-    # Engine/Build/Build.version instead, under the first engine root found:
-    # engine.path (/setup-engine writes the UE root there), the editor path in
-    # commands.test, the launcher folder for the .uproject's EngineAssociation,
-    # then UnrealEditor-Cmd on PATH. A candidate that is not itself a root is
-    # cut back to the folder above its last /Engine. A source build's
-    # EngineAssociation is a GUID with no folder to derive, so it adds nothing.
-    UASSOC="$(sed -n 's/.*"EngineAssociation"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p' ./*.uproject 2>/dev/null | head -1)"
-    ULAUNCH=""
-    if [ -n "$UASSOC" ]; then
-      case "$(uname -s)" in
-        Darwin) ULAUNCH="/Users/Shared/Epic Games/UE_$UASSOC" ;;
-        Linux)  ;;
-        *)      ULAUNCH="C:/Program Files/Epic Games/UE_$UASSOC" ;;
-      esac
-    fi
-    UROOT=""
-    for UCAND in \
-      "$(yaml_block_value engine path)" \
-      "$(yaml_block_value commands test | grep -oE '"[^"]*UnrealEditor[^"]*"' | head -1 | tr -d '"')" \
-      "$ULAUNCH" \
-      "$(command -v UnrealEditor-Cmd 2>/dev/null)"; do
-      [ -n "$UCAND" ] || continue
-      UCAND="$(printf '%s' "$UCAND" | tr '\\' '/')"
-      for UTRY in "$UCAND" "$(printf '%s' "$UCAND" | sed -E 's#^(.*)/Engine(/.*)?$#\1#')"; do
-        if [ -f "$UTRY/Engine/Build/Build.version" ]; then UROOT="$UTRY"; break 2; fi
-      done
-    done
-    if [ -n "$UROOT" ]; then
-      UBV="$(tr -d '\r\n' < "$UROOT/Engine/Build/Build.version")"
-      UMAJ="$(printf '%s' "$UBV" | grep -oE '"MajorVersion"[[:space:]]*:[[:space:]]*[0-9]+' | grep -oE '[0-9]+$')"
-      UMIN="$(printf '%s' "$UBV" | grep -oE '"MinorVersion"[[:space:]]*:[[:space:]]*[0-9]+' | grep -oE '[0-9]+$')"
-      UPAT="$(printf '%s' "$UBV" | grep -oE '"PatchVersion"[[:space:]]*:[[:space:]]*[0-9]+' | grep -oE '[0-9]+$')"
-      [ -n "$UMAJ" ] && [ -n "$UMIN" ] && PROBE="$UMAJ.$UMIN${UPAT:+.$UPAT} (Engine/Build/Build.version)"
-    fi
-    ;;
 esac
 
 if [ -z "$PROBE" ]; then
-  if [ "$ENGINE_LC" = "unity" ]; then
-    skipped "declared version vs installed binary — no Unity editor at the path in commands.test or in the Hub folder for engine.version. A probe that could not run has not established absence."
-  elif [ "$ENGINE_LC" = "godot" ]; then
+  if [ "$ENGINE_LC" = "godot" ]; then
     skipped "declared version vs installed binary — no Godot executable found (commands.test, engine.path, PATH). A probe that could not run has not established absence."
-  elif [ "$ENGINE_LC" = "unreal" ]; then
-    skipped "declared version vs installed engine — no readable Engine/Build/Build.version under engine.path, the editor in commands.test, the launcher folder for the .uproject's EngineAssociation, or UnrealEditor-Cmd on PATH. A probe that could not run has not established absence."
   else
     skipped "declared version vs installed binary — no $ENGINE binary found on PATH. A probe that could not run has not established absence."
   fi
@@ -264,8 +205,8 @@ else
   if [ -z "$PHYSICS" ]; then
     skipped "physics — project.yaml has no engine.physics"
   elif printf '%s' "$PHYSICS" | grep -qiE 'jolt'; then
-    if grep -qE '(Node2D|CharacterBody2D|RigidBody2D|Area2D|StaticBody2D)' \
-         $(find src -name '*.gd' -o -name '*.tscn' 2>/dev/null) /dev/null 2>/dev/null; then
+    if grep -rqE --include='*.gd' --include='*.tscn' \
+         '(Node2D|CharacterBody2D|RigidBody2D|Area2D|StaticBody2D)' src 2>/dev/null; then
       differs "engine.physics is 'Jolt', but 2D nodes were found under src/. Jolt is Godot's default 3D engine; 2D still uses Godot Physics 2D (docs/engine-reference/godot/modules/physics.md)."
     else
       match "engine.physics ($PHYSICS) — no 2D nodes found under src/ to contradict it"

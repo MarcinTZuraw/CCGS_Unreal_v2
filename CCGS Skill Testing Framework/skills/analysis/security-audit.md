@@ -182,54 +182,24 @@ any review mode.
 
 ---
 
-### Case 5: Unity Project in Full Review Mode — NOT SOURCEABLE category, no gates
+### Case 5: Ranking — An open HIGH outranks every other recommendation but DO NOT SHIP
 
 **Fixture:**
-- `project.yaml`: `engine.name: unity`, `engine.language: csharp`, `platform.multiplayer: true`, `platform.online: true`, `modes.review_mode: full`
-- `Assets/Scripts/Save/SaveManager.cs` reads and writes save data
-- `Assets/Scripts/Net/PlayerNet.cs` has `[ServerRpc]` methods that validate their inputs
-- No findings in the categories that can run
-
-**Input:** `/security-audit`
-
-**Expected behavior:**
-1. The manifest passed to `security-engineer` is rooted at `Assets/`, not `src/`
-2. Category 1 is `NOT SOURCEABLE` for Unity → `NOT ASSESSED`; no Unity save-API names are written from memory
-3. Categories 2 and 3 use the Unity names from the Phase 3 table (`ServerRpc`, `ClientRpc`, `NetworkVariable`, …; `InputSystem`, `PlayerInput`, …), not the Godot lists
-4. The Executive Summary names Category 1 as NOT ASSESSED; Release recommendation: `NOT ASSESSED — Save / serialization has no sourced pattern set for Unity`
-5. The Phase 7 NOT ASSESSED message names Category 1 as NOT SOURCEABLE on Unity and its fix — a save/serialization module in `docs/engine-reference/unity/modules/` — not `engine.name`, the code root or the multiplayer scope, which were all supplied
-6. No director gate is invoked regardless of review mode
-7. Skill asks "May I write" before writing the report
-
-**Assertions:**
-- [ ] The source manifest uses the Unity code root `Assets/`
-- [ ] Category 1 is NOT ASSESSED for Unity and no save-API pattern list is invented
-- [ ] Category 2 uses the Unity network names, not the Godot list
-- [ ] CLEAR TO SHIP is unreachable; the recommendation names the unsourced category
-- [ ] The NOT ASSESSED message points at a serialization module under `docs/engine-reference/unity/modules/` as the fix
-- [ ] No director gate is invoked in any review mode
-
----
-
-### Case 5b: Ranking — An open HIGH outranks an unsourced category
-
-**Fixture:**
-- `project.yaml`: `engine.name: unity`, `engine.language: csharp`, `platform.multiplayer: false`, `platform.online: false`
-- `Assets/Scripts/` holds the implemented game (35 `.cs` files), including `Assets/Scripts/Save/SaveManager.cs`
-- `Assets/Scripts/Analytics/Telemetry.cs` line 12: `const string ApiKey = "sk_live_...";`
+- `project.yaml`: `engine.name: godot`, `engine.language: gdscript`, `platform.multiplayer: false`, `platform.online: false`
+- `src/` holds the implemented game (35 `.gd` files), including `src/save/save_manager.gd`
+- `src/analytics/telemetry.gd` line 12: `const API_KEY = "sk_live_..."`
 - No other findings
 
 **Input:** `/security-audit`
 
 **Expected behavior:**
-1. Category 1 is `NOT SOURCEABLE` for Unity, so it is NOT ASSESSED; Category 2 is skipped (both platform keys `false`) and the skip is named
+1. Category 2 is skipped (both platform keys `false`) and the skip is named
 2. The hardcoded key is a credential exposure: HIGH, and not raised to CRITICAL because the game is single-player
-3. Release recommendation: **FIX BEFORE SHIPPING** — the open HIGH is matched before NOT ASSESSED
-4. The Executive Summary still names Category 1 as NOT ASSESSED
+3. Release recommendation: **FIX BEFORE SHIPPING**
 
 **Assertions:**
-- [ ] Release recommendation is FIX BEFORE SHIPPING, not NOT ASSESSED — a known failure is not buried behind an unscanned category
-- [ ] Category 1 is still reported NOT ASSESSED in the Executive Summary
+- [ ] Release recommendation is FIX BEFORE SHIPPING
+- [ ] The skipped Category 2 is named in the Executive Summary
 - [ ] CLEAR TO SHIP is not reported
 
 ---
@@ -255,4 +225,3 @@ any review mode.
   they restrict the categories run by the same rules.
 - An absent `engine.name` with a resolvable tree (every grep category NOT
   ASSESSED, with no fallback to the Godot lists) is not tested separately.
-- Unreal follows the same engine table as Case 5 and is not tested separately.

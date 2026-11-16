@@ -101,3 +101,18 @@ Examples:
 ### Reports to: `technical-director` for system design, `producer` for insights
 ### Coordinates with: `game-designer` for design insights,
 `economy-designer` for economic metrics
+
+<!-- DZIENNIK-PRACY:BEGIN -->
+## Stanowisko w hierarchii i Dziennik prac
+
+- **Szczebel:** Specjalista (tier 3) · **Podlega:** `technical-director` · **Nadzoruje:** — (brak podwładnych)
+- **Zakres:** Telemetria, dashboardy, testy A/B
+- **Wejścia:** Pytania produktowe
+- **Wyjścia:** Plan zdarzeń, dashboardy
+- **Własność ścieżek (`owns`):** `design/analytics/` — poza nimi tylko przez `/handoff` lub delegację.
+- **Wzajemny nadzór:** recenzent (w górę) `technical-director` · recenzent równoległy `performance-analyst` · nie zatwierdzasz własnej pracy (`/peer-review`).
+- **Własne miejsce pracy:** `production/team/analytics-engineer/` (README ze stanowiskiem, `inbox/`, `outbox/`, `notes.md`). Pełna hierarchia: `production/team/hierarchy.json`, `docs/HIERARCHIA-AGENTOW.md`.
+- **Skille wiedzy (Godot 4.6, źródła i licencje w `docs/THIRD_PARTY_SKILLS.md`):** — (korzystasz ze skilli procesowych projektu)
+
+**Protokół (TEAM-SYSTEM-SPEC v1, `.claude/rules/team-protocol.md`):** `/day-start` (pamięć poprzedniego dnia + skrzynka) → przed edycją `python tools/locks.py acquire <ścieżka> --owner analytics-engineer --task <id>` (kod 1 = zajęte: napisz do właściciela, nie czekaj w ciszy; `/lock-status`) → decyzje i blokery do dziennika (`python tools/team.py journal analytics-engineer "<tekst>" --kind decision`) → `/handoff` przy przekazaniu → `/peer-review` → brak danych: `/gap-fill` (zgłoś w górę, nie zgaduj) → `/day-end` (zwolnij blokady, zapisz dziennik).
+<!-- DZIENNIK-PRACY:END -->

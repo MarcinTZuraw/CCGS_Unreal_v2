@@ -9,7 +9,21 @@
     "allow": [
       "Bash(dir *)",
       "Bash(python -m pytest *)",
-      "Bash(py -m pytest *)"
+      "Bash(py -m pytest *)",
+      "Bash(python tools/team.py *)",
+      "Bash(python tools/locks.py *)",
+      "Bash(py tools/team.py *)",
+      "Bash(py tools/locks.py *)",
+      "Bash(python tools/toolchain.py *)",
+      "Bash(py tools/toolchain.py *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(python tests/security/test_guard_paths.py)",
+      "Bash(python tools/test_locks.py)",
+      "Bash(python tools/test_team_flow.py)",
+      "Bash(python tools/test_toolchain.py)"
     ],
     "deny": [
       "Bash(rm -rf *)",
@@ -142,8 +156,43 @@
       "PowerShell(git *clean* -Xdqf*)",
       "PowerShell(git *clean* -Xqdf*)",
       "PowerShell(Get-Content *.env*)",
-      "PowerShell(*>.env*)"
-    ]
+      "PowerShell(*>.env*)",
+      "Bash(Remove-Item*)",
+      "Bash(del *)",
+      "Bash(erase *)",
+      "Bash(rd *)",
+      "Bash(rmdir *)",
+      "Bash(rimraf*)",
+      "Bash(Clear-RecycleBin*)",
+      "Bash(robocopy * /MIR*)",
+      "Bash(robocopy * /PURGE*)",
+      "Bash(git clean*)",
+      "Bash(git checkout -- .*)",
+      "Bash(git restore .*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch -df*)",
+      "Bash(find * -delete*)",
+      "Bash(*shell:RecycleBin*)",
+      "Bash(*$Recycle.Bin*)",
+      "PowerShell(Remove-Item*)",
+      "PowerShell(del *)",
+      "PowerShell(erase *)",
+      "PowerShell(rd *)",
+      "PowerShell(rmdir *)",
+      "PowerShell(rimraf*)",
+      "PowerShell(Clear-RecycleBin*)",
+      "PowerShell(robocopy * /MIR*)",
+      "PowerShell(robocopy * /PURGE*)",
+      "PowerShell(git clean*)",
+      "PowerShell(git checkout -- .*)",
+      "PowerShell(git restore .*)",
+      "PowerShell(git branch -D*)",
+      "PowerShell(git branch -df*)",
+      "PowerShell(find * -delete*)",
+      "PowerShell(*shell:RecycleBin*)",
+      "PowerShell(*$Recycle.Bin*)"
+    ],
+    "blockReadsOutsideWorkingDirectories": true
   },
   "hooks": {
     "SessionStart": [
@@ -159,11 +208,27 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/detect-gaps.sh\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/team-start.sh\"",
+            "timeout": 10
           }
         ]
       }
     ],
     "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Read|Write|Edit|MultiEdit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/guard-paths.sh\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
       {
         "matcher": "Bash|PowerShell",
         "hooks": [
@@ -175,6 +240,26 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-push.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/lock-guard.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/lock-guard.sh\" guard-bash",
             "timeout": 10
           }
         ]
@@ -269,5 +354,6 @@
         ]
       }
     ]
-  }
+  },
+  "skillListingBudgetFraction": 0.03
 }

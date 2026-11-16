@@ -68,7 +68,7 @@ No gate IDs assigned.
 - [ ] Stays within declared domain (C# in Godot 4 — patterns, exports, signals, async)
 - [ ] Redirects GDScript requests to godot-gdscript-specialist
 - [ ] Redirects GDExtension requests to godot-gdextension-specialist
-- [ ] Returns C# code following Godot 4 conventions (not Unity MonoBehaviour patterns)
+- [ ] Returns C# code following Godot 4 conventions (not MonoBehaviour-style patterns)
 - [ ] Flags multi-threaded Godot node access as unsafe and provides the correct pattern
 - [ ] Uses typed signal delegates — not deprecated string-based Connect() calls
 - [ ] Checks engine version reference for API changes before producing code

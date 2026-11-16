@@ -68,46 +68,12 @@ export_presets.cfg
 # Uncomment if using Godot:
 # *.import
 
-# === Engine: Unity ===
-[Ll]ibrary/
-[Tt]emp/
+# === Godot C# (.NET) ===
+.mono/
 [Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
 *.csproj
-*.unityproj
 *.sln
-*.suo
-*.tmp
 *.user
-*.userprefs
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-crashlytics-buildid.txt
-sysinfo.txt
-# Uncomment if using Unity:
-# [Aa]ssets/[Aa]sset[Ss]tore[Tt]ools/
-
-# === Engine: Unreal ===
-Binaries/
-DerivedDataCache/
-Intermediate/
-Saved/
-*.VC.opendb
-*.opensdf
-*.sdf
-*.cachefile
-*.VC.db
-# Uncomment if using Unreal:
-# *.uasset
-# *.umap
 
 # === Compiled Shaders ===
 *.spv
@@ -167,7 +133,42 @@ $RECYCLE.BIN/
 *.lnk
 
 # === Test Output ===
-# gdUnit4 writes reports/ and Unity's -testResults writes test-results/, both at
+# gdUnit4 writes reports/ (and test-results/ for saved runs) at
 # the project root. Anchored so a reports/ folder elsewhere stays tracked.
 /reports/
 /test-results/
+
+# team system runtime state
+production/locks/*.lock
+production/locks/*.tmp
+production/locks/*.dead-*
+production/locks/*.takeover
+production/locks/*.lck
+production/locks/.guard-heartbeat
+production/memory/previous-day.md
+production/memory/briefing/
+production/locks/changes/
+production/impacts/IM-*.json
+production/impacts/_BOARD.md
+production/impacts/.write.lck
+production/impacts/*.tmp
+production/agreements/AG-*.json
+production/agreements/*.tmp
+
+# UnrealClaude local build output and bridge dependencies
+Plugins/UnrealClaude/Binaries/
+Plugins/UnrealClaude/Intermediate/
+Plugins/UnrealClaude/Resources/mcp-bridge/node_modules/
+
+# Blender MCP local environments
+third_party/blender_mcp/**/.venv/
+third_party/blender_mcp/**/*.egg-info/
+production/blender/ccgs-blender-52.json
+
+# === Safe-delete / Python ===
+_DO_USUNIECIA/
+__pycache__/
+*.pyc
+*.bak-team-init
+production/*.tmp
+production/*.lck

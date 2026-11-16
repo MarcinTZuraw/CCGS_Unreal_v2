@@ -59,14 +59,6 @@ For Godot projects: GdUnit4 outputs XML results compatible with JUnit format,
 under `reports/` (its default report folder, `res://reports/`). Check `reports/`,
 and any `test-results/` you saved runs into, for `.xml` files.
 
-For Unity projects: game-ci test runner outputs NUnit XML to `test-results/`
-by default.
-
-For Unreal projects: automation logs go to `Saved/Logs/`. Grep for
-`Result={Success}` and `Result={Fail}` — each test prints
-`Test Completed. Result={<status>}`
-(`docs/engine-reference/unreal/current-best-practices.md`, "Command Line").
-
 ### Option B — Local log files
 
 If a path argument is provided, read that file directly.
@@ -94,18 +86,9 @@ For each CI log or result file found, parse:
 - Grep for `<failure` or `<error` to identify failures
 - Parse `classname` and `name` attributes for full test identifiers
 
-**NUnit XML format** (Unity — the file whose `<test-run>` element `/smoke-check`
-reads):
-- Each test is a `<test-case` element; its `fullname` attribute is the identifier
-- Its `result` attribute is `Passed`, `Failed`, `Inconclusive` or `Skipped`
-  (`docs/engine-reference/unity/current-best-practices.md`, "Command Line");
-  only `Passed` and `Failed` enter the history
-
 **Plain text logs**:
 - Grep for pass/fail patterns:
   - Godot: `PASSED` / `FAILED` adjacent to test names
-  - Unreal: `Result={Success}` / `Result={Fail}`
-  - Unity: `Test passed` / `Test failed`
 
 Build a table: `test_id → [run1_result, run2_result, run3_result, ...]`
 
@@ -136,7 +119,7 @@ For each flaky test, classify the likely cause:
 | **Timing / async** | Fails after awaiting signals or timers; pass rate correlates with system load | Add explicit await/synchronisation; avoid time-based delays |
 | **Order dependency** | Fails when run after specific other tests; passes in isolation | Add proper setup/teardown; ensure test isolation |
 | **Random seed** | Fails intermittently with no pattern; involves RNG | Pass explicit seed; don't use `randf()` in tests |
-| **Resource leak** | Fails more often later in a test run | Fix cleanup in teardown; check orphan nodes (Godot) or object disposal (Unity) |
+| **Resource leak** | Fails more often later in a test run | Fix cleanup in teardown; check orphan nodes |
 | **External state** | Fails when a file, scene, or global exists from a prior test | Isolate test from file system; use in-memory mocks |
 | **Floating point** | Fails on comparisons like `== 0.5` | Use epsilon comparison (`is_equal_approx`, `Assert.AreApproximately`) |
 | **Scene/prefab load race** | Fails when scenes are not yet ready | Await one frame after instantiation; use `await get_tree().process_frame` |
@@ -165,10 +148,6 @@ Skip mechanisms, by engine — name only the one for the project's engine:
   not in the `addons/gdUnit4/` source, and `docs/engine-reference/godot/` does not
   cover them. Log it in the quarantine section and ask the user how their C#
   tests are skipped; do not invent an attribute.
-- **Unity (NUnit)**: `[Ignore("flaky: [cause]")]` — NUnit 3 requires the reason
-- **Unreal**: **NOT SOURCEABLE** — `docs/engine-reference/unreal/` documents no way
-  to skip an automation test. Log it in the quarantine section and ask the user
-  how their CI excludes a test; do not invent a flag.
 
 **Investigate and fix soon (Moderate):**
 > "This test is intermittently unreliable. Root cause appears to be [cause].

@@ -6,10 +6,10 @@ This is a complete Claude Code agent architecture for game development. It
 organizes 49 specialized AI agents into a studio hierarchy that mirrors
 real game development teams, with defined responsibilities, delegation
 rules, and coordination protocols. It includes engine-specialist agents
-for Godot, Unity, and Unreal — each with dedicated sub-specialists for
+for Godot (Godot-only edition) — with dedicated sub-specialists for
 major engine subsystems. All design agents and templates are grounded in
 established game design theory (MDA Framework, Self-Determination Theory,
-Flow State, Bartle Player Types). Use whichever engine set matches your project.
+Flow State, Bartle Player Types). The Godot agent set is enabled.
 
 ## The Default Path: Rigor Minimal
 
@@ -77,21 +77,16 @@ Ask yourself: "What department would handle this in a real studio?"
 | Test a mechanic idea quickly | `prototyper` |
 | Review code for security issues | `security-engineer` |
 | Check accessibility compliance | `accessibility-specialist` |
-| Get Unreal Engine advice | `unreal-specialist` |
-| Get Unity advice | `unity-specialist` |
 | Get Godot advice | `godot-specialist` |
-| Design GAS abilities/effects | `ue-gas-specialist` |
-| Define BP/C++ boundaries | `ue-blueprint-specialist` |
-| Implement UE replication | `ue-replication-specialist` |
-| Build UMG/CommonUI widgets | `ue-umg-specialist` |
-| Design DOTS/ECS architecture | `unity-dots-specialist` |
-| Write Unity shaders/VFX | `unity-shader-specialist` |
-| Manage Addressable assets | `unity-addressables-specialist` |
-| Build UI Toolkit/UGUI screens | `unity-ui-specialist` |
 | Write idiomatic GDScript | `godot-gdscript-specialist` |
 | Write Godot C# code | `godot-csharp-specialist` |
 | Create Godot shaders | `godot-shader-specialist` |
 | Build GDExtension modules | `godot-gdextension-specialist` |
+| Build Godot UI / Themes / gamepad focus | `godot-ui-specialist` |
+| Godot multiplayer / RPC / replication | `godot-multiplayer-specialist` |
+| Profile and optimize a Godot project | `godot-performance-specialist` |
+| Import assets (glTF, textures, audio) | `godot-asset-pipeline-specialist` |
+| Godot export presets / CI / headless builds | `godot-build-export-engineer` |
 | Plan live events and seasons | `live-ops-designer` |
 | Write patch notes for players | `community-manager` |
 | Brainstorm a new game idea | Use `/brainstorm` skill |
@@ -239,8 +234,8 @@ If you already know what you need, jump directly to the relevant path:
 1. **Run `/start`** (or `/brainstorm open`) — guided creative exploration:
    what excites you, what you've played, your constraints
    - Generates 3 concepts, helps you pick one, defines core loop and pillars
-   - Produces a game concept document and recommends an engine
-2. **Set up the engine** — Run `/setup-engine` (uses the brainstorm recommendation)
+   - Produces a game concept document
+2. **Set up the engine** — Run `/setup-engine` (Godot)
    - Configures CLAUDE.md, detects knowledge gaps, populates reference docs
    - Writes engine, naming conventions, and performance budgets to `project.yaml`
      (the source of truth), mirrored to `.claude/docs/technical-preferences.md`
@@ -300,7 +295,7 @@ project.yaml                       -- Machine-readable project config (engine, m
 .claude/
   settings.json                    -- Claude Code hooks and project settings
   agents/                          -- 49 agent definitions (YAML frontmatter)
-  skills/                          -- 74 slash command definitions (YAML frontmatter)
+  skills/                          -- 141 skill definitions (84 slash commands + 57 `gd-*` knowledge skills) (YAML frontmatter)
   hooks/                           -- 12 event hooks (.sh, wired by settings.json) + yaml-helper.sh
   rules/                           -- 13 path-specific rule files
   docs/

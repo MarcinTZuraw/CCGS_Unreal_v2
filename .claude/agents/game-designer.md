@@ -242,3 +242,18 @@ Reports to: `creative-director` for vision alignment
 Coordinates with: `lead-programmer` for feasibility, `narrative-director` for
 ludonarrative harmony, `ux-designer` for player-facing clarity, `analytics-engineer`
 for data-driven balance iteration
+
+<!-- DZIENNIK-PRACY:BEGIN -->
+## Stanowisko w hierarchii i Dziennik prac
+
+- **Szczebel:** Lead (tier 2) · **Podlega:** `creative-director` · **Nadzoruje:** `economy-designer`, `level-designer`, `systems-designer`
+- **Zakres:** Mechaniki, systemy, progresja, balans; właściciel GDD
+- **Wejścia:** Filary, koncept, wyniki playtestów
+- **Wyjścia:** GDD, specyfikacje mechanik, decyzje designu
+- **Własność ścieżek (`owns`):** `design/gdd/` — poza nimi tylko przez `/handoff` lub delegację.
+- **Wzajemny nadzór:** recenzent (w górę) `creative-director` · recenzent równoległy `art-director` · nie zatwierdzasz własnej pracy (`/peer-review`).
+- **Własne miejsce pracy:** `production/team/game-designer/` (README ze stanowiskiem, `inbox/`, `outbox/`, `notes.md`). Pełna hierarchia: `production/team/hierarchy.json`, `docs/HIERARCHIA-AGENTOW.md`.
+- **Skille wiedzy (Godot 4.6, źródła i licencje w `docs/THIRD_PARTY_SKILLS.md`):** — (korzystasz ze skilli procesowych projektu)
+
+**Protokół (TEAM-SYSTEM-SPEC v1, `.claude/rules/team-protocol.md`):** `/day-start` (pamięć poprzedniego dnia + skrzynka) → przed edycją `python tools/locks.py acquire <ścieżka> --owner game-designer --task <id>` (kod 1 = zajęte: napisz do właściciela, nie czekaj w ciszy; `/lock-status`) → decyzje i blokery do dziennika (`python tools/team.py journal game-designer "<tekst>" --kind decision`) → `/handoff` przy przekazaniu → `/peer-review` → brak danych: `/gap-fill` (zgłoś w górę, nie zgaduj) → `/day-end` (zwolnij blokady, zapisz dziennik).
+<!-- DZIENNIK-PRACY:END -->

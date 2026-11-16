@@ -157,6 +157,10 @@ They have a PR-SPRINT or PR-MILESTONE gate at specific mode thresholds.
 
 ---
 
+### `reference`
+
+Skille wiedzy `gd-*` (zewnętrzne, tylko odczyt). Wymagane: frontmatter z `owners`/`source`/`license`, `user-invocable: false`, brak narzędzi zapisu, blok źródła i licencji, brak odwołań poza repo.
+
 ### `utility`
 
 **Skills**: start, help, brainstorm, onboard, adopt, hotfix, prototype, localize,
@@ -219,10 +223,9 @@ writer, world-builder
 ### `engine`
 
 **Agents**: godot-specialist, godot-gdscript-specialist, godot-csharp-specialist,
-godot-shader-specialist, godot-gdextension-specialist, unity-specialist, unity-ui-specialist,
-unity-shader-specialist, unity-dots-specialist, unity-addressables-specialist,
-unreal-specialist, ue-blueprint-specialist, ue-gas-specialist, ue-umg-specialist,
-ue-replication-specialist
+godot-shader-specialist, godot-gdextension-specialist,
+godot-ui-specialist, godot-multiplayer-specialist, godot-performance-specialist,
+godot-asset-pipeline-specialist, godot-build-export-engineer
 
 | Metric | PASS criteria |
 |---|---|

@@ -35,14 +35,6 @@ Before collecting anything:
      Godot's error above. Do not use `--check-only`: it fails valid code that
      names an autoload. `--import` and `--quit-after` on their own exit 0 on a
      parse error — they are not parse checks.
-   - **Unity:** `commands.smoke` (`-batchmode -quit -projectPath . -logFile -`)
-     — exit 1 with `error CS…` lines when a script does not compile.
-   - **Unreal:** build the editor target —
-     `"<UE root>/Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.exe" <Project>Editor Win64 Development -Project="<absolute path>/<Project>.uproject"`
-     on Windows; on Linux `"<UE root>/Engine/Build/BatchFiles/Linux/Build.sh" <Project>Editor Linux Development -Project=…`,
-     on macOS `…/Mac/Build.sh <Project>Editor Mac Development -Project=…` (from Epic's
-     documentation — `docs/engine-reference/unreal/current-best-practices.md`, "Command Line").
-     A compile error fails the build (`Result: Failed`, non-zero exit).
    Report what you ran, its exit code, and any error lines.
 3. If the engine binary is unavailable, write **`parse NOT VERIFIED — engine
    binary not available`**. Do not infer that the code is fine because it reads
@@ -54,13 +46,7 @@ Before collecting anything:
    retain a screenshot under `production/qa/evidence/[story-slug]/`. Then
    `Read` the image and compare it to the acceptance criteria: clipped text,
    an overflowing panel, a missing element are defects, and this is the only
-   step that finds them. Procedure per engine, including how to capture
-   unattended in Godot, Unity and Unreal: `.claude/docs/run-and-observe.md`.
-   **On Unity** the capture needs the `ScreenshotOnArg.cs` script that file gives
-   verbatim. If the project has none (Glob `Assets/**/ScreenshotOnArg.cs`), ask
-   "May I write `Assets/Scripts/ScreenshotOnArg.cs`?" and write it exactly as
-   given there before launching; if the user declines, nothing can capture —
-   report `Run result: NOT VERIFIED — ScreenshotOnArg.cs not written`.
+   step that finds them. How to capture unattended in Godot: `.claude/docs/run-and-observe.md`.
    Report exactly one line — `Run result: OBSERVED — <what was on screen>`
    with the retained path, `Run result: NOT VERIFIED — <reason>`, or
    `Run result: N/A — <reason>` for a story with genuinely nothing observable.

@@ -87,9 +87,9 @@ alone.
 | Setting | What it does | When to change it |
 | ---- | ---- | ---- |
 | `promptCacheTtl` | How long the main conversation's prompt cache lives. | Raise it if you work in long sessions with gaps; the cache surviving a break avoids re-sending context. |
-| `subagentPromptCacheTtl` | The same, for subagents and other off-conversation requests. | Worth raising on a 49-agent project like this one, where `team-*` skills spawn repeatedly. |
+| `subagentPromptCacheTtl` | The same, for subagents and other off-conversation requests. | Worth raising on a 44-agent project like this one, where `team-*` skills spawn repeatedly. |
 | `autoCompactWindow` | How full the context gets before Claude Code compacts it. | Lower it if compaction keeps surprising you mid-task; raise it if you would rather compact less often and keep more history. |
-| `skillListingBudgetFraction` | How much context the skill listing may occupy. | CCGS ships 74 skills, so the listing is not small. Lower it if you want more room for work; `skillListingMaxDescChars` trims each description instead. |
+| `skillListingBudgetFraction` | How much context the skill listing may occupy. | CCGS ships 141 skills (~18.9k characters of descriptions (measured: description + when_to_use, avg 134, max 238)); the default 1% budget would drop descriptions (anthropics/claude-code#60560, #64606). `.claude/settings.json` therefore sets `0.03` (longest description: 240 characters, below the 1536 default cap). Run `/doctor` to see the real listing size; lower the fraction if you want more room for work. |
 
 `sandbox.enabled` isolates shell commands from your filesystem and network. It
 is worth turning on, but it runs on **macOS, Linux and WSL2 only** — it is not
@@ -133,3 +133,7 @@ Claude Code works with any editor, but the template is optimized for:
 - **VS Code** with the Claude Code extension
 - **Cursor** (Claude Code compatible)
 - Terminal-based Claude Code CLI
+
+### Windows: hooks and Git Bash
+
+The CCGS hooks are bash scripts (`bash "$CLAUDE_PROJECT_DIR/.claude/hooks/..."`) and the team/guard tools need Python 3.8+ (`python3`, `python` or `py`). Install Git for Windows (or set `CLAUDE_CODE_GIT_BASH_PATH`). Without Git Bash a failed PreToolUse hook can block tool calls (https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails). The security hook `guard-paths` sets `"onFailure": "block"` (Claude Code >= 2.1.295) so a crash or missing script never lets a destructive command through; `lock-guard` stays fail-open (advisory). `agent_type` is present in PreToolUse input only inside subagents; in the main session set `CCGS_AGENT=<agent>` for lock ownership (https://code.claude.com/docs/en/hooks#common-input-fields).

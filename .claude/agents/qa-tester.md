@@ -67,12 +67,10 @@ Before writing any code:
 
 For Logic and Integration stories, you write the test file (or scaffold it for the developer to complete).
 
-**Test naming** follows the engine's language (`.claude/rules/test-standards.md`):
-Godot `[system]_[feature]_test.gd` with `test_[scenario]_[expected]`; Unity
-`[System]Tests` with `[Scenario]_[Expected]`; Unreal one class per test,
-`F[System][Scenario]Test`, named `<Root>.[System].[Scenario]` (the root is below).
+**Test naming** (`.claude/rules/test-standards.md`):
+Godot `[system]_[feature]_test.gd` with `test_[scenario]_[expected]`.
 
-**Pattern per engine:**
+**Pattern:**
 
 #### Godot (GDScript / GdUnit4)
 
@@ -88,72 +86,6 @@ func test_[scenario]_[expected]() -> void:
 
     # Assert
     assert_that(result).is_equal([expected])
-```
-
-#### Unity (C# / NUnit)
-
-The file goes under `Assets/Tests/EditMode/` (or `PlayMode/`), in the test
-assembly `/test-setup` creates — Unity compiles nothing outside `Assets/`.
-
-```csharp
-using NUnit.Framework;
-
-[TestFixture]
-public class [System]Tests
-{
-    [Test]
-    public void [Scenario]_[Expected]()
-    {
-        // Arrange
-        var subject = new [ClassName]();
-
-        // Act
-        var result = subject.[Method]([args]);
-
-        // Assert
-        Assert.AreEqual([expected], result, delta: 0.001f);
-    }
-}
-```
-
-#### Unreal (C++)
-
-The file goes inside the game module — `Source/<Module>/Private/Tests/` — or UBT
-never compiles it (see the test-root table in `.claude/docs/directory-structure.md`).
-The flags need an application context **and** a filter; there is no `GameFilter`.
-Name tests `<Root>.[System].[Scenario]`, where `<Root>.` is the filter in
-`commands.test`'s `Automation RunTests` — `<Project>.`, or the distinct root
-`/setup-engine` chose when the project name is also an engine area — so the
-project's test command finds them.
-
-One class per test: `IMPLEMENT_SIMPLE_AUTOMATION_TEST` defines it, so a second
-test that reuses `F[System][Scenario]Test` fails to link.
-
-```cpp
-#include "Misc/AutomationTest.h"
-#include "[Header].h"   // the class's header: FDamageCalculator lives in DamageCalculator.h
-
-#if WITH_DEV_AUTOMATION_TESTS
-
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(
-    F[System][Scenario]Test,
-    "<Root>.[System].[Scenario]",
-    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter
-)
-
-bool F[System][Scenario]Test::RunTest(const FString& Parameters)
-{
-    // Arrange + Act
-    [ClassName] Subject;
-    float Result = Subject.[Method]([args]);
-
-    // Assert -- a float Expected: TestEqual(float, 75) is ambiguous (C2666)
-    const float Expected = [expected];
-    TestEqual(TEXT("[description]"), Result, Expected);
-    return true;
-}
-
-#endif // WITH_DEV_AUTOMATION_TESTS
 ```
 
 **What to test for every Logic story formula:**
@@ -266,3 +198,18 @@ Reproduction Steps, Expected and Actual Result) as it lists them.
 - Approve releases (defer to qa-lead)
 
 ### Reports to: `qa-lead`
+
+<!-- DZIENNIK-PRACY:BEGIN -->
+## Stanowisko w hierarchii i Dziennik prac
+
+- **Szczebel:** Specjalista (tier 3) · **Podlega:** `qa-lead` · **Nadzoruje:** — (brak podwładnych)
+- **Zakres:** Wykonywanie testów, przypadki testowe, raporty błędów
+- **Wejścia:** Historyjki, plan QA, buildy
+- **Wyjścia:** Przypadki testowe, raporty błędów, dowody testów
+- **Własność ścieżek (`owns`):** `tests/`, `production/qa/evidence/` — poza nimi tylko przez `/handoff` lub delegację.
+- **Wzajemny nadzór:** recenzent (w górę) `qa-lead` · recenzent równoległy `gameplay-programmer` · nie zatwierdzasz własnej pracy (`/peer-review`).
+- **Własne miejsce pracy:** `production/team/qa-tester/` (README ze stanowiskiem, `inbox/`, `outbox/`, `notes.md`). Pełna hierarchia: `production/team/hierarchy.json`, `docs/HIERARCHIA-AGENTOW.md`.
+- **Skille wiedzy (Godot 4.6, źródła i licencje w `docs/THIRD_PARTY_SKILLS.md`):** `gd-debugging`, `gd-gdscript-headless-testing`, `gd-testing`
+
+**Protokół (TEAM-SYSTEM-SPEC v1, `.claude/rules/team-protocol.md`):** `/day-start` (pamięć poprzedniego dnia + skrzynka) → przed edycją `python tools/locks.py acquire <ścieżka> --owner qa-tester --task <id>` (kod 1 = zajęte: napisz do właściciela, nie czekaj w ciszy; `/lock-status`) → decyzje i blokery do dziennika (`python tools/team.py journal qa-tester "<tekst>" --kind decision`) → `/handoff` przy przekazaniu → `/peer-review` → brak danych: `/gap-fill` (zgłoś w górę, nie zgaduj) → `/day-end` (zwolnij blokady, zapisz dziennik).
+<!-- DZIENNIK-PRACY:END -->

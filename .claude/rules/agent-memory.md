@@ -19,6 +19,11 @@ are named in `CLAUDE.md`:
 exists because the memory is the agent's own working notes about how to do its
 job, not a project artifact.
 
+The next-day report is a different store. `/day-start` reads
+`production/memory/briefing/<agent>.md` (personal, team, project), written by
+`python tools/team.py briefing <agent>`. Do not treat this folder as that report,
+and do not paste a temporary absence into either one.
+
 None of the three extends anywhere else. The Collaboration Protocol still governs
 every other write under the code root (`src/`, `Assets/` or `Source/`),
 `design/`, `docs/`, `production/` and `assets/`: ask first, naming the path.

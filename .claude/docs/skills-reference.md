@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-74 slash commands organized by phase. Type `/` in Claude Code to access any of them.
+84 slash commands organized by phase (+ 57 knowledge skills `gd-*`, not invocable). Type `/` in Claude Code to access any of them.
 
 ## Onboarding & Navigation
 
@@ -157,3 +157,27 @@ remove all of them, including `/debug`, `/security-review` and `/simplify`,
 which are worth keeping. If you want a bundled skill hidden, use
 `skillOverrides` in your own `.claude/settings.local.json` rather than disabling
 the whole set.
+
+## Dziennik prac (zespół, blokady, handoff)
+
+| Command | Purpose |
+|---------|---------|
+| `/day-start` | Wczytaj pamięć poprzedniego dnia, skrzynkę i blokady agenta |
+| `/day-end` | Podsumowanie dnia, NEXT, zwolnienie blokad |
+| `/handoff` | Przekaż pełne zadanie innemu agentowi (kopia do przełożonego) |
+| `/peer-review` | Wzajemny przegląd w hierarchii, werdykt recenzenta |
+| `/gap-fill` | Zgłoś/uzupełnij brakujące dane na każdym szczeblu |
+| `/lock-status` | Blokady plików: kto, do kiedy, wygasłe; `gc` sprząta wygasłe |
+| `/team-status` | Pulpit zespołu: dziennik, blokady, handoffy, review, luki, skrzynki |
+
+## Bezpieczeństwo
+
+| Komenda | Opis |
+|---|---|
+| `/safe-delete` | „Usuwa” przez PRZENIESIENIE do `_DO_USUNIECIA/` (z manifestem); zastępuje zablokowane `rm`/`del`/`Remove-Item` |
+| `/toolchain-setup` | Producent podpina programy do tworzenia zasobów per kategoria i potwierdza logowanie (`production/toolchain.json`, SPEC v1.2 §17) |
+| `/toolchain-check` | Raport tylko do odczytu: niepodpięte kategorie, brak logowania, zablokowani agenci |
+
+## Skille wiedzy Godot (`gd-*`)
+
+57 skilli tylko do odczytu (MIT / Apache-2.0), przypisanych do agentów w `owners` — lista, źródła i licencje: `docs/THIRD_PARTY_SKILLS.md`.
