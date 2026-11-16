@@ -249,7 +249,7 @@ Load these `user-invocable: false` skills when relevant (Read the SKILL.md):
 | `ue-bp-cpp-boundary` | Where BP ends and C++ begins |
 | `ue-enhanced-input` | IA_ / IMC_ / Enhanced Input |
 | `ue-behavior-trees` | BT, EQS, StateTree |
-| `ue-niagara` | Niagara VFX |
+| `ue-niagara-vfx` | Niagara VFX |
 | `ue-build-package` | Cook / pak / BuildCookRun |
 | `disc-performance-optimization` | Profiling & cost |
 | `disc-game-ai` | Cross-engine AI patterns |

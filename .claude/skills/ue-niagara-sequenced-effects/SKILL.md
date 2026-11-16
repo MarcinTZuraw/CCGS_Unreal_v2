@@ -30,7 +30,7 @@ Two documented mechanisms produce sequenced effects. Inside a system, event hand
 
 ## When not to use
 
-Basic spawning (`ue-niagara`); custom module code (`ue-niagara-custom-modules`); Sequencer camera and animation work (`ue-sequencer-anim-tools`).
+Basic spawning (`ue-niagara-vfx`); custom module code (`ue-niagara-custom-modules`); Sequencer camera and animation work (`ue-sequencer-anim-tools`).
 
 ## Workflow
 
@@ -72,7 +72,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 
 ## Related skills
 
-- `ue-niagara`
+- `ue-niagara-vfx`
 - `ue-niagara-flamethrower`
 - `ue-niagara-mesh-disintegration`
 - `ue-sequencer-anim-tools`
@@ -84,7 +84,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when Niagara effects are timed to Sequencer or chained in stages by events. Do NOT use it for: Basic spawning (`ue-niagara`); custom module code (`ue-niagara-custom-modules`); Sequencer camera and animation work (`ue-sequencer-anim-tools`).
+You MUST use this skill when Niagara effects are timed to Sequencer or chained in stages by events. Do NOT use it for: Basic spawning (`ue-niagara-vfx`); custom module code (`ue-niagara-custom-modules`); Sequencer camera and animation work (`ue-sequencer-anim-tools`).
 
 ### 2. Mandatory steps (in order)
 

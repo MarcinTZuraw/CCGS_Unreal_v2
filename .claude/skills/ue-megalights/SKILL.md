@@ -81,7 +81,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 ## Related skills
 
 - `ue-lumen-gi`
-- `ue-niagara`
+- `ue-niagara-vfx`
 - `ue-insights-profile`
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->

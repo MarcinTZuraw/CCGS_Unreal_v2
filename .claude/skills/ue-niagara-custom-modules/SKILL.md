@@ -30,7 +30,7 @@ Custom modules are Niagara Scripts authored in the Niagara Script Editor. Script
 
 ## When not to use
 
-Using shipped modules in a system (`ue-niagara`); performance audit (`ue-niagara` budget audit section); C++ data interfaces (`ue-plugin-dev` plus engine source).
+Using shipped modules in a system (`ue-niagara-vfx`); performance audit (`ue-niagara-vfx` budget audit section); C++ data interfaces (`ue-plugin-dev` plus engine source).
 
 ## Workflow
 
@@ -69,8 +69,8 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 
 ## Related skills
 
-- `ue-niagara`
-- `ue-niagara`
+- `ue-niagara-vfx`
+- `ue-niagara-vfx`
 - `ue-niagara-sequenced-effects`
 - `ue-source-control`
 
@@ -81,7 +81,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when a team creates or changes a shared custom Niagara module or emitter. Do NOT use it for: Using shipped modules in a system (`ue-niagara`); performance audit (`ue-niagara` budget audit section); C++ data interfaces (`ue-plugin-dev` plus ...
+You MUST use this skill when a team creates or changes a shared custom Niagara module or emitter. Do NOT use it for: Using shipped modules in a system (`ue-niagara-vfx`); performance audit (`ue-niagara-vfx` budget audit section); C++ data interfaces (`ue-plugin-dev` ...
 
 ### 2. Mandatory steps (in order)
 

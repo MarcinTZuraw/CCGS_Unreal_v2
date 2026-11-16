@@ -70,6 +70,6 @@ session's model.
 | `ue-gas-specialist` | Gameplay Ability System | Abilities, gameplay effects, attribute sets, tags, prediction; BT/EQS/StateTree | `ue-behavior-trees`, `disc-game-ai` |
 | `ue-blueprint-specialist` | Blueprint Architecture | BP/C++ boundary, graph standards, naming, BP optimization | `ue5-blueprint-specialist`, `ue-bp-cpp-boundary`, `ue-enhanced-input` |
 | `ue-replication-specialist` | Networking/Replication | Property replication, RPCs, prediction, relevancy, bandwidth | (network-programmer + `ue5-cpp-programmer`) |
-| `ue-umg-specialist` | UMG/CommonUI | Widget hierarchy, data binding, CommonUI input, UI performance | `disc-game-ui-ux`, `ue-niagara` (VFX hooks) |
+| `ue-umg-specialist` | UMG/CommonUI | Widget hierarchy, data binding, CommonUI input, UI performance | `disc-game-ui-ux`, `ue-niagara-vfx` (VFX hooks) |
 
 Godot specialists are disabled under `_wylaczone_agenci/agents_godot/`. Full imported skill map: `docs/UE_SKILLS_IMPORTED.md`.

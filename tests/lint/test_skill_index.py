@@ -34,13 +34,13 @@ FIXTURE = [
     ("Character dissolves into particles", None, {"ue-niagara-mesh-disintegration"}),
     ("Sculpt terrain with edit layers and paint foliage", None, {"ue-landscape-and-foliage"}),
     ("MetaHuman crowd with Mass", "5.8", {"ue-metahuman-crowds"}),
-    ("Niagara VFX budget audit with stat niagara", None, {"ue-niagara"}),
+    ("Niagara VFX budget audit with stat niagara", None, {"ue-niagara-vfx"}),
     ("Speed up cook iteration with Zen server incremental cooking", None, {"ue-build-package"}),
     ("Package a shipping build with RunUAT BuildCookRun", None, {"ue-build-package"}),
 ]
 
 # merged skills: old name -> skill that now holds it (catalog `aliases`, SKILL.md frontmatter `aliases`)
-ALIASES = {"ue-niagara-vfx": "ue-niagara", "ue-packaging": "ue-build-package", "ue-cook-iteration": "ue-build-package",
+ALIASES = {"ue-niagara": "ue-niagara-vfx", "ue-packaging": "ue-build-package", "ue-cook-iteration": "ue-build-package",
            "ue-blueprints": "ue5-blueprint-specialist", "ue-cpp-gameplay": "ue5-cpp-programmer"}
 
 

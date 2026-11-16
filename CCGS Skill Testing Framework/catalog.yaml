@@ -2387,16 +2387,16 @@ skills:
     priority: low
     category: reference
 
-  - name: ue-niagara
-    spec: CCGS Skill Testing Framework/skills/authoring/ue-niagara.md
+  - name: ue-niagara-vfx
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-niagara-vfx.md
     owner: technical-artist
     consumers: [performance-analyst, ue-umg-specialist]
     plugin: "Niagara"
     role: ["tech-art/perf", "ui/ux"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp, blueprint, vfx]
-    keywords: ["niagara", "systems", "emitters", "user", "parameters", "spawning", "pooling", "blueprints", "bounds", "budget", "audit", "effect", "types", "scalability", "ue-niagara-vfx"]
-    aliases: [ue-niagara-vfx]
+    keywords: ["niagara", "vfx", "systems", "emitters", "user", "parameters", "spawning", "pooling", "blueprints", "bounds", "budget", "audit", "effect", "types", "ue-niagara"]
+    aliases: [ue-niagara]
     last_static: ""
     last_static_result: ""
     last_spec: ""

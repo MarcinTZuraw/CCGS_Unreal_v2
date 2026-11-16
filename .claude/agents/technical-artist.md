@@ -134,7 +134,7 @@ code standards
 <!-- team-system:start -->
 ## Team workspace and skills
 Your workspace: `production/team/technical-artist/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner technical-artist --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
-Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-niagara`, `/ue-asset-pipeline`
+Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-niagara-vfx`, `/ue-asset-pipeline`
 <!-- team-system:end -->
 
 <!-- toolchain:start -->
@@ -176,7 +176,7 @@ Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyśl
 
 ## Knowledge skills (Unreal)
 
-Prefer `ue-niagara`, `disc-shader-programming`, `disc-create-game-assets`, `disc-performance-optimization`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
+Prefer `ue-niagara-vfx`, `disc-shader-programming`, `disc-create-game-assets`, `disc-performance-optimization`. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
 
 <!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
 ## Skill routing
@@ -189,7 +189,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `asset-audit`, `disc-shader-programming`, `ue-asset-pipeline`, `ue-auto-landscape-materials`, `ue-chaos-cloth`, `ue-chaos-hair`, `ue-clouds-and-fog-authoring`, `ue-composure`, `ue-control-rig-physics`, `ue-cpp-materials-rendering`, `ue-dataflow`, `ue-ik-retargeting`, `ue-import-interchange`, `ue-landscape-rvt-and-grass`, `ue-live-link-hub`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-animator`, `ue-metahuman-runtime`, `ue-movie-render-graph`, `ue-mutable`, `ue-nanite-foliage`, `ue-niagara`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-procedural-vegetation`, `ue-sequencer-anim-tools`, `ue-skeletal-editor-blendshapes`, `ue-sky-time-of-day`, `ue-substrate`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`
+**Owner of:** `asset-audit`, `disc-shader-programming`, `ue-asset-pipeline`, `ue-auto-landscape-materials`, `ue-chaos-cloth`, `ue-chaos-hair`, `ue-clouds-and-fog-authoring`, `ue-composure`, `ue-control-rig-physics`, `ue-cpp-materials-rendering`, `ue-dataflow`, `ue-ik-retargeting`, `ue-import-interchange`, `ue-landscape-rvt-and-grass`, `ue-live-link-hub`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-animator`, `ue-metahuman-runtime`, `ue-movie-render-graph`, `ue-mutable`, `ue-nanite-foliage`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-niagara-vfx`, `ue-procedural-vegetation`, `ue-sequencer-anim-tools`, `ue-skeletal-editor-blendshapes`, `ue-sky-time-of-day`, `ue-substrate`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`
 
 **Also uses:** `art-bible`, `asset-spec`, `disc-camera-systems`, `disc-create-game-assets`, `ue-cpp-animation-system`, `ue-cpp-sequencer-cinematics`, `ue-interchange-58`, `ue-landscape-and-foliage`, `ue-mesh-terrain`, `ue-metahuman-creator`, `ue-metahuman-crowds`, `ue-motion-design`, `ue-motion-matching`, `ue-pcg-framework`, `ue-sky-weather-performance`, `ue-weather-state-system`, `ue-world-partition`, `ue-xr-openxr`
 <!-- skill-routing:end -->

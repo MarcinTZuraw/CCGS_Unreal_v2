@@ -197,7 +197,7 @@ Toolchain: przed zadaniem wymagającym zasobu (ui-art) uruchom `python tools/too
 
 - `disc-game-ui-ux` — UI/UX craft
 - `ue-enhanced-input` — UI input contexts
-- `ue-niagara` — cosmetic VFX tied to widgets/HUD
+- `ue-niagara-vfx` — cosmetic VFX tied to widgets/HUD
 - `genre-visual-novel` — dialogue-heavy UI flows when relevant
 
 <!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
@@ -211,5 +211,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `ue-umg-commonui`
 
-**Also uses:** `disc-game-ui-ux`, `genre-visual-novel`, `team-ui`, `ue-niagara`
+**Also uses:** `disc-game-ui-ux`, `genre-visual-novel`, `team-ui`, `ue-niagara-vfx`
 <!-- skill-routing:end -->

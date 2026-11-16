@@ -615,7 +615,7 @@
         "day-end",
         "handoff",
         "lock-status",
-        "ue-niagara",
+        "ue-niagara-vfx",
         "ue-asset-pipeline",
         "toolchain-check",
         "peer-review",
@@ -1094,7 +1094,7 @@
         "team-status",
         "disc-game-ui-ux",
         "genre-visual-novel",
-        "ue-niagara"
+        "ue-niagara-vfx"
       ],
       "engine": "unreal",
       "tools": [

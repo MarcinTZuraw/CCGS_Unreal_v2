@@ -39,7 +39,7 @@ built-ins and how the material is wired.
 
 **Not this skill:** Godot shading language syntax and pipeline (`godot-shaders`), three.js
 `ShaderMaterial` vs TSL (`threejs-materials-lighting`), PixiJS filters (`pixijs-rendering`),
-particle systems (`ue-niagara`), post-process stack settings (the engine's renderer docs),
+particle systems (`ue-niagara-vfx`), post-process stack settings (the engine's renderer docs),
 per-pixel cost in a profiler (`performance-optimization`).
 
 ## Core workflow

@@ -42,7 +42,7 @@ Plugins (read-only check of the `.uplugin` files in the installed 5.7.4 and 5.8.
 
 ## When not to use
 
-Sprite-based VFX -> `ue-niagara`.
+Sprite-based VFX -> `ue-niagara-vfx`.
 
 ## Workflow
 
@@ -70,7 +70,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 ## Related skills
 
-- `ue-niagara`
+- `ue-niagara-vfx`
 - `ue-megalights`
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
@@ -80,7 +80,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when volumetric clouds, fog or heterogeneous volumes are used. Do NOT use it for: Sprite-based VFX -> `ue-niagara`.
+You MUST use this skill when volumetric clouds, fog or heterogeneous volumes are used. Do NOT use it for: Sprite-based VFX -> `ue-niagara-vfx`.
 
 ### 2. Mandatory steps (in order)
 

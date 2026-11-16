@@ -50,7 +50,7 @@ Built 2026-11-16 from the official release notes ([5.7](https://dev.epicgames.co
 | Mass Entity / crowds AI | `ue-mass-ai` |
 | Chaos physics / destruction | `ue-physics-chaos` |
 | MetaSounds authoring | `ue-metasounds` |
-| Niagara | `ue-niagara` |
+| Niagara | `ue-niagara-vfx` |
 | Replication audit | `ue-replication-audit` |
 | Enhanced Input | `ue-enhanced-input` |
 | UMG / CommonUI | `ue-umg-commonui` |

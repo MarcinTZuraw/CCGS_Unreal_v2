@@ -32,7 +32,7 @@ Anything not on the cited Epic pages (for example a named 'flamethrower' templat
 
 ## When not to use
 
-One-shot impacts and generic Niagara setup (`ue-niagara`); budget audit (`ue-niagara` budget audit section); damage, traces and collision channels (`ue-physics-chaos`).
+One-shot impacts and generic Niagara setup (`ue-niagara-vfx`); budget audit (`ue-niagara-vfx` budget audit section); damage, traces and collision channels (`ue-physics-chaos`).
 
 ## Workflow
 
@@ -77,8 +77,8 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 
 ## Related skills
 
-- `ue-niagara`
-- `ue-niagara`
+- `ue-niagara-vfx`
+- `ue-niagara-vfx`
 - `ue-physics-chaos`
 - `ue-niagara-sequenced-effects`
 
@@ -89,7 +89,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when a sustained fire, steam or spray stream effect is built in Niagara. Do NOT use it for: One-shot impacts and generic Niagara setup (`ue-niagara`); budget audit (`ue-niagara` budget audit section); damage, traces and collision channels ...
+You MUST use this skill when a sustained fire, steam or spray stream effect is built in Niagara. Do NOT use it for: One-shot impacts and generic Niagara setup (`ue-niagara-vfx`); budget audit (`ue-niagara-vfx` budget audit section); damage, traces and collision ...
 
 ### 2. Mandatory steps (in order)
 

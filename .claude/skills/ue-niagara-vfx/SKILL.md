@@ -1,9 +1,9 @@
 ---
-name: ue-niagara
-description: "Niagara VFX on UE 5.7.4/5.8.4: systems, emitters, User parameters, spawning and pooling from C++ or Blueprints, bounds, GPU vs CPU sim, and the VFX budget audit (effect types, scalability, stat Niagara). Use for any particle effect, NS_ assets, effects that do not show, vanish at the screen edge, never stop or cost too much. Replaces ue-niagara-vfx."
+name: ue-niagara-vfx
+description: "Niagara VFX on UE 5.7.4/5.8.4: systems, emitters, User parameters, spawning and pooling from C++ or Blueprints, bounds, GPU vs CPU sim, and the VFX budget audit (effect types, scalability, stat Niagara). Use for any particle effect, NS_ assets, effects that do not show, vanish at the screen edge, never stop or cost too much. Replaces ue-niagara."
 user-invocable: true
 argument-hint: "[system-or-effect]"
-aliases: [ue-niagara-vfx]
+aliases: [ue-niagara]
 allowed-tools: Read, Glob, Grep
 model: inherit
 owners: [technical-artist, performance-analyst, ue-umg-specialist]
@@ -14,9 +14,9 @@ upstream-name: unreal-niagara
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** adapted from `unreal-niagara` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-niagara`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
+> **Źródło / Source:** adapted from `unreal-niagara` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-niagara-vfx`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
 > **Właściciele / owners:** technical-artist, performance-analyst, ue-umg-specialist
-> **Merged 2026-11-16:** the CCGS skill `ue-niagara-vfx` (budget audit) is merged into this skill; `ue-niagara-vfx` is an alias of `ue-niagara` (catalog `aliases`).
+> **Merged 2026-11-16:** the adapted knowledge skill `ue-niagara` (awesome-gamedev `unreal-niagara`, Apache-2.0) is merged into this CCGS skill `ue-niagara-vfx`; `ue-niagara` is an alias of `ue-niagara-vfx` (catalog `aliases`).
 
 # Unreal Niagara VFX
 
@@ -116,9 +116,9 @@ Say which of these you ran.
 5. **Optional:** Epic's `unreal-mcp` skill can author and inspect Niagara systems in a running
    editor when it is installed; the checks above do not need it.
 
-## Budget audit (merged from `ue-niagara-vfx`, CCGS-authored)
+## Budget audit (CCGS-authored)
 
-Use this when effects are integrated or a VFX budget is reviewed (`/ue-niagara audit <system>`).
+Use this when effects are integrated or a VFX budget is reviewed (`/ue-niagara-vfx audit <system>`).
 
 1. **Existing assets first.** List `NS_*`/`NE_*` systems and emitters under `Content/` (Glob). Pick one that fits; if none fits, log a gap (`/gap-fill`) instead of authoring a new asset here.
 2. **Budget.** Read `frame_budget_ms` / `memory_ceiling_mb` in `project.yaml` and any VFX budget in `design/art/`; with no VFX budget report `NOT ASSESSED - no VFX budget`.
@@ -231,7 +231,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 ### 7. Common mistakes / API pitfalls per pin
 
 - 5.7.4: The 5.8 additions listed under Version notes (Spawn By Trigger module, Random Jitter and Ramp In/Out dynamic inputs, GPU bitonic sort, debug HUD `FiltersEnabled=`) are NOT available on 5.7.4.
-- 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-niagara` before relying on them.
+- 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-niagara-vfx` before relying on them.
 
 ### 8. Sources
 

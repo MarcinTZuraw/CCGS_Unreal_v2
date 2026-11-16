@@ -159,7 +159,7 @@ Coordinate multiple agents on a single feature area:
 | `/ue-gas-setup` | Gameplay Ability System setup/audit |
 | `/ue-enhanced-input` | Enhanced Input assets, binding, priorities, remapping |
 | `/ue-umg-commonui` | UMG/CommonUI architecture, focus, UI performance |
-| `/ue-niagara` | Niagara reuse, scalability, pooling, budgets |
+| `/ue-niagara-vfx` | Niagara reuse, scalability, pooling, budgets |
 | `/ue-world-partition` | World Partition, data layers, HLOD, OFPA teamwork |
 | `/ue-automation-tests` | Automation/CQTest/Functional/Gauntlet tests with evidence |
 | `/ue-build-package` | UBT, Live Coding, BuildCookRun packaging with verification |

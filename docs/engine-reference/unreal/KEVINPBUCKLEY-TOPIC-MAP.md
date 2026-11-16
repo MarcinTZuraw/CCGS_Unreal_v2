@@ -54,9 +54,9 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-landscape-rvt-and-grass` | ue-landscape-rvt-and-grass (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-lighting-and-lumen` | ue-lumen-gi, ue-megalights |  |
 | `ue-nanite-and-rendering` | ue-nanite-foliage (partial) |  |
-| `ue-niagara` | ue-niagara (same name), ue-niagara |  |
+| `ue-niagara-vfx` | ue-niagara-vfx (same name), ue-niagara-vfx |  |
 | `ue-niagara-flamethrower` | ue-niagara-flamethrower (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
-| `ue-niagara-renderers-and-materials` | ue-niagara (partial) |  |
+| `ue-niagara-renderers-and-materials` | ue-niagara-vfx (partial) |  |
 | `ue-niagara-sequenced-effects` | ue-niagara-sequenced-effects (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-niagara-custom-modules` | ue-niagara-custom-modules (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-niagara-mesh-disintegration` | ue-niagara-mesh-disintegration (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |

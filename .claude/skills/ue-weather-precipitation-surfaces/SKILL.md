@@ -30,7 +30,7 @@ Precipitation is a Niagara system kept around the camera: GPU sprites spawned in
 
 ## When not to use
 
-Weather timing and state (`ue-weather-state-system`); generic Niagara setup (`ue-niagara`); landscape layer blending (`ue-auto-landscape-materials`).
+Weather timing and state (`ue-weather-state-system`); generic Niagara setup (`ue-niagara-vfx`); landscape layer blending (`ue-auto-landscape-materials`).
 
 ## Workflow
 
@@ -73,7 +73,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 ## Related skills
 
 - `ue-weather-state-system`
-- `ue-niagara`
+- `ue-niagara-vfx`
 - `ue-auto-landscape-materials`
 - `ue-master-material-authoring`
 - `ue-sky-weather-performance`
@@ -85,7 +85,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when rain, snow, splashes, wet or snowy surfaces, puddles, lightning or seasons are built. Do NOT use it for: Weather timing and state (`ue-weather-state-system`); generic Niagara setup (`ue-niagara`); landscape layer blending (`ue-auto-landscape-materials`).
+You MUST use this skill when rain, snow, splashes, wet or snowy surfaces, puddles, lightning or seasons are built. Do NOT use it for: Weather timing and state (`ue-weather-state-system`); generic Niagara setup (`ue-niagara-vfx`); landscape layer blending ...
 
 ### 2. Mandatory steps (in order)
 

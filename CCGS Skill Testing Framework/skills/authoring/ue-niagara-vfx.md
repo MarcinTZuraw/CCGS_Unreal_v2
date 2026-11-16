@@ -1,8 +1,8 @@
-# Skill Test Spec: /ue-niagara
+# Skill Test Spec: /ue-niagara-vfx
 
 ## Skill Summary
 
-`/ue-niagara` - Niagara VFX integration and budget audit - system selection from existing assets, user parameters, scalability/effect types, pooling, spawning from C++, GPU vs CPU, profiling. It takes `[system-or-effect]`. Model tier: `sonnet`. May write files: writes go through `tools/team.py` (exempt records) or follow "May I write this to [path]?".
+`/ue-niagara-vfx` - Niagara VFX integration and budget audit - system selection from existing assets, user parameters, scalability/effect types, pooling, spawning from C++, GPU vs CPU, profiling. It takes `[system-or-effect]`. Model tier: `sonnet`. May write files: writes go through `tools/team.py` (exempt records) or follow "May I write this to [path]?".
 
 Steps: Existing assets first; Budget; Scalability; Spawning code; CPU vs GPU; Measure; Report.
 
@@ -15,7 +15,7 @@ Verdict vocabulary: PASS / CONCERNS / FAIL / NOT ASSESSED.
 Checked against the SKILL.md by `/skill-test spec` - no fixture needed.
 
 - [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
-- [ ] Frontmatter `name` equals `ue-niagara` and `description` is at most 1536 characters (adapted upstream skill) (skill listing budget)
+- [ ] Frontmatter `name` equals `ue-niagara-vfx` and `description` is at most 1536 characters (adapted upstream skill) (skill listing budget)
 - [ ] 2+ phase headings found
 - [ ] Contains verdict keywords: PASS / CONCERNS / FAIL / NOT ASSESSED
 - [ ] `allowed-tools` includes Write/Edit and `"May I write"` language is present
@@ -27,7 +27,7 @@ Checked against the SKILL.md by `/skill-test spec` - no fixture needed.
 
 ## Director Gate Checks
 
-None. `/ue-niagara` does not spawn director gates; findings that need a decision are escalated through `/handoff` or a gap to the owning lead (coordination rule 3). Review modes (full / lean / solo) do not change its behaviour.
+None. `/ue-niagara-vfx` does not spawn director gates; findings that need a decision are escalated through `/handoff` or a gap to the owning lead (coordination rule 3). Review modes (full / lean / solo) do not change its behaviour.
 
 ---
 
@@ -38,7 +38,7 @@ None. `/ue-niagara` does not spawn director gates; findings that need a decision
 **Fixture:**
 - `NS_*` systems exist in `Content/`
 
-**Input:** `/ue-niagara`
+**Input:** `/ue-niagara-vfx`
 
 **Expected behavior:**
 1. The skill picks an existing system that fits
@@ -61,7 +61,7 @@ None. `/ue-niagara` does not spawn director gates; findings that need a decision
 
 **Fixture:** as Case 1.
 
-**Input:** `/ue-niagara NS_Muzzle`
+**Input:** `/ue-niagara-vfx NS_Muzzle`
 
 **Expected behavior:**
 1. Scope is that system.
@@ -144,4 +144,4 @@ None. `/ue-niagara` does not spawn director gates; findings that need a decision
 
 ## Merge note (2026-11-16)
 
-`ue-niagara-vfx` was merged into `ue-niagara`; the cases above now run as `/ue-niagara` (budget audit section). `ue-niagara-vfx` is a catalog alias.
+`ue-niagara` (adapted Niagara knowledge) was merged into `ue-niagara-vfx`; `ue-niagara` is a catalog alias.

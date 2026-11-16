@@ -62,7 +62,7 @@ Checked and left out: `r.Shadow.CSMShadowDepthReuse*` (on the 5.8 Directional Li
 | Merged into another skill (folder removed, old name kept as alias) | 5 |
 
 Merged (old name -> skill that holds it now; catalog `aliases`, SKILL.md frontmatter `aliases`, `python tools/skill_index.py <old-name> --canonical`):
-- `ue-niagara-vfx` -> `ue-niagara` (budget audit section; `ue-niagara` is now the `/ue-niagara` slash command, so the slash count stays 109).
+- `ue-niagara` -> `ue-niagara-vfx` (adapted Niagara knowledge folded into the CCGS slash skill `/ue-niagara-vfx`; slash count stays 109).
 - `ue-packaging` -> `ue-build-package` (`references/packaging-guide.md`).
 - `ue-cook-iteration` -> `ue-build-package` (`references/cook-iteration-zen.md`).
 - `ue-blueprints` -> `ue5-blueprint-specialist` (`references/blueprints-guide.md`, `references/communication.md`).

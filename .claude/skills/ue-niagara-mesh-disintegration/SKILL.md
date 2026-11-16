@@ -29,7 +29,7 @@ No Epic page describes a complete disintegration effect; the recipe uses documen
 
 ## When not to use
 
-Physical fracture (`ue-physics-chaos`); generic effects (`ue-niagara`); material-only dissolves (`ue-material-graph-effects`).
+Physical fracture (`ue-physics-chaos`); generic effects (`ue-niagara-vfx`); material-only dissolves (`ue-material-graph-effects`).
 
 ## Workflow
 
@@ -69,7 +69,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 
 ## Related skills
 
-- `ue-niagara`
+- `ue-niagara-vfx`
 - `ue-material-graph-effects`
 - `ue-niagara-sequenced-effects`
 - `ue-physics-chaos`
@@ -81,7 +81,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when a mesh dissolves into or forms from Niagara particles. Do NOT use it for: Physical fracture (`ue-physics-chaos`); generic effects (`ue-niagara`); material-only dissolves (`ue-material-graph-effects`).
+You MUST use this skill when a mesh dissolves into or forms from Niagara particles. Do NOT use it for: Physical fracture (`ue-physics-chaos`); generic effects (`ue-niagara-vfx`); material-only dissolves (`ue-material-graph-effects`).
 
 ### 2. Mandatory steps (in order)
 
