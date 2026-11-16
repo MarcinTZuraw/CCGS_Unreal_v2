@@ -1,15 +1,15 @@
 #!/bin/bash
 # story-status.sh -- the story files' Status lines, in the order the minimal
-# route takes them. Injected into /help and /sprint-status before the model reads
+# route takes them. Injected into /next-step and /sprint-status before the model reads
 # either skill:
 #
 #   !`bash "${CLAUDE_SKILL_DIR}/../../scripts/story-status.sh"`
 #
 # WHY A SCRIPT. The route's rule is "an In Review story is next (its work is
 # written; close it), else an In Progress one, else the first Ready or Not
-# Started one in build order". Given every status line at once, a small model
-# ranked them by file order and got the Ready/Not Started case wrong; listing the
-# stories already in the route's order leaves nothing to rank. (In Review comes
+# Started one in build order". Ranking every status line by hand drifts toward
+# file order and gets the Ready/Not Started case wrong; listing the stories
+# already in the route's order leaves nothing to rank. (In Review comes
 # first: its work is already written, /story-done is quick, and closing it
 # keeps finished work from piling up behind started work.)
 #
@@ -32,6 +32,10 @@
 # the value's leading word, in any case, is Complete or Done: `Done.` counts,
 # `Not Done` and `Completed` do not -- so the two cannot disagree on "done".
 # Builtins and one awk -- no Python, no per-file process.
+
+case "${1:-}" in
+  -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
 
 # The project root is two levels above this file: the injected command runs from
 # wherever the skill's shell starts, which need not be the root.
