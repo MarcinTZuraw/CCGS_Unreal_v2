@@ -184,3 +184,9 @@ This skill is read-only — it produces a report but does not write files.
 - If standards were missing, run `/art-bible` to write its Asset Standards section.
 - Delete confirmed orphaned assets after manual review.
 - Run `/content-audit` to cross-check asset counts against GDD-specified requirements.
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: `keep` (KEEP invent scan: assets without a KEEP sidecar).
+<!-- wgl:end -->

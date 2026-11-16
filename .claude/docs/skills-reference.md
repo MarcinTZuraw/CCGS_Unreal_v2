@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-74 slash commands organized by phase. Type `/` in Claude Code to access any of them.
+98 slash commands organized by phase. Type `/` in Claude Code to access any of them.
 
 ## Onboarding & Navigation
 
@@ -137,6 +137,42 @@ Coordinate multiple agents on a single feature area:
 | `/team-level` | level-designer + narrative-director + world-builder + art-director + systems-designer + qa-tester |
 | `/team-live-ops` | live-ops-designer + economy-designer + community-manager + analytics-engineer |
 | `/team-qa` | qa-lead + qa-tester + gameplay-programmer + producer |
+
+## Team System
+
+| Command | Purpose |
+|---------|---------|
+| `/day-start` | Start of day: previous-day memory, inbox, locks, gaps, plan written to the journal |
+| `/day-end` | End of day: journal, release/hand over locks, previous-day memory for tomorrow |
+| `/handoff` | Complete task handoff to another agent (`production/handoffs/`) |
+| `/peer-review` | Mutual supervision: reviewer + peer review record (`production/reviews/`) |
+| `/gap-fill` | Find missing data per hierarchy level, log with owner (`production/gaps/`) |
+| `/lock-status` | Show/clean file locks (`production/locks/`) |
+| `/team-status` | Team dashboard: journal, locks, handoffs, reviews, gaps, inboxes |
+
+## Unreal Engine (5.7.4 / 5.8.3)
+
+| Command | Purpose |
+|---------|---------|
+| `/ue-cpp-conventions` | UE C++ conventions audit/authoring (UPROPERTY/GC, lifecycle, naming, includes) |
+| `/ue-bp-cpp-boundary` | Blueprint/C++ boundary decisions and exposure rules |
+| `/ue-gas-setup` | Gameplay Ability System setup/audit |
+| `/ue-enhanced-input` | Enhanced Input assets, binding, priorities, remapping |
+| `/ue-umg-commonui` | UMG/CommonUI architecture, focus, UI performance |
+| `/ue-niagara-vfx` | Niagara reuse, scalability, pooling, budgets |
+| `/ue-world-partition` | World Partition, data layers, HLOD, OFPA teamwork |
+| `/ue-automation-tests` | Automation/CQTest/Functional/Gauntlet tests with evidence |
+| `/ue-build-package` | UBT, Live Coding, BuildCookRun packaging with verification |
+| `/ue-insights-profile` | stat + Unreal Insights profiling against budgets |
+| `/ue-source-control` | Git LFS / Perforce setup and binary-asset locking |
+| `/ue-asset-pipeline` | Asset naming, folders, soft references, validation |
+| `/ue-plugin-dev` | Plugin/module authoring and packaging |
+| `/ue-mass-ai` | BT/StateTree vs Mass Entity AI design |
+| `/ue-metasounds` | MetaSounds/attenuation/submix/Quartz specs on existing assets |
+| `/ue-physics-chaos` | Collision and Chaos physics workflow |
+| `/ue-replication-audit` | Replication/RPC/relevancy/security audit |
+
+Owners per agent: `docs/UNREAL-SKILLS.md`.
 
 ## Overlap with Claude Code's bundled skills
 

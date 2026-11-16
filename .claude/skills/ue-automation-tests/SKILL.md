@@ -1,0 +1,50 @@
+---
+name: ue-automation-tests
+description: "Write and run Unreal automated tests - Automation Spec, simple tests, CQTest, Functional Tests, Gauntlet - tied to story acceptance criteria, with evidence capture."
+argument-hint: "[story-path | system] [write|run]"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *)
+model: sonnet
+---
+
+# ue-automation-tests
+
+**Responsible agents:** `qa-lead`, `qa-tester`, `devops-engineer`, `lead-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.3 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
+
+## Before you start (all UE skills)
+
+1. Read `docs/engine-reference/unreal/VERSION.md` (pinned engine version) and, if present, the matching file under
+   `docs/engine-reference/unreal/modules/` or `plugins/` plus `deprecated-apis.md`. Any API or console variable that is
+   neither covered there nor verifiable in the installed engine's headers (`Engine/Source/...`) is reported as
+   `NOT SOURCEABLE - <name>`; never emit it from memory (`.claude/rules/skill-authoring.md`, obligation 4).
+2. Lock before you edit (`.claude/rules/team-protocol.md`): `python tools/locks.py acquire <path> --owner <agent> --task <id>`.
+3. `Content/` and `SourceArt/`: follow the project's asset policy (art bible, `.claude/docs/technical-preferences.md`); reuse existing assets and propose-and-ask before creating any new binary asset.
+4. Verdict vocabulary: `PASS`, `CONCERNS`, `FAIL`, `NOT ASSESSED - <reason>` (an input you could not read or run is never a pass).
+
+## Steps
+
+1. **Pick the test type** from the story's acceptance criteria:
+   - **Logic/unit:** Automation Spec (`BEGIN_DEFINE_SPEC` ... `END_DEFINE_SPEC`, `Describe`/`It`) or `IMPLEMENT_SIMPLE_AUTOMATION_TEST`; or **CQTest** (`TEST_CLASS`, `TEST_METHOD`, `ASSERT_THAT`) if the CQTest plugin/module is enabled for the pinned version.
+   - **In-world behaviour:** Functional Test actor (`AFunctionalTest`) in a dedicated test map.
+   - **Multi-process/soak/perf on a packaged build:** Gauntlet via `RunUAT RunUnreal`.
+2. **Place and name.** Tests live in `Source/<Module>/Private/Tests/` (code root rule: other locations are not built). Name `Project.<Feature>.<Case>`; flags `EAutomationTestFlags::EditorContext | ProductFilter` (+ `EngineFilter` only for engine-level). The test module's `Build.cs` lists the needed automation dependencies; guard with `WITH_DEV_AUTOMATION_TESTS`.
+3. **Write one test per acceptance criterion**: arrange (world/actor setup through the test harness, no dependence on map content you do not own), act, assert with the framework's assertion macros; deterministic (fixed seeds, no wall-clock sleeps - use latent commands).
+4. **Run (installed editor required).** Headless editor example, run in the **background** and write a report:
+   `UnrealEditor-Cmd.exe "<Project>.uproject" -ExecCmds="Automation RunTests Project.<Feature>; Quit" -unattended -nopause -nosplash -NullRHI -ReportExportPath="production/qa/evidence/automation"`
+   Resolve the engine path from the `UE_ROOT` environment variable or `.claude/docs/technical-preferences.md`; if none resolves, the verdict is `NOT ASSESSED - no editor to run tests` and the tests are only compile-reviewed.
+5. **Evidence.** Save the JSON/HTML report under `production/qa/evidence/` (referenced by `/story-done`); for UI/visual stories the project's evidence rules still apply.
+6. **Flakiness and CI.** Re-run failing tests 3x before calling them flaky (`/test-flakiness`); CI invocation belongs to `devops-engineer` (`/ue-build-package`).
+7. **Handoff.** `qa-tester` writes and runs; `qa-lead` signs off through `/peer-review`; gameplay owners fix through `/handoff`.
+
+## Output
+Test list (name, criterion, type, result or NOT ASSESSED), evidence paths, verdict.
+
+## Verified against the UE 5.7.4 install (read-only check, 2026-10-18)
+- Scope: these checks were made on 5.7.4 only. For UE 5.8.3 they are NOT verified against an install; read docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md before relying on them.
+- `CQTest` plugin exists in the install (`Plugins/Tests/CQTest`).
+
+## Approval
+Records under `production/` (journal, handoffs, reviews, gaps, messages, team workspaces) are written through `tools/team.py` and are exempt from the per-file question (CLAUDE.md Team System block). Before writing any other file (design docs, code, config, assets, `.gitattributes`), show the draft or diff and ask: "May I write this to [path]?" - then wait for approval.
+
+## Next step
+Recommended next: `/story-done`.

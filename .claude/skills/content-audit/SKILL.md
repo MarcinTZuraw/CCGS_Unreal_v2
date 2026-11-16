@@ -319,3 +319,9 @@ Close with the verdict that matches the run:
   "Unspecified" or "No auditable content counts"), or a Found count could not be taken
   (`NOT ASSESSED — code root unresolved`); name which, and for missing counts
   name `/design-system`. Never print COMPLETE for a run that could not compute a gap.
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: `npc-braki` and `checklista` (coverage counts, nothing invented).
+<!-- wgl:end -->

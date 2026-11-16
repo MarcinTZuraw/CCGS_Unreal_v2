@@ -3,9 +3,11 @@ name: smoke-check
 description: "Critical-path smoke gate before QA hand-off — runs the automated suite. A failed check means the build is not QA-ready."
 argument-hint: "[sprint | quick | --platform pc|console|mobile|all]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Bash, Write, AskUserQuestion, Bash(bash "*/.claude/skills/smoke-check/../../hooks/yaml-helper.sh" resolve_config *)
+allowed-tools: Read, Glob, Grep, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(bash .claude/scripts/project-coherence.sh *), Write, AskUserQuestion, Bash(bash "*/.claude/skills/smoke-check/../../hooks/yaml-helper.sh" resolve_config *)
 model: sonnet
 ---
+
+> **Owner decision - local only:** no GitHub, no cloud, no remote. Use local Git only (`git init`, `git add`, `git commit`, branches, tags); never `git remote add`, `git push`, `gh`, pull requests, the GitHub API or GitHub Actions. Run tests locally: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
 
 !`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys automation,workflow,qa.level,testing.strict`
 
@@ -63,6 +65,12 @@ Phase 5 outputs a per-platform verdict table in addition to the overall verdict.
 
 **Read `references/2-run-tests.md` now and follow it** — this phase's steps are in that file, not here. Read it again if the conversation was compacted or resumed during this phase.
 
+### Optional CCGS diagnostic evidence (not an automated gate)
+
+Keep Phase 2's referenced tests and all existing smoke/strictness criteria unchanged. If a sanctioned executor and previously approved input files are available, supplementary evidence may be collected with `python tools/ue_data_validation.py parse --log "<provided-full.log>"` or `python tools/ue_data_validation.py check-metadata --report "<provided-normalized-metadata.json>" --profile "<explicit-opt-in-mesh-profile.json>"`.
+
+DataValidation run/parse cannot yield asset-quality PASS: coverage is NOT ASSESSED; explicit-error contract exit 1 is not calibrated complete quality coverage. Metadata JSON (`ccgs.mesh-assessment` v1, supplied-metadata-only, runtime_attested=false) can PASS/FAIL only the supplied scoped `/Game/CCGSTest` metadata against `ccgs.mesh-profile` v1, never UE assets or the smoke/release gate. Preserve checked metadata/rule counts and input provenance; missing evidence remains OPEN, not a test PASS. Do not convert these optional tools' exit 3 to a new build blocker or use preparation exit 0 to pass existing tests. No runtime execution, new permission, asset modification or alternate access to refused paths is granted here. New tools/UE exporter are UE-runtime UNVERIFIED; see the optional section of `/ue-asset-pipeline` for preparation/output boundaries.
+
 ## Phase 3: Check Test Coverage
 
 **Read `references/3-coverage.md` now and follow it** — this phase's steps are in that file, not here. Read it again if the conversation was compacted or resumed during this phase.
@@ -98,3 +106,9 @@ describe what collaborative mode requires, not universal behavior.
 - Use `AskUserQuestion` for all manual smoke check verification.
 - **Never write the report without asking** — Phase 6 requires explicit
   approval before any file is created.
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: `playtest --dry` (bridge probe), then `playtest --checklista F` when the game already runs with -WGLBot.
+<!-- wgl:end -->

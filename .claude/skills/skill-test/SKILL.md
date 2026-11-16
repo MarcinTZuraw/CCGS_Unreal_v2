@@ -490,8 +490,8 @@ gate-check             | gate     | YES      | never       | —        | never 
 design-review          | review   | YES      | never       | —        | never    | —        | critical
 ...
 
-AGENTS (49 total)
-Agent specs written: 49 (100%)
+AGENTS (39 total)
+Agent specs written: 39 (100%)
 
 Agent                  | Category   | Has Spec | Last Spec   | Result | Last Cat | C.Result
 -----------------------|------------|----------|-------------|--------|----------|----------
@@ -503,7 +503,7 @@ Top 5 Priority Gaps (skills with no spec, critical/high priority):
 (none if all specs are written)
 
 Skill coverage:  73/74 specs (99%)
-Agent coverage:  49/49 specs (100%)
+Agent coverage:  39/39 specs (100%)
 ```
 
 No file writes in audit mode.

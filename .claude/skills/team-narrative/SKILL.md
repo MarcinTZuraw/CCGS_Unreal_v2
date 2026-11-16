@@ -241,3 +241,5 @@ Verdict: **BLOCKED** — [reason]
 - Run `/design-review` on the narrative documents for consistency validation.
 - Run `/localize extract` to extract new strings for translation after dialogue is finalized.
 - Run `/dev-story` to implement dialogue triggers and narrative events in-engine.
+
+**Templates:** world/location and character work uses `.claude/docs/templates/world-location-sheet.md` and `narrative-character-sheet.md` (fill fields; empty = ask via `tools/ask.py`; never invent).

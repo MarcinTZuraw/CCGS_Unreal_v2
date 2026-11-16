@@ -4,7 +4,7 @@ description: "Emergency fix bypassing normal sprint process — hotfix branch, a
 argument-hint: "[bug-id or description]"
 user-invocable: true
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Agent, AskUserQuestion
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(git rev-parse *), Agent, AskUserQuestion
 model: sonnet
 ---
 

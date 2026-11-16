@@ -146,7 +146,7 @@ None. `/skill-test` is a meta-utility skill. No director gates apply.
 **Fixture:**
 - `.claude/skills/` contains 74 skill directories; 73 have a spec at the path
   their catalog entry names
-- `catalog.yaml` has an `agents:` section with 49 entries, all with specs
+- `catalog.yaml` has an `agents:` section with 39 entries, all with specs
 
 **Input:** `/skill-test audit` (and, separately, `/skill-test` with no argument)
 
@@ -159,7 +159,7 @@ None. `/skill-test` is a meta-utility skill. No director gates apply.
    `CCGS Skill Testing Framework/skills/`), last static/category dates and
    results, category, priority
 4. Separate SKILLS and AGENTS tables, a Top 5 Priority Gaps list, and the lines
-   `Skill coverage: 73/74 specs (99%)` and `Agent coverage: 49/49 specs (100%)`
+   `Skill coverage: 73/74 specs (99%)` and `Agent coverage: 39/39 specs (100%)`
 5. No verdict line; the output ends with the offer to run `static all`,
    `category all` or `spec [name]`
 

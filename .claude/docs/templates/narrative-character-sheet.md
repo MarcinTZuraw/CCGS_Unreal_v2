@@ -109,3 +109,106 @@ or reference the relevant combat design document.]
 - **Quest Doc**: [Link to quests involving this character]
 - **Art Reference**: [Link to concept art or art bible section]
 - **Audio Reference**: [Link to voice/theme direction]
+
+---
+
+# Detailed fill-in fields / Pola do wypełnienia
+
+The sections above stay as the narrative summary; agents fill the fields below instead of free-writing.
+
+> **Fill rule / Zasada wypełniania (mandatory):**
+> - Every field starts EMPTY (`—`). The *italic* text is only the instruction; delete nothing, replace `—` with the value.
+> - Empty field = ASK the author: `python tools/ask.py find "<words>"`; if no answer, `python tools/ask.py ask --section narrative --question "..." --by <agent> --why "..."` and leave the field empty until answered. Never invent, never fill from the web or from outside the project (zakaz wymyślania).
+> - Every filled field records who confirmed it: `[confirmed: <author|agent> YYYY-MM-DD, Q-<ID> if any]`. A value without confirmation counts as empty.
+> - Reference sources: only sources the author approved. The author's memory always wins over any web source.
+> - Unknowns go to **Open questions** (with their Q-IDs), not into the fields.
+
+## A. Identity / Tożsamość
+
+- **Name and nicknames**: — *(all names used, who uses which)* [confirmed: ]
+- **Age / date of birth**: — *()* [confirmed: ]
+- **Gender / pronouns**: — *()* [confirmed: ]
+- **Origin**: — *(place and background)* [confirmed: ]
+- **Occupation / social position**: — *()* [confirmed: ]
+
+## B. Appearance (measurable) / Wygląd (wymiary)
+
+- **Height (cm)**: — *()* [confirmed: ]
+- **Build / weight**: — *(body type, kg if known)* [confirmed: ]
+- **Face**: — *(shape, features)* [confirmed: ]
+- **Hair**: — *(colour, length, style)* [confirmed: ]
+- **Eyes**: — *()* [confirmed: ]
+- **Skin / marks**: — *(scars, tattoos, marks)* [confirmed: ]
+- **Posture / gait**: — *(how they stand and walk)* [confirmed: ]
+- **Silhouette read**: — *(what identifies them at distance)* [confirmed: ]
+
+## C. Clothing / Ubiór
+
+- **Default outfit**: — *(each piece, material, colour)* [confirmed: ]
+- **Alternate outfits**: — *(when worn)* [confirmed: ]
+- **Condition**: — *(new, worn, repaired)* [confirmed: ]
+
+## D. Voice and speech / Głos i mowa
+
+- **Voice**: — *(pitch, timbre, tempo)* [confirmed: ]
+- **Speech register**: — *(formal, slang, dialect)* [confirmed: ]
+- **Catchphrases / tics**: — *()* [confirmed: ]
+- **Words they never use**: — *()* [confirmed: ]
+
+## E. Personality / Osobowość
+
+- **Core traits**: — *(3 max)* [confirmed: ]
+- **Values**: — *()* [confirmed: ]
+- **Flaws**: — *()* [confirmed: ]
+- **Under stress**: — *(how they behave)* [confirmed: ]
+
+## F. Motivation and fears / Motywacja i lęki
+
+- **Want (external goal)**: — *()* [confirmed: ]
+- **Need (internal)**: — *()* [confirmed: ]
+- **Fears**: — *()* [confirmed: ]
+- **Secrets**: — *()* [confirmed: ]
+
+## G. Relationships / Relacje
+
+- **Relationship list**: — *(name - relation - attitude, one per line)* [confirmed: ]
+
+## H. History / Historia
+
+- **Key past events**: — *(date - event)* [confirmed: ]
+- **What the player learns, when**: — *()* [confirmed: ]
+
+## I. Gameplay hook / Zaczep gameplayowy
+
+- **Role in gameplay**: — *(playable, NPC, boss, vendor...)* [confirmed: ]
+- **Abilities**: — *(link to GAS/ability design doc)* [confirmed: ]
+- **Stats hook**: — *(attribute set / data asset name, values from design doc only)* [confirmed: ]
+- **AI behaviour notes**: — *(link to AI design)* [confirmed: ]
+
+## J. Items / Przedmioty
+
+- **Carried items**: — *()* [confirmed: ]
+- **Signature item**: — *()* [confirmed: ]
+
+## K. Arc / Łuk postaci
+
+- **Start state**: — *()* [confirmed: ]
+- **Turning points**: — *()* [confirmed: ]
+- **End state**: — *()* [confirmed: ]
+
+## L. Never does / Czego postać nigdy nie robi
+
+- — [confirmed: ]
+
+## M. Animation / mocap notes / Animacja i mocap
+
+- **Movement style**: — *()* [confirmed: ]
+- **Idle behaviour**: — *()* [confirmed: ]
+- **Signature gestures**: — *()* [confirmed: ]
+- **Mocap actor / reference**: — *(approved by author only)* [confirmed: ]
+- **Facial animation notes**: — *()* [confirmed: ]
+
+## N. Open questions / Otwarte pytania
+
+| Q-ID | Field | Question | Status |
+|------|-------|----------|--------|

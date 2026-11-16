@@ -1,0 +1,47 @@
+---
+name: day-start
+description: "Start of the working day for an agent — read previous-day memory, inbox, live locks and open gaps/handoffs/reviews, then write today's plan into the journal."
+argument-hint: "[as:<agent-name>] (default: the agent you are, else producer)"
+user-invocable: true
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(python tools/team.py *), Bash(python tools/locks.py *), Bash(python3 tools/team.py *), Bash(python3 tools/locks.py *), Bash(py tools/team.py *), Bash(py tools/locks.py *), Bash(python tools/toolchain.py *), Bash(python3 tools/toolchain.py *), Bash(py tools/toolchain.py *)
+model: sonnet
+---
+
+# Day Start
+
+Requirement fulfilled: **2 (previous-day memory)**, 3 (inbox exchange), 7 (gaps). Read-mostly; the only
+writes are today's journal entries and message archiving, which need no approval (team-protocol rule).
+
+Identity: `as:<agent>` argument, else your own agent name, else `producer`. Call it `ME` below.
+
+## Steps
+
+1. **Refresh state.** Run `python tools/locks.py gc` (drops expired locks) and `python tools/team.py memory`
+   (rebuilds `production/memory/previous-day.md` from the latest journal before today).
+2. **Read, in this order** (stop reading a file that does not exist; say so in the report):
+   - `production/memory/previous-day.md` — what was done / decided / blocked / carried over yesterday
+   - `production/team/ME/README.md` and `notes.md` — your role, authority, reports-to, owned paths
+   - `python tools/team.py inbox ME` — unread messages (add `--mark-read` once handled)
+   - `python tools/locks.py list` — live locks; note any held by ME (resume or release) and any blocking your files
+   - `python tools/team.py gap list --status open`, `handoff list --status open`, `review list --status pending` — filter to items owned by or addressed to ME
+   - `production/session-state/active.md` if present (ephemeral checkpoint)
+   - `python tools/toolchain.py report` — missing program hook-ups for asset creation (unassigned categories, logins not confirmed, agents that cannot work); show them in the report and, for the producer, suggest `/toolchain-setup`
+3. **Triage.** Order work: (a) handoffs addressed to ME, (b) reviews ME owes, (c) carry-over [next] items, (d) gaps owned by ME, (e) new sprint work (`production/sprints/`, `/sprint-status`).
+4. **Write the plan.** Show the plan to the user, then record it:
+   `python tools/team.py journal ME "Plan: <1-3 lines>" --kind next` and one `--kind blocker` entry per blocker.
+5. **Escalate.** A blocker owned by another agent: `python tools/team.py msg --from ME --to <owner> --subject "<short>" --body "<what you need, by when>"`.
+   Unresolvable by the owner: message ME's reports-to (see README) — never skip a tier.
+6. **Report** (max 25 lines): previous-day highlights, unread count handled, locks (mine/foreign/expired removed), open gaps/handoffs/reviews for ME, today's plan, anything that could not be read (NOT READ — file missing).
+
+## Rules
+- Never treat yesterday's memory as current truth: verify any file, path or state it names before acting.
+- If `previous-day.md` says source_journal: none, say "no previous day on record" — do not invent one.
+
+## Result
+`COMPLETE` once the plan is journaled, `BLOCKED` if the team state cannot be read.
+
+## Approval
+Records under `production/` (journal, handoffs, reviews, gaps, messages, team workspaces) are written through `tools/team.py` and are exempt from the per-file question (CLAUDE.md Team System block). Before writing any other file (design docs, code, config, assets, `.gitattributes`), show the draft or diff and ask: "May I write this to [path]?" - then wait for approval.
+
+## Next step
+Recommended next: `/handoff` (hand over unfinished work) or start on the plan, then `/day-end`.

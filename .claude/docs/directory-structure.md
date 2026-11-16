@@ -19,6 +19,10 @@
 └── CCGS Skill Testing Framework/ # QA for the skills/agents themselves — /skill-test, /skill-improve
 ```
 
+Team system (`docs/TEAM-SYSTEM-SPEC.md`) adds under `production/`: `team/<agent>/` (workspaces + `hierarchy.json`),
+`journal/` (daily work journal), `locks/` (file-lock registry, ignored by git), `handoffs/`, `reviews/`, `gaps/`,
+`memory/previous-day.md`; and `tools/locks.py`, `tools/team.py`, `tools/team-init.py`.
+
 ## The code root is engine-specific
 
 **Two of the three supported engines will not build a project whose code sits in

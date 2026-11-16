@@ -335,3 +335,9 @@ describe what collaborative mode requires, not universal behavior.
   quarantined (noted in manifest) but not removed; they should be fixed by
   `/test-flakiness`
 - **Ask before writing** — always confirm before creating or updating the manifest
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: `scenario --file F` (declarative scenario through the running bridge).
+<!-- wgl:end -->

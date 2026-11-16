@@ -266,3 +266,9 @@ If user declined write: Verdict: **BLOCKED** — user declined write.
   classifications as recommendations, not mandates
 - **Trend data is informational** — do not block work on trend findings alone;
   surface them as observations
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: `bugs` - a local bridge bug summary for qa-lead; never filed automatically in `production/qa/bugs/`.
+<!-- wgl:end -->

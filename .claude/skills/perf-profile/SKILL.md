@@ -3,7 +3,7 @@ name: perf-profile
 description: "Performance profiling — find bottlenecks, measure against budgets, produce ranked optimization recommendations."
 argument-hint: "[system-name or 'full']"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Bash, Bash(bash "*/.claude/skills/perf-profile/../../hooks/yaml-helper.sh" resolve_config *)
+allowed-tools: Read, Glob, Grep, Write, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(bash "*/.claude/skills/perf-profile/../../hooks/yaml-helper.sh" resolve_config *)
 model: sonnet
 ---
 
@@ -119,6 +119,14 @@ a budget that was met, and reporting headroom against a number nobody chose is
 the exact fabrication this skill's own header warns about.
 
 ---
+
+### Optional supplied CSV assessment (sample-scoped, not a new build gate)
+
+If actual committed budgets and a documented CSV mapping have been independently established, use `python tools/perf_csv_check.py --csv "<provided.csv>" --profile "<explicit-approved-profile.json>"` through a sanctioned executor. Keep the raw CSV, profile and JSON result. The standalone checker reads `ccgs.perf-csv-profile` v1, emits `ccgs.perf-csv-assessment` v1, and does not load project.yaml or the project's BUDGETS/resolver. Reconcile all four keys against the committed configuration and measurement conventions before use: target_framerate is a minimum; frame_budget_ms, draw_call_limit and memory_ceiling_mb are maxima. Effective approved values are not established by this paragraph.
+
+Require exact columns, fps/total-frame ms/count-per-frame/decimal MB semantics, explicit aggregate, warmup_rows, sample_count and fps/ms consistency tolerance. Do not infer full frame or FPS from ThreadGame or GPU. `approved=true` is an operator assertion, not a signature or proof of approval. No default p95/threshold or hardware budget is enabled; `tools/fixtures/aaa_ue574/perf_profile.example.disabled.json` stays disabled, and synthetic test profiles are not project approvals.
+
+Exit 0/1 is PASS/FAIL only for the fully checked supplied sample scope, 2 usage/configuration, 3 incomplete/unassessable; missing committed budgets remain NOT ASSESSED. This does not certify assets, runtime, AAA, whole-project performance or raw UE CSV interoperability. Preserve Phase 0's resolved performance.enforce warn/block/off and all existing tests; do not wire this unverified integration's exits into a new build gate or silently override existing enforcement. UE runtime CSV schema/capture, normalization/config/BUDGETS reconciliation and PerfReportTool integration remain OPEN.
 
 ## Phase 3: Analyze Codebase
 

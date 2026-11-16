@@ -109,3 +109,5 @@ Intensity
 - **Streaming Zones**: [Where to break the level for streaming]
 - **Performance Concerns**: [Any known heavy areas]
 - **Required Systems**: [What game systems are active in this level]
+
+> Setting details (dimensions, materials, light, sounds, people, rules) go in `.claude/docs/templates/world-location-sheet.md`; empty fields = ask the author via `tools/ask.py`, never invent.

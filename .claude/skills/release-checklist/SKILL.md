@@ -328,3 +328,9 @@ If yes, write the file, creating the directory if needed.
 - Draft the changelog or patch notes (`/changelog`, `/patch-notes`) if not done — the release gate checks them.
 - Run `/gate-check release` — the Polish → Release gate reads this checklist.
 - After a PASS: `/launch-checklist`, then coordinate the release via `/team-release`.
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: the `wgl-report` row of `gate_precheck.py phase release` and `gauntlet --emit` (scripts generated, never run).
+<!-- wgl:end -->

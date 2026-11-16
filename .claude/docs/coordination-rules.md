@@ -11,6 +11,11 @@
    `producer` agent coordinates the propagation.
 5. **No Unilateral Cross-Domain Changes**: An agent must never modify files
    outside its designated directories without explicit delegation.
+6. **Team Protocol**: every agent works from its own workspace
+   (`production/team/<agent>/`), locks files before editing, journals its work,
+   hands tasks over with `/handoff`, is supervised through `/peer-review`, and
+   logs missing data with `/gap-fill`. Mandatory rule: `.claude/rules/team-protocol.md`.
+   Spec: `docs/TEAM-SYSTEM-SPEC.md`.
 
 ## Model Tier Assignment
 

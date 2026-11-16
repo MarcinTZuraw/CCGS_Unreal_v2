@@ -15,6 +15,8 @@ Hooks are configured in `.claude/settings.json` and fire automatically:
 | `session-stop.sh` | Stop | **Every response ends** — not once per session | Summarizes accomplishments, updates session log, and writes the subagent spawn tally to `production/session-logs/session-cost.md`. Archives `active.md` only when its content hash changed; without that guard a long session appended the whole file on every turn. |
 | `log-agent.sh` | SubagentStart | Agent spawned, resumed, or a teammate handles a new message | Audit trail start — logs subagent invocation with timestamp and session id. SubagentStart fires for a resume and for each agent-team message too, so the spawn tally counts those |
 | `log-agent-stop.sh` | SubagentStop | Agent stops | Audit trail stop — completes subagent record. Skips Claude Code's internal agents (prompt suggestions, `/btw`), which arrive with an empty `agent_type` |
+| `team-start.sh` | SessionStart | Session begins | Team system: removes expired locks, regenerates `production/memory/previous-day.md` when stale, prints a banner pointing to `/day-start` (fail-open) |
+| `lock-guard.sh` | PreToolUse (Write/Edit/MultiEdit) | File edit | Team system: blocks (exit 2) editing a file another agent holds a live lock on; advisory when the caller is unknown; fail-open; `CCGS_LOCK_MODE=block\|warn\|require\|off` |
 | `validate-skill-change.sh` | PostToolUse (Write/Edit) | Skill file changes | Advises running `/skill-test` after any `.claude/skills/` file is written or edited |
 
 Warnings from the four `validate-*` hooks are shown to you and passed to Claude

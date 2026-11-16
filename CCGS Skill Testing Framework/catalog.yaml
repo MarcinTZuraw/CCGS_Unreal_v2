@@ -819,6 +819,293 @@ skills:
     priority: low
     category: utility
 
+  # Team system (7) and Unreal (17) skills added in v2
+  - name: day-start
+    spec: CCGS Skill Testing Framework/skills/utility/day-start.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: utility
+
+  - name: day-end
+    spec: CCGS Skill Testing Framework/skills/utility/day-end.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: utility
+
+  - name: gap-fill
+    spec: CCGS Skill Testing Framework/skills/utility/gap-fill.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: utility
+
+  - name: handoff
+    spec: CCGS Skill Testing Framework/skills/utility/handoff.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: utility
+
+  - name: lock-status
+    spec: CCGS Skill Testing Framework/skills/utility/lock-status.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: utility
+
+  - name: peer-review
+    spec: CCGS Skill Testing Framework/skills/review/peer-review.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: review
+
+  - name: team-status
+    spec: CCGS Skill Testing Framework/skills/utility/team-status.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: utility
+
+  - name: toolchain-setup
+    spec: CCGS Skill Testing Framework/skills/utility/toolchain-setup.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: utility
+
+  - name: toolchain-check
+    spec: CCGS Skill Testing Framework/skills/utility/toolchain-check.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: utility
+
+  - name: ue-asset-pipeline
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-asset-pipeline.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-automation-tests
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-automation-tests.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-bp-cpp-boundary
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-bp-cpp-boundary.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-build-package
+    spec: CCGS Skill Testing Framework/skills/pipeline/ue-build-package.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: high
+    category: pipeline
+
+  - name: ue-cpp-conventions
+    spec: CCGS Skill Testing Framework/skills/review/ue-cpp-conventions.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: review
+
+  - name: ue-enhanced-input
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-enhanced-input.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: authoring
+
+  - name: ue-gas-setup
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-gas-setup.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: high
+    category: authoring
+
+  - name: ue-insights-profile
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-insights-profile.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-mass-ai
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-mass-ai.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-metasounds
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-metasounds.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: authoring
+
+  - name: ue-niagara-vfx
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-niagara-vfx.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: authoring
+
+  - name: ue-physics-chaos
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-physics-chaos.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-plugin-dev
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-plugin-dev.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: authoring
+
+  - name: ue-replication-audit
+    spec: CCGS Skill Testing Framework/skills/review/ue-replication-audit.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: high
+    category: review
+
+  - name: ue-source-control
+    spec: CCGS Skill Testing Framework/skills/review/ue-source-control.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: review
+
+  - name: ue-umg-commonui
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-umg-commonui.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: authoring
+
+  - name: ue-world-partition
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-world-partition.md
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
 agents:
   # Tier 1 Directors
   - name: creative-director
@@ -1006,88 +1293,6 @@ agents:
     last_category: ""
     last_category_result: ""
     category: specialist
-
-  # Engine Specialists — Godot
-  - name: godot-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/godot/godot-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: godot-gdscript-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/godot/godot-gdscript-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: godot-csharp-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/godot/godot-csharp-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: godot-shader-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/godot/godot-shader-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: godot-gdextension-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/godot/godot-gdextension-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  # Engine Specialists — Unity
-  - name: unity-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/unity/unity-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: unity-ui-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/unity/unity-ui-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: unity-shader-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/unity/unity-shader-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: unity-dots-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/unity/unity-dots-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
-
-  - name: unity-addressables-specialist
-    spec: CCGS Skill Testing Framework/agents/engine/unity/unity-addressables-specialist.md
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    category: engine
 
   # Engine Specialists — Unreal
   - name: unreal-specialist

@@ -172,3 +172,9 @@ Verdict: **COMPLETE** — playtest report generated.
 - Act on the highest-priority finding category first.
 - After addressing design changes: re-run `/design-review` on the updated GDD.
 - After fixing bugs: re-run `/bug-triage` to update priorities.
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: `playtest --checklista F` - the bot run's report in `production/qa/wgl/` is input for the playtest record (5.7.x: may count for the gates; 5.8.x: advisory).
+<!-- wgl:end -->

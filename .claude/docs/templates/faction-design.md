@@ -164,3 +164,5 @@ Combat styles? Magic systems?]
 - Related areas: [Levels/regions where this faction appears]
 - Related questlines: [Story arcs involving this faction]
 - Affects: [economy, combat encounters, narrative branches]
+
+> Setting details (dimensions, materials, light, sounds, people, rules) go in `.claude/docs/templates/world-location-sheet.md`; empty fields = ask the author via `tools/ask.py`, never invent.

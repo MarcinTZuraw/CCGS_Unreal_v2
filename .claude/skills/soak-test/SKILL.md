@@ -337,3 +337,9 @@ If the verdict is FAIL, run `/smoke-check` again after fixing the issues."
 - **First soak should be `all` focus** — narrow focus (memory-only) is for
   regression soaks after a specific fix, not the first pass
 - **Ask before writing** — always confirm before creating the protocol file
+
+<!-- wgl:start -->
+## local bridge (optional)
+If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
+Use: `load` (local bridge load budgets, advisory) and `playtest` for long bot runs.
+<!-- wgl:end -->
