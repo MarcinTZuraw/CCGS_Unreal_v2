@@ -125,7 +125,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
 
-**Owner of:** `ue-metasounds`
+**Owner of:** `ue-metasounds`, `ue-weather-audio-and-gameplay-hooks`
 
-**Also uses:** `disc-audio-design`, `team-audio`, `ue-audio-insights`, `ue-audio-subtitles`, `ue-metasound-node-config`, `ue-niagara-flamethrower`, `ue-sequencer-anim-tools`
+**Also uses:** `disc-audio-design`, `team-audio`, `ue-audio-insights`, `ue-audio-subtitles`, `ue-metasound-node-config`, `ue-niagara-flamethrower`, `ue-sequencer-anim-tools`, `ue-weather-state-system`
 <!-- skill-routing:end -->

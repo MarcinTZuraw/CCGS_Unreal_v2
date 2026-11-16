@@ -28,6 +28,26 @@ Merged (kept as a section of a new skill, not a separate skill, because the work
 - MetaHuman 5.8 upgrade rules and scalable normals -> `ue-metahuman-runtime`.
 - Interchange 5.8 USD and uFBX changes -> `ue-interchange-58` (the CCGS import executor stays `ue-import-interchange`).
 
-Not written: the three 5.9-only topics (`ue-ai-toolsets`, `ue-sequencer-python`, `ue-web-wasm-webgpu`; marked unavailable on the pins in `KEVINPBUCKLEY-TOPIC-MAP.md`) and Ultra Dynamic Sky / Weather (waiting for the owner's decision).
+Not written: the three 5.9-only topics (`ue-ai-toolsets`, `ue-sequencer-python`, `ue-web-wasm-webgpu`; marked unavailable on the pins in `KEVINPBUCKLEY-TOPIC-MAP.md`) (Ultra Dynamic Sky / Weather: see the next batch).
 
 Index: every catalog skill entry now carries `plugin`, `role`, `engine`, `content_kind` and `keywords` (`tools/skill_index_build.py`), checked by `tests/lint/test_skill_index.py` with a fixture of example tasks; agents run `python tools/skill_index.py "<task>"` first.
+
+## 2026-11-16 - batch "wlasny_PP 3" (native sky and weather)
+
+| | Count |
+|---|---|
+| Skills before | 212 (109 slash commands + 103 knowledge) |
+| Skills after | 218 (109 slash commands + 109 knowledge) |
+| Added | 6 |
+| Dropped as duplicates | 0 |
+| Merged into an existing skill instead of a new one | 4 |
+
+Added (`wlasny_PP`, native UE features only, topic areas from the Ultra Dynamic Sky / Weather list in `KEVINPBUCKLEY-TOPIC-MAP.md`; pack not installed, nothing read or copied): `ue-sky-time-of-day`, `ue-clouds-and-fog-authoring`, `ue-weather-state-system`, `ue-weather-precipitation-surfaces`, `ue-weather-audio-and-gameplay-hooks`, `ue-sky-weather-performance`.
+
+Linked instead of a new skill (existing skill already owns the topic):
+- Fog Screen Space Scattering and heterogeneous volumes -> `ue-volumetrics`.
+- GI and reflections under a moving sun -> `ue-lumen-gi`; many local lights -> `ue-megalights`.
+- Foliage wind -> `ue-nanite-foliage` (Dynamic Wind).
+- MetaSound graph authoring -> `ue-metasounds`.
+
+Checked and left out: `r.Shadow.CSMShadowDepthReuse*` (on the 5.8 Directional Lights page, not in the Renderer source of either pin; recorded as a prohibition in `ue-sky-weather-performance`). Stars, moon disc and seasons have no native engine feature; the skills mark them as project-authored.

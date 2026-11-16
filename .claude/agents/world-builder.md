@@ -173,5 +173,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `ue-landscape-and-foliage`, `ue-mesh-terrain`, `ue-pcg-framework`
 
-**Also uses:** `team-level`, `team-narrative`, `ue-auto-landscape-materials`, `ue-fast-geometry-streaming`, `ue-interchange-58`, `ue-landscape-rvt-and-grass`, `ue-master-material-authoring`, `ue-metahuman-crowds`, `ue-nanite-foliage`, `ue-procedural-vegetation`
+**Also uses:** `team-level`, `team-narrative`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-fast-geometry-streaming`, `ue-interchange-58`, `ue-landscape-rvt-and-grass`, `ue-master-material-authoring`, `ue-metahuman-crowds`, `ue-nanite-foliage`, `ue-procedural-vegetation`, `ue-sky-time-of-day`, `ue-weather-precipitation-surfaces`
 <!-- skill-routing:end -->

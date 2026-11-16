@@ -3826,6 +3826,114 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-sky-time-of-day
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [world-builder, art-director, level-designer, gameplay-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "level-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["time of day", "day night", "day/night", "sun", "moon", "sky atmosphere", "skyatmosphere", "real time capture", "sun position", "sky", "time", "of", "day", "native"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: reference
+
+  - name: ue-clouds-and-fog-authoring
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [art-director, world-builder, performance-analyst]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["clouds", "volumetric cloud", "cloud shadows", "height fog", "volumetric fog", "fog", "overcast", "authoring", "native", "changing", "weather", "volumetric", "cloud", "component"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: reference
+
+  - name: ue-weather-state-system
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [technical-artist, game-designer, network-programmer, sound-designer]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "game-design", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["weather", "weather state", "weather transition", "weather preset", "material parameter collection", "mpc", "wind", "storm", "state", "system", "native", "machine", "presets", "data"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: reference
+
+  - name: ue-weather-precipitation-surfaces
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-artist
+    consumers: [world-builder, gameplay-programmer, performance-analyst]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["rain", "snow", "wetness", "puddles", "puddle", "lightning", "seasons", "season", "precipitation", "wet surfaces", "weather", "surfaces", "native", "camera"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: reference
+
+  - name: ue-weather-audio-and-gameplay-hooks
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: sound-designer
+    consumers: [audio-director, gameplay-programmer, game-designer, ai-programmer]
+    plugin: "none"
+    role: ["audio", "programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["weather audio", "rain sound", "thunder", "ambience", "weather gameplay", "wet traction", "weather", "audio", "gameplay", "hooks", "driven", "metasound", "inputs", "owner"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: reference
+
+  - name: ue-sky-weather-performance
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [technical-artist, engine-programmer, qa-tester, release-manager]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["sky performance", "cloud cost", "weather performance", "sky scalability", "fog cost", "atmosphere lut", "sky", "weather", "performance", "budgets", "scalability", "native", "atmosphere", "sample"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

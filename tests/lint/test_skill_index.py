@@ -16,6 +16,9 @@ KINDS = {"cpp", "blueprint", "mesh", "texture", "material", "vfx", "sound", "ani
 
 # (task, pin or None, skills of which at least one MUST be in the top 3)
 FIXTURE = [
+    ("Build a day night cycle with a moving sun and moon", None, {"ue-sky-time-of-day"}),
+    ("Make rain wet the ground and form puddles", None, {"ue-weather-precipitation-surfaces"}),
+    ("Blend weather presets from clear to storm with a transition", None, {"ue-weather-state-system"}),
     ("Add a smart object bench that NPCs can claim", None, {"ue-smart-objects"}),
     ("Set up OpenXR for a Quest headset", None, {"ue-xr-openxr"}),
     ("Flamethrower weapon effect", None, {"ue-niagara-flamethrower"}),

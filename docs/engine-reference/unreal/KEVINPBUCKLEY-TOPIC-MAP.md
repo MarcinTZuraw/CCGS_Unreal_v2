@@ -77,7 +77,18 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-web-wasm-webgpu` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
 | `ue-debugging-techniques` | ue-debugging-techniques (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 
-Marketplace asset pack topics (Ultra Dynamic Sky / Weather - a paid third-party pack, not part of Unreal Engine; no CCGS skill, and none should be written without the owner deciding to use that pack):
+Marketplace asset pack topics (Ultra Dynamic Sky / Weather - a paid third-party pack, not part of Unreal Engine and not installed here). No skill for the pack itself. On the owner's request (2026-11-16) the topic areas were covered by own native-engine skills (provenance `wlasny_PP`; no pack documentation, code, text or naming read or copied; SkyAtmosphere, Volumetric Cloud, Sky Light Real Time Capture, Exponential Height Fog, Directional Light, Niagara, Material Parameter Collections, MetaSounds only):
+
+| Topic area (from the list below) | Native skill |
+|---|---|
+| time, sun/moon/stars, setup and modes, simulation | `ue-sky-time-of-day` |
+| clouds, fog and atmosphere, lighting and shadows | `ue-clouds-and-fog-authoring` (+ `ue-volumetrics`, `ue-lumen-gi`, `ue-megalights`) |
+| modifiers/configs/state, setup and state, spatial weather | `ue-weather-state-system` |
+| material and screen effects, particles/lightning/wind, random/seasons/temperature | `ue-weather-precipitation-surfaces` (+ `ue-nanite-foliage` for foliage wind) |
+| sounds | `ue-weather-audio-and-gameplay-hooks` (+ `ue-metasounds`) |
+| performance/mobile/troubleshooting, cinematics rendering | `ue-sky-weather-performance` |
+
+Original topic list (names only):
 
 - `category.md`
 - `ue-uds-cinematics-rendering`

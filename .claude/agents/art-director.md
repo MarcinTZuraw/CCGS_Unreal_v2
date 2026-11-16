@@ -202,5 +202,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `art-bible`, `asset-spec`, `disc-create-game-assets`, `ue-metahuman-creator`
 
-**Also uses:** `asset-audit`, `ue-auto-landscape-materials`, `ue-composure`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-motion-design`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-substrate`
+**Also uses:** `asset-audit`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-composure`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-motion-design`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-sky-time-of-day`, `ue-substrate`
 <!-- skill-routing:end -->

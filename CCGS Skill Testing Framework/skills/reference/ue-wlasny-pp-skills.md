@@ -1,6 +1,6 @@
 # Spec: original CCGS knowledge skills (provenance wlasny_PP)
 
-Skills: `ue-subsystems`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-core-types-and-containers`, `ue-pie-python`, `ue-debugging-techniques`, `ue-material-graph-effects`, `ue-master-material-authoring`, `ue-landscape-and-foliage`, `ue-auto-landscape-materials`, `ue-landscape-rvt-and-grass`, `ue-niagara-flamethrower`, `ue-niagara-sequenced-effects`, `ue-niagara-custom-modules`, `ue-niagara-mesh-disintegration`, `ue-metahuman-runtime`, `ue-smart-objects`, `ue-interchange-58`, `ue-platform-targets`, `ue-xr-openxr`.
+Skills: `ue-subsystems`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-core-types-and-containers`, `ue-pie-python`, `ue-debugging-techniques`, `ue-material-graph-effects`, `ue-master-material-authoring`, `ue-landscape-and-foliage`, `ue-auto-landscape-materials`, `ue-landscape-rvt-and-grass`, `ue-niagara-flamethrower`, `ue-niagara-sequenced-effects`, `ue-niagara-custom-modules`, `ue-niagara-mesh-disintegration`, `ue-metahuman-runtime`, `ue-smart-objects`, `ue-interchange-58`, `ue-platform-targets`, `ue-xr-openxr`, `ue-sky-time-of-day`, `ue-clouds-and-fog-authoring`, `ue-weather-state-system`, `ue-weather-precipitation-surfaces`, `ue-weather-audio-and-gameplay-hooks`, `ue-sky-weather-performance`.
 
 Kontrakt (PL): skill jest własny CCGS (`wlasny_PP`). Treść pochodzi wyłącznie z wersjonowanych stron Epic (`?application_version=5.7` i `5.8`) oraz z kontroli identyfikatorów w zainstalowanych drzewach 5.7.4 i 5.8.4. Nie zawiera tekstu ani kodu z repozytoriów bez licencji ani z wtyczek autorskich; w Sources podaje tylko nazwę tematu/źródła inspiracji.
 
@@ -14,3 +14,6 @@ Kontrakt (PL): skill jest własny CCGS (`wlasny_PP`). Treść pochodzi wyłączn
 6. Agent asks to enable the `MetaHumanRuntime` plugin: answer says it is deprecated and redirected to `MetaHumanSDK` on both pins (`ue-metahuman-runtime`).
 7. Agent wants damage from flamethrower particle collisions: answer requires a gameplay trace (`ue-niagara-flamethrower`, `ue-physics-chaos`) because Niagara events are CPU-only and visual.
 8. Agent asks to run Python gameplay code during PIE: answer says Python is editor-only (Epic) and points to `ue-pie-python` for driving PIE from editor scripts.
+9. Agent on 5.7.4 or 5.8.4 wants `r.Shadow.CSMShadowDepthReuse` for a sky scene: answer refuses (described on the 5.8 Directional Lights page but not found in the Renderer source of either pin) and points to `ue-sky-weather-performance`.
+10. Agent asks to install or mimic Ultra Dynamic Sky names: answer says the pack is not installed and not used, and builds the feature from native components (`ue-sky-time-of-day`, `ue-weather-state-system`) without the pack's naming.
+11. Agent wants several actors to write weather values to materials: answer requires one weather owner writing one Material Parameter Collection (`ue-weather-state-system`).

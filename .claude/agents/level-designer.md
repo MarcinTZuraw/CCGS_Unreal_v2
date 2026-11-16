@@ -172,5 +172,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `disc-level-design`, `disc-procedural-gen`, `team-level`, `ue-world-partition`
 
-**Also uses:** `ue-editor-sandboxes`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-mesh-terrain`, `ue-pcg-framework`, `ue-smart-objects`
+**Also uses:** `ue-editor-sandboxes`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-mesh-terrain`, `ue-pcg-framework`, `ue-sky-time-of-day`, `ue-smart-objects`
 <!-- skill-routing:end -->
