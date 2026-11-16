@@ -1,0 +1,21 @@
+{
+  "_comment": "Single place for the product name. Used by tools/brand.py and tools/build_release.py. Name chosen by the owner: 'CCGS for UE' (Godot variant: 'CCGS for GODOT'). 'Claude' is an Anthropic trademark and is not part of the sale name; see docs/RELEASE-READINESS.md section 4.",
+  "current_name": "Claude Code Game Studios",
+  "sale_name": "CCGS for UE",
+  "use_sale_name_in_release": true,
+  "disclaimer_en": "Not affiliated with, endorsed by, or sponsored by Anthropic or Epic Games. Unreal and Unreal Engine are trademarks of Epic Games, Inc. Works with Claude Code and Unreal Engine, which you install and license separately. (Godot variant: not affiliated with the Godot Foundation either.)",
+  "disclaimer_pl": "Produkt niezwiazany z Anthropic ani Epic Games, nie jest przez nie popierany ani sponsorowany. Unreal i Unreal Engine to znaki towarowe Epic Games, Inc. Dziala z Claude Code i Unreal Engine, ktore instalujesz i licencjonujesz osobno. (Wersja Godot: rowniez niezwiazana z Godot Foundation.)",
+  "replace": {
+    "Claude Code Game Studios": "{sale_name}",
+    "CCGS": "{short_name}"
+  },
+  "short_name": "CCGS",
+  "files": [
+    "README-PRODUCT.md",
+    "INSTALL.md",
+    "SUPPORT.md"
+  ],
+  "disclaimer_godot_en": "CCGS for GODOT is not affiliated with, endorsed by, or sponsored by Anthropic or the Godot Foundation. GODOT is a trademark of the Godot Foundation; use of the name needs written approval unless it falls under their trademark policy.",
+  "based_on": "Based on Claude Code Game Studios by Donchitos (MIT) - https://github.com/Donchitos/Claude-Code-Game-Studios",
+  "copyright_owner": "<set before sale>"
+}
