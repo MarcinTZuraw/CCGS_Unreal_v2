@@ -290,7 +290,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- quodsoler/unreal-engine-skills `performance-optimization` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- gamedev-skills/awesome-gamedev-agent-skills `performance-optimization` (Apache-2.0, Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors), https://github.com/gamedev-skills/awesome-gamedev-agent-skills - licence and NOTICE: `docs/third-party-licenses/LICENSE-awesome-gamedev-agent-skills-Apache-2.0.txt`, `docs/third-party-licenses/NOTICE-awesome-gamedev-agent-skills.txt`.
 - https://github.com/gamedev-skills/awesome-gamedev-agent-skills
 - https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/application/targetframerate
 - https://docs.unity.com/en-us/engine/6000.3/manual/materials-and-shaders/shaders/shader-troubleshooting/shader-reduce-stalling/shader-prevent-stutter/shader-pso-trace-warming/shader-pso-introduction
