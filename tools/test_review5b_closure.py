@@ -1,5 +1,5 @@
 """Review I2/I3/M2: real local bytes/store; recording FAKE UE, never real UE."""
-import json,unittest
+import json,os,unittest
 from unittest.mock import patch
 import test_ue_fixture_import as fixtures
 
@@ -21,6 +21,15 @@ class Review5bTests(unittest.TestCase):
   marker=json.loads((c.root/'.ccgs-fixture.json').read_text())
   marker.update({key:c.m[key] for key in ('fixture_id','scope','mesh','material','source','pipeline')})
   (c.root/'.ccgs-fixture.json').write_text(json.dumps(marker))
+ def rename_or_skip(self,src,new):
+  # Win32 reserves device basenames (CON, PRN, AUX, NUL, COM1-9, LPT1-9, also with a trailing space or superscript
+  # digit) in every directory, so a file with such a name cannot be created on Windows and the on-disk variant is
+  # untestable there. The same names stay covered on Windows by the manifest-only identity tests. On POSIX the
+  # rename must succeed and the full preflight check runs; any rename failure there is still an error.
+  try:src.rename(new)
+  except OSError as e:
+   if os.name=='nt':self.skipTest('Windows cannot create reserved device name %r (%s)'%(new.name,e.__class__.__name__))
+   raise
  def rejected_preflight(self,c,**kw):
   before=c.ledger.read_bytes();tree={p.name:p.read_bytes() for p in c.store.iterdir() if p.is_file()}
   module=c.module()
@@ -98,7 +107,12 @@ class Review5bTests(unittest.TestCase):
    with self.subTest(mode=mode):
     c=self.fresh();parent=c.root/'Content/CCGSTest'/c.m['fixture_id']
     if mode=='case':parent.with_name(parent.name.lower()).mkdir()
-    elif mode=='both-case':parent.mkdir();parent.with_name(parent.name.lower()).mkdir()
+    elif mode=='both-case':
+     parent.mkdir()
+     # A case-insensitive filesystem (Windows NTFS, default macOS APFS) cannot hold two case-variant siblings;
+     # the single-alias 'case' mode still runs there. Case-sensitive filesystems (Linux CI) run this mode fully.
+     if parent.with_name(parent.name.lower()).exists():self.skipTest('case-insensitive filesystem: case-variant sibling directories cannot coexist')
+     parent.with_name(parent.name.lower()).mkdir()
     elif mode=='symlink':parent.symlink_to(c.root/'SourceArt',target_is_directory=True)
     else:parent.write_text('SYNTHETIC non-directory')
     self.rejected_preflight(c,execute=False);self.rejected_preflight(c)
@@ -108,11 +122,11 @@ class Review5bTests(unittest.TestCase):
     with self.subTest(kind=kind,name=name):
      c=self.fresh()
      if kind=='source':
-      new=c.root/'SourceArt'/(name+'.gltf');c.source.rename(new);c.source=new;c.m['source']=new.relative_to(c.root).as_posix()
+      new=c.root/'SourceArt'/(name+'.gltf');self.rename_or_skip(c.source,new);c.source=new;c.m['source']=new.relative_to(c.root).as_posix()
      elif kind=='project':
-      new=c.root/(name+'.uproject');c.project.rename(new);c.project=new;c.m['project']=new.name
+      new=c.root/(name+'.uproject');self.rename_or_skip(c.project,new);c.project=new;c.m['project']=new.name
      else:
-      package='/Game/CCGSTest/Pipelines/'+name;new=c.file_for(package);c.pfile.rename(new);c.pfile=new;c.m['pipeline']['asset']=package
+      package='/Game/CCGSTest/Pipelines/'+name;new=c.file_for(package);self.rename_or_skip(c.pfile,new);c.pfile=new;c.m['pipeline']['asset']=package
      self.rejected_preflight(c,execute=False);self.rejected_preflight(c);self.assertEqual(c.calls,[])
  def test_i3_receipt_path_or_prefix_corruption_zero_new_mutators(self):
   for field in ('source','pipeline','files','slot'):
@@ -130,9 +144,9 @@ class Review5bTests(unittest.TestCase):
     with self.subTest(name=name,field=field):
      c=self.fresh()
      if field=='source':
-      new=c.source.with_name(name+'.gltf');c.source.rename(new);c.source=new;c.m['source']=new.relative_to(c.root).as_posix()
+      new=c.source.with_name(name+'.gltf');self.rename_or_skip(c.source,new);c.source=new;c.m['source']=new.relative_to(c.root).as_posix()
      else:
-      new=c.project.with_name(name+'.uproject');c.project.rename(new);c.project=new;c.m['project']=new.name;c.context['project']=str(new)
+      new=c.project.with_name(name+'.uproject');self.rename_or_skip(c.project,new);c.project=new;c.m['project']=new.name;c.context['project']=str(new)
       data=json.loads(c.ledger.read_text());data['context']=c.context;c.ledger.write_text(json.dumps(data))
      marker=json.loads((c.root/'.ccgs-fixture.json').read_text());marker.update(source=c.m['source'],project=c.m['project']);(c.root/'.ccgs-fixture.json').write_text(json.dumps(marker))
      self.rejected_preflight(c,execute=False);self.rejected_preflight(c);self.assertEqual(c.calls,[])
