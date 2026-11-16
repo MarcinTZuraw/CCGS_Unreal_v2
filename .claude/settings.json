@@ -9,7 +9,41 @@
     "allow": [
       "Bash(dir *)",
       "Bash(python -m pytest *)",
-      "Bash(py -m pytest *)"
+      "Bash(py -m pytest *)",
+      "Bash(python tools/team.py *)",
+      "Bash(python tools/locks.py *)",
+      "Bash(py tools/team.py *)",
+      "Bash(py tools/locks.py *)",
+      "Bash(python tools/toolchain.py *)",
+      "Bash(py tools/toolchain.py *)",
+      "Bash(python tools/step.py *)",
+      "Bash(py tools/step.py *)",
+      "Bash(python tools/gate_precheck.py *)",
+      "Bash(py tools/gate_precheck.py *)",
+      "PowerShell(python -m pytest *)",
+      "PowerShell(py -m pytest *)",
+      "PowerShell(python tools/team.py *)",
+      "PowerShell(py tools/team.py *)",
+      "PowerShell(python tools/locks.py *)",
+      "PowerShell(py tools/locks.py *)",
+      "PowerShell(python tools/toolchain.py *)",
+      "PowerShell(py tools/toolchain.py *)",
+      "PowerShell(python tools/step.py *)",
+      "PowerShell(py tools/step.py *)",
+      "PowerShell(python tools/gate_precheck.py *)",
+      "PowerShell(py tools/gate_precheck.py *)",
+      "Bash(python tools/ask.py *)",
+      "Bash(py tools/ask.py *)",
+      "PowerShell(python tools/ask.py *)",
+      "PowerShell(py tools/ask.py *)",
+      "Bash(python tools/agent_mech.py *)",
+      "Bash(py tools/agent_mech.py *)",
+      "PowerShell(python tools/agent_mech.py *)",
+      "PowerShell(py tools/agent_mech.py *)",
+      "Bash(python tools/wgl.py *)",
+      "Bash(py tools/wgl.py *)",
+      "PowerShell(python tools/wgl.py *)",
+      "PowerShell(py tools/wgl.py *)"
     ],
     "deny": [
       "Bash(rm -rf *)",
@@ -159,6 +193,11 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/detect-gaps.sh\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/team-start.sh\"",
+            "timeout": 10
           }
         ]
       }
@@ -175,6 +214,49 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-push.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/lock-guard.sh\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__(write|edit|create|move|delete|remove|rename).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/lock-guard.sh\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/lock-guard.sh\" guard-bash",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-read.sh\"",
             "timeout": 10
           }
         ]
@@ -269,5 +351,6 @@
         ]
       }
     ]
-  }
+  },
+  "skillListingBudgetFraction": 0.03
 }

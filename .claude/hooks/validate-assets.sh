@@ -81,9 +81,9 @@ case "$FILE_PATH" in
 esac
 shopt -u nocasematch
 
-# Only check files under an asset root.
+# Only check files under an asset root (UE Content + SourceArt KEEP pipeline).
 case "$REL_PATH" in
-    assets/*|Assets/*|Content/*) ;;
+    assets/*|Assets/*|Content/*|SourceArt/*) ;;
     *) exit 0 ;;
 esac
 

@@ -401,9 +401,10 @@ else
     _AFTER=$(printf '%s' "$COMMAND" | LC_ALL=C awk '
         !f && match($0, /(^|[^A-Za-z0-9_.-])commit([ \t]|$)/) { f = 1; print substr($0, RSTART + RLENGTH); next }
         f { print }')
-    for _p in $(printf '%s' "$_AFTER" | LC_ALL=C grep -oE '(assets|Assets|Content)/[^[:space:]"'"'"';|&)]*'); do
+    while IFS= read -r _p; do
+        [ -n "$_p" ] || continue
         WT_FILES=$(printf '%s\n%s' "$WT_FILES" "$($_GIT diff --name-only -- "$_p" 2>/dev/null)")
-    done
+    done <<< "$(printf '%s' "$_AFTER" | LC_ALL=C grep -oE '(assets|Assets|Content)/[^[:space:]"'"'"';|&)]*')"
     # No tokeniser to read a `git add`'s paths: take every change and new file.
     if git_segment add "$COMMAND" >/dev/null || git_segment stage "$COMMAND" >/dev/null; then
         WT_FILES=$(printf '%s\n%s\n%s' "$WT_FILES" "$($_GIT diff --name-only 2>/dev/null)" \
@@ -603,7 +604,7 @@ fi
 # GDDs and have none of these sections, so they warned on every commit (#133).
 # Skip the names not_a_system_gdd() skips in gdd-structure-check.sh and
 # review-scope.sh; keep the three lists the same.
-DESIGN_FILES=$(echo "$STAGED" | grep -E '^design/gdd/' \
+DESIGN_FILES=$(echo "$STAGED" | grep -E '^design/gdd/[^/]+\.md$' \
   | grep -vE '/(game-concept|systems-index|game-pillars|gdd-cross-review-[^/]*|gameplay-tags|fixture-swap-ledger|entity-registry|sound-bible)\.md$')
 if [ -n "$DESIGN_FILES" ]; then
     WORKFLOW="standard"
