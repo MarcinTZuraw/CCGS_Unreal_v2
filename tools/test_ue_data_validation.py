@@ -62,7 +62,9 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.call(args)[0], 3)
 
     def test_outside_denied(self):
-        self.assertEqual(self.call(["run", "--uproject", str(self.project)])[0], 2)
+        # Checkout may sit under the Windows scratch root; force 'outside scratch' explicitly.
+        with patch.object(self.dv.common, "SCRATCH", r"Q:\ccgs-test-no-scratch"):
+            self.assertEqual(self.call(["run", "--uproject", str(self.project)])[0], 2)
 
     def test_allow_project_is_exact_file(self):
         for allow in (self.root, self.root / "other.uproject"):

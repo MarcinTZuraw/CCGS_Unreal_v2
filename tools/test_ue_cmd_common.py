@@ -42,8 +42,11 @@ class CommonTests(unittest.TestCase):
         mocked.assert_not_called()
         self.assertFalse((self.root/'logs').exists())
     def test_exact_project_optin_and_boundary(self):
-        for allow in (None,str(self.root),str(self.root/'other.uproject')):
-            with self.subTest(allow=allow):self.assertEqual(self.execute(allow_project=allow)['exit_code'],2)
+        # The checkout itself may live under the Windows scratch root (git worktrees under the scratch root);
+        # point SCRATCH elsewhere so 'no opt-in' really means outside scratch on every machine.
+        with patch.object(self.common,'SCRATCH',r'Q:\ccgs-test-no-scratch'):
+            for allow in (None,str(self.root),str(self.root/'other.uproject')):
+                with self.subTest(allow=allow):self.assertEqual(self.execute(allow_project=allow)['exit_code'],2)
         self.assertFalse(self.common.inside(self.root.with_name(self.root.name+'neighbor'),self.root))
     def test_missing_engine(self):
         self.assertEqual(self.execute(ue_root=str(self.root/'missing'))['exit_code'],3)
