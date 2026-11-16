@@ -521,3 +521,67 @@ Find or focus an open editor with `IAssetEditorInstance* Instance = GEditor->Get
 - `ue-actor-component-architecture` — actor and component classes whose details panels you customize
 - `ue-project-context` — writing and consuming `.agents/ue-project-context.md`
 - `ue-blueprint-cpp-interop` — exposing C++ to Blueprint: UFUNCTION/UPROPERTY meta keys, latent actions and async nodes
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when editor tools, detail customizations or editor modules are written in C++.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Apply the "Editor Module Setup" section where the task touches it
+3. Apply the "Detail Customizations" section where the task touches it
+4. Apply the "Editor Utility Widgets and Scripted Actions" section where the task touches it
+5. Apply the "Menus and Toolbars" section where the task touches it
+6. Apply the "Editor Subsystems" section where the task touches it
+7. Apply the "Transactions and Editor Delegates" section where the task touches it
+8. Apply the "Editor Modes" section where the task touches it
+9. Apply the "Asset Types Factories and Thumbnails" section where the task touches it
+10. Apply the "Asset Editor Toolkits" section where the task touches it
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER put editor-only code in runtime modules.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: compiled editor module and a working tool demo.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Editor code lives in Editor modules
+- [ ] Transactions support undo
+- [ ] Tools validate input
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Identifiers checked in both trees: 160; 0 only in 5.8.4 (see the table above). |
+| 5.8.4 | Upstream target; 0 identifiers only in 5.7.4 (removed or renamed in 5.8). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (none found); the upstream text targets 5.8.
+- 5.8.4: identifiers only in 5.7.4 (removed or renamed): none found. Respect the upstream "Deprecated - do not use" table on both pins.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `ue-editor-tools` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/quodsoler/unreal-engine-skills
+- Repository: `docs/UE_SKILLS_IMPORTED.md`
+<!-- skill-contract:end -->

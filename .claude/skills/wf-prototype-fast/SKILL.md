@@ -129,3 +129,67 @@ Run these yourself before handing the prototype to the user:
 - `game-feel`: juice, only after the verb is proven.
 - Engine cores (`godot-gdscript`, `phaser-core`, `love2d-core`, `unity-csharp-scripting`, ...)
   for the greybox itself and for the rewrite after a keep.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a very fast prototype must be built.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Write the brief first to `prototypes/<idea>/BRIEF.md` (Pattern 1) and confirm it with the
+3. Default to throwaway. Hard-code values, one file is fine, no architecture. Choose "keep"
+4. Contain it. Build in `prototypes/<idea>/` (a separate project or folder the main game
+5. Greybox everything but the verb. Boxes, circles, capsules, the engine's default font,
+6. Instrument the question. Draw a debug HUD with the values being judged (speed, jump
+7. Run it yourself first (Verify), then ask the user to play without explanation and
+8. Make the call against the brief and append it to `BRIEF.md`: keep (schedule a rewrite in
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER keep prototype shortcuts in production code.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the prototype build and the answered question.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] One question is answered
+- [ ] Results are recorded
+- [ ] Code is marked throwaway
+- [ ] Polishing too early. Art, menus and audio make a flat verb look finished and delay the
+- [ ] No kill criteria. Without a written "kill if", every prototype "has potential" and nothing
+- [ ] Building systems instead of the mechanic. Inventory, saves and settings are not the
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill wf-prototype-fast` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `prototype-fast` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+<!-- skill-contract:end -->

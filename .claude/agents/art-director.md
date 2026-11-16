@@ -196,7 +196,9 @@ Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyśl
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-**Owner of:** `art-bible`, `asset-spec`, `blender-city-builder`, `disc-create-game-assets`, `ue-metahuman-creator`
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
+
+**Owner of:** `art-bible`, `asset-spec`, `disc-create-game-assets`, `ue-metahuman-creator`
 
 **Also uses:** `asset-audit`, `ue-composure`, `ue-motion-design`, `ue-substrate`
 <!-- skill-routing:end -->

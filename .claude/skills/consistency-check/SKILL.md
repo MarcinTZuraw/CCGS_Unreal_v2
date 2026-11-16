@@ -1,6 +1,6 @@
 ---
 name: consistency-check
-description: "Scan GDDs against the entity registry for cross-document conflicts. Grep-first approach targets conflicting sections, different stats."
+description: "Scan GDDs against the entity registry for cross-document conflicts. Grep-first approach targets conflicting sections, different stats. MUST use when several design documents must be checked against each other for contradictions."
 owners: [game-designer, narrative-director]
 argument-hint: "[full | since-last-review | entity:<name> | item:<name>]"
 user-invocable: true
@@ -368,3 +368,62 @@ next step, then record via `log_decision` (no widget).
 - **If STALE REGISTRY**: Update the registry (Phase 6), then re-run to verify.
 - Run `/consistency-check` after writing each new GDD to catch issues early,
   not at architecture time.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when several design documents must be checked against each other for contradictions.
+
+### 2. Mandatory steps (in order)
+
+1. Read the inputs this skill names (project files, GDDs, sprint or team files) from disk; anything missing is logged with `python tools/ask.py` or `/gap-fill`, never guessed.
+2. Parse Arguments and Load Registry
+3. Locate In-Scope GDDs
+4. Grep-First Conflict Scan
+5. Deep Investigation (Conflicts Only)
+6. Output Report
+7. Registry Corrections
+8. Session State and Closing
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER resolve a contradiction by choosing a side yourself; route it to the document owners.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: a consistency report listing each contradiction with both sources quoted and the owner to decide.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Numbers, names and rules are compared across GDDs, not only headings
+- [ ] Each finding quotes both conflicting lines with file paths
+- [ ] Resolved items link to the change that fixed them
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Engine-agnostic process; applies unchanged. |
+| 5.8.4 | Engine-agnostic process; applies unchanged. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+<!-- skill-contract:end -->

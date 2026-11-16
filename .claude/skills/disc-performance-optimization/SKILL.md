@@ -228,3 +228,73 @@ Last verified: 2026-11-11.
   (https://create.roblox.com/docs/assistant/skills.md).
 - RenderDoc 1.47 (2026-10-31), Tracy 0.15.0 (2026-11-05), Unity Project Auditor package 3.2.0
   (2026-11-03): GitHub releases and the Unity package registry.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when frame time, memory or loading performance must be improved engine-agnostically.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Turn the complaint into a number. Target FPS gives the budget: 60 FPS is 16.67 ms, 30 is
+3. Uncap before measuring. VSync and frame caps hide headroom: a 4 ms frame and a 15 ms
+4. Profile a release-like build on target hardware. Editor and debug builds add overhead
+5. Split CPU from GPU. Compare main-thread, render-thread and GPU time. The side closest to
+6. Fix the single biggest cost, preferring doing less work (cache, partition space, run less
+7. Re-measure the same scene on the same machine, three runs each, and keep or revert on
+8. Set budgets per subsystem and per asset so the fix stays fixed, and add the frame-time
+9. Report the scene, hardware, build type, before and after (average and p95 or p99 frame
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER optimise without a before capture; NEVER claim a gain without an after capture.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: before/after captures with frame time, memory and the change list.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Bottleneck is identified (CPU game, render, GPU, memory, IO) before changes
+- [ ] Gains are measured on the target hardware
+- [ ] Regressions in visuals or gameplay are checked
+- [ ] Measuring with VSync on. The frame rate sits at the refresh rate until the frame is
+- [ ] Reading `TIME_PROCESS` every frame in Godot. It is the worst frame of the last second,
+- [ ] Shader and pipeline compile hitches the first time an effect, enemy or material appears,
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-performance-optimization` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `performance-optimization` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/application/targetframerate
+- https://docs.unity.com/en-us/engine/6000.3/manual/materials-and-shaders/shaders/shader-troubleshooting/shader-reduce-stalling/shader-prevent-stutter/shader-pso-trace-warming/shader-pso-introduction
+- https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine
+- https://create.roblox.com/docs/performance-optimization/microprofiler.md
+- https://create.roblox.com/docs/assistant/skills.md
+<!-- skill-contract:end -->

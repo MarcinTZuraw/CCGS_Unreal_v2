@@ -97,3 +97,65 @@ Write more only when the user asks for it. A plan for code that doesn't exist ye
 - `$prototype-fast`: finding out whether a mechanic is fun; write its feature note once it is kept.
 - `$game-jam`: scoping under a deadline. Jam docs are the GDD page and nothing else.
 - `$level-design`: layouts, pacing and encounters for individual levels.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a game documentation set must be produced quickly.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Look before writing.
+3. Pick the mode and read its section in [references/workflow-modes.md](references/workflow-modes.md):
+4. Write. Use the template for the doc you are creating and [references/doc-rules.md](references/doc-rules.md) for where each fact lives, decision rows ...
+5. Verify. Run the checker on the docs folder (paths are relative to this skill's folder; use `python` where `python3` doesn't exist):
+6. Hand off in a few lines: the docs created or changed (as links, or the diff for a small edit), the substance in 2 to 4 lines, the `[ASSUMPTION]`s and ...
+7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER produce docs that contradict existing GDDs.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the doc files and a consistency check.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Docs follow the templates
+- [ ] Cross-links resolve
+- [ ] Open questions are listed
+- [ ] "Draft a GDD" produced 20+ files. Writing a design note, an implementation plan and a test plan for every MVP feature, plus an ARCHITECTURE.md, ...
+- [ ] The GDD came back as an empty template. Pillars and a feature list with every rule deferred give the user nothing to build or argue with. Propose the ...
+- [ ] Unasked extras in the user's doc or reply. To-dos written into their GDD, offers to restructure, "want me to write more docs?" lines. Edit what was ...
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill wf-game-docs` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `game-docs` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+<!-- skill-contract:end -->

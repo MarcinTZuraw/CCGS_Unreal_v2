@@ -1,6 +1,6 @@
 ---
 name: ue-enhanced-input
-description: "Enhanced Input workflow - Input Actions, Mapping Contexts, triggers/modifiers, C++ binding, runtime remapping and UI/CommonUI interplay."
+description: "Enhanced Input workflow - Input Actions, Mapping Contexts, triggers/modifiers, C++ binding, runtime remapping and UI/CommonUI interplay. MUST use when input is set up with Enhanced Input (actions, mapping contexts, modifiers, triggers)."
 owners: [gameplay-programmer, ui-programmer, accessibility-specialist]
 argument-hint: "[setup|audit|remap]"
 user-invocable: true
@@ -53,3 +53,65 @@ Recommended next: `/ue-umg-commonui`.
 - 5.7: legacy input mappings warn (`bEnabledLegacyMappingDeprecationWarnings`); `ENHANCED_INPUT_ALLOW_LEGACY_BINDING` in `.Build.cs` keeps legacy key bindings during migration.
 - 5.8: Raw Input plugin deprecated in favour of "Game Input for Windows"; fixes behind CVars `EnhancedInput.IgnoreHeldKeysOnFlush` and `EnhancedInput.CorrectTouchBoolActionKeys` (default on); `UE_USE_LEGACY_INPUT_DEVICE_SCOPE` restores `FInputDeviceScope`.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when input is set up with Enhanced Input (actions, mapping contexts, modifiers, triggers).
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Project wiring. `EnhancedInput` in `Build.cs`; Project Settings -> Input -> Default Classes are `EnhancedPlayerInput` and `EnhancedInputComponent` ...
+3. Assets. One `UInputAction` per intent with the right value type (bool/Axis1D/Axis2D/Axis3D); `UInputMappingContext` per mode (gameplay, vehicle, ...
+4. Binding in C++. Add the context via `UEnhancedInputLocalPlayerSubsystem::AddMappingContext(Context, Priority)` on the local player (client only, ...
+5. Priorities and consumption. Higher-priority contexts consume keys: menus above gameplay; document the priority table (context, priority, owner) in ...
+6. Remapping. Use the engine's user-settings path for player-mappable keys (`UEnhancedInputUserSettings`, enabled in Project Settings -> Enhanced Input; ...
+7. UI interplay. CommonUI routes menu input through its own input action data tables and `CommonInputSubsystem` (see `/ue-umg-commonui`); do not bind ...
+8. Accessibility. Hold-vs-toggle options, remapping for every action, no mandatory rapid repeats; ask `accessibility-specialist` for review through ...
+9. Verify. `showdebug enhancedinput` in PIE; add an automation or functional test that injects an input action where feasible (`/ue-automation-tests`).
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER bind input with legacy axis/action mappings in new code.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: Input Action and Mapping Context assets and an in-game input test.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Contexts have priorities
+- [ ] Actions are rebindable through user settings
+- [ ] Triggers and modifiers are tested per device
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-enhanced-input` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

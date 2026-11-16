@@ -48,6 +48,8 @@ class SkillOwnership(unittest.TestCase):
         for s, o in self.owners.items():
             for i, a in enumerate(o):
                 block = self.block(a)
+                if s in (flist(frontmatter(self.agents[a]), "skills") or []) and "**Preloaded:**" in block:
+                    continue
                 label = "**Owner of:**" if i == 0 else "**Also uses:**"
                 line = next((l for l in block.splitlines() if l.startswith(label)), "")
                 if "`%s`" % s not in line:

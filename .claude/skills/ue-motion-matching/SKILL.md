@@ -1,6 +1,6 @@
 ---
 name: ue-motion-matching
-description: "Motion Matching via the Pose Search plugin: Pose Search Schema, Database, Motion Matching node, debugging; 5.7 Chooser integration (Experimental) to filter assets with game logic."
+description: "Motion Matching via the Pose Search plugin: Pose Search Schema, Database, Motion Matching node, debugging. MUST use when character locomotion uses Motion Matching (Pose Search) and Choosers."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -78,3 +78,68 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-mover`
 - `ue-ik-retargeting`
 - `ue-cpp-gameplay`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when character locomotion uses Motion Matching (Pose Search) and Choosers. Do NOT use it for: Simple NPCs where state machines suffice; retargeting -> `ue-ik-retargeting`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Enable Pose Search (Edit > Plugins > Animation), restart.
+3. Create a Pose Search Schema (Content Browser > Animation > Motion Matching > Pose Search Schema) for the skeleton; create a Database; add the Motion ...
+4. Use Epic's Game Animation Sample project for advanced setups (owner downloads Fab/samples).
+5. 5.7: use the Pose Search field in Choosers to filter per-asset results by game logic (Experimental).
+6. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER add animation to a database without checking its tags and costs.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: Pose Search databases, Chooser tables and locomotion captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Database coverage is checked for gaps
+- [ ] Search cost is measured
+- [ ] Transitions are reviewed in motion
+- [ ] Use the Rewind Debugger / motion matching debug tools to inspect chosen poses and costs.
+- [ ] Memory budget of databases on target platforms.
+- [ ] Database size grows with data; profile memory.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Pose Search available; Motion Matching Chooser integration Experimental. |
+| 5.8.4 | Available (doc page for 5.8; ChaosMover adds trajectory prediction for motion-matching workflows). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `PoseSearch` (Pose Search): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `Chooser` (Chooser): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#motionmatchingchooserintegration(experimental)
+<!-- skill-contract:end -->

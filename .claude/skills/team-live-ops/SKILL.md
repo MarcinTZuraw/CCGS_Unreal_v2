@@ -1,6 +1,6 @@
 ---
 name: team-live-ops
-description: "Orchestrate the live-ops team — live-ops-designer, economy-designer, analytics-engineer, community-manager, writer — for a season or live event."
+description: "Orchestrate the live-ops team — live-ops-designer, economy-designer, analytics-engineer, community-manager, writer — for a season or live event. MUST use when live content (events, seasons, economy changes) needs coordination."
 owners: [live-ops-designer, economy-designer, community-manager, analytics-engineer]
 argument-hint: "[season name or event description] [--review full|lean|solo]"
 user-invocable: true
@@ -241,3 +241,63 @@ Verdict: **COMPLETE** — season plan produced and handed off for production.
 - If the run ended **BLOCKED** on an ethics flag: revise the economy design against
   `design/live-ops/ethics-policy.md` and re-run `/team-live-ops`; the three steps
   above wait for a COMPLETE plan.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when live content (events, seasons, economy changes) needs coordination.
+
+### 2. Mandatory steps (in order)
+
+1. Read the inputs this skill names (project files, GDDs, sprint or team files) from disk; anything missing is logged with `python tools/ask.py` or `/gap-fill`, never guessed.
+2. Resolve Config
+3. Season/Event Scoping
+4. Narrative Theme
+5. Economy Design (parallel with Phase 4)
+6. Analytics and Success Metrics (parallel with Phase 3)
+7. Content Writing (parallel)
+8. Player Communication Plan
+9. Review and Sign-off
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER change a live economy without a balance check.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the live-ops plan, balance check and telemetry plan.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Event schedule has owners
+- [ ] Economy impact is modelled
+- [ ] Telemetry measures success
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Engine-agnostic process; applies unchanged. |
+| 5.8.4 | Engine-agnostic process; applies unchanged. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+<!-- skill-contract:end -->

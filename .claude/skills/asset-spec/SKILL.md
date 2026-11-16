@@ -1,6 +1,6 @@
 ---
 name: asset-spec
-description: "Per-asset visual specs plus AI generation prompts from GDDs and character profiles. After the art bible."
+description: "Per-asset visual specs plus AI generation prompts from GDDs and character profiles. After the art bible. MUST use when a new asset (mesh, texture, material, sound, animation) must be specified before anyone creates or sources it."
 owners: [art-director, technical-artist]
 argument-hint: "[system:<name> | level:<name> | character:<name>] [--review full|lean|solo]"
 user-invocable: true
@@ -411,3 +411,64 @@ Every phase follows: **Identify → Confirm → Generate → Review → Approve 
 
 - Run `/asset-spec [next-context]` to continue speccing remaining systems, levels, or characters
 - Run `/asset-audit` to validate delivered assets against the written specs and identify gaps or mismatches
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a new asset (mesh, texture, material, sound, animation) must be specified before anyone creates or sources it.
+
+### 2. Mandatory steps (in order)
+
+1. Read the inputs this skill names (project files, GDDs, sprint or team files) from disk; anything missing is logged with `python tools/ask.py` or `/gap-fill`, never guessed.
+2. Entity & Screen Inventory (runs when no arguments and no existing inventory)
+3. — Gather from docs
+4. — Build proposed inventory
+5. — Present and collaborate
+6. — Write inventory
+7. Parse Arguments
+8. Gather Context
+9. Asset Identification
+10. Spec Generation
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER specify an asset with no gameplay or art-bible reason; trace each one to a GDD or story.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: an asset spec file with purpose, budgets, naming, pipeline target and acceptance criteria per asset.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Budgets (tris, texture resolution, memory) are numeric and per platform
+- [ ] The spec names the import path (Interchange / FBX / glTF) and target folder
+- [ ] Acceptance criteria are testable by asset-audit
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Engine-agnostic process; applies unchanged. |
+| 5.8.4 | Engine-agnostic process; applies unchanged. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+<!-- skill-contract:end -->

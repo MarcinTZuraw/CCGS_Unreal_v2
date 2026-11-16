@@ -222,7 +222,9 @@ Prefer `ue-packaging`, `wf-steam-publish`, `wf-itch-publish`. Pins: UE 5.7.4 and
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-**Owner of:** `changelog`, `day-one-patch`, `hotfix`, `launch-checklist`, `release-checklist`, `team-release`, `wf-itch-publish`, `wf-steam-publish`
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Also uses:** `patch-notes`, `ue-build-package`, `ue-cook-iteration`, `ue-movie-render-graph`, `ue-packaging`
+**Owner of:** `day-one-patch`, `hotfix`, `launch-checklist`, `team-release`, `wf-itch-publish`, `wf-steam-publish`
+
+**Also uses:** `ue-build-package`, `ue-cook-iteration`, `ue-movie-render-graph`, `ue-packaging`
 <!-- skill-routing:end -->

@@ -1,6 +1,6 @@
 ---
 name: ue-mesh-terrain
-description: "UE 5.8 Mesh Terrain (Experimental): 3D mesh-based terrain with non-destructive modifiers, priority layers, weight channels, PCG Query/Write nodes, World Partition/OFPA. Plugins MeshPartition, MeshTerrainMode. 5.8.4 only."
+description: "UE 5.8 Mesh Terrain (Experimental): 3D mesh-based terrain with non-destructive modifiers, priority layers, weight channels, PCG Query/Write nodes, World Partition/OFPA. Plugins MeshPartition. MUST use when terrain is built with Mesh Terrain."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -88,3 +88,75 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-pcg-framework`
 - `ue-procedural-vegetation`
 - `ue-fast-geometry-streaming`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when terrain is built with Mesh Terrain. Do NOT use it for: 5.7.4 projects or shipping-critical terrain where Experimental is not accepted -> Landscape and `/ue-world-partition`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Confirm the 5.8 pin and get `technical-director` sign-off (Experimental) through `/architecture-decision`.
+3. Enable the four plugins listed above (edits `.uproject`; lock and ask). Mesh Terrain mode then appears with tabs Create, Edit, Modifiers, Sculpt, ...
+4. Create the base mesh partition actor (Create tab) or convert static meshes / primitive shapes (Edit, Shapes); configure a Mesh Partition Definition ...
+5. Build the look with modifiers on priority layers; sculpt/paint requires selecting a modifier first. Use the Mesh Partition Outliner (Tools > Mesh ...
+6. PCG: the mesh partition Query node loads surface geometry in the PCG volume (convert with ToPoint); the Write node writes back modified points - ...
+7. Team work: Mesh Terrain is integrated with World Partition and OFPA (5.8 release notes); preview sections exist to reduce revision-control contention ...
+8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER mix Landscape and Mesh Terrain on one area without an ADR.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the terrain assets and performance captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Feature status per pin is recorded
+- [ ] Streaming and LOD are tested
+- [ ] Collision is verified
+- [ ] Iterate with the Outliner timings; report the slowest modifiers.
+- [ ] PIE cold start in an unloaded cell; compare streaming with the World Partition tools (`/ue-world-partition`).
+- [ ] Anything not measured is `NOT ASSESSED`.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Not available (Mesh Partition plugins are absent in 5.7.4; use Landscape). |
+| 5.8.4 | Experimental. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `MeshPartition` (Mesh Partition): present in 5.8.4; EnabledByDefault 5.8.4: not set - enable it explicitly when it is not on by default.
+- Plugin `MeshPartitionWater` (Mesh Partition Water): present in 5.8.4; EnabledByDefault 5.8.4: not set - enable it explicitly when it is not on by default.
+- Plugin `PCGMeshPartitionInterop` (Procedural Content Generation Framework (PCG) Mesh Partition Interop): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `MeshTerrainMode` (Mesh Terrain Mode): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-terrain-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/accessing-mesh-terrain-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/crafting-mesh-terrain-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/pcg-and-mesh-terrain-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#meshterrain(experimental)
+- https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available
+<!-- skill-contract:end -->

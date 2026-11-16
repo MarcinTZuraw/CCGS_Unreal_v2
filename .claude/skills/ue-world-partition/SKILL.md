@@ -1,6 +1,6 @@
 ---
 name: ue-world-partition
-description: "World Partition setup and audit - grid and streaming config, spatial loading flags, Data Layers, HLOD, One File Per Actor and team workflow, builders and commandlets."
+description: "World Partition setup and audit - grid and streaming config, spatial loading flags, Data Layers, HLOD, One File Per Actor and team workflow, builders and commandlets. MUST use when large worlds use World Partition."
 owners: [level-designer, engine-programmer, technical-artist]
 argument-hint: "[map-name] [audit|convert|hlod]"
 user-invocable: true
@@ -50,3 +50,65 @@ Recommended next: `/ue-source-control`.
 
 - 5.8 adds World Partition / World Streaming Insights (experimental), HLOD build for a selected region and Mesh Terrain (experimental, WP/OFPA aware); 5.7 has the Custom HLOD actor class and reworked HLOD layers. Do not prescribe 5.8-only tools in a 5.7 project.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when large worlds use World Partition.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Is it needed? Small or interior maps stay as non-partitioned levels. Open-world or large maps (roughly beyond a few km of play space or heavy actor ...
+3. Config audit. Runtime grid(s): cell size and loading range match the longest gameplay sight line and the streaming budget; actors that must always ...
+4. Data Layers. Editor-only layers for working sets, Runtime layers for gameplay states (day/night, quest phases) with explicit activation owners in ...
+5. HLOD. HLOD layers defined; build with the `WorldPartitionBuilderCommandlet` (HLOD builder) from the installed editor - run in the background, ...
+6. One File Per Actor and teamwork. OFPA means each actor is its own file: several agents/people may edit one map concurrently, but every touched actor ...
+7. Navigation and AI. Navmesh streaming (runtime generation, nav invokers where applicable) and Mass/AI spawners checked for streaming safety ...
+8. Verify. In PIE: `wp.Runtime.ToggleDrawRuntimeHash2D` (confirm exact console variable in the engine reference) and World Partition editor window; test ...
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER edit a partitioned world without data layer and streaming checks.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: World Partition settings, streaming tests and captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Streaming hitches are measured
+- [ ] Data layers are documented
+- [ ] One File Per Actor is used for collaboration
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-world-partition` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://usourcecontrol.com/guides/one-file-per-actor-source-control
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

@@ -521,3 +521,67 @@ Declare the class `UCLASS(config = Game, defaultconfig, meta = (DisplayName = "M
 - `ue-materials-rendering` — material instances, parameter collections, render targets and post process
 - `ue-procedural-generation` — PCG graphs, procedural and dynamic meshes, instancing and splines
 - `ue-ui-umg-slate` — UMG widgets, Slate, Common UI and MVVM
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when designer data is modelled with data assets, data tables, curve tables or soft references.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Apply the "Choosing a Data Container" section where the task touches it
+3. Apply the "Data Assets" section where the task touches it
+4. Apply the "Data Tables" section where the task touches it
+5. Apply the "Curve Tables and Composite Tables" section where the task touches it
+6. Apply the "Async Loading" section where the task touches it
+7. Apply the "Asset Manager" section where the task touches it
+8. Apply the "Cook Rules" section where the task touches it
+9. Apply the "Asset Registry Queries" section where the task touches it
+10. Apply the "Data Registry" section where the task touches it
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER hard-load large data that soft references and the Asset Manager can stream.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: compiled code, the data assets/tables and a load test.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Data is editable by designers without code changes
+- [ ] Large assets load asynchronously
+- [ ] Primary asset types are registered
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Identifiers checked in both trees: 64; 1 only in 5.8.4 (see the table above). |
+| 5.8.4 | Upstream target; 1 identifiers only in 5.7.4 (removed or renamed in 5.8). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (`UE_ENABLE_STREAMABLE_JIT_ASYNC_LOADING`); the upstream text targets 5.8.
+- 5.8.4: identifiers only in 5.7.4 (removed or renamed): `AMyCharacter`. Respect the upstream "Deprecated - do not use" table on both pins.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `ue-data-assets-tables` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/quodsoler/unreal-engine-skills
+- Repository: `docs/UE_SKILLS_IMPORTED.md`
+<!-- skill-contract:end -->

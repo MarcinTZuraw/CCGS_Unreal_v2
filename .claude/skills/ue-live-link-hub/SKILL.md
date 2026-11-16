@@ -1,6 +1,6 @@
 ---
 name: ue-live-link-hub
-description: "Live Link Hub (plugin LiveLinkHub): stream/record mocap to editors; 5.7 data preview, broadcast component, pausable subjects, Unreal Device (Exp); 5.8 production-ready device framework, timecode, video monitoring."
+description: "Live Link Hub (plugin LiveLinkHub): stream/record mocap to editors; 5.7 data preview, broadcast component, pausable subjects, Unreal Device (Exp). MUST use when Live Link Hub is used for mocap or device streaming."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -82,3 +82,72 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-metahuman-animator`
 - `ue-ik-retargeting`
 - `ue-sequencer-anim-tools`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when Live Link Hub is used for mocap or device streaming. Do NOT use it for: Solving facial capture -> `ue-metahuman-animator`. Retargeting -> `ue-ik-retargeting`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. 5.7: preview Live Link data with the Live Link Data Preview actor; turn actors into Live Link subjects with the Live Link Broadcast component ...
+3. 5.8: device framework controls recording devices over IP (Live Link Face, AJA decks, Sound Devices recorders, OBS); set timecode/timestep of all ...
+4. Mocap Manager (5.7): dynamic prop attachment component, improved performer mesh creation; (5.8 Beta): auto-cameras, custom workflow UIs, face ...
+5. Recordings from older versions can be upgraded from the recording list's right-click menu (5.7).
+6. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER record takes without timecode sync.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the Live Link Hub setup and a recorded take.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Timecode is synced
+- [ ] Latency is measured
+- [ ] Devices and subjects are documented
+- [ ] Dry-run a take end-to-end; confirm timecode matches across clients.
+- [ ] Unrun steps are `NOT ASSESSED`.
+- [ ] Broadcast animation framerate equals the game-thread framerate (5.7 notes).
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Available; Live Link Hub Unreal Device is Experimental. |
+| 5.8.4 | Production-Ready (Epic's 5.8 announcement); Mocap Manager is Beta. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `LiveLinkHub` (Live Link Hub): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `LiveLink` (Live Link): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `LiveLinkDevice` (Live Link Device Framework): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `LiveLinkUnrealDevice` (Live Link Hub Unreal Device): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/live-link-hub-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/live-link-hub-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#virtualproduction
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#livelinkhub-deviceframework
+- https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available
+<!-- skill-contract:end -->

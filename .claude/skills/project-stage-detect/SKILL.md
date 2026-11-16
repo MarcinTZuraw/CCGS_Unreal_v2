@@ -1,6 +1,6 @@
 ---
 name: project-stage-detect
-description: "Analyze project state, detect stage, identify gaps, recommend next steps. 'Where are we in development?'"
+description: "Analyze project state, detect stage, identify gaps, recommend next steps. 'Where are we in development?'. MUST use when the current development stage of the project must be determined."
 owners: [producer, technical-director]
 argument-hint: "[optional: role filter like 'programmer' or 'designer']"
 user-invocable: true
@@ -291,3 +291,60 @@ This skill follows the collaborative design principle:
 5. **Get Approval**: "May I write to production/project-stage-report.md?"
 
 **Never** silently write files. **Always** show findings and ask before creating artifacts.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when the current development stage of the project must be determined.
+
+### 2. Mandatory steps (in order)
+
+1. Read the inputs this skill names (project files, GDDs, sprint or team files) from disk; anything missing is logged with `python tools/ask.py` or `/gap-fill`, never guessed.
+2. Apply the "Workflow" section where the task touches it
+3. Apply the "Completeness Overview" section where the task touches it
+4. Apply the "Gaps Identified" section where the task touches it
+5. Apply the "Example Usage" section where the task touches it
+6. Apply the "Follow-Up Actions" section where the task touches it
+7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER infer stage from intentions; use artifacts on disk.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the stage report with evidence files and gaps.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Each stage criterion cites a file
+- [ ] Missing artifacts are listed
+- [ ] The next step is named
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Engine-agnostic process; applies unchanged. |
+| 5.8.4 | Engine-agnostic process; applies unchanged. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+<!-- skill-contract:end -->

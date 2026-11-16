@@ -167,7 +167,9 @@ Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyśl
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
+
 **Owner of:** `ue-mesh-terrain`, `ue-pcg-framework`
 
-**Also uses:** `lore-guard`, `team-level`, `team-narrative`, `ue-fast-geometry-streaming`, `ue-metahuman-crowds`, `ue-nanite-foliage`, `ue-procedural-vegetation`
+**Also uses:** `team-level`, `team-narrative`, `ue-fast-geometry-streaming`, `ue-metahuman-crowds`, `ue-nanite-foliage`, `ue-procedural-vegetation`
 <!-- skill-routing:end -->

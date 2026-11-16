@@ -1,6 +1,6 @@
 ---
 name: toolchain-setup
-description: "Producer-guided setup of programs hooked to asset creation (modeling, texturing, audio, VFX...): asks which program, free or paid, which agents, login confirmation; modes setup and check."
+description: "Producer-guided setup of programs hooked to asset creation (modeling, texturing, audio, VFX...): asks which program, free or paid, which agents, login confirmation; modes setup and check. MUST use when the toolchain must be installed or configured."
 owners: [devops-engineer, tools-programmer]
 argument-hint: "[setup | check | category:<name>]"
 user-invocable: true
@@ -45,3 +45,60 @@ Modes: `setup` (default, interactive), `check` (read-only quick report, same as 
 
 ## Next step
 Recommended next: `/toolchain-check` to confirm, then `/gap-fill` for open toolchain gaps or `/day-start`.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when the toolchain must be installed or configured.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. `python tools/toolchain.py init` (no-op when the file exists), then `python tools/toolchain.py status` and `python tools/toolchain.py report`. In ...
+3. Go through the categories one after another (`modeling`, `texturing`, `animation`, `audio`, `music`, `vfx`, `ui-art`, `concept-art`, `video`, ...
+4. Missing data -> guided steps. When the producer does not know the program, the install path, an export format or a setting, do not guess and do not ...
+5. Finish: `python tools/toolchain.py validate`, then `python tools/toolchain.py report`; journal: `python tools/team.py journal producer ...
+6. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER install outside the documented paths or touch other drives.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the setup log and the toolchain validate output.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Installed versions match the registry
+- [ ] Paths are machine-local (project.local.yaml)
+- [ ] Validate passes after setup
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Applies when `engine.version` is 5.7: every build, log, test run or capture MUST come from the 5.7.4 install. |
+| 5.8.4 | Applies when `engine.version` is 5.8: every build, log, test run or capture MUST come from the 5.8.4 install. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `tools/toolchain.py`
+<!-- skill-contract:end -->

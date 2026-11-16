@@ -518,3 +518,66 @@ void UMyModularComponent::HandleChangeInitState(UGameFrameworkComponentManager* 
 - `ue-input-system` — Enhanced Input mapping contexts a feature adds and removes
 - `ue-gameplay-framework` — GameMode, GameState, PlayerController and PlayerState lifecycle
 - `ue-world-level-streaming` — World Partition content bundles and data layers added by features
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when Game Feature plugins and modular gameplay are used.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Apply the "Plugin Layout and Descriptor" section where the task touches it
+3. Apply the "Plugin States and the Subsystem" section where the task touches it
+4. Apply the "Writing a UGameFeatureAction" section where the task touches it
+5. Apply the "Engine-Provided Actions" section where the task touches it
+6. Apply the "Component Injection" section where the task touches it
+7. Apply the "Init State System" section where the task touches it
+8. Apply the "Modular Component Bases" section where the task touches it
+9. Apply the "Project Policies and Observers" section where the task touches it
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER reference game feature content from the base game directly.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the game feature plugin, activation test and log.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Features activate and deactivate cleanly
+- [ ] Dependencies are declared
+- [ ] Content is loaded on activation only
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Identifiers checked in both trees: 77; 3 only in 5.8.4 (see the table above). |
+| 5.8.4 | Upstream target; 0 identifiers only in 5.7.4 (removed or renamed in 5.8). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (`FPluginString`, `UE_GAME_FEATURE_PLUGIN_DETAILS_USE_UTF8_STRING`, `UIrisFilterGameFeatureAction`); the upstream text targets 5.8.
+- 5.8.4: identifiers only in 5.7.4 (removed or renamed): none found. Respect the upstream "Deprecated - do not use" table on both pins.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `ue-game-features` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/quodsoler/unreal-engine-skills
+- Repository: `docs/UE_SKILLS_IMPORTED.md`
+<!-- skill-contract:end -->

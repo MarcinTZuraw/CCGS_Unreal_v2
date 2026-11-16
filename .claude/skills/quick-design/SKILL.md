@@ -1,6 +1,6 @@
 ---
 name: quick-design
-description: "Lightweight spec for small changes — tuning adjustments, minor mechanics. Embeds directly into stories; skips full GDD."
+description: "Lightweight spec for small changes — tuning adjustments, minor mechanics. Embeds directly into stories; skips full GDD. MUST use when a small mechanic or change needs a lightweight design."
 owners: [game-designer, systems-designer]
 argument-hint: "[brief description of the change]"
 user-invocable: true
@@ -310,3 +310,67 @@ using `/design-system` to author a full GDD for this."
 - Run `/story-readiness [story-path]` to validate the story before implementation begins (skip at `rigor: minimal` — `/dev-story` directly) — reference this spec in the story's GDD Reference field
 - Run `/dev-story [story-path]` to implement once the story passes readiness checks
 - If the change is larger than expected, run `/design-system [system-name]` to author a full GDD instead
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a small mechanic or change needs a lightweight design.
+
+### 2. Mandatory steps (in order)
+
+1. Read the inputs this skill names (project files, GDDs, sprint or team files) from disk; anything missing is logged with `python tools/ask.py` or `/gap-fill`, never guessed.
+2. Apply the "1. Classify the Change" section where the task touches it
+3. Apply the "2. Context Scan" section where the task touches it
+4. Apply the "3. Draft the Quick Design Spec" section where the task touches it
+5. Apply the "Change" section where the task touches it
+6. Apply the "Tuning Knob Mapping" section where the task touches it
+7. Apply the "Acceptance Criteria" section where the task touches it
+8. Apply the "Change Summary" section where the task touches it
+9. Apply the "Motivation" section where the task touches it
+10. Apply the "Design Delta" section where the task touches it
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER use quick-design for a change that affects multiple systems; use design-system.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the quick design note with rule, tuning values and acceptance.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Scope is one mechanic
+- [ ] Tuning values are numeric
+- [ ] Acceptance is testable
+- [ ] [ ] [Parameter] reads [new value] from `assets/data/[file]`
+- [ ] [ ] Behavior difference is observable in [specific context]
+- [ ] [ ] No regression in [related behavior]
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Engine-agnostic process; applies unchanged. |
+| 5.8.4 | Engine-agnostic process; applies unchanged. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+<!-- skill-contract:end -->

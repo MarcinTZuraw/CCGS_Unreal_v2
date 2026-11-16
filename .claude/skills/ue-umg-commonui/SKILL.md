@@ -1,6 +1,6 @@
 ---
 name: ue-umg-commonui
-description: "UMG and CommonUI workflow - activatable widget stacks, input routing and focus, styling, event-driven binding (MVVM), UI performance checks."
+description: "UMG and CommonUI workflow - activatable widget stacks, input routing and focus, styling, event-driven binding (MVVM), UI performance checks. MUST use when UI is built with UMG and CommonUI."
 owners: [ue-umg-specialist, ui-programmer]
 argument-hint: "[audit|setup] [screen-or-widget]"
 user-invocable: true
@@ -49,3 +49,65 @@ Recommended next: `/ue-enhanced-input`.
 
 - 5.8 renames Slate `EWindowType::GameWindow` usage to `EWindowType::Normal` and "OnlyGameWindow" CVars to "OnlyProjectContent"; a `.Build.cs` depending on `SlateRHIRenderer` may also need `SlateBaseRenderer`.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when UI is built with UMG and CommonUI.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Pre-flight. Read `docs/engine-reference/unreal/plugins/common-ui.md` and `modules/ui.md`. Confirm `CommonUI`, `UMG`, `Slate`, `SlateCore` modules and ...
+3. Layout architecture. One root layout widget with layers (e.g. Game HUD, Game Menu, Menu, Modal) each a `UCommonActivatableWidgetStack`; screens ...
+4. Input and focus. Per-screen `GetDesiredFocusTarget()`, `bIsBackHandler`/back action, `RegisterUIActionBinding` with Common Input Action data table ...
+5. Data flow. Prefer event-driven updates (delegates, view models via the MVVM plugin if enabled for the pinned version - confirm in the reference) over ...
+6. Styling. Styles through `UCommonButtonStyle`/text styles and shared style assets; no per-widget hard-coded colours or fonts; reuse existing styles.
+7. Performance audit. Widget Tick frequency off unless needed; `InvalidationBox`/`RetainerBox` only with measurement; collapse vs hidden (hidden still ...
+8. Accessibility/UX. Text scaling, contrast, remapping and focus visibility checked against `design/ux/` specs; escalate design questions to ...
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER bind UI to gameplay with per-frame property bindings where events suffice.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: UMG/CommonUI widgets and an input routing test.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Input routing works for gamepad
+- [ ] Widgets are pooled or reused
+- [ ] UI cost is measured
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-umg-commonui` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `docs/engine-reference/unreal/plugins/common-ui.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

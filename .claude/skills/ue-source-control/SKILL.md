@@ -1,6 +1,6 @@
 ---
 name: ue-source-control
-description: "Unreal source control setup and audit for Git + LFS and Perforce - ignore files, LFS patterns, exclusive checkout of binary assets, OFPA workflow, safe daily routines."
+description: "Unreal source control setup and audit for Git + LFS and Perforce - ignore files, LFS patterns, exclusive checkout of binary assets, OFPA workflow, safe daily routines. MUST use when UE source control (Perforce/Git, file locking) is set up or used."
 owners: [devops-engineer, lead-programmer]
 argument-hint: "[git|perforce] [audit|setup]"
 user-invocable: true
@@ -42,3 +42,64 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 
 ## Next step
 Recommended next: `/ue-build-package`.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when UE source control (Perforce/Git, file locking) is set up or used.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Detect. `.git` present -> Git; `.p4config`/`.p4ignore` -> Perforce; both absent -> `NOT ASSESSED - no VCS`.
+3. Git audit.
+4. Perforce audit. Typemap marks `.uasset/.umap` as `binary+l` (exclusive checkout; Epic's example typemap also lists `.upk`, `.udk`, `.ubulk`), ...
+5. Daily routine (put into the answer for `/day-start`/`/day-end`): sync/pull -> lock -> edit -> save -> submit/commit small -> release lock. Never ...
+6. Proposals. Missing or wrong patterns are proposed as a diff to `.gitattributes`/`.gitignore`/typemap; apply only after "May I write this to [path]?". ...
+7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER commit binary UE assets without locking them.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the source control config and a lock/commit log.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Binary assets are lockable
+- [ ] Ignore rules exclude derived data
+- [ ] Checkout workflow is documented
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-source-control` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://unrealdirective.com/resources/production-tools/git-lfs/
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/locks.py`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

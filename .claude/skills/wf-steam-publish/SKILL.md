@@ -258,3 +258,76 @@ Last verified: 2026-11-11. Steam changes these; recheck the linked pages before 
   [Uploading to Steam](https://partner.steamgames.com/doc/sdk/uploading),
   [Branches](https://partner.steamgames.com/doc/store/application/branches),
   [Steam Deck and Steam Machine Compatibility Review](https://partner.steamgames.com/doc/steamhardware/compat).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a build must be prepared and published on Steam.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Configure the app in App Admin. Ask the user to do this and report the depot IDs:
+3. Store page track. Ask the user to fill assets, description, tags, trailer and system
+4. Write the build scripts. One depot: the minimal `app_build` below. Several depots or
+5. Check the scripts with `scripts/check_steam_build.py` and fix every ERROR. Then do a
+6. Upload. Remove `Preview`, run steamcmd with the build account (Pattern 3). It chunks
+7. Set the build live on a beta branch first. Either `"SetLive" "<beta>"` in the script or,
+8. Build review. Store presence must be submitted first. Valve reviews the build that is
+9. Release. Titles never release themselves. When both tracks are approved and Coming Soon
+10. Updates later: upload, set live on a beta, test, promote to `default`.
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER submit without the Steamworks checklist passing.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: depot/build ids, store page checklist and review submission record.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Depots and launch options are tested
+- [ ] Store assets meet Steam requirements
+- [ ] Achievements/cloud saves are tested if used
+- [ ] `default` cannot be set live from a script. `SetLive` works only for beta branches; the
+- [ ] Store page before build. The build cannot be submitted for review until store presence
+- [ ] Coming Soon clock never started. An approved page stays hidden until someone clicks
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill wf-steam-publish` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `steam-publish` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://partner.steamgames.com/doc/sdk/api
+- https://godotsteam.com/
+- https://steamworks.github.io/
+- https://partner.steamgames.com/apps/builds/
+- https://partner.steamgames.com/doc/gettingstarted/appfee
+- https://partner.steamgames.com/doc/gettingstarted/onboarding
+- https://partner.steamgames.com/doc/store/coming_soon
+<!-- skill-contract:end -->

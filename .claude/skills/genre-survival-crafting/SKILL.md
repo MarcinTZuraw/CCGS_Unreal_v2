@@ -131,3 +131,72 @@ Last verified: 2026-11-11.
   guides, for example https://eip.gg/valheim/guides/carry-weight).
 - Pacing ratios (bar length in days, thirst versus hunger, warning thresholds) are design
   starting points.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when survival needs, gathering and crafting are designed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Choose the needs model with the user (it sets the tone):
+3. Set the clock. Pick day length (Minecraft: 20 minutes, 10 of them full day) and size
+4. Draw the progression ladder as a graph: resource tier → tool → new node type → station
+5. Define recipes as data with a station and tech requirement (Pattern 1), and choose how
+6. Set logistics limits: slots with stack sizes (Minecraft stacks most items to 64), or
+7. Pace threats by progress (bosses killed, tech tier, base size), not by wall-clock time
+8. Check it. Write and run these as tests and report the results:
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER add a recipe without its place in the progression.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: needs model, recipe graph and resource economy tables.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Needs decay rates are tuned to session length
+- [ ] Recipe graph has no dead ends
+- [ ] Resource sinks balance faucets
+- [ ] Inputs consumed, nothing crafted → output added after removal into a full bag, or an
+- [ ] Needs feel like chores → bars that drain fast with small refills. Fewer, larger meals,
+- [ ] Instant deaths from needs → binary failure. Warn, then attrition with time to recover.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill genre-survival-crafting` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `survival-crafting` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://minecraft.wiki/w/Food
+- https://minecraft.wiki/w/Damage
+- https://minecraft.wiki/w/Daylight_cycle
+- https://dontstarve.wiki.gg/wiki/Food
+- https://eip.gg/valheim/guides/carry-weight
+<!-- skill-contract:end -->

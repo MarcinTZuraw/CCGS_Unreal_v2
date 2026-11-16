@@ -218,3 +218,70 @@ Last verified: 2026-11-11.
   `AudioSettings.dspTime` with `AudioSource.PlayScheduled`.
 - ffmpeg `ebur128` filter with `peak=true` reports BS.1770 integrated loudness and true peak
   (https://ffmpeg.org/ffmpeg-filters.html#ebur128); tested with ffmpeg 6.1.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when the audio design of a feature (SFX, music, mix) is planned independent of the engine.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Inventory first. List every player or `AudioSource` and the bus or mixer group it
+3. Lay out buses: `Master ← Music ← MusicDuck`, `SFX`, `Ambience`, `UI`, `Voice`. Sliders map
+4. Map sliders to decibels: square the 0..1 slider, convert with `linear_to_db`, mute at 0.
+5. Set headroom and a loudness target: true peak at or below -1 dBTP; integrated loudness
+6. Duck music under voice with a sidechain compressor or by tweening a dedicated duck bus.
+7. Make music adaptive: vertical layers for intensity, horizontal segments switched on bar
+8. Vary repeated SFX with sample pools and small pitch and volume offsets.
+9. Measure, then listen. Capture a representative 2-5 minute session and meter it:
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER specify sounds without category, priority and mix bus.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: an audio design doc with event list, buses, priorities and loudness targets.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Every event has priority and concurrency rules
+- [ ] Loudness targets are numeric
+- [ ] Music states and transitions are defined
+- [ ] Slider values used as dB. `set_bus_volume_db(idx, 0.5)` is +0.5 dB, and 0 is full volume.
+- [ ] Sources that bypass the mix. A Unity `AudioSource` with an empty Output, or a Godot player
+- [ ] Ducking that overwrites the player's slider. Tweening the Music bus back to 0 dB discards
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-audio-design` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `audio-design` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://audiomediainternational.com/mobile-loudness-an-adaptive-approach
+- https://ffmpeg.org/ffmpeg-filters.html#ebur128
+<!-- skill-contract:end -->

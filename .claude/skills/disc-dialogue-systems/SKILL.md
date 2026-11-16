@@ -216,3 +216,72 @@ Last verified: 2026-11-11.
   work-in-progress without official support; Unreal listed as a pre-release for UE 5.7 or later
   (https://yarnspinner.dev, https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript,
   https://github.com/YarnSpinnerTool/YarnSpinner-Godot).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a dialogue system (branching, barks, conditions) is designed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Inspect the project: existing `.ink`/`.yarn`/`.yarnproject` files, an installed
+3. Choose the tool.
+4. Define the node contract: a node yields a line (speaker plus line ID), a choice set, a
+5. Keep variables outside the UI in one store the dialogue reads and writes, so cutscenes,
+6. Author line IDs from day one; display text comes from a per-locale string table.
+7. Apply costs on the transition (the choice), not on a node the player can revisit.
+8. Validate before handing back:
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER write lore or lines that contradict approved canon.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: a dialogue system spec with node types, conditions, localisation keys and test scripts.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Every line has a localisation key
+- [ ] Conditions and state changes are explicit
+- [ ] Branches are testable end to end
+- [ ] Display strings in the script instead of line IDs turn localization into a rewrite.
+- [ ] A cost on a revisitable node (`gold - 50` on `bribe`) is paid again on every visit. Put it
+- [ ] Ink `*` versus `+`. `*` choices vanish after one use, so a looping hub menu built from `*`
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-dialogue-systems` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `dialogue-systems` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://github.com/inkle/ink/releases
+- https://github.com/YarnSpinnerTool/YarnSpinner-Console
+- https://yarnspinner.dev
+- https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript
+- https://github.com/YarnSpinnerTool/YarnSpinner-Godot
+<!-- skill-contract:end -->

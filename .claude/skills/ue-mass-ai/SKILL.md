@@ -1,6 +1,6 @@
 ---
 name: ue-mass-ai
-description: "Choose and set up Unreal game AI technology - Behavior Trees/EQS/Perception for few smart agents, StateTree, Mass Entity for crowds - with fragment/processor design and safety rules."
+description: "Choose and set up Unreal game AI technology - Behavior Trees/EQS/Perception for few smart agents, StateTree, Mass Entity for crowds - with fragment/processor design and safety rules. MUST use when crowds or many agents use Mass Entity / Mass AI."
 owners: [ai-programmer, engine-programmer]
 argument-hint: "[agent-count / feature]"
 user-invocable: true
@@ -45,3 +45,64 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 
 ## Next step
 Recommended next: `/ue-replication-audit`.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when crowds or many agents use Mass Entity / Mass AI.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Choose by scale and fidelity. Roughly: tens of high-fidelity agents -> Behavior Tree + Blackboard + AIPerception + EQS + NavMesh (or StateTree for ...
+3. Plugin status gate. Mass and StateTree plugin maturity differs per engine version: check `docs/engine-reference/unreal/PLUGINS.md`; an ...
+4. Mass design. Fragments hold data only (`FMassFragment`, `FMassTag`, shared and chunk fragments for per-archetype data); Processors hold logic ...
+5. Classic AI design. One Blackboard schema per archetype; BT tasks short and abortable, services throttled; Perception stimuli sources registered; EQS ...
+6. Debug and test. Gameplay Debugger (apostrophe), `mass.*` debug commands (confirm names against the reference), visual logger; a deterministic ...
+7. Networking/streaming. Server-authoritative simulation, representation replicated minimally (`/ue-replication-audit`); spawners must respect World ...
+8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER update Mass entities from Actor tick code.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: Mass processors/traits and a crowd performance capture.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Processors are cost-measured
+- [ ] LOD and representation switch correctly
+- [ ] Entity counts are budgeted
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-mass-ai` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `docs/engine-reference/unreal/PLUGINS.md`
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

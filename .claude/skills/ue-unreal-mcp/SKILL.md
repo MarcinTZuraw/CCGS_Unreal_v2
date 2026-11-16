@@ -1,6 +1,6 @@
 ---
 name: ue-unreal-mcp
-description: "UE 5.8 Unreal MCP (Experimental): enable the ModelContextProtocol + AllToolsets plugins, start the in-editor MCP server, generate .mcp.json for Claude Code, discover toolsets safely. 5.8.4 only."
+description: "UE 5.8 Unreal MCP (Experimental): enable the ModelContextProtocol + AllToolsets plugins, start the in-editor MCP server, generate .mcp.json for Claude Code. MUST use when agents drive the editor through the 5.8 Unreal MCP plugin."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -92,3 +92,76 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-mcp-toolsets`
 - `ue-automation-tests`
 - `ue-plugin-dev`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when agents drive the editor through the 5.8 Unreal MCP plugin. Do NOT use it for: Authoring new Tools -> `ue-mcp-toolsets`. Projects pinned to 5.7.4: the plugin does not exist there; use the kit's existing UnrealClaude/automation ...
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Confirm `project.yaml` `engine.version` is `"5.8"`. On 5.7 stop with `NOT ASSESSED` (do not back-port).
+3. Enable Unreal MCP and All Toolsets in Edit > Plugins (Toolset Registry is enabled automatically), restart the editor. This edits the `.uproject` - ...
+4. Choose start mode: Editor Preferences > General > Model Context Protocol > Auto Start Server (default off), or console ...
+5. Generate the client config from the editor console: `ModelContextProtocol.GenerateClientConfig ClaudeCode` (also `Cursor`, `VSCode`, `Gemini`, ...
+6. Start the AI client from the directory that holds `.mcp.json` (project root for installed builds, workspace root for source builds). If it does not ...
+7. With tool search on (default `Enable Tool Search = true`), `tools/list` returns only `list_toolsets`, `describe_toolset`, `call_tool`: list toolsets, ...
+8. Tool calls run serially on the game thread - do not overlap calls that touch the same asset; check every result for an explicit success.
+9. After adding or changing toolsets run `ModelContextProtocol.RefreshTools`; new C++ `UFUNCTION`s need an editor restart (Live Coding does not add ...
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER use the MCP plugin on a 5.7 pin; NEVER expose it beyond localhost.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the plugin state, the logged calls and their editor results.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] 5.8-only usage is enforced
+- [ ] Calls are logged
+- [ ] Write actions are reviewed
+- [ ] Output Log shows the bind address/port/path at startup; raise verbosity with `Log LogModelContextProtocol Verbose`.
+- [ ] Point the MCP Inspector (`npx @modelcontextprotocol/inspector`) at `http://127.0.0.1:8000/mcp` over Streamable HTTP and list the advertised tools.
+- [ ] Ask a read-only question first (for example the selected actors) before any mutation.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Not available (no plugin in the 5.7.4 engine; no 5.7 doc page). |
+| 5.8.4 | Experimental (5.8 release notes: "MCP Server (Experimental)"). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `ModelContextProtocol` (Unreal MCP): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `AllToolsets` (All Toolsets): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `ToolsetRegistry` (Toolset Registry): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `Terminal` (Terminal): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- http://127.0.0.1:8000/mcp
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#mcpserver(experimental)
+- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin
+- Repository: `tools/locks.py`
+<!-- skill-contract:end -->

@@ -128,3 +128,69 @@ Last verified: 2026-11-11.
   `tcod.map.compute_fov(..., algorithm=...)` (https://python-tcod.readthedocs.io/en/latest/tcod/map.html).
 - Berlin Interpretation: https://www.roguebasin.com/index.php/Berlin_Interpretation (2008).
 - Symmetric shadowcasting: Albert Ford, 2021, https://www.albertford.com/shadowcasting/.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a roguelike/roguelite run structure, generation or meta-progression is designed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Settle the type with the user. Traditional (turn-based, grid, strict permadeath, runs
+3. Lay out the run. 3-4 acts or biomes, each ending in a boss or gate, with a choice
+4. Split state into run state (wiped on death) and profile state (kept). Decide strict
+5. Seed everything from one run seed with per-floor, per-purpose sub-seeds (refs §2).
+6. Turn order (turn-based games): energy scheduler (Pattern 1) with a few discrete speeds.
+7. Generate floors with `procedural-gen`, then gate each floor with the acceptance checks
+8. Check it. Write and run these as tests in the project's runner and report the numbers:
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER let meta-progression trivialise runs without a design decision.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: run structure, generation rules, item pool and sample-run results.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Runs are seeded and reproducible
+- [ ] Item synergies are checked for runaway power
+- [ ] Meta-progression pace is modelled
+- [ ] Same seed, different floor 3 → one RNG shared by generation and combat, so the number of
+- [ ] Seeds differ between runs of the same build → seeding from a language `hash()` of a
+- [ ] One monster never acts → energy granted inside the "find who is ready" loop (Pattern 1).
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill genre-roguelike` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `roguelike` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://www.roguebasin.com/index.php/Berlin_Interpretation
+- https://www.albertford.com/shadowcasting/
+<!-- skill-contract:end -->

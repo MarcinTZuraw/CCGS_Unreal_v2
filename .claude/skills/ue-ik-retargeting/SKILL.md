@@ -1,6 +1,6 @@
 ---
 name: ue-ik-retargeting
-description: "IK Retargeter updates: 5.7 FBIK perf, stretch limb, floor constraint, crotch height, Spatially Aware (Experimental); 5.8 foot definition, Retarget Override Sets, RigMapper (Beta) for facial curves."
+description: "IK Retargeter updates: 5.7 FBIK perf, stretch limb, floor constraint, crotch height, Spatially Aware (Experimental); 5.8 foot definition, Retarget Override Sets. MUST use when animations are retargeted with IK Rig and the IK Retargeter."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -77,3 +77,68 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-motion-matching`
 - `ue-metahuman-animator`
 - `ue-control-rig-physics`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when animations are retargeted with IK Rig and the IK Retargeter. Do NOT use it for: Live mocap routing -> `ue-live-link-hub`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. 5.7 perf: Stretch Limb solver, FK rotation mode Copy Local, profile the retarget stack, LOD threshold per op; FBIK ~20% faster.
+3. 5.7 contact: crotch height, floor constraint, Orient and Scale translation, Stretch Chain op, Source Scale pivot, Filter Bones op.
+4. 5.7 Experimental: Body Interactions and Relative IK ops (self-collision-aware).
+5. 5.8: define foot plane and toes; Blend to Source/Scale Goals/Offset Goals are separate ops; Retarget Override Sets bind op properties to ...
+6. 5.8 RigMapper (Beta): remap-curves op stack with single rig mapper ops for priority.
+7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER retarget without checking foot contact and hand positions.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: retarget assets and comparison captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Chains are mapped correctly
+- [ ] Foot and hand IK goals are verified
+- [ ] Batch exports are checked
+- [ ] Batch-retarget a representative clip set and review foot sliding/pelvis motion.
+- [ ] Check `IKRig` assets after engine upgrades; re-save on the target pin.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Production retargeter with perf/foot-contact improvements; Spatially Aware Retargeting Experimental. |
+| 5.8.4 | Foot Definition, Retarget Override Sets; RigMapper Beta. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `IKRig` (IK Rig): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: true; 5.8.4: true - enable it explicitly when it is not on by default.
+- Plugin `RigMapper` (Rig Mapper): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#fbikandretargetingperformance
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#footdefinitionforretargeting
+<!-- skill-contract:end -->

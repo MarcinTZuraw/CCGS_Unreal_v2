@@ -137,3 +137,70 @@ Last verified: 2026-11-11.
   `ChooseChoiceIndex()`, `state.ToJson()`, `state.LoadJson()`.
 - Yarn Spinner for Unity 3.2.8 is the latest release (GitHub releases).
 - Reading speed and words-per-hour figures are rough design estimates.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a visual novel or narrative-choice game is structured.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Find the engine. In Ren'Py (`game/*.rpy`), the engine already has save-anywhere,
+3. Draw the route map before writing: common route, the lock-in point (often about a
+4. Size the script. Readers average roughly 200-250 words per minute, so 1,000 words is
+5. Track state as booleans for one-off decisions and counters for affection. For each
+6. Saves resume the exact line with all flags, and seen-text data lives in a persistent
+7. Check it. Run what applies and report the output:
+8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER write branches that cannot be reached or have no ending.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: branch graph, script files and a reachability check.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Every branch is reachable and ends
+- [ ] Flags and variables are documented
+- [ ] Text has localisation keys
+- [ ] Load resumes at the start of a scene → only a checkpoint or node name is saved. Ink saves
+- [ ] Old saves break after an update → lines moved or edited under a save. Give lines stable
+- [ ] Ren'Py flag not saved or reset on load → declared with `define` (meant for constants)
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill genre-visual-novel` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `visual-novel` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://www.renpy.org/latest.html
+- https://www.renpy.org/doc/html/preferences.html
+- https://www.renpy.org/doc/html/cli.html
+- https://github.com/inkle/ink
+<!-- skill-contract:end -->

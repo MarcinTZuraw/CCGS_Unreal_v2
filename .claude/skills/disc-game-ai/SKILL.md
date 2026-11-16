@@ -137,3 +137,68 @@ Last verified: 2026-11-11.
   (https://docs.godotengine.org/en/4.7/classes/class_astargrid2d.html).
 - Godot 4.7 `NavigationAgent2D`: `avoidance_enabled`, `velocity`, `velocity_computed`
   (https://docs.godotengine.org/en/4.7/classes/class_navigationagent2d.html).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when game AI (perception, navigation, decisions) is designed or reviewed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Read the project first. Engine, existing AI code, navigation (navmesh, `AStarGrid2D`,
+3. Write perception once. One sensor per agent writes `target`, `last_known_pos`,
+4. Pick the model from the table and keep transitions inside states (or a table), not in
+5. Path on the coarsest graph that works (waypoints or a nav grid beats a dense pixel grid),
+6. Add stuck and fairness guards (see Gotchas) before tuning numbers.
+7. Verify with runnable checks, not just by watching:
+8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER let AI cheat with information the design does not allow.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: an AI spec with perception rules, navigation needs, decision model and test scenarios.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Perception uses defined senses and ranges
+- [ ] Navigation failure cases are handled
+- [ ] Per-frame AI cost is budgeted
+- [ ] The initial state's `enter()` never runs when the agent assigns `current = Patrol.new()`
+- [ ] Changing state from inside `enter()`/`exit()` re-enters the machine and runs exits twice.
+- [ ] Threshold flicker. Chase at 10 m and give up at 10 m, and the agent toggles every frame
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-game-ai` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `game-ai` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://docs.godotengine.org/en/4.7/classes/class_astargrid2d.html
+- https://docs.godotengine.org/en/4.7/classes/class_navigationagent2d.html
+<!-- skill-contract:end -->

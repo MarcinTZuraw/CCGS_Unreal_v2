@@ -1,6 +1,6 @@
 ---
 name: ue-cpp-conventions
-description: "Unreal C++ conventions audit and authoring guide - prefixes, UPROPERTY/GC rules, TObjectPtr, constructors vs BeginPlay, includes (IWYU), logging, asserts. Use before writing or reviewing UE C++."
+description: "Unreal C++ conventions audit and authoring guide - prefixes, UPROPERTY/GC rules, TObjectPtr, constructors vs BeginPlay, includes (IWYU), logging, asserts. MUST use when UE C++ code style, naming and module conventions are applied or reviewed."
 owners: [lead-programmer, gameplay-programmer, engine-programmer]
 argument-hint: "[file-or-directory] [review|write]"
 user-invocable: true
@@ -53,3 +53,65 @@ Recommended next: `/code-review`.
 - 5.8 offers `#if UE_PLATFORM_*` next to `#if PLATFORM_*`; only `PLATFORM_*` exists on 5.7.
 - 5.8 removed several non-reflected `UE_DEPRECATED` APIs from 5.3-5.6: treat deprecation warnings on 5.7 as errors-to-be on 5.8.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when UE C++ code style, naming and module conventions are applied or reviewed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Scope. Resolve the code root (`Source/<Module>/`, see `.claude/docs/code-root-resolution.md`). List the headers and sources in scope with Glob.
+3. Reflection and GC (FAIL-level if violated).
+4. Lifecycle. The constructor only sets defaults and creates subobjects (no world access, no `GetWorld()`, no spawning). Gameplay start-up belongs in ...
+5. Naming (Epic coding standard). `U` UObject, `A` AActor, `F` struct/plain class, `E` enum, `I` interface, `T` template, `S` Slate widget; booleans ...
+6. Includes and build. Forward-declare in headers, include in `.cpp` (include-what-you-use; `IWYUSupport` in `Build.cs` when the project enables it). ...
+7. Robustness. `check()` only for unrecoverable invariants; `ensure()`/`ensureMsgf()` for recoverable ones; `verify()` when the expression has side ...
+8. Replication/Blueprint hand-off. Anything the designers touch follows `/ue-bp-cpp-boundary`; anything networked follows `/ue-replication-audit`.
+9. Build check (optional, needs the installed editor). If `UE_ROOT` or the engine path in `project.yaml` resolves, run the UBT build from ...
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER mix naming conventions inside a module.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: compiled code and a review against the convention list.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Prefixes (U, A, F, I, E, T) are correct
+- [ ] Headers include what they use
+- [ ] Logging categories exist per module
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-cpp-conventions` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://indexagentica.com/skills/unreal-engine-dev/
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+<!-- skill-contract:end -->

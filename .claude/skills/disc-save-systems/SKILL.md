@@ -242,3 +242,69 @@ Last verified: 2026-11-11.
   must be set before it works; Cross-Platform is the recommended OS setting for Auto-Cloud roots;
   Dynamic Cloud Sync can change files mid-session
   (https://partner.steamgames.com/doc/features/cloud).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when save/load, versioning or cloud save is designed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Find what exists. Grep for the current save code (`FileAccess`, `ConfigFile`,
+3. Save data, not objects. Ids, numbers, flags and the RNG seed; rebuild nodes and objects
+4. Stamp an integer `version` in every save from the first release.
+5. Start with JSON (readable, diffable, easy to migrate); move to binary only for size or
+6. Write atomically: temp file, keep the previous save as `.bak`, rename into place.
+7. Load defensively: parse, read version, refuse newer saves, migrate older ones step by
+8. Autosave at safe boundaries (checkpoint, level change), throttled, into its own slot.
+9. Run the checks below, then ask the user for the quit-and-relaunch test.
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER change a save format without a version number and migration path.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: a save design with data schema, version policy, migration tests and corruption handling.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Old saves load after a format change (migration test)
+- [ ] Corrupt or partial saves are detected and recoverable
+- [ ] Save size and time are budgeted
+- [ ] No version field. The first patch turns every existing save into guesswork.
+- [ ] Serializing engine objects or node paths ties saves to scene structure; a rename breaks
+- [ ] In-place writes corrupt saves on a crash or power loss. Write a temp file, keep a `.bak`.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-save-systems` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `save-systems` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://partner.steamgames.com/doc/features/cloud
+<!-- skill-contract:end -->

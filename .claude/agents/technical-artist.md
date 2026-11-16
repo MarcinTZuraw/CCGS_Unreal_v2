@@ -183,7 +183,9 @@ Prefer `ue-niagara`, `disc-shader-programming`, `disc-create-game-assets`, `disc
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
+
 **Owner of:** `asset-audit`, `disc-shader-programming`, `ue-asset-pipeline`, `ue-chaos-cloth`, `ue-chaos-hair`, `ue-composure`, `ue-control-rig-physics`, `ue-cpp-materials-rendering`, `ue-dataflow`, `ue-ik-retargeting`, `ue-import-interchange`, `ue-live-link-hub`, `ue-lumen-gi`, `ue-megalights`, `ue-metahuman-animator`, `ue-movie-render-graph`, `ue-mutable`, `ue-nanite-foliage`, `ue-niagara`, `ue-niagara-vfx`, `ue-procedural-vegetation`, `ue-sequencer-anim-tools`, `ue-skeletal-editor-blendshapes`, `ue-substrate`, `ue-volumetrics`
 
-**Also uses:** `art-bible`, `asset-spec`, `blender-city-builder`, `disc-camera-systems`, `disc-create-game-assets`, `ue-cpp-animation-system`, `ue-cpp-sequencer-cinematics`, `ue-mesh-terrain`, `ue-metahuman-creator`, `ue-metahuman-crowds`, `ue-motion-design`, `ue-motion-matching`, `ue-pcg-framework`, `ue-world-partition`, `world-optimization`
+**Also uses:** `art-bible`, `asset-spec`, `disc-camera-systems`, `disc-create-game-assets`, `ue-cpp-animation-system`, `ue-cpp-sequencer-cinematics`, `ue-mesh-terrain`, `ue-metahuman-creator`, `ue-metahuman-crowds`, `ue-motion-design`, `ue-motion-matching`, `ue-pcg-framework`, `ue-world-partition`
 <!-- skill-routing:end -->

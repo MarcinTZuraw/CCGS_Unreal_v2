@@ -1,6 +1,6 @@
 ---
 name: ue-nanite-foliage
-description: "Nanite Foliage (Experimental 5.7+): Nanite Assemblies, Nanite Skinning, Nanite Voxels, Dynamic Wind plugin; enable in Project Settings > Rendering then restart; skeletal-mesh trees with procedural wind."
+description: "Nanite Foliage (Experimental 5.7+): Nanite Assemblies, Nanite Skinning, Nanite Voxels, Dynamic Wind plugin; enable in Project Settings > Rendering then restart; skeletal-mesh trees with procedural wind. MUST use when foliage uses Nanite."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -78,3 +78,69 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-procedural-vegetation`
 - `ue-pcg-framework`
 - `ue-world-partition`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when foliage uses Nanite. Do NOT use it for: Authoring trees -> `ue-procedural-vegetation`. Scattering -> `ue-pcg-framework`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Project Settings > Rendering > check Nanite Foliage; restart the editor (not on by default; a warning appears when an assembly is loaded without it).
+3. Build assemblies from selections (editor tooling) or the Blueprint API; USD schemas can mark assemblies in DCCs.
+4. Voxels: Static Mesh Details > Nanite Settings > Shape Preservation = Voxelize. Leave the extra voxel properties at defaults - Epic says some are not ...
+5. Wind: enable Dynamic Wind (Plugins > Rendering, Experimental); create Dynamic Wind Skeletal Data (imported from JSON) classifying bones into ...
+6. Animation stops below a screen-size threshold (`r.Skinning.DefaultAnimationMinScreenSize`).
+7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER enable Nanite foliage without checking overdraw and memory.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: foliage assets and GPU/memory captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Overdraw is measured
+- [ ] Wind and WPO cost is checked
+- [ ] Feature status per pin is recorded
+- [ ] GPU profile of a dense view; compare WPO vs skinned wind cost; unmeasured = `NOT ASSESSED`.
+- [ ] Experimental: settings likely to change.
+- [ ] Experimental features require `technical-director` sign-off before shipping.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Experimental (Nanite Assemblies + Blueprint API, Nanite Skinning, Nanite Voxels, USD assembly import, Dynamic Wind plugin, TSR thin geometry detection). |
+| 5.8.4 | Experimental (doc page present for 5.8; see 5.8 notes for changes). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `DynamicWind` (Dynamic Wind): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `NaniteAssemblyEditorUtils` (Nanite Assembly Editor Utilities): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#nanitefoliageandskinning(experimental)
+<!-- skill-contract:end -->

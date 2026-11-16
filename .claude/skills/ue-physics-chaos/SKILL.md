@@ -1,6 +1,6 @@
 ---
 name: ue-physics-chaos
-description: "Chaos physics and collision workflow - channels/profiles, traces and overlaps, hit events, substepping and async physics, destruction/cloth/vehicle caveats, Chaos Visual Debugger and cost control."
+description: "Chaos physics and collision workflow - channels/profiles, traces and overlaps, hit events, substepping and async physics, destruction/cloth/vehicle caveats. MUST use when Chaos physics and collision are set up."
 owners: [engine-programmer, gameplay-programmer]
 argument-hint: "[system | feature]"
 user-invocable: true
@@ -56,3 +56,65 @@ The former `ue-cpp-physics-collision` skill (quodsoler/unreal-engine-skills `ue-
 
 - [references/collision-channel-setup.md](references/collision-channel-setup.md)
 - [references/trace-patterns.md](references/trace-patterns.md)
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when Chaos physics and collision are set up.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Read `docs/engine-reference/unreal/modules/physics.md` (Chaos is the default solver in the pinned version; any plugin-based feature such as Mover, ...
+3. Collision setup. Project-level Object Channels and Trace Channels declared once (`Config/DefaultEngine.ini` `[/Script/Engine.CollisionProfile]`), ...
+4. Hit and overlap events. Hit events need "Simulation Generates Hit Events" and a blocking response; overlap events need "Generate Overlap Events" on ...
+5. Simulation settings. Physical materials for friction/restitution/surface type (audio/VFX hooks); substepping and async physics are project settings ...
+6. Destruction, cloth, vehicles. Geometry Collection destruction needs LOD/lifetime limits and a debris budget; cloth cost scales with particle count ...
+7. Debug and measure. Collision view modes, `show collision`, Chaos Visual Debugger recordings, `stat physics`/`stat chaos`-style counters (confirm ...
+8. Multiplayer. Replicated physics uses the engine's physics replication path and server authority; hand details to `/ue-replication-audit`.
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER create collision channels without documenting them.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: collision setup, trace tests and physics captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Channels and profiles are documented
+- [ ] Traces use the right channel
+- [ ] Physics cost is measured
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-physics-chaos` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `docs/engine-reference/unreal/modules/physics.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

@@ -460,3 +460,67 @@ Gameplay Cameras CVars worth knowing: `GameplayCameras.Debug.Enable`, `GameplayC
 - `ue-character-movement` — `bOrientRotationToMovement`, `RotationRate`, crouch and eye-height changes
 - `ue-ui-umg-slate` — viewport-space UI, reticles and letterboxing that sit on top of the camera
 - `ue-state-trees` — State Trees, the schema behind `UStateTreeCameraDirector`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when cameras are built with the Gameplay Camera System or the classic camera stack.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Apply the "Classic Stack or Gameplay Camera System" section where the task touches it
+3. Apply the "How the Classic Pipeline Runs" section where the task touches it
+4. Apply the "Third-Person Spring Arm Camera" section where the task touches it
+5. Apply the "First-Person Camera" section where the task touches it
+6. Apply the "View Targets and Blending" section where the task touches it
+7. Apply the "Custom APlayerCameraManager" section where the task touches it
+8. Apply the "Camera Modifiers" section where the task touches it
+9. Apply the "Camera Shakes" section where the task touches it
+10. Apply the "Cinematic Cameras" section where the task touches it
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER mix camera systems on one view target without a reason.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: compiled code/assets and an in-game camera capture.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Camera blending is tested
+- [ ] Collision and comfort are handled
+- [ ] 5.8-only camera identifiers are avoided on 5.7
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Identifiers checked in both trees: 287; 7 only in 5.8.4 (see the table above). |
+| 5.8.4 | Upstream target; 1 identifiers only in 5.7.4 (removed or renamed in 5.8). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (`FCameraActionEvaluator`, `FCameraActionInstanceID`, `FCameraActionService`, `FCameraBuildContext`, `UCameraAction`, `UEasingBlendCameraNode`, `UFirstPersonCameraNode`); the upstream text targets 5.8.
+- 5.8.4: identifiers only in 5.7.4 (removed or renamed): `AMyCharacter`. Respect the upstream "Deprecated - do not use" table on both pins.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `ue-gameplay-cameras` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/quodsoler/unreal-engine-skills
+- Repository: `docs/UE_SKILLS_IMPORTED.md`
+<!-- skill-contract:end -->

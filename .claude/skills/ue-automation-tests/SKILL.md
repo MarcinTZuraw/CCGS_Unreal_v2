@@ -1,6 +1,6 @@
 ---
 name: ue-automation-tests
-description: "Write and run Unreal automated tests - Automation Spec, simple tests, CQTest, Functional Tests, Gauntlet - tied to story acceptance criteria, with evidence capture."
+description: "Write and run Unreal automated tests - Automation Spec, simple tests, CQTest, Functional Tests, Gauntlet - tied to story acceptance criteria, with evidence capture. MUST use when Unreal automation tests are written or run."
 owners: [qa-lead, tools-programmer, devops-engineer]
 argument-hint: "[story-path | system] [write|run]"
 user-invocable: true
@@ -49,3 +49,64 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 
 ## Next step
 Recommended next: `/story-done`.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when Unreal automation tests are written or run.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Pick the test type from the story's acceptance criteria:
+3. Place and name. Tests live in `Source/<Module>/Private/Tests/` (code root rule: other locations are not built). Name `Project.<Feature>.<Case>`; ...
+4. Write one test per acceptance criterion: arrange (world/actor setup through the test harness, no dependence on map content you do not own), act, ...
+5. Run (installed editor required). Headless editor example, run in the background and write a report:
+6. Evidence. Save the JSON/HTML report under `production/qa/evidence/` (referenced by `/story-done`); for UI/visual stories the project's evidence rules ...
+7. Flakiness and CI. Re-run failing tests 3x before calling them flaky (`/test-flakiness`); CI invocation belongs to `devops-engineer` ...
+8. Handoff. `qa-tester` writes and runs; `qa-lead` signs off through `/peer-review`; gameplay owners fix through `/handoff`.
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER mark tests passed without the automation report file.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the automation test report (headless run) with pass/fail per test.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Tests run headless from the command line
+- [ ] Each test has a clear assertion
+- [ ] Failures include logs
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-automation-tests` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

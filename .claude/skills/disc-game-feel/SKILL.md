@@ -197,3 +197,70 @@ Last verified: 2026-11-11.
   (https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).
 - Trauma-based shake follows Squirrel Eiserloh's GDC 2016 talk "Math for Game Programmers:
   Juicing Your Cameras With Math".
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when the moment-to-moment feel (responsiveness, feedback, juice) of an action is designed or tuned.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Find the event hooks. Juice attaches to discrete events (`hit`, `landed`, `picked_up`,
+3. Assign each event a tier (table below), then fire that tier's bundle from one
+4. Start with 2-3 channels per event (sound, particles, shake), play, and add channels
+5. Ease everything that moves. Overshoot (`back`) for pops, ease-out for settling,
+6. Decide what runs during hit-stop. Time scale slows timers, tweens and `_process`/`Update`
+7. Ship accessibility toggles: shake strength 0-100 %, reduce flashing, reduce camera motion.
+8. Verify with a headless check, then by eye. Fire the event twice 30 ms apart and assert
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER tune feel without measuring input latency or frame timing.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: a feel spec with timings in ms/frames, feedback layers and before/after captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Input-to-response latency is measured
+- [ ] Feedback is layered (visual, audio, haptic)
+- [ ] Tuning values are data-driven
+- [ ] Shaking the body instead of the camera desyncs collision and aim. Shake the camera offset
+- [ ] Random offset every frame buzzes like static. Use noise or summed sines under a decaying
+- [ ] Hit-stop never ends: Unity `WaitForSeconds` or a Godot timer without `ignore_time_scale`
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-game-feel` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `game-feel` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://docs.godotengine.org/en/4.7/classes/class_engine.html
+- https://packages.unity.com/com.unity.cinemachine
+- https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+<!-- skill-contract:end -->

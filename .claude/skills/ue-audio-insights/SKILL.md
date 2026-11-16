@@ -1,6 +1,6 @@
 ---
 name: ue-audio-insights
-description: "Audio Insights (Beta 5.7, Production Ready 5.8): live monitoring, loudness metering, signal flow, event log, plots; Waveform Editor (Beta 5.8); 5.8 default Windows backend WASAPI with XAudio2 fallback."
+description: "Audio Insights (Beta 5.7, Production Ready 5.8): live monitoring, loudness metering, signal flow, event log, plots; Waveform Editor (Beta 5.8). MUST use when audio performance or behaviour must be diagnosed with Audio Insights."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -78,3 +78,69 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-metasounds`
 - `ue-audio-subtitles`
 - `ue-metasound-node-config`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when audio performance or behaviour must be diagnosed with Audio Insights. Do NOT use it for: MetaSound graph authoring -> `/ue-metasounds`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. 5.7: live monitoring without writing to disk; snapshots/tail recording (up to 32 MB); loudness metering; scrollable event history.
+3. 5.8: Loudness Metering (momentary/short-term/integrated, true peak), Signal Flow Visualizer, Control Bus Mix visibility, Event Log, Plots, ...
+4. Waveform Editor 5.8: independent Fade transformations, toolbar reimport modes, Launch Transformations, LUFS/peak metadata auto-update.
+5. WASAPI (5.8): module `AudioMixerWasapi` selected automatically (not a plugin); to revert add to `Config/Windows/WindowsEngine.ini`: `[Audio]` ...
+6. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER claim an audio fix without a before/after Audio Insights trace.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the Audio Insights traces before and after and the findings.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Voice counts and CPU are measured
+- [ ] Virtualisation and concurrency are checked
+- [ ] Traces come from the target configuration
+- [ ] Record a loudness pass of a representative level; attach the Insights capture to the report.
+- [ ] Waveform Editor transformations change the SoundWave asset - lock first.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Audio Insights Beta; Waveform Editor shows markers/loop regions. |
+| 5.8.4 | Audio Insights Production Ready; Waveform Editor Beta; WASAPI default on Windows/Xbox. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `AudioInsights` (Audio Insights): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: true; 5.8.4: true - enable it explicitly when it is not on by default.
+- Plugin `AudioInsightsRuntime` (Audio Insights Runtime): present in 5.8.4; EnabledByDefault 5.8.4: true - enable it explicitly when it is not on by default.
+- Plugin `WaveformEditor` (Waveform Editor): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-insights-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-insights-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#audioinsights(productionready)
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#wasapi
+<!-- skill-contract:end -->

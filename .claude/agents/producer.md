@@ -198,7 +198,9 @@ Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyśl
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-**Owner of:** `content-audit`, `create-epics`, `create-stories`, `day-end`, `day-start`, `estimate`, `gap-fill`, `gate-check`, `handoff`, `help`, `lock-status`, `milestone-review`, `onboard`, `project-stage-detect`, `retrospective`, `scope-check`, `sprint-plan`, `sprint-status`, `start`, `story-readiness`, `team-polish`, `team-status`, `vertical-slice`, `wf-game-docs`, `wf-game-jam`
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
+
+**Owner of:** `content-audit`, `create-epics`, `create-stories`, `day-end`, `day-start`, `gap-fill`, `gate-check`, `handoff`, `help`, `lock-status`, `milestone-review`, `onboard`, `project-stage-detect`, `retrospective`, `sprint-plan`, `sprint-status`, `start`, `story-readiness`, `team-polish`, `team-status`, `vertical-slice`, `wf-game-docs`, `wf-game-jam`
 
 **Also uses:** `adopt`, `bug-triage`, `changelog`, `launch-checklist`, `propagate-design-change`, `safe-delete`, `story-done`
 <!-- skill-routing:end -->

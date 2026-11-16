@@ -1,6 +1,6 @@
 ---
 name: ue-composure
-description: "New Composure (plugin Composite; Experimental 5.7, Beta 5.8) vs Legacy Composure: Composite Actor, layers and passes, keyer, shadow/reflection catchers, Sequencer support. Virtual production / in-engine compositing."
+description: "New Composure (plugin Composite; Experimental 5.7, Beta 5.8) vs Legacy Composure: Composite Actor, layers and passes, keyer, shadow/reflection catchers, Sequencer support. MUST use when real-time compositing with Composure is set up."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -79,3 +79,70 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 - `ue-movie-render-graph`
 - `ue-live-link-hub`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when real-time compositing with Composure is set up. Do NOT use it for: Pure game rendering - not needed. Offline final comp - Nuke/After Effects per Epic.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Enable Composure (plugin `Composite`), not Legacy Composure, unless maintaining an old setup.
+3. Add a Cine Camera Actor that mirrors the real camera (projection source).
+4. Add a Composite Actor; configure layers and passes. Prefer the 3D workflow with composite meshes on the plate layer (holdouts + plate contributing to ...
+5. 5.8: drive composite actors from Sequencer (spawnables supported); passes can be on any layer; keyer extras (clean plate from live feed, Luma keyer, ...
+6. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER mix colour spaces without a defined pipeline.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the Composure setup and reference output frames.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Colour pipeline is defined
+- [ ] Latency is measured
+- [ ] Layers are documented
+- [ ] Check the Alpha channel with the 5.8 viewport channel visualization.
+- [ ] Render a test shot through Movie Render Graph (`ue-movie-render-graph`).
+- [ ] Experimental in 5.7, Beta in 5.8 - graph structure is fairly rigid in the initial release.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Experimental (new layer-based Composure reintroduced; Legacy Composure still available, unmaintained). |
+| 5.8.4 | Beta (Sequencer support, more passes, Luma keyer, Ultimatte pass, clean plate capture). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `Composite` (Composure): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `Composure` (Legacy Composure): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `ComposureShared` (Composure Shared): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/composure?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/composure?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#composure
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#composure(beta)
+<!-- skill-contract:end -->

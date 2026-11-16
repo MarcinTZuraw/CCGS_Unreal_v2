@@ -189,7 +189,9 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-re
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
+
 **Owner of:** `bug-triage`, `playtest-report`, `qa-plan`, `regression-suite`, `skill-test`, `soak-test`, `team-qa`, `test-evidence-review`, `test-flakiness`, `test-setup`, `ue-automation-tests`
 
-**Also uses:** `bug-report`, `day-one-patch`, `launch-checklist`, `peer-review`, `release-checklist`, `skill-improve`, `smoke-check`, `story-done`, `story-readiness`, `team-polish`
+**Also uses:** `day-one-patch`, `launch-checklist`, `peer-review`, `skill-improve`, `smoke-check`, `story-done`, `story-readiness`, `team-polish`
 <!-- skill-routing:end -->

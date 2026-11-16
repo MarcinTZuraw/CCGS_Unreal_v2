@@ -452,3 +452,67 @@ void ApplyElement(UPARAM(meta = (GameplayTagFilter = "MyGame.Damage")) FGameplay
 - `ue-cpp-foundations` — `UPROPERTY`/`UFUNCTION` specifiers, delegates, subsystems that host messaging
 - `ue-networking-replication` — replicating tag properties, push model, RPC cost
 - `ue-data-assets-tables` — `UDataTable` assets used as a tag source and for tag-keyed data
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when gameplay tags or gameplay messaging are used in C++.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Apply the "Tag Sources" section where the task touches it
+3. Apply the "Native Tag Definitions" section where the task touches it
+4. Apply the "Ini and Data Table Tag Sources" section where the task touches it
+5. Apply the "Matching Semantics" section where the task touches it
+6. Apply the "Tag Queries" section where the task touches it
+7. Apply the "Tag-Driven Design" section where the task touches it
+8. Apply the "Replication and Performance" section where the task touches it
+9. Apply the "Decoupled Messaging" section where the task touches it
+10. Apply the "Editor UX and Filtering" section where the task touches it
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER create tags with string literals scattered in code; declare native tags.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: compiled code and a tag/message test.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Tags are declared in one place
+- [ ] Messages have typed payloads
+- [ ] Tag queries are tested
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Identifiers checked in both trees: 91; 0 only in 5.8.4 (see the table above). |
+| 5.8.4 | Upstream target; 1 identifiers only in 5.7.4 (removed or renamed in 5.8). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (none found); the upstream text targets 5.8.
+- 5.8.4: identifiers only in 5.7.4 (removed or renamed): `UGameplayMessageSubsystem`. Respect the upstream "Deprecated - do not use" table on both pins.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `ue-gameplay-tags-messaging` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/quodsoler/unreal-engine-skills
+- Repository: `docs/UE_SKILLS_IMPORTED.md`
+<!-- skill-contract:end -->

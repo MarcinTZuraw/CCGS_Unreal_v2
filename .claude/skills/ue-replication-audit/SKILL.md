@@ -1,6 +1,6 @@
 ---
 name: ue-replication-audit
-description: "Audit Unreal multiplayer code - property replication, RPC rules, ownership/authority, relevancy and dormancy, push model/Iris readiness, bandwidth and prediction testing."
+description: "Audit Unreal multiplayer code - property replication, RPC rules, ownership/authority, relevancy and dormancy, push model/Iris readiness. MUST use when networked gameplay must be audited for replication correctness and bandwidth."
 owners: [ue-replication-specialist, network-programmer]
 argument-hint: "[class-or-system]"
 user-invocable: true
@@ -45,3 +45,65 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 
 ## Next step
 Recommended next: `/ue-automation-tests`.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when networked gameplay must be audited for replication correctness and bandwidth.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Read `docs/engine-reference/unreal/modules/networking.md`. Determine the replication backend (classic vs Iris) and whether push model is enabled; ...
+3. Properties. Every `Replicated`/`ReplicatedUsing` property appears in `GetLifetimeReplicatedProps` (`DOREPLIFETIME*`), the class sets `bReplicates` ...
+4. RPCs. `Server` RPCs have `WithValidation` (or equivalent) and treat all arguments as untrusted; `Client` RPCs only on actors with an owning ...
+5. Authority and ownership. Gameplay mutations guarded by `HasAuthority()`; local-only code by `IsLocallyControlled()`; ownership chain ...
+6. Relevancy and frequency. `NetUpdateFrequency`/`MinNetUpdateFrequency`, `NetCullDistanceSquared`, `bAlwaysRelevant` only with reason, dormancy ...
+7. Prediction. Movement via Character Movement prediction; abilities via GAS prediction (`/ue-gas-setup`); custom prediction needs a documented ...
+8. Test. PIE with 2+ clients and dedicated server, network emulation (`Net PktLag=100 PktLoss=2` style console settings - confirm in the reference), ...
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER trust client input on the server without validation.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the replication audit report with net profiler captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Server authority is enforced
+- [ ] Bandwidth is measured
+- [ ] Tests run with simulated latency and loss
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-replication-audit` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `docs/engine-reference/unreal/modules/networking.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

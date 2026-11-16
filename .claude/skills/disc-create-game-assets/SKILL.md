@@ -209,3 +209,71 @@ Last verified: 2026-11-11.
   needs a description of guardrails); AI tools used only for efficiency are not its focus
   (https://partner.steamgames.com/doc/gettingstarted/contentsurvey).
 - Engine import settings in `references/raster-pipeline.md` target Godot 4.7 and Unity 6.3 LTS.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when game assets are created, generated or sourced for a project.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Inspect before inventing. Find existing screenshots, concept art, sprites, models, fonts,
+3. Lock the technical frame. Record engine, 2D/3D, camera/view, native display size, asset
+4. Name the visual system. Define shape language, silhouette priorities, value structure,
+5. Make an asset manifest. Copy `assets/asset-manifest.json`, then list every required asset,
+6. Approve one visual target. Create or select a representative hero asset or small style
+7. Produce related assets as families. Reuse the approved target as an edit/reference input.
+8. Normalize deterministically. Crop, size, anchor, slice, name, compress, and check alpha with
+9. Import with engine-native settings. Set filtering, mipmaps, pixels-per-unit/world scale,
+10. Validate in context. Inspect a contact sheet and the actual game at native resolution.
+11. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER use an asset without a recorded licence and provenance; NEVER use AI-prohibited or unlicensed sources.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the asset files plus provenance/licence records and the asset provenance check output.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Licence and source are recorded per asset
+- [ ] Assets meet the budgets in the asset spec
+- [ ] Naming and folder rules are followed
+- [ ] Fake transparency. Image models often paint a grey-and-white checkerboard or a flat
+- [ ] Halos around cut-outs. Semi-transparent edges keep the old background colour and show as a
+- [ ] Pseudo pixel art. Generated "pixel art" has blended in-between colours, off-grid pixels and
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-create-game-assets` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `create-game-assets` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://pypi.org/project/pillow/
+- https://partner.steamgames.com/doc/gettingstarted/contentsurvey
+<!-- skill-contract:end -->

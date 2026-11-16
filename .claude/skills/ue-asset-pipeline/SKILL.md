@@ -1,6 +1,6 @@
 ---
 name: ue-asset-pipeline
-description: "Asset naming, folder structure, soft-reference loading and validation audit for Unreal Content - consistent prefixes, Asset Manager types, redirectors, validators, reuse-first."
+description: "Asset naming, folder structure, soft-reference loading and validation audit for Unreal Content - consistent prefixes, Asset Manager types, redirectors. MUST use when UE content naming, folders, soft references or validation are set up or audited."
 owners: [technical-artist, tools-programmer]
 argument-hint: "[Content-subpath]"
 user-invocable: true
@@ -78,3 +78,64 @@ Niedostepne: Flux 2 Klein 4B (brak `qwen_3_4b.safetensors`), transkrypcja Whispe
 ## MetaSounds (UE built-in audio)
 
 MetaSounds is the Epic MetaSound plugin built into UE 5.7/5.8 (Engine/Plugins/Runtime/Metasound, free, no download). Use it for procedural/interactive sound: author MetaSound Source assets in the editor, keep raw WAVs in Content/Audio and expose parameters to gameplay. Check readiness with `python tools/toolchain.py require --agent <agent> --category audio` (entry id audio-metasounds).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when UE content naming, folders, soft references or validation are set up or audited.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Choose and record one convention (Epic-style prefixes are the default) in `project.yaml` `naming` / `design/art/` so reviewers can cite it. Typical ...
+3. Audit by file system (no editor needed). Glob `Content//*.uasset` and `*.umap`; report names that break the prefix table, paths with ...
+4. Loading policy. Gameplay data references use `TSoftObjectPtr`/`FPrimaryAssetId` through the Asset Manager (Primary Asset Types registered in Project ...
+5. Validation. Data Validation plugin with `UEditorValidatorBase` subclasses for naming/size/reference rules (proposal only - code changes by ...
+6. Asset gate. New files under `Content/`/`SourceArt/` need the project's asset-policy approval (propose and ask first); this skill renames/moves ...
+7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER hard-reference large assets from always-loaded classes without a reason.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the Data Validation output and the asset naming/folder audit.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Every asset follows the prefix and folder rules
+- [ ] Soft references are used for large or optional content
+- [ ] Redirectors are fixed up
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-asset-pipeline` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://indexagentica.com/skills/unreal-engine-dev/
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/fixtures/aaa_ue574/metadata/project-profile.example.json`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

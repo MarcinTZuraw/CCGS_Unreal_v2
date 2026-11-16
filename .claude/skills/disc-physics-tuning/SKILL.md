@@ -239,3 +239,69 @@ Last verified: 2026-11-11.
 - Unity 6.3: interpolation takes control of the transform and needs `Physics.SyncTransforms`
   after a direct write
   (https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rigidbody/interpolation).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when physics feel or stability (mass, friction, damping, substeps) must be tuned.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Read the current settings first: tick rate, max steps per frame, interpolation, physics
+3. Simulate in the fixed step. Forces, velocities and collision reads go in
+4. Interpolate rendering between ticks with the engine's built-in option before
+5. Stop tunnelling: keep `speed / tick_rate` below the thinnest wall, or enable CCD on the
+6. Tune the body, not the scene: mass for relative weight, damping for drag, gravity scale
+7. Stabilize stacks and joints with modest mass ratios, more solver iterations and sleeping.
+8. Plan the layer matrix as a named table: what each layer is, and what it scans.
+9. Run the checks below, then ask the user to judge feel with specific questions.
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER tune by feel alone; record the values and the test scene.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: a tuning table with values, test scenes and recorded results.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Stability is tested at minimum and maximum frame rates
+- [ ] Values are stored as data, not literals
+- [ ] Edge cases (stacking, fast objects) are tested
+- [ ] Jitter even with a fixed step usually means no render interpolation: the physics and
+- [ ] Godot 2D `CCD_MODE_CAST_SHAPE` did not stop tunnelling in a 4.7.2 GodotPhysics2D test: a
+- [ ] Discrete collision pushes a body out the far side once its centre passes the middle of a
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-physics-tuning` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `physics-tuning` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rigidbody/interpolation
+<!-- skill-contract:end -->

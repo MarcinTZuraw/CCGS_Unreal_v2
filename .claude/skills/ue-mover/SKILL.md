@@ -1,6 +1,6 @@
 ---
 name: ue-mover
-description: "Mover plugin (Experimental): modular movement modes with rollback via Network Prediction or Chaos networked physics; 5.8 NavWalking/Detour Crowd, based movement, scheduled layered moves, optional Iris in Network Prediction."
+description: "Mover plugin (Experimental): modular movement modes with rollback via Network Prediction or Chaos networked physics; 5.8 NavWalking/Detour Crowd, based movement, scheduled layered moves. MUST use when character movement uses the Mover plugin."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -83,3 +83,67 @@ The former `ue-cpp-mover` skill (quodsoler/unreal-engine-skills `ue-mover`, MIT,
 
 - [references/mover-recipes.md](references/mover-recipes.md)
 - [references/mover-reference.md](references/mover-reference.md)
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when character movement uses the Mover plugin. Do NOT use it for: Shipping titles needing a stable movement stack now: stay on CMC (`/ue-cpp-gameplay`), document the decision.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. ADR first (`/architecture-decision`): Mover vs CMC, with `technical-director` and `network-programmer`.
+3. Enable Mover (and Network Prediction / ChaosMover as needed); start from Mover Examples.
+4. 5.8: NavWalking with Detour Crowd, better based movement (moving platforms), root motion/montage handling, schedulable layered moves, expanded ...
+5. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER ship Mover (Experimental) without technical-director sign-off and a CMC fallback decision.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: an ADR, Mover setup and network test results under latency.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Rollback is tested under latency and packet loss
+- [ ] Movement modes are documented
+- [ ] Feature changes between 5.7 and 5.8 are recorded
+- [ ] Network tests under latency/packet loss (`/ue-replication-audit`); rollback correctness; unmeasured = `NOT ASSESSED`.
+- [ ] Experimental: many features incomplete; APIs change between 5.7 and 5.8.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Experimental. |
+| 5.8.4 | Experimental (broad update; Epic is working toward moving it out of Experimental). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `Mover` (Mover): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: not set; 5.8.4: not set - enable it explicitly when it is not on by default.
+- Plugin `NetworkPrediction` (Network Prediction): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `ChaosMover` (Chaos Mover): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: not set; 5.8.4: not set - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/mover-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/mover-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#mover:improvedphysics,animation,andnetworking
+<!-- skill-contract:end -->

@@ -261,7 +261,9 @@ Full map: `docs/UE_SKILLS_IMPORTED.md`. Pin: UE **5.8** (`docs/engine-reference/
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
+
 **Owner of:** `ue-cpp-gameplay`, `ue-cpp-project-context`
 
-**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-editor-bridge-574`, `ue-live-link-hub`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-packaging`, `ue-unreal-mcp`, `ue5-cpp-programmer`
+**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-editor-bridge-574`, `ue-live-link-hub`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-packaging`, `ue-unreal-mcp`
 <!-- skill-routing:end -->

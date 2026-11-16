@@ -1,6 +1,6 @@
 ---
 name: ue-iris-replication
-description: "Iris replication (Beta 5.7, production-ready for licensees per 5.8 notes): enable via .uproject plugin, SetupIrisSupport, bUseIris, net.Iris.UseIrisReplication; StartActorReplication/OnBeginReplication, seamless travel."
+description: "Iris replication (Beta 5.7, production-ready for licensees per 5.8 notes): enable via .uproject plugin, SetupIrisSupport, bUseIris, net.Iris.UseIrisReplication. MUST use when replication uses the Iris replication system."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -81,3 +81,73 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 - `ue-replication-audit`
 - `ue-mover`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when replication uses the Iris replication system. Do NOT use it for: Single-player. Auditing existing replication -> `/ue-replication-audit`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. ADR (`/architecture-decision`) with `network-programmer`.
+3. Enable the Iris plugin in the .uproject (lock + ask).
+4. Module `.Build.cs`: `SetupIrisSupport(Target);`. Project `.Target.cs`: `bUseIris = true;`.
+5. DefaultEngine.ini [SystemSettings]: `net.SubObjects.DefaultUseSubObjectReplicationList=1`, `net.Iris.UseIrisReplication=1` (and ...
+6. Runtime toggle: `-UseIrisReplication=1/0`; net drivers use Iris when enabled in `IrisNetDriverConfigs`.
+7. 5.7 API: entry point `StartActorReplication`, virtual callback `OnBeginReplication`; `UReplicationBridge` base removed (use ...
+8. Follow Epic's "Migrate to Iris" page for project migration.
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER switch a shipping project to Iris without a network test plan.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the Iris configuration, network test results and per-pin status.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Bandwidth is measured
+- [ ] Relevancy and priority are tested
+- [ ] Feature status per pin is recorded
+- [ ] Run multiplayer automation/PIE with Iris on and off; compare bandwidth; 5.8 adds clearer protocol-mismatch errors and lifecycle warnings.
+- [ ] Status differs between release notes and doc banner on 5.8 - quote both in reviews.
+- [ ] On 5.7.4 it is Beta - sign-off required.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Beta (API renames, actor factory overrides, seamless travel support). |
+| 5.8.4 | Production-ready for licensees (5.8 release notes); note the 5.8 doc page still shows an Experimental banner - record both. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `Iris` (Iris): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/iris-replication-system-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/migrate-to-iris-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/iris-replication-system-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#iris(beta)
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#iris:production-readyreplicationsystem
+<!-- skill-contract:end -->

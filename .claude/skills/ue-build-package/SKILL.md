@@ -1,6 +1,6 @@
 ---
 name: ue-build-package
-description: "Build, Live Coding, cook and package an Unreal project from the command line (UBT, UAT BuildCookRun) with preflight checks, background execution and packaged-build verification."
+description: "Build, Live Coding, cook and package an Unreal project from the command line (UBT, UAT BuildCookRun) with preflight checks. MUST use when a UE project must be built, cooked or packaged from the command line."
 owners: [devops-engineer, release-manager, unreal-specialist]
 argument-hint: "[editor|game|package] [platform] [config]"
 user-invocable: true
@@ -61,3 +61,65 @@ Recommended next: `/ue-automation-tests`.
 - `*.Target.cs`: 5.7 `DefaultBuildSettings = BuildSettingsVersion.V6`, `IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_7`; 5.8 `V7` / `Unreal5_8` (community-sourced, not in Epic's notes: confirm in the installed UnrealBuildTool). Never set the 5.8 values in a project that still opens in 5.7.
 - BuildCookRun flags used by this kit are unchanged between the two lines. 5.8 adds ARM64 game targets (editor not supported on ARM64) and GameInput redist packaging (`[GameInput] IncludeRedistFiles=True`).
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a UE project must be built, cooked or packaged from the command line.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Preflight (read-only). Resolve: `.uproject` path, engine root (`UE_ROOT` env var or the Epic Games Launcher install path, as recorded in ...
+3. Compile. Editor target: `"<UE_ROOT>/Engine/Build/BatchFiles/Build.bat" <Project>Editor Win64 Development -Project="<path>.uproject" -WaitMutex`. Game ...
+4. Package. `"<UE_ROOT>/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun -project="<path>.uproject" -noP4 -platform=Win64 -clientconfig=Development ...
+5. Verify the package. Launch the packaged executable with `-log`, reach the main menu and one gameplay map, then read `Saved/Logs/*.log` for ...
+6. Record. Write build number, config, duration, log path and result into `production/releases/` (ask before writing) and the journal; failures become a ...
+7. Long runs. Builds and cooks exceed hook and tool time limits: start in the background, poll, never from a hook script.
+8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER call a build green without the UBT/UAT exit code and log.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the UBT/UAT command, exit code, log path and a launched packaged build.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Builds use the engine resolved from engine.version
+- [ ] Cook warnings are reviewed, not ignored
+- [ ] The packaged build launches on the target
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-build-package` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/ECompilationResult__Type?application_version=5.7
+- https://forums.unrealengine.com/t/5-7-1-hotfix-released/2681235
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

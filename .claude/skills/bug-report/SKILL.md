@@ -1,6 +1,6 @@
 ---
 name: bug-report
-description: "Structured bug report from a description, or analyze code for potential bugs. Reproduction steps, severity."
+description: "Structured bug report from a description, or analyze code for potential bugs. Reproduction steps, severity. MUST use when a defect is found and must be filed so another agent can reproduce and fix it."
 owners: [qa-tester, qa-lead]
 argument-hint: "[description] | analyze [path-to-file] | verify [BUG-ID] | close [BUG-ID]"
 user-invocable: true
@@ -198,3 +198,62 @@ After saving, suggest based on mode:
 **After verify returns VERIFIED FIXED:**
 - Run `/bug-report close [BUG-ID]` — write the closure record and update status
 - Run `/bug-triage` to refresh the open bug count and remove it from the active list
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a defect is found and must be filed so another agent can reproduce and fix it.
+
+### 2. Mandatory steps (in order)
+
+1. Read the inputs this skill names (project files, GDDs, sprint or team files) from disk; anything missing is logged with `python tools/ask.py` or `/gap-fill`, never guessed.
+2. Parse Arguments
+3. Description Mode
+4. Analyze Mode
+5. Verify Mode
+6. Close Mode
+7. Save Report
+8. Next Steps
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER file a bug without reproduction steps; "it is broken" is not a report.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: a bug report with build/pin, steps to reproduce, expected vs actual, severity, and attached log or capture paths.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Reproduction steps work from a clean start and state the repro rate
+- [ ] Severity follows the project scale and is justified
+- [ ] Logs, crash dumps or screenshots are attached by path
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Engine-agnostic process; applies unchanged. |
+| 5.8.4 | Engine-agnostic process; applies unchanged. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+<!-- skill-contract:end -->

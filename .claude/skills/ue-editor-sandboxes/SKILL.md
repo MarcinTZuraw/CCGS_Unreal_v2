@@ -1,6 +1,6 @@
 ---
 name: ue-editor-sandboxes
-description: "UE 5.8 editor: Sandboxes (plugin SandboxedEditing) for isolated experiments, plus new gizmo system, Shortcut Manager, Details favorites; 5.7 User Asset Tags (Ctrl+T). How they fit CCGS locks."
+description: "UE 5.8 editor: Sandboxes (plugin SandboxedEditing) for isolated experiments, plus new gizmo system, Shortcut Manager, Details favorites; 5.7 User Asset Tags (Ctrl+T). MUST use when editor sandboxes are used to try changes safely."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -72,3 +72,64 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 - `ue-source-control`
 - `ue-unreal-mcp`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when editor sandboxes are used to try changes safely. Do NOT use it for: Replacing git branches/locks - sandboxes do not replace revision control.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. 5.8: enable Sandboxes; create, switch and browse sandboxes in the dedicated browser; persist selected changes back.
+3. Persisting into the project is a normal content write: lock paths and ask first.
+4. 5.7+: tag assets with User Asset Tags (Ctrl+T / Manage Tags).
+5. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER treat sandbox changes as committed work.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the sandbox state and the list of changes promoted.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Changes are reviewed before leaving the sandbox
+- [ ] Feature status per pin is recorded
+- [ ] Discarded changes are not left behind
+- [ ] After persisting, `git status` shows only the intended files.
+- [ ] Sandboxes are 5.8-only - `NOT ASSESSED` on 5.7.4.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | User Asset Tags, Home Screen, orthographic clipping; no Sandboxes. |
+| 5.8.4 | Sandboxes (plugin off by default), Editor Gizmo System, Shortcut Manager, Details Panel Favorites. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `SandboxedEditing` (Sandboxes): present in 5.8.4; EnabledByDefault 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#sandboxes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#userassettags
+<!-- skill-contract:end -->

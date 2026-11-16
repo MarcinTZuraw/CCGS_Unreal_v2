@@ -1,6 +1,6 @@
 ---
 name: ue-niagara-vfx
-description: "Niagara VFX integration and budget audit - system selection from existing assets, user parameters, scalability/effect types, pooling, spawning from C++, GPU vs CPU, profiling."
+description: "Niagara VFX integration and budget audit - system selection from existing assets, user parameters, scalability/effect types, pooling, spawning from C++, GPU vs CPU, profiling. MUST use when Niagara VFX integration and budgets are audited."
 owners: [technical-artist, performance-analyst]
 argument-hint: "[system-or-effect]"
 user-invocable: true
@@ -41,3 +41,64 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 
 ## Next step
 Recommended next: `/ue-insights-profile`.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when Niagara VFX integration and budgets are audited.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Existing assets first. List `NS_*`/`NE_*` systems and emitters under `Content/` (Glob). Pick one that fits; if none fits, log a gap (`/gap-fill`) - ...
+3. Budget. Read performance keys in `project.yaml` (`frame_budget_ms`, `memory_ceiling_mb`) and any VFX budget in `design/art/`; if no VFX budget ...
+4. Scalability. Every system has an Effect Type with cull distance, significance/max-instance limits and per-quality overrides; fixed bounds set for GPU ...
+5. Spawning code. `UNiagaraFunctionLibrary::SpawnSystemAtLocation` / `SpawnSystemAttached` (or `UNiagaraComponent`) with pooling method set to ...
+6. CPU vs GPU. GPU for large particle counts, CPU when gameplay reads particle data or needs collision queries; Data Interfaces and Data Channels ...
+7. Measure. In a Development/Test build: `stat niagara`, `fx.Niagara.Debug.Hud` / Niagara Debugger, GPU time via `ProfileGPU`; deep captures via ...
+8. Report: table effect, asset path, effect type, spawn site (`file:line`), measured cost, verdict. Coordinate audio cues in the same effect with ...
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER approve VFX that exceed the effect budget.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the VFX budget audit and cost captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Every system has an effect type
+- [ ] Pooling is used for frequent effects
+- [ ] Cost per effect is measured
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-niagara-vfx` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `docs/engine-reference/unreal/VERSION.md`
+- Repository: `tools/team.py`
+<!-- skill-contract:end -->

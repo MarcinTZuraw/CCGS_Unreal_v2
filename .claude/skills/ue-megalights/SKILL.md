@@ -1,6 +1,6 @@
 ---
 name: ue-megalights
-description: "MegaLights direct lighting (Beta 5.7, Production Ready 5.8): many shadowed area lights via hardware ray tracing; enable in Project Settings > Rendering > Direct Lighting; documented cvars, debug views, scalability."
+description: "MegaLights direct lighting (Beta 5.7, Production Ready 5.8): many shadowed area lights via hardware ray tracing; enable in Project Settings > Rendering > Direct Lighting; documented cvars. MUST use when many dynamic lights use MegaLights."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -83,3 +83,70 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-lumen-gi`
 - `ue-niagara`
 - `ue-insights-profile`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when many dynamic lights use MegaLights. Do NOT use it for: Platforms without hardware ray tracing - the setting is unavailable. Global illumination -> `ue-lumen-gi`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Project Settings > Rendering: enable Support Hardware Ray Tracing first; then Rendering > Direct Lighting > MegaLights (config change - lock + ask).
+3. Once enabled all local lights use MegaLights. Opt a light out with the light component's *Allow MegaLights*; choose *MegaLights Shadow Method* ...
+4. Directional lights are off by default: `r.MegaLights.DirectionalLights 1`.
+5. Disable per scalability level or device profile with `r.MegaLights.Allowed 0`.
+6. Niagara: particle lights are only handled when enabled in the asset (Light Renderer module, Allow MegaLights) unless `r.MegaLights.SimpleLightMode` ...
+7. Far-field traces: `r.MegaLights.HardwareRayTracing.FarField` in DefaultEngine.ini, requires World Partition HLOD.
+8. Alpha-masked surfaces in ray tracing: `r.MegaLights.HardwareRayTracing.EvaluateMaterialMode 1` (cost).
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER enable MegaLights without checking platform support on the active pin.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: lighting setup and GPU timing captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Light counts and cost are measured
+- [ ] Platform support is recorded
+- [ ] Fallback lighting exists
+- [ ] Debug a pixel with `r.MegaLights.Debug 1` (+ `r.ShaderPrint.Lock 1`); use the lighting-complexity heatmap and light list.
+- [ ] Performance knobs documented by Epic: `r.MegaLights.DownsampleMode`, `r.MegaLights.NumSamplesPerPixel`, `r.LightCulling.*`; disable async compute ...
+- [ ] Record GPU timings with `/ue-insights-profile`; unmeasured = `NOT ASSESSED`.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Beta (adds directional light, Niagara particle lights, translucency, hair strands support). |
+| 5.8.4 | Production Ready (less noise, transmission, froxel translucency, lighting channels, cloud shadows, first-person weapon support, Light finder and Ray visualizer tools). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#megalights(beta)
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#megalights
+<!-- skill-contract:end -->

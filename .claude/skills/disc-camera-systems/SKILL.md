@@ -185,3 +185,71 @@ Last verified: 2026-11-11.
   (https://packages.unity.com/com.unity.cinemachine).
 - PhantomCamera (Godot addon) latest release v0.11.0.4, October 2026
   (https://github.com/ramokz/phantom-camera/releases).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a camera behaviour (follow, aim, cinematic, collision) is designed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Decide what the camera serves. Platformer (lead the jump, see hazards), top-down (centre
+3. Use the built-in rig first: Godot `Camera2D` smoothing, limits and drag margins, or
+4. Smooth with `1 - exp(-rate * dt)` or a critically damped spring (`SmoothDamp`), never a
+5. Add a deadzone, then look-ahead eased toward its goal so direction flips don't whip.
+6. Clamp the view, not the centre, to the level rectangle, accounting for zoom.
+7. For 3D, separate look from collision: yaw and pitch on a pivot, a spring arm or ray pulls
+8. Update after the target moves (late update, or after physics) and follow the target's
+9. Verify with a runnable check, then by eye. Step the follow code headless with a target
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER ship a camera without collision and comfort rules.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: a camera spec with parameters, collision handling and test cases.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Collision and occlusion cases are covered
+- [ ] Motion comfort limits are stated (FOV, shake)
+- [ ] Camera parameters are data-driven
+- [ ] `lerp(pos, target, const)` per frame is frame-rate dependent: floatier at 30 FPS,
+- [ ] Jitter while following a physics body: the body moves at the physics tick (60 Hz) and the
+- [ ] One-frame lag when following in the normal update before the target has moved. Follow in
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-camera-systems` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `camera-systems` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://docs.godotengine.org/en/4.7/tutorials/physics/interpolation/advanced_physics_interpolation.html
+- https://packages.unity.com/com.unity.cinemachine
+- https://github.com/ramokz/phantom-camera/releases
+<!-- skill-contract:end -->

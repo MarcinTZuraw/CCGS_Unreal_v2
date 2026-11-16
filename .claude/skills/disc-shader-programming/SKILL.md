@@ -200,3 +200,70 @@ Last verified: 2026-11-11.
   macOS 26 and 147+ on all Apple Silicon macOS; Firefox on Linux and Android not yet in stable
   (https://github.com/gpuweb/gpuweb/wiki/Implementation-Status). Keep a WebGL 2 path for a web
   game.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a shader or material effect is designed or written.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Name the stage. The vertex stage moves vertices to clip space and passes data on; the
+3. Pick one space for lighting maths (world or view) and convert every vector into it.
+4. Drive effects with UVs, uniforms and time. UVs are 0..1; uniforms are constant per draw;
+5. Prefer `mix`, `step`, `smoothstep` and `clamp` to branches on per-pixel values: pixels run
+6. Keep texture samples few; they are usually the main cost.
+7. Compile before looking (see "Check it").
+8. Ask for a visual check on the target device with specific questions.
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER ship a shader without a cost measurement on the target GPU.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the shader/material source, a cost measurement and reference captures.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Instruction count or GPU time is measured
+- [ ] Quality scales with settings
+- [ ] Fallbacks exist for unsupported features
+- [ ] Mixed coordinate spaces (a world-space normal lit by a view-space light) give subtly wrong
+- [ ] Unnormalized interpolated vectors shorten between vertices, so `dot()` drifts. Normalize in
+- [ ] V flipped between engines or APIs. Texture and framebuffer origins differ; a ported
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-shader-programming` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `shader-programming` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://github.com/KhronosGroup/glslang/releases/tag/16.6.0
+- https://github.com/pixijs/pixijs/tree/v8.22.0/src/filters
+- https://github.com/gpuweb/gpuweb/wiki/Implementation-Status
+<!-- skill-contract:end -->

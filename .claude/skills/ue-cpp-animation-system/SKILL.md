@@ -505,3 +505,66 @@ Each is disabled by default in the .uproject unless noted; add the module to Bui
 - `ue-niagara-effects` — Niagara systems spawned from notifies and skeletal mesh data interfaces.
 - `ue-audio-system` — UAudioComponent, MetaSounds, submixes, attenuation and concurrency
 - `ue-mover` — the Mover plugin: movement modes, layered moves and rollback networking
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when animation is written in C++ (AnimInstance, montages, notifies, blend spaces, linked layers).
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Apply the "AnimInstance and Proxy" section where the task touches it
+3. Apply the "Montages" section where the task touches it
+4. Apply the "Anim Notifies" section where the task touches it
+5. Apply the "Animation Curves" section where the task touches it
+6. Apply the "Blend Spaces and State Machines" section where the task touches it
+7. Apply the "Linked Anim Graphs and Layers" section where the task touches it
+8. Apply the "Root Motion" section where the task touches it
+9. Apply the "5.8 Animation Plugins" section where the task touches it
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER access animation state from worker threads without the thread-safe API pattern the skill describes.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: compiled C++ (UBT exit 0) and an in-game capture of the animation behaviour.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Thread-safe update paths are used for anim logic
+- [ ] Montage and notify events are tested
+- [ ] 5.8-only identifiers are avoided on a 5.7 pin
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Identifiers checked in both trees: 100; 2 only in 5.8.4 (see the table above). |
+| 5.8.4 | Upstream target; 1 identifiers only in 5.7.4 (removed or renamed in 5.8). |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (`UUAFComponent`, `UUAFRigVMAsset`); the upstream text targets 5.8.
+- 5.8.4: identifiers only in 5.7.4 (removed or renamed): `AMyCharacter`. Respect the upstream "Deprecated - do not use" table on both pins.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `ue-animation-system` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/quodsoler/unreal-engine-skills
+- Repository: `docs/UE_SKILLS_IMPORTED.md`
+<!-- skill-contract:end -->

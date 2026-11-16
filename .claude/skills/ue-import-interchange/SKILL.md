@@ -1,6 +1,6 @@
 ---
 name: ue-import-interchange
-description: Inspect Interchange plans or explicitly run the experimental static-only importer in an already authorized isolated fixture; never on live assets.
+description: "Inspect Interchange plans or explicitly run the experimental static-only importer in an already authorized isolated fixture; never on live assets. MUST use when content is imported through Interchange with a planner/executor split."
 owners: [technical-artist, tools-programmer]
 ---
 # Experimental static-fixture Interchange workflow
@@ -60,3 +60,64 @@ NOOP, same-file controlled reimport, object counts/bytes, expected material nami
 pipeline behavior and failure recovery in UE5.7.4/Windows. Stage1 mesh export scope
 is `<scope>/StaticMeshes`; feed the actual raw report to the existing metadata checker
 with an explicit project profile. No duplicate approver/fabricated checked counts.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when content is imported through Interchange with a planner/executor split.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Require separately authorized existing ISOLATED fixture project, canonical
+3. Preserve source/working files, licence history, purchase/terms/evidence. Reuse
+4. Require actual glTF bytes/hash, complete source dependency rejection/inspection,
+5. Call `run(...,execute=False)` first: zero Unreal calls, zero writes. Exit0 is
+6. Only a later explicitly authorized editor invocation may call
+7. The executor validates all inputs/API/pipeline/state before persisted intent
+8. NOOP needs current object metadata/source filename/inventory/disk hashes matching
+9. Partial/exception/save/receipt/unknown-output failure => retain intent/recovery
+10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER import into a live project path without the plan and a lock.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the import plan, the import manifest and the import result report.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Import settings are recorded
+- [ ] Asset paths follow the folder rules
+- [ ] Provenance is recorded
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-import-interchange` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- Repository: `tools/UE_STATIC_FIXTURE_IMPORT.md`
+<!-- skill-contract:end -->

@@ -1,6 +1,6 @@
 ---
 name: ue-lumen-gi
-description: "Lumen global illumination scalability: High (60fps PS5) vs Medium/Lumen Lite Irradiance Field Gather (5.8 Beta, r.Lumen.FinalGatherMethod 0), sg.GlobalIlluminationQuality / sg.ReflectionQuality device profiles."
+description: "Lumen global illumination scalability: High (60fps PS5) vs Medium/Lumen Lite Irradiance Field Gather (5.8 Beta, r.Lumen.FinalGatherMethod 0). MUST use when global illumination or reflections use Lumen."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -76,3 +76,67 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 - `ue-megalights`
 - `ue-insights-profile`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when global illumination or reflections use Lumen. Do NOT use it for: Direct lighting cost -> `ue-megalights`.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Define per-platform targets in device profiles, e.g. `+CVars=sg.GlobalIlluminationQuality=2` and `+CVars=sg.ReflectionQuality=2` for 60 fps High on ...
+3. 5.8 Medium (`sg.GlobalIlluminationQuality 1`) uses Irradiance Field Gather (`r.Lumen.FinalGatherMethod 0`); Medium reflections (`sg.ReflectionQuality ...
+4. Where Irradiance Fields are unsupported, Medium falls back to SSAO + Distance Field AO; Low uses only unshadowed skylight (defaults in ...
+5. Use the irradiance-probe debug view: green = moved out of geometry, red = stuck and unused - fix geometry/placement for red probes.
+6. Config edits (`DefaultScalability.ini`, device profiles) need lock + "May I write".
+7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER set scalability CVars that the skill's sources do not document.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: scalability config, GPU timing captures and reference screenshots.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] GI and reflection cost is measured per quality level
+- [ ] Per-platform targets are set in device profiles
+- [ ] Content follows the Lumen content guidance on the cited Epic pages
+- [ ] Compare High vs Medium captures of the same view; profile each target with `/ue-insights-profile`.
+- [ ] Lumen Lite is Beta on 5.8 and absent on 5.7.4 - on a 5.7 pin report it `NOT ASSESSED`.
+- [ ] Keep art direction consistent across levels; Epic's scalability defaults aim to keep indirect lighting similar.
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Lumen production; no Lumen Lite in 5.7 release notes. |
+| 5.8.4 | Lumen Lite (Beta): medium-quality GI via Irradiance Fields with probe occlusion, ~2x faster than High; default for current-gen handheld consoles; also on PC. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#lumenlite(beta)
+<!-- skill-contract:end -->

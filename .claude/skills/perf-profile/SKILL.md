@@ -1,6 +1,6 @@
 ---
 name: perf-profile
-description: "Performance profiling — find bottlenecks, measure against budgets, produce ranked optimization recommendations."
+description: "Performance profiling — find bottlenecks, measure against budgets, produce ranked optimization recommendations. MUST use when a build must be profiled against performance budgets."
 owners: [performance-analyst, engine-programmer]
 argument-hint: "[system-name or 'full']"
 user-invocable: true
@@ -249,3 +249,63 @@ other outcome is the `NOT ASSESSED — NO DATA` path above.
 - Recommendations must include estimated impact — "make it faster" is not actionable
 - Profile on target hardware, not just development machines
 - Static analysis (this skill) identifies candidates; runtime profiling confirms
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a build must be profiled against performance budgets.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Resolve Budget Enforcement
+3. Determine Scope
+4. Load Performance Budgets
+5. Analyze Codebase
+6. Generate Profiling Report
+7. Scope and Timeline Decision
+8. Next Steps
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER report performance from an editor PIE session as a shipping result.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the capture files (CSV, .utrace) with frame time, memory and the budget comparison.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Captures are from the target configuration and platform
+- [ ] Frame time is split into game, render and GPU
+- [ ] Every finding has a ranked fix
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Applies when `engine.version` is 5.7: every build, log, test run or capture MUST come from the 5.7.4 install. |
+| 5.8.4 | Applies when `engine.version` is 5.8: every build, log, test run or capture MUST come from the 5.8.4 install. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- Both pins: this process does not call engine APIs; when its output names an Unreal feature, take its status from that feature skill's section 6, never from memory.
+- Mixing evidence from a 5.7.4 build and a 5.8.4 build in one report is a mistake: record the pin on every evidence item.
+
+### 8. Sources
+
+- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Repository: `tools/fixtures/aaa_ue574/perf_profile.example.disabled.json`
+<!-- skill-contract:end -->

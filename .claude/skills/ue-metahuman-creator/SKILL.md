@@ -1,6 +1,6 @@
 ---
 name: ue-metahuman-creator
-description: "MetaHuman Creator in-engine (plugin MetaHumanCharacter): create, conform and assemble MetaHumans; 5.7 Python/Blueprint automation and Linux/macOS; 5.8 full-body Mesh to MetaHuman, unbaked materials, custom lighting."
+description: "MetaHuman Creator in-engine (plugin MetaHumanCharacter): create, conform and assemble MetaHumans; 5.7 Python/Blueprint automation and Linux/macOS; 5.8 full-body Mesh to MetaHuman, unbaked materials. MUST use when MetaHumans are created or edited."
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -85,3 +85,73 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-metahuman-crowds`
 - `ue-skeletal-editor-blendshapes`
 - `ue-chaos-hair`
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when MetaHumans are created or edited. Do NOT use it for: Crowds -> `ue-metahuman-crowds`. Facial/body animation capture -> `ue-metahuman-animator`. Lore/appearance decisions are the user's - never invent a ...
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Check the pin: full-body Mesh to MetaHuman, unbaked materials and custom lighting scenes are 5.8 features; do not plan them on 5.7.4.
+3. Install Core Data with the engine and enable the plugin (edits `.uproject`; lock and ask).
+4. Create the character asset, design it, then assemble. Upgrading characters across engine versions: follow Epic's "MetaHuman 5.8 Upgrade Scenarios" ...
+5. 5.7+: batch edits/assembly via Python or Blueprint (sculpting, conforming, wardrobe, rigging, textures).
+6. 5.8 Mesh to MetaHuman: head and/or body of any topology, conformed in one step; humanoids only; result adopts MetaHuman topology and rig.
+7. 5.8 unbaked assembly: author textures/materials in standard editors or export to a DCC; use overrides so default assemblies still bake.
+8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER use a MetaHuman outside the MetaHuman licence terms.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: the MetaHuman assets and the licence check.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] LODs and grooms fit the budget
+- [ ] Licence terms are recorded
+- [ ] Assets are in the right folders
+- [ ] Open the assembled Blueprint in a test level with the project's lighting (5.8: custom lighting scene in the Creator).
+- [ ] Run `/ue-asset-pipeline` checks on the assembled assets.
+- [ ] Epic's page states the Unreal Engine EULA applies to MetaHuman characters upgraded from the web app; record licence terms in the asset register ...
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | Available (in-engine since 5.6). 5.7 adds Linux/macOS, posed body conforming, Python/Blueprint API for editing and assembly. |
+| 5.8.4 | Available. 5.8 adds combined head+body Mesh to MetaHuman from any topology, unbaked materials/textures, custom lighting preview scenes. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Plugin `MetaHumanCharacter` (MetaHuman Creator): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Plugin `MetaHumanSDK` (MetaHuman SDK): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: true; 5.8.4: true - enable it explicitly when it is not on by default.
+- Plugin `MetaHumanCoreTech` (MetaHuman Core Tech): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+
+### 8. Sources
+
+- CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/metahuman/metahuman-creator-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/metahuman/metahuman-creator-from-custom-mesh-tool-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/metahuman/metahuman-creator-unbaked-assembly-in-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#metahumancreator
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#metahumancreator
+<!-- skill-contract:end -->

@@ -124,3 +124,68 @@ Last verified: 2026-11-11.
 - Simon Tatham's Mines "Ensure solubility" option, on by default:
   https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/mines.html.
 - Match-3 board size, colour count and hint delay are common practice, not measured.
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when a puzzle mechanic or puzzle set is designed.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Model the board as plain data (grid of cell values plus counters and RNG state) with a
+3. Write the rule resolver for the family (below) and loop until stable where rules cascade.
+4. Undo from day one: push a snapshot (or invertible command) before every move, including
+5. Write a solver early (BFS or A* over states for push and slide puzzles, a line or
+6. Order levels by measured difficulty, introducing one mechanic at a time: a level that
+7. Check it. Run these in the project's test runner and report the numbers:
+8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER ship a puzzle without a verified solution and a hint path.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: puzzle specs with solutions, difficulty rating and playtest results.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Every puzzle has a verified solution
+- [ ] New mechanics are introduced before being combined
+- [ ] Hints exist for stuck players
+- [ ] Cascades miss matches → resolution ran once. Loop until no matches (Pattern 1).
+- [ ] Special piece appears in the wrong cell → specials decided after clearing. Decide from
+- [ ] Undo rerolls the refill → RNG state not in the snapshot; players learn to undo for better
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill genre-puzzle` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `puzzle` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js
+- https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/mines.html
+<!-- skill-contract:end -->

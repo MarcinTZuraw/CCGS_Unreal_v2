@@ -178,7 +178,9 @@ Prefer `ue-cpp-gameplay`, `ue-enhanced-input`, `ue-bp-cpp-boundary`, `disc-game-
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
+**Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
+
 **Owner of:** `disc-camera-systems`, `disc-input-systems`, `disc-physics-tuning`, `disc-save-systems`, `genre-fps-shooter`, `genre-platformer`, `ue-cpp-animation-system`, `ue-cpp-data-assets-tables`, `ue-cpp-gameplay-cameras`, `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames`, `ue-cpp-sequencer-cinematics`, `ue-enhanced-input`, `ue-motion-matching`, `ue-mover`
 
-**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-mutable`, `ue-physics-chaos`, `ue5-cpp-programmer`, `wf-prototype-fast`
+**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-mutable`, `ue-physics-chaos`, `wf-prototype-fast`
 <!-- skill-routing:end -->

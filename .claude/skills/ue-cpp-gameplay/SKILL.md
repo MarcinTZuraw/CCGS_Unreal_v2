@@ -184,3 +184,74 @@ Last verified: 2026-11-11.
   and [5.8.4 summary](https://www.digitaldeveloper.io/releases/unreal-engine/5-8-4),
   [UE 5.9 Preview release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes),
   [Write C++ Tests](https://dev.epicgames.com/documentation/unreal-engine/write-cplusplus-tests-in-unreal-engine).
+
+<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
+## Skill contract (enforced)
+
+This block is binding. Where it is stricter than the text above, this block wins.
+
+### 1. Trigger
+
+You MUST use this skill when UE C++ gameplay code (reflection, framework classes, GC-safe pointers, Build.cs) is written.
+
+### 2. Mandatory steps (in order)
+
+1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
+2. Read the project. `EngineAssociation` in the `.uproject` gives the engine version; the
+3. Declare reflected types correctly. The prefix matches the base (`A` actors, `U` other
+4. Make every `UObject` pointer GC-visible. Members that hold a `UObject` are
+5. Create default components in the constructor with `CreateDefaultSubobject`, attach with
+6. Put logic where the framework expects it. Rules and default classes in the GameMode
+7. Add module dependencies to `PublicDependencyModuleNames` (or `Private...` when only the
+8. Build and test from the command line (see Verify). Use Live Coding (Ctrl+Alt+F11) only
+9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
+
+You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
+
+### 3. Hard prohibitions
+
+- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
+- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
+- NEVER hold raw UObject pointers without UPROPERTY or TObjectPtr.
+- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
+- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
+
+### 4. Definition of Done (evidence required)
+
+- Required evidence: UBT build log with exit 0 and gameplay test evidence.
+- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
+- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
+
+### 5. AAA quality checklist
+
+- [ ] Framework classes are used for their role (GameMode, PlayerController, Pawn)
+- [ ] GC safety is respected
+- [ ] Build.cs dependencies are minimal
+- [ ] "Cannot open include file ...generated.h" or UHT errors: the generated include isn't
+- [ ] Unresolved external symbol: the module that defines the symbol isn't in `Build.cs`.
+- [ ] Random crash on a pointer that "was valid": a raw `UObject*` member without `UPROPERTY`,
+
+### 6. Availability per engine pin
+
+| Pin | Status for this skill |
+|---|---|
+| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
+| 5.8.4 | Same: check before use. |
+
+### 7. Common mistakes / API pitfalls per pin
+
+- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-cpp-gameplay` against the active pin; a missing identifier MUST NOT be used.
+- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+
+### 8. Sources
+
+- quodsoler/unreal-engine-skills `unreal-cpp-gameplay` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-in-unreal-engine
+- https://dev.epicgames.com/documentation/unreal-engine/write-cplusplus-tests-in-unreal-engine
+- https://dev.epicgames.com/documentation/unreal-engine/run-automation-tests-in-unreal-engine
+- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes
+- https://forums.unrealengine.com/t/5-8-4-hotfix-released/2842775
+- https://www.digitaldeveloper.io/releases/unreal-engine/5-8-4
+- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes
+<!-- skill-contract:end -->
