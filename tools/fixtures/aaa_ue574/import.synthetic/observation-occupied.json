@@ -1,0 +1,28 @@
+{
+  "schema": "ccgs.interchange-observation",
+  "version": 1,
+  "project": "/workspace/ccgs-aaa-stage5/tools/fixtures/aaa_ue574/import.synthetic/Fixture.uproject",
+  "scope": "/Game/CCGSTest/Import",
+  "captured_at": 1794033640,
+  "complete": true,
+  "assets": [
+    {
+      "id": "Other",
+      "dest": "/Game/CCGSTest/Import/SM_Test",
+      "receipt_id": "receipt1",
+      "metadata": {
+        "kind": "static",
+        "skeleton": null,
+        "weights": null,
+        "lods": 1,
+        "nanite": "off",
+        "material_slots": [
+          "Body"
+        ],
+        "rig": null,
+        "abp": null,
+        "animations": []
+      }
+    }
+  ]
+}

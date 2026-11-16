@@ -279,5 +279,5 @@ DrawDebugBox(GetWorld(), Location, Extent, FColor::Red, false, 2.0f);
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/physics-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/chaos-physics-overview-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/chaos-physics-overview-in-unreal-engine?application_version=5.7

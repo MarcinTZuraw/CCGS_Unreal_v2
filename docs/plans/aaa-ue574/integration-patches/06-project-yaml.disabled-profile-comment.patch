@@ -1,0 +1,13 @@
+--- a/project.yaml
++++ b/project.yaml
+@@ -7,1 +7,10 @@
++# Optional standalone CSV evidence only; this comment sets no active budgets or policy.
++# Contract: tools/PERF_CSV_CHECK.md
++# Disabled example: tools/fixtures/aaa_ue574/perf_profile.example.disabled.json
++# Keep the example disabled; synthetic profiles and hardware labels are not approvals.
++# Separately establish committed target_framerate, frame_budget_ms, draw_call_limit,
++# memory_ceiling_mb, column/unit mapping, window/aggregate and fps/ms tolerance.
++# Missing approved values mean NOT ASSESSED; profile.approved is only an assertion.
++# Do not auto-load this profile, change resolved enforcement or add a build blocker.
++
+ schema_version: 1

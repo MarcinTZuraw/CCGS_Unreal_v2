@@ -1,0 +1,17 @@
+{
+  "schema": "ccgs.interchange-ledger",
+  "version": 1,
+  "project": "/workspace/ccgs-aaa-stage5/tools/fixtures/aaa_ue574/import.synthetic/Fixture.uproject",
+  "scope": "/Game/CCGSTest/Import",
+  "history": [
+    {
+      "id": "Mesh1",
+      "dest": "/Game/CCGSTest/Import/SM_Test",
+      "fingerprint": "bef855237475750ecca89444012e5d42a33b8db2942f986b683a012f3221df56",
+      "metadata_digest": "9084e6b0b8ef11bea60648b54e2d4c37b668ab80e8efb63753b863761bddbf0e",
+      "receipt_id": "receipt1",
+      "status": "verified",
+      "recorded_at": 1794033639
+    }
+  ]
+}

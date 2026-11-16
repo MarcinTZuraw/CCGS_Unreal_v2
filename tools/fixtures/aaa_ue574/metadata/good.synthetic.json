@@ -1,0 +1,29 @@
+{
+  "schema": "ccgs.mesh-metadata",
+  "version": 1,
+  "scope": "/Game/CCGSTest",
+  "provenance": "synthetic-contract",
+  "complete": true,
+  "enumerated": 2,
+  "exported": 2,
+  "assets": [
+    {
+      "path": "/Game/CCGSTest/SM_Cube.SM_Cube",
+      "name": "SM_Cube",
+      "type": "StaticMesh",
+      "material_slots": [
+        "/Game/Mat/M_Test.M_Test"
+      ]
+    },
+    {
+      "path": "/Game/CCGSTest/SK_Hero.SK_Hero",
+      "name": "SK_Hero",
+      "type": "SkeletalMesh",
+      "material_slots": [
+        "/Game/Mat/M_Test.M_Test"
+      ],
+      "skeleton": "/Game/Rig/SKEL_Hero.SKEL_Hero"
+    }
+  ],
+  "errors": []
+}

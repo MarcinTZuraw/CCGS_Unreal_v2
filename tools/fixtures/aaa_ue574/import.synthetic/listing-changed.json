@@ -1,0 +1,11 @@
+{
+  "schema": "ccgs.asset-file-listing",
+  "version": 1,
+  "files": [
+    {
+      "path": "Content/SM_Test.uasset",
+      "size": 3,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

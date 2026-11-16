@@ -1,0 +1,14 @@
+{
+  "schema": "ccgs.mesh-profile",
+  "version": 1,
+  "id": "ccgs-test-epic-v1",
+  "scope": "/Game/CCGSTest",
+  "prefixes": {
+    "StaticMesh": "SM_",
+    "SkeletalMesh": "SK_"
+  },
+  "materials": {
+    "require_slot": true,
+    "require_assigned": true
+  }
+}

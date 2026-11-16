@@ -334,5 +334,5 @@ void Tick(float DeltaTime) {
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/navigation-system-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/ai-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/navigation-system-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-in-unreal-engine?application_version=5.7

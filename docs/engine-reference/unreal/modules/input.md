@@ -284,5 +284,5 @@ if (GetWorld()->GetFirstPlayerController()->IsInputKeyDown(EKeys::SpaceBar)) {
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/enhanced-input-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/enhanced-input-action-and-input-mapping-context-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-action-and-input-mapping-context-in-unreal-engine?application_version=5.7

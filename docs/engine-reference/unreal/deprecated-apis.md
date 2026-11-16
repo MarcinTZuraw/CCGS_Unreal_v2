@@ -2,8 +2,25 @@
 
 **Last verified:** 2026-02-13
 
+> **Engine lines:** this kit supports UE **5.7.4** and **5.8.3**. This file describes 5.7; for what changes on 5.8 (toolchain, Target.cs, removed deprecations, Enhanced Input, Lumen, MetaHuman) read [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md) and check `project.yaml` `engine.version` first.
+
 Quick lookup table for deprecated APIs and their replacements.
 Format: **Don't use X** → **Use Y instead**
+
+## Deprecated or removed in UE 5.8 (5.8 release notes; still valid on 5.7)
+
+| Don't use on 5.8 | Use instead | Note |
+|---|---|---|
+| `UE_LOG` (new code) | `UE_LOGF` | `UE_LOG` "will eventually be deprecated"; keep `UE_LOG` in code that must build on 5.7 |
+| `FActiveGameplayEffectHandle(int32)` | `FActiveGameplayEffectHandle::GetInstantExecutedHandle` | GAS |
+| Raw Input plugin | Game Input for Windows plugin | Input |
+| PhysicsMover | ChaosMover plugin | Gameplay |
+| `EWindowType::GameWindow` | `EWindowType::Normal` | Slate |
+| `FRigLogicConfiguration::CalculationType` / `RotationOrder` | `CalculationTypePerPlatform` / the DNA's rotation sequence | MetaHuman |
+| `UMotionWarpingComponent::GetCharacterOwner` | `GetOwnerAdapter()->GetActor()` | removed (was deprecated in 5.5) |
+| `r.Water.SingleLayer.ForceVelocity` | `r.Water.SingleLayer.VelocityOutputPass` | Rendering CVar |
+
+Sources and the full comparison: [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md).
 
 ---
 
@@ -166,5 +183,5 @@ UNiagaraComponent* NiagaraComp = CreateDefaultSubobject<UNiagaraComponent>(TEXT(
 ---
 
 **Sources:**
-- https://docs.unrealengine.com/5.7/en-US/deprecated-and-removed-features/
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/deprecated-and-removed-features?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7

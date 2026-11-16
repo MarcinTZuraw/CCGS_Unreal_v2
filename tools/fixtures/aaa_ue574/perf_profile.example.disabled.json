@@ -1,0 +1,45 @@
+{
+  "schema": "ccgs.perf-csv-profile",
+  "version": 1,
+  "profile_id": "EXAMPLE_DISABLED_REQUIRES_EXPLICIT_APPROVAL",
+  "approved": false,
+  "delimiter": ",",
+  "timing_consistency_tolerance_ms": null,
+  "scope": {
+    "scenario": "<describe measured scenario>",
+    "build": "Development",
+    "measurement_schema": "<document exporter units/window and column provenance>",
+    "warmup_rows": null,
+    "sample_count": null
+  },
+  "metrics": {
+    "target_framerate": {
+      "column": null,
+      "unit": "fps",
+      "measurement": "presented-frame-rate",
+      "budget": null,
+      "aggregate": null
+    },
+    "frame_budget_ms": {
+      "column": null,
+      "unit": "ms",
+      "measurement": "total-frame-duration",
+      "budget": null,
+      "aggregate": null
+    },
+    "draw_call_limit": {
+      "column": null,
+      "unit": "count/frame",
+      "measurement": "draw-calls-per-frame",
+      "budget": null,
+      "aggregate": null
+    },
+    "memory_ceiling_mb": {
+      "column": null,
+      "unit": "MB",
+      "measurement": "total-memory",
+      "budget": null,
+      "aggregate": null
+    }
+  }
+}

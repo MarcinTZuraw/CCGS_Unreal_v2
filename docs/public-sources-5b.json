@@ -1,0 +1,159 @@
+{
+  "schema": "ccgs.public-source-audit",
+  "version": 1,
+  "actually_fetched_this_work": [
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeGenericMaterialPipeline?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeGenericAnimationPipeline?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/StaticMeshEditorSubsystem?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeMaterialImportOption?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeMaterialSearchLocation?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeGenericTexturePipeline?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/StaticMaterial?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MeshNaniteSettings?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/EditorAssetLibrary?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeGenericCommonMeshesProperties?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeForceMeshType?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/InterchangeGenericCommonSkeletalMeshesAndAnimationsProperties?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/SoftObjectPath?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/StaticMesh?application_version=5.7",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "status": "FETCHED; long page output truncated after relevant buffer/accessor/mesh sections",
+      "attribution": "Khronos Group glTF2 specification; CC-BY-4.0 source, rules used, not copied wholesale"
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/module/unreal?application_version=5.7#unreal.get_editor_subsystem",
+      "status": "FETCHED",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/EditorLevelLibrary?application_version=5.7",
+      "status": "FETCHED; get_pie_worlds only, no play/end/save-level calls",
+      "runtime_verified": false
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/SourceControl?application_version=5.7",
+      "status": "FETCHED; is_enabled only, no provider/network/checkout operations",
+      "runtime_verified": false
+    }
+  ],
+  "previously_fetched_reused": [
+    "InterchangeManager5.7",
+    "ImportAssetParameters5.7",
+    "InterchangeGenericAssetsPipeline5.7",
+    "InterchangeGenericMeshPipeline5.7",
+    "Paths5.7"
+  ],
+  "prior_exact_urls": "docs/stage5-public-sources.json and docs/import-feasibility.md",
+  "not_used": [
+    "prior403/404 pages",
+    "private engine headers",
+    "undocumented API/internal routes"
+  ],
+  "runtime_verification": "UNVERIFIED; docs are Experimental5.7, not installed5.7.4 integration",
+  "review5b_corrections": {
+    "checked_at": "2026-11-07T08:21:56.559885+01:00 (UTC+1)",
+    "runtime_verified": false,
+    "fetched": [
+      {
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/ObjectIterator?application_version=5.7",
+        "status": "FETCHED"
+      },
+      {
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/Object?application_version=5.7",
+        "status": "FETCHED"
+      },
+      {
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/_ObjectBase?application_version=5.7",
+        "status": "FETCHED"
+      },
+      {
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/Package?application_version=5.7",
+        "status": "FETCHED"
+      },
+      {
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/EditorLoadingAndSavingUtils?application_version=5.7",
+        "status": "FETCHED"
+      },
+      {
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/AssetRegistry?application_version=5.7",
+        "status": "FETCHED"
+      },
+      {
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/AssetRegistryHelpers?application_version=5.7",
+        "status": "FETCHED"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+        "status": "FETCHED"
+      }
+    ],
+    "unused_lookup": {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MetaData?application_version=5.7",
+      "result": "WebFetch HTTP 404; no MetaData API assumption or fallback used"
+    },
+    "contracts": [
+      "ObjectIterator(type) iterates live Unreal objects; _ObjectBase.get_path_name identifies package/object/subobject references",
+      "EditorLoadingAndSavingUtils.get_dirty_content_packages returns Array[Package]; read-only guard only",
+      "AssetRegistryHelpers.get_asset_registry; AssetRegistry.is_loading_assets is initial-search-only; no native-gathering/concurrency guarantee",
+      "Win32 reserved names are case-insensitive and extension-independent; superscript port digits and trailing dot/space restrictions; relative policy applied after UE package mapping"
+    ],
+    "limits": "Python5.7 Experimental public docs, not private headers, UE5.7.4/Windows binding or runtime proof. Unknown loaded package exports fail closed."
+  }
+}

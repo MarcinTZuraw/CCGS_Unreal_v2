@@ -404,6 +404,6 @@ UE_LOG(LogNet, Warning, TEXT("Replicating Health: %d"), Health);
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/networking-and-multiplayer-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/actor-replication-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/rpcs-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-and-multiplayer-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-replication-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/rpcs-in-unreal-engine?application_version=5.7

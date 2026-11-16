@@ -1,0 +1,16 @@
+--- a/.claude/skills/ue-asset-pipeline/SKILL.md
++++ b/.claude/skills/ue-asset-pipeline/SKILL.md
+@@ -32,1 +32,13 @@
++## Optional diagnostic and metadata evidence (not a release gate)
++
++These additions supplement, never replace, the validation/manual checks and asset-policy approval above. They do not authorize UE execution, asset edits, wider executor permissions or access to refused paths. New wrappers/export adapter remain UE-runtime UNVERIFIED, regardless of historical engine-verification notes elsewhere in this skill.
++
++Through a sanctioned local executor, command preparation only: `python tools/ue_data_validation.py run --uproject "<exact-approved.uproject>" --allow-project "<exact-approved.uproject>" --ue-root "<UE_ROOT>" --log-dir "<separately-approved-log-dir>" --timeout 300 --dry-run`. Exit 0 here is NOT EXECUTED. Do not remove `--dry-run` as part of this documentation workflow. Exact-file project opt-in is not an output/cache/temp sandbox or permission to traverse a refused root.
++
++For an already available full log: `python tools/ue_data_validation.py parse --log "<provided-full.log>"`. run/parse emit text, not JSON; they have no quality-PASS branch. Asset-quality coverage remains NOT ASSESSED: enumeration/Success/engine exit 0 prove no actual checked coverage. Exit 1 reports an uncalibrated explicit-error contract, 2 usage/policy, 3 NOT ASSESSED; retain diagnostics without turning this parser into a new build/release gate.
++
++Stage 1b has a real, separate metadata checker: `python tools/ue_data_validation.py check-metadata --report "<provided-normalized-metadata.json>" --profile "<explicit-opt-in-mesh-profile.json>"`. Input schemas are `ccgs.mesh-metadata` v1 and `ccgs.mesh-profile` v1; output JSON is `ccgs.mesh-assessment` v1, `assessment=supplied-metadata-only`, `runtime_attested=false`. The report/profile must agree on an explicit scope restricted to `/Game/CCGSTest` or its descendants. The example `tools/fixtures/aaa_ue574/metadata/project-profile.example.json` is not project-wide activation; the older `validator-profile.opt-in.json` is not a consumed runtime profile.
++
++Metadata exit 0/1 means PASS/FAIL only for supplied mesh names, material-slot presence/assignment and skeletal skeleton-reference presence under that profile; 3 means incomplete/invalid/unassessable metadata, 2 CLI usage. Counts describe evaluated metadata/rules, not attested assets, compatible/existing references, all project assets or AAA quality. `ue_metadata_export.py` is a read-only-assets UE Python adapter writing an explicit report, not a standalone export CLI or a registered DataValidation validator. Real UE export, positive/negative native validation and actual checked counts remain OPEN; synthetic/fake-Unreal inputs do not close them.
++
+ ## Provenance

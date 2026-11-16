@@ -1,0 +1,112 @@
+{
+  "_ccgs": {
+    "comfyui_core": "0.34.2 (Comfy Desktop 'ComfyUI (2)')",
+    "format": "ComfyUI API (POST /prompt)",
+    "cloud_nodes": "none",
+    "purpose": "geometria z obrazu: depth (kolor), normal map DirectX (Unreal), maska",
+    "owner": [
+      "technical-artist",
+      "art-director"
+    ],
+    "models": [
+      "geometry_estimation/moge_2_vitl_normal_fp16.safetensors"
+    ],
+    "licence": "MoGe-2: MIT (kod i wagi; sprawdz model card przy wydaniu)",
+    "params": {
+      "image": "1.image (plik w ComfyUI/input)",
+      "prefix": "10.filename_prefix / 11.filename_prefix / 12.filename_prefix"
+    }
+  },
+  "prompt": {
+    "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "example.png"
+      }
+    },
+    "2": {
+      "class_type": "LoadMoGeModel",
+      "inputs": {
+        "model_name": "moge_2_vitl_normal_fp16.safetensors"
+      }
+    },
+    "3": {
+      "class_type": "MoGeInference",
+      "inputs": {
+        "moge_model": [
+          "2",
+          0
+        ],
+        "image": [
+          "1",
+          0
+        ],
+        "resolution_level": 9,
+        "fov_x_degrees": 0.0,
+        "batch_size": 4,
+        "force_projection": true,
+        "apply_mask": true
+      }
+    },
+    "4": {
+      "class_type": "MoGeRender",
+      "inputs": {
+        "moge_geometry": [
+          "3",
+          0
+        ],
+        "output": "depth_colored"
+      }
+    },
+    "5": {
+      "class_type": "MoGeRender",
+      "inputs": {
+        "moge_geometry": [
+          "3",
+          0
+        ],
+        "output": "normal_directx"
+      }
+    },
+    "6": {
+      "class_type": "MoGeRender",
+      "inputs": {
+        "moge_geometry": [
+          "3",
+          0
+        ],
+        "output": "mask"
+      }
+    },
+    "10": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "4",
+          0
+        ],
+        "filename_prefix": "ccgs/geometry/depth"
+      }
+    },
+    "11": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "5",
+          0
+        ],
+        "filename_prefix": "ccgs/geometry/normal_dx"
+      }
+    },
+    "12": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "6",
+          0
+        ],
+        "filename_prefix": "ccgs/geometry/mask"
+      }
+    }
+  }
+}

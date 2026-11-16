@@ -1,0 +1,3 @@
+path_prefix,source,licence,licence_ref,interactive_licence,notes,schema_version,tag,source_files,terms_ref,evidence_ref,terms_status,review_ref,commercial_use,interactive_evidence,commercial_evidence,reference
+Content/,SYNTHETIC fixture text created from scratch; not real project provenance,own,,no,,2,wlasny_PP,[],Evidence/project-terms.txt,Evidence/creation.py,reviewed,Evidence/review.txt,yes,,,
+SourceArt/,SYNTHETIC fixture text created from scratch; not real project provenance,own,,no,,2,wlasny_PP,[],Evidence/project-terms.txt,Evidence/creation.py,reviewed,Evidence/review.txt,yes,,,

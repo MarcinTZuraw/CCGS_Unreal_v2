@@ -1,0 +1,9 @@
+{
+  "schema": "ccgs.interchange-observation",
+  "version": 1,
+  "project": "/workspace/ccgs-aaa-stage5/tools/fixtures/aaa_ue574/import.synthetic/Fixture.uproject",
+  "scope": "/Game/CCGSTest/Import",
+  "captured_at": 1794033640,
+  "complete": true,
+  "assets": []
+}

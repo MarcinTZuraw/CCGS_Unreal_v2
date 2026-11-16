@@ -351,6 +351,6 @@ Street Light Spawner
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/procedural-content-generation-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/pcg-quick-start-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/pcg-quick-start-in-unreal-engine?application_version=5.7
 - UE 5.7 Release Notes (PCG Production-Ready announcement)

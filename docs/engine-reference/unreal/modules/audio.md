@@ -285,5 +285,5 @@ if (Distance > MaxAudibleDistance) {
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/audio-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/metasounds-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine?application_version=5.7

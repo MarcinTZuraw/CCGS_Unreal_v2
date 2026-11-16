@@ -316,6 +316,6 @@ UGameplayCameraComponent* CameraComponent;
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/gameplay-cameras-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-cameras-in-unreal-engine?application_version=5.7
 - UE 5.5+ Release Notes
 - **Note:** This system is experimental. Always check latest official docs for API changes.

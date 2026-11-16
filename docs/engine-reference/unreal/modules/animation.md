@@ -287,6 +287,6 @@ DrawDebugCoordinateSystem(GetWorld(), BoneLocation, BoneRotation, 50.0f, false, 
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/animation-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/control-rig-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/ik-rig-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-in-unreal-engine?application_version=5.7

@@ -349,5 +349,5 @@ SetVisibility(ESlateVisibility::Collapsed); // Collapsed = not rendered
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/umg-ui-designer-for-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-for-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine?application_version=5.7

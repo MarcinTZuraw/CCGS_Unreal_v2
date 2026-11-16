@@ -1,0 +1,10 @@
+--- a/.claude/skills/smoke-check/SKILL.md
++++ b/.claude/skills/smoke-check/SKILL.md
+@@ -68,1 +68,7 @@
++### Optional CCGS diagnostic evidence (not an automated gate)
++
++Keep Phase 2's referenced tests and all existing smoke/strictness criteria unchanged. If a sanctioned executor and previously approved input files are available, supplementary evidence may be collected with `python tools/ue_data_validation.py parse --log "<provided-full.log>"` or `python tools/ue_data_validation.py check-metadata --report "<provided-normalized-metadata.json>" --profile "<explicit-opt-in-mesh-profile.json>"`.
++
++DataValidation run/parse cannot yield asset-quality PASS: coverage is NOT ASSESSED; explicit-error contract exit 1 is not calibrated complete quality coverage. Metadata JSON (`ccgs.mesh-assessment` v1, supplied-metadata-only, runtime_attested=false) can PASS/FAIL only the supplied scoped `/Game/CCGSTest` metadata against `ccgs.mesh-profile` v1, never UE assets or the smoke/release gate. Preserve checked metadata/rule counts and input provenance; missing evidence remains OPEN, not a test PASS. Do not convert these optional tools' exit 3 to a new build blocker or use preparation exit 0 to pass existing tests. No runtime execution, new permission, asset modification or alternate access to refused paths is granted here. New tools/UE exporter are UE-runtime UNVERIFIED; see the optional section of `/ue-asset-pipeline` for preparation/output boundaries.
++
+ ## Phase 3: Check Test Coverage

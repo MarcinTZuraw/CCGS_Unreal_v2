@@ -385,5 +385,5 @@ protected:
 ---
 
 ## Sources
-- https://docs.unrealengine.com/5.7/en-US/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/commonui-quickstart-guide-for-unreal-engine/
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/commonui-quickstart-guide-for-unreal-engine?application_version=5.7

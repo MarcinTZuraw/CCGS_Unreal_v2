@@ -2,6 +2,8 @@
 
 **Last verified:** 2026-02-13
 
+> **Engine lines:** this kit supports UE **5.7.4** and **5.8.3**. This file describes 5.7; for what changes on 5.8 (toolchain, Target.cs, removed deprecations, Enhanced Input, Lumen, MetaHuman) read [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md) and check `project.yaml` `engine.version` first.
+
 This document indexes **optional plugins and systems** available in Unreal Engine 5.7.
 These are NOT part of the core engine but are commonly used for specific game types.
 
@@ -25,7 +27,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **Status:** Production-Ready
 - **Plugin:** `GameplayAbilities` (built-in, enable in Plugins)
 - **Detailed Docs:** [plugins/gameplay-ability-system.md](plugins/gameplay-ability-system.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/gameplay-ability-system-for-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.7
 
 ---
 
@@ -36,7 +38,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **Status:** Production-Ready
 - **Plugin:** `CommonUI` (built-in, enable in Plugins)
 - **Detailed Docs:** [plugins/common-ui.md](plugins/common-ui.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -47,7 +49,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **Status:** ⚠️ Experimental (UE 5.5-5.7)
 - **Plugin:** `GameplayCameras` (built-in, enable in Plugins)
 - **Detailed Docs:** [plugins/gameplay-camera-system.md](plugins/gameplay-camera-system.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/gameplay-cameras-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-cameras-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -58,7 +60,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **Status:** Production-Ready (as of UE 5.7)
 - **Plugin:** `PCG` (built-in, enable in Plugins)
 - **Detailed Docs:** [plugins/pcg.md](plugins/pcg.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/procedural-content-generation-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -69,7 +71,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** RTS, city simulators, massive crowds, large-scale AI
 - **Status:** Production-Ready (UE 5.1+)
 - **Plugin:** `MassEntity`, `MassGameplay`, `MassCrowd`
-- **Official:** https://docs.unrealengine.com/5.7/en-US/mass-entity-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/mass-entity-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -78,7 +80,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** Realistic fire/smoke effects, water simulation
 - **Status:** Experimental → Production-Ready (UE 5.4+)
 - **Plugin:** `NiagaraFluids` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/niagara-fluids-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-fluids-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -87,7 +89,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** Games with water bodies, boats, swimming
 - **Status:** Production-Ready (UE 5.0+)
 - **Plugin:** `Water` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/water-system-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -96,7 +98,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** Large-scale terrain modification, procedural landscapes
 - **Status:** Production-Ready
 - **Plugin:** `Landmass` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/landmass-plugin-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/landmass-plugin-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -105,7 +107,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** Destructible environments (walls, buildings, objects)
 - **Status:** Production-Ready (UE 5.0+)
 - **Plugin:** `ChaosDestruction` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/destruction-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/destruction-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -114,7 +116,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** Racing games, vehicle-heavy gameplay
 - **Status:** Production-Ready (replaces PhysX Vehicles)
 - **Plugin:** `ChaosVehicles` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/chaos-vehicles-overview-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/chaos-vehicles-overview-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -123,7 +125,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** Dynamic mesh creation, procedural modeling
 - **Status:** Production-Ready (UE 5.1+)
 - **Plugin:** `GeometryScripting` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/geometry-scripting-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/geometry-scripting-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -132,7 +134,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** UI animations, procedural motion, keyframed sequences
 - **Status:** Experimental → Production-Ready (UE 5.4+)
 - **Plugin:** `MotionDesign` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/motion-design-mode-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-design-mode-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -151,7 +153,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** VR/AR games
 - **Status:** Production-Ready for VR, Experimental for AR
 - **Plugin:** `OpenXR` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/openxr-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/openxr-in-unreal-engine?application_version=5.7
 
 ---
 
@@ -160,7 +162,7 @@ These are NOT part of the core engine but are commonly used for specific game ty
 - **When to use:** Multiplayer games with online features
 - **Status:** Production-Ready
 - **Plugin:** `OnlineSubsystem`, `OnlineSubsystemEOS`, `OnlineSubsystemSteam`
-- **Official:** https://docs.unrealengine.com/5.7/en-US/online-subsystem-in-unreal-engine/
+- **Official:** https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.7
 
 ---
 

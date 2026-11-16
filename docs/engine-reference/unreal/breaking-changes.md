@@ -2,6 +2,8 @@
 
 **Last verified:** 2026-02-13
 
+> **Engine lines:** this kit supports UE **5.7.4** and **5.8.3**. This file describes 5.7; for what changes on 5.8 (toolchain, Target.cs, removed deprecations, Enhanced Input, Lumen, MetaHuman) read [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md) and check `project.yaml` `engine.version` first.
+
 This document tracks breaking API changes and behavioral differences between Unreal Engine 5.3
 (likely in model training) and Unreal Engine 5.7 (current version). Organized by risk level.
 
@@ -146,5 +148,5 @@ When upgrading from UE 5.3 to UE 5.7:
 ---
 
 **Sources:**
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/upgrading-projects-to-newer-versions-of-unreal-engine
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/upgrading-projects-to-newer-versions-of-unreal-engine?application_version=5.7

@@ -1,0 +1,12 @@
+--- a/.claude/skills/ue-build-package/SKILL.md
++++ b/.claude/skills/ue-build-package/SKILL.md
+@@ -33,1 +33,9 @@
++## Optional BP/ABP diagnostic evidence (not a prerequisite to cook)
++
++Preserve the existing UBT/build, tests, UAT/cook/package and verification steps and their policies. This optional diagnostic is neither their substitute nor a new automatic blocker. New wrapper/coverage behavior is UE-runtime UNVERIFIED; historical verification notes below do not certify it.
++
++Parse an already provided log with `python tools/ue_bp_compile_report.py parse --log "<provided-full.log>" --json`. For separately approved command preparation only: `python tools/ue_bp_compile_report.py run --uproject "<exact-approved.uproject>" --allow-project "<exact-approved.uproject>" --ue-root "<UE_ROOT>" --log-dir "<separately-approved-log-dir>" --timeout 300 --dry-run --json`. Do not remove `--dry-run` in this workflow. Project opt-in is not output/cache/temp confinement; no runtime fixture or refused-root access is authorized here.
++
++Retain the `ccgs.bp-compile-diagnostic` v1 JSON and source logs. run/parse remain diagnostic NOT ASSESSED (exit 3, including recognized error records); dry-run exit 0 is preparation only, usage/policy is 2. Counts are log diagnostic records, not unique assets or successful compilations; BP/ABP attribution is lexical, `coverage.complete=false` and `compiled_assets=null`. Zero errors cannot PASS compilation. Record/triage findings and missing coverage separately without automatically gating cook on this uncalibrated module. Actual commandlet/compiler behavior and complete compiled-asset coverage remain OPEN.
++
+ ## Output

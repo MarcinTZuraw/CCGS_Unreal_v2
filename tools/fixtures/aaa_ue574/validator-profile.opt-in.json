@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "engine_target": "5.7.4",
+  "runtime_status": "PENDING_UE_5_7_4_INTEGRATION",
+  "purpose": "Review-only specification, not a loadable UE plugin or active gate",
+  "scope": "/Game/CCGSValidationFixture/",
+  "rules": [
+    {
+      "id": "naming",
+      "applies_to": ["StaticMesh", "SkeletalMesh"],
+      "class_name_patterns": {
+        "StaticMesh": "^SM_[A-Z][A-Za-z0-9_]*$",
+        "SkeletalMesh": "^SK_[A-Z][A-Za-z0-9_]*$"
+      },
+      "failure": "Asset name does not match the opted-in class pattern"
+    },
+    {
+      "id": "missing_material",
+      "applies_to": ["StaticMesh", "SkeletalMesh"],
+      "documented_properties": {
+        "StaticMesh": "static_materials",
+        "SkeletalMesh": "materials"
+      },
+      "failure": "Zero material slots, or any material slot without a material interface",
+      "pending": "Verify slot material-interface property in runtime/documentation before implementing extraction"
+    },
+    {
+      "id": "missing_skeleton",
+      "applies_to": ["SkeletalMesh"],
+      "documented_property": "skeleton",
+      "failure": "Skeleton reference is absent"
+    }
+  ],
+  "acceptance": {
+    "registration": "Prove explicit Python add_validator or native/BP startup discovery on fixture; never assume Python discovery",
+    "positive": "Known good fixture checked by each applicable rule",
+    "negative": "One isolated bad fixture for each rule causes a recorded validation failure",
+    "coverage": "Record actually checked count separately from enumerated assets; zero/unknown is NOT ASSESSED",
+    "approval": "Keep disabled until independent review and runtime evidence; never install in a live project"
+  }
+}

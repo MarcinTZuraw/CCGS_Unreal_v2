@@ -1,0 +1,47 @@
+{
+  "schema": "ccgs.interchange-manifest",
+  "version": 1,
+  "project": "Fixture.uproject",
+  "scope": "/Game/CCGSTest/Import",
+  "pipeline": {
+    "asset": "/Game/CCGSTest/Pipelines/Strict",
+    "config": {
+      "preserve_declared": false
+    }
+  },
+  "items": [
+    {
+      "id": "Mesh1",
+      "source": "SourceArt/mesh.fbx",
+      "sha256": "0a9ec7a9fd19ef733ee41b1e8da57704bcea2e31c0c04fe70c68aa5136e515db",
+      "dest": "/Game/CCGSTest/Import/SM_Test",
+      "kind": "static",
+      "source_metadata": {
+        "kind": "static",
+        "skeleton": null,
+        "weights": null,
+        "lods": 1,
+        "nanite": "off",
+        "material_slots": [
+          "Body"
+        ],
+        "rig": null,
+        "abp": null,
+        "animations": []
+      },
+      "expected": {
+        "kind": "static",
+        "skeleton": null,
+        "weights": null,
+        "lods": 1,
+        "nanite": "off",
+        "material_slots": [
+          "Body"
+        ],
+        "rig": null,
+        "abp": null,
+        "animations": []
+      }
+    }
+  ]
+}

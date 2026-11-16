@@ -1,0 +1,155 @@
+{
+  "_ccgs": {
+    "comfyui_core": "0.34.2 (Comfy Desktop 'ComfyUI (2)')",
+    "format": "ComfyUI API (POST /prompt)",
+    "cloud_nodes": "none",
+    "purpose": "video: text-to-video (opcjonalnie image-to-video po dodaniu LoadImage -> 55.start_image)",
+    "owner": [
+      "community-manager"
+    ],
+    "models": [
+      "diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+      "text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "vae/wan2.2_vae.safetensors"
+    ],
+    "licence": "Wan 2.2: Apache-2.0",
+    "params": {
+      "prompt": "6.text",
+      "negative": "7.text",
+      "seed": "3.seed",
+      "width": "55.width",
+      "height": "55.height",
+      "frames": "55.length",
+      "fps": "57.fps",
+      "prefix": "58.filename_prefix"
+    }
+  },
+  "prompt": {
+    "37": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "wan2.2_ti2v_5B_fp16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "48": {
+      "class_type": "ModelSamplingSD3",
+      "inputs": {
+        "model": [
+          "37",
+          0
+        ],
+        "shift": 8.0
+      }
+    },
+    "38": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "type": "wan",
+        "device": "default"
+      }
+    },
+    "39": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "wan2.2_vae.safetensors"
+      }
+    },
+    "6": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "38",
+          0
+        ],
+        "text": "a short gameplay teaser shot, cinematic lighting"
+      }
+    },
+    "7": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "38",
+          0
+        ],
+        "text": "blurry, low quality, static, watermark, text"
+      }
+    },
+    "55": {
+      "class_type": "Wan22ImageToVideoLatent",
+      "inputs": {
+        "vae": [
+          "39",
+          0
+        ],
+        "width": 1280,
+        "height": 704,
+        "length": 121,
+        "batch_size": 1
+      }
+    },
+    "3": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "48",
+          0
+        ],
+        "positive": [
+          "6",
+          0
+        ],
+        "negative": [
+          "7",
+          0
+        ],
+        "latent_image": [
+          "55",
+          0
+        ],
+        "seed": 1,
+        "steps": 20,
+        "cfg": 5.0,
+        "sampler_name": "uni_pc",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "8": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "3",
+          0
+        ],
+        "vae": [
+          "39",
+          0
+        ]
+      }
+    },
+    "57": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "8",
+          0
+        ],
+        "fps": 24.0
+      }
+    },
+    "58": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "57",
+          0
+        ],
+        "filename_prefix": "ccgs/video/wan",
+        "format": "auto",
+        "format.codec": "auto"
+      }
+    }
+  }
+}

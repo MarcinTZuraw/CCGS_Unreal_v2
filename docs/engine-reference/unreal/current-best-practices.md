@@ -2,6 +2,8 @@
 
 **Last verified:** 2026-02-13
 
+> **Engine lines:** this kit supports UE **5.7.4** and **5.8.3**. This file describes 5.7; for what changes on 5.8 (toolchain, Target.cs, removed deprecations, Enhanced Input, Lumen, MetaHuman) read [ENGINE-COMPATIBILITY.md](ENGINE-COMPATIBILITY.md) and check `project.yaml` `engine.version` first.
+
 Modern UE5 patterns that may not be in the LLM's training data.
 These are production-ready recommendations as of UE 5.7.
 
@@ -384,5 +386,5 @@ UE_VLOG_LOCATION(this, LogTemp, Log, TargetLocation, 50.f, FColor::Green, TEXT("
 ---
 
 **Sources:**
-- https://docs.unrealengine.com/5.7/en-US/
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
+- https://dev.epicgames.com/documentation/en-us/unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7

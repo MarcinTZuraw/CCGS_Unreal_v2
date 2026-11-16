@@ -1,0 +1,11 @@
+{
+  "schema": "ccgs.mesh-metadata",
+  "version": 1,
+  "scope": "/Game/CCGSTest",
+  "provenance": "synthetic-contract",
+  "complete": true,
+  "enumerated": 0,
+  "exported": 0,
+  "assets": [],
+  "errors": []
+}

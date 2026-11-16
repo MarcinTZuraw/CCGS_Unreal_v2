@@ -1,0 +1,10 @@
+--- a/.claude/skills/ue-insights-profile/SKILL.md
++++ b/.claude/skills/ue-insights-profile/SKILL.md
+@@ -33,1 +33,7 @@
++## Optional supplied CSV evidence (no capture or execution authorization)
++
++For an already supplied, documented single-table CSV and separately approved explicit `ccgs.perf-csv-profile` v1: `python tools/perf_csv_check.py --csv "<provided.csv>" --profile "<explicit-approved-profile.json>"`. Retain the original export, column provenance/units, scenario/build, warmup/sample count, each aggregate, actual committed budgets and the `ccgs.perf-csv-assessment` v1 JSON. The checker does not resolve project.yaml/BUDGETS; reconcile all four budgets/directions externally first. Active approved values remain unknown until established; the disabled example and synthetic profiles grant no approval. profile.approved is an assertion, not a signature.
++
++Only the checked samples may PASS/FAIL; incomplete/missing coverage is NOT ASSESSED. ThreadGame/GPU are not total-frame duration/FPS. Raw multi-section/compressed UE exports need separately reviewed mapping/normalization; actual UE CSV schema and end-to-end runtime integration remain OPEN. Public 5.7 API/flag documentation does not certify installed 5.7.4 behavior. No PerfReportTool path or flags are inferred: manual configuration plus separately authorized runtime verification is still needed; never scan refused roots. No new capture command, runtime execution, permission or automatic build blocker is introduced. Preserve existing performance.enforce resolution and all existing build/test policies; historical verification notes below do not certify this new checker workflow.
++
+ ## Output

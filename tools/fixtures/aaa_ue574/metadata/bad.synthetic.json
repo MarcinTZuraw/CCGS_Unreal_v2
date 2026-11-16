@@ -1,0 +1,21 @@
+{
+  "schema": "ccgs.mesh-metadata",
+  "version": 1,
+  "scope": "/Game/CCGSTest",
+  "provenance": "synthetic-contract",
+  "complete": true,
+  "enumerated": 1,
+  "exported": 1,
+  "assets": [
+    {
+      "path": "/Game/CCGSTest/SK_Hero.SK_Hero",
+      "name": "SK_Hero",
+      "type": "SkeletalMesh",
+      "material_slots": [
+        null
+      ],
+      "skeleton": null
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,19 @@
+diff --git a/tools/fixtures/aaa_ue574/README.md b/tools/fixtures/aaa_ue574/README.md
+index eb7aa9f..2a6066e 100644
+--- a/tools/fixtures/aaa_ue574/README.md
++++ b/tools/fixtures/aaa_ue574/README.md
+@@ -22,8 +22,12 @@ No binary asset, model, texture, sound or external asset is included/imported.
+ 
+ ## Stage 1b — still inside stage 1, integration pending
+ 
+-Implement only after sanctioned fixture access is available. Do not use any
+-rejected paths through another tool. Official docs establish:
++Normalized metadata checker and read-only-assets UE Python exporter are
++implemented; native validator registration, real UE export and actual
++checked-count calibration remain pending. check-metadata is
++supplied-metadata-only, not a commandlet quality gate.
++
++Do not use any rejected paths through another tool. Official docs establish:
+ - C++ / Blueprint EditorValidatorBase subclasses are gathered at editor startup.
+ - Python validators require explicit EditorValidatorSubsystem.add_validator.
+ - asset_passes must be called to report that a validator actually checked an asset.

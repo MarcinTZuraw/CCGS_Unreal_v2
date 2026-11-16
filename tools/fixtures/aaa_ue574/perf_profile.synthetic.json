@@ -1,0 +1,53 @@
+{
+  "schema": "ccgs.perf-csv-profile",
+  "version": 1,
+  "profile_id": "SYNTHETIC_TEST_ONLY_NOT_PROJECT_APPROVAL",
+  "approved": true,
+  "delimiter": ",",
+  "timing_consistency_tolerance_ms": 0,
+  "scope": {
+    "scenario": "synthetic fixed route",
+    "build": "synthetic-contract",
+    "measurement_schema": "explicit synthetic one-row-per-frame v1",
+    "warmup_rows": 1,
+    "sample_count": 3
+  },
+  "metrics": {
+    "target_framerate": {
+      "column": "SampleFPS",
+      "unit": "fps",
+      "measurement": "presented-frame-rate",
+      "budget": 50,
+      "aggregate": {
+        "method": "min"
+      }
+    },
+    "frame_budget_ms": {
+      "column": "TotalFrameMs",
+      "unit": "ms",
+      "measurement": "total-frame-duration",
+      "budget": 20,
+      "aggregate": {
+        "method": "max"
+      }
+    },
+    "draw_call_limit": {
+      "column": "DrawCount",
+      "unit": "count/frame",
+      "measurement": "draw-calls-per-frame",
+      "budget": 10,
+      "aggregate": {
+        "method": "max"
+      }
+    },
+    "memory_ceiling_mb": {
+      "column": "TotalMemoryMB",
+      "unit": "MB",
+      "measurement": "total-memory",
+      "budget": 100,
+      "aggregate": {
+        "method": "max"
+      }
+    }
+  }
+}
