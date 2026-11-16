@@ -37,3 +37,30 @@
 | `wf-itch-publish` | `itch-publish` | workflows | release-manager |
 | `wf-prototype-fast` | `prototype-fast` | workflows | prototyper, gameplay-programmer |
 | `wf-steam-publish` | `steam-publish` | workflows | release-manager, devops-engineer |
+
+## quodsoler/unreal-engine-skills (MIT, commit f3742d7, 2026-11-16)
+
+Upstream targets UE 5.8; each skill lists the identifiers found only in the installed 5.8.4 tree (read-only check) so a 5.7 pin can skip them.
+
+| Skill CCGS | Upstream | Owners | Identifiers checked | Only in 5.8.4 | Only in 5.7.4 |
+|---|---|---|---|---|---|
+| `ue-cpp-animation-system` | `ue-animation-system` | gameplay-programmer, technical-artist | 112 | `UUAFComponent`, `UUAFRigVMAsset` | `AMyCharacter` |
+| `ue-cpp-mover` | `ue-mover` | gameplay-programmer, network-programmer | 191 | `FFloorCheckSettings`, `FLayeredMove_AnimRootMotion_SimDriven`, `FLinearVelocityMoveData`, `FMoverEventContext`, `FMoverGameplayTagChangeEventData`, `FMoverSimContext`, `FMoverTime`, `IMovementInterface`, `ULinearVelocityMoveLogic`, `UMassMoverInputComponent`, `USimpleFlyingMode` | - |
+| `ue-cpp-gameplay-cameras` | `ue-gameplay-cameras` | gameplay-programmer | 309 | `FCameraActionEvaluator`, `FCameraActionInstanceID`, `FCameraActionService`, `FCameraBuildContext`, `UCameraAction`, `UEasingBlendCameraNode`, `UFirstPersonCameraNode` | `AMyCharacter` |
+| `ue-cpp-game-features` | `ue-game-features` | engine-programmer, gameplay-programmer | 91 | `FPluginString`, `UE_GAME_FEATURE_PLUGIN_DETAILS_USE_UTF8_STRING`, `UIrisFilterGameFeatureAction` | - |
+| `ue-cpp-sequencer-cinematics` | `ue-sequencer-cinematics` | gameplay-programmer, technical-artist | 128 | - | - |
+| `ue-cpp-savegames` | `ue-serialization-savegames` | gameplay-programmer, engine-programmer | 90 | - | - |
+| `ue-cpp-state-trees` | `ue-state-trees` | ai-programmer, gameplay-programmer | 180 | `EComparisonOperator`, `UE_STATETREE_ZEROED_TRIVIALLY_COPIED_NO_DESTRUCTOR_INSTANCEDATA` | - |
+| `ue-cpp-async-threading` | `ue-async-threading` | engine-programmer, performance-analyst | 139 | - | - |
+| `ue-cpp-project-context` | `ue-project-context` | unreal-specialist, lead-programmer | 21 | - | `AMyCharacter` |
+| `ue-cpp-data-assets-tables` | `ue-data-assets-tables` | gameplay-programmer, tools-programmer | 77 | `UE_ENABLE_STREAMABLE_JIT_ASYNC_LOADING` | `AMyCharacter` |
+| `ue-cpp-gameplay-tags-messaging` | `ue-gameplay-tags-messaging` | gameplay-programmer | 103 | - | `UGameplayMessageSubsystem` |
+| `ue-cpp-module-build-system` | `ue-module-build-system` | engine-programmer, devops-engineer | 153 | `UEBuildModule`, `UE_ENABLE_INCLUDE_ORDER_DEPRECATED_IN_5_8` | - |
+| `ue-cpp-editor-tools` | `ue-editor-tools` | tools-programmer | 169 | - | - |
+| `ue-cpp-physics-collision` | `ue-physics-collision` | gameplay-programmer, engine-programmer | 114 | `AMyPickup`, `ECC_GameTraceChannel50`, `FSceneQueryCommonParams`, `ICollisionQueryFilterCallback` | `AMyCharacter` |
+| `ue-cpp-materials-rendering` | `ue-materials-rendering` | technical-artist, engine-programmer | 97 | `FSubstrateTranslatorDataInterface` | - |
+| `ue-cpp-procedural-generation` | `ue-procedural-generation` | tools-programmer, world-builder | 259 | `FPCGCreateAccessorWithAttributeCreationParams`, `UPCGAlignPointsSettings`, `UPCGDownloadFromGPUSettings`, `UPCGMeshSelectorPrimitiveData` | - |
+
+## Written for CCGS from Epic docs (2026-11-16)
+
+36 knowledge skills for UE 5.7/5.8 features: see `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
