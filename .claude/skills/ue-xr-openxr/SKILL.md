@@ -30,7 +30,7 @@ OpenXR is the Khronos standard Unreal uses for head-mounted devices on Windows a
 
 ## When not to use
 
-Handheld AR on phones (Epic handheld AR docs); general packaging (`ue-packaging`); platform tiers (`ue-platform-targets`).
+Handheld AR on phones (Epic handheld AR docs); general packaging (`ue-build-package`); platform tiers (`ue-platform-targets`).
 
 ## Workflow
 
@@ -72,7 +72,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 ## Related skills
 
 - `ue-platform-targets`
-- `ue-packaging`
+- `ue-build-package`
 - `perf-profile`
 - `ue-umg-commonui`
 
@@ -83,7 +83,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when a project builds for VR or AR head-mounted devices through OpenXR. Do NOT use it for: Handheld AR on phones (Epic handheld AR docs); general packaging (`ue-packaging`); platform tiers (`ue-platform-targets`).
+You MUST use this skill when a project builds for VR or AR head-mounted devices through OpenXR. Do NOT use it for: Handheld AR on phones (Epic handheld AR docs); general packaging (`ue-build-package`); platform tiers (`ue-platform-targets`).
 
 ### 2. Mandatory steps (in order)
 
@@ -109,7 +109,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: on-device frame-time captures labelled with pin, headset and runtime, and the XR plugin and CVar config diff.
+- Required evidence: on-device `stat unit` captures labelled with pin, headset and runtime, and the XR plugin and CVar config diff.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

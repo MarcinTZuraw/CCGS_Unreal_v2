@@ -134,7 +134,9 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
 
+**Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
+
 **Owner of:** `skill-improve`, `ue-cpp-editor-tools`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-interchange-58`, `ue-mcp-toolsets`, `ue-pie-python`, `ue-plugin-dev`, `ue-unreal-mcp`
 
-**Also uses:** `skill-test`, `test-helpers`, `toolchain-check`, `toolchain-setup`, `ue-ai-assistant`, `ue-asset-pipeline`, `ue-automation-tests`, `ue-cook-iteration`, `ue-cpp-data-assets-tables`, `ue-import-interchange`, `ue-navigating-engine-source`, `ue-niagara-custom-modules`, `ue-pcg-framework`, `ue-subsystems`
+**Also uses:** `skill-test`, `test-helpers`, `toolchain-check`, `toolchain-setup`, `ue-ai-assistant`, `ue-asset-pipeline`, `ue-automation-tests`, `ue-build-package`, `ue-cpp-data-assets-tables`, `ue-import-interchange`, `ue-navigating-engine-source`, `ue-niagara-custom-modules`, `ue-pcg-framework`, `ue-subsystems`
 <!-- skill-routing:end -->

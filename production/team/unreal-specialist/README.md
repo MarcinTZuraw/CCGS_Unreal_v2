@@ -38,4 +38,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-plugin-dev`, `/gap-fill`, `/team-status`, `/disc-performance-optimization`, `/ue-cpp-gameplay`, `/ue-packaging`, `/ue5-cpp-programmer`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-plugin-dev`, `/gap-fill`, `/team-status`, `/disc-performance-optimization`, `/ue5-cpp-programmer`, `/ue-build-package`, `/ue5-cpp-programmer`

@@ -23,6 +23,13 @@ change. This skill owns that technique in GLSL with HLSL equivalents. Load the e
 (`godot-shaders`, `threejs-materials-lighting`, `pixijs-rendering`) as well for the syntax,
 built-ins and how the material is wired.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.7.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.7.4 row covers it. Code is GLSL with HLSL equivalents and names Godot/three.js/PixiJS companion skills that are not part of this kit; for Unreal use the Material Editor (`ue-material-graph-effects`) or custom HLSL/global shaders (`ue-cpp-materials-rendering`). |
+| UE 5.8.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.8.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.8.4 row covers it. Code is GLSL with HLSL equivalents and names Godot/three.js/PixiJS companion skills that are not part of this kit; for Unreal use the Material Editor (`ue-material-graph-effects`) or custom HLSL/global shaders (`ue-cpp-materials-rendering`). |
+
 ## When to use
 
 - Designing or debugging an effect's maths: tint, scroll, dissolve, outline, rim, vignette,
@@ -251,13 +258,13 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.7.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.7.4 row covers it. Code is GLSL with HLSL equivalents and names Godot/three.js/PixiJS companion skills that are not part of this kit; for Unreal use the Material Editor (`ue-material-graph-effects`) or custom HLSL/global shaders (`ue-cpp-materials-rendering`). |
+| 5.8.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.8.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.8.4 row covers it. Code is GLSL with HLSL equivalents and names Godot/three.js/PixiJS companion skills that are not part of this kit; for Unreal use the Material Editor (`ue-material-graph-effects`) or custom HLSL/global shaders (`ue-cpp-materials-rendering`). |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill disc-shader-programming` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
 
 ### 8. Sources
 

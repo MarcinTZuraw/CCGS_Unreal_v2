@@ -134,7 +134,7 @@ code standards
 <!-- team-system:start -->
 ## Team workspace and skills
 Your workspace: `production/team/technical-artist/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner technical-artist --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
-Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-niagara-vfx`, `/ue-asset-pipeline`
+Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-niagara`, `/ue-asset-pipeline`
 <!-- team-system:end -->
 
 <!-- toolchain:start -->
@@ -185,9 +185,11 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
 
+**Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `asset-audit`, `disc-shader-programming`, `ue-asset-pipeline`, `ue-auto-landscape-materials`, `ue-chaos-cloth`, `ue-chaos-hair`, `ue-clouds-and-fog-authoring`, `ue-composure`, `ue-control-rig-physics`, `ue-cpp-materials-rendering`, `ue-dataflow`, `ue-ik-retargeting`, `ue-import-interchange`, `ue-landscape-rvt-and-grass`, `ue-live-link-hub`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-animator`, `ue-metahuman-runtime`, `ue-movie-render-graph`, `ue-mutable`, `ue-nanite-foliage`, `ue-niagara`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-niagara-vfx`, `ue-procedural-vegetation`, `ue-sequencer-anim-tools`, `ue-skeletal-editor-blendshapes`, `ue-sky-time-of-day`, `ue-substrate`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`
+**Owner of:** `asset-audit`, `disc-shader-programming`, `ue-asset-pipeline`, `ue-auto-landscape-materials`, `ue-chaos-cloth`, `ue-chaos-hair`, `ue-clouds-and-fog-authoring`, `ue-composure`, `ue-control-rig-physics`, `ue-cpp-materials-rendering`, `ue-dataflow`, `ue-ik-retargeting`, `ue-import-interchange`, `ue-landscape-rvt-and-grass`, `ue-live-link-hub`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-animator`, `ue-metahuman-runtime`, `ue-movie-render-graph`, `ue-mutable`, `ue-nanite-foliage`, `ue-niagara`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-procedural-vegetation`, `ue-sequencer-anim-tools`, `ue-skeletal-editor-blendshapes`, `ue-sky-time-of-day`, `ue-substrate`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`
 
 **Also uses:** `art-bible`, `asset-spec`, `disc-camera-systems`, `disc-create-game-assets`, `ue-cpp-animation-system`, `ue-cpp-sequencer-cinematics`, `ue-interchange-58`, `ue-landscape-and-foliage`, `ue-mesh-terrain`, `ue-metahuman-creator`, `ue-metahuman-crowds`, `ue-motion-design`, `ue-motion-matching`, `ue-pcg-framework`, `ue-sky-weather-performance`, `ue-weather-state-system`, `ue-world-partition`, `ue-xr-openxr`
 <!-- skill-routing:end -->

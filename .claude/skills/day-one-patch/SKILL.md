@@ -299,7 +299,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: a day-one patch plan with each fix, its bug id, QA evidence and risk.
+- Required evidence: the patch plan with each fix, its bug id, `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTests <Project>;Quit" -unattended -ReportExportPath=<dir>` with the report showing those tests passed and risk.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

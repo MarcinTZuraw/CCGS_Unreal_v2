@@ -12,6 +12,13 @@ model: sonnet
 
 **Responsible agents:** `qa-lead`, `qa-tester`, `devops-engineer`, `lead-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Epic page "Automation Test Framework" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.7)). `FunctionalTestingEditor` and `RuntimeTests` plugins present, off by default. 10 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+| UE 5.8.4 | Epic page "Automation Test Framework" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8)). Same plugins and defaults as 5.7.4; the 5.9 Modular Test Framework is NOT available on 5.8.4. 10 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+
 ## Before you start (all UE skills)
 
 1. Read `docs/engine-reference/unreal/VERSION.md` (pinned engine version) and, if present, the matching file under
@@ -96,17 +103,19 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Epic page "Automation Test Framework" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.7)). `FunctionalTestingEditor` and `RuntimeTests` plugins present, off by default. 10 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+| 5.8.4 | Epic page "Automation Test Framework" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8)). Same plugins and defaults as 5.7.4; the 5.9 Modular Test Framework is NOT available on 5.8.4. 10 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-automation-tests` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `tools/team.py`
 <!-- skill-contract:end -->

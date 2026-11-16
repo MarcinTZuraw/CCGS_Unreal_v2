@@ -1,7 +1,8 @@
 ---
 name: ue-build-package
-description: "Build, Live Coding, cook and package an Unreal project from the command line (UBT, UAT BuildCookRun) with preflight checks. MUST use when a UE project must be built, cooked or packaged from the command line."
-owners: [devops-engineer, release-manager, unreal-specialist]
+description: "Build, Live Coding, cook and package a UE 5.7.4/5.8.4 project from the command line (UBT, UAT BuildCookRun, pak/IoStore, incremental cook with Zen). MUST use when a UE project is built, cooked or packaged. Replaces ue-packaging, ue-cook-iteration."
+owners: [devops-engineer, release-manager, unreal-specialist, tools-programmer]
+aliases: [ue-packaging, ue-cook-iteration]
 argument-hint: "[editor|game|package] [platform] [config]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *), Write
@@ -55,12 +56,26 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-automation-tests`.
 
-## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | BuildCookRun flags used here (`-utf8output`, `-clientconfig`, `-stage`) and UBT `-WaitMutex` checked in the 5.7.4 UAT/UBT sources (2026-10-18). Toolchain VS 2022 v17.14+ with the MSVC 14.44 toolset; MSVC 14.50 (VS 2026) not supported. Incremental Cooking Beta (`references/cook-iteration-zen.md`). |
+| UE 5.8.4 | Release notes: VS 2026 / MSVC 14.50 recommended (minimum VS 2022 v17.14 / MSVC 14.38), Windows SDK 10.0.26100.0 default; Zenserver as Cooked Output Store default for projects not opted out; Windows ARM64 game targets Experimental (editor not on ARM64); BuildCookRun flags unchanged per release notes. |
+
+## UE 5.7.4 vs 5.8.4 (from Epic release notes)
 
 - Toolchain: 5.7.4 needs Visual Studio 2022 v17.14+ and does NOT support MSVC 14.50 (VS 2026); 5.8.4 recommends VS 2026 / MSVC 14.50, minimum VS 2022 v17.14 / MSVC 14.38, default Windows SDK 10.0.26100.0. One machine for both lines: keep the VS 2022 14.44 toolset installed.
 - `*.Target.cs`: 5.7 `DefaultBuildSettings = BuildSettingsVersion.V6`, `IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_7`; 5.8 `V7` / `Unreal5_8` (community-sourced, not in Epic's notes: confirm in the installed UnrealBuildTool). Never set the 5.8 values in a project that still opens in 5.7.
 - BuildCookRun flags used by this kit are unchanged between the two lines. 5.8 adds ARM64 game targets (editor not supported on ARM64) and GameInput redist packaging (`[GameInput] IncludeRedistFiles=True`).
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+## Merged knowledge (2026-11-16)
+
+`ue-packaging` and `ue-cook-iteration` are merged into this skill and remain aliases of `ue-build-package` (catalog `aliases`). Read the reference only when the task needs it:
+
+- [references/packaging-guide.md](references/packaging-guide.md) - Shipping builds, cooking, pak/IoStore, reading UAT and cook logs, black-screen and missing-asset diagnosis (adapted from awesome-gamedev-agent-skills `unreal-packaging`, Apache-2.0; notice in the file header and `docs/third-party-licenses/`).
+- [references/cook-iteration-zen.md](references/cook-iteration-zen.md) - Incremental Cooking (Beta on both pins) against Zen Server, 5.8 Zenserver cooked output store default, `Zen.AutoLaunch` settings (CCGS-authored from Epic 5.7/5.8 docs).
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -69,7 +84,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when a UE project must be built, cooked or packaged from the command line.
+You MUST use this skill when cook times or cook iteration must be improved.
 
 ### 2. Mandatory steps (in order)
 
@@ -88,32 +103,32 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
 - NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
-- NEVER call a build green without the UBT/UAT exit code and log.
+- NEVER compare cook times from different machines or configurations.
 - NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the UBT/UAT command, exit code, log path and a launched packaged build.
+- Required evidence: the `RunUAT BuildCookRun` log ending in `BUILD SUCCESSFUL` with exit code 0, the cook log path, and the packaged game started with `-log` reaching the first map without `Error:` lines.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
 ### 5. AAA quality checklist
 
-- [ ] Builds use the engine resolved from engine.version
-- [ ] Cook warnings are reviewed, not ignored
-- [ ] The packaged build launches on the target
+- [ ] Cook timing is measured with the same command
+- [ ] Incremental behaviour is verified
+- [ ] Cook warnings do not increase
 
 ### 6. Availability per engine pin
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | BuildCookRun flags used here (`-utf8output`, `-clientconfig`, `-stage`) and UBT `-WaitMutex` checked in the 5.7.4 UAT/UBT sources (2026-10-18). Toolchain VS 2022 v17.14+ with the MSVC 14.44 toolset; MSVC 14.50 (VS 2026) not supported. Incremental Cooking Beta (`references/cook-iteration-zen.md`). |
+| 5.8.4 | Release notes: VS 2026 / MSVC 14.50 recommended (minimum VS 2022 v17.14 / MSVC 14.38), Windows SDK 10.0.26100.0 default; Zenserver as Cooked Output Store default for projects not opted out; Windows ARM64 game targets Experimental (editor not on ARM64); BuildCookRun flags unchanged per release notes. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-build-package` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: Toolchain VS 2022 v17.14+ with the MSVC 14.44 toolset; MSVC 14.50 (VS 2026) not supported.
+- 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-build-package` before relying on them.
 
 ### 8. Sources
 

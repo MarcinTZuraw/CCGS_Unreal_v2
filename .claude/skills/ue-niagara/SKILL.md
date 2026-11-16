@@ -1,24 +1,34 @@
 ---
 name: ue-niagara
-description: "Unreal Engine 5 (UE 5.8) Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not"
-user-invocable: false
+description: "Niagara VFX on UE 5.7.4/5.8.4: systems, emitters, User parameters, spawning and pooling from C++ or Blueprints, bounds, GPU vs CPU sim, and the VFX budget audit (effect types, scalability, stat Niagara). Use for any particle effect, NS_ assets, effects that do not show, vanish at the screen edge, never stop or cost too much. Replaces ue-niagara-vfx."
+user-invocable: true
+argument-hint: "[system-or-effect]"
+aliases: [ue-niagara-vfx]
 allowed-tools: Read, Glob, Grep
 model: inherit
-owners: [technical-artist, ue-umg-specialist]
+owners: [technical-artist, performance-analyst, ue-umg-specialist]
 source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
 license: Apache-2.0
 copyright: "Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors"
 upstream-name: unreal-niagara
-engine-pin: "Unreal Engine 5.8"
+engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
 > **Źródło / Source:** adapted from `unreal-niagara` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-niagara`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** technical-artist, ue-umg-specialist
+> **Właściciele / owners:** technical-artist, performance-analyst, ue-umg-specialist
+> **Merged 2026-11-16:** the CCGS skill `ue-niagara-vfx` (budget audit) is merged into this skill; `ue-niagara-vfx` is an alias of `ue-niagara` (catalog `aliases`).
 
 # Unreal Niagara VFX
 
 Build UE5 effects that gameplay can spawn, drive and clean up, and that keep rendering where
-the camera actually looks. Targets **UE 5.8**. Niagara replaced Cascade, which is deprecated.
+the camera actually looks. Upstream text targeted **UE 5.8**; the availability table below gives the per-pin status for 5.7.4 and 5.8.4. Niagara replaced Cascade, which is deprecated.
+
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Niagara plugin in the 5.7.4 tree. Checked in `Engine/Plugins/FX/Niagara/Source/Niagara/Public/NiagaraFunctionLibrary.h`: `SpawnSystemAtLocation`, `SpawnSystemAttached`, `ENCPoolMethod`; console `fx.Niagara.Debug.Hud` (`NiagaraDebugHud.cpp`) and stat group `STATGROUP_Niagara` (`stat Niagara`) present. The 5.8 additions listed under Version notes (Spawn By Trigger module, Random Jitter and Ramp In/Out dynamic inputs, GPU bitonic sort, debug HUD `FiltersEnabled=`) are NOT available on 5.7.4. |
+| UE 5.8.4 | Same identifiers present in the 5.8.4 tree (checked 2026-11-16). 5.8 additions per the 5.8 release notes are available. |
 
 ## When to use
 
@@ -91,7 +101,7 @@ Niagara Variable (Float, LinearColor and so on) on the returned component.
 
 Say which of these you ran.
 
-1. **Compile** the module (`Build.bat`/`Build.sh` as in `ue-cpp-gameplay`).
+1. **Compile** the module (`Build.bat`/`Build.sh` as in `ue5-cpp-programmer`).
 2. **Validate assets:** `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended`
    and fix errors in the systems you touched.
 3. **Functional test for gameplay-spawned effects:** spawn the system in a test map, assert the
@@ -105,6 +115,18 @@ Say which of these you ran.
    active component count after a minute of play (leaks).
 5. **Optional:** Epic's `unreal-mcp` skill can author and inspect Niagara systems in a running
    editor when it is installed; the checks above do not need it.
+
+## Budget audit (merged from `ue-niagara-vfx`, CCGS-authored)
+
+Use this when effects are integrated or a VFX budget is reviewed (`/ue-niagara audit <system>`).
+
+1. **Existing assets first.** List `NS_*`/`NE_*` systems and emitters under `Content/` (Glob). Pick one that fits; if none fits, log a gap (`/gap-fill`) instead of authoring a new asset here.
+2. **Budget.** Read `frame_budget_ms` / `memory_ceiling_mb` in `project.yaml` and any VFX budget in `design/art/`; with no VFX budget report `NOT ASSESSED - no VFX budget`.
+3. **Scalability.** Every system has an Effect Type with cull distance, significance/max-instance limits and per-quality overrides; GPU emitters have fixed bounds; fire-and-forget effects have a lifetime.
+4. **Spawning code.** `UNiagaraFunctionLibrary::SpawnSystemAtLocation` / `SpawnSystemAttached` (header checked on both pins) with a pooling method; `SetVariable*` uses the exact `User.` parameter names; never spawn per tick.
+5. **CPU vs GPU.** GPU for large counts; CPU when gameplay reads particle data or needs collision events.
+6. **Measure** in a Development or Test build: `stat Niagara`, `fx.Niagara.Debug.Hud Enabled=1` or the Niagara Debugger; deep captures via `/ue-insights-profile`.
+7. **Report** a table: effect, asset path, effect type, spawn site (`file:line`), measured cost, verdict; coordinate audio cues with `sound-designer`.
 
 ## Gotchas
 
@@ -130,6 +152,7 @@ Say which of these you ran.
 
 ## References
 
+- Versioned: [Niagara Debugger (5.7)](https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-debugger-for-unreal-engine?application_version=5.7), [Niagara Debugger (5.8)](https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-debugger-for-unreal-engine?application_version=5.8), [Debugging and Optimization (5.8)](https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-and-optimization-in-niagara-effects-for-unreal-engine?application_version=5.8), [UE 5.8 release notes](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8).
 - Epic docs: [Overview of Niagara Effects](https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine),
   [Niagara Debugger](https://dev.epicgames.com/documentation/unreal-engine/niagara-debugger-for-unreal-engine),
   [Console commands reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-console-commands-reference).
@@ -138,18 +161,17 @@ Say which of these you ran.
 
 - `shader-programming`: particle material and shader concepts.
 - `game-feel`: shake, hit-stop and timing around the effect.
-- `ue-cpp-gameplay`: module setup and the actors that spawn effects.
-- `ue-blueprints`: triggering effects from graphs.
+- `ue5-cpp-programmer`: module setup and the actors that spawn effects.
+- `ue5-blueprint-specialist`: triggering effects from graphs.
 
 ## Version notes
 
 Last verified: 2026-11-11.
 
-- Current release: UE 5.8 (5.8.4 hotfix, October 2026); UE 5.9 is in Preview.
+- Current release: UE 5.8 (5.8.4 hotfix, October 2026); UE 5.9 is in Preview (NOT available on 5.7.4 or 5.8.4 - do not use 5.9 features on the pinned engines).
 - 5.8: new Spawn By Trigger module, Random Jitter and Ramp In/Out dynamic inputs, GPU bitonic
   sort for small particle counts, and a `FiltersEnabled=` option for the debug HUD command.
-- 5.9 Preview: the Unreal Animation Framework gains a Play Niagara Effect notify handler, and
-  AVBOIT order-independent transparency changes how overlapping translucent particles blend.
+- 5.9 Preview only (NOT available on 5.7.4 or 5.8.4 - do not use on the pinned engines): the Unreal Animation Framework Play Niagara Effect notify handler and AVBOIT order-independent transparency.
 - Sources: [UE 5.8 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes),
   [UE 5.9 Preview release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes),
   [Niagara Debugger](https://dev.epicgames.com/documentation/unreal-engine/niagara-debugger-for-unreal-engine).
@@ -161,7 +183,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when particle effects are built with Niagara.
+You MUST use this skill when Niagara VFX integration and budgets are audited.
 
 ### 2. Mandatory steps (in order)
 
@@ -181,21 +203,20 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
 - NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
-- NEVER leave Niagara systems without fixed bounds and scalability settings.
+- NEVER approve VFX that exceed the effect budget.
 - NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
-- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: Niagara systems, bounds/scalability settings and a GPU cost capture.
+- Required evidence: `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended` with zero errors for the touched assets, a `stat Niagara` and `fx.Niagara.Debug.Hud Enabled=1` capture in a Development build, and the audit table (effect, effect type, spawn site, cost).
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
 ### 5. AAA quality checklist
 
-- [ ] Bounds are fixed where needed
-- [ ] Effect types/scalability are assigned
-- [ ] GPU vs CPU sim choice is justified
+- [ ] Every system has an effect type
+- [ ] Pooling is used for frequent effects
+- [ ] Cost per effect is measured
 - [ ] Setting a parameter does nothing: it isn't in the `User` namespace, or the name passed to
 - [ ] Crash on the returned component: spawn functions return `nullptr` when there is no system
 - [ ] Effect vanishes when its origin leaves the screen: bounds are too small or dynamic bounds
@@ -204,21 +225,23 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Niagara plugin in the 5.7.4 tree. Checked in `Engine/Plugins/FX/Niagara/Source/Niagara/Public/NiagaraFunctionLibrary.h`: `SpawnSystemAtLocation`, `SpawnSystemAttached`, `ENCPoolMethod`; console `fx.Niagara.Debug.Hud` (`NiagaraDebugHud.cpp`) and stat group `STATGROUP_Niagara` (`stat Niagara`) present. The 5.8 additions listed under Version notes (Spawn By Trigger module, Random Jitter and Ramp In/Out dynamic inputs, GPU bitonic sort, debug HUD `FiltersEnabled=`) are NOT available on 5.7.4. |
+| 5.8.4 | Same identifiers present in the 5.8.4 tree (checked 2026-11-16). 5.8 additions per the 5.8 release notes are available. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-niagara` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: The 5.8 additions listed under Version notes (Spawn By Trigger module, Random Jitter and Ramp In/Out dynamic inputs, GPU bitonic sort, debug HUD `FiltersEnabled=`) are NOT available on 5.7.4.
+- 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-niagara` before relying on them.
 
 ### 8. Sources
 
 - gamedev-skills/awesome-gamedev-agent-skills `unreal-niagara` (Apache-2.0, Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors), https://github.com/gamedev-skills/awesome-gamedev-agent-skills - licence and NOTICE: `docs/third-party-licenses/LICENSE-awesome-gamedev-agent-skills-Apache-2.0.txt`, `docs/third-party-licenses/NOTICE-awesome-gamedev-agent-skills.txt`.
 - https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-debugger-for-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-debugger-for-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-and-optimization-in-niagara-effects-for-unreal-engine?application_version=5.8
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8
 - https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine
 - https://dev.epicgames.com/documentation/unreal-engine/niagara-debugger-for-unreal-engine
 - https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-console-commands-reference
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes
 <!-- skill-contract:end -->

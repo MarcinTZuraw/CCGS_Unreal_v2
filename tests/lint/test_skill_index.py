@@ -34,7 +34,14 @@ FIXTURE = [
     ("Character dissolves into particles", None, {"ue-niagara-mesh-disintegration"}),
     ("Sculpt terrain with edit layers and paint foliage", None, {"ue-landscape-and-foliage"}),
     ("MetaHuman crowd with Mass", "5.8", {"ue-metahuman-crowds"}),
+    ("Niagara VFX budget audit with stat niagara", None, {"ue-niagara"}),
+    ("Speed up cook iteration with Zen server incremental cooking", None, {"ue-build-package"}),
+    ("Package a shipping build with RunUAT BuildCookRun", None, {"ue-build-package"}),
 ]
+
+# merged skills: old name -> skill that now holds it (catalog `aliases`, SKILL.md frontmatter `aliases`)
+ALIASES = {"ue-niagara-vfx": "ue-niagara", "ue-packaging": "ue-build-package", "ue-cook-iteration": "ue-build-package",
+           "ue-blueprints": "ue5-blueprint-specialist", "ue-cpp-gameplay": "ue5-cpp-programmer"}
 
 
 class SkillIndex(unittest.TestCase):
@@ -51,6 +58,8 @@ class SkillIndex(unittest.TestCase):
         bad = []
         for n, e in self.idx.items():
             for f in skill_index.FIELDS:
+                if f == "aliases":  # optional: only merged skills have it
+                    continue
                 if f not in e or e[f] in ("", []):
                     bad.append((n, f, "missing"))
             if not isinstance(e.get("plugin"), str):
@@ -72,6 +81,28 @@ class SkillIndex(unittest.TestCase):
             if not (want & set(got)):
                 miss.append((task, sorted(want), got))
         self.assertEqual(miss, [], "example tasks did not resolve to the expected skills")
+
+    def test_aliases_point_to_live_skills(self):
+        for old, new in ALIASES.items():
+            self.assertNotIn(old, self.disk, "merged skill folder must be gone: %s" % old)
+            self.assertIn(new, self.disk)
+            self.assertEqual(skill_index.canonical(old, index=self.idx), new)
+        for n, e in self.idx.items():
+            for a in e.get("aliases") or []:
+                self.assertNotIn(a, self.disk, "alias %s of %s is also a live skill" % (a, n))
+
+    def test_agents_route_through_the_index_and_load_assigned_skills(self):
+        ag = os.path.join(ROOT, ".claude", "agents")
+        bad = []
+        for f in sorted(os.listdir(ag)):
+            t = open(os.path.join(ag, f), encoding="utf-8").read()
+            if "<!-- skill-routing:begin" not in t:
+                continue
+            block = t.split("<!-- skill-routing:begin", 1)[1].split("<!-- skill-routing:end", 1)[0]
+            for need in ("tools/skill_index.py", "**Load rule (binding):**", "Skills loaded:"):
+                if need not in block:
+                    bad.append((f, need))
+        self.assertEqual(bad, [])
 
     def test_pin_filter_excludes_other_pin_skills(self):
         got = skill_index.resolve("MetaHuman crowd with Mass", pin="5.7", top=10, index=self.idx)

@@ -109,7 +109,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: retarget assets and comparison captures.
+- Required evidence: a retargeted animation preview capture side by side with the source and `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended` with zero errors for the touched assets.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

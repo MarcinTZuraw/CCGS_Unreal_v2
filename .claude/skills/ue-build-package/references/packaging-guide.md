@@ -1,16 +1,9 @@
----
-name: ue-packaging
-description: "Packages and ships Unreal Engine 5 (UE 5.8) projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads"
-user-invocable: false
-allowed-tools: Read, Glob, Grep
-model: inherit
-owners: [devops-engineer, release-manager, unreal-specialist]
-source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
-license: Apache-2.0
-copyright: "Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors"
-upstream-name: unreal-packaging
-engine-pin: "Unreal Engine 5.8"
----
+<!-- merged from skill `ue-packaging` into `ue-build-package` on 2026-11-16; `ue-packaging` is now an alias of `ue-build-package` -->
+<!-- source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills -->
+<!-- license: Apache-2.0 -->
+<!-- copyright: "Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors" -->
+<!-- upstream-name: unreal-packaging -->
+<!-- engine-pin: "Unreal Engine 5.8" -->
 
 > **Źródło / Source:** adapted from `unreal-packaging` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-packaging`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
 > **Właściciele / owners:** devops-engineer, release-manager, unreal-specialist
@@ -126,7 +119,7 @@ Say which of these you ran and quote the lines that prove it.
 Last verified: 2026-11-11.
 
 - Current release: UE 5.8 (5.8.4 hotfix, October 2026); UE 5.9 is in Preview and adds an
-  experimental WebAssembly target with WebGPU rendering.
+  experimental WebAssembly target with WebGPU rendering (5.9 only: NOT available on 5.7.4 or 5.8.4 - do not use on the pinned engines).
 - UE 5.8 Windows: Visual Studio 2022 17.14 or newer (2026 recommended), MSVC 14.38 minimum
   (14.50 recommended), Windows SDK 10.0.22621.0 minimum (10.0.26100.0 default). macOS:
   Xcode 15.2 minimum (15.4 or newer recommended). Linux: clang 20.1.8. Other platforms: see the
@@ -138,73 +131,3 @@ Last verified: 2026-11-11.
 - Sources: [UE 5.8 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes),
   [UE 5.9 Preview release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes),
   [5.8.4 hotfix announcement](https://forums.unrealengine.com/t/5-8-4-hotfix-released/2842775).
-
-<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
-## Skill contract (enforced)
-
-This block is binding. Where it is stricter than the text above, this block wins.
-
-### 1. Trigger
-
-You MUST use this skill when a UE project is packaged for shipping (cook, pak/IoStore, BuildCookRun).
-
-### 2. Mandatory steps (in order)
-
-1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
-2. Read the project and engine. `EngineAssociation` in the `.uproject` is a version such
-3. Set what loads and what cooks. Project Settings → Maps & Modes → Game Default Map
-4. Validate content: `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended`
-5. Build with UAT (default), even when the user packages from the editor, because the
-6. Read the logs on failure. UAT prints the path of its log (`Log.txt`) and of the cook log
-7. Run the packaged build (see Verify). A finished cook proves the content converted, not
-8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
-
-You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
-
-### 3. Hard prohibitions
-
-- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
-- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
-- NEVER ship a build that only works in the editor; test the packaged build.
-- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
-- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
-
-### 4. Definition of Done (evidence required)
-
-- Required evidence: the BuildCookRun log, exit code and launched shipping build.
-- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
-- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
-
-### 5. AAA quality checklist
-
-- [ ] The shipping configuration is tested
-- [ ] Cook logs are read for errors
-- [ ] Packaged content is complete
-- [ ] Black screen or empty level in the build: Game Default Map is unset, or that map (or a
-- [ ] Asset exists in the editor, missing in the build: nothing hard-references it, so the
-- [ ] `Saved/Cooked/<Platform>` has no `.uasset` files: in 5.8 Zen Server is the cooked
-
-### 6. Availability per engine pin
-
-| Pin | Status for this skill |
-|---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
-
-### 7. Common mistakes / API pitfalls per pin
-
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-packaging` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
-
-### 8. Sources
-
-- gamedev-skills/awesome-gamedev-agent-skills `unreal-packaging` (Apache-2.0, Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors), https://github.com/gamedev-skills/awesome-gamedev-agent-skills - licence and NOTICE: `docs/third-party-licenses/LICENSE-awesome-gamedev-agent-skills-Apache-2.0.txt`, `docs/third-party-licenses/NOTICE-awesome-gamedev-agent-skills.txt`.
-- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
-- https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project
-- https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine
-- https://dev.epicgames.com/documentation/unreal-engine/using-zen-storage-server-as-cooked-output-store-for-unreal-engine
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-automation-tool-overview-for-unreal-engine
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes
-- https://forums.unrealengine.com/t/5-8-4-hotfix-released/2842775
-<!-- skill-contract:end -->

@@ -10,6 +10,13 @@ No global settings/plugin changes, rig/ABP generation, human fallback, slot sett
 force overwrite, redirector consolidation or asset deletion. This is NOT an AAA
 or legal approver. Read `tools/UE_STATIC_FIXTURE_IMPORT.md` before any execution.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Epic page "Interchange Framework" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.7)). `Interchange` plugin present, enabled by default; FBX level import via Interchange is the 5.7 default. 1 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); not found there: `UE_STATIC_FIXTURE_IMPORT` (example/project names or absent on this pin) - never use them as engine API here. |
+| UE 5.8.4 | Epic page "Interchange Framework" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.8)). `Interchange` present, enabled by default; 5.8 dialog rework, uFBX Experimental and USD changes in `ue-interchange-58`. 1 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); not found there: `UE_STATIC_FIXTURE_IMPORT` (example/project names or absent on this pin) - never use them as engine API here. |
+
 ## Separate planner and executor contracts
 - `ue_import_manifest.py` remains supplied-metadata planning/read-only probing.
   Static declarations REQUIRE skeleton/weights/rig/ABP null and animations [].
@@ -94,7 +101,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the import plan, the import manifest and the import result report.
+- Required evidence: the Interchange import log listing created assets and `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended` with zero errors for the touched assets.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
@@ -108,16 +115,18 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Epic page "Interchange Framework" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.7)). `Interchange` plugin present, enabled by default; FBX level import via Interchange is the 5.7 default. 1 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); not found there: `UE_STATIC_FIXTURE_IMPORT` (example/project names or absent on this pin) - never use them as engine API here. |
+| 5.8.4 | Epic page "Interchange Framework" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.8)). `Interchange` present, enabled by default; 5.8 dialog rework, uFBX Experimental and USD changes in `ue-interchange-58`. 1 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); not found there: `UE_STATIC_FIXTURE_IMPORT` (example/project names or absent on this pin) - never use them as engine API here. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-import-interchange` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: NEVER call `UE_STATIC_FIXTURE_IMPORT` as engine API on this pin (not in the 5.7.4 tree; example or project names, or missing).
+- 5.8.4: NEVER call `UE_STATIC_FIXTURE_IMPORT` as engine API on this pin (not in the 5.8.4 tree; example or project names, or missing).
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.8
 - Repository: `tools/UE_STATIC_FIXTURE_IMPORT.md`
 <!-- skill-contract:end -->

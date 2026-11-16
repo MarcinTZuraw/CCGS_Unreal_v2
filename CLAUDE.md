@@ -8,7 +8,7 @@ Indie game development managed through 40 coordinated Claude Code subagents
 - **Engine**: Unreal Engine 5, two fully supported lines: **UE 5.7.4** and **UE 5.8.4** (owner decision 2026-11-16). The project picks one with `engine.version` in `project.yaml` ("5.7" or "5.8"); details in `docs/engine-reference/unreal/VERSION.md` and `ENGINE-COMPATIBILITY.md`. Engine install paths are not stored in the repo (`UE_ROOT`, `UE_ROOT_5_7`/`UE_ROOT_5_8` or `engine.path_5_7`/`engine.path_5_8` in `project.local.yaml`; check with `python tools/ue_engine_path.py`).
 - **Language**: C++ + Blueprints (boundary: skill `ue-bp-cpp-boundary`)
 - **Version Control**: Git, local only (no remote, no push, no GitHub, no cloud - owner decision), trunk-based; tests run locally (`docs/standards/local-only-vcs.md`)
-- **Build System**: UBT / Live Coding; packaging via `ue-build-package` / `ue-packaging` (RunUAT BuildCookRun)
+- **Build System**: UBT / Live Coding; packaging via `ue-build-package` (RunUAT BuildCookRun; packaging and cook-iteration references inside it)
 - **Asset Pipeline**: SourceArt / KEEP first (nie wymyślaj uassetów); Blender/FBX → Content; tekstury/audio wg standardów projektu
 
 > **Note**: This is the Unreal-only variant (CCGS_Unreal): Godot and Unity agents are in

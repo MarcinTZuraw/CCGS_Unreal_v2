@@ -77,7 +77,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 - `ue-mover`
 - `ue-ik-retargeting`
-- `ue-cpp-gameplay`
+- `ue5-cpp-programmer`
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -109,7 +109,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: Pose Search databases, Chooser tables and locomotion captures.
+- Required evidence: the Pose Search debugger capture in PIE and `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended` with zero errors for the touched assets.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

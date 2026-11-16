@@ -22,6 +22,13 @@ the user; every upload goes through **butler**, itch.io's CLI, with one command:
 butler diffs against the channel's previous build and uploads only what changed. CI and the
 full flag list live in `references/butler-ci.md`; limits and dated rules are in Version notes.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.7.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.7.4 row covers it. The Unreal build that is uploaded comes from `ue-build-package` (its rows give the per-pin toolchain). |
+| UE 5.8.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.8.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.8.4 row covers it. The Unreal build that is uploaded comes from `ue-build-package` (its rows give the per-pin toolchain). |
+
 ## When to use
 
 - Creating or updating an itch.io page, installing or logging in to butler, pushing a build,
@@ -227,13 +234,13 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.7.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.7.4 row covers it. The Unreal build that is uploaded comes from `ue-build-package` (its rows give the per-pin toolchain). |
+| 5.8.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.8.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.8.4 row covers it. The Unreal build that is uploaded comes from `ue-build-package` (its rows give the per-pin toolchain). |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill wf-itch-publish` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
 
 ### 8. Sources
 

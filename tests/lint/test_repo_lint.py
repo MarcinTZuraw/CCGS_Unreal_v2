@@ -15,7 +15,7 @@ SKILL_FIELDS = {"name", "description", "when_to_use", "argument-hint", "argument
                 "user-invocable", "allowed-tools", "disallowed-tools", "model", "effort", "context", "agent",
                 "background", "hooks", "paths", "shell", "metadata", "license", "compatibility"}
 # Fields the docs do not define; Claude Code ignores them silently. Used only by this repo's own tooling.
-LOCAL_SKILL_FIELDS = {"owners", "source", "copyright", "upstream-name", "engine-pin"}
+LOCAL_SKILL_FIELDS = {"owners", "source", "copyright", "upstream-name", "engine-pin", "aliases"}
 
 def fm(path):
     t = open(path, encoding="utf-8").read()
@@ -123,10 +123,10 @@ class Docs(unittest.TestCase):
         agents = len(glob.glob(".claude/agents/*.md"))
         skills = len(glob.glob(".claude/skills/*/SKILL.md"))
         slash = sum(1 for f in glob.glob(".claude/skills/*/SKILL.md") if fm(f)[0].get("user-invocable", True) is not False)
-        self.assertEqual((agents, skills, slash), (40, 218, 109))
+        self.assertEqual((agents, skills, slash), (40, 213, 109))
         for f in ("README.md", "README_UNREAL_EDITION.md"):
             t = open(f, encoding="utf-8").read()
-            self.assertIn("40 agent", t); self.assertIn("218", t); self.assertIn("109", t)
+            self.assertIn("40 agent", t); self.assertIn("213", t); self.assertIn("109", t)
         g = open("docs/WORKFLOW-GUIDE.md", encoding="utf-8").read()
         self.assertNotIn("49-agent", g)
         listed = set(re.findall(r"^\| `/([a-z0-9-]+)", g[g.find("## Appendix B"):], re.M))

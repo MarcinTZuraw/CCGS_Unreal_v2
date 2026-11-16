@@ -1,16 +1,9 @@
----
-name: ue-blueprints
-description: "Unreal Engine 5 (UE 5.8) Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees"
-user-invocable: false
-allowed-tools: Read, Glob, Grep
-model: inherit
-owners: [ue-blueprint-specialist, gameplay-programmer]
-source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
-license: Apache-2.0
-copyright: "Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors"
-upstream-name: unreal-blueprints
-engine-pin: "Unreal Engine 5.8"
----
+<!-- merged from skill `ue-blueprints` into `ue5-blueprint-specialist` on 2026-11-16; `ue-blueprints` is now an alias of `ue5-blueprint-specialist` -->
+<!-- source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills -->
+<!-- license: Apache-2.0 -->
+<!-- copyright: "Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors" -->
+<!-- upstream-name: unreal-blueprints -->
+<!-- engine-pin: "Unreal Engine 5.8" -->
 
 > **Źródło / Source:** adapted from `unreal-blueprints` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-blueprints`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
 > **Właściciele / owners:** ue-blueprint-specialist, gameplay-programmer
@@ -37,8 +30,8 @@ connect Blueprints without a web of hard references. Targets **UE 5.8**.
    folder exists (C++ base classes may already provide what the Blueprint needs). Blueprints are
    binary `.uasset` files: you cannot edit or grep them as text. Default: write the change as an
    exact node-by-node recipe the user applies, and verify it with the checks below. Escape
-   hatches: Epic's `unreal-mcp` skill can create and edit graphs in a running editor, and UE 5.9
-   adds Python and Editor Utility functions that edit Blueprints from scripts.
+   hatches: Epic's `unreal-mcp` skill can create and edit graphs in a running editor, UE 5.9 Preview
+   adds Python and Editor Utility functions that edit Blueprints from scripts (5.9 only: NOT available on 5.7.4 or 5.8.4 - do not use on the pinned engines).
 2. **Pick the container.** Reusable behavior goes in a Blueprint Class (Actor, Pawn, Character
    or Actor Component). The Level Blueprint is only for one-off level scripting, because
    nothing else can reach it.
@@ -137,79 +130,10 @@ Say which of these you ran; describing a graph is not a test.
 
 Last verified: 2026-11-11.
 
-- Current release: UE 5.8 (5.8.4 hotfix, October 2026); UE 5.9 is in Preview.
+- Current release: UE 5.8 (5.8.4 hotfix, October 2026); UE 5.9 is in Preview (NOT available on 5.7.4 or 5.8.4 - do not use 5.9 features on the pinned engines).
 - 5.8: local variables can no longer reuse a member variable's name; existing collisions must
   be renamed by hand.
-- 5.9 Preview: new Python and Editor Utility Blueprint functions create and edit Blueprints,
-  graphs, nodes and variables from scripts, and the editor MCP gains a Blueprints toolset.
+- 5.9 Preview only (NOT available on 5.7.4 or 5.8.4 - do not use on the pinned engines): Python and Editor Utility Blueprint functions that create and edit Blueprints, graphs, nodes and variables, and an editor MCP Blueprints toolset.
 - Sources: [UE 5.8 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes),
   [UE 5.9 Preview release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes),
   [Epic unreal-mcp plugin](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin).
-
-<!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
-## Skill contract (enforced)
-
-This block is binding. Where it is stricter than the text above, this block wins.
-
-### 1. Trigger
-
-You MUST use this skill when Blueprint classes, graphs, interfaces or dispatchers are designed or edited.
-
-### 2. Mandatory steps (in order)
-
-1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
-2. Read the project. Check `EngineAssociation` in the `.uproject`, and whether a `Source/`
-3. Pick the container. Reusable behavior goes in a Blueprint Class (Actor, Pawn, Character
-4. Construction Script for setup, BeginPlay for gameplay. The Construction Script reruns
-5. Prefer events to Tick. Overlaps, timers (`Set Timer by Event`), Timelines and Event
-6. Choose communication by coupling. Default: an Interface call for "do this to whatever I
-7. Expose data deliberately. Instance Editable for per-instance values, Expose on Spawn for
-8. Check it (see Verify).
-9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
-
-You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.
-
-### 3. Hard prohibitions
-
-- NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
-- NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
-- NEVER put heavy per-tick logic in Blueprint without measuring it.
-- NEVER approve `PROJECT_TRUTH.md`, invent canon, or report "done" without the evidence in section 4.
-- NEVER write files from this skill: it is read-only guidance (`allowed-tools: Read, Glob, Grep`); hand changes to the owner agent with a task card.
-
-### 4. Definition of Done (evidence required)
-
-- Required evidence: the compiled Blueprint (zero errors) and a test of the behaviour.
-- Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
-- "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
-
-### 5. AAA quality checklist
-
-- [ ] Communication uses interfaces or dispatchers instead of hard casts where possible
-- [ ] Graphs are readable and commented
-- [ ] Tick usage is justified
-- [ ] Slow loads and huge memory from a small Blueprint: chains of `Cast To` and hard object
-- [ ] "Accessed None" at runtime: a reference variable was never set, or the actor it pointed
-- [ ] Variable missing on the placed instance: Instance Editable is off; for `Spawn Actor`
-
-### 6. Availability per engine pin
-
-| Pin | Status for this skill |
-|---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
-
-### 7. Common mistakes / API pitfalls per pin
-
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-blueprints` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
-
-### 8. Sources
-
-- gamedev-skills/awesome-gamedev-agent-skills `unreal-blueprints` (Apache-2.0, Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors), https://github.com/gamedev-skills/awesome-gamedev-agent-skills - licence and NOTICE: `docs/third-party-licenses/LICENSE-awesome-gamedev-agent-skills-Apache-2.0.txt`, `docs/third-party-licenses/NOTICE-awesome-gamedev-agent-skills.txt`.
-- https://github.com/gamedev-skills/awesome-gamedev-agent-skills
-- https://dev.epicgames.com/documentation/unreal-engine/overview-of-blueprints-visual-scripting-in-unreal-engine
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes
-- https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin
-<!-- skill-contract:end -->

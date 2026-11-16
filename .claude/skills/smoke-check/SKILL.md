@@ -145,7 +145,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the smoke run log with launch, main flows and exit results.
+- Required evidence: the smoke run log (`-log`) with launch, main flows and a clean exit, plus `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTests <Project>.Smoke;Quit" -unattended -ReportExportPath=<dir>` with the report showing those tests passed.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

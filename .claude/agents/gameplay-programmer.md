@@ -171,7 +171,7 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-
 
 ## Knowledge skills (Unreal)
 
-Prefer `ue-cpp-gameplay`, `ue-enhanced-input`, `ue-bp-cpp-boundary`, `disc-game-feel`, genre skills as needed. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
+Prefer `ue5-cpp-programmer`, `ue-enhanced-input`, `ue-bp-cpp-boundary`, `disc-game-feel`, genre skills as needed. Pins: UE 5.7.4 and UE 5.8.4 (knowledge skills were written for 5.8; on 5.7.4 check ENGINE-COMPATIBILITY.md).
 
 <!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
 ## Skill routing
@@ -180,9 +180,11 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
 
+**Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
 **Owner of:** `disc-camera-systems`, `disc-input-systems`, `disc-physics-tuning`, `disc-save-systems`, `genre-fps-shooter`, `genre-platformer`, `ue-core-types-and-containers`, `ue-cpp-animation-system`, `ue-cpp-data-assets-tables`, `ue-cpp-gameplay-cameras`, `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames`, `ue-cpp-sequencer-cinematics`, `ue-debugging-techniques`, `ue-enhanced-input`, `ue-motion-matching`, `ue-mover`, `ue-subsystems`, `ue-weather-state-system`
 
-**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-blueprints`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-gameplay`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-logging-and-assertions`, `ue-metahuman-runtime`, `ue-mutable`, `ue-navigating-engine-source`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-physics-chaos`, `ue-sky-time-of-day`, `ue-smart-objects`, `ue-weather-audio-and-gameplay-hooks`, `ue-weather-precipitation-surfaces`, `ue-xr-openxr`, `wf-prototype-fast`
+**Also uses:** `code-review`, `dev-story`, `disc-game-feel`, `team-combat`, `ue-bp-cpp-boundary`, `ue-chaos-cloth`, `ue-control-rig-physics`, `ue-cpp-conventions`, `ue-cpp-game-features`, `ue-cpp-state-trees`, `ue-gas-setup`, `ue-ik-retargeting`, `ue-logging-and-assertions`, `ue-metahuman-runtime`, `ue-mutable`, `ue-navigating-engine-source`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-physics-chaos`, `ue-sky-time-of-day`, `ue-smart-objects`, `ue-weather-audio-and-gameplay-hooks`, `ue-weather-precipitation-surfaces`, `ue-xr-openxr`, `ue5-blueprint-specialist`, `wf-prototype-fast`
 <!-- skill-routing:end -->

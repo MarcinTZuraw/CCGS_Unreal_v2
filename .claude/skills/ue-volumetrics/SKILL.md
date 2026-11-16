@@ -42,7 +42,7 @@ Plugins (read-only check of the `.uplugin` files in the installed 5.7.4 and 5.8.
 
 ## When not to use
 
-Sprite-based VFX -> `ue-niagara-vfx`.
+Sprite-based VFX -> `ue-niagara`.
 
 ## Workflow
 
@@ -70,7 +70,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 ## Related skills
 
-- `ue-niagara-vfx`
+- `ue-niagara`
 - `ue-megalights`
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
@@ -80,7 +80,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when volumetric clouds, fog or heterogeneous volumes are used. Do NOT use it for: Sprite-based VFX -> `ue-niagara-vfx`.
+You MUST use this skill when volumetric clouds, fog or heterogeneous volumes are used. Do NOT use it for: Sprite-based VFX -> `ue-niagara`.
 
 ### 2. Mandatory steps (in order)
 
@@ -102,7 +102,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: volumetric setup and GPU captures.
+- Required evidence: a `stat startfile`/`stat stopfile` capture (Saved/Profiling) plus `stat unit` and `stat gpu` numbers from a Standalone or packaged build with the volumes on and off.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
@@ -124,8 +124,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
-- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- 5.7.4: Heterogeneous Volumes Beta (shadow casting improvements; enabling shadows no longer needs restart/shader compile).
+- 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-volumetrics` before relying on them.
 
 ### 8. Sources
 

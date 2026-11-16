@@ -113,7 +113,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: an import log listing created assets with the pipeline stack and a conflict-free reimport on the active pin.
+- Required evidence: the editor import log listing created assets with the pipeline stack and a reimport without new assets on the active pin.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

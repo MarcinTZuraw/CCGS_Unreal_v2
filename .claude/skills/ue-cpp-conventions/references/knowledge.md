@@ -11,7 +11,7 @@ engine-pin: "Unreal Engine 5.8"
 ---
 
 > **Właściciele / owners:** lead-programmer, unreal-specialist, gameplay-programmer
-> Pin: **UE 5.8**. Pełny gameplay framework → `ue-cpp-gameplay`.
+> Pin: **UE 5.8**. Pełny gameplay framework → `ue5-cpp-programmer`.
 
 # UE C++ conventions (studio)
 
@@ -45,4 +45,4 @@ Files: `Something.h` / `Something.cpp` matching the primary type. Modules: game 
 
 - Boundary BP/C++ → `ue-bp-cpp-boundary`
 - Input → `ue-enhanced-input`
-- Packaging → `ue-packaging`
+- Packaging → `ue-build-package`

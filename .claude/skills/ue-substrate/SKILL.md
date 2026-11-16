@@ -43,7 +43,7 @@ Plugins (read-only check of the `.uplugin` files in the installed 5.7.4 and 5.8.
 
 ## When not to use
 
-Shader compile/packaging issues -> `/ue-packaging`.
+Shader compile/packaging issues -> `/ue-build-package`.
 
 ## Workflow
 
@@ -85,7 +85,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when materials use Substrate. Do NOT use it for: Shader compile/packaging issues -> `/ue-packaging`.
+You MUST use this skill when materials use Substrate. Do NOT use it for: Shader compile/packaging issues -> `/ue-build-package`.
 
 ### 2. Mandatory steps (in order)
 
@@ -109,7 +109,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: Substrate materials and GPU cost captures.
+- Required evidence: Material Editor Stats with Substrate on, a `stat gpu` capture and `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended` with zero errors for the touched assets.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

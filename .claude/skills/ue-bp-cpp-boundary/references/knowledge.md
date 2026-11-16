@@ -11,7 +11,7 @@ engine-pin: "Unreal Engine 5.8"
 ---
 
 > **Właściciele / owners:** ue-blueprint-specialist, unreal-specialist, lead-programmer
-> Pin: **UE 5.8**. Szczegóły API C++ → `ue-cpp-gameplay`; grafy BP → `ue-blueprints`.
+> Pin: **UE 5.8**. Szczegóły API C++ → `ue5-cpp-programmer`; grafy BP → `ue5-blueprint-specialist`.
 
 # Blueprint ↔ C++ boundary (UE 5.8)
 
@@ -35,7 +35,7 @@ engine-pin: "Unreal Engine 5.8"
 - [ ] Is it in a hot tick or AI sense path?
 - [ ] Does networking require deterministic authority?
 
-If server-critical or hot → C++ (see `ue-cpp-gameplay`). If designer-facing and cosmetic → BP (see `ue-blueprints`).
+If server-critical or hot → C++ (see `ue5-cpp-programmer`). If designer-facing and cosmetic → BP (see `ue5-blueprint-specialist`).
 
 ## kanon note
 

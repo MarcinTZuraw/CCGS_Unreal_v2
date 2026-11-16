@@ -24,7 +24,7 @@ SKILL_KEYS = {"name", "description", "when_to_use", "argument-hint", "arguments"
               "allowed-tools", "disallowed-tools", "model", "effort", "context", "agent", "background", "hooks", "paths",
               "shell", "metadata", "license", "compatibility"}  # Claude Code skills docs, checked 2026-10-18
 # Keys Claude Code ignores; used only by this repo's tooling for imported knowledge skills (same list as tests/lint/test_repo_lint.py).
-SKILL_KEYS |= {"owners", "source", "copyright", "upstream-name", "engine-pin"}
+SKILL_KEYS |= {"owners", "source", "copyright", "upstream-name", "engine-pin", "aliases"}
 AGENT_KEYS = {"name", "description", "tools", "disallowedTools", "model", "permissionMode", "maxTurns", "autoCompactWindow", "skills",
               "mcpServers", "hooks", "memory", "background", "omitClaudeMd", "effort", "isolation", "color", "initialPrompt", "experimental"}
 

@@ -202,7 +202,7 @@ void Update() {
 
 - `physics-tuning`: fixed-step cost, sleeping bodies, broadphase layers.
 - `shader-programming`: per-pixel cost of an effect; `godot-shaders` for Godot shader compiles.
-- `godot-export`, `unity-build-pipeline`, `ue-packaging`: building the release build you
+- `godot-export`, `unity-build-pipeline`, `ue-build-package`: building the release build you
   should profile.
 - `procedural-gen`, `game-ai`: common CPU hotspots (generation, pathfinding) to defer or slice.
 

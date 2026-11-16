@@ -35,7 +35,7 @@ Built 2026-11-16 from the official release notes ([5.7](https://dev.epicgames.co
 | Audio Insights, Waveform Editor and WASAPI | `ue-audio-insights` | 5.7.4 + 5.8.4 | Audio Insights Beta | Audio Insights Production Ready | `AudioInsights`, `AudioInsightsRuntime`, `WaveformEditor` | [Audio Insights (5.8)](https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-insights-in-unreal-engine?application_version=5.8) |
 | Audio subtitles and closed captions | `ue-audio-subtitles` | 5.7.4 + 5.8.4 | Plugin | Beta: nested MetaSound support, per-platform display overrides, Level Sequence preview without PIE, per-locale duration, new queue functions, Comment field | `SubtitlesAndClosedCaptions` | [UE 5.7 release notes - Audio Subtitle Plugin](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#audiosubtitleplugin) |
 | MetaSound Node Configuration, Templates and CAT | `ue-metasound-node-config` | 5.7.4 + 5.8.4 | Node Configuration introduced | Node Configuration Experimental expansions | `Metasound` | [UE 5.7 release notes - MetaSound Node Configuration](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#metasoundnodeconfiguration) |
-| Incremental cooking and Zen cooked output | `ue-cook-iteration` | 5.7.4 + 5.8.4 | Incremental Cooking Beta | Incremental Cooking Beta | engine feature | [UE 5.7 release notes - Incremental Cooking](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#incrementalcooking(beta)) |
+| Incremental cooking and Zen cooked output | `ue-build-package` | 5.7.4 + 5.8.4 | Incremental Cooking Beta | Incremental Cooking Beta | engine feature | [UE 5.7 release notes - Incremental Cooking](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#incrementalcooking(beta)) |
 | In-editor AI Assistant (Epic) | `ue-ai-assistant` | 5.7.4 + 5.8.4 | Experimental | Plugin present | `AIAssistant` | [UE 5.7 release notes - AI Assistant](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#aiassistant(experimental)) |
 | Motion Design (Avalanche) | `ue-motion-design` | 5.7.4 + 5.8.4 | Production Ready | Available | `Avalanche` | [UE 5.7 release notes - Motion Design](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#motiondesignproductionready) |
 | Editor Sandboxes and 5.8 editor workflow features | `ue-editor-sandboxes` | 5.7.4 + 5.8.4 | User Asset Tags, Home Screen, orthographic clipping | Sandboxes | `SandboxedEditing` | [UE 5.8 release notes - Sandboxes](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#sandboxes) |
@@ -50,13 +50,13 @@ Built 2026-11-16 from the official release notes ([5.7](https://dev.epicgames.co
 | Mass Entity / crowds AI | `ue-mass-ai` |
 | Chaos physics / destruction | `ue-physics-chaos` |
 | MetaSounds authoring | `ue-metasounds` |
-| Niagara | `ue-niagara`, `ue-niagara-vfx` |
+| Niagara | `ue-niagara` |
 | Replication audit | `ue-replication-audit` |
 | Enhanced Input | `ue-enhanced-input` |
 | UMG / CommonUI | `ue-umg-commonui` |
 | Interchange import | `ue-import-interchange` |
 | Insights profiling | `ue-insights-profile` |
-| Packaging / build | `ue-packaging`, `ue-build-package` |
+| Packaging / build | `ue-build-package` |
 
 ## Imported C++ skills (quodsoler, MIT)
 

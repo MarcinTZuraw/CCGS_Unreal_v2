@@ -557,7 +557,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: compiled editor module and a working tool demo.
+- Required evidence: the UBT log of `Build.bat <Project>Editor Win64 Development -Project=<Project>.uproject` ending with exit code 0 for the editor module and a screenshot of the tool running in the editor.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

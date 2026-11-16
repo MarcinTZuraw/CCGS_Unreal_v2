@@ -107,7 +107,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: on/off Standalone GPU captures for RVT and grass and a screenshot of layer-driven grass on the active pin.
+- Required evidence: on/off `stat gpu` captures for RVT and grass in a Standalone build and a screenshot of layer-driven grass on the active pin.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

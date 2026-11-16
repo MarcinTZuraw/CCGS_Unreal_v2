@@ -1557,12 +1557,13 @@ skills:
   - name: ue-build-package
     spec: CCGS Skill Testing Framework/skills/pipeline/ue-build-package.md
     owner: devops-engineer
-    consumers: [release-manager, unreal-specialist]
+    consumers: [release-manager, unreal-specialist, tools-programmer]
     plugin: "none"
     role: ["build/devops", "production", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp]
-    keywords: ["build", "package", "live", "coding", "cook", "command", "line", "buildcookrun", "preflight", "checks", "built", "cooked", "packaged"]
+    keywords: ["build", "package", "live", "coding", "cook", "command", "line", "buildcookrun", "iostore", "incremental", "built", "cooked", "packaged", "replaces", "ue-packaging", "ue-cook-iteration"]
+    aliases: [ue-packaging, ue-cook-iteration]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1671,24 +1672,6 @@ skills:
     engine: ["5.7", "5.8"]
     content_kind: [cpp, blueprint, sound]
     keywords: ["metasounds", "audio", "integration", "source", "patch", "preset", "structure", "parameter", "control", "blueprint", "attenuation", "concurrency", "submixes", "quartz"]
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: authoring
-
-  - name: ue-niagara-vfx
-    spec: CCGS Skill Testing Framework/skills/authoring/ue-niagara-vfx.md
-    owner: technical-artist
-    consumers: [performance-analyst]
-    plugin: "Niagara"
-    role: ["tech-art/perf"]
-    engine: ["5.7", "5.8"]
-    content_kind: [cpp, vfx]
-    keywords: ["niagara", "vfx", "integration", "budget", "audit", "system", "selection", "existing", "assets", "user", "parameters", "scalability", "effect", "types"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1832,7 +1815,8 @@ skills:
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp]
-    keywords: ["ue5", "programmer", "repeatable", "procedure", "writing", "reviewing", "compiling", "gameplay", "actors", "code"]
+    keywords: ["ue5", "programmer", "repeatable", "procedure", "plus", "technique", "uclass", "uproperty", "gameplay", "framework", "safe", "pointers", "build", "builds", "ue-cpp-gameplay"]
+    aliases: [ue-cpp-gameplay]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -1845,12 +1829,13 @@ skills:
   - name: ue5-blueprint-specialist
     spec: CCGS Skill Testing Framework/skills/pipeline/ue5-blueprint-specialist.md
     owner: ue-blueprint-specialist
-    consumers: []
+    consumers: [gameplay-programmer]
     plugin: "none"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp, blueprint]
-    keywords: ["ue5", "blueprint", "specialist", "repeatable", "procedure", "editing", "graph", "boundary"]
+    keywords: ["ue5", "blueprint", "specialist", "repeatable", "procedure", "plus", "technique", "classes", "event", "graph", "cast", "interfaces", "dispatchers", "boundary", "ue-blueprints"]
+    aliases: [ue-blueprints]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -2402,69 +2387,16 @@ skills:
     priority: low
     category: reference
 
-  - name: ue-blueprints
-    spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
-    owner: ue-blueprint-specialist
-    consumers: [gameplay-programmer]
-    plugin: "none"
-    role: ["programming"]
-    engine: ["5.7", "5.8"]
-    content_kind: [cpp, blueprint, level]
-    keywords: ["blueprints", "blueprint", "visual", "scripting", "classes", "level", "event", "graph", "cast", "interfaces", "dispatchers", "graphs", "calls", "another"]
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: reference
-
-  - name: ue-cpp-gameplay
-    spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
-    owner: unreal-specialist
-    consumers: [gameplay-programmer, lead-programmer]
-    plugin: "none"
-    role: ["programming"]
-    engine: ["5.7", "5.8"]
-    content_kind: [cpp, blueprint]
-    keywords: ["gameplay", "code", "uclass", "uproperty", "reflection", "framework", "safe", "pointers", "build", "command", "line", "builds", "generated", "body"]
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: reference
-
   - name: ue-niagara
-    spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
+    spec: CCGS Skill Testing Framework/skills/authoring/ue-niagara.md
     owner: technical-artist
-    consumers: [ue-umg-specialist]
+    consumers: [performance-analyst, ue-umg-specialist]
     plugin: "Niagara"
     role: ["tech-art/perf", "ui/ux"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp, blueprint, vfx]
-    keywords: ["niagara", "systems", "emitters", "user", "parameters", "spawning", "blueprints", "bounds", "particle", "effect", "assets", "muzzle", "flashes", "impacts"]
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: reference
-
-  - name: ue-packaging
-    spec: CCGS Skill Testing Framework/skills/reference/ue-knowledge-skills.md
-    owner: devops-engineer
-    consumers: [release-manager, unreal-specialist]
-    plugin: "none"
-    role: ["build/devops", "production", "programming"]
-    engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["packaging", "packages", "ships", "shipping", "builds", "cooking", "iostore", "runuat", "buildcookrun", "cook", "reading", "packaged", "game", "black"]
+    keywords: ["niagara", "systems", "emitters", "user", "parameters", "spawning", "pooling", "blueprints", "bounds", "budget", "audit", "effect", "types", "scalability", "ue-niagara-vfx"]
+    aliases: [ue-niagara-vfx]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3130,24 +3062,6 @@ skills:
     engine: ["5.7", "5.8"]
     content_kind: [sound, config]
     keywords: ["metasound", "node", "config", "programmer", "features", "configuration", "experimental", "expansions", "fclassinterface", "stable", "templates"]
-    last_static: ""
-    last_static_result: ""
-    last_spec: ""
-    last_spec_result: ""
-    last_category: ""
-    last_category_result: ""
-    priority: low
-    category: reference
-
-  - name: ue-cook-iteration
-    spec: CCGS Skill Testing Framework/skills/reference/ue-cook-iteration.md
-    owner: devops-engineer
-    consumers: [release-manager, tools-programmer]
-    plugin: "none"
-    role: ["build/devops", "production", "programming"]
-    engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["cook", "iteration", "incremental", "cooking", "beta", "against", "server", "zenserver", "cooked", "output", "store", "default", "autolaunch", "limitprocesslifetime"]
     last_static: ""
     last_static_result: ""
     last_spec: ""

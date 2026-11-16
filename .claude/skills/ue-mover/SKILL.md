@@ -45,7 +45,7 @@ Plugins (read-only check of the `.uplugin` files in the installed 5.7.4 and 5.8.
 
 ## When not to use
 
-Shipping titles needing a stable movement stack now: stay on CMC (`/ue-cpp-gameplay`), document the decision.
+Shipping titles needing a stable movement stack now: stay on CMC (`/ue5-cpp-programmer`), document the decision.
 
 ## Workflow
 
@@ -91,7 +91,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when character movement uses the Mover plugin. Do NOT use it for: Shipping titles needing a stable movement stack now: stay on CMC (`/ue-cpp-gameplay`), document the decision.
+You MUST use this skill when character movement uses the Mover plugin. Do NOT use it for: Shipping titles needing a stable movement stack now: stay on CMC (`/ue5-cpp-programmer`), document the decision.
 
 ### 2. Mandatory steps (in order)
 
@@ -113,7 +113,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: an ADR, Mover setup and network test results under latency.
+- Required evidence: the UBT log of `Build.bat <Target> Win64 Development -Project=<Project>.uproject` ending with exit code 0 and a PIE capture of the Mover debug display for each movement mode.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

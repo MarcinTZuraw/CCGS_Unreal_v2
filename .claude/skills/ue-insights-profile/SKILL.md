@@ -12,6 +12,13 @@ model: sonnet
 
 **Responsible agents:** `performance-analyst`, `engine-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Epic page "Unreal Insights" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.7)). `TraceUtilities` plugin present, enabled by default; `AudioInsights` Beta. 4 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+| UE 5.8.4 | Epic page "Unreal Insights" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8)). `TraceUtilities` enabled by default; `AudioInsights` no longer flagged Beta in its `.uplugin` file. 4 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+
 ## Before you start (all UE skills)
 
 1. Read `docs/engine-reference/unreal/VERSION.md` (pinned engine version) and, if present, the matching file under
@@ -28,7 +35,7 @@ model: sonnet
 2. **Quick triage in-game:** `stat unit` (Game/Draw/GPU thread), `stat fps`, `stat game`, `stat scenerendering`, `stat memory`/`stat llm`; whichever thread is the longest is the bottleneck to chase.
 3. **Capture a trace.** Launch with trace channels, e.g. `<Game>.exe -trace=cpu,gpu,frame,log,bookmark,loadtime -tracefile="Saved/TraceSessions/<name>.utrace"` (add `memory`/`memtag` for Memory Insights, `net` for networking - confirm the channel names against the installed engine's `-trace=help` / Insights docs, else `NOT SOURCEABLE`). Reproduce one scenario per trace; add bookmarks/`TRACE_BOOKMARK` or `TRACE_CPUPROFILER_EVENT_SCOPE` around suspect code (code change -> lock + review).
 4. **Analyse in Unreal Insights** (the user opens the `.utrace`; agents read exported CSV/summary the user provides - do not claim to have viewed a trace you cannot open): Timing view for hitches (top inclusive/exclusive timers), GPU track for pass costs, Memory Insights for leaks/allocation hot spots, Asset Loading Insights for hitch-causing loads.
-5. **Rank the findings** by milliseconds saved vs. effort: tick cost, Blueprint VM time, GC spikes (`gc.*` settings, object churn), draw calls/overdraw, shader/PSO hitches (PSO precaching), streaming hitches (`/ue-world-partition`), Niagara (`/ue-niagara-vfx`), UI (`/ue-umg-commonui`), physics (`/ue-physics-chaos`).
+5. **Rank the findings** by milliseconds saved vs. effort: tick cost, Blueprint VM time, GC spikes (`gc.*` settings, object churn), draw calls/overdraw, shader/PSO hitches (PSO precaching), streaming hitches (`/ue-world-partition`), Niagara (`/ue-niagara`), UI (`/ue-umg-commonui`), physics (`/ue-physics-chaos`).
 6. **Report** with `/perf-profile` format: baseline numbers, the budget, top 5 offenders with evidence (trace file name, timer names), proposed fix, owner. `.utrace` files stay out of git (`Saved/` is ignored).
 
 ## Optional supplied CSV evidence (no capture or execution authorization)
@@ -82,7 +89,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the .utrace/CSV files and the budget comparison.
+- Required evidence: the `.utrace` file from `-trace=default,gpu` (or `trace.start`) with the hot frames and the top timers listed.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
@@ -96,17 +103,19 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Epic page "Unreal Insights" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.7)). `TraceUtilities` plugin present, enabled by default; `AudioInsights` Beta. 4 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+| 5.8.4 | Epic page "Unreal Insights" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8)). `TraceUtilities` enabled by default; `AudioInsights` no longer flagged Beta in its `.uplugin` file. 4 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-insights-profile` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.8.4: `TraceUtilities` enabled by default; `AudioInsights` no longer flagged Beta in its `.uplugin` file.
+- 5.7.4: no 5.7.4-only pitfall was found in the pin check; anything described only for 5.8 is NOT available on 5.7.4.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `tools/team.py`
 <!-- skill-contract:end -->

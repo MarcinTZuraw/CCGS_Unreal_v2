@@ -21,6 +21,13 @@ Owns how shooting works and feels: the shot model, the damage and TTK numbers, r
 spread, fire timing, aim scaling and how enemies fight back. The engine skills supply the
 controller body, raycasts and networking.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.7.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.7.4 row covers it. |
+| UE 5.8.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.8.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.8.4 row covers it. |
+
 ## When to use
 
 - First-person games whose core verb is aim and shoot; also third-person shooters for the
@@ -28,7 +35,7 @@ controller body, raycasts and networking.
 - Tuning TTK, recoil, spread, falloff, fire rate or aim feel, or fixing shots that miss.
 
 **When not to use:** camera follow, orbit and look smoothing (`camera-systems`); juice
-(`game-feel`); the raycast API (`godot-physics`, `unity-physics`, `ue-cpp-gameplay`);
+(`game-feel`); the raycast API (`godot-physics`, `unity-physics`, `ue5-cpp-programmer`);
 replication and prediction (engine multiplayer skill, `roblox-networking` on Roblox).
 
 ## Workflow
@@ -132,7 +139,7 @@ for w in weapons:
 
 Related: `camera-systems`, `game-feel`, `input-systems` (rebinding, aim assist input),
 `game-ai` (enemy decisions), `audio-design` (weapon and hit sounds), `godot-3d-essentials`,
-`ue-cpp-gameplay`, `unity-physics`.
+`ue5-cpp-programmer`, `unity-physics`.
 
 ## Version notes
 
@@ -197,13 +204,13 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.7.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.7.4 row covers it. |
+| 5.8.4 | Engine-agnostic design guidance: the skill needs no engine API, plugin or CVar, so it applies unchanged to 5.8.4. Any Unreal API, plugin or CVar used to build it MUST come from a `ue-*` skill whose 5.8.4 row covers it. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill genre-fps-shooter` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
+- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
 
 ### 8. Sources
 

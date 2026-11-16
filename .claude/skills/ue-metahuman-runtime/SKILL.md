@@ -111,7 +111,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: a packaged-build capture with the planned number of MetaHumans and their LODs plus screenshots of component and LODSync settings.
+- Required evidence: a packaged-build `stat unit`/`stat gpu` capture with the planned number of MetaHumans and their LODs.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
@@ -133,8 +133,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
-- 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- 5.7.4: Plugins `MetaHumanSDK` (EnabledByDefault), `MetaHumanCharacter` (beta), `MetaHumanRuntime` deprecated (redirects to MetaHumanSDK).
+- 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-metahuman-runtime` before relying on them.
 
 ### 8. Sources
 

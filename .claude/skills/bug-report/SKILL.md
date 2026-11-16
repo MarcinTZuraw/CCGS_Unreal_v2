@@ -231,7 +231,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: a bug report with build/pin, steps to reproduce, expected vs actual, severity, and attached log or capture paths.
+- Required evidence: the bug record with reproduction steps, build id, `Saved/Logs` excerpt and capture.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

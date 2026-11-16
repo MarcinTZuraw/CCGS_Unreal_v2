@@ -1,4 +1,4 @@
-"""Regenerate the routing index fields (plugin, role, engine, content_kind, keywords) for every skill entry in catalog.yaml.
+"""Regenerate the routing index fields (plugin, role, engine, content_kind, keywords, aliases) for every skill entry in catalog.yaml.
 
 Run after adding a skill: python tools/skill_index_build.py
 Role comes from SKILL.md owners, engine from the section-6 pin rows ("Not available" = other pin only),
@@ -13,7 +13,7 @@ ROLE={'gameplay-programmer':'programming','engine-programmer':'programming','ai-
  'producer':'production','release-manager':'production','community-manager':'production','analytics-engineer':'production','devops-engineer':'build/devops',
  'ux-designer':'ui/ux','accessibility-specialist':'ui/ux','ue-umg-specialist':'ui/ux'}
 STOP=set('the and for with use when must from into that this your their any are not via per its all one two new etc than then over only also uses using used unreal engine skill skills project projects agent agents does what which where while each been have has will can like make made more most such them they these those other through about before after under ue cpp ccgs 5.7 5.8 5.7.4 5.8.4 never always run runs every should would could task tasks'.split())
-PLUG={'ue-sky-time-of-day':'none','ue-clouds-and-fog-authoring':'none','ue-weather-state-system':'none','ue-weather-precipitation-surfaces':'none','ue-weather-audio-and-gameplay-hooks':'none','ue-sky-weather-performance':'none','ue-smart-objects':'SmartObjects','ue-interchange-58':'Interchange','ue-pie-python':'PythonScriptPlugin','ue-metahuman-runtime':'MetaHumanSDK','ue-xr-openxr':'OpenXR','ue-niagara-flamethrower':'Niagara','ue-niagara-sequenced-effects':'Niagara','ue-niagara-custom-modules':'Niagara','ue-niagara-mesh-disintegration':'Niagara','ue-niagara':'Niagara','ue-niagara-vfx':'Niagara','ue-metahuman-crowds':'MetaHumanCrowd','ue-metahuman-creator':'MetaHumanCharacter','ue-metahuman-animator':'MetaHumanAnimator','ue-pcg-framework':'PCG','ue-gas-setup':'GameplayAbilities','ue-cpp-gameplay-abilities':'GameplayAbilities','ue-enhanced-input':'EnhancedInput','ue-metasounds':'Metasound','ue-metasound-node-config':'Metasound','ue-mass-ai':'MassAI','ue-cpp-state-trees':'StateTree','ue-umg-commonui':'CommonUI','ue-unreal-mcp':'UnrealMCP','ue-import-interchange':'Interchange','ue-mutable':'Mutable','ue-editor-bridge-574':'PythonScriptPlugin','ue-landscape-rvt-and-grass':'none','ue-mesh-terrain':'MeshPartition','ue-mover':'Mover','ue-cpp-game-features':'GameFeatures','ue-cpp-module-build-system':'none'}
+PLUG={'ue-sky-time-of-day':'none','ue-clouds-and-fog-authoring':'none','ue-weather-state-system':'none','ue-weather-precipitation-surfaces':'none','ue-weather-audio-and-gameplay-hooks':'none','ue-sky-weather-performance':'none','ue-smart-objects':'SmartObjects','ue-interchange-58':'Interchange','ue-pie-python':'PythonScriptPlugin','ue-metahuman-runtime':'MetaHumanSDK','ue-xr-openxr':'OpenXR','ue-niagara-flamethrower':'Niagara','ue-niagara-sequenced-effects':'Niagara','ue-niagara-custom-modules':'Niagara','ue-niagara-mesh-disintegration':'Niagara','ue-niagara':'Niagara','ue-niagara':'Niagara','ue-metahuman-crowds':'MetaHumanCrowd','ue-metahuman-creator':'MetaHumanCharacter','ue-metahuman-animator':'MetaHumanAnimator','ue-pcg-framework':'PCG','ue-gas-setup':'GameplayAbilities','ue-cpp-gameplay-abilities':'GameplayAbilities','ue-enhanced-input':'EnhancedInput','ue-metasounds':'Metasound','ue-metasound-node-config':'Metasound','ue-mass-ai':'MassAI','ue-cpp-state-trees':'StateTree','ue-umg-commonui':'CommonUI','ue-unreal-mcp':'UnrealMCP','ue-import-interchange':'Interchange','ue-mutable':'Mutable','ue-editor-bridge-574':'PythonScriptPlugin','ue-landscape-rvt-and-grass':'none','ue-mesh-terrain':'MeshPartition','ue-mover':'Mover','ue-cpp-game-features':'GameFeatures','ue-cpp-module-build-system':'none'}
 EXTRA={  # curated trigger keywords (lower case) merged with derived ones
  'ue-navigating-engine-source':['engine source','header','build.cs','module','directory structure','where is'],
  'ue-core-types-and-containers':['fname','ftext','fstring','tarray','tmap','tset','container','string type'],
@@ -79,15 +79,18 @@ def build():
         kw=[]
         for x in EXTRA.get(s,[])+words(s,desc):
             if x not in kw and not re.search(r'(?i)prote|\bwgl\b',x): kw.append(x)  # personal/canon terms stay out of the shared index
-        out[s]=dict(plugin=plug,role=roles,engine=eng,content_kind=kind(s,desc),keywords=kw[:14])
+        am=re.search(r'^aliases:\s*\[(.*)\]',f,re.M)
+        al=[x.strip() for x in am.group(1).split(',') if x.strip()] if am else []
+        kw=kw[:14]+[x for x in al if x not in kw]  # an old (merged) skill name still finds its new home
+        out[s]=dict(plugin=plug,role=roles,engine=eng,content_kind=kind(s,desc),keywords=kw,aliases=al)
     return out
 def q(x): return '"%s"'%x.replace('"','')
 def apply(idx):
     c=open(CAT,encoding='utf-8').read(); head,agents=c.split('\nagents:',1)
-    head=re.sub(r'\n    (plugin|role|engine|content_kind|keywords): .*','',head)
+    head=re.sub(r'\n    (plugin|role|engine|content_kind|keywords|aliases): .*','',head)
     def rep(m):
         n=m.group(1); d=idx[n]
-        return m.group(0)+'\n    plugin: %s\n    role: [%s]\n    engine: [%s]\n    content_kind: [%s]\n    keywords: [%s]'%(q(d['plugin']),', '.join(q(r) for r in d['role']),', '.join(q(e) for e in d['engine']),', '.join(d['content_kind']),', '.join(q(k) for k in d['keywords']))
+        return m.group(0)+'\n    plugin: %s\n    role: [%s]\n    engine: [%s]\n    content_kind: [%s]\n    keywords: [%s]'%(q(d['plugin']),', '.join(q(r) for r in d['role']),', '.join(q(e) for e in d['engine']),', '.join(d['content_kind']),', '.join(q(k) for k in d['keywords']))+('\n    aliases: [%s]'%', '.join(d['aliases']) if d['aliases'] else '')
     head=re.sub(r'(?m)^  - name: (\S+)\n    spec: .*(?:\n    owner: .*\n    consumers: .*)?$',rep,head)
     open(CAT,'w',encoding='utf-8',newline='\n').write(head+'\nagents:'+agents)
 if __name__=='__main__':

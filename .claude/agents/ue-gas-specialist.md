@@ -178,7 +178,7 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-gas-
 - `ue-behavior-trees` — BT / EQS / StateTree (UE 5.8)
 - `disc-game-ai` — utility AI / general patterns
 - `disc-ai-behavior-trees-utility-ai` — discipline depth
-- `ue-cpp-gameplay` — C++ tasks / AIController hooks
+- `ue5-cpp-programmer` — C++ tasks / AIController hooks
 
 <!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
 ## Skill routing
@@ -186,6 +186,8 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-gas-
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
 **Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+
+**Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
 **Owner of:** `ue-gas-setup`
 

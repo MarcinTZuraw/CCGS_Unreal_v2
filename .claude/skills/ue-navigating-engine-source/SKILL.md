@@ -32,7 +32,7 @@ Epic also documents building from GitHub source (Release branch = current offici
 
 ## When not to use
 
-Writing gameplay code itself (`ue-cpp-gameplay`); setting up a plugin (`ue-plugin-dev`); build or packaging (`ue-build-package`).
+Writing gameplay code itself (`ue5-cpp-programmer`); setting up a plugin (`ue-plugin-dev`); build or packaging (`ue-build-package`).
 
 ## Workflow
 
@@ -70,7 +70,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 ## Related skills
 
 - `ue-plugin-dev`
-- `ue-cpp-gameplay`
+- `ue5-cpp-programmer`
 - `ue-build-package`
 - `ue-logging-and-assertions`
 
@@ -81,7 +81,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when an answer, review or skill must cite an engine header, module or plugin path on the active pin. Do NOT use it for: Writing gameplay code itself (`ue-cpp-gameplay`); setting up a plugin (`ue-plugin-dev`); build or packaging (`ue-build-package`).
+You MUST use this skill when an answer, review or skill must cite an engine header, module or plugin path on the active pin. Do NOT use it for: Writing gameplay code itself (`ue5-cpp-programmer`); setting up a plugin (`ue-plugin-dev`); build or packaging (`ue-build-package`).
 
 ### 2. Mandatory steps (in order)
 

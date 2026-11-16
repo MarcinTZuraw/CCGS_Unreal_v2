@@ -7,7 +7,7 @@
 | `/ue-gas-setup` | GAS setup/audit: ASC placement, attributes, tags, effects, cues, prediction | ue-gas-specialist, gameplay-programmer |
 | `/ue-enhanced-input` | Enhanced Input assets, binding, priorities, remapping | gameplay-programmer, ui-programmer, ue-umg-specialist, ux-designer, accessibility-specialist |
 | `/ue-umg-commonui` | UMG/CommonUI stacks, focus, binding, UI performance | ue-umg-specialist, ui-programmer, accessibility-specialist |
-| `/ue-niagara-vfx` | Niagara reuse, scalability, pooling, spawning, budgets | technical-artist |
+| `/ue-niagara` | Niagara reuse, scalability, pooling, spawning, budgets | technical-artist |
 | `/ue-world-partition` | World Partition config, data layers, HLOD, OFPA teamwork | world-builder, level-designer |
 | `/ue-automation-tests` | Automation Spec/CQTest/Functional/Gauntlet tied to acceptance criteria | qa-lead, qa-tester, devops-engineer, lead-programmer |
 | `/ue-build-package` | UBT/Live Coding/BuildCookRun packaging with preflight and verification | devops-engineer, release-manager |

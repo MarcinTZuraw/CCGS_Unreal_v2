@@ -3,11 +3,11 @@
 | Skill CCGS | Upstream | Kategoria | Owners |
 |---|---|---|---|
 | `ue-behavior-trees` | `unreal-behavior-trees` | unreal | ai-programmer, ue-gas-specialist |
-| `ue-blueprints` | `unreal-blueprints` | unreal | ue-blueprint-specialist, gameplay-programmer |
-| `ue-cpp-gameplay` | `unreal-cpp-gameplay` | unreal | unreal-specialist, gameplay-programmer, lead-programmer |
+| `ue5-blueprint-specialist` → `references/blueprints-guide.md` (was `ue-blueprints`, merged 2026-11-16) | `unreal-blueprints` | unreal | ue-blueprint-specialist, gameplay-programmer |
+| `ue5-cpp-programmer` → `references/cpp-gameplay-guide.md` (was `ue-cpp-gameplay`, merged 2026-11-16) | `unreal-cpp-gameplay` | unreal | unreal-specialist, gameplay-programmer, lead-programmer |
 | `ue-enhanced-input` | `unreal-enhanced-input` | unreal | gameplay-programmer, ue-blueprint-specialist |
-| `ue-niagara` | `unreal-niagara` | unreal | technical-artist, ue-umg-specialist |
-| `ue-packaging` | `unreal-packaging` | unreal | devops-engineer, release-manager, unreal-specialist |
+| `ue-niagara` (absorbed CCGS `ue-niagara-vfx` 2026-11-16) | `unreal-niagara` | unreal | technical-artist, performance-analyst, ue-umg-specialist |
+| `ue-build-package` → `references/packaging-guide.md` (was `ue-packaging`, merged 2026-11-16) | `unreal-packaging` | unreal | devops-engineer, release-manager, unreal-specialist |
 | `disc-ai-behavior-trees-utility-ai` | `ai-behavior-trees-utility-ai` | disciplines | ai-programmer |
 | `disc-audio-design` | `audio-design` | disciplines | audio-director, sound-designer |
 | `disc-camera-systems` | `camera-systems` | disciplines | gameplay-programmer, technical-artist |

@@ -30,7 +30,7 @@ Platform scaling is configured with device profiles: Epic recommends a project `
 
 ## When not to use
 
-Packaging mechanics and cook logs (`ue-packaging`, `ue-build-package`); XR headsets (`ue-xr-openxr`); store submission (`wf-steam-publish`, `release-checklist`).
+Packaging mechanics and cook logs (`ue-build-package`); XR headsets (`ue-xr-openxr`); store submission (`wf-steam-publish`, `release-checklist`).
 
 ## Workflow
 
@@ -70,7 +70,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 
 ## Related skills
 
-- `ue-packaging`
+- `ue-build-package`
 - `ue-build-package`
 - `ue-xr-openxr`
 - `perf-profile`
@@ -83,7 +83,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when a target platform, device tier or SDK setup is added or changed. Do NOT use it for: Packaging mechanics and cook logs (`ue-packaging`, `ue-build-package`); XR headsets (`ue-xr-openxr`); store submission (`wf-steam-publish`, ...
+You MUST use this skill when a target platform, device tier or SDK setup is added or changed. Do NOT use it for: Packaging mechanics and cook logs (`ue-build-package`); XR headsets (`ue-xr-openxr`); store submission (`wf-steam-publish`, `release-checklist`).
 
 ### 2. Mandatory steps (in order)
 
@@ -109,7 +109,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: packaged builds launched on each tier with frame-time and memory captures, and the reviewed DefaultDeviceProfiles.ini diff.
+- Required evidence: packaged builds launched on each tier with `stat unit` and memory captures, and the reviewed DefaultDeviceProfiles.ini diff.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

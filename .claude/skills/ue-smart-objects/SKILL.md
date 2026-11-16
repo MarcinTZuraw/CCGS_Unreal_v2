@@ -32,7 +32,7 @@ The Overview page names the claim step `ClaimSmartObject`; the installed headers
 
 ## When not to use
 
-Player-only interaction prompts (`ue-cpp-gameplay`); Behavior Tree or State Tree logic itself (`npc-ai-engineer`, `ue-cpp-state-trees`); Mass crowd AI (`ue-mass-ai`).
+Player-only interaction prompts (`ue5-cpp-programmer`); Behavior Tree or State Tree logic itself (`npc-ai-engineer`, `ue-cpp-state-trees`); Mass crowd AI (`ue-mass-ai`).
 
 ## Workflow
 
@@ -83,7 +83,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when AI agents or players find, claim and use level objects through Smart Objects. Do NOT use it for: Player-only interaction prompts (`ue-cpp-gameplay`); Behavior Tree or State Tree logic itself (`npc-ai-engineer`, `ue-cpp-state-trees`); Mass crowd ...
+You MUST use this skill when AI agents or players find, claim and use level objects through Smart Objects. Do NOT use it for: Player-only interaction prompts (`ue5-cpp-programmer`); Behavior Tree or State Tree logic itself (`npc-ai-engineer`, `ue-cpp-state-trees`); Mass ...
 
 ### 2. Mandatory steps (in order)
 
@@ -110,7 +110,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: a PIE contention test log (more agents than slots) showing every claim released, plus the .uproject plugin diff.
+- Required evidence: a PIE contention log (more agents than slots) showing every claim released and the `.uproject` plugin diff.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

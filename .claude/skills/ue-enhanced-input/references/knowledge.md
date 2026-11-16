@@ -30,7 +30,7 @@ are deprecated.
 - Building a key-rebinding menu with Enhanced Input User Settings.
 
 **When *not* to use:** engine-neutral input architecture, buffering and rebinding policy →
-`input-systems`. The Pawn or Character class and module setup → `ue-cpp-gameplay`.
+`input-systems`. The Pawn or Character class and module setup → `ue5-cpp-programmer`.
 Coyote time and jump buffering → `platformer`.
 
 ## Workflow
@@ -101,7 +101,7 @@ EnhancedInputAction IA_Move (Triggered) -> Action Value X/Y -> Add Movement Inpu
 
 Say which of these you ran.
 
-1. **Compile** the module (`Build.bat`/`Build.sh` as in `ue-cpp-gameplay`) and fix errors;
+1. **Compile** the module (`Build.bat`/`Build.sh` as in `ue5-cpp-programmer`) and fix errors;
    a missing `EnhancedInput` dependency shows up here as unresolved symbols.
 2. **Validate assets:** `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended`.
 3. **Regression test (optional but cheap once written):** a functional test in a test map can
@@ -145,14 +145,14 @@ Say which of these you ran.
 ## Related skills
 
 - `input-systems`: engine-neutral input design and rebinding policy.
-- `ue-cpp-gameplay`: the Character, PlayerController and module setup.
-- `game-ui-ux` with `ue-blueprints`: menus that use these actions.
+- `ue5-cpp-programmer`: the Character, PlayerController and module setup.
+- `game-ui-ux` with `ue5-blueprint-specialist`: menus that use these actions.
 
 ## Version notes
 
 Last verified: 2026-11-11.
 
-- Current release: UE 5.8 (5.8.4 hotfix, October 2026); UE 5.9 is in Preview.
+- Current release: UE 5.8 (5.8.4 hotfix, October 2026); UE 5.9 is in Preview (NOT available on 5.7.4 or 5.8.4 - do not use 5.9 features on the pinned engines).
 - 5.8: Common UI and Enhanced Input are unified (no duplicate input data assets) with a new
   Input Debugger; the Combo trigger is deprecated; boolean actions on touch keys now follow the
   pressed state; triggers and modifiers keep their state when mappings are rebuilt.

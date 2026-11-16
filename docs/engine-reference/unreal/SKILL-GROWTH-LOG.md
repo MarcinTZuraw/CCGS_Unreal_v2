@@ -51,3 +51,21 @@ Linked instead of a new skill (existing skill already owns the topic):
 - MetaSound graph authoring -> `ue-metasounds`.
 
 Checked and left out: `r.Shadow.CSMShadowDepthReuse*` (on the 5.8 Directional Lights page, not in the Renderer source of either pin; recorded as a prohibition in `ue-sky-weather-performance`). Stars, moon disc and seasons have no native engine feature; the skills mark them as project-authored.
+
+## 2026-11-16 - review fixes (merge of duplicates)
+
+| | Count |
+|---|---|
+| Skills before | 218 (109 slash commands + 109 knowledge) |
+| Skills after | 213 (109 slash commands + 104 knowledge) |
+| Added | 0 |
+| Merged into another skill (folder removed, old name kept as alias) | 5 |
+
+Merged (old name -> skill that holds it now; catalog `aliases`, SKILL.md frontmatter `aliases`, `python tools/skill_index.py <old-name> --canonical`):
+- `ue-niagara-vfx` -> `ue-niagara` (budget audit section; `ue-niagara` is now the `/ue-niagara` slash command, so the slash count stays 109).
+- `ue-packaging` -> `ue-build-package` (`references/packaging-guide.md`).
+- `ue-cook-iteration` -> `ue-build-package` (`references/cook-iteration-zen.md`).
+- `ue-blueprints` -> `ue5-blueprint-specialist` (`references/blueprints-guide.md`, `references/communication.md`).
+- `ue-cpp-gameplay` -> `ue5-cpp-programmer` (`references/cpp-gameplay-guide.md`, `references/components-and-gc.md`).
+
+The `ue5-*` packages stay the entry point because `tools/test_agent_skills.py` and the seven-package spec require them; their references carry the Apache-2.0 notice of the merged text.

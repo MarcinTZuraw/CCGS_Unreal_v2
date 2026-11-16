@@ -200,7 +200,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the gate report with each required artifact, check result and the gate_precheck output.
+- Required evidence: the `python tools/gate_precheck.py phase <phase>` output with every required artifact and its result.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

@@ -37,4 +37,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-gas-setup`, `/ue-enhanced-input`, `/ue-physics-chaos`, `/peer-review`, `/gap-fill`, `/team-status`, `/disc-camera-systems`, `/disc-game-feel`, `/disc-input-systems`, `/disc-physics-tuning`, `/disc-save-systems`, `/genre-fps-shooter`, `/genre-platformer`, `/ue-blueprints`, `/ue-cpp-gameplay`, `/wf-prototype-fast`, `/ue5-cpp-programmer`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-cpp-conventions`, `/ue-bp-cpp-boundary`, `/ue-gas-setup`, `/ue-enhanced-input`, `/ue-physics-chaos`, `/peer-review`, `/gap-fill`, `/team-status`, `/disc-camera-systems`, `/disc-game-feel`, `/disc-input-systems`, `/disc-physics-tuning`, `/disc-save-systems`, `/genre-fps-shooter`, `/genre-platformer`, `/ue5-blueprint-specialist`, `/ue5-cpp-programmer`, `/wf-prototype-fast`, `/ue5-cpp-programmer`

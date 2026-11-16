@@ -30,7 +30,7 @@ Epic documents three string classes with different jobs. `FName` is a case-insen
 
 ## When not to use
 
-Logging format and categories (`ue-logging-and-assertions`); localization pipeline and gather (`localize`); UPROPERTY reflection of containers (`ue-cpp-gameplay`).
+Logging format and categories (`ue-logging-and-assertions`); localization pipeline and gather (`localize`); UPROPERTY reflection of containers (`ue5-cpp-programmer`).
 
 ## Workflow
 
@@ -78,7 +78,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 
 ## Related skills
 
-- `ue-cpp-gameplay`
+- `ue5-cpp-programmer`
 - `ue-logging-and-assertions`
 - `localize`
 
@@ -116,7 +116,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: a passing automation or unit test for the container code and a review grep for FText/FString misuse.
+- Required evidence: `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTests <Project>.Core;Quit" -unattended -ReportExportPath=<dir>` with the report showing those tests passed and a review grep (`rg "FString\(" Source/`) showing no FText round-trips.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

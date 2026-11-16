@@ -1750,7 +1750,7 @@ Unreal procedure skills of the v2 line. Details: `.claude/docs/skills-reference.
 | `/ue-insights-profile` | Profile an Unreal build with stat commands and Unreal Insights traces | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-mass-ai` | Choose and set up Unreal game AI technology | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-metasounds` | MetaSounds and Unreal audio integration | Any (UE 5.7.4 / 5.8.4) |
-| `/ue-niagara-vfx` | Niagara VFX integration and budget audit | Any (UE 5.7.4 / 5.8.4) |
+| `/ue-niagara` | Niagara VFX integration and budget audit | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-physics-chaos` | Chaos physics and collision workflow | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-plugin-dev` | Create and maintain Unreal plugins and modules | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-replication-audit` | Audit Unreal multiplayer code | Any (UE 5.7.4 / 5.8.4) |

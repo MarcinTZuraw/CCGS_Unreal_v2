@@ -112,7 +112,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: Material Editor statistics at maximum layer count and slope/height test screenshots on the active pin.
+- Required evidence: Material Editor Stats panel numbers at maximum layer count, a `stat gpu` capture on the landscape, and slope/height screenshots on the active pin.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

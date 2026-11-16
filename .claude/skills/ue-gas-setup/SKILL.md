@@ -12,6 +12,13 @@ model: sonnet
 
 **Responsible agents:** `ue-gas-specialist`, `gameplay-programmer`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Epic page "Gameplay Ability System" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.7)). `GameplayAbilities` plugin present, off by default (not Beta/Experimental). 10 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+| UE 5.8.4 | Epic page "Gameplay Ability System" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.8)). `GameplayAbilities` present, off by default; `FActiveGameplayEffectHandle(int32)` is deprecated on 5.8 (see body). 10 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+
 ## Before you start (all UE skills)
 
 1. Read `docs/engine-reference/unreal/VERSION.md` (pinned engine version) and, if present, the matching file under
@@ -87,7 +94,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: compiled GAS code, ability assets and a networked ability test.
+- Required evidence: the UBT log of `Build.bat <Target> Win64 Development -Project=<Project>.uproject` ending with exit code 0 and `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTests <Project>.GAS;Quit" -unattended -ReportExportPath=<dir>` with the report showing those tests passed for ability activation and attribute changes, plus `showdebug abilitysystem` in PIE.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
@@ -101,17 +108,19 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Epic page "Gameplay Ability System" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.7)). `GameplayAbilities` plugin present, off by default (not Beta/Experimental). 10 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
+| 5.8.4 | Epic page "Gameplay Ability System" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.8)). `GameplayAbilities` present, off by default; `FActiveGameplayEffectHandle(int32)` is deprecated on 5.8 (see body). 10 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-gas-setup` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.8.4: `GameplayAbilities` present, off by default; `FActiveGameplayEffectHandle(int32)` is deprecated on 5.8 (see body).
+- 5.7.4: no 5.7.4-only pitfall was found in the pin check; anything described only for 5.8 is NOT available on 5.7.4.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.8
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `docs/engine-reference/unreal/plugins/gameplay-ability-system.md`
 - Repository: `tools/team.py`

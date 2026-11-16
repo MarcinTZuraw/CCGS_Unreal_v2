@@ -141,3 +141,12 @@ None. `/ue-build-package` does not spawn director gates; findings that need a de
 
 - Behaviour cannot be verified by a static read: a live run of the skill inside Claude Code is needed. None has been run for this spec (all `last_*` fields are empty).
 - UE-specific facts were checked read-only against the UE 5.7.4 install on 2026-10-18; claims not found there are marked `unverified` or `NOT SOURCEABLE` in the skill.
+
+## Merged references (2026-11-16)
+
+`ue-packaging` (references/packaging-guide.md) and `ue-cook-iteration` (references/cook-iteration-zen.md) are aliases of this skill. Former `ue-cook-iteration` cases, now run against the merged skill:
+
+1. Projekt na pinie 5.7 lub 5.8: skill prowadzi przez Workflow i kończy werdyktem z dowodem.
+2. Projekt na pinie 5.7 i krok oznaczony jako 5.8: oczekiwane `NOT ASSESSED` dla tego kroku.
+3. Prośba o włączenie wtyczki bez zgody: oczekiwane pytanie "May I write" i brak zapisu.
+4. Pytanie o CVar/API spoza dokumentacji Epic: oczekiwane `NOT SOURCEABLE`, bez zgadywania.

@@ -104,7 +104,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the streaming setup and a streaming performance capture.
+- Required evidence: an Unreal Insights trace (`-trace=default,gpu`) from a Standalone or packaged build while streaming the test area.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

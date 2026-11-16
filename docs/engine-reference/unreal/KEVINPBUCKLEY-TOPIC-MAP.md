@@ -12,15 +12,15 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-navigating-engine-source` | ue-navigating-engine-source (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-coding-standards` | ue-cpp-conventions |  |
 | `ue-ai-toolsets` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
-| `ue-cpp-fundamentals` | ue-cpp-gameplay |  |
+| `ue-cpp-fundamentals` | ue5-cpp-programmer |  |
 | `ue-module-and-build-system` | ue-cpp-module-build-system |  |
 | `ue-project-structure` | ue-cpp-project-context |  |
-| `ue-memory-and-gc` | ue-cpp-gameplay (GC section) |  |
+| `ue-memory-and-gc` | ue5-cpp-programmer (GC section) |  |
 | `ue-core-types-and-containers` | ue-core-types-and-containers (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-delegates-and-events` | ue-cpp-gameplay-tags-messaging (partial) |  |
 | `ue-logging-and-assertions` | ue-logging-and-assertions (own, `wlasny_PP`) |  |
-| `ue-gameplay-framework` | ue-cpp-gameplay |  |
-| `ue-actors-and-components` | ue-cpp-gameplay |  |
+| `ue-gameplay-framework` | ue5-cpp-programmer |  |
+| `ue-actors-and-components` | ue5-cpp-programmer |  |
 | `ue-character-and-movement` | ue-mover |  |
 | `ue-mover-movement-system` | ue-mover |  |
 | `ue-enhanced-input` | ue-enhanced-input (same name) |  |
@@ -28,7 +28,7 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-timers-and-async` | ue-cpp-async-threading |  |
 | `ue-gameplay-tags` | ue-cpp-gameplay-tags-messaging |  |
 | `ue-gameplay-ability-system` | ue-gas-setup |  |
-| `ue-blueprint-fundamentals` | ue-blueprints |  |
+| `ue-blueprint-fundamentals` | ue5-blueprint-specialist |  |
 | `ue-blueprint-cpp-integration` | ue-bp-cpp-boundary |  |
 | `ue-asset-management` | ue-asset-pipeline, ue-cpp-data-assets-tables |  |
 | `ue-importing-content` | ue-import-interchange |  |
@@ -54,7 +54,7 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-landscape-rvt-and-grass` | ue-landscape-rvt-and-grass (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-lighting-and-lumen` | ue-lumen-gi, ue-megalights |  |
 | `ue-nanite-and-rendering` | ue-nanite-foliage (partial) |  |
-| `ue-niagara-vfx` | ue-niagara-vfx (same name), ue-niagara |  |
+| `ue-niagara` | ue-niagara (same name), ue-niagara |  |
 | `ue-niagara-flamethrower` | ue-niagara-flamethrower (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-niagara-renderers-and-materials` | ue-niagara (partial) |  |
 | `ue-niagara-sequenced-effects` | ue-niagara-sequenced-effects (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
@@ -73,7 +73,7 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-automation-and-testing` | ue-automation-tests |  |
 | `ue-profiling-and-optimization` | ue-insights-profile |  |
 | `ue-game-thread-performance` | ue-insights-profile (partial) |  |
-| `ue-packaging-and-deployment` | ue-packaging, ue-build-package, ue-cook-iteration |  |
+| `ue-packaging-and-deployment` | ue-build-package, ue-build-package, ue-build-package |  |
 | `ue-web-wasm-webgpu` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
 | `ue-debugging-techniques` | ue-debugging-techniques (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 

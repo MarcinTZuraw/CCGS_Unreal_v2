@@ -320,7 +320,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: a review report with file:line findings, severity, and the build or test command output the verdict relies on.
+- Required evidence: a review report with file:line findings, severity and the build or test command output (exit code) the verdict relies on.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

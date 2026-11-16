@@ -135,7 +135,6 @@
         "ue-cpp-conventions",
         "ue-automation-tests",
         "ue-bp-cpp-boundary",
-        "ue-cpp-gameplay",
         "ue5-cpp-programmer"
       ],
       "discipline": "cpp"
@@ -278,7 +277,6 @@
         "ue-build-package",
         "ue-source-control",
         "team-status",
-        "ue-packaging",
         "wf-itch-publish",
         "wf-steam-publish"
       ]
@@ -445,10 +443,9 @@
         "disc-save-systems",
         "genre-fps-shooter",
         "genre-platformer",
-        "ue-blueprints",
-        "ue-cpp-gameplay",
-        "wf-prototype-fast",
-        "ue5-cpp-programmer"
+        "ue5-blueprint-specialist",
+        "ue5-cpp-programmer",
+        "wf-prototype-fast"
       ],
       "discipline": "cpp"
     },
@@ -618,7 +615,7 @@
         "day-end",
         "handoff",
         "lock-status",
-        "ue-niagara-vfx",
+        "ue-niagara",
         "ue-asset-pipeline",
         "toolchain-check",
         "peer-review",
@@ -627,7 +624,6 @@
         "disc-camera-systems",
         "disc-create-game-assets",
         "disc-shader-programming",
-        "ue-niagara",
         "blender-city-builder",
         "world-optimization"
       ],
@@ -795,7 +791,6 @@
         "peer-review",
         "gap-fill",
         "team-status",
-        "ue-packaging",
         "wf-steam-publish"
       ],
       "tools": [
@@ -988,9 +983,8 @@
         "gap-fill",
         "team-status",
         "disc-performance-optimization",
-        "ue-cpp-gameplay",
-        "ue-packaging",
-        "ue5-cpp-programmer"
+        "ue5-cpp-programmer",
+        "ue-build-package"
       ],
       "engine": "unreal",
       "discipline": "cpp"
@@ -1045,9 +1039,8 @@
         "peer-review",
         "gap-fill",
         "team-status",
-        "ue-blueprints",
-        "ue-enhanced-input",
-        "ue5-blueprint-specialist"
+        "ue5-blueprint-specialist",
+        "ue-enhanced-input"
       ],
       "engine": "unreal"
     },

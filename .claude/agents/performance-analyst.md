@@ -154,9 +154,11 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
 
+**Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
+
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
 **Owner of:** `disc-performance-optimization`, `perf-profile`, `ue-insights-profile`, `ue-sky-weather-performance`
 
-**Also uses:** `soak-test`, `team-polish`, `ue-audio-insights`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-cpp-async-threading`, `ue-debugging-techniques`, `ue-fast-geometry-streaming`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-runtime`, `ue-nanite-foliage`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-niagara-vfx`, `ue-platform-targets`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`, `ue-xr-openxr`
+**Also uses:** `soak-test`, `team-polish`, `ue-audio-insights`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-cpp-async-threading`, `ue-debugging-techniques`, `ue-fast-geometry-streaming`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-runtime`, `ue-nanite-foliage`, `ue-niagara`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-platform-targets`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`, `ue-xr-openxr`
 <!-- skill-routing:end -->

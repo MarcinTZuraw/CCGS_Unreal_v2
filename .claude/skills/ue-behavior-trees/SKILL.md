@@ -21,6 +21,13 @@ Author NPC decision-making in UE5: a Behavior Tree reads a Blackboard, decorator
 branches, services keep keys fresh, EQS picks locations or targets, and an AIController runs
 it all. StateTree is the alternative for mode-based AI. Targets **UE 5.8**.
 
+## Availability per engine pin
+
+| Pin | Status |
+|---|---|
+| UE 5.7.4 | Epic page "Behavior Trees" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.7)). `StateTree` / `GameplayStateTree` plugins present, off by default. 30 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); not found there: `AEnemyAIController`, `EQS_NextPatrolPoint`, `FBTWaitRandomMemory`, `UBTTask_ClearTarget`, `UBTTask_WaitRandom` (example/project names or absent on this pin) - never use them as engine API here. |
+| UE 5.8.4 | Epic page "Behavior Trees" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8)). Same plugin defaults; 5.8 StateTree additions per the 5.8 release notes (see Version notes). 30 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); not found there: `AEnemyAIController`, `EQS_NextPatrolPoint`, `FBTWaitRandomMemory`, `UBTTask_ClearTarget`, `UBTTask_WaitRandom` (example/project names or absent on this pin) - never use them as engine API here. |
+
 ## When to use
 
 - Creating or fixing `BT_`/`BB_` assets, decorators, services, custom `BTTask`/`BTService`/
@@ -31,7 +38,7 @@ it all. StateTree is the alternative for mode-based AI. Targets **UE 5.8**.
 **When *not* to use:** writing your own behavior-tree or utility-AI runtime, outside Unreal's
 assets → `ai-behavior-trees-utility-ai`. Choosing an AI architecture or engine-neutral
 steering and pathfinding → `game-ai`. The pawn and controller classes themselves →
-`ue-cpp-gameplay`.
+`ue5-cpp-programmer`.
 
 ## Behavior Tree or StateTree?
 
@@ -175,18 +182,18 @@ Say which of these you actually ran; reading the assets is not a test.
 
 - `ai-behavior-trees-utility-ai`: hand-written BT and utility AI runtimes, any engine.
 - `game-ai`: choosing FSM, BT, steering or pathfinding.
-- `ue-cpp-gameplay`: the AIController and pawn classes, module setup.
+- `ue5-cpp-programmer`: the AIController and pawn classes, module setup.
 - `fps-shooter`, `tower-defense`: genres that compose enemy AI.
 
 ## Version notes
 
 Last verified: 2026-11-11.
 
-- Current release: UE 5.8 (5.8.4 hotfix, October 2026). UE 5.9 is in Preview (the MegaJam
+- Current release: UE 5.8 (5.8.4 hotfix, October 2026). UE 5.9 is in Preview (NOT available on 5.7.4 or 5.8.4 - do not use; the MegaJam
   Preview, November 2026); do not move a project to it without a copy.
 - 5.8: StateTree gained starting states, a compiler manager with queued compilation, and
   out-of-date tracking; `UEnvQuery` gained `bStripFromClientBuilds`.
-- 5.9 Preview: StateTrees can be edited from Blueprint or Python scripts; the navmesh can build
+- 5.9 Preview only (NOT available on 5.7.4 or 5.8.4 - do not use on the pinned engines): StateTrees can be edited from Blueprint or Python scripts; the navmesh can build
   progressively.
 - Sources: [UE 5.8 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes),
   [UE 5.9 Preview release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes),
@@ -227,7 +234,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the BT/StateTree assets, the AI Debugger capture and scenario test results.
+- Required evidence: `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTests <Project>.AI;Quit" -unattended -ReportExportPath=<dir>` with the report showing those tests passed for the AI scenarios plus a Gameplay Debugger (`EnableGDT`) capture of the running tree.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 
@@ -244,23 +251,23 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 | Pin | Status for this skill |
 |---|---|
-| 5.7.4 | No per-pin difference is recorded in this skill: NOT ASSESSED until checked. |
-| 5.8.4 | Same: check before use. |
+| 5.7.4 | Epic page "Behavior Trees" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.7)). `StateTree` / `GameplayStateTree` plugins present, off by default. 30 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); not found there: `AEnemyAIController`, `EQS_NextPatrolPoint`, `FBTWaitRandomMemory`, `UBTTask_ClearTarget`, `UBTTask_WaitRandom` (example/project names or absent on this pin) - never use them as engine API here. |
+| 5.8.4 | Epic page "Behavior Trees" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8)). Same plugin defaults; 5.8 StateTree additions per the 5.8 release notes (see Version notes). 30 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); not found there: `AEnemyAIController`, `EQS_NextPatrolPoint`, `FBTWaitRandomMemory`, `UBTTask_ClearTarget`, `UBTTask_WaitRandom` (example/project names or absent on this pin) - never use them as engine API here. |
 
 ### 7. Common mistakes / API pitfalls per pin
 
-- 5.7.4 and 5.8.4: before using any engine identifier from this skill, run `python tools/ue_api_anchor_check.py --skill ue-behavior-trees` against the active pin; a missing identifier MUST NOT be used.
-- Docs for one pin do not prove the other: open the Epic page with `?application_version=` set to the active pin.
+- 5.7.4: NEVER call `AEnemyAIController`, `EQS_NextPatrolPoint`, `FBTWaitRandomMemory`, `UBTTask_ClearTarget`, `UBTTask_WaitRandom` as engine API on this pin (not in the 5.7.4 tree; example or project names, or missing).
+- 5.8.4: NEVER call `AEnemyAIController`, `EQS_NextPatrolPoint`, `FBTWaitRandomMemory`, `UBTTask_ClearTarget`, `UBTTask_WaitRandom` as engine API on this pin (not in the 5.8.4 tree; example or project names, or missing).
 
 ### 8. Sources
 
 - gamedev-skills/awesome-gamedev-agent-skills `unreal-behavior-trees` (Apache-2.0, Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors), https://github.com/gamedev-skills/awesome-gamedev-agent-skills - licence and NOTICE: `docs/third-party-licenses/LICENSE-awesome-gamedev-agent-skills-Apache-2.0.txt`, `docs/third-party-licenses/NOTICE-awesome-gamedev-agent-skills.txt`.
 - https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.7
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8
 - https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine
 - https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-user-guide-in-unreal-engine
 - https://dev.epicgames.com/documentation/unreal-engine/state-tree-in-unreal-engine
 - https://dev.epicgames.com/documentation/unreal-engine/functional-testing-in-unreal-engine
 - https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes
-- https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes
-- https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/GameplayStateTreeModule
 <!-- skill-contract:end -->

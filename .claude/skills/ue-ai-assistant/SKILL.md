@@ -99,7 +99,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 4. Definition of Done (evidence required)
 
-- Required evidence: the plugin state per pin and the verified answers with sources.
+- Required evidence: the logged assistant prompts and answers saved under production/ plus `python tools/ue_api_anchor_check.py --skill ue-ai-assistant` exit 0 with no missing identifiers on the active pin for every identifier it suggested.
 - Each evidence item MUST be a file path, command with exit code, log excerpt or capture; state the pin it was produced on.
 - "Done", "works" or "should work" without that evidence is FAIL. Anything not run is NOT ASSESSED, never PASS.
 

@@ -10,7 +10,7 @@ import argparse, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = os.path.join(ROOT, "CCGS Skill Testing Framework", "catalog.yaml")
-FIELDS = ("plugin", "role", "engine", "content_kind", "keywords")
+FIELDS = ("plugin", "role", "engine", "content_kind", "keywords", "aliases")
 
 
 def _list(v):
@@ -60,6 +60,17 @@ def score(task, entry, df=None, n=1):
     return s
 
 
+def canonical(name, index=None):
+    """Old skill name (merged into another skill) -> the skill that now holds it; unknown names come back unchanged."""
+    idx = index or load()
+    if name in idx:
+        return name
+    for n, e in idx.items():
+        if name in (e.get("aliases") or []):
+            return n
+    return name
+
+
 def resolve(task, pin=None, role=None, top=5, index=None):
     idx = index or load()
     df, n = _df(idx), len(idx)
@@ -82,7 +93,11 @@ def main(argv=None):
     ap.add_argument("--pin", choices=["5.7", "5.8"])
     ap.add_argument("--role")
     ap.add_argument("--top", type=int, default=5)
+    ap.add_argument("--canonical", action="store_true", help="treat TASK as a skill name and print the skill that holds it now (merged names)")
     a = ap.parse_args(argv)
+    if a.canonical:
+        print(".claude/skills/%s/SKILL.md" % canonical(a.task))
+        return 0
     hits = resolve(a.task, a.pin, a.role, a.top)
     for h in hits:
         print(".claude/skills/%s/SKILL.md" % h)
