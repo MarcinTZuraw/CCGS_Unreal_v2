@@ -230,5 +230,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `day-one-patch`, `hotfix`, `launch-checklist`, `team-release`, `wf-itch-publish`, `wf-steam-publish`
 
-**Also uses:** `ue-build-package`, `ue-cine-mrq-mrg`, `ue-designops-crisis-comms`, `ue-metahuman-export-packaging`, `ue-movie-render-graph`, `ue-platform-targets`, `ue-sky-weather-performance`, `vsc-git-ccgs`
+**Also uses:** `ue-build-package`, `ue-cine-mrq-mrg`, `ue-designops-crisis-comms`, `ue-metahuman-export-packaging`, `ue-movie-render-graph`, `ue-platform-targets`, `ue-sec-pak-signing-encryption`, `ue-sky-weather-performance`, `vsc-git-ccgs`
 <!-- skill-routing:end -->

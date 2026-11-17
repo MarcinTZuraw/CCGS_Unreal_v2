@@ -210,7 +210,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `ue-abp-species-presets`, `ue-bp-cpp-boundary`, `ue-onlgeo-dynamic-mesh-bp-python`
+**Owner of:** `ue-abp-species-presets`, `ue-bp-communication-patterns`, `ue-bp-cpp-boundary`, `ue-bp-debugging-workflow`, `ue-bp-function-libraries`, `ue-onlgeo-dynamic-mesh-bp-python`
 
 
 **Also uses:** `ue-onlgeo-mesh-boolean-remesh`, `ue-onlgeo-procedural-props`<!-- skill-routing:end -->

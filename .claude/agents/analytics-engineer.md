@@ -128,4 +128,6 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 
 **Also uses:** `playtest-report`, `team-live-ops`, `ue-designops-retention-kpis`
-<!-- skill-routing:end -->
+
+
+**Owner of:** `ue-analytics-event-schema`, `ue-analytics-privacy-consent`, `ue-analytics-provider-setup`, `ue-analytics-test-validation`<!-- skill-routing:end -->

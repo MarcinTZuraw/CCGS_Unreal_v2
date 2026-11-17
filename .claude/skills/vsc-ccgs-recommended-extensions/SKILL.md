@@ -6,7 +6,7 @@ allowed-tools: Read, Glob, Grep
 model: inherit
 owners: [tools-programmer, devops-engineer, technical-director]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
-source: "analysis of plugin  (nie_dotyczy) installed for UE 5.7; text written from scratch"
+source: "own CCGS tool skill for VS Code with UE 5.7.4 and 5.8.4; written from scratch, extension IDs only"
 license: "wlasny_PP"
 metadata:
   source_plugins: []

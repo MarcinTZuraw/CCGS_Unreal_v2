@@ -211,4 +211,4 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 **Owner of:** `team-live-ops`, `ue-designops-battle-pass`, `ue-designops-live-event-gdd`, `ue-designops-retention-kpis`, `ue-designops-season-cadence`
 
 
-**Also uses:** `ue-designops-currency`, `ue-designops-social-calendar`, `ue-designops-source-sink`<!-- skill-routing:end -->
+**Also uses:** `ue-analytics-event-schema`, `ue-analytics-provider-setup`, `ue-designops-currency`, `ue-designops-social-calendar`, `ue-designops-source-sink`<!-- skill-routing:end -->

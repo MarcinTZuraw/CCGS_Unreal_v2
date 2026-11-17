@@ -198,7 +198,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
-**Owner of:** `ue-nianet-push-model`, `ue-nianet-repgraph-vs-iris`, `ue-replication-audit`
+**Owner of:** `ue-nianet-push-model`, `ue-nianet-repgraph-vs-iris`, `ue-rep-network-emulation-tests`, `ue-rep-replays`, `ue-rep-seamless-travel`, `ue-replication-audit`
 
-**Also uses:** `plugin-buffsystem-component-integration`, `plugin-objectreplication-uobject-net`, `ue-cpp-networking-replication`, `ue-iris-replication`
+**Also uses:** `plugin-buffsystem-component-integration`, `plugin-objectreplication-uobject-net`, `ue-cpp-networking-replication`, `ue-iris-replication`, `ue-sec-server-rpc-validation`
 <!-- skill-routing:end -->

@@ -7770,6 +7770,312 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-sec-server-rpc-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: security-engineer
+    consumers: [ue-replication-specialist, network-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["sec", "server", "rpc", "validation", "added", "reviewed", "side", "checks", "client", "argument", "range", "ownership", "cooldown", "rate"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-sec-pak-signing-encryption
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: security-engineer
+    consumers: [devops-engineer, release-manager]
+    plugin: "none"
+    role: ["programming", "build/devops", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["sec", "pak", "signing", "encryption", "shipping", "builds", "need", "iostore", "ucryptokeyssettings", "benablepaksigning", "bencryptpakindex", "bencryptuassetfiles", "bencryptallassetfiles", "storage"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-sec-secrets-config-hygiene
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: security-engineer
+    consumers: [devops-engineer, tools-programmer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["sec", "secrets", "config", "hygiene", "service", "credential", "online", "backend", "analytics", "http", "token", "plugin", "needed", "game"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-sec-save-integrity
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: security-engineer
+    consumers: [gameplay-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["sec", "save", "integrity", "files", "resist", "editing", "corruption", "usavegame", "savegametomemory", "checksum", "keyed", "hash", "fsha1", "fsha256signature"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-analytics-provider-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: analytics-engineer
+    consumers: [engine-programmer, live-ops-designer]
+    plugin: "none"
+    role: ["production", "programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, config]
+    keywords: ["analytics", "provider", "setup", "game", "telemetry", "wired", "fanalytics", "getdefaultconfiguredprovider", "providermodulename", "config", "analyticsmulticast", "filelogging", "local", "tests"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-analytics-event-schema
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: analytics-engineer
+    consumers: [live-ops-designer, game-designer]
+    plugin: "none"
+    role: ["production", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["analytics", "event", "schema", "telemetry", "events", "defined", "changed", "written", "name", "trigger", "attributes", "types", "units", "version"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-analytics-privacy-consent
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: analytics-engineer
+    consumers: [security-engineer, producer]
+    plugin: "none"
+    role: ["production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["analytics", "privacy", "consent", "telemetry", "collects", "player", "data", "gate", "startsession", "path", "minimisation", "pseudonymous", "retention", "period"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-analytics-test-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: analytics-engineer
+    consumers: [qa-lead, qa-tester]
+    plugin: "none"
+    role: ["production", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["analytics", "test", "validation", "telemetry", "proven", "tests", "filelogging", "provider", "builds", "automation", "gauntlet", "triggers", "known", "events"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-gas-attribute-sets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-gas-specialist
+    consumers: [gameplay-programmer, systems-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["gas", "attribute", "sets", "attributes", "defined", "changed", "uattributeset", "fgameplayattributedata", "accessor", "macros", "clamping", "preattributechange", "preattributebasechange", "meta"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-gas-effect-calculations
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-gas-specialist
+    consumers: [gameplay-programmer, systems-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["gas", "effect", "calculations", "gameplayeffect", "numbers", "designed", "coded", "plain", "modifiers", "ugameplaymodmagnitudecalculation", "ugameplayeffectexecutioncalculation", "attribute", "capture", "definitions"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-gas-gameplay-cues
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-gas-specialist
+    consumers: [gameplay-programmer, sound-designer]
+    plugin: "none"
+    role: ["programming", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["gas", "gameplay", "cues", "driven", "feedback", "built", "gameplaycue", "tags", "ugameplaycuenotify", "static", "burst", "agameplaycuenotify", "actor", "looping"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-bp-communication-patterns
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-blueprint-specialist
+    consumers: [gameplay-programmer, game-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint]
+    keywords: ["bp", "communication", "patterns", "blueprints", "talk", "direct", "references", "blueprint", "interfaces", "event", "dispatchers", "blueprintassignable", "subsystems", "avoiding"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-bp-function-libraries
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-blueprint-specialist
+    consumers: [gameplay-programmer, tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint]
+    keywords: ["bp", "function", "libraries", "reusable", "blueprint", "helpers", "created", "ublueprintfunctionlibrary", "macro", "blueprintpure", "cost", "evaluated", "world", "context"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-bp-debugging-workflow
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-blueprint-specialist
+    consumers: [qa-lead, gameplay-programmer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint]
+    keywords: ["bp", "debugging", "workflow", "blueprint", "investigated", "breakpoints", "stepping", "watch", "values", "debug", "object", "selection", "call", "stack"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-rep-network-emulation-tests
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-replication-specialist
+    consumers: [qa-lead, network-programmer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["rep", "network", "emulation", "tests", "multiplayer", "features", "tested", "latency", "loss", "profiles", "fpacketsimulationsettings", "pktlag", "pktloss", "pktdup"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-rep-seamless-travel
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-replication-specialist
+    consumers: [network-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["rep", "seamless", "travel", "multiplayer", "game", "changes", "maps", "without", "dropping", "players", "servertravel", "buseseamlesstravel", "transition", "aplayerstate"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-rep-replays
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-replication-specialist
+    consumers: [gameplay-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["rep", "replays", "match", "killcams", "repro", "recordings", "built", "ureplaysubsystem", "ugameinstance", "startrecordingreplay", "playreplay", "demorec", "demoplay", "demostop"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
