@@ -5790,6 +5790,168 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-cine-sequencer-authoring
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [narrative-director, qa-lead]
+    plugin: "LevelSequence"
+    role: ["programming", "narrative", "QA", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, animation, level]
+    keywords: ["cine", "sequencer", "authoring", "level", "sequence", "authored", "shot", "tracks", "subsequences", "take", "proven", "line", "animation", "tools"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-sequencer-python
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [unreal-specialist, qa-lead]
+    plugin: "SequencerScripting"
+    role: ["programming", "QA", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, animation, python]
+    keywords: ["cine", "sequencer", "python", "scripted", "sequencerscripting", "umoviescenesequenceextensions", "ulevelsequenceeditorblueprintlibrary", "pyseq", "line", "plugin", "beta", "default", "needs", "pythonscriptplugin"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-mrq-mrg
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-lead, release-manager]
+    plugin: "MovieRenderPipeline"
+    role: ["programming", "QA", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["cine", "mrq", "mrg", "batch", "cinematic", "render", "chooses", "movie", "queue", "graph", "emits", "line", "needs", "real"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-camera-rigs
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [unreal-specialist, gameplay-programmer]
+    plugin: "CineCameraRigs"
+    role: ["env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, animation]
+    keywords: ["cine", "camera", "rigs", "ucinecameracomponent", "acinecameraactor", "acamerarig", "rail", "crane", "placed", "proven", "line", "gameplay", "cameras", "stay"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-take-recorder
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [tools-programmer, producer]
+    plugin: "Takes"
+    role: ["programming", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["cine", "take", "recorder", "recorded", "utakerecorder", "utakerecordersources", "utakemetadata", "utakepreset", "proven", "line", "live", "link", "sources"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-gameplay-cutscenes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [unreal-specialist, qa-lead]
+    plugin: "LevelSequence"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, animation]
+    keywords: ["cine", "gameplay", "cutscenes", "game", "cutscene", "plays", "alevelsequenceactor", "ulevelsequenceplayer", "bindings", "event", "tracks", "proven", "line", "cookbook"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-dialogue-subtitles
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: narrative-director
+    consumers: [localization-lead, writer]
+    plugin: "LevelSequence"
+    role: ["narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound, animation]
+    keywords: ["cine", "dialogue", "subtitles", "text", "audio", "placed", "sequencer", "timeline", "umoviescenetexttrack", "umoviesceneaudiosection", "proven", "dial", "line", "subtitle"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-template-sequences
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [unreal-specialist, gameplay-programmer]
+    plugin: "TemplateSequence"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["cine", "template", "sequences", "sequence", "camera", "animation", "utemplatesequence", "ucameraanimationsequence", "authored", "played", "line", "templatesequence", "beta", "default"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cine-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [tools-programmer, qa-lead]
+    plugin: "MovieRenderPipeline"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["cine", "perf", "budgets", "cinematic", "render", "playback", "gated", "written", "frame", "millisecond", "line", "proof", "whole", "capture"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

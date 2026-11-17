@@ -70,6 +70,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 ## Related skills
 
+- `ue-cine-dialogue-subtitles` (dialogue text and audio on a Sequencer timeline)
 - `ue-umg-commonui`
 - `ue-audio-insights`
 

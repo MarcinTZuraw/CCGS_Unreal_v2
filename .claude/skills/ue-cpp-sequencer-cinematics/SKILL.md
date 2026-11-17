@@ -512,6 +512,8 @@ Render layers are a world feature: `UMovieGraphRenderLayerSubsystem` is a `UWorl
 
 ## Related Skills
 
+- `ue-cine-gameplay-cutscenes` — play proof (CCGS_CINE CUT) for a cutscene built with this API
+- `ue-cine-sequencer-authoring` — shot, subsequence and take track authoring with a CCGS_CINE SEQ proof
 - `ue-animation-system` — skeletal animation assets, montages and anim notifies that sequence animation tracks play
 - `ue-gameplay-cameras` — gameplay cameras, camera modifiers, camera shakes and view-target blending outside Sequencer
 - `ue-audio-system` — the sound assets, submixes and attenuation behind sequence audio tracks

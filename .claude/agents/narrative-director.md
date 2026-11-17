@@ -167,7 +167,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-dialogue-systems`, `genre-visual-novel`, `team-narrative`
+**Owner of:** `disc-dialogue-systems`, `genre-visual-novel`, `team-narrative`, `ue-cine-dialogue-subtitles`
 
-**Also uses:** `consistency-check`, `genre-rpg`, `ue-niagara-sequenced-effects`
+**Also uses:** `consistency-check`, `genre-rpg`, `ue-cine-sequencer-authoring`, `ue-niagara-sequenced-effects`
 <!-- skill-routing:end -->

@@ -71,6 +71,8 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 
 ## Related skills
 
+- `ue-cine-mrq-mrg` (MRQ versus MRG choice and the headless render proof)
+- `ue-cine-perf-budgets`
 - `ue-sequencer-anim-tools`
 - `ue-composure`
 

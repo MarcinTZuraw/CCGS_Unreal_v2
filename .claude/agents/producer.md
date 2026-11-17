@@ -206,5 +206,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `content-audit`, `create-epics`, `create-stories`, `day-end`, `day-start`, `gap-fill`, `gate-check`, `handoff`, `help`, `lock-status`, `milestone-review`, `onboard`, `project-stage-detect`, `retrospective`, `sprint-plan`, `sprint-status`, `start`, `story-readiness`, `team-polish`, `team-status`, `vertical-slice`, `wf-game-docs`, `wf-game-jam`
 
-**Also uses:** `adopt`, `bug-triage`, `changelog`, `launch-checklist`, `plugin-skill-extraction`, `propagate-design-change`, `safe-delete`, `story-done`, `ue-learning-agents-vs-unrealmlagents`, `ue-metahuman-runtime`
+**Also uses:** `adopt`, `bug-triage`, `changelog`, `launch-checklist`, `plugin-skill-extraction`, `propagate-design-change`, `safe-delete`, `story-done`, `ue-cine-take-recorder`, `ue-learning-agents-vs-unrealmlagents`, `ue-metahuman-runtime`
 <!-- skill-routing:end -->
