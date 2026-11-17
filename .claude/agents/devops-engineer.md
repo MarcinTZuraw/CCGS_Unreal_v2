@@ -160,5 +160,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `safe-delete`, `settings`, `toolchain-check`, `toolchain-setup`, `ue-build-package`, `ue-platform-targets`, `ue-source-control`, `vsc-git-ccgs`
 
-**Also uses:** `day-one-patch`, `hotfix`, `lock-status`, `setup-engine`, `smoke-check`, `team-release`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-cpp-module-build-system`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-headless-tests`, `ue-interchange-58`, `ue-live-link-hub`, `ue-mcp-live-operations`, `ue-pie-python`, `ue-unreal-mcp`, `unreal-ml-agents-commands-checkpoints`, `vsc-ccgs-recommended-extensions`, `vsc-ue-descriptors-json-yaml-ini`, `vsc-ue-project-files`, `wf-steam-publish`
+**Also uses:** `day-one-patch`, `hotfix`, `lock-status`, `setup-engine`, `smoke-check`, `team-release`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-cpp-module-build-system`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-headless-tests`, `ue-interchange-58`, `ue-live-link-hub`, `ue-mcp-live-operations`, `ue-onlgeo-eos-setup`, `ue-pie-python`, `ue-unreal-mcp`, `unreal-ml-agents-commands-checkpoints`, `vsc-ccgs-recommended-extensions`, `vsc-ue-descriptors-json-yaml-ini`, `vsc-ue-project-files`, `wf-steam-publish`
 <!-- skill-routing:end -->

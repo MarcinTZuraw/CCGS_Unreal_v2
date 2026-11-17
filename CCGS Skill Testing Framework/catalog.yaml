@@ -7554,6 +7554,222 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-onlgeo-oss-vs-online-services
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: network-programmer
+    consumers: [engine-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["onlgeo", "oss", "vs", "online", "services", "choose", "subsystem", "active", "interface", "stack", "emit", "ossos", "proof", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-eos-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: network-programmer
+    consumers: [engine-programmer, devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["onlgeo", "eos", "setup", "official", "plugins", "onlinesubsystemeos", "onlineserviceseos", "ueossettings", "configured", "line", "required", "write", "real", "clientsecret"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-sessions-lobbies
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: network-programmer
+    consumers: [gameplay-programmer, engine-programmer]
+    plugin: "OnlineSubsystemUtils"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["onlgeo", "sessions", "lobbies", "official", "created", "found", "joined", "session", "proof", "required", "ionlinesession", "online", "services", "isessions"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-achievements-stats
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [qa-lead, network-programmer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["onlgeo", "achievements", "stats", "official", "queried", "written", "achieve", "proof", "required", "ionlineachievements", "ionlinestats", "online", "services", "iachievements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-auth-crossplay
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: security-engineer
+    consumers: [network-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["onlgeo", "auth", "crossplay", "identity", "cross", "play", "flags", "proven", "line", "ionlineidentity", "iauth", "sourced", "ballowcrossplay", "steamtokentype"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-null-testing
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [network-programmer, qa-tester]
+    plugin: "OnlineSubsystemNull"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["onlgeo", "null", "testing", "online", "flows", "tested", "without", "store", "accounts", "nulltest", "line", "onlinesubsystemnull", "onlineservicesnull", "autologin"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-dynamic-mesh-bp-python
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ue-blueprint-specialist
+    consumers: [tools-programmer, engine-programmer]
+    plugin: "GeometryScripting"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, mesh, vfx, level, python]
+    keywords: ["onlgeo", "dynamic", "mesh", "bp", "python", "geometry", "script", "work", "blueprint", "editor", "dynmesh", "line", "udynamicmesh", "ugeometryscriptlibrary"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-mesh-boolean-remesh
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, ue-blueprint-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["onlgeo", "mesh", "boolean", "remesh", "official", "geometry", "script", "booleans", "uniform", "applied", "proof", "required", "applymeshboolean", "applyuniformremesh"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-procedural-props
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: prototyper
+    consumers: [tools-programmer, ue-blueprint-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["onlgeo", "procedural", "props", "official", "geometry", "script", "primitives", "assembled", "static", "mesh", "prop", "proof", "required", "meshprimitivefunctions"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-uv-collision
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["onlgeo", "uv", "collision", "official", "geometry", "script", "generated", "mesh", "uvcol", "proof", "required", "meshuvfunctions", "collisionfunctions", "invent"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-editor-utility-geo
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, mesh]
+    keywords: ["onlgeo", "editor", "utility", "geo", "geometry", "script", "modeling", "tools", "work", "driven", "euwgeo", "proof", "complements", "general"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-onlgeo-geo-perf
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [tools-programmer, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, vfx]
+    keywords: ["onlgeo", "geo", "perf", "geometry", "script", "modeling", "tools", "millisecond", "budget", "proven", "geoperf", "sourced", "timing", "mesh"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

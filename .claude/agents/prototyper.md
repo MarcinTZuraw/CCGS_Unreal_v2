@@ -292,7 +292,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
-**Owner of:** `prototype`, `wf-prototype-fast`
+**Owner of:** `prototype`, `ue-onlgeo-procedural-props`, `wf-prototype-fast`
 
 **Also uses:** `vertical-slice`, `wf-game-jam`
 <!-- skill-routing:end -->
