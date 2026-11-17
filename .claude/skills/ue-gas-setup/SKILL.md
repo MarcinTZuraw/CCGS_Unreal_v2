@@ -50,6 +50,17 @@ model: sonnet
 - `InitGlobalData` is automatic in 5.7 (see Pre-flight). Console `showdebug abilitysystem` exists (AbilitySystemComponent.cpp).
 - Plugin `GameplayAbilities` ships as a stock engine plugin; confirm it against the project allowlist.
 
+## GAS API names checked on both pins (2026-11-17)
+Checked in `Engine/Plugins/Runtime/GameplayAbilities` and `Runtime/GameplayTags` of the installed 5.7.4 and 5.8.4 engines; the same on both pins unless marked.
+- Granting (server only): `UAbilitySystemComponent::GiveAbility(FGameplayAbilitySpec)`, `GiveAbilityAndActivateOnce`, Blueprint `K2_GiveAbility` (node "Give Ability", `BlueprintAuthorityOnly`, takes class, level and `InputID`); removal `ClearAbility(Handle)`. Abilities can also be granted by an effect (`GrantedAbilities`). `GiveGameplayAbility` / `RemoveGameplayAbility` do not exist.
+- Tag checks on an actor's ASC: `HasMatchingGameplayTag` and `GetOwnedGameplayTags`. `HasTag` belongs to `FGameplayTagContainer`, not to the ASC. The Blueprint tag library is `UBlueprintGameplayTagLibrary`; there is no `UGameplayTagsLibrary`.
+- Attribute sets derive from `UAttributeSet` (there is no `UGameplayAttributeSet`); `InitAbilityActorInfo(Owner, Avatar)` is the init call, not `InitComponent`.
+- Cost and cooldown are effects: `CommitAbility` runs `CheckCost`/`CheckCooldown` and `ApplyCost`/`ApplyCooldown`; the remaining time comes from `UGameplayAbility::GetCooldownTimeRemaining`. Never model a cooldown as a timer that removes the ability.
+- Effect duration is `EGameplayEffectDurationType` (`Instant`, `Infinite`, `HasDuration`); modifiers are `FGameplayModifierInfo` with `EGameplayModOp`.
+- Cues are cosmetic only: `ExecuteGameplayCue` on the ASC, notifies `GameplayCueNotify_Static` / `GameplayCueNotify_Actor`, tags under `GameplayCue.`. There is no `UCueHandlerComponent`; cues never grant abilities.
+- Asynchronous steps and montages inside abilities: `ue-gas-ability-tasks`.
+- 5.8.4 only: `FActiveGameplayEffectHandle(int32)` is `UE_DEPRECATED(5.8)` (`ActiveGameplayEffectHandle.h`); use `FActiveGameplayEffectHandle::GenerateNewHandle(OwningASC)` for a real handle or `GetInstantExecutedHandle()` for an instant effect. `ResetGlobalHandleMap` and `RemoveFromGlobalMap` are deprecated empty functions on 5.8.4; delete calls to them.
+
 ## Approval
 Records under `production/` (journal, handoffs, reviews, gaps, messages, team workspaces) are written through `tools/team.py` and are exempt from the per-file question (CLAUDE.md Team System block). Before writing any other file (design docs, code, config, assets, `.gitattributes`), show the draft or diff and ask: "May I write this to [path]?" - then wait for approval.
 
@@ -58,7 +69,7 @@ Recommended next: `/ue-replication-audit`.
 
 ## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
 
-- 5.8 deprecates the `FActiveGameplayEffectHandle(int32)` constructor; use `FActiveGameplayEffectHandle::GetInstantExecutedHandle`. Both forms compile on 5.7.
+- 5.8 deprecates the `FActiveGameplayEffectHandle(int32)` constructor; use `FActiveGameplayEffectHandle::GetInstantExecutedHandle`. Both forms compile on 5.7. Confirmed in the installed 5.8.4 header on 2026-11-17; see "GAS API names checked on both pins".
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->

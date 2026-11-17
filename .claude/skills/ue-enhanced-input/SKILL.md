@@ -42,6 +42,13 @@ model: sonnet
 7. **Accessibility.** Hold-vs-toggle options, remapping for every action, no mandatory rapid repeats; ask `accessibility-specialist` for review through `/peer-review`.
 8. **Verify.** `showdebug enhancedinput` in PIE; add an automation or functional test that injects an input action where feasible (`/ue-automation-tests`).
 
+## Activating Gameplay Abilities from Enhanced Input
+Checked on both pins (2026-11-17). Keep the input asset work above and choose one activation path; document it in the input table.
+- Tag or handle path: the `BindAction` handler calls `UAbilitySystemComponent::TryActivateAbilitiesByTag` (or activates a stored spec handle). Simple, but ability tasks that wait for input get nothing unless input is also forwarded (next item).
+- Input ID path: grant with an `InputID` (`K2_GiveAbility` / `FGameplayAbilitySpec`) and forward `Started`/`Completed` to `AbilityLocalInputPressed(InputID)` / `AbilityLocalInputReleased(InputID)`. This is what `UAbilityTask_WaitInputPress` / `WaitInputRelease` listen to (see `ue-gas-ability-tasks`).
+- `FGameplayAbilityInputBinds` with `BindAbilityActivationToInputComponent` still exists on both pins, but it binds legacy action names on `UInputComponent`; treat it as legacy, not as Enhanced Input.
+- Movement and look stay on Enhanced Input handlers; never map basic movement keys to abilities.
+
 ## Output
 Input table (action, value type, contexts, triggers, owner) plus findings and verdict.
 

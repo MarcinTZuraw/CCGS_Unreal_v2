@@ -3,14 +3,14 @@
   <p align="center">
     Turn a single Claude Code session into a full game development studio.
     <br />
-    40 agents. 330 skills (110 slash commands + 220 knowledge skills). One coordinated AI team.
+    40 agents. 331 skills (110 slash commands + 221 knowledge skills). One coordinated AI team.
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-40-blueviolet" alt="40 Agents"></a>
-  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-330-green" alt="330 Skills"></a>
+  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-331-green" alt="331 Skills"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-16-orange" alt="16 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-13-red" alt="13 Rules"></a>
   <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
@@ -53,7 +53,7 @@ The result: you still make every decision, but now you have a team that asks the
 | Category | Count | Description |
 |----------|-------|-------------|
 | **Agents** | 40 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 330 | 110 slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) plus 220 knowledge skills |
+| **Skills** | 331 | 110 slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) plus 221 knowledge skills |
 | **Hooks** | 14 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit trail, and gap detection |
 | **Rules** | 13 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
 | **Templates** | 39 | Document templates for GDDs, UX specs, ADRs, sprint plans, HUD design, accessibility, and more |
@@ -261,7 +261,7 @@ CLAUDE.md                           # Master configuration
 .claude/
   settings.json                     # Hooks, permissions, safety rules
   agents/                           # 40 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 330 skills (110 slash commands + 220 knowledge skills; subdirectory per skill)
+  skills/                           # 331 skills (110 slash commands + 221 knowledge skills; subdirectory per skill)
   hooks/                            # 18 scripts (bash) + guard-paths.py — 16 event hooks, yaml-helper.sh,
                                     #   and one opt-in diagnostic you wire yourself
   rules/                            # 13 path-scoped coding standards
@@ -286,7 +286,7 @@ CCGS Skill Testing Framework/       # QA for the skills and agents themselves �
 
 CCGS is a template you are meant to edit. `CCGS Skill Testing Framework/` is how
 you check that an edited or newly written skill still holds up — a catalog of all
-330 skills and 40 agents (all catalogued with a spec since the 2026-11-16 merge), per-category quality rubrics, behavioral specs, and
+331 skills and 40 agents (all catalogued with a spec since the 2026-11-16 merge), per-category quality rubrics, behavioral specs, and
 templates for writing specs of your own.
 
 ```

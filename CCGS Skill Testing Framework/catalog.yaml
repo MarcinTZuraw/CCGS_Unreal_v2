@@ -5952,6 +5952,24 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-gas-ability-tasks
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ue-gas-specialist
+    consumers: [gameplay-programmer, network-programmer]
+    plugin: "GameplayAbilities"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["gas", "ability", "gameplay", "waits", "asynchronously", "uabilitytask", "playmontageandwait", "waitgameplayevent", "waittargetdata", "waitinputpress", "waitnetsync", "custom", "written", "setup"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

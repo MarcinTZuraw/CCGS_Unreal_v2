@@ -37,6 +37,8 @@ model: sonnet
 4. **Authority and ownership.** Gameplay mutations guarded by `HasAuthority()`; local-only code by `IsLocallyControlled()`; ownership chain (Owner/Controller/PlayerState) valid for any actor that sends Server RPCs. Security review of each Server RPC goes to `security-engineer` via `/peer-review`.
 5. **Relevancy and frequency.** `NetUpdateFrequency`/`MinNetUpdateFrequency`, `NetCullDistanceSquared`, `bAlwaysRelevant` only with reason, dormancy (`SetNetDormancy`) for static actors, `NetPriority`; subobject replication through the supported list API for the pinned version.
 6. **Prediction.** Movement via Character Movement prediction; abilities via GAS prediction (`/ue-gas-setup`); custom prediction needs a documented correction path.
+   - GAS check: the ASC already replicates granted specs, active effects, tags and attributes; a hand-written `DOREPLIFETIME` list for ASC internals is a finding. Replication mode is set with `SetReplicationMode` (`Full`, `Mixed`, `Minimal`); `Mixed` needs a correct owner chain (ASC owner on the PlayerState, avatar pawn, owning connection). Granting runs on authority only (`K2_GiveAbility` is `BlueprintAuthorityOnly`). Ability tasks with a client-server round trip (`WaitTargetData`, `WaitNetSync`) are tested under packet lag (`/ue-gas-ability-tasks`).
+   - 5.8.4: `FActiveGameplayEffectHandle(int32)` is deprecated; code that rebuilds effect handles from integers (custom net serialisation, save data, debug tools) warns on 5.8.4 and must move to `GenerateNewHandle` / `GetInstantExecutedHandle`. Never send or save raw handle integers across the network or between sessions.
 7. **Test.** PIE with 2+ clients and dedicated server, network emulation (`Net PktLag=100 PktLoss=2` style console settings - confirm in the reference), `stat net`, `-trace=net` traces for bandwidth (`/ue-insights-profile`), automation test for authoritative state transitions (`/ue-automation-tests`).
 
 ## Output
@@ -106,6 +108,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - 5.7.4: NEVER call `UE_SUPPORT_PARALLEL_IRIS` as engine API on this pin (not in the 5.7.4 tree; example or project names, or missing).
 - 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-replication-audit` before relying on them.
+- 5.8.4: GAS code that constructs `FActiveGameplayEffectHandle` from an `int32` compiles with a deprecation warning (`UE_DEPRECATED(5.8)` in `ActiveGameplayEffectHandle.h`); fix it before treating warnings as errors.
 
 ### 8. Sources
 

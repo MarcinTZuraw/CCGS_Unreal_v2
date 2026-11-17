@@ -123,10 +123,10 @@ class Docs(unittest.TestCase):
         agents = len(glob.glob(".claude/agents/*.md"))
         skills = len(glob.glob(".claude/skills/*/SKILL.md"))
         slash = sum(1 for f in glob.glob(".claude/skills/*/SKILL.md") if fm(f)[0].get("user-invocable", True) is not False)
-        self.assertEqual((agents, skills, slash), (40, 330, 110))
+        self.assertEqual((agents, skills, slash), (40, 331, 110))
         for f in ("README.md", "README_UNREAL_EDITION.md"):
             t = open(f, encoding="utf-8").read()
-            self.assertIn("40 agent", t); self.assertIn("330", t); self.assertIn("330", t)
+            self.assertIn("40 agent", t); self.assertIn("331", t); self.assertIn("331", t)
         g = open("docs/WORKFLOW-GUIDE.md", encoding="utf-8").read()
         self.assertNotIn("49-agent", g)
         listed = set(re.findall(r"^\| `/([a-z0-9-]+)", g[g.find("## Appendix B"):], re.M))
