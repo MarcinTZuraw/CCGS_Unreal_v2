@@ -5448,6 +5448,186 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-audio-metasound-assets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: sound-designer
+    consumers: [audio-director, qa-lead]
+    plugin: "Metasound"
+    role: ["audio", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound, config]
+    keywords: ["audio", "metasound", "assets", "source", "patch", "preset", "asset", "authored", "classified", "play", "proven", "meta", "line", "event"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-metasound-cpp-nodes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [sound-designer, tools-programmer]
+    plugin: "none"
+    role: ["programming", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound, config]
+    keywords: ["audio", "metasound", "nodes", "custom", "native", "node", "registered", "tnodefacade", "fvertexinterface", "fnodeclassmetadata", "register", "meta", "line", "existing"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-quartz
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [sound-designer, engine-programmer]
+    plugin: "none"
+    role: ["programming", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["audio", "quartz", "gameplay", "beat", "synced", "clock", "uquartzsubsystem", "uquartzclockhandle", "uaudiocomponent", "playquantized", "line", "audiomixer", "subsystem", "plugin"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-modulation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: audio-director
+    consumers: [sound-designer, gameplay-programmer]
+    plugin: "AudioModulation"
+    role: ["audio", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound]
+    keywords: ["audio", "modulation", "control", "buses", "mixes", "activated", "uaudiomodulationstatics", "usoundcontrolbus", "usoundcontrolbusmix", "line", "audiomodulation", "default", "insights", "module"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-submix-spatial
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: sound-designer
+    consumers: [audio-director, performance-analyst]
+    plugin: "none"
+    role: ["audio", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["audio", "submix", "spatial", "routing", "effects", "spatialization", "attenuation", "assets", "wired", "line", "usoundsubmix", "usoundattenuation", "uaudiocomponent", "setsubmixsend"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-concurrency-voices
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: sound-designer
+    consumers: [audio-director, performance-analyst]
+    plugin: "none"
+    role: ["audio", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["audio", "concurrency", "voices", "usoundconcurrency", "caps", "emaxconcurrentresolutionrule", "faudiodevice", "channel", "limits", "proven", "concur", "line", "voice", "budgets"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-gameplay-volumes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [sound-designer, level-designer]
+    plugin: "none"
+    role: ["game-design", "audio", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound, config]
+    keywords: ["audio", "gameplay", "volumes", "volume", "aaudiogameplayvolume", "official", "mutators", "placed", "proven", "line", "audiogameplayvolume", "beta", "default", "cvars"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-import-wav
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [sound-designer, qa-lead]
+    plugin: "none"
+    role: ["programming", "audio", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["audio", "import", "wav", "interchange", "pipeline", "imported", "usoundwave", "licence", "line", "uinterchangeaudiotranslator", "uinterchangeaudiosoundwavefactory", "general"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-python-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [tools-programmer, engine-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound, config, python]
+    keywords: ["audio", "python", "validation", "headless", "emit", "pyval", "line", "pythonscriptplugin", "executepythonscript", "allowcommandletaudio", "commandlets", "muteaudio", "instead", "nosound"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-audio-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [audio-director, engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "audio", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["audio", "perf", "budgets", "voice", "mixer", "timing", "gated", "device", "caps", "faudiodevice", "getmaxchannels", "setaudiochannelcount", "enablerelativerendercostvoicelimit", "line"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
