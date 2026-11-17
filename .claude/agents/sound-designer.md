@@ -127,7 +127,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
-**Owner of:** `ue-audio-concurrency-voices`, `ue-audio-metasound-assets`, `ue-audio-submix-spatial`, `ue-metahuman-audio-to-face`, `ue-metasounds`, `ue-weather-audio-and-gameplay-hooks`
+**Owner of:** `plugin-thespeon-runtime-streaming`, `ue-audio-concurrency-voices`, `ue-audio-metasound-assets`, `ue-audio-submix-spatial`, `ue-metahuman-audio-to-face`, `ue-metasounds`, `ue-weather-audio-and-gameplay-hooks`
 
-**Also uses:** `disc-audio-design`, `plugin-accessibility-audio-captions`, `plugin-paperzd-notifies-overrides`, `team-audio`, `ue-audio-gameplay-volumes`, `ue-audio-import-wav`, `ue-audio-insights`, `ue-audio-metasound-cpp-nodes`, `ue-audio-modulation`, `ue-audio-quartz`, `ue-audio-subtitles`, `ue-gas-gameplay-cues`, `ue-metasound-node-config`, `ue-niagara-flamethrower`, `ue-sequencer-anim-tools`, `ue-weather-state-system`
+**Also uses:** `disc-audio-design`, `plugin-accessibility-audio-captions`, `plugin-paperzd-notifies-overrides`, `plugin-senseglove-haptics-force-feedback`, `plugin-thespeon-voice-setup`, `team-audio`, `ue-audio-gameplay-volumes`, `ue-audio-import-wav`, `ue-audio-insights`, `ue-audio-metasound-cpp-nodes`, `ue-audio-modulation`, `ue-audio-quartz`, `ue-audio-subtitles`, `ue-gas-gameplay-cues`, `ue-metasound-node-config`, `ue-niagara-flamethrower`, `ue-sequencer-anim-tools`, `ue-weather-state-system`
 <!-- skill-routing:end -->

@@ -189,7 +189,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
 
-**Also uses:** `ue-enhanced-input`, `ux-review`
+**Also uses:** `plugin-composable-camera-transitions`, `ue-enhanced-input`, `ux-review`
 
 
 **Owner of:** `plugin-accessibility-audio-captions`, `plugin-accessibility-input-assists`, `plugin-accessibility-visual-options`, `ue-designops-cvd-mode`, `ue-designops-motor-cognitive`, `ue-designops-text-scaling`, `ue-ui-accessibility-hud`, `ue-ui-accessibility-screen-reader`

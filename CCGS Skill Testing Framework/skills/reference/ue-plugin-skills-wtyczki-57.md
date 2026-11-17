@@ -5,9 +5,12 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 ## Skills by source plugin
 
 - AGXUnreal: `plugin-agx-simulation-setup`, `plugin-agx-terrain-shovels`, `plugin-agx-wires-cables`, `plugin-agx-vehicles-tracks`, `plugin-agx-sensors-ros2`
+- AccelByteUe4Sdk: `plugin-accelbyte-setup-auth`, `plugin-accelbyte-services`
 - AccessibilityToolkit: `plugin-accessibility-visual-options`, `plugin-accessibility-audio-captions`, `plugin-accessibility-input-assists`
 - BuffSystem: `plugin-buffsystem-buff-table-design`, `plugin-buffsystem-component-integration`, `plugin-buffsystem-ui-widgets`
+- Bugsnag: `plugin-bugsnag-setup`, `plugin-bugsnag-breadcrumbs-notify`
 - CesiumForUnreal: `plugin-cesium-georeference-origin`, `plugin-cesium-tileset-streaming`, `plugin-cesium-overlays-metadata`, `plugin-cesium-flyto-height-sunsky`
+- ComposableCameraSystem: `plugin-composable-camera-nodes`, `plugin-composable-camera-transitions`
 - ConvAI: `plugin-convai-character-setup`, `plugin-convai-actions-environment`, `plugin-convai-voice-lipsync`
 - ConvertTools: `plugin-converttools-sav-json-inspection`
 - DAS: `plugin-das-shrinking-zone`
@@ -19,18 +22,26 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 - GamepadCoOp: `plugin-gamepadcoop-local-multiplayer`
 - GridInventory: `plugin-gridinventory-grid-placement`, `plugin-gridinventory-ui-windows`
 - InteractiveWorld: `plugin-interactiveworld-drawing-boards`, `plugin-interactiveworld-brushes-volumes`, `plugin-interactiveworld-rt-budget`
+- KimodoExporter: `plugin-kimodo-export-constraints`, `plugin-kimodo-generate-import`
 - LGUI: `plugin-lgui-canvas-3d-ui`, `plugin-lgui-events-navigation`, `plugin-lgui-prefabs-tween`
+- LingotionThespeon: `plugin-thespeon-voice-setup`, `plugin-thespeon-runtime-streaming`
+- MetaRoad: `plugin-metaroad-road-networks`, `plugin-metaroad-bake-traffic`
 - MounteaDialogueSystem: `plugin-mountea-dialogue-graphs`, `plugin-mountea-dialogue-ui`
 - MounteaInteractionSystem: `plugin-mountea-interaction-components`
 - NarrativeInventory: `plugin-narrativeinventory-server-items`, `plugin-narrativeinventory-save-load`
 - ObjectReplication: `plugin-objectreplication-uobject-net`
+- Odyssey: `plugin-odyssey-painting-brushes`, `plugin-odyssey-2d-animation-flipbooks`, `plugin-odyssey-storyboard-animatics`
+- OnlineSubsystemPico: `plugin-pico-online-setup`, `plugin-pico-rooms-iap`
 - PCGExtendedToolkit: `plugin-pcgex-cluster-building`, `plugin-pcgex-cluster-refine`, `plugin-pcgex-pathfinding`, `plugin-pcgex-paths-clipper2`, `plugin-pcgex-asset-collections`, `plugin-pcgex-filters-sampling`
 - PaperZD: `plugin-paperzd-anim-blueprints`, `plugin-paperzd-notifies-overrides`, `plugin-paperzd-skins-layers`
 - PlayFab: `plugin-playfab-setup-login`, `plugin-playfab-data-economy`
 - PolygonButton: `plugin-polygonbutton-shaped-hit-areas`
+- PolygonflowContentBrowserPlugin: `plugin-dash-content-browser-assets`
+- PubnubLibrary: `plugin-pubnub-realtime-setup`, `plugin-pubnub-chat-moderation`
 - ResourceCompPlugin: `plugin-resourcecomp-resource-setup`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-health-widgets-net`
 - SMSystem: `plugin-logicdriver-state-machines`, `plugin-logicdriver-networking-tests`
 - STOMPWebSockets: `plugin-stomp-websockets-client`
+- SenseGlove: `plugin-senseglove-setup-calibration`, `plugin-senseglove-haptics-force-feedback`
 - Sentry: `plugin-sentry-crash-reporting-setup`, `plugin-sentry-events-breadcrumbs`, `plugin-sentry-performance-metrics`
 - SimpleHttpServer: `plugin-simplehttpserver-local-api`
 - SimpleInventorySystem: `plugin-simpleinventory-bag-shop`

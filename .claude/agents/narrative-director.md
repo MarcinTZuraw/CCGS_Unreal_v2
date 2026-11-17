@@ -169,5 +169,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `disc-dialogue-systems`, `genre-visual-novel`, `plugin-mountea-dialogue-graphs`, `team-narrative`, `ue-cine-dialogue-subtitles`
 
-**Also uses:** `consistency-check`, `genre-rpg`, `plugin-convai-character-setup`, `ue-cine-sequencer-authoring`, `ue-niagara-sequenced-effects`
+**Also uses:** `consistency-check`, `genre-rpg`, `plugin-convai-character-setup`, `plugin-odyssey-storyboard-animatics`, `ue-cine-sequencer-authoring`, `ue-niagara-sequenced-effects`
 <!-- skill-routing:end -->

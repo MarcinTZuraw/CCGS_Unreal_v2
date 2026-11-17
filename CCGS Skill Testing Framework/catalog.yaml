@@ -8832,6 +8832,402 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-odyssey-painting-brushes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: art-director
+    consumers: [technical-artist, tools-programmer]
+    plugin: "none"
+    role: ["env-art", "tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [texture]
+    keywords: ["plugin", "odyssey", "painting", "brushes", "artists", "paint", "textures", "concept", "inside", "raster", "vector", "layer", "stacks", "brush"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-odyssey-2d-animation-flipbooks
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: art-director
+    consumers: [technical-artist, gameplay-programmer]
+    plugin: "none"
+    role: ["env-art", "tech-art/perf", "programming", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [texture, animation]
+    keywords: ["plugin", "odyssey", "2d", "animation", "flipbooks", "frame", "drawn", "layer", "stacks", "cells", "timeline", "tracks", "export", "exportasflipbook"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-odyssey-storyboard-animatics
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: creative-director
+    consumers: [narrative-director, producer]
+    plugin: "none"
+    role: ["game-design", "narrative", "production", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["plugin", "odyssey", "storyboard", "animatics", "storyboards", "epos", "tools", "board", "sequences", "cinematic", "note", "tracks", "single", "camera"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-kimodo-export-constraints
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [tools-programmer, producer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["plugin", "kimodo", "export", "constraints", "sequencer", "poses", "exported", "exporter", "beta", "validateskeleton", "first", "exportsequencetokimodo", "soma", "format"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-kimodo-generate-import
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [qa-lead, tools-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, animation]
+    keywords: ["plugin", "kimodo", "generate", "import", "generated", "betweens", "come", "back", "build", "imports", "onto", "exports", "review", "against"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-bugsnag-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: devops-engineer
+    consumers: [security-engineer, qa-lead]
+    plugin: "none"
+    role: ["build/devops", "programming", "QA"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "bugsnag", "setup", "monitors", "crashes", "stability", "outside", "repo", "releasestage", "appversion", "build", "start", "session", "tracking"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-bugsnag-breadcrumbs-notify
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [qa-lead, security-engineer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "bugsnag", "breadcrumbs", "notify", "code", "reports", "handled", "errors", "recoverable", "problems", "leavebreadcrumb", "actions", "setcontext", "screen"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-composable-camera-nodes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [game-designer, ux-designer]
+    plugin: "none"
+    role: ["programming", "game-design", "ui/ux"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "composable", "camera", "nodes", "cameras", "built", "composablecamerasystem", "experimental", "ucomposablecameraplayercameramanager", "context", "stack", "popcameracontext", "classes", "lifetimes"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-composable-camera-transitions
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [ux-designer, accessibility-specialist]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "composable", "camera", "transitions", "composablecamerasystem", "cameras", "blend", "react", "transition", "classes", "getpercentage", "onevaluate", "modifiers", "applymodifier"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-thespeon-voice-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: audio-director
+    consumers: [producer, sound-designer]
+    plugin: "none"
+    role: ["audio", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["plugin", "thespeon", "voice", "setup", "voices", "generated", "device", "lingotion", "character", "module", "install", "validatecharactermodule", "model", "licences"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-thespeon-runtime-streaming
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: sound-designer
+    consumers: [gameplay-programmer, performance-analyst]
+    plugin: "none"
+    role: ["audio", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound]
+    keywords: ["plugin", "thespeon", "runtime", "streaming", "lines", "play", "synthesize", "audiostreamcomponent", "latency", "cancel", "interrupt", "buffer", "checks", "isbufferempty"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pico-online-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [release-manager, security-engineer]
+    plugin: "none"
+    role: ["programming", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["plugin", "pico", "online", "setup", "game", "targets", "enabling", "onlinesubsystempico", "default", "android", "local", "config", "user", "login"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pico-rooms-iap
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [economy-designer, qa-lead]
+    plugin: "none"
+    role: ["programming", "game-design", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "pico", "rooms", "iap", "platform", "features", "matchmaking", "uonlinepicoroomfunction", "matchmakingfunction", "piconetdriver", "products", "purchases", "server", "side"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-senseglove-setup-calibration
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [qa-lead, ux-designer]
+    plugin: "none"
+    role: ["programming", "QA", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "senseglove", "setup", "calibration", "gloves", "drive", "hands", "backend", "init", "sgbackendkismetlibrary", "connection", "checks", "hand", "layer"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-senseglove-haptics-force-feedback
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [sound-designer, ux-designer]
+    plugin: "none"
+    role: ["programming", "audio", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "senseglove", "haptics", "force", "feedback", "designed", "queuecommand", "forcefeedbacklevel", "vibro", "levels", "custom", "waveforms", "sendcustomwaveform", "sgcustomwaveformkismetlibrary"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-metaroad-road-networks
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: world-builder
+    consumers: [level-designer, technical-artist]
+    plugin: "none"
+    role: ["env-art", "level-design", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "metaroad", "road", "networks", "roads", "built", "editor", "mode", "tools", "drawroadtool", "drawroundabouttool", "intersectionsolvertool", "uroadsplinecomponent", "lane"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-metaroad-bake-traffic
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: world-builder
+    consumers: [ai-programmer, performance-analyst]
+    plugin: "none"
+    role: ["env-art", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["plugin", "metaroad", "bake", "traffic", "roads", "finalised", "umetaroadbakehost", "bakesettings", "export", "settings", "hlod", "nanite", "baked", "meshes"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pubnub-realtime-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [security-engineer, devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7"]
+    content_kind: [cpp, config]
+    keywords: ["plugin", "pubnub", "realtime", "setup", "carries", "messages", "upubnubsubsystem", "initpubnubwithconfig", "keys", "outside", "committed", "settings", "defaultconfig", "disabling"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pubnub-chat-moderation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [community-manager, ux-designer]
+    plugin: "none"
+    role: ["programming", "production", "ui/ux"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "pubnub", "chat", "moderation", "game", "upubnubchatsubsystem", "initchat", "public", "group", "direct", "conversations", "message", "drafts", "mentions"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-accelbyte-setup-auth
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [security-engineer, devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "accelbyte", "setup", "auth", "gaming", "services", "baseurl", "namespace", "environment", "game", "client", "credentials", "server", "clientsecret"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-accelbyte-services
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [economy-designer, live-ops-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "accelbyte", "services", "back", "gameplay", "abmatchmaking", "start", "cancel", "ready", "consent", "abcloudsave", "records", "abentitlement", "abinventory"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-dash-content-browser-assets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: art-director
+    consumers: [world-builder, producer]
+    plugin: "none"
+    role: ["env-art", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["plugin", "dash", "content", "browser", "assets", "come", "library", "import", "dashassetlib", "load", "package", "info", "version", "check"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

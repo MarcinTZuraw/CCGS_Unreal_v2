@@ -203,5 +203,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `patch-notes`, `ue-designops-crisis-comms`, `ue-designops-feedback-triage`, `ue-designops-moderation`, `ue-designops-social-calendar`
 
-**Also uses:** `team-live-ops`, `ue-designops-season-cadence`
+**Also uses:** `plugin-pubnub-chat-moderation`, `team-live-ops`, `ue-designops-season-cadence`
 <!-- skill-routing:end -->
