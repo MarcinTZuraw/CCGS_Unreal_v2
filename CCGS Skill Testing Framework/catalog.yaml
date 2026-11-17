@@ -6060,6 +6060,186 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-ui-commonui-actions
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ui-programmer
+    consumers: [ue-umg-specialist, gameplay-programmer]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ui", "commonui", "actions", "activatable", "widget", "stack", "platform", "aware", "action", "binding", "needs", "proof", "complements", "enhanced"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-mvvm
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ue-umg-specialist
+    consumers: [ui-programmer, tools-programmer]
+    plugin: "MVVMToolset"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ui", "mvvm", "widget", "bound", "official", "modelviewviewmodel", "plugin", "proof", "required", "complements", "mention", "commonui", "slate", "mvvmtoolset"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-widget-invalidation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ui-programmer
+    consumers: [performance-analyst, ue-umg-specialist]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["ui", "widget", "invalidation", "invalidationbox", "retainerbox", "tick", "frequency", "change", "proven", "line", "complements", "high", "level", "perf"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-accessibility-screen-reader
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: accessibility-specialist
+    consumers: [ui-programmer, qa-lead]
+    plugin: "none"
+    role: ["ui/ux", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ui", "accessibility", "screen", "reader", "slate", "text", "speech", "support", "wired", "proven", "a11y", "line", "complements", "review"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-accessibility-hud
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: accessibility-specialist
+    consumers: [ui-programmer, ux-designer]
+    plugin: "none"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, config]
+    keywords: ["ui", "accessibility", "hud", "colour", "vision", "deficiency", "preview", "subtitle", "font", "size", "remapping", "screen", "proven", "a11y"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-localization-gather
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: localization-lead
+    consumers: [writer, tools-programmer]
+    plugin: "PortableObjectFileDataSource"
+    role: ["narrative", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ui", "localization", "gather", "dashboard", "gathertext", "commandlet", "pass", "emit", "locgather", "line", "text", "complements", "neutral", "localize"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-string-tables
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: writer
+    consumers: [localization-lead, ui-programmer]
+    plugin: "none"
+    role: ["narrative", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ui", "string", "tables", "player", "facing", "text", "authored", "ftext", "ustringtable", "assets", "strings", "line", "required", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-import-fonts
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [ui-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [texture]
+    keywords: ["ui", "import", "fonts", "font", "texture", "imported", "carry", "licence", "plus", "line", "complements", "interchange", "invent", "factory"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-python-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [tools-programmer, ui-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["ui", "python", "validation", "official", "headless", "emit", "pyval", "line", "covers", "pythonscriptplugin", "executepythonscript", "host", "rules", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ui-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [ui-programmer, qa-lead]
+    plugin: "SlateInsights"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ui", "perf", "budgets", "written", "slate", "frame", "widget", "count", "budget", "proven", "line", "complements", "invalidation", "insights"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

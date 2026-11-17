@@ -2,7 +2,7 @@
 
 Overlay **2.0.0** na bazie Claude Code Game Studios upstream **1.1.3** (MIT).  
 Silniki przypięte: **Unreal Engine 5.7.4** i **Unreal Engine 5.8.4**, oba w pełni wspierane (decyzja właściciela 2026-11-16). Projekt wybiera linię w `project.yaml` (`engine.version` "5.7" albo "5.8").
-Aktywny skład tej edycji: 40 agentów i 336 skilli, w tym 110 komend slash.
+Aktywny skład tej edycji: 40 agentów i 346 skilli, w tym 110 komend slash.
 
 ## Co jest nowego względem Godot v3 / starego CCGS_for_UE
 
@@ -39,4 +39,4 @@ Nie twórz od nowa C++/BP/uassetów/meshy, gdy są w SourceArt lub KEEP. Spakowa
 python3 -m unittest discover -s tools -p 'test_*.py' -q
 ```
 
-Katalog testów (`CCGS Skill Testing Framework/catalog.yaml`) liczy aktywny skład: 40 agentów i 336 skilli. Agenci Godot i skille `gd-*` zostają w `_wylaczone_agenci/` i nie wchodzą do tego katalogu.
+Katalog testów (`CCGS Skill Testing Framework/catalog.yaml`) liczy aktywny skład: 40 agentów i 346 skilli. Agenci Godot i skille `gd-*` zostają w `_wylaczone_agenci/` i nie wchodzą do tego katalogu.

@@ -192,4 +192,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 **Also uses:** `ue-enhanced-input`, `ux-review`
 
 
-**Owner of:** `plugin-accessibility-audio-captions`, `plugin-accessibility-input-assists`, `plugin-accessibility-visual-options`<!-- skill-routing:end -->
+**Owner of:** `plugin-accessibility-audio-captions`, `plugin-accessibility-input-assists`, `plugin-accessibility-visual-options`, `ue-ui-accessibility-hud`, `ue-ui-accessibility-screen-reader`
+<!-- skill-routing:end -->
