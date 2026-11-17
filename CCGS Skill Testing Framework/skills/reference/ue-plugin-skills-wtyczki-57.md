@@ -6,6 +6,7 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 
 - AccessibilityToolkit: `plugin-accessibility-visual-options`, `plugin-accessibility-audio-captions`, `plugin-accessibility-input-assists`
 - BuffSystem: `plugin-buffsystem-buff-table-design`, `plugin-buffsystem-component-integration`, `plugin-buffsystem-ui-widgets`
+- CesiumForUnreal: `plugin-cesium-georeference-origin`, `plugin-cesium-tileset-streaming`, `plugin-cesium-overlays-metadata`, `plugin-cesium-flyto-height-sunsky`
 - ConvertTools: `plugin-converttools-sav-json-inspection`
 - DAS: `plugin-das-shrinking-zone`
 - DynamicSaveSystem: `plugin-dynamicsave-manager-setup`, `plugin-dynamicsave-qa-roundtrip`

@@ -6744,6 +6744,78 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-cesium-georeference-origin
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: world-builder
+    consumers: [engine-programmer, level-designer]
+    plugin: "none"
+    role: ["env-art", "programming", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "cesium", "georeference", "origin", "level", "placed", "globe", "acesiumgeoreference", "ucesiumglobeanchorcomponent", "actors", "ucesiumoriginshiftcomponent", "levels", "ecef", "longitude"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-cesium-tileset-streaming
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: world-builder
+    consumers: [performance-analyst, tools-programmer]
+    plugin: "none"
+    role: ["env-art", "tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "cesium", "tileset", "streaming", "acesium3dtileset", "streams", "tiles", "source", "asset", "access", "tokens", "kept", "repo", "maximumscreenspaceerror"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-cesium-overlays-metadata
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: world-builder
+    consumers: [tools-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "cesium", "overlays", "metadata", "tilesets", "raster", "wmts", "template", "bing", "google", "geojson", "polygon", "clipped", "cartographic"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-cesium-flyto-height-sunsky
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [world-builder, level-designer]
+    plugin: "none"
+    role: ["programming", "env-art", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["plugin", "cesium", "flyto", "height", "sunsky", "moves", "cameras", "across", "globe", "ucesiumflytocomponent", "samples", "terrain", "sampleheightmostdetailed", "geocodes"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
