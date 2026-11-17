@@ -5250,6 +5250,60 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-das-shrinking-zone
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [network-programmer, game-designer, qa-tester]
+    plugin: "none"
+    role: ["programming", "game-design", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "das", "shrinking", "zone", "damage", "adeatharea", "sizes", "beginsize", "endsize", "stepsize", "amountseconds", "replicated", "currentsize", "distance"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-gas-ability-task-registry
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ue-gas-specialist
+    consumers: [gameplay-programmer, network-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "gas", "ability", "registry", "gasabilitytaskregistry", "abilities", "setinputlockstate", "counted", "ignore", "input", "instantmovetolocation", "sweep", "onfail", "moveindirectiontask"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-flexible-recoil-patterns
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [game-designer, tools-programmer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "flexible", "recoil", "patterns", "author", "weapon", "flexiblerecoilsystem", "frecoilsettings", "rows", "fire", "mode", "strength", "ranges", "crouch"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

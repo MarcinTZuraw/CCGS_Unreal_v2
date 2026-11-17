@@ -7,9 +7,12 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 - AccessibilityToolkit: `plugin-accessibility-visual-options`, `plugin-accessibility-audio-captions`, `plugin-accessibility-input-assists`
 - BuffSystem: `plugin-buffsystem-buff-table-design`, `plugin-buffsystem-component-integration`, `plugin-buffsystem-ui-widgets`
 - ConvertTools: `plugin-converttools-sav-json-inspection`
+- DAS: `plugin-das-shrinking-zone`
 - DynamicSaveSystem: `plugin-dynamicsave-manager-setup`, `plugin-dynamicsave-qa-roundtrip`
 - EasyUltrawide: `plugin-easyultrawide-camera-fov`
+- FlexibleRecoilSystem: `plugin-flexible-recoil-patterns`
 - FuzzyLogicX: `plugin-fuzzylogicx-mamdani-ai`, `plugin-fuzzylogicx-rule-authoring`
+- GASAbilityTaskRegistry: `plugin-gas-ability-task-registry`
 - GamepadCoOp: `plugin-gamepadcoop-local-multiplayer`
 - InteractiveWorld: `plugin-interactiveworld-drawing-boards`, `plugin-interactiveworld-brushes-volumes`, `plugin-interactiveworld-rt-budget`
 - ObjectReplication: `plugin-objectreplication-uobject-net`

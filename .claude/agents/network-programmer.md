@@ -134,5 +134,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `plugin-objectreplication-uobject-net`, `plugin-stomp-websockets-client`, `plugin-tcpclient-binary-protocol`, `ue-iris-replication`
 
-**Also uses:** `plugin-buffsystem-component-integration`, `plugin-resourcecomp-health-widgets-net`, `plugin-simplehttpserver-local-api`, `security-audit`, `ue-core-types-and-containers`, `ue-debugging-techniques`, `ue-mover`, `ue-replication-audit`, `ue-weather-state-system`
+**Also uses:** `plugin-buffsystem-component-integration`, `plugin-das-shrinking-zone`, `plugin-gas-ability-task-registry`, `plugin-resourcecomp-health-widgets-net`, `plugin-simplehttpserver-local-api`, `security-audit`, `ue-core-types-and-containers`, `ue-debugging-techniques`, `ue-mover`, `ue-replication-audit`, `ue-weather-state-system`
 <!-- skill-routing:end -->
