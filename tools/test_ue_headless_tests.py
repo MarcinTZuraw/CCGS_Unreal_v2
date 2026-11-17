@@ -19,7 +19,7 @@ spec.loader.exec_module(rt)
 
 def case(name, exit_code=0, timed_out=False):
     d = FIX / name
-    log = (d / "editor.log").read_text(encoding="utf-8")
+    log = (d / "editor_log.txt").read_text(encoding="utf-8")
     return rt.decide(rt.parse_report(d / "report"), log, exit_code, timed_out)
 
 
@@ -73,10 +73,10 @@ class GauntletModes(unittest.TestCase):
 
     def test_resumed_crash_opt_in_reports_resume(self):
         d = FIX / "resumed_crash"
-        v, total, passed, failed, reason = rt.decide(rt.parse_report(d / "report"), (d / "editor.log").read_text(encoding="utf-8"), 0, False, "gauntlet", True)
+        v, total, passed, failed, reason = rt.decide(rt.parse_report(d / "report"), (d / "editor_log.txt").read_text(encoding="utf-8"), 0, False, "gauntlet", True)
         self.assertEqual(v, "PASS")
         self.assertIn("resumed", reason)
-        self.assertEqual(rt.resumes((d / "editor.log").read_text(encoding="utf-8")), 1)
+        self.assertEqual(rt.resumes((d / "editor_log.txt").read_text(encoding="utf-8")), 1)
 
     def test_boot_command(self):
         cmd = rt.gauntlet_cmd("E", "P.uproject", "", "out", "boot")
@@ -111,7 +111,7 @@ class Environment(unittest.TestCase):
         self.assertFalse(s["meets_required"])
 
     def test_sdk_build_error_pattern(self):
-        self.assertTrue(rt.SDK_BLOCK_RE.search((FIX / "build_sdk_error.log").read_text(encoding="utf-8")))
+        self.assertTrue(rt.SDK_BLOCK_RE.search((FIX / "build_sdk_error_log.txt").read_text(encoding="utf-8")))
 
     def test_run_timeout_kills(self):
         with tempfile.TemporaryDirectory() as d:

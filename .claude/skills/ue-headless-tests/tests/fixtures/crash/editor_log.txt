@@ -1,0 +1,3 @@
+LogInit: Display: Starting
+LogWindows: Error: === Critical error: ===
+LogWindows: Error: Assertion failed: Null assigned to TNotNull

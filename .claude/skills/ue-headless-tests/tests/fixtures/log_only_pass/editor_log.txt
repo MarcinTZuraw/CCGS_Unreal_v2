@@ -1,0 +1,2 @@
+LogAutomationController: Display: Test Completed. Result={Success} Name={A} Path={Project.Feature.A}
+LogAutomationCommandLine: Display: ...Automation Test Queue Empty 1 tests performed.
