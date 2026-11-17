@@ -5470,7 +5470,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: engine-programmer
     consumers: [sound-designer, tools-programmer]
-    plugin: "none"
+    plugin: "Metasound"
     role: ["programming", "audio"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp, sound, config]
@@ -5560,7 +5560,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: systems-designer
     consumers: [sound-designer, level-designer]
-    plugin: "none"
+    plugin: "AudioGameplayVolume"
     role: ["game-design", "audio", "level-design"]
     engine: ["5.7", "5.8"]
     content_kind: [sound, config]
@@ -5578,7 +5578,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: tools-programmer
     consumers: [sound-designer, qa-lead]
-    plugin: "none"
+    plugin: "Interchange"
     role: ["programming", "audio", "QA"]
     engine: ["5.7", "5.8"]
     content_kind: [sound]
