@@ -276,7 +276,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `consistency-check`, `design-system`, `disc-game-feel`, `genre-puzzle`, `map-systems`, `propagate-design-change`, `quick-design`, `team-combat`
+**Owner of:** `consistency-check`, `design-system`, `disc-game-feel`, `genre-puzzle`, `map-systems`, `propagate-design-change`, `quick-design`, `team-combat`, `unreal-ml-agents-reward-design`
 
-**Also uses:** `brainstorm`, `content-audit`, `create-epics`, `design-review`, `genre-card-game`, `genre-fps-shooter`, `genre-platformer`, `genre-roguelike`, `genre-rpg`, `genre-survival-crafting`, `genre-tower-defense`, `playtest-report`, `plugin-buffsystem-buff-table-design`, `plugin-fuzzylogicx-rule-authoring`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-resource-setup`, `prototype`, `reverse-document`, `review-all-gdds`, `ue-learning-agents-rewards-completions`, `ue-sequencer-anim-tools`, `ue-smart-objects`, `ue-weather-audio-and-gameplay-hooks`, `ue-weather-state-system`, `ux-design`
+**Also uses:** `brainstorm`, `content-audit`, `create-epics`, `design-review`, `genre-card-game`, `genre-fps-shooter`, `genre-platformer`, `genre-roguelike`, `genre-rpg`, `genre-survival-crafting`, `genre-tower-defense`, `playtest-report`, `plugin-buffsystem-buff-table-design`, `plugin-fuzzylogicx-rule-authoring`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-resource-setup`, `prototype`, `reverse-document`, `review-all-gdds`, `ue-learning-agents-rewards-completions`, `ue-sequencer-anim-tools`, `ue-smart-objects`, `ue-weather-audio-and-gameplay-hooks`, `ue-weather-state-system`, `unreal-ml-agents-behavior-training`, `ux-design`
 <!-- skill-routing:end -->

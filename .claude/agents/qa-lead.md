@@ -197,5 +197,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `bug-triage`, `playtest-report`, `qa-plan`, `regression-suite`, `skill-test`, `soak-test`, `team-qa`, `test-evidence-review`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-headless-tests`, `ue-perf-regression-compare`, `ue-skeleton-reimport-compat`
 
-**Also uses:** `day-one-patch`, `launch-checklist`, `peer-review`, `plugin-dynamicsave-qa-roundtrip`, `plugin-skill-extraction`, `skill-improve`, `smoke-check`, `story-done`, `story-readiness`, `team-polish`, `ue-csv-profiler`, `ue-debugging-techniques`, `ue-frame-budget-gates`, `ue-insights-headless-capture`, `ue-logging-and-assertions`, `ue-pcg-perf-budgets`, `ue-pcg-python-headless`, `ue-pie-python`
+**Also uses:** `day-one-patch`, `launch-checklist`, `peer-review`, `plugin-dynamicsave-qa-roundtrip`, `plugin-skill-extraction`, `skill-improve`, `smoke-check`, `story-done`, `story-readiness`, `team-polish`, `ue-csv-profiler`, `ue-debugging-techniques`, `ue-frame-budget-gates`, `ue-insights-headless-capture`, `ue-logging-and-assertions`, `ue-pcg-perf-budgets`, `ue-pcg-python-headless`, `ue-pie-python`, `unreal-ml-agents-behavior-training`, `unreal-ml-agents-blueprints-validation`, `unreal-ml-agents-environment-setup`
 <!-- skill-routing:end -->

@@ -4602,6 +4602,150 @@ skills:
     priority: low
     category: reference
 
+  - name: unreal-ml-agents-environment-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, tools-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["ml", "environment", "setup", "unrealmlagents", "training", "uacademy", "singleton", "ticking", "once", "frame", "mlagentport", "default", "reset", "quit"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: unreal-ml-agents-sensors-observations
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, performance-analyst]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ml", "sensors", "observations", "design", "unrealmlagents", "exists", "vectorsensor", "observation", "calls", "uraysensorcomponent", "distance", "first", "actor", "camera"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: unreal-ml-agents-behavior-training
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [game-designer, systems-designer, qa-lead]
+    plugin: "none"
+    role: ["programming", "game-design", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ml", "behavior", "training", "train", "unrealmlagents", "behaviour", "addreward", "setreward", "endepisode", "decisionrequester", "period", "action", "spec", "continuous"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: unreal-ml-agents-policy-inference
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, technical-director]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ml", "policy", "inference", "unrealmlagents", "without", "trainer", "implemented", "inferenceonly", "falls", "back", "heuristic", "bdeterministicinference", "unused", "deployment"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: unreal-ml-agents-commands-checkpoints
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [ai-programmer, devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ml", "commands", "checkpoints", "resume", "unrealmlagents", "training", "learn", "initialize", "envs", "base", "port", "checkpoint", "interval", "keep"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: unreal-ml-agents-heuristic-actionmasking
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, qa-tester]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["ml", "heuristic", "actionmasking", "unrealmlagents", "heuristics", "masks", "setdiscreteaction", "setcontinuousaction", "writediscreteactionmask", "setactionenabled", "invalid", "actions", "blocked", "scripted"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: unreal-ml-agents-reward-design
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: game-designer
+    consumers: [ai-programmer, systems-designer]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["ml", "reward", "design", "unrealmlagents", "rewards", "setreward", "addreward", "endepisode", "sparse", "success", "signal", "capped", "dense", "shaping"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: unreal-ml-agents-blueprints-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [qa-lead, tools-programmer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint]
+    keywords: ["ml", "blueprints", "validation", "validate", "unrealmlagents", "vectorobservationsize", "written", "observations", "truncate", "warnings", "observation", "count", "actionspec", "behaviorname"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

@@ -7,7 +7,7 @@ Product name: **CCGS for UE** (see `branding.json` and `docs/RELEASE-READINESS.m
 
 ## English
 
-A ready-to-use AI game studio for Claude Code, tuned for Unreal Engine 5.7.4 and 5.8.4: a hierarchy of 40 agents, 255 skills
+A ready-to-use AI game studio for Claude Code, tuned for Unreal Engine 5.7.4 and 5.8.4: a hierarchy of 40 agents, 263 skills
 (including `ue-*` Unreal skills), a daily journal with file locks so several agents never overwrite each other,
 a toolchain gate (agents are blocked until required programs are installed and logged in), and CI templates.
 
@@ -26,7 +26,7 @@ release builder), tests (`python tools/test_team.py` etc.), docs, spec (`docs/TE
 
 ## Polski
 
-Gotowe studio gier AI dla Claude Code, dostrojone do Unreal Engine 5.7.4 i 5.8.4: hierarchia 40 agentow, 255 skilli (w tym `ue-*`),
+Gotowe studio gier AI dla Claude Code, dostrojone do Unreal Engine 5.7.4 i 5.8.4: hierarchia 40 agentow, 263 skilli (w tym `ue-*`),
 dziennik pracy z blokadami plikow (agenci sie nie nadpisuja), bramka toolchain (agent czeka, az wymagane programy sa zainstalowane
 i zalogowane) oraz szablony CI.
 

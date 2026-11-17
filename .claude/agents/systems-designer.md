@@ -184,5 +184,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `balance-check`, `genre-card-game`, `genre-roguelike`, `genre-rpg`, `genre-survival-crafting`, `genre-tower-defense`, `plugin-buffsystem-buff-table-design`, `plugin-fuzzylogicx-rule-authoring`, `plugin-resourcecomp-damage-modifiers`, `ue-learning-agents-rewards-completions`, `ue-pcg-density-biomes`, `ue-pcg-runtime-generation`
 
-**Also uses:** `design-review`, `design-system`, `disc-game-ai`, `disc-procedural-gen`, `disc-save-systems`, `genre-puzzle`, `map-systems`, `plugin-dynamicsave-manager-setup`, `plugin-fuzzylogicx-mamdani-ai`, `plugin-resourcecomp-resource-setup`, `quick-design`, `team-combat`, `ue-learning-agents-interactor`, `ue-learning-agents-npc-bots`, `ue-pcg-graph-authoring`, `ue-pcg-landscape-splines`
+**Also uses:** `design-review`, `design-system`, `disc-game-ai`, `disc-procedural-gen`, `disc-save-systems`, `genre-puzzle`, `map-systems`, `plugin-dynamicsave-manager-setup`, `plugin-fuzzylogicx-mamdani-ai`, `plugin-resourcecomp-resource-setup`, `quick-design`, `team-combat`, `ue-learning-agents-interactor`, `ue-learning-agents-npc-bots`, `ue-pcg-graph-authoring`, `ue-pcg-landscape-splines`, `unreal-ml-agents-behavior-training`, `unreal-ml-agents-reward-design`
 <!-- skill-routing:end -->

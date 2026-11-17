@@ -10,6 +10,7 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 - FuzzyLogicX: `plugin-fuzzylogicx-mamdani-ai`, `plugin-fuzzylogicx-rule-authoring`
 - InteractiveWorld: `plugin-interactiveworld-drawing-boards`, `plugin-interactiveworld-brushes-volumes`, `plugin-interactiveworld-rt-budget`
 - ResourceCompPlugin: `plugin-resourcecomp-resource-setup`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-health-widgets-net`
+- UnrealMLAgents: `unreal-ml-agents-environment-setup`, `unreal-ml-agents-sensors-observations`, `unreal-ml-agents-behavior-training`, `unreal-ml-agents-policy-inference`, `unreal-ml-agents-commands-checkpoints`, `unreal-ml-agents-heuristic-actionmasking`, `unreal-ml-agents-reward-design`, `unreal-ml-agents-blueprints-validation`
 - metoda (bez wtyczki): `plugin-skill-extraction`
 
 ## Test cases
