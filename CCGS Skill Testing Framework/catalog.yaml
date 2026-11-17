@@ -7050,6 +7050,222 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-nianet-niagara-data-channels
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, gameplay-programmer]
+    plugin: "Niagara"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["nianet", "niagara", "data", "channels", "authored", "read", "written", "gameplay", "datachannel", "proof", "required", "complements", "general", "system"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-niagara-stateless
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [performance-analyst, tools-programmer]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["nianet", "niagara", "stateless", "emitter", "authored", "proven", "line", "required", "types", "exist", "both", "pins", "invent", "lightweightemitter"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-niagara-sim-stages
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [tools-programmer, performance-analyst]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, vfx]
+    keywords: ["nianet", "niagara", "sim", "stages", "simulation", "added", "verified", "simstage", "proof", "required", "complements", "module", "order", "custom"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-niagara-scalability
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["nianet", "niagara", "scalability", "effect", "type", "settings", "proven", "scale", "line", "qualitylevel", "complements", "budget", "audit", "checklist"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-niagara-baker
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, qa-lead]
+    plugin: "NiagaraSimCaching"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, texture, vfx]
+    keywords: ["nianet", "niagara", "baker", "output", "texture2d", "atlas", "frames", "simcache", "volume", "sparse", "static", "mesh", "needs", "proof"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-niagara-python
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [tools-programmer, engine-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx, level, python]
+    keywords: ["nianet", "niagara", "python", "headless", "validation", "inspects", "types", "data", "channels", "stateless", "simulation", "stages", "effect", "baker"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-niagara-perf
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [qa-lead, engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["nianet", "niagara", "perf", "written", "millisecond", "budget", "proven", "stat", "another", "sourced", "timing", "complements", "scalability"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-network-prediction
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: network-programmer
+    consumers: [engine-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["nianet", "network", "prediction", "official", "networkprediction", "plugin", "types", "proven", "netpred", "line", "complements", "iris", "replication", "mover"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-repgraph-vs-iris
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ue-replication-specialist
+    consumers: [network-programmer, engine-programmer]
+    plugin: "Beta"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["nianet", "repgraph", "vs", "iris", "replication", "graph", "compared", "alternative", "driver", "stacks", "line", "complements", "audit", "require"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-network-profiler
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: network-programmer
+    consumers: [performance-analyst, qa-lead]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["nianet", "network", "profiler", "capture", "taken", "netprofile", "console", "command", "nprof", "line", "required", "complements", "insights", "profile"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-push-model
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ue-replication-specialist
+    consumers: [network-programmer, engine-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["nianet", "push", "model", "replication", "dirtying", "proven", "line", "ispushmodelenabled", "mark", "property", "dirty", "unetpushmodelhelpers", "complements", "overview"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-nianet-net-perf
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [network-programmer, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [vfx]
+    keywords: ["nianet", "net", "perf", "written", "network", "bandwidth", "replication", "time", "budget", "proven", "netperf", "line", "sourced", "timing"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
