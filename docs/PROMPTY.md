@@ -62,3 +62,7 @@ Reszta notatek nie wchodzi do zestawu.
 - Jeden prompt na cały projekt: materiał, Niagara, Sequencer, drzewo zachowania, tabela i widżet naraz.
 
 To nie zmienia pinu.
+
+## Gotowe prompty agentów
+
+Indeks: [`docs/prompty/INDEX.md`](prompty/INDEX.md) — 200 promptów dla 40 agentów, każdy podpięty pod istniejący skill.
