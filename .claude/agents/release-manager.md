@@ -228,7 +228,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `day-one-patch`, `hotfix`, `launch-checklist`, `team-release`, `wf-itch-publish`, `wf-steam-publish`
+**Owner of:** `day-one-patch`, `hotfix`, `launch-checklist`, `team-release`, `ue-build-dedicated-server`, `ue-build-iostore-chunks`, `ue-build-patch-dlc`, `ue-build-shipping-harden`, `ue-build-uat-profiles`, `wf-itch-publish`, `wf-steam-publish`
 
-**Also uses:** `plugin-pico-online-setup`, `ue-build-package`, `ue-cine-mrq-mrg`, `ue-designops-crisis-comms`, `ue-metahuman-export-packaging`, `ue-movie-render-graph`, `ue-platform-targets`, `ue-sec-pak-signing-encryption`, `ue-sky-weather-performance`, `vsc-git-ccgs`
+**Also uses:** `plugin-pico-online-setup`, `ue-build-buildgraph`, `ue-build-ci-headless`, `ue-build-cook-zen-ddc`, `ue-build-crash-report`, `ue-build-package`, `ue-build-package-validate`, `ue-build-perf`, `ue-cine-mrq-mrg`, `ue-designops-crisis-comms`, `ue-metahuman-export-packaging`, `ue-movie-render-graph`, `ue-platform-targets`, `ue-sec-pak-signing-encryption`, `ue-sky-weather-performance`, `vsc-git-ccgs`
 <!-- skill-routing:end -->

@@ -9228,6 +9228,222 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-build-uat-profiles
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: release-manager
+    consumers: [devops-engineer, tools-programmer]
+    plugin: "none"
+    role: ["production", "build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["build", "uat", "profiles", "official", "buildcookrun", "flag", "profile", "chosen", "proven", "uatprofiles", "line", "complements", "package", "redo"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-buildgraph
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: devops-engineer
+    consumers: [release-manager, tools-programmer]
+    plugin: "none"
+    role: ["build/devops", "production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["build", "buildgraph", "official", "script", "listed", "exported", "line", "required", "complements", "profiles", "invent", "horde", "server"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-cook-zen-ddc
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: devops-engineer
+    consumers: [release-manager, engine-programmer]
+    plugin: "none"
+    role: ["build/devops", "production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["build", "cook", "zen", "ddc", "iterative", "incremental", "store", "graph", "proven", "cookzenddc", "line", "iterate", "cookincremental", "zenstore"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-iostore-chunks
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: release-manager
+    consumers: [devops-engineer, tools-programmer]
+    plugin: "none"
+    role: ["production", "build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["build", "iostore", "chunks", "containers", "chunk", "assignment", "proven", "line", "complements", "package", "signing", "encryption", "redo", "keys"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-patch-dlc
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: release-manager
+    consumers: [devops-engineer]
+    plugin: "none"
+    role: ["production", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["build", "patch", "dlc", "official", "release", "version", "packaging", "proven", "patchdlc", "line", "createreleaseversion", "basedonreleaseversion", "dlcname", "generatepatch"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-uba
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: devops-engineer
+    consumers: [engine-programmer, tools-programmer]
+    plugin: "none"
+    role: ["build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["build", "uba", "unrealbuildaccelerator", "enabled", "proven", "line", "nouba", "ballowubaexecutor", "horde", "server", "classic", "official", "launcher", "trees"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-crash-report
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: devops-engineer
+    consumers: [release-manager, qa-lead]
+    plugin: "none"
+    role: ["build/devops", "production", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["build", "crash", "report", "crashreportclient", "config", "symbol", "upload", "paths", "proven", "line", "quote", "fcrashreportcoreconfig", "ucrashreportersettings", "ucrashreportsprivacysettings"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-shipping-harden
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: release-manager
+    consumers: [devops-engineer, security-engineer]
+    plugin: "none"
+    role: ["production", "build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["build", "shipping", "harden", "package", "hardened", "official", "packaging", "settings", "flags", "proven", "ship", "line", "clientconfig", "fordistribution"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-ci-headless
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: devops-engineer
+    consumers: [qa-lead, release-manager]
+    plugin: "none"
+    role: ["build/devops", "QA", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["build", "ci", "headless", "official", "unattended", "buildcookrun", "packaging", "automation", "gauntlet", "tests", "emit", "line", "utf8output", "nop4"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-package-validate
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [devops-engineer, release-manager]
+    plugin: "none"
+    role: ["QA", "build/devops", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["build", "package", "validate", "cooked", "archived", "inventoried", "official", "tools", "python", "powershell", "proven", "line", "ucas", "unrealpak"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-perf
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [devops-engineer, release-manager]
+    plugin: "none"
+    role: ["tech-art/perf", "build/devops", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, config]
+    keywords: ["build", "perf", "cook", "compile", "duration", "measured", "against", "budget", "proven", "line", "complements", "runtime", "invent", "stat"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-build-dedicated-server
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: release-manager
+    consumers: [devops-engineer, engine-programmer]
+    plugin: "none"
+    role: ["production", "build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["build", "dedicated", "server", "official", "cook", "package", "proven", "line", "dedicatedserver", "serverconfig", "servertargetplatform", "complements", "platform", "targets"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
