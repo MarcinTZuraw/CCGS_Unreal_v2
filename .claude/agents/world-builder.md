@@ -173,7 +173,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `ue-landscape-and-foliage`, `ue-mass-city-population`, `ue-mass-crowd-zonegraph`, `ue-mesh-terrain`, `ue-pcg-framework`, `ue-pcg-landscape-splines`, `ue-pcg-partitioned-world`
+**Owner of:** `ue-chaos-destruction`, `ue-landscape-and-foliage`, `ue-mass-city-population`, `ue-mass-crowd-zonegraph`, `ue-mesh-terrain`, `ue-pcg-framework`, `ue-pcg-landscape-splines`, `ue-pcg-partitioned-world`
 
-**Also uses:** `plugin-interactiveworld-drawing-boards`, `team-level`, `team-narrative`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-fast-geometry-streaming`, `ue-interchange-58`, `ue-landscape-rvt-and-grass`, `ue-mass-representation-lod`, `ue-mass-spawning`, `ue-mass-world-partition`, `ue-master-material-authoring`, `ue-metahuman-crowds`, `ue-nanite-foliage`, `ue-pcg-density-biomes`, `ue-pcg-graph-authoring`, `ue-pcg-mesh-instancing`, `ue-pcg-runtime-generation`, `ue-procedural-vegetation`, `ue-sky-time-of-day`, `ue-weather-precipitation-surfaces`
+**Also uses:** `plugin-interactiveworld-drawing-boards`, `team-level`, `team-narrative`, `ue-auto-landscape-materials`, `ue-chaos-fields`, `ue-clouds-and-fog-authoring`, `ue-fast-geometry-streaming`, `ue-interchange-58`, `ue-landscape-rvt-and-grass`, `ue-mass-representation-lod`, `ue-mass-spawning`, `ue-mass-world-partition`, `ue-master-material-authoring`, `ue-metahuman-crowds`, `ue-nanite-foliage`, `ue-pcg-density-biomes`, `ue-pcg-graph-authoring`, `ue-pcg-mesh-instancing`, `ue-pcg-runtime-generation`, `ue-procedural-vegetation`, `ue-sky-time-of-day`, `ue-weather-precipitation-surfaces`
 <!-- skill-routing:end -->

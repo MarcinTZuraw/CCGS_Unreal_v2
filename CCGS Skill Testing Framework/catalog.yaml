@@ -5088,6 +5088,168 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-chaos-physics-assets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, unreal-specialist]
+    plugin: "ChaosRigidAsset"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["chaos", "physics", "assets", "official", "rigid", "bodies", "constraints", "authored", "proven", "skeletal", "mesh", "uphysicsasset", "uskeletalbodysetup", "fbodyinstance"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-destruction
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [engine-programmer, level-designer]
+    plugin: "Fracture"
+    role: ["env-art", "programming", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["chaos", "destruction", "official", "authored", "proven", "geometry", "collections", "ugeometrycollectioncomponent", "ageometrycollectionactor", "setenabledamagefromcollision", "crumblecluster", "applyexternalstrain", "fracture", "plugin"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-fields
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [world-builder, gameplay-programmer]
+    plugin: "FieldSystemPlugin"
+    role: ["game-design", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["chaos", "fields", "official", "field", "system", "commands", "authored", "applied", "ufieldsystemcomponent", "afieldsystemactor", "uradialfalloff", "uoperatorfield", "ucullingfield", "addfieldcommand"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-vehicles
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [systems-designer, engine-programmer]
+    plugin: "ChaosVehiclesPlugin"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["chaos", "vehicles", "official", "proven", "awheeledvehiclepawn", "uchaoswheeledvehiclemovementcomponent", "setthrottleinput", "getforwardspeed", "modular", "vehicle", "experimental", "amodularvehicleskeletalpawn"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-cloth-runtime
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [unreal-specialist, performance-analyst]
+    plugin: "ChaosCloth"
+    role: ["game-design", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["chaos", "cloth", "runtime", "official", "simulated", "proven", "uchaosclothcomponent", "uchaosclothasset", "uchaosclothassetinteractor", "getclothoutfitinteractor", "teleport", "thresholds", "panel", "editor"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-flesh
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [engine-programmer, systems-designer]
+    plugin: "ChaosFlesh"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["chaos", "flesh", "official", "deformable", "assets", "proven", "chaosflesh", "plugin", "ufleshasset", "ufleshcomponent", "udeformabletetrahedralcomponent", "setrestcollection", "dataflow", "setters"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-ragdoll
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, animation]
+    keywords: ["chaos", "ragdoll", "official", "physical", "animation", "skeletal", "mesh", "uphysicalanimationcomponent", "applyphysicalanimationprofilebelow", "setallbodiesbelowphysicsblendweight", "fanimnode", "rigidbody", "physicscontrol", "beta"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, tools-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["chaos", "perf", "budgets", "official", "physics", "written", "proven", "statgroup", "chaossolver", "geometrycollection", "chaosvehicle", "chaoscloth", "body", "counts"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-chaos-python-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-lead, engine-programmer]
+    plugin: "PythonScriptPlugin"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["chaos", "python", "validation", "official", "headless", "scenes", "pythonscriptplugin", "executepythonscript", "pythonscript", "executepythoncommand", "ispythonavailable", "optional", "achaoscachemanager", "emits"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
