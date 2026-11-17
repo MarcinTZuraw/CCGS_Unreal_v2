@@ -5970,6 +5970,96 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-narrativeinventory-server-items
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [gameplay-programmer, security-engineer, qa-tester]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "narrativeinventory", "server", "items", "narrative", "inventory", "consumed", "removed", "looted", "stored", "multiplayer", "unarrativeinventorycomponent", "rpcs", "unarrativeitem"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-narrativeinventory-save-load
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [network-programmer, qa-tester]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "narrativeinventory", "save", "load", "narrative", "inventory", "contents", "saved", "loaded", "unarrativeinventorycomponent", "deletesave", "uinventorysavegame", "fnarrativesaveditem", "covers"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-gridinventory-grid-placement
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [systems-designer, qa-tester]
+    plugin: "none"
+    role: ["programming", "game-design", "QA"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "gridinventory", "grid", "placement", "items", "placed", "uinventory", "finventoryslot", "ugriditem", "overlap", "checks", "rotation", "stacking", "splitting"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-gridinventory-ui-windows
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [ue-umg-specialist, ux-designer, qa-tester]
+    plugin: "none"
+    role: ["programming", "ui/ux", "QA"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "gridinventory", "ui", "windows", "screens", "built", "switched", "uinventorylayoutwidget", "ugridwindowslayoutwidget", "draggable", "inventory", "inspect", "split", "transfer"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-simpleinventory-bag-shop
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [economy-designer, qa-tester]
+    plugin: "none"
+    role: ["programming", "game-design", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "simpleinventory", "bag", "shop", "simpleinventorysystem", "components", "item", "pickups", "itemsbag", "shopitem", "lists", "name", "based", "identity"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

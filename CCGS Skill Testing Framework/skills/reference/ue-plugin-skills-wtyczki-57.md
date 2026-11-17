@@ -1,6 +1,6 @@
 # Spec: plugin-derived CCGS skills (stream "skille z wtyczek 5.7", provenance wlasny_PP)
 
-Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczki zainstalowanej dla UE 5.7 w folderze `_Przeniesione_z_5_5`. Wtyczka zachowuje swój tag licencji (`licencja_nieznana` = tylko nauka i testy, nigdy P.P. ani produkt sprzedawany; Apache-2.0 = z zachowaniem noty i atrybucji). Tekst skilla, przepisy C++ i Blueprint są własne (`wlasny_PP`), pisane od zera; nic nie jest kopiowane ani tłumaczone linia po linii. Dostępność na 5.8.4: "nie sprawdzone (port 5.8 zablokowany SDK)", chyba że skill podaje kontrolę identyfikatorów w drzewie 5.8.4. Wyjątki: `plugin-skill-extraction` to skill metody (bez wtyczki); skille `unreal-ml-agents-*` opisują UnrealMLAgents (Apache-2.0, LICENSE + LICENSE.unity) przeanalizowaną z folderu Marketplace UE 5.5 - NIE jest przeniesiona ani zainstalowana dla 5.7.4.
+Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczki zainstalowanej dla UE 5.7 w folderze `_Przeniesione_z_5_5`. Wtyczka zachowuje swój tag licencji (`licencja_nieznana` = tylko nauka i testy, nigdy P.P. ani produkt sprzedawany; Apache-2.0 = z zachowaniem noty i atrybucji). Tekst skilla, przepisy C++ i Blueprint są własne (`wlasny_PP`), pisane od zera; nic nie jest kopiowane ani tłumaczone linia po linii. Dostępność na 5.8.4: "nie sprawdzone (port 5.8 zablokowany SDK)", chyba że skill podaje kontrolę identyfikatorów w drzewie 5.8.4. Wyjątki: `plugin-skill-extraction` to skill metody (bez wtyczki); skille `unreal-ml-agents-*` opisują UnrealMLAgents (Apache-2.0, LICENSE + LICENSE.unity) przeanalizowaną z folderu Marketplace UE 5.5 - NIE jest przeniesiona ani zainstalowana dla 5.7.4. Skille `plugin-narrativeinventory-*`, `plugin-gridinventory-*` i `plugin-simpleinventory-*` opisują wtyczki z Fab zainstalowane bezpośrednio w `Engine/Plugins/Marketplace` (nie w `_Przeniesione_z_5_5`); każdy skill podaje własny folder i dostępność na 5.8.4 sprawdzoną w kodzie (GridInventory: brak dla 5.8).
 
 ## Skills by source plugin
 
@@ -14,12 +14,15 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 - FuzzyLogicX: `plugin-fuzzylogicx-mamdani-ai`, `plugin-fuzzylogicx-rule-authoring`
 - GASAbilityTaskRegistry: `plugin-gas-ability-task-registry`
 - GamepadCoOp: `plugin-gamepadcoop-local-multiplayer`
+- GridInventory: `plugin-gridinventory-grid-placement`, `plugin-gridinventory-ui-windows`
 - InteractiveWorld: `plugin-interactiveworld-drawing-boards`, `plugin-interactiveworld-brushes-volumes`, `plugin-interactiveworld-rt-budget`
+- NarrativeInventory: `plugin-narrativeinventory-server-items`, `plugin-narrativeinventory-save-load`
 - ObjectReplication: `plugin-objectreplication-uobject-net`
 - PolygonButton: `plugin-polygonbutton-shaped-hit-areas`
 - ResourceCompPlugin: `plugin-resourcecomp-resource-setup`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-health-widgets-net`
 - STOMPWebSockets: `plugin-stomp-websockets-client`
 - SimpleHttpServer: `plugin-simplehttpserver-local-api`
+- SimpleInventorySystem: `plugin-simpleinventory-bag-shop`
 - TCPClientPlugin: `plugin-tcpclient-binary-protocol`
 - UnrealMLAgents: `unreal-ml-agents-environment-setup`, `unreal-ml-agents-sensors-observations`, `unreal-ml-agents-behavior-training`, `unreal-ml-agents-policy-inference`, `unreal-ml-agents-commands-checkpoints`, `unreal-ml-agents-heuristic-actionmasking`, `unreal-ml-agents-reward-design`, `unreal-ml-agents-blueprints-validation`
 - WidgetManagerService: `plugin-widgetmanager-layered-hud`
