@@ -536,10 +536,13 @@ jobs:
 
       # -stdout -FullStdOutLogOutput: without them the editor prints nothing
       # here, and the results are only in Saved/Logs/.
+      # -muteaudio, not -nosound: -nosound stops the audio device from starting
+      # (FApp::CanEverRenderAudio), so audio tests would pass with no sound playing;
+      # -muteaudio keeps audio rendering but silent.
       - name: Run Automation Tests
         run: |
           "$UE_ROOT/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "${{ github.workspace }}/@CIPROJECT@.uproject" \
-            -nullrhi -nosound \
+            -nullrhi -muteaudio \
             -ExecCmds="Automation RunTests @CIPROJECT@.; Quit" \
             -unattended -stdout -FullStdOutLogOutput
         shell: bash --noprofile --norc -eo pipefail "{0}"
