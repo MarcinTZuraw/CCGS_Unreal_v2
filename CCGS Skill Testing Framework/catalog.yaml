@@ -4458,6 +4458,150 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-learning-agents-interactor
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [ai-programmer, systems-designer]
+    plugin: "LearningAgents"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["learning", "interactor", "official", "authored", "observation", "action", "schemas", "specify", "ulearningagentsobservations", "actions", "gatherobservations", "performactions", "compatibility", "hashes"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-learning-agents-training
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["learning", "training", "official", "imitation", "started", "headless", "ulearningagentsppotrainer", "begintraining", "processexperience", "python", "trainer", "ulearningsocketppotrainerservercommandlet", "logs", "episodes"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-learning-agents-rewards-completions
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [game-designer, ai-programmer]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["learning", "rewards", "completions", "official", "designed", "gathered", "gatheragentreward", "gatheragentcompletion", "ulearningagentstrainingenvironment", "ulearningagentsrewards", "elearningagentscompletion"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-learning-agents-recording-imitation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [gameplay-programmer, ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["learning", "recording", "imitation", "demonstrations", "recorded", "official", "ulearningagentsrecorder", "ulearningagentsrecording", "training", "ulearningagentsimitationtrainer", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-learning-agents-inference
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["learning", "inference", "trained", "official", "policy", "loaded", "ulearningagentspolicy", "runinference", "encoder", "decoder", "network", "assets", "nneruntimebasiccpu", "logs"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-learning-agents-npc-bots
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, systems-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["learning", "npc", "bots", "player", "driven", "official", "policy", "manager", "interactor", "inference", "hooked", "pawn", "controller", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-learning-agents-inference-perf
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [ai-programmer, engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["learning", "inference", "perf", "official", "time", "step", "budgets", "checked", "wall", "clock", "around", "ulearningagentspolicy", "runinference", "count"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-learning-agents-vs-unrealmlagents
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: technical-director
+    consumers: [producer, ai-programmer]
+    plugin: "LearningAgents"
+    role: ["programming", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["learning", "vs", "unrealmlagents", "choosing", "between", "epic", "built", "plugin", "third", "party", "port", "unity", "apache", "default"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

@@ -128,7 +128,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-ai-behavior-trees-utility-ai`, `disc-game-ai`, `plugin-fuzzylogicx-mamdani-ai`, `ue-behavior-trees`, `ue-cpp-state-trees`, `ue-mass-ai`, `ue-metahuman-crowds`, `ue-smart-objects`
+**Owner of:** `disc-ai-behavior-trees-utility-ai`, `disc-game-ai`, `plugin-fuzzylogicx-mamdani-ai`, `ue-behavior-trees`, `ue-cpp-state-trees`, `ue-learning-agents-npc-bots`, `ue-mass-ai`, `ue-metahuman-crowds`, `ue-smart-objects`
 
-**Also uses:** `plugin-buffsystem-component-integration`, `plugin-fuzzylogicx-rule-authoring`, `ue-core-types-and-containers`, `ue-debugging-techniques`, `ue-weather-audio-and-gameplay-hooks`
+**Also uses:** `plugin-buffsystem-component-integration`, `plugin-fuzzylogicx-rule-authoring`, `ue-core-types-and-containers`, `ue-debugging-techniques`, `ue-learning-agents-inference`, `ue-learning-agents-inference-perf`, `ue-learning-agents-interactor`, `ue-learning-agents-recording-imitation`, `ue-learning-agents-rewards-completions`, `ue-learning-agents-training`, `ue-learning-agents-vs-unrealmlagents`, `ue-weather-audio-and-gameplay-hooks`
 <!-- skill-routing:end -->
