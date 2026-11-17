@@ -76,8 +76,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - NEVER use an API, class, plugin, console variable or editor feature that is not available on the active pin (5.7.4 or 5.8.4); 5.9-only or unreleased features are forbidden.
 - NEVER guess a function, class, CVar, asset or file name: cite the engine source path under the installed engine, a versioned Epic doc URL (`?application_version=5.7` or `5.8`) or a file in this repository, or report NOT SOURCEABLE.
 - NEVER pass `-nullrhi` on either pin; use `-RenderOffScreen`.
-- NEVER pass `-nosound` on a proof host: `FApp::CanEverRenderAudio()` disables the audio device manager when `-nosound` is present without `-enablesound`.
-- NEVER report PASS when the `CCGS_AUDIO` line is missing or when a written FAIL threshold is crossed.
+- NEVER pass `-nosound` on a proof host that plays or checks sound: `FApp::CanEverRenderAudio()` disables the audio device manager when `-nosound` is present without `-enablesound`; use `-muteaudio` to silence it.
+- NEVER report PASS when the `CCGS_CINE SEQ` line is missing or when a written FAIL threshold is crossed.
 - NEVER invent `UMovieSceneSubSequenceSection`; the official subsequence section is `UMovieSceneSubSection`.
 - NEVER treat this skill as a C++ playback or Movie Render Graph skill.
 - NEVER enable plugin `Takes` without a lock and sign-off when it is not already on.
