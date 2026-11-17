@@ -182,7 +182,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
-**Owner of:** `balance-check`, `genre-card-game`, `genre-roguelike`, `genre-rpg`, `genre-survival-crafting`, `genre-tower-defense`, `plugin-buffsystem-buff-table-design`, `plugin-fuzzylogicx-rule-authoring`, `plugin-resourcecomp-damage-modifiers`
+**Owner of:** `balance-check`, `genre-card-game`, `genre-roguelike`, `genre-rpg`, `genre-survival-crafting`, `genre-tower-defense`, `plugin-buffsystem-buff-table-design`, `plugin-fuzzylogicx-rule-authoring`, `plugin-resourcecomp-damage-modifiers`, `ue-pcg-density-biomes`, `ue-pcg-runtime-generation`
 
-**Also uses:** `design-review`, `design-system`, `disc-game-ai`, `disc-procedural-gen`, `disc-save-systems`, `genre-puzzle`, `map-systems`, `plugin-dynamicsave-manager-setup`, `plugin-fuzzylogicx-mamdani-ai`, `plugin-resourcecomp-resource-setup`, `quick-design`, `team-combat`
+**Also uses:** `design-review`, `design-system`, `disc-game-ai`, `disc-procedural-gen`, `disc-save-systems`, `genre-puzzle`, `map-systems`, `plugin-dynamicsave-manager-setup`, `plugin-fuzzylogicx-mamdani-ai`, `plugin-resourcecomp-resource-setup`, `quick-design`, `team-combat`, `ue-pcg-graph-authoring`, `ue-pcg-landscape-splines`
 <!-- skill-routing:end -->

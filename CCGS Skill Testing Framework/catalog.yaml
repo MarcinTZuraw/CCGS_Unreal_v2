@@ -4296,6 +4296,168 @@ skills:
     priority: medium
     category: analysis
 
+  - name: ue-pcg-graph-authoring
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: level-designer
+    consumers: [world-builder, systems-designer]
+    plugin: "none"
+    role: ["level-design", "env-art", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, level]
+    keywords: ["pcg", "graph", "authoring", "subgraph", "authored", "parameterized", "wired", "nodes", "pins", "parameters", "standalone", "flag", "blueprint", "elements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-density-biomes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [world-builder, level-designer]
+    plugin: "PCGBiomeCore"
+    role: ["game-design", "env-art", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["pcg", "density", "biomes", "placement", "filters", "official", "epic", "biome", "samples", "pcgbiomecore", "pcgbiomesample", "judged", "complements", "framework"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-mesh-instancing
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [world-builder, performance-analyst]
+    plugin: "PCGFastGeoInterop"
+    role: ["programming", "env-art", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, material, level]
+    keywords: ["pcg", "mesh", "instancing", "graph", "spawns", "static", "meshes", "assigns", "materials", "chooses", "hism", "componentless", "spawner", "managed"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-custom-nodes-cpp
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [tools-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, level]
+    keywords: ["pcg", "custom", "nodes", "node", "added", "upcgsettings", "plus", "ipcgelement", "including", "module", "setup", "compile", "generate", "proof"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-python-headless
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-lead, performance-analyst]
+    plugin: "none"
+    role: ["programming", "QA", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level, python]
+    keywords: ["pcg", "python", "headless", "graph", "generated", "unrealeditor", "script", "logging", "instance", "count", "generation", "time", "failing", "above"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-partitioned-world
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [level-designer, engine-programmer]
+    plugin: "none"
+    role: ["env-art", "level-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["pcg", "partitioned", "world", "component", "partition", "biscomponentpartitioned", "apcgpartitionactor", "apcgworldactor", "generated", "upcgworldpartitionbuilder", "complements", "framework"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-runtime-generation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [engine-programmer, world-builder]
+    plugin: "none"
+    role: ["game-design", "programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level, config, python]
+    keywords: ["pcg", "runtime", "generation", "component", "generateatruntime", "radii", "upcggensourcecomponent", "runtimegeneration", "cvars", "enable", "pooling", "componentless", "primitives", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["pcg", "perf", "budgets", "generation", "time", "instance", "caps", "node", "fcalltime", "fextracapture", "checked", "preparedata", "execution", "total"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-landscape-splines
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [level-designer, systems-designer]
+    plugin: "none"
+    role: ["env-art", "level-design", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["pcg", "landscape", "splines", "samples", "spline", "builds", "polygon2d", "outlines", "lays", "streets", "along", "data", "actor", "wait"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

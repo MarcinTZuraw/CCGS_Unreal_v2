@@ -85,6 +85,15 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-procedural-vegetation`
 - `ue-world-partition`
 - `ue-fast-geometry-streaming`
+- `ue-pcg-custom-nodes-cpp`
+- `ue-pcg-density-biomes`
+- `ue-pcg-graph-authoring`
+- `ue-pcg-landscape-splines`
+- `ue-pcg-mesh-instancing`
+- `ue-pcg-partitioned-world`
+- `ue-pcg-perf-budgets`
+- `ue-pcg-python-headless`
+- `ue-pcg-runtime-generation`
 
 ## Merged references (quodsoler, MIT)
 

@@ -267,7 +267,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `ue-cpp-project-context`, `ue-ik-rig-setup`
+**Owner of:** `ue-cpp-project-context`, `ue-ik-rig-setup`, `ue-pcg-mesh-instancing`
 
 **Also uses:** `disc-performance-optimization`, `plugin-skill-extraction`, `setup-engine`, `ue-abp-species-presets`, `ue-build-package`, `ue-control-rig-authoring`, `ue-core-types-and-containers`, `ue-editor-bridge-574`, `ue-ik-batch-retarget-python`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-metahuman-runtime`, `ue-navigating-engine-source`, `ue-pie-python`, `ue-skeleton-reimport-compat`, `ue-subsystems`, `ue-unreal-mcp`
 <!-- skill-routing:end -->
