@@ -6600,6 +6600,42 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-mcp-agent-skills
+    spec: CCGS Skill Testing Framework/skills/reference/ue-mcp-toolsets.md
+    owner: tools-programmer
+    consumers: [unreal-specialist, systems-designer]
+    plugin: "ToolsetRegistry"
+    role: ["programming", "game-design"]
+    engine: ["5.8"]
+    content_kind: [docs]
+    keywords: ["mcp", "editor", "uagentskill", "uagentskilltoolset", "toolset", "registry", "created", "updated", "reviewed", "control", "report", "assessed", "harness"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mcp-live-operations
+    spec: CCGS Skill Testing Framework/skills/reference/ue-unreal-mcp.md
+    owner: tools-programmer
+    consumers: [devops-engineer, qa-lead]
+    plugin: "none"
+    role: ["programming", "build/devops", "QA"]
+    engine: ["5.8"]
+    content_kind: [docs]
+    keywords: ["mcp", "live", "operations", "session", "needs", "proxy", "multi", "editor", "setup", "recovery", "safety", "rules", "toolset", "discovery"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
