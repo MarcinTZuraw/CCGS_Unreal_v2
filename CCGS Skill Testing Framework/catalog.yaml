@@ -7266,6 +7266,294 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-designops-season-cadence
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: live-ops-designer
+    consumers: [producer, community-manager]
+    plugin: "none"
+    role: ["game-design", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "season", "cadence", "calendar", "content", "proven", "line", "invent", "battle", "pass", "tracks", "live", "event", "sections"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-live-event-gdd
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: live-ops-designer
+    consumers: [game-designer, economy-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "live", "event", "gdd", "goals", "timing", "rewards", "exit", "proven", "eventgdd", "line", "invent", "season", "calendar"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-battle-pass
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: live-ops-designer
+    consumers: [economy-designer, systems-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "battle", "pass", "track", "tiers", "duration", "premium", "free", "economy", "proven", "battlepass", "line", "invent", "season"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-retention-kpis
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: live-ops-designer
+    consumers: [analytics-engineer, producer]
+    plugin: "none"
+    role: ["game-design", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["designops", "retention", "kpis", "window", "formula", "source", "event", "live", "game", "proven", "retain", "line", "invent", "analytics"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-crisis-comms
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: community-manager
+    consumers: [producer, release-manager]
+    plugin: "none"
+    role: ["production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "crisis", "comms", "incident", "communication", "plan", "severity", "owner", "first", "hour", "steps", "player", "message", "proven"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-social-calendar
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: community-manager
+    consumers: [live-ops-designer, producer]
+    plugin: "none"
+    role: ["production", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "social", "calendar", "player", "facing", "community", "post", "proven", "line", "invent", "content", "drop", "dates", "publish"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-moderation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: community-manager
+    consumers: [producer, writer]
+    plugin: "none"
+    role: ["production", "narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "moderation", "standing", "community", "rules", "action", "evidence", "appeal", "proven", "line", "moderate", "live", "channel", "write"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-feedback-triage
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: community-manager
+    consumers: [qa-lead, producer]
+    plugin: "none"
+    role: ["production", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "feedback", "triage", "player", "routed", "community", "design", "proven", "line", "open", "tickets", "reply", "players", "rewrite"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-loot-datatables
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: economy-designer
+    consumers: [systems-designer, gameplay-programmer]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "loot", "datatables", "drop", "tables", "proven", "official", "udatatable", "ucurvetable", "apis", "line", "invent", "custom", "subsystem"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-source-sink
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: economy-designer
+    consumers: [live-ops-designer, systems-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "source", "sink", "faucet", "rates", "existing", "currencies", "proven", "line", "invent", "currency", "type", "loot", "datatable"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-currency
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: economy-designer
+    consumers: [systems-designer, live-ops-designer]
+    plugin: "none"
+    role: ["game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "currency", "types", "identity", "stack", "exchange", "proven", "line", "invent", "faucet", "sink", "rate", "model", "loot"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-text-scaling
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: accessibility-specialist
+    consumers: [ui-programmer, ux-designer]
+    plugin: "none"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, config]
+    keywords: ["designops", "text", "scaling", "slate", "application", "scale", "proven", "textscale", "line", "resolutionscale", "typography", "invent", "gameusersettings", "property"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-cvd-mode
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: accessibility-specialist
+    consumers: [ui-programmer, ux-designer]
+    plugin: "none"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["designops", "cvd", "mode", "player", "facing", "colour", "vision", "deficiency", "persisted", "applied", "cvdmode", "line", "invent", "colorvisiondeficiency"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-motor-cognitive
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: accessibility-specialist
+    consumers: [ux-designer, ui-programmer]
+    plugin: "none"
+    role: ["ui/ux", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "motor", "cognitive", "accessibility", "screen", "focus", "labels", "navigation", "confirmations", "proven", "motorcog", "line", "invent", "setaccessibletext"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-rtl
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: localization-lead
+    consumers: [ui-programmer, writer]
+    plugin: "none"
+    role: ["narrative", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["designops", "rtl", "right", "left", "culture", "widget", "flow", "text", "shaping", "proven", "line", "prefer", "setcurrentlanguage", "setcurrentlocale"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-designops-vo-loc
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: localization-lead
+    consumers: [audio-director, writer]
+    plugin: "none"
+    role: ["narrative", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound]
+    keywords: ["designops", "vo", "loc", "localized", "voice", "official", "udialoguewave", "udialoguevoice", "assets", "proven", "voloc", "line", "invent", "spoken"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

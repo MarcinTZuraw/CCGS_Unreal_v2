@@ -161,5 +161,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `disc-audio-design`, `team-audio`, `ue-audio-insights`, `ue-audio-modulation`, `ue-metasound-node-config`
 
-**Also uses:** `ue-audio-concurrency-voices`, `ue-audio-metasound-assets`, `ue-audio-perf-budgets`, `ue-audio-submix-spatial`, `ue-audio-subtitles`, `ue-metasounds`, `ue-weather-audio-and-gameplay-hooks`
+**Also uses:** `ue-audio-concurrency-voices`, `ue-audio-metasound-assets`, `ue-audio-perf-budgets`, `ue-audio-submix-spatial`, `ue-audio-subtitles`, `ue-designops-vo-loc`, `ue-metasounds`, `ue-weather-audio-and-gameplay-hooks`
 <!-- skill-routing:end -->

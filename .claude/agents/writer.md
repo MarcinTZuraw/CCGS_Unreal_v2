@@ -153,7 +153,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Also uses:** `disc-dialogue-systems`, `genre-visual-novel`, `localize`, `team-narrative`, `ue-cine-dialogue-subtitles`, `ue-ui-localization-gather`, `vsc-markdown-docs`
+**Also uses:** `disc-dialogue-systems`, `genre-visual-novel`, `localize`, `team-narrative`, `ue-cine-dialogue-subtitles`, `ue-designops-moderation`, `ue-designops-rtl`, `ue-designops-vo-loc`, `ue-ui-localization-gather`, `vsc-markdown-docs`
 
 
 **Owner of:** `ue-ui-string-tables`

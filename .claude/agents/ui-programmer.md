@@ -147,5 +147,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `plugin-buffsystem-ui-widgets`, `plugin-gridinventory-ui-windows`, `plugin-polygonbutton-shaped-hit-areas`, `plugin-resourcecomp-health-widgets-net`, `plugin-widgetmanager-layered-hud`, `ue-audio-subtitles`, `ue-motion-design`, `ue-ui-commonui-actions`, `ue-ui-widget-invalidation`
 
-**Also uses:** `disc-game-ui-ux`, `plugin-accessibility-audio-captions`, `team-ui`, `ue-core-types-and-containers`, `ue-enhanced-input`, `ue-ui-accessibility-hud`, `ue-ui-accessibility-screen-reader`, `ue-ui-import-fonts`, `ue-ui-mvvm`, `ue-ui-perf-budgets`, `ue-ui-python-validation`, `ue-ui-string-tables`, `ue-umg-commonui`
+**Also uses:** `disc-game-ui-ux`, `plugin-accessibility-audio-captions`, `team-ui`, `ue-core-types-and-containers`, `ue-designops-cvd-mode`, `ue-designops-motor-cognitive`, `ue-designops-rtl`, `ue-designops-text-scaling`, `ue-enhanced-input`, `ue-ui-accessibility-hud`, `ue-ui-accessibility-screen-reader`, `ue-ui-import-fonts`, `ue-ui-mvvm`, `ue-ui-perf-budgets`, `ue-ui-python-validation`, `ue-ui-string-tables`, `ue-umg-commonui`
 <!-- skill-routing:end -->
