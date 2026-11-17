@@ -138,5 +138,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `skill-improve`, `ue-cpp-editor-tools`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-interchange-58`, `ue-mcp-toolsets`, `ue-pie-python`, `ue-plugin-dev`, `ue-unreal-mcp`
 
-**Also uses:** `skill-test`, `test-helpers`, `toolchain-check`, `toolchain-setup`, `ue-ai-assistant`, `ue-asset-pipeline`, `ue-automation-tests`, `ue-build-package`, `ue-cpp-data-assets-tables`, `ue-headless-tests`, `ue-import-interchange`, `ue-navigating-engine-source`, `ue-niagara-custom-modules`, `ue-pcg-framework`, `ue-subsystems`
+**Also uses:** `plugin-converttools-sav-json-inspection`, `plugin-skill-extraction`, `skill-test`, `test-helpers`, `toolchain-check`, `toolchain-setup`, `ue-ai-assistant`, `ue-asset-pipeline`, `ue-automation-tests`, `ue-build-package`, `ue-cpp-data-assets-tables`, `ue-headless-tests`, `ue-import-interchange`, `ue-navigating-engine-source`, `ue-niagara-custom-modules`, `ue-pcg-framework`, `ue-subsystems`
 <!-- skill-routing:end -->

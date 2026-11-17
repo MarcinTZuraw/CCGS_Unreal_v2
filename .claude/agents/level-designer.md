@@ -172,7 +172,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-level-design`, `disc-procedural-gen`, `team-level`, `ue-world-partition`
+**Owner of:** `disc-level-design`, `disc-procedural-gen`, `plugin-interactiveworld-brushes-volumes`, `team-level`, `ue-world-partition`
 
 **Also uses:** `ue-editor-sandboxes`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-mesh-terrain`, `ue-pcg-framework`, `ue-sky-time-of-day`, `ue-smart-objects`
 <!-- skill-routing:end -->

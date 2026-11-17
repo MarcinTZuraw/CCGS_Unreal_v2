@@ -3864,6 +3864,276 @@ skills:
     priority: medium
     category: reference
 
+  - name: plugin-skill-extraction
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-director
+    consumers: [producer, unreal-specialist, tools-programmer, technical-artist, qa-lead]
+    plugin: "none"
+    role: ["programming", "production", "tech-art/perf", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["plugin", "extraction", "generic", "method", "break", "many", "role", "content", "kind", "identify", "module", "extract", "prompt", "verify"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-buffsystem-buff-table-design
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: systems-designer
+    consumers: [game-designer, gameplay-programmer, qa-tester]
+    plugin: "none"
+    role: ["game-design", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "buffsystem", "buff", "table", "design", "datatable", "information", "stack", "trigger", "removal", "bufftype", "priority", "replacement", "debuff"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-buffsystem-component-integration
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [network-programmer, ue-replication-specialist, ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "buffsystem", "component", "integration", "abuffactorbase", "activation", "native", "events", "flow", "ticks", "durations", "server", "pitfalls", "pawn"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-buffsystem-ui-widgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [ue-umg-specialist, ux-designer]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "buffsystem", "ui", "widgets", "feeds", "buff", "buffwidgetboxbase", "binds", "delegates", "creates", "buffwidgetbase", "effect", "status", "icon"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-resourcecomp-resource-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [systems-designer, game-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "resourcecomp", "resource", "setup", "tune", "uresourcecomponentbase", "resources", "health", "stamina", "mana", "regen", "amount", "rate", "delay"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-resourcecomp-damage-modifiers
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: systems-designer
+    consumers: [gameplay-programmer, qa-tester, game-designer]
+    plugin: "none"
+    role: ["game-design", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "resourcecomp", "damage", "modifiers", "author", "udamagemodificationdata", "rules", "uhealthresource", "channel", "multiply", "override", "modify", "damagetype", "bone"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-resourcecomp-health-widgets-net
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [network-programmer, ux-designer]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "resourcecomp", "health", "widgets", "net", "uhealthresourcewithui", "screen", "overhead", "bars", "visibility", "modes", "widget", "component", "settings"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-interactiveworld-drawing-boards
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [art-director, world-builder]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, material]
+    keywords: ["plugin", "interactiveworld", "drawing", "boards", "work", "aworlddrawingboard", "render", "targets", "pixel", "aligned", "canvas", "simulate", "materials", "displacement"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-interactiveworld-brushes-volumes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: level-designer
+    consumers: [technical-artist, gameplay-programmer]
+    plugin: "none"
+    role: ["level-design", "tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "interactiveworld", "brushes", "volumes", "place", "uinteractbrush", "characters", "wheels", "projectiles", "aworldinteractvolume", "areas", "wake", "drawing", "boards"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-interactiveworld-rt-budget
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: performance-analyst
+    consumers: [technical-artist, qa-tester]
+    plugin: "none"
+    role: ["tech-art/perf", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "interactiveworld", "rt", "budget", "render", "targets", "draw", "passes", "rtsize", "format", "memory", "math", "sleeptime", "movement"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-dynamicsave-manager-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [systems-designer, qa-tester]
+    plugin: "none"
+    role: ["programming", "game-design", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "dynamicsave", "manager", "setup", "dynamicsavesystem", "adynamicsavemanager", "filters", "actor", "component", "object", "classes", "savegame", "flag", "udynamicsavecomponent"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-dynamicsave-qa-roundtrip
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: qa-tester
+    consumers: [qa-lead, gameplay-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "dynamicsave", "qa", "roundtrip", "plan", "dynamicsavesystem", "saves", "round", "trip", "matrix", "placed", "spawned", "destroyed", "hidden"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-converttools-sav-json-inspection
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: qa-tester
+    consumers: [tools-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "converttools", "sav", "json", "inspection", "editor", "window", "convert", "usavegame", "files", "back", "debugging", "converts", "fjsonobjectconverter"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-fuzzylogicx-mamdani-ai
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, systems-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["plugin", "fuzzylogicx", "mamdani", "ai", "ufuzzylogicxcomponent", "fuzzy", "inference", "configuration", "struct", "fuzzification", "rule", "format", "limits", "defuzzification"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-fuzzylogicx-rule-authoring
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: systems-designer
+    consumers: [game-designer, ai-programmer]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "fuzzylogicx", "rule", "authoring", "designer", "workflow", "choosing", "sets", "triangle", "bell", "overlaps", "coverage", "tables", "editor"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

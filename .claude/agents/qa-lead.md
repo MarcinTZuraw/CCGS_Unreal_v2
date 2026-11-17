@@ -197,5 +197,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `bug-triage`, `playtest-report`, `qa-plan`, `regression-suite`, `skill-test`, `soak-test`, `team-qa`, `test-evidence-review`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-headless-tests`
 
-**Also uses:** `day-one-patch`, `launch-checklist`, `peer-review`, `skill-improve`, `smoke-check`, `story-done`, `story-readiness`, `team-polish`, `ue-debugging-techniques`, `ue-logging-and-assertions`, `ue-pie-python`
+**Also uses:** `day-one-patch`, `launch-checklist`, `peer-review`, `plugin-dynamicsave-qa-roundtrip`, `plugin-skill-extraction`, `skill-improve`, `smoke-check`, `story-done`, `story-readiness`, `team-polish`, `ue-debugging-techniques`, `ue-logging-and-assertions`, `ue-pie-python`
 <!-- skill-routing:end -->

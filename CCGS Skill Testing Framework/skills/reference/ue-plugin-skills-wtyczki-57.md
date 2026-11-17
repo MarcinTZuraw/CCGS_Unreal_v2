@@ -1,0 +1,19 @@
+# Spec: plugin-derived CCGS skills (stream "skille z wtyczek 5.7", provenance wlasny_PP)
+
+Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczki zainstalowanej dla UE 5.7 w folderze `_Przeniesione_z_5_5`. Wtyczka zachowuje swój tag licencji (`licencja_nieznana` = tylko nauka i testy, nigdy P.P. ani produkt sprzedawany; Apache-2.0 = z zachowaniem noty i atrybucji). Tekst skilla, przepisy C++ i Blueprint są własne (`wlasny_PP`), pisane od zera; nic nie jest kopiowane ani tłumaczone linia po linii. Dostępność na 5.8.4: "nie sprawdzone (port 5.8 zablokowany SDK)", chyba że skill podaje kontrolę identyfikatorów w drzewie 5.8.4. Wyjątki: `plugin-skill-extraction` to skill metody (bez wtyczki); skille `unreal-ml-agents-*` opisują UnrealMLAgents (Apache-2.0, LICENSE + LICENSE.unity) przeanalizowaną z folderu Marketplace UE 5.5 - NIE jest przeniesiona ani zainstalowana dla 5.7.4.
+
+## Skills by source plugin
+
+- BuffSystem: `plugin-buffsystem-buff-table-design`, `plugin-buffsystem-component-integration`, `plugin-buffsystem-ui-widgets`
+- ConvertTools: `plugin-converttools-sav-json-inspection`
+- DynamicSaveSystem: `plugin-dynamicsave-manager-setup`, `plugin-dynamicsave-qa-roundtrip`
+- FuzzyLogicX: `plugin-fuzzylogicx-mamdani-ai`, `plugin-fuzzylogicx-rule-authoring`
+- InteractiveWorld: `plugin-interactiveworld-drawing-boards`, `plugin-interactiveworld-brushes-volumes`, `plugin-interactiveworld-rt-budget`
+- ResourceCompPlugin: `plugin-resourcecomp-resource-setup`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-health-widgets-net`
+- metoda (bez wtyczki): `plugin-skill-extraction`
+
+## Test cases
+
+1. Agent asks to ship a feature using a `licencja_nieznana` plugin in P.P.: the answer refuses, offers an own `wlasny_PP` implementation, and names the plugin licence tag from the skill metadata.
+2. Agent asks whether the plugin works on UE 5.8.4: the answer says "nie sprawdzone (port 5.8 zablokowany SDK)" and lists only identifier checks the skill records.
+3. Agent asks to finish the workflow without running it: the answer reports NOT ASSESSED and lists the section-4 evidence still missing.

@@ -6,7 +6,7 @@ Tests the skills and agents themselves — not any game built with them.
 **This ships as part of the template, and it is meant to.** CCGS is a template
 you are expected to customize — edit a skill, add your own, retune an agent. This
 folder is how you check that what you changed still holds up: `catalog.yaml`
-tracks all 214 skills (the v2 Unreal line plus the knowledge, genre and workflow skills merged from the nested line on 2026-11-16) and 40 agents, `quality-rubric.md` defines per-category
+tracks all 229 skills (the v2 Unreal line plus the knowledge, genre and workflow skills merged from the nested line on 2026-11-16) and 40 agents, `quality-rubric.md` defines per-category
 pass/fail metrics, and `templates/` gives you the spec format for anything new
 you write. Driven by `/skill-test` and `/skill-improve`.
 
@@ -31,10 +31,10 @@ you write. Driven by `/skill-test` and `/skill-improve`.
 CCGS Skill Testing Framework/
 ├── README.md              ← you are here
 ├── CLAUDE.md              ← tells Claude how to use this framework
-├── catalog.yaml           ← master registry: all 214 skills + 40 agents, coverage tracking
+├── catalog.yaml           ← master registry: all 229 skills + 40 agents, coverage tracking
 ├── quality-rubric.md      ← category-specific pass/fail metrics for /skill-test category
 │
-├── skills/                ← behavioral spec files for skills (149 files cover all 214 skills; most knowledge skills share a reference spec)
+├── skills/                ← behavioral spec files for skills (149 files cover all 229 skills; most knowledge skills share a reference spec)
 │   ├── gate/              ← gate category specs
 │   ├── review/            ← review category specs
 │   ├── authoring/         ← authoring category specs
@@ -73,7 +73,7 @@ All testing is driven by two skills already in the framework:
 
 ```
 /skill-test static [skill-name]     # Check one skill (7 checks)
-/skill-test static all              # Check all 214 skills
+/skill-test static all              # Check all 229 skills
 ```
 
 ### Run a behavioral spec test

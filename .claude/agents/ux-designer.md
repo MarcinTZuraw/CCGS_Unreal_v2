@@ -147,5 +147,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `disc-game-ui-ux`, `team-ui`, `ux-design`, `ux-review`
 
-**Also uses:** `disc-input-systems`, `playtest-report`, `ue-xr-openxr`
+**Also uses:** `disc-input-systems`, `playtest-report`, `plugin-buffsystem-ui-widgets`, `plugin-resourcecomp-health-widgets-net`, `ue-xr-openxr`
 <!-- skill-routing:end -->

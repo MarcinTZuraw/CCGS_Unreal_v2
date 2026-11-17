@@ -269,5 +269,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `ue-cpp-project-context`
 
-**Also uses:** `disc-performance-optimization`, `setup-engine`, `ue-build-package`, `ue-core-types-and-containers`, `ue-editor-bridge-574`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-metahuman-runtime`, `ue-navigating-engine-source`, `ue-pie-python`, `ue-subsystems`, `ue-unreal-mcp`
+**Also uses:** `disc-performance-optimization`, `plugin-skill-extraction`, `setup-engine`, `ue-build-package`, `ue-core-types-and-containers`, `ue-editor-bridge-574`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-metahuman-runtime`, `ue-navigating-engine-source`, `ue-pie-python`, `ue-subsystems`, `ue-unreal-mcp`
 <!-- skill-routing:end -->

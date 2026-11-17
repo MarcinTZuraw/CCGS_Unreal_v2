@@ -304,7 +304,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
-**Owner of:** `bug-report`, `smoke-check`, `test-helpers`
+**Owner of:** `bug-report`, `plugin-converttools-sav-json-inspection`, `plugin-dynamicsave-qa-roundtrip`, `smoke-check`, `test-helpers`
 
-**Also uses:** `qa-plan`, `regression-suite`, `team-qa`, `ue-debugging-techniques`, `ue-headless-tests`, `ue-pie-python`, `ue-sky-weather-performance`
+**Also uses:** `plugin-buffsystem-buff-table-design`, `plugin-dynamicsave-manager-setup`, `plugin-interactiveworld-rt-budget`, `plugin-resourcecomp-damage-modifiers`, `qa-plan`, `regression-suite`, `team-qa`, `ue-debugging-techniques`, `ue-headless-tests`, `ue-pie-python`, `ue-sky-weather-performance`
 <!-- skill-routing:end -->
