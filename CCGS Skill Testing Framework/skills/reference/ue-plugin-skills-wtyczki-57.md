@@ -18,6 +18,7 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 - InteractiveWorld: `plugin-interactiveworld-drawing-boards`, `plugin-interactiveworld-brushes-volumes`, `plugin-interactiveworld-rt-budget`
 - NarrativeInventory: `plugin-narrativeinventory-server-items`, `plugin-narrativeinventory-save-load`
 - ObjectReplication: `plugin-objectreplication-uobject-net`
+- PCGExtendedToolkit: `plugin-pcgex-cluster-building`, `plugin-pcgex-cluster-refine`, `plugin-pcgex-pathfinding`, `plugin-pcgex-paths-clipper2`, `plugin-pcgex-asset-collections`, `plugin-pcgex-filters-sampling`
 - PolygonButton: `plugin-polygonbutton-shaped-hit-areas`
 - ResourceCompPlugin: `plugin-resourcecomp-resource-setup`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-health-widgets-net`
 - STOMPWebSockets: `plugin-stomp-websockets-client`

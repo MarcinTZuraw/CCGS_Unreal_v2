@@ -6636,6 +6636,114 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-pcgex-cluster-building
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [world-builder, level-designer]
+    plugin: "none"
+    role: ["programming", "env-art", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["plugin", "pcgex", "cluster", "building", "turns", "points", "connected", "clusters", "delaunay", "voronoi", "convex", "hull", "dual", "diagrams"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pcgex-cluster-refine
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [world-builder]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "pcgex", "cluster", "refine", "clusters", "pruned", "reshaped", "edges", "operations", "gabriel", "skeleton", "keep", "remove", "length"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pcgex-pathfinding
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [world-builder, ai-programmer]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "pcgex", "pathfinding", "computes", "paths", "edges", "plot", "grow", "clusters", "dijkstra", "bellman", "ford", "bidirectional", "search"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pcgex-paths-clipper2
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [world-builder, level-designer]
+    plugin: "none"
+    role: ["programming", "env-art", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "pcgex", "paths", "clipper2", "edits", "polygons", "resample", "smooth", "subdivide", "offset", "bevel", "shrink", "split", "path"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pcgex-asset-collections
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: world-builder
+    consumers: [tools-programmer, level-designer]
+    plugin: "none"
+    role: ["env-art", "programming", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, material, level]
+    keywords: ["plugin", "pcgex", "asset", "collections", "distributes", "assets", "mesh", "actor", "level", "data", "weights", "material", "overrides", "selector"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-pcgex-filters-sampling
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [world-builder]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "pcgex", "filters", "sampling", "samples", "data", "filter", "providers", "groups", "sample", "nearest", "point", "spline", "surface"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
