@@ -4890,6 +4890,60 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-accessibility-visual-options
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: accessibility-specialist
+    consumers: [technical-artist, ux-designer, qa-tester]
+    plugin: "none"
+    role: ["ui/ux", "tech-art/perf", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "accessibility", "visual", "options", "plan", "accessibilitytoolkit", "content", "presets", "colourgrading", "colour", "blind", "enum", "visualimpairment", "visibility"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-accessibility-audio-captions
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: accessibility-specialist
+    consumers: [sound-designer, ui-programmer, localization-lead]
+    plugin: "none"
+    role: ["ui/ux", "audio", "programming", "narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, sound]
+    keywords: ["plugin", "accessibility", "audio", "captions", "subtitles", "volume", "accessibilitytoolkit", "content", "closed", "caption", "component", "subtitle", "handler", "opendyslexic"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-accessibility-input-assists
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: accessibility-specialist
+    consumers: [gameplay-programmer, game-designer, qa-tester]
+    plugin: "none"
+    role: ["ui/ux", "programming", "game-design", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["plugin", "accessibility", "input", "assists", "accessibilitytoolkit", "content", "daimassist", "target", "modes", "coyotecomponent", "jump", "grace", "modular", "ping"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
