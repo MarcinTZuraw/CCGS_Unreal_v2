@@ -267,7 +267,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `ue-chaos-flesh`, `ue-cpp-project-context`, `ue-ik-rig-setup`, `ue-mass-representation-lod`, `ue-pcg-mesh-instancing`
+**Owner of:** `ue-chaos-flesh`, `ue-cpp-project-context`, `ue-ik-rig-setup`, `ue-mass-representation-lod`, `ue-metahuman-character-lods`, `ue-pcg-mesh-instancing`
 
-**Also uses:** `disc-performance-optimization`, `plugin-skill-extraction`, `setup-engine`, `ue-abp-species-presets`, `ue-build-package`, `ue-chaos-cloth-runtime`, `ue-chaos-physics-assets`, `ue-chaos-ragdoll`, `ue-control-rig-authoring`, `ue-core-types-and-containers`, `ue-editor-bridge-574`, `ue-ik-batch-retarget-python`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-metahuman-animator`, `ue-metahuman-creator`, `ue-metahuman-runtime`, `ue-navigating-engine-source`, `ue-pie-python`, `ue-skeleton-reimport-compat`, `ue-subsystems`, `ue-unreal-mcp`
+**Also uses:** `disc-performance-optimization`, `plugin-skill-extraction`, `setup-engine`, `ue-abp-species-presets`, `ue-build-package`, `ue-chaos-cloth-runtime`, `ue-chaos-physics-assets`, `ue-chaos-ragdoll`, `ue-control-rig-authoring`, `ue-core-types-and-containers`, `ue-editor-bridge-574`, `ue-ik-batch-retarget-python`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-metahuman-animator`, `ue-metahuman-audio-to-face`, `ue-metahuman-creator`, `ue-metahuman-dna-riglogic`, `ue-metahuman-parametric-body`, `ue-metahuman-runtime`, `ue-metahuman-sdk-runtime`, `ue-navigating-engine-source`, `ue-pie-python`, `ue-skeleton-reimport-compat`, `ue-subsystems`, `ue-unreal-mcp`
 <!-- skill-routing:end -->

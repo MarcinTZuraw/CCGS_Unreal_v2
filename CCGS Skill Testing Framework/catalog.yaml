@@ -5304,6 +5304,150 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-metahuman-audio-to-face
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: sound-designer
+    consumers: [systems-designer, unreal-specialist]
+    plugin: "none"
+    role: ["audio", "game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound, animation, level, config]
+    keywords: ["metahuman", "audio", "to", "face", "official", "speech", "performance", "configured", "proven", "umetahumanspeechtoperformance", "animsequence", "levelsequence", "settings", "camera"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-character-lods
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [performance-analyst, world-builder]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["metahuman", "character", "lods", "assembled", "grooms", "built", "proven", "game", "umetahumancharacterinstance", "assemble", "getassemblyoutput", "ulodbakingutility", "umetahumancomponentbase", "thresholds"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-dna-riglogic
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation, config]
+    keywords: ["metahuman", "dna", "riglogic", "official", "assets", "imported", "bound", "proven", "udnaasset", "fanimnode", "udnaassetimportfactory", "importfromfacedna", "export", "config"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-parametric-body
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [unreal-specialist, gameplay-programmer]
+    plugin: "none"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["metahuman", "parametric", "body", "state", "types", "conforming", "edited", "proven", "emetahumanbodytype", "fmetahumanbodyproperties", "commitbodystate", "comparebodystate", "specific", "conform"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-export-packaging
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [release-manager, engine-programmer]
+    plugin: "none"
+    role: ["programming", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, animation]
+    keywords: ["metahuman", "export", "packaging", "characters", "exported", "packaged", "umetahumancharacterexportblueprintlibrary", "exportdcc", "exportdna", "metahumanformaya", "houdini", "assemble", "cook", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-sdk-runtime
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["metahuman", "sdk", "runtime", "official", "spawned", "driven", "types", "umetahumancomponentbase", "emetahumanbodytype", "fmetahumancustomizablebodypart", "spawnmetahumanactor", "example", "spawn", "actor"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, tools-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["metahuman", "perf", "budgets", "official", "performance", "written", "proven", "character", "count", "umetahumancomponentbase", "thresholds", "groom", "presence", "named"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-metahuman-python-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [tools-programmer, engine-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation, python]
+    keywords: ["metahuman", "python", "validation", "headless", "characters", "pythonscriptplugin", "executepythonscript", "umetahumancharactereditorsubsystem", "official", "content", "examples", "emits", "forbidden"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
