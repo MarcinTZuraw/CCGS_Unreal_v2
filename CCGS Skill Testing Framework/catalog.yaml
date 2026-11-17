@@ -6384,6 +6384,222 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-world-wp-streaming
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [world-builder, qa-lead]
+    plugin: "none"
+    role: ["programming", "env-art", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["world", "wp", "streaming", "partition", "runtime", "cells", "sources", "loading", "range", "emit", "stream", "proof", "complements", "mass"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-data-layers
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: level-designer
+    consumers: [gameplay-programmer, world-builder]
+    plugin: "none"
+    role: ["level-design", "programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["world", "data", "layers", "partition", "activated", "runtime", "datalayer", "proof", "required", "complements", "mention", "invent", "activatedatalayer", "adatalayer"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-hlod
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [world-builder, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["world", "hlod", "partition", "hlods", "built", "verified", "proof", "required", "complements", "mention", "uworldpartitionhlodsbuilder", "invented", "uworldpartitionhlodbuilder"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-level-instances
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: level-designer
+    consumers: [world-builder, tools-programmer]
+    plugin: "none"
+    role: ["level-design", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["world", "level", "instances", "placed", "loaded", "streamed", "levelinst", "proof", "required", "complements", "partition", "overview", "packed", "actors"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-packed-level-actors
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [world-builder, level-designer]
+    plugin: "none"
+    role: ["programming", "env-art", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["world", "packed", "level", "actors", "apackedlevelactor", "proof", "required", "complements", "instances", "invent", "upackedlevelactor"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-water
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [level-designer, performance-analyst]
+    plugin: "none"
+    role: ["env-art", "level-design", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["world", "water", "official", "plugin", "places", "bodies", "zone", "proof", "required", "experimental", "both", "pins", "invent", "awaterspline"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-landscape-edit-layers
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [level-designer, qa-lead]
+    plugin: "none"
+    role: ["env-art", "level-design", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["world", "landscape", "edit", "layers", "added", "reordered", "proven", "landlayers", "line", "required", "complements", "create", "sculpt", "overview"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-landscape-splines
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: level-designer
+    consumers: [world-builder, tools-programmer]
+    plugin: "none"
+    role: ["level-design", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["world", "landscape", "splines", "official", "authored", "proof", "required", "complements", "spline", "sampling", "nodes", "substitute", "ulandscapesplinescomponent"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-landmass
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [level-designer, tools-programmer]
+    plugin: "Landmass"
+    role: ["env-art", "level-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["world", "landmass", "brushes", "landscape", "patch", "components", "sculpt", "proof", "required", "plugin", "beta", "invent", "alandmass"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-procedural-foliage
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [world-builder, level-designer]
+    plugin: "none"
+    role: ["game-design", "env-art", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["world", "procedural", "foliage", "official", "volumes", "spawners", "simulated", "pffoliage", "proof", "required", "painted", "vegetation", "editor", "nanite"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-python-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [tools-programmer, world-builder]
+    plugin: "none"
+    role: ["QA", "programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level, python]
+    keywords: ["world", "python", "validation", "official", "headless", "partition", "actors", "emit", "pyval", "line", "covers", "pythonscriptplugin", "executepythonscript", "host"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [world-builder, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["world", "perf", "budgets", "written", "partition", "rendering", "frame", "budget", "proven", "line", "complements", "hlod", "optimization", "invent"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
