@@ -8076,6 +8076,222 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-render-lumen-hw-sw
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [performance-analyst, art-director]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["render", "lumen", "hw", "sw", "enabled", "hardware", "versus", "software", "tracing", "proven", "lumenhwsw", "line", "complements", "lite"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-lumen-reflections
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: art-director
+    consumers: [engine-programmer, performance-analyst]
+    plugin: "none"
+    role: ["env-art", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["render", "lumen", "reflections", "reflection", "method", "proven", "lumenrefl", "line", "reflectionmethod", "allow", "optional", "traces", "complements", "medium"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-nanite-meshes
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [performance-analyst, art-director]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["render", "nanite", "meshes", "enabled", "static", "fallback", "behaviour", "proven", "nanitemesh", "line", "complements", "foliage", "experimental", "skinning"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-nanite-debug
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["render", "nanite", "debug", "official", "views", "showstats", "captured", "nanitedbg", "line", "required", "complements", "meshes", "enable", "author"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-vsm
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [performance-analyst, art-director]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["render", "vsm", "virtual", "shadow", "maps", "enabled", "proven", "line", "enable", "eshadowmapmethod", "virtualshadowmaps", "complements", "megalights", "unsupported"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-substrate-proof
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: art-director
+    consumers: [engine-programmer, performance-analyst]
+    plugin: "none"
+    role: ["env-art", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["render", "substrate", "proof", "proven", "enabled", "line", "plus", "official", "quality", "view", "cvars", "complements", "redo", "adaptive"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-path-tracer
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: art-director
+    consumers: [engine-programmer, performance-analyst]
+    plugin: "none"
+    role: ["env-art", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["render", "path", "tracer", "official", "reference", "pathtracer", "line", "required", "pathtracing", "eviewmodeindex", "samplesperpixel", "maxbounces"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-tsr
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, art-director]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["render", "tsr", "temporal", "super", "resolution", "anti", "aliasing", "method", "proven", "line", "antialiasingmethod", "require", "dlss", "xess"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-virtual-textures
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [performance-analyst, art-director]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, texture, level]
+    keywords: ["render", "virtual", "textures", "streaming", "landscape", "enabled", "proven", "line", "virtualtextures", "poolsizescale", "uvirtualtexture2d", "complements", "grass"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-exposure
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: art-director
+    consumers: [engine-programmer, performance-analyst]
+    plugin: "none"
+    role: ["env-art", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, material]
+    keywords: ["render", "exposure", "post", "process", "standards", "proven", "line", "defaultfeature", "autoexposure", "fpostprocesssettings", "autoexposuremethod", "apostprocessvolume", "complements", "materials"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-python-cvar
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [tools-programmer, engine-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, vfx, level, config, python]
+    keywords: ["render", "python", "cvar", "official", "cvars", "batch", "read", "back", "headless", "editor", "host", "pycvar", "line", "required"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-render-perf
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, vfx, config]
+    keywords: ["render", "perf", "millisecond", "budget", "proven", "line", "sourced", "timing", "stat", "showstats", "cvars", "lumen", "nanite", "counters"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

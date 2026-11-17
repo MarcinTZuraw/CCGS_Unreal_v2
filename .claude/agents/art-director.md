@@ -202,7 +202,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `art-bible`, `asset-spec`, `disc-create-game-assets`, `ue-metahuman-creator`
+**Owner of:** `art-bible`, `asset-spec`, `disc-create-game-assets`, `ue-metahuman-creator`, `ue-render-exposure`, `ue-render-lumen-reflections`, `ue-render-path-tracer`, `ue-render-substrate-proof`
 
-**Also uses:** `asset-audit`, `plugin-interactiveworld-drawing-boards`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-composure`, `ue-ik-rig-setup`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-motion-design`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-sky-time-of-day`, `ue-substrate`
+**Also uses:** `asset-audit`, `plugin-interactiveworld-drawing-boards`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-composure`, `ue-ik-rig-setup`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-motion-design`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-render-lumen-hw-sw`, `ue-render-nanite-meshes`, `ue-render-tsr`, `ue-render-virtual-textures`, `ue-render-vsm`, `ue-sky-time-of-day`, `ue-substrate`
 <!-- skill-routing:end -->
