@@ -4746,6 +4746,150 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-tcpclient-binary-protocol
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [gameplay-programmer, security-engineer, qa-tester]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["plugin", "tcpclient", "binary", "protocol", "connect", "external", "server", "tcpclientplugin", "utcpclientsubsystem", "sessions", "byte", "header", "int32", "size"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-stomp-websockets-client
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [gameplay-programmer, security-engineer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint]
+    keywords: ["plugin", "stomp", "websockets", "client", "stompwebsockets", "modules", "blueprint", "component", "object", "seturl", "setauthtoken", "connect", "headers", "subscribe"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-simplehttpserver-local-api
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [network-programmer, security-engineer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "simplehttpserver", "local", "api", "serve", "http", "startserver", "port", "bindroute", "bindroutes", "event", "makeresponse", "request", "fields"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-objectreplication-uobject-net
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [ue-replication-specialist, gameplay-programmer, qa-tester]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint]
+    keywords: ["plugin", "objectreplication", "uobject", "net", "replicate", "blueprint", "uobjects", "uormanagercomponent", "registered", "subobject", "list", "uorreplicatedobject", "replicationstate", "routing"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-widgetmanager-layered-hud
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [ue-umg-specialist, ux-designer]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "widgetmanager", "layered", "hud", "organise", "menus", "widgetmanagerservice", "awidgetmanagerservicehud", "creates", "ubasewidget", "classes", "layer", "viewport", "order"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-easyultrawide-camera-fov
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [ux-designer, qa-tester]
+    plugin: "none"
+    role: ["programming", "ui/ux", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "easyultrawide", "camera", "fov", "support", "screens", "modifier", "converting", "hor+", "targetaspectratio", "override", "clamp", "maximumaspectratio", "pillarbox"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-gamepadcoop-local-multiplayer
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [ux-designer, qa-tester]
+    plugin: "none"
+    role: ["programming", "ui/ux", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "gamepadcoop", "local", "multiplayer", "manage", "gamepads", "ugamepadcoopmanager", "device", "list", "ongamepadconnected", "disconnected", "userchanged", "remapgamepadtouser", "internal"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-polygonbutton-shaped-hit-areas
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [ux-designer, ue-umg-specialist]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "polygonbutton", "shaped", "hit", "areas", "build", "buttons", "polygon", "upolygonbutton", "normalizedpolygon", "local", "coords", "designer", "vertex"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
