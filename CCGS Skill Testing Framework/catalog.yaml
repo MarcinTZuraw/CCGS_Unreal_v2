@@ -3871,8 +3871,8 @@ skills:
     plugin: "none"
     role: ["programming", "production", "tech-art/perf", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [cpp]
-    keywords: ["plugin", "extraction", "generic", "method", "break", "many", "role", "content", "kind", "identify", "module", "extract", "prompt", "verify"]
+    content_kind: [cpp, blueprint, mesh, texture, material, sound, animation, config, python]
+    keywords: ["extract skills from plugin", "plugin analysis", "skill per role", "content kinds", "prompt template", "skill growth", "plugin", "extraction", "generic", "method", "break", "many", "role", "content"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3886,11 +3886,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: systems-designer
     consumers: [game-designer, gameplay-programmer, qa-tester]
-    plugin: "none"
+    plugin: "BuffSystem"
     role: ["game-design", "programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "buffsystem", "buff", "table", "design", "datatable", "information", "stack", "trigger", "removal", "bufftype", "priority", "replacement", "debuff"]
+    content_kind: [blueprint, texture]
+    keywords: ["buff", "debuff", "status effect", "stack", "buffsystem", "fs_buff_information", "plugin", "table", "design", "datatable", "information", "trigger", "removal", "bufftype"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3904,11 +3904,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: gameplay-programmer
     consumers: [network-programmer, ue-replication-specialist, ai-programmer]
-    plugin: "none"
+    plugin: "BuffSystem"
     role: ["programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "buffsystem", "component", "integration", "abuffactorbase", "activation", "native", "events", "flow", "ticks", "durations", "server", "pitfalls", "pawn"]
+    content_kind: [cpp, blueprint]
+    keywords: ["uac_buffsystem", "abuffactorbase", "buff replication", "activatebuff", "status effect component", "plugin", "buffsystem", "component", "integration", "activation", "native", "events", "flow", "ticks"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3922,11 +3922,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ui-programmer
     consumers: [ue-umg-specialist, ux-designer]
-    plugin: "none"
+    plugin: "BuffSystem"
     role: ["programming", "ui/ux"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "buffsystem", "ui", "widgets", "feeds", "buff", "buffwidgetboxbase", "binds", "delegates", "creates", "buffwidgetbase", "effect", "status", "icon"]
+    content_kind: [blueprint, texture]
+    keywords: ["buff bar", "status icons", "uw_buffwidgetbase", "uw_buffwidgetboxbase", "debuff hud", "plugin", "buffsystem", "ui", "widgets", "feeds", "buff", "buffwidgetboxbase", "binds", "delegates"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3940,11 +3940,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: gameplay-programmer
     consumers: [systems-designer, game-designer]
-    plugin: "none"
+    plugin: "ResourceCompPlugin"
     role: ["programming", "game-design"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "resourcecomp", "resource", "setup", "tune", "uresourcecomponentbase", "resources", "health", "stamina", "mana", "regen", "amount", "rate", "delay"]
+    content_kind: [cpp, blueprint]
+    keywords: ["health component", "stamina", "mana", "regen", "uresourcecomponentbase", "resourcename", "plugin", "resourcecomp", "resource", "setup", "tune", "resources", "health", "amount"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3958,11 +3958,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: systems-designer
     consumers: [gameplay-programmer, qa-tester, game-designer]
-    plugin: "none"
+    plugin: "ResourceCompPlugin"
     role: ["game-design", "programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "resourcecomp", "damage", "modifiers", "author", "udamagemodificationdata", "rules", "uhealthresource", "channel", "multiply", "override", "modify", "damagetype", "bone"]
+    content_kind: [cpp, blueprint]
+    keywords: ["damage modifier", "armor", "headshot", "weak spot", "udamagemodificationdata", "resistance", "plugin", "resourcecomp", "damage", "modifiers", "author", "rules", "uhealthresource", "channel"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3976,11 +3976,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ui-programmer
     consumers: [network-programmer, ux-designer]
-    plugin: "none"
+    plugin: "ResourceCompPlugin"
     role: ["programming", "ui/ux"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "resourcecomp", "health", "widgets", "net", "uhealthresourcewithui", "screen", "overhead", "bars", "visibility", "modes", "widget", "component", "settings"]
+    content_kind: [cpp, material]
+    keywords: ["health bar", "overhead widget", "nameplate", "uhealthresourcewithui", "world space widget", "plugin", "resourcecomp", "health", "widgets", "net", "screen", "overhead", "bars", "visibility"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -3994,11 +3994,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: technical-artist
     consumers: [art-director, world-builder]
-    plugin: "none"
+    plugin: "InteractiveWorld"
     role: ["tech-art/perf", "env-art"]
     engine: ["5.7", "5.8"]
-    content_kind: [mesh, material]
-    keywords: ["plugin", "interactiveworld", "drawing", "boards", "work", "aworlddrawingboard", "render", "targets", "pixel", "aligned", "canvas", "simulate", "materials", "displacement"]
+    content_kind: [material, texture, mesh, blueprint, cpp]
+    keywords: ["snow deformation", "mud tracks", "interactive water", "render target", "aworlddrawingboard", "footprints", "plugin", "interactiveworld", "drawing", "boards", "work", "render", "targets", "pixel"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4012,11 +4012,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: level-designer
     consumers: [technical-artist, gameplay-programmer]
-    plugin: "none"
+    plugin: "InteractiveWorld"
     role: ["level-design", "tech-art/perf", "programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [level]
-    keywords: ["plugin", "interactiveworld", "brushes", "volumes", "place", "uinteractbrush", "characters", "wheels", "projectiles", "aworldinteractvolume", "areas", "wake", "drawing", "boards"]
+    content_kind: [blueprint, cpp]
+    keywords: ["uinteractbrush", "aworldinteractvolume", "footprint brush", "wheel tracks", "interact volume", "plugin", "interactiveworld", "brushes", "volumes", "place", "characters", "wheels", "projectiles", "areas"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4030,11 +4030,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: performance-analyst
     consumers: [technical-artist, qa-tester]
-    plugin: "none"
+    plugin: "InteractiveWorld"
     role: ["tech-art/perf", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "interactiveworld", "rt", "budget", "render", "targets", "draw", "passes", "rtsize", "format", "memory", "math", "sleeptime", "movement"]
+    content_kind: [texture, material, cpp]
+    keywords: ["render target memory", "rtsize", "sleeptime", "interactive snow cost", "gpu budget", "plugin", "interactiveworld", "rt", "budget", "render", "targets", "draw", "passes", "format"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4048,11 +4048,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: gameplay-programmer
     consumers: [systems-designer, qa-tester]
-    plugin: "none"
+    plugin: "DynamicSaveSystem"
     role: ["programming", "game-design", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "dynamicsave", "manager", "setup", "dynamicsavesystem", "adynamicsavemanager", "filters", "actor", "component", "object", "classes", "savegame", "flag", "udynamicsavecomponent"]
+    content_kind: [cpp, blueprint]
+    keywords: ["save game", "adynamicsavemanager", "udynamicsavecomponent", "savegame flag", "autosave", "plugin", "dynamicsave", "manager", "setup", "dynamicsavesystem", "filters", "actor", "component", "object"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4066,11 +4066,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: qa-tester
     consumers: [qa-lead, gameplay-programmer]
-    plugin: "none"
+    plugin: "DynamicSaveSystem"
     role: ["QA", "programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [level]
-    keywords: ["plugin", "dynamicsave", "qa", "roundtrip", "plan", "dynamicsavesystem", "saves", "round", "trip", "matrix", "placed", "spawned", "destroyed", "hidden"]
+    content_kind: [blueprint]
+    keywords: ["save load test", "round trip", "save corruption", "regression", "dynamicsavesystem qa", "plugin", "dynamicsave", "qa", "roundtrip", "plan", "dynamicsavesystem", "saves", "round", "trip"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4084,11 +4084,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: qa-tester
     consumers: [tools-programmer, gameplay-programmer]
-    plugin: "none"
+    plugin: "ConvertTools"
     role: ["QA", "programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "converttools", "sav", "json", "inspection", "editor", "window", "convert", "usavegame", "files", "back", "debugging", "converts", "fjsonobjectconverter"]
+    content_kind: [cpp, config]
+    keywords: [".sav to json", "save inspection", "fobjectrecord", "savjsonconverter", "debug save file", "plugin", "converttools", "sav", "json", "inspection", "editor", "window", "convert", "usavegame"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4102,11 +4102,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ai-programmer
     consumers: [gameplay-programmer, systems-designer]
-    plugin: "none"
+    plugin: "FuzzyLogicX"
     role: ["programming", "game-design"]
     engine: ["5.7", "5.8"]
-    content_kind: [config]
-    keywords: ["plugin", "fuzzylogicx", "mamdani", "ai", "ufuzzylogicxcomponent", "fuzzy", "inference", "configuration", "struct", "fuzzification", "rule", "format", "limits", "defuzzification"]
+    content_kind: [cpp, blueprint, config]
+    keywords: ["fuzzy logic", "mamdani", "defuzzification", "ufuzzylogicxcomponent", "ai decision", "plugin", "fuzzylogicx", "ai", "fuzzy", "inference", "configuration", "struct", "fuzzification", "rule"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4120,11 +4120,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: systems-designer
     consumers: [game-designer, ai-programmer]
-    plugin: "none"
+    plugin: "FuzzyLogicX"
     role: ["game-design", "programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "fuzzylogicx", "rule", "authoring", "designer", "workflow", "choosing", "sets", "triangle", "bell", "overlaps", "coverage", "tables", "editor"]
+    content_kind: [config, blueprint]
+    keywords: ["fuzzy rules", "membership function", "fuzzy set design", "fuzzylogiclighteditor", "ai tuning", "plugin", "fuzzylogicx", "rule", "authoring", "designer", "workflow", "choosing", "sets", "triangle"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4138,7 +4138,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: unreal-specialist
     consumers: [gameplay-programmer, art-director]
-    plugin: "none"
+    plugin: "IKRig"
     role: ["programming", "env-art"]
     engine: ["5.7", "5.8"]
     content_kind: [mesh, animation]
@@ -4156,7 +4156,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: tools-programmer
     consumers: [unreal-specialist, gameplay-programmer]
-    plugin: "none"
+    plugin: "IKRig"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [blueprint, animation, python]
@@ -4174,7 +4174,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: tools-programmer
     consumers: [unreal-specialist, gameplay-programmer]
-    plugin: "none"
+    plugin: "ControlRig"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [blueprint, animation, python]
@@ -4300,7 +4300,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: level-designer
     consumers: [world-builder, systems-designer]
-    plugin: "none"
+    plugin: "PCG"
     role: ["level-design", "env-art", "game-design"]
     engine: ["5.7", "5.8"]
     content_kind: [blueprint, level]
@@ -4354,7 +4354,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: engine-programmer
     consumers: [tools-programmer, gameplay-programmer]
-    plugin: "none"
+    plugin: "PCG"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp, level]
@@ -4372,7 +4372,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: tools-programmer
     consumers: [qa-lead, performance-analyst]
-    plugin: "none"
+    plugin: "PCG"
     role: ["programming", "QA", "tech-art/perf"]
     engine: ["5.7", "5.8"]
     content_kind: [level, python]
@@ -4390,7 +4390,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: world-builder
     consumers: [level-designer, engine-programmer]
-    plugin: "none"
+    plugin: "PCG"
     role: ["env-art", "level-design", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [level]
@@ -4408,7 +4408,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: systems-designer
     consumers: [engine-programmer, world-builder]
-    plugin: "none"
+    plugin: "PCG"
     role: ["game-design", "programming", "env-art"]
     engine: ["5.7", "5.8"]
     content_kind: [level, config, python]
@@ -4426,7 +4426,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: performance-analyst
     consumers: [engine-programmer, qa-lead]
-    plugin: "none"
+    plugin: "PCG"
     role: ["tech-art/perf", "programming", "QA"]
     engine: ["5.7", "5.8"]
     content_kind: [level]
@@ -4444,7 +4444,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: world-builder
     consumers: [level-designer, systems-designer]
-    plugin: "none"
+    plugin: "PCG"
     role: ["env-art", "level-design", "game-design"]
     engine: ["5.7", "5.8"]
     content_kind: [mesh, level]
@@ -4480,7 +4480,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: tools-programmer
     consumers: [engine-programmer, ai-programmer]
-    plugin: "none"
+    plugin: "LearningAgents"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [python]
@@ -4498,7 +4498,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: systems-designer
     consumers: [game-designer, ai-programmer]
-    plugin: "none"
+    plugin: "LearningAgents"
     role: ["game-design", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -4516,7 +4516,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: tools-programmer
     consumers: [gameplay-programmer, ai-programmer]
-    plugin: "none"
+    plugin: "LearningAgents"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -4534,7 +4534,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: gameplay-programmer
     consumers: [engine-programmer, ai-programmer]
-    plugin: "none"
+    plugin: "LearningAgents"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -4552,7 +4552,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: ai-programmer
     consumers: [gameplay-programmer, systems-designer]
-    plugin: "none"
+    plugin: "LearningAgents"
     role: ["programming", "game-design"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -4570,7 +4570,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: performance-analyst
     consumers: [ai-programmer, engine-programmer]
-    plugin: "none"
+    plugin: "LearningAgents"
     role: ["tech-art/perf", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -4606,11 +4606,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ai-programmer
     consumers: [gameplay-programmer, tools-programmer, qa-lead]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [level]
-    keywords: ["ml", "environment", "setup", "unrealmlagents", "training", "uacademy", "singleton", "ticking", "once", "frame", "mlagentport", "default", "reset", "quit"]
+    content_kind: [cpp, blueprint, config, python]
+    keywords: ["unrealmlagents", "uacademy", "mlagentport", "episode reset", "maxstep", "training environment", "ml", "environment", "setup", "training", "singleton", "ticking", "once", "frame"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4624,11 +4624,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ai-programmer
     consumers: [gameplay-programmer, performance-analyst]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["programming", "tech-art/perf"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["ml", "sensors", "observations", "design", "unrealmlagents", "exists", "vectorsensor", "observation", "calls", "uraysensorcomponent", "distance", "first", "actor", "camera"]
+    content_kind: [cpp, blueprint]
+    keywords: ["unrealmlagents", "uraysensorcomponent", "vectorsensor", "observations", "raycast sensor", "proprioception", "ml", "sensors", "design", "exists", "observation", "calls", "distance", "first"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4642,11 +4642,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ai-programmer
     consumers: [game-designer, systems-designer, qa-lead]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["programming", "game-design", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["ml", "behavior", "training", "train", "unrealmlagents", "behaviour", "addreward", "setreward", "endepisode", "decisionrequester", "period", "action", "spec", "continuous"]
+    content_kind: [cpp, blueprint, python, config]
+    keywords: ["unrealmlagents", "reward shaping", "curriculum", "maze navigation", "addreward", "ueagents trainer", "ml", "behavior", "training", "train", "behaviour", "setreward", "endepisode", "decisionrequester"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4660,11 +4660,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ai-programmer
     consumers: [gameplay-programmer, technical-director]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["ml", "policy", "inference", "unrealmlagents", "without", "trainer", "implemented", "inferenceonly", "falls", "back", "heuristic", "bdeterministicinference", "unused", "deployment"]
+    content_kind: [cpp, blueprint]
+    keywords: ["unrealmlagents", "inference", "trained model", "heuristiconly", "inferenceonly", "deploy policy", "ml", "policy", "without", "trainer", "implemented", "falls", "back", "heuristic"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4678,11 +4678,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: tools-programmer
     consumers: [ai-programmer, devops-engineer]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["programming", "build/devops"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["ml", "commands", "checkpoints", "resume", "unrealmlagents", "training", "learn", "initialize", "envs", "base", "port", "checkpoint", "interval", "keep"]
+    content_kind: [python, config]
+    keywords: ["ue-agents-learn", "run-id", "resume", "initialize-from", "checkpoint", "keep_checkpoints", "ml", "commands", "checkpoints", "unrealmlagents", "training", "learn", "initialize", "envs"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4696,11 +4696,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ai-programmer
     consumers: [gameplay-programmer, qa-tester]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [cpp]
-    keywords: ["ml", "heuristic", "actionmasking", "unrealmlagents", "heuristics", "masks", "setdiscreteaction", "setcontinuousaction", "writediscreteactionmask", "setactionenabled", "invalid", "actions", "blocked", "scripted"]
+    content_kind: [cpp, blueprint]
+    keywords: ["heuristic", "action mask", "writediscreteactionmask", "setactionenabled", "factionbuffers", "unrealmlagents", "ml", "actionmasking", "heuristics", "masks", "setdiscreteaction", "setcontinuousaction", "invalid", "actions"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4714,11 +4714,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: game-designer
     consumers: [ai-programmer, systems-designer]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["game-design", "programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["ml", "reward", "design", "unrealmlagents", "rewards", "setreward", "addreward", "endepisode", "sparse", "success", "signal", "capped", "dense", "shaping"]
+    content_kind: [cpp, blueprint, config]
+    keywords: ["reward shaping", "setreward", "addreward", "sparse reward", "dense reward", "unrealmlagents", "ml", "reward", "design", "rewards", "endepisode", "sparse", "success", "signal"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4732,11 +4732,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ai-programmer
     consumers: [qa-lead, tools-programmer]
-    plugin: "none"
+    plugin: "UnrealMLAgents"
     role: ["programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [blueprint]
-    keywords: ["ml", "blueprints", "validation", "validate", "unrealmlagents", "vectorobservationsize", "written", "observations", "truncate", "warnings", "observation", "count", "actionspec", "behaviorname"]
+    content_kind: [blueprint, cpp, config]
+    keywords: ["unrealmlagents validation", "vectorobservationsize", "observations truncated", "behaviorname", "actionspec", "pre-training check", "ml", "blueprints", "validation", "validate", "unrealmlagents", "written", "observations", "truncate"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4750,11 +4750,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: network-programmer
     consumers: [gameplay-programmer, security-engineer, qa-tester]
-    plugin: "none"
+    plugin: "TCPClientPlugin"
     role: ["programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [cpp]
-    keywords: ["plugin", "tcpclient", "binary", "protocol", "connect", "external", "server", "tcpclientplugin", "utcpclientsubsystem", "sessions", "byte", "header", "int32", "size"]
+    content_kind: [cpp, blueprint]
+    keywords: ["tcp client", "utcpsessionbase", "packet id", "binary protocol", "utcpclientsubsystem", "socket", "plugin", "tcpclient", "binary", "protocol", "connect", "external", "server", "tcpclientplugin"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4768,11 +4768,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: network-programmer
     consumers: [gameplay-programmer, security-engineer]
-    plugin: "none"
+    plugin: "STOMPWebSockets"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp, blueprint]
-    keywords: ["plugin", "stomp", "websockets", "client", "stompwebsockets", "modules", "blueprint", "component", "object", "seturl", "setauthtoken", "connect", "headers", "subscribe"]
+    keywords: ["stomp", "websocket", "message broker", "subscribe", "ustompwebsocketclient", "authtoken", "plugin", "websockets", "client", "stompwebsockets", "modules", "blueprint", "component", "object"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4786,11 +4786,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: tools-programmer
     consumers: [network-programmer, security-engineer, qa-lead]
-    plugin: "none"
+    plugin: "SimpleHttpServer"
     role: ["programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "simplehttpserver", "local", "api", "serve", "http", "startserver", "port", "bindroute", "bindroutes", "event", "makeresponse", "request", "fields"]
+    content_kind: [cpp, blueprint]
+    keywords: ["http server", "rest endpoint", "usimplehttpserver", "bindroute", "httpserver module", "test automation api", "plugin", "simplehttpserver", "local", "api", "serve", "http", "startserver", "port"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4804,11 +4804,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: network-programmer
     consumers: [ue-replication-specialist, gameplay-programmer, qa-tester]
-    plugin: "none"
+    plugin: "ObjectReplication"
     role: ["programming", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [blueprint]
-    keywords: ["plugin", "objectreplication", "uobject", "net", "replicate", "blueprint", "uobjects", "uormanagercomponent", "registered", "subobject", "list", "uorreplicatedobject", "replicationstate", "routing"]
+    content_kind: [cpp, blueprint]
+    keywords: ["uobject replication", "subobject", "uormanagercomponent", "uorreplicatedobject", "registered subobject list", "blueprint replication", "plugin", "objectreplication", "uobject", "net", "replicate", "blueprint", "uobjects", "registered"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4822,11 +4822,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ui-programmer
     consumers: [ue-umg-specialist, ux-designer]
-    plugin: "none"
+    plugin: "WidgetManagerService"
     role: ["programming", "ui/ux"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "widgetmanager", "layered", "hud", "organise", "menus", "widgetmanagerservice", "awidgetmanagerservicehud", "creates", "ubasewidget", "classes", "layer", "viewport", "order"]
+    content_kind: [cpp, blueprint]
+    keywords: ["widget manager", "hud layers", "ubasewidget", "activatewidgetbyclass", "menu stack", "awidgetmanagerservicehud", "plugin", "widgetmanager", "layered", "hud", "organise", "menus", "widgetmanagerservice", "creates"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4840,11 +4840,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: gameplay-programmer
     consumers: [ux-designer, qa-tester]
-    plugin: "none"
+    plugin: "EasyUltrawide"
     role: ["programming", "ui/ux", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "easyultrawide", "camera", "fov", "support", "screens", "modifier", "converting", "hor+", "targetaspectratio", "override", "clamp", "maximumaspectratio", "pillarbox"]
+    content_kind: [cpp, config]
+    keywords: ["ultrawide", "hor+", "fov", "aspect ratio", "pillarbox", "ueasyultrawidecameramodifier", "plugin", "easyultrawide", "camera", "support", "screens", "modifier", "converting", "targetaspectratio"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4858,11 +4858,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: gameplay-programmer
     consumers: [ux-designer, qa-tester]
-    plugin: "none"
+    plugin: "GamepadCoOp"
     role: ["programming", "ui/ux", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "gamepadcoop", "local", "multiplayer", "manage", "gamepads", "ugamepadcoopmanager", "device", "list", "ongamepadconnected", "disconnected", "userchanged", "remapgamepadtouser", "internal"]
+    content_kind: [cpp, blueprint]
+    keywords: ["local co-op", "split screen", "gamepad assignment", "fplatformuserid", "finputdeviceid", "ugamepadcoopmanager", "plugin", "gamepadcoop", "local", "multiplayer", "manage", "gamepads", "device", "list"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4876,11 +4876,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ui-programmer
     consumers: [ux-designer, ue-umg-specialist]
-    plugin: "none"
+    plugin: "PolygonButton"
     role: ["programming", "ui/ux"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "polygonbutton", "shaped", "hit", "areas", "build", "buttons", "polygon", "upolygonbutton", "normalizedpolygon", "local", "coords", "designer", "vertex"]
+    content_kind: [cpp]
+    keywords: ["polygon button", "custom hit area", "upolygonbutton", "map regions", "radial menu", "upolygonoverlay", "plugin", "polygonbutton", "shaped", "hit", "areas", "build", "buttons", "polygon"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4894,11 +4894,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: accessibility-specialist
     consumers: [technical-artist, ux-designer, qa-tester]
-    plugin: "none"
+    plugin: "AccessibilityToolkit"
     role: ["ui/ux", "tech-art/perf", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "accessibility", "visual", "options", "plan", "accessibilitytoolkit", "content", "presets", "colourgrading", "colour", "blind", "enum", "visualimpairment", "visibility"]
+    content_kind: [blueprint, material, texture]
+    keywords: ["colour blind", "colour grading lut", "crosshair", "high visibility mode", "camera settings", "accessibility", "plugin", "visual", "options", "plan", "accessibilitytoolkit", "content", "presets", "colourgrading"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4912,11 +4912,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: accessibility-specialist
     consumers: [sound-designer, ui-programmer, localization-lead]
-    plugin: "none"
+    plugin: "AccessibilityToolkit"
     role: ["ui/ux", "audio", "programming", "narrative"]
     engine: ["5.7", "5.8"]
-    content_kind: [cpp, sound]
-    keywords: ["plugin", "accessibility", "audio", "captions", "subtitles", "volume", "accessibilitytoolkit", "content", "closed", "caption", "component", "subtitle", "handler", "opendyslexic"]
+    content_kind: [blueprint, sound]
+    keywords: ["closed captions", "subtitles", "sound classes", "volume sliders", "opendyslexic", "directional captions", "plugin", "accessibility", "audio", "captions", "volume", "accessibilitytoolkit", "content", "closed"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4930,11 +4930,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: accessibility-specialist
     consumers: [gameplay-programmer, game-designer, qa-tester]
-    plugin: "none"
+    plugin: "AccessibilityToolkit"
     role: ["ui/ux", "programming", "game-design", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [sound]
-    keywords: ["plugin", "accessibility", "input", "assists", "accessibilitytoolkit", "content", "daimassist", "target", "modes", "coyotecomponent", "jump", "grace", "modular", "ping"]
+    content_kind: [blueprint]
+    keywords: ["aim assist", "coyote time", "ping wheel", "input assists", "bpc_3daimassist", "communication wheel", "plugin", "accessibility", "input", "assists", "accessibilitytoolkit", "content", "daimassist", "target"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -4948,7 +4948,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: engine-programmer
     consumers: [gameplay-programmer, ai-programmer]
-    plugin: "none"
+    plugin: "MassEntity"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [cpp]
@@ -4966,7 +4966,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: systems-designer
     consumers: [world-builder, tools-programmer]
-    plugin: "none"
+    plugin: "MassGameplay"
     role: ["game-design", "env-art", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [config]
@@ -4984,7 +4984,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: world-builder
     consumers: [level-designer, systems-designer]
-    plugin: "none"
+    plugin: "MassCrowd"
     role: ["env-art", "level-design", "game-design"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -5002,7 +5002,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: unreal-specialist
     consumers: [world-builder, performance-analyst]
-    plugin: "none"
+    plugin: "MassGameplay"
     role: ["programming", "env-art", "tech-art/perf"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -5020,7 +5020,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: ai-programmer
     consumers: [gameplay-programmer, systems-designer]
-    plugin: "none"
+    plugin: "MassAI"
     role: ["programming", "game-design"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -5038,7 +5038,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: world-builder
     consumers: [systems-designer, level-designer]
-    plugin: "none"
+    plugin: "MassCrowd"
     role: ["env-art", "game-design", "level-design"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -5056,7 +5056,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: engine-programmer
     consumers: [world-builder, tools-programmer]
-    plugin: "none"
+    plugin: "MassGameplay"
     role: ["programming", "env-art"]
     engine: ["5.7", "5.8"]
     content_kind: [level]
@@ -5074,7 +5074,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: performance-analyst
     consumers: [engine-programmer, tools-programmer]
-    plugin: "none"
+    plugin: "MassGameplay"
     role: ["tech-art/perf", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
@@ -5254,11 +5254,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: gameplay-programmer
     consumers: [network-programmer, game-designer, qa-tester]
-    plugin: "none"
+    plugin: "DAS"
     role: ["programming", "game-design", "QA"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "das", "shrinking", "zone", "damage", "adeatharea", "sizes", "beginsize", "endsize", "stepsize", "amountseconds", "replicated", "currentsize", "distance"]
+    content_kind: [cpp, blueprint, mesh, texture]
+    keywords: ["das", "death area system", "battle royale zone", "adeatharea", "icharacterdas", "shrinking circle", "plugin", "shrinking", "zone", "damage", "sizes", "beginsize", "endsize", "stepsize"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -5272,11 +5272,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: ue-gas-specialist
     consumers: [gameplay-programmer, network-programmer]
-    plugin: "none"
+    plugin: "GASAbilityTaskRegistry"
     role: ["programming"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "gas", "ability", "registry", "gasabilitytaskregistry", "abilities", "setinputlockstate", "counted", "ignore", "input", "instantmovetolocation", "sweep", "onfail", "moveindirectiontask"]
+    content_kind: [cpp, blueprint]
+    keywords: ["abilitytask", "uabilitytask_inputlock", "instantmovetolocation", "moveindirection", "ontickevent", "gas tasks", "plugin", "gas", "ability", "registry", "gasabilitytaskregistry", "abilities", "setinputlockstate", "counted"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -5290,11 +5290,11 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
     owner: gameplay-programmer
     consumers: [game-designer, tools-programmer]
-    plugin: "none"
+    plugin: "FlexibleRecoilSystem"
     role: ["programming", "game-design"]
     engine: ["5.7", "5.8"]
-    content_kind: [docs]
-    keywords: ["plugin", "flexible", "recoil", "patterns", "author", "weapon", "flexiblerecoilsystem", "frecoilsettings", "rows", "fire", "mode", "strength", "ranges", "crouch"]
+    content_kind: [cpp, blueprint, config, texture]
+    keywords: ["recoil pattern", "frecoilsettings", "fpatterndata", "recoilsettings_dt", "euw_recoilsystem_editor", "spray pattern", "plugin", "flexible", "recoil", "patterns", "author", "weapon", "flexiblerecoilsystem", "rows"]
     last_static: ""
     last_static_result: ""
     last_spec: ""
@@ -5308,7 +5308,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: sound-designer
     consumers: [systems-designer, unreal-specialist]
-    plugin: "none"
+    plugin: "MetaHumanAnimator"
     role: ["audio", "game-design", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [sound, animation, level, config]
@@ -5326,7 +5326,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: unreal-specialist
     consumers: [performance-analyst, world-builder]
-    plugin: "none"
+    plugin: "MetaHumanCharacter"
     role: ["programming", "tech-art/perf", "env-art"]
     engine: ["5.7", "5.8"]
     content_kind: [animation]
@@ -5344,7 +5344,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: engine-programmer
     consumers: [gameplay-programmer, unreal-specialist]
-    plugin: "none"
+    plugin: "RigLogic"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [animation, config]
@@ -5362,7 +5362,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: systems-designer
     consumers: [unreal-specialist, gameplay-programmer]
-    plugin: "none"
+    plugin: "MetaHumanCharacter"
     role: ["game-design", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [animation]
@@ -5380,7 +5380,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: tools-programmer
     consumers: [release-manager, engine-programmer]
-    plugin: "none"
+    plugin: "MetaHumanCharacter"
     role: ["programming", "production"]
     engine: ["5.7", "5.8"]
     content_kind: [blueprint, animation]
@@ -5398,7 +5398,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: gameplay-programmer
     consumers: [engine-programmer, unreal-specialist]
-    plugin: "none"
+    plugin: "MetaHumanSDK"
     role: ["programming"]
     engine: ["5.7", "5.8"]
     content_kind: [animation]
@@ -5416,7 +5416,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: performance-analyst
     consumers: [engine-programmer, tools-programmer]
-    plugin: "none"
+    plugin: "MetaHumanSDK"
     role: ["tech-art/perf", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [animation]
@@ -5434,7 +5434,7 @@ skills:
     spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
     owner: qa-lead
     consumers: [tools-programmer, engine-programmer]
-    plugin: "none"
+    plugin: "MetaHumanCharacter"
     role: ["QA", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [animation, python]
