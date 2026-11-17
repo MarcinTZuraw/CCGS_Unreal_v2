@@ -190,5 +190,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 **Owner of:** `security-audit`, `ue-onlgeo-auth-crossplay`, `ue-sec-pak-signing-encryption`, `ue-sec-save-integrity`, `ue-sec-secrets-config-hygiene`, `ue-sec-server-rpc-validation`
 
 
-**Also uses:** `plugin-convai-character-setup`, `plugin-narrativeinventory-server-items`, `plugin-simplehttpserver-local-api`, `plugin-stomp-websockets-client`, `plugin-tcpclient-binary-protocol`, `plugin-webview-browser-widget`, `plugin-webview-js-bridge`, `plugin-webview-rest-files`, `ue-analytics-privacy-consent`
+**Also uses:** `plugin-convai-character-setup`, `plugin-narrativeinventory-server-items`, `plugin-playfab-data-economy`, `plugin-playfab-setup-login`, `plugin-sentry-crash-reporting-setup`, `plugin-simplehttpserver-local-api`, `plugin-stomp-websockets-client`, `plugin-tcpclient-binary-protocol`, `plugin-vrm4u-mocap-vmc`, `plugin-webview-browser-widget`, `plugin-webview-js-bridge`, `plugin-webview-rest-files`, `ue-analytics-privacy-consent`
 <!-- skill-routing:end -->

@@ -19,16 +19,24 @@ Kontrakt (PL): każdy skill z tej grupy powstał z analizy (tylko odczyt) wtyczk
 - GamepadCoOp: `plugin-gamepadcoop-local-multiplayer`
 - GridInventory: `plugin-gridinventory-grid-placement`, `plugin-gridinventory-ui-windows`
 - InteractiveWorld: `plugin-interactiveworld-drawing-boards`, `plugin-interactiveworld-brushes-volumes`, `plugin-interactiveworld-rt-budget`
+- LGUI: `plugin-lgui-canvas-3d-ui`, `plugin-lgui-events-navigation`, `plugin-lgui-prefabs-tween`
+- MounteaDialogueSystem: `plugin-mountea-dialogue-graphs`, `plugin-mountea-dialogue-ui`
+- MounteaInteractionSystem: `plugin-mountea-interaction-components`
 - NarrativeInventory: `plugin-narrativeinventory-server-items`, `plugin-narrativeinventory-save-load`
 - ObjectReplication: `plugin-objectreplication-uobject-net`
 - PCGExtendedToolkit: `plugin-pcgex-cluster-building`, `plugin-pcgex-cluster-refine`, `plugin-pcgex-pathfinding`, `plugin-pcgex-paths-clipper2`, `plugin-pcgex-asset-collections`, `plugin-pcgex-filters-sampling`
+- PaperZD: `plugin-paperzd-anim-blueprints`, `plugin-paperzd-notifies-overrides`, `plugin-paperzd-skins-layers`
+- PlayFab: `plugin-playfab-setup-login`, `plugin-playfab-data-economy`
 - PolygonButton: `plugin-polygonbutton-shaped-hit-areas`
 - ResourceCompPlugin: `plugin-resourcecomp-resource-setup`, `plugin-resourcecomp-damage-modifiers`, `plugin-resourcecomp-health-widgets-net`
+- SMSystem: `plugin-logicdriver-state-machines`, `plugin-logicdriver-networking-tests`
 - STOMPWebSockets: `plugin-stomp-websockets-client`
+- Sentry: `plugin-sentry-crash-reporting-setup`, `plugin-sentry-events-breadcrumbs`, `plugin-sentry-performance-metrics`
 - SimpleHttpServer: `plugin-simplehttpserver-local-api`
 - SimpleInventorySystem: `plugin-simpleinventory-bag-shop`
 - TCPClientPlugin: `plugin-tcpclient-binary-protocol`
 - UnrealMLAgents: `unreal-ml-agents-environment-setup`, `unreal-ml-agents-sensors-observations`, `unreal-ml-agents-behavior-training`, `unreal-ml-agents-policy-inference`, `unreal-ml-agents-commands-checkpoints`, `unreal-ml-agents-heuristic-actionmasking`, `unreal-ml-agents-reward-design`, `unreal-ml-agents-blueprints-validation`
+- VRM4U: `plugin-vrm4u-import-avatars`, `plugin-vrm4u-retarget-animation`, `plugin-vrm4u-mocap-vmc`
 - WebView: `plugin-webview-browser-widget`, `plugin-webview-js-bridge`, `plugin-webview-rest-files`
 - WidgetManagerService: `plugin-widgetmanager-layered-hud`
 - metoda (bez wtyczki): `plugin-skill-extraction`, `vsc-ue-clangd-intellisense`, `vsc-ue-ms-cpptools`, `vsc-ue-cmake-third-party`, `vsc-ue-project-files`, `vsc-ue-angelscript`, `vsc-ue-python-editor`, `vsc-ue-descriptors-json-yaml-ini`, `vsc-ue-hlsl-usf-highlighting`, `vsc-ue-attach-debugger`, `vsc-git-ccgs`, `vsc-markdown-docs`, `vsc-ue-logs-and-locres`, `vsc-ccgs-recommended-extensions`, `ue-sec-server-rpc-validation`, `ue-sec-pak-signing-encryption`, `ue-sec-secrets-config-hygiene`, `ue-sec-save-integrity`, `ue-analytics-provider-setup`, `ue-analytics-event-schema`, `ue-analytics-privacy-consent`, `ue-analytics-test-validation`, `ue-gas-attribute-sets`, `ue-gas-effect-calculations`, `ue-gas-gameplay-cues`, `ue-bp-communication-patterns`, `ue-bp-function-libraries`, `ue-bp-debugging-workflow`, `ue-rep-network-emulation-tests`, `ue-rep-seamless-travel`, `ue-rep-replays`

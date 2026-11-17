@@ -8490,6 +8490,348 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-vrm4u-import-avatars
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [art-director, producer]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "production"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, material]
+    keywords: ["plugin", "vrm4u", "import", "avatars", "imported", "options", "generated", "skeletal", "mesh", "mtoon", "style", "materials", "vrmbpfunctionlibrary", "material"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-vrm4u-retarget-animation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [art-director, gameplay-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "programming", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["plugin", "vrm4u", "retarget", "animation", "avatars", "play", "existing", "mannequin", "vrmaniminstanceretargetfrommannequin", "copy", "pose", "anim", "instances", "spring"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-vrm4u-mocap-vmc
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [tools-programmer, security-engineer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["plugin", "vrm4u", "mocap", "vmc", "live", "drives", "avatars", "vmcsubsystem", "createvmcserver", "getvmcdata", "mocopi", "receiver", "listen", "setaddress"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-lgui-canvas-3d-ui
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [technical-artist, performance-analyst]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [texture]
+    keywords: ["plugin", "lgui", "canvas", "3d", "ui", "built", "instead", "lguicanvas", "render", "modes", "screen", "world", "target", "uiitem"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-lgui-events-navigation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [ux-designer, qa-lead]
+    plugin: "none"
+    role: ["programming", "ui/ux", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "lgui", "events", "navigation", "widgets", "respond", "mouse", "touch", "pointers", "gamepad", "lguieventsystem", "pointer", "raycasters", "uiselectablecomponent"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-lgui-prefabs-tween
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [technical-artist, tools-programmer]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["plugin", "lgui", "prefabs", "tween", "assembled", "animated", "ltween", "prefab", "awake", "editorawake", "interface", "sequence", "components", "ltweener"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-paperzd-anim-blueprints
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [gameplay-programmer, art-director]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "env-art", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, animation]
+    keywords: ["plugin", "paperzd", "anim", "blueprints", "game", "animates", "sprites", "sources", "sequences", "flipbooks", "paperzdaniminstance", "state", "machines", "jumptonode"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-paperzd-notifies-overrides
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [technical-artist, sound-designer]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "audio"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound, animation]
+    keywords: ["plugin", "paperzd", "notifies", "overrides", "actions", "need", "timed", "events", "clips", "paperzdanimnotify", "notifystate", "onreceivenotify", "begin", "tick"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-paperzd-skins-layers
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: technical-artist
+    consumers: [art-director, gameplay-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["plugin", "paperzd", "skins", "layers", "characters", "swap", "outfits", "variants", "applyanimationskintolayer", "removeskinsfromlayer", "registering", "render", "components", "layer"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-sentry-crash-reporting-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: devops-engineer
+    consumers: [security-engineer, qa-lead]
+    plugin: "none"
+    role: ["build/devops", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["plugin", "sentry", "crash", "reporting", "setup", "reports", "crashes", "errors", "usentrysettings", "untracked", "config", "environment", "release", "sample"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-sentry-events-breadcrumbs
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [qa-lead, devops-engineer]
+    plugin: "none"
+    role: ["programming", "QA", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "sentry", "events", "breadcrumbs", "code", "reports", "fatal", "problems", "capturemessage", "captureevent", "captureeventwithscope", "addbreadcrumb", "settag", "setcontext"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-sentry-performance-metrics
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: performance-analyst
+    consumers: [devops-engineer, engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "build/devops", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "sentry", "performance", "metrics", "tracks", "feedback", "starttransaction", "spans", "loads", "matchmaking", "usentrytracesampler", "sampling", "addcount", "adddistribution"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-logicdriver-state-machines
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [game-designer, ue-blueprint-specialist]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint]
+    keywords: ["plugin", "logicdriver", "state", "machines", "gameplay", "logic", "modelled", "driver", "lite", "machine", "blueprints", "usminstance", "states", "conduits"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-logicdriver-networking-tests
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [qa-lead, gameplay-programmer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "logicdriver", "networking", "tests", "logic", "driver", "machines", "multiplayer", "need", "component", "network", "settings", "setcaninstancenetworktick", "authority"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-mountea-dialogue-graphs
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: narrative-director
+    consumers: [writer, gameplay-programmer]
+    plugin: "none"
+    role: ["narrative", "programming"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "mountea", "dialogue", "graphs", "branching", "built", "umounteadialoguegraph", "nodes", "lead", "answer", "delay", "return", "rows", "data"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-mountea-dialogue-ui
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [ux-designer, localization-lead]
+    plugin: "none"
+    role: ["programming", "ui/ux", "narrative"]
+    engine: ["5.7"]
+    content_kind: [cpp]
+    keywords: ["plugin", "mountea", "dialogue", "ui", "screens", "built", "manager", "createdialogueui", "closedialogueui", "option", "options", "container", "interfaces", "focus"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-mountea-interaction-components
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [game-designer, ux-designer]
+    plugin: "none"
+    role: ["programming", "game-design", "ui/ux"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "mountea", "interaction", "components", "world", "interactor", "trace", "overlap", "interactable", "press", "hold", "mash", "hover", "automatic"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-playfab-setup-login
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [security-engineer, devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7"]
+    content_kind: [config]
+    keywords: ["plugin", "playfab", "setup", "login", "connects", "titleid", "config", "developersecretkey", "client", "builds", "defaultconfig", "writes", "defaultengine", "calls"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-playfab-data-economy
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: network-programmer
+    consumers: [economy-designer, security-engineer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7"]
+    content_kind: [docs]
+    keywords: ["plugin", "playfab", "data", "economy", "game", "lives", "getuserdata", "updateuserdata", "updateplayerstatistics", "leaderboards", "executecloudscript", "cloudscript", "functions", "authoritative"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

@@ -147,5 +147,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `disc-game-ui-ux`, `team-ui`, `ux-design`, `ux-review`
 
-**Also uses:** `disc-input-systems`, `playtest-report`, `plugin-accessibility-visual-options`, `plugin-buffsystem-ui-widgets`, `plugin-easyultrawide-camera-fov`, `plugin-gamepadcoop-local-multiplayer`, `plugin-gridinventory-ui-windows`, `plugin-polygonbutton-shaped-hit-areas`, `plugin-resourcecomp-health-widgets-net`, `plugin-widgetmanager-layered-hud`, `ue-designops-cvd-mode`, `ue-designops-motor-cognitive`, `ue-designops-text-scaling`, `ue-ui-accessibility-hud`, `ue-xr-openxr`
+**Also uses:** `disc-input-systems`, `playtest-report`, `plugin-accessibility-visual-options`, `plugin-buffsystem-ui-widgets`, `plugin-easyultrawide-camera-fov`, `plugin-gamepadcoop-local-multiplayer`, `plugin-gridinventory-ui-windows`, `plugin-lgui-events-navigation`, `plugin-mountea-dialogue-ui`, `plugin-mountea-interaction-components`, `plugin-polygonbutton-shaped-hit-areas`, `plugin-resourcecomp-health-widgets-net`, `plugin-widgetmanager-layered-hud`, `ue-designops-cvd-mode`, `ue-designops-motor-cognitive`, `ue-designops-text-scaling`, `ue-ui-accessibility-hud`, `ue-xr-openxr`
 <!-- skill-routing:end -->

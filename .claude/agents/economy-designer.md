@@ -174,7 +174,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
 
-**Also uses:** `balance-check`, `plugin-simpleinventory-bag-shop`, `team-live-ops`, `ue-designops-battle-pass`, `ue-designops-live-event-gdd`
+**Also uses:** `balance-check`, `plugin-playfab-data-economy`, `plugin-simpleinventory-bag-shop`, `team-live-ops`, `ue-designops-battle-pass`, `ue-designops-live-event-gdd`
 
 
 **Owner of:** `ue-designops-currency`, `ue-designops-loot-datatables`, `ue-designops-source-sink`<!-- skill-routing:end -->
