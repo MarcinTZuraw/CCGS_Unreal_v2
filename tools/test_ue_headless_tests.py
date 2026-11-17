@@ -85,8 +85,8 @@ class GauntletModes(unittest.TestCase):
         self.assertFalse(any(c.startswith("-runtest") for c in cmd))
 
     def test_target_command_with_resume_and_platform(self):
-        cmd = rt.gauntlet_cmd("E", "P.uproject", "Project", "out", "target", "D:/Build/Win64", "Win64", None, True)
-        for x in ("-test=UE.TargetAutomation", "-build=D:/Build/Win64", "-platform=Win64", "-runtest=Project", "-ResumeOnCriticalFailure"):
+        cmd = rt.gauntlet_cmd("E", "P.uproject", "Project", "out", "target", "/work/build/Win64", "Win64", None, True)
+        for x in ("-test=UE.TargetAutomation", "-build=/work/build/Win64", "-platform=Win64", "-runtest=Project", "-ResumeOnCriticalFailure"):
             self.assertIn(x, cmd)
 
     def test_custom_gauntlet_test(self):
@@ -141,9 +141,9 @@ class Commands(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             cfg = Path(d) / "project.yaml"
             cfg.write_text('engine:\n  version: "5.8"\n')
-            (Path(d) / "project.local.yaml").write_text("engine:\n  project_5_7: 'D:/A/A57.uproject'\n  project_5_8: 'D:/B/B58.uproject'  # note\n")
-            self.assertEqual(rt._local_value(cfg, "project_5_7"), "D:/A/A57.uproject")
-            self.assertEqual(rt._local_value(cfg, "project_5_8"), "D:/B/B58.uproject")
+            (Path(d) / "project.local.yaml").write_text("engine:\n  project_5_7: '/work/a/A57.uproject'\n  project_5_8: '/work/b/B58.uproject'  # note\n")
+            self.assertEqual(rt._local_value(cfg, "project_5_7"), "/work/a/A57.uproject")
+            self.assertEqual(rt._local_value(cfg, "project_5_8"), "/work/b/B58.uproject")
 
 
 if __name__ == "__main__":

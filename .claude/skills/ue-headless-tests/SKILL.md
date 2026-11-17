@@ -54,10 +54,10 @@ Engine roots come from the existing CCGS binding, never a separate file: `UE_ROO
 
 ```yaml
 engine:
-  path_5_7: 'G:/Epic Games/UE_5.7'
-  path_5_8: 'G:/Epic Games/UE_5.8'
-  project_5_7: 'D:/Projects/Game57/Game57.uproject'
-  project_5_8: 'D:/Projects/Game58/Game58.uproject'
+  path_5_7: '<UE 5.7 install root>'
+  path_5_8: '<UE 5.8 install root>'
+  project_5_7: '<5.7 project copy>/Game57.uproject'
+  project_5_8: '<5.8 project copy>/Game58.uproject'
 ```
 
 Use single quotes or forward slashes. Keep one project copy (or git worktree) per engine: assets saved in 5.8 do not open in 5.7, and `Binaries/` are per engine. The runner refuses `--engine all` when both keys point at the same `.uproject`, and refuses a project whose `EngineAssociation` names the other line.
