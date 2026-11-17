@@ -4944,6 +4944,150 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-mass-fragments-processors
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["mass", "fragments", "processors", "official", "tags", "traits", "added", "changed", "fmassfragment", "fmasstag", "fmasssharedfragment", "umassprocessor", "fmassentityquery", "fmasscommandbuffer"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mass-spawning
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [world-builder, tools-programmer]
+    plugin: "none"
+    role: ["game-design", "env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["mass", "spawning", "official", "entities", "spawned", "despawned", "configured", "spawner", "amassspawner", "dospawning", "dodespawning", "getcount", "umassentityconfigasset", "umassspawnersubsystem"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mass-crowd-zonegraph
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [level-designer, systems-designer]
+    plugin: "none"
+    role: ["env-art", "level-design", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["mass", "crowd", "zonegraph", "official", "placed", "lanes", "azonegraphdata", "uzonegraphsubsystem", "fzonegraphlanehandle", "umasscrowdsubsystem", "umasscrowdmembertrait", "annotations", "masstraffic", "shipped"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mass-representation-lod
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [world-builder, performance-analyst]
+    plugin: "none"
+    role: ["programming", "env-art", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["mass", "representation", "lod", "official", "simulation", "emassrepresentationtype", "highres", "lowres", "actors", "staticmeshinstance", "umassvisualizationtrait", "umassupdateismprocessor", "umasssimulationlodprocessor"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mass-statetree-smartobjects
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, systems-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["mass", "statetree", "smartobjects", "official", "driven", "umassstatetreetrait", "umassstatetreeprocessor", "fmassstatetreetaskbase", "claim", "smart", "objects", "umasssmartobjectusertrait", "fmassclaimsmartobjecttask", "fmassusesmartobjecttask"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mass-city-population
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: world-builder
+    consumers: [systems-designer, level-designer]
+    plugin: "none"
+    role: ["env-art", "game-design", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["mass", "city", "population", "street", "layout", "populated", "official", "crowd", "entities", "zonegraph", "lanes", "spawners", "lane", "networks"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mass-world-partition
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [world-builder, tools-programmer]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["mass", "world", "partition", "official", "representation", "tied", "streaming", "umassrepresentationsubsystem", "iscollisionloaded", "worldpartitiongridnamecontainingcollision", "umasslodsubsystem", "sources", "umassworldpartition", "type"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-mass-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, tools-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["mass", "perf", "budgets", "official", "entity", "count", "processor", "time", "proven", "amassspawner", "getcount", "statgroup", "stat", "total"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
