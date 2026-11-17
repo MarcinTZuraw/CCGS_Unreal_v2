@@ -37,11 +37,15 @@ FIXTURE = [
     ("Niagara VFX budget audit with stat niagara", None, {"ue-niagara-vfx"}),
     ("Speed up cook iteration with Zen server incremental cooking", None, {"ue-build-package"}),
     ("Package a shipping build with RunUAT BuildCookRun", None, {"ue-build-package"}),
+    ("Run the automation tests headless on both engines and report the verdict", None, {"ue-headless-tests"}),
+    ("Gauntlet boot test before running tests", None, {"ue-headless-tests"}),
+    ("ue-asset-import a static mesh with licence tags from a terminal script", None, {"ue-import-interchange"}),
 ]
 
 # merged skills: old name -> skill that now holds it (catalog `aliases`, SKILL.md frontmatter `aliases`)
 ALIASES = {"ue-niagara": "ue-niagara-vfx", "ue-packaging": "ue-build-package", "ue-cook-iteration": "ue-build-package",
-           "ue-blueprints": "ue5-blueprint-specialist", "ue-cpp-gameplay": "ue5-cpp-programmer"}
+           "ue-blueprints": "ue5-blueprint-specialist", "ue-cpp-gameplay": "ue5-cpp-programmer",
+           "ue-asset-import": "ue-import-interchange"}
 
 
 class SkillIndex(unittest.TestCase):

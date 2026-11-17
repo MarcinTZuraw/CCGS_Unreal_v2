@@ -306,5 +306,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `bug-report`, `smoke-check`, `test-helpers`
 
-**Also uses:** `qa-plan`, `regression-suite`, `team-qa`, `ue-debugging-techniques`, `ue-pie-python`, `ue-sky-weather-performance`
+**Also uses:** `qa-plan`, `regression-suite`, `team-qa`, `ue-debugging-techniques`, `ue-headless-tests`, `ue-pie-python`, `ue-sky-weather-performance`
 <!-- skill-routing:end -->

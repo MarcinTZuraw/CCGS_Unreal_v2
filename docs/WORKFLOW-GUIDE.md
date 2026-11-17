@@ -1573,7 +1573,7 @@ conflicts go to `producer`.
 
 ## Appendix B: Slash Command Quick-Reference
 
-### All 109 Commands by Category
+### All 110 Commands by Category
 
 #### Team journal and safety (10)
 
@@ -1741,6 +1741,7 @@ Unreal procedure skills of the v2 line. Details: `.claude/docs/skills-reference.
 |---------|---------|-------|
 | `/ue-asset-pipeline` | Asset naming, folder structure, soft-reference loading and validation audit for Unreal Content | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-automation-tests` | Write and run Unreal automated tests | Any (UE 5.7.4 / 5.8.4) |
+| `/ue-headless-tests` | Run tests headless on 5.7.4 / 5.8.4 (boot, automation, functional, Gauntlet, packaged build) with one JSON verdict per engine | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-bp-cpp-boundary` | Decide and enforce the Blueprint/C++ boundary | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-build-package` | Build, Live Coding, cook and package an Unreal project from the command line (UBT, UAT BuildCookRun) with preflight checks, background execution and packaged-build verification | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-cpp-conventions` | Unreal C++ conventions audit and authoring guide | Any (UE 5.7.4 / 5.8.4) |

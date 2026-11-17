@@ -37,10 +37,8 @@ model: sonnet
    - **Multi-process/soak/perf on a packaged build:** Gauntlet via `RunUAT RunUnreal`.
 2. **Place and name.** Tests live in `Source/<Module>/Private/Tests/` (code root rule: other locations are not built). Name `Project.<Feature>.<Case>`; flags `EAutomationTestFlags::EditorContext | ProductFilter` (+ `EngineFilter` only for engine-level). The test module's `Build.cs` lists the needed automation dependencies; guard with `WITH_DEV_AUTOMATION_TESTS`.
 3. **Write one test per acceptance criterion**: arrange (world/actor setup through the test harness, no dependence on map content you do not own), act, assert with the framework's assertion macros; deterministic (fixed seeds, no wall-clock sleeps - use latent commands).
-4. **Run (installed editor required).** Headless editor example, run in the **background** and write a report:
-   `UnrealEditor-Cmd.exe "<Project>.uproject" -ExecCmds="Automation RunTests Project.<Feature>; Quit" -unattended -nopause -nosplash -NullRHI -ReportExportPath="production/qa/evidence/automation"`
-   Resolve the engine path from the `UE_ROOT` environment variable or `.claude/docs/technical-preferences.md`; if none resolves, the verdict is `NOT ASSESSED - no editor to run tests` and the tests are only compile-reviewed.
-5. **Evidence.** Save the JSON/HTML report under `production/qa/evidence/` (referenced by `/story-done`); for UI/visual stories the project's evidence rules still apply.
+4. **Run (installed editor required) with `/ue-headless-tests`.** Running is that skill's job: `python .claude/skills/ue-headless-tests/scripts/run_tests.py --engine <5.7|5.8|all> --mode boot`, then `--mode automation --filter Project.<Feature>` (or `functional`, `gauntlet`). It uses `-ExecCmds="Automation RunTests <filter>" -TestExit="Automation Test Queue Empty"` (never `;Quit`, which can end the editor before the queue finishes) and `-RenderOffScreen` on 5.7.4 (`-nullrhi` crashes 5.7.4). Only its `PASS` verdict counts; if no engine resolves, the verdict is `NOT ASSESSED - no editor to run tests` and the tests are only compile-reviewed.
+5. **Evidence.** Save the runner `result.json` and the JSON/HTML report under `production/qa/evidence/` (referenced by `/story-done`); for UI/visual stories the project's evidence rules still apply.
 6. **Flakiness and CI.** Re-run failing tests 3x before calling them flaky (`/test-flakiness`); CI invocation belongs to `devops-engineer` (`/ue-build-package`).
 7. **Handoff.** `qa-tester` writes and runs; `qa-lead` signs off through `/peer-review`; gameplay owners fix through `/handoff`.
 
@@ -72,8 +70,8 @@ You MUST use this skill when Unreal automation tests are written or run.
 2. Pick the test type from the story's acceptance criteria:
 3. Place and name. Tests live in `Source/<Module>/Private/Tests/` (code root rule: other locations are not built). Name `Project.<Feature>.<Case>`; ...
 4. Write one test per acceptance criterion: arrange (world/actor setup through the test harness, no dependence on map content you do not own), act, ...
-5. Run (installed editor required). Headless editor example, run in the background and write a report:
-6. Evidence. Save the JSON/HTML report under `production/qa/evidence/` (referenced by `/story-done`); for UI/visual stories the project's evidence rules ...
+5. Run (installed editor required) with `/ue-headless-tests`. Running is that skill's job: `python .claude/skills/ue-headless-tests/scripts/run_tests.py ...
+6. Evidence. Save the runner `result.json` and the JSON/HTML report under `production/qa/evidence/` (referenced by `/story-done`); for UI/visual stories ...
 7. Flakiness and CI. Re-run failing tests 3x before calling them flaky (`/test-flakiness`); CI invocation belongs to `devops-engineer` ...
 8. Handoff. `qa-tester` writes and runs; `qa-lead` signs off through `/peer-review`; gameplay owners fix through `/handoff`.
 9. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.

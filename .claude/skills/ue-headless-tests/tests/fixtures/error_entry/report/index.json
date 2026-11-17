@@ -1,0 +1,26 @@
+{
+ "devices": [],
+ "succeeded": 0,
+ "failed": 0,
+ "notRun": 0,
+ "tests": [
+  {
+   "testDisplayName": "C",
+   "fullTestPath": "Project.Feature.C",
+   "state": "Success",
+   "entries": [
+    {
+     "event": {
+      "type": "Error",
+      "message": "Ensure condition failed",
+      "context": ""
+     },
+     "filename": "",
+     "lineNumber": 0
+    }
+   ],
+   "warnings": 0,
+   "errors": 1
+  }
+ ]
+}

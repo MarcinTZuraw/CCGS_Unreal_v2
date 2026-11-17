@@ -1,0 +1,34 @@
+{
+ "devices": [],
+ "succeeded": 0,
+ "failed": 0,
+ "notRun": 0,
+ "tests": [
+  {
+   "testDisplayName": "A",
+   "fullTestPath": "Project.Feature.A",
+   "state": "Success",
+   "entries": [],
+   "warnings": 0,
+   "errors": 0
+  },
+  {
+   "testDisplayName": "B",
+   "fullTestPath": "Project.Feature.B",
+   "state": "Fail",
+   "entries": [
+    {
+     "event": {
+      "type": "Error",
+      "message": "Expected 3 but was 2",
+      "context": ""
+     },
+     "filename": "",
+     "lineNumber": 0
+    }
+   ],
+   "warnings": 0,
+   "errors": 1
+  }
+ ]
+}

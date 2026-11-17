@@ -1536,6 +1536,21 @@ skills:
     priority: medium
     category: analysis
 
+  - name: ue-headless-tests
+    spec: CCGS Skill Testing Framework/skills/analysis/ue-headless-tests.md
+    owner: qa-lead
+    consumers: [qa-tester, gameplay-programmer, engine-programmer, tools-programmer, devops-engineer]
+    plugin: "none"
+    role: ["QA", "programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["run tests", "headless", "automation run", "gauntlet", "boot test", "test verdict", "runtests", "testexit", "packaged build test", "both engines", "tests", "editor", "boot", "automation"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
   - name: ue-bp-cpp-boundary
     spec: CCGS Skill Testing Framework/skills/analysis/ue-bp-cpp-boundary.md
     owner: ue-blueprint-specialist
@@ -2503,7 +2518,8 @@ skills:
     role: ["tech-art/perf", "programming"]
     engine: ["5.7", "5.8"]
     content_kind: [docs]
-    keywords: ["import", "interchange", "inspect", "plans", "explicitly", "experimental", "static", "importer", "already", "authorized", "isolated", "fixture", "live", "assets"]
+    keywords: ["import", "interchange", "inspect", "plans", "explicitly", "experimental", "static", "importer", "already", "authorized", "isolated", "fixture", "live", "assets", "ue-asset-import"]
+    aliases: [ue-asset-import]
     last_static: ""
     last_static_result: ""
     last_spec: ""

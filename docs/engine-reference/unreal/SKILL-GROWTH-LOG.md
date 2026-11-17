@@ -69,3 +69,15 @@ Merged (old name -> skill that holds it now; catalog `aliases`, SKILL.md frontma
 - `ue-cpp-gameplay` -> `ue5-cpp-programmer` (`references/cpp-gameplay-guide.md`, `references/components-and-gc.md`).
 
 The `ue5-*` packages stay the entry point because `tools/test_agent_skills.py` and the seven-package spec require them; their references carry the Apache-2.0 notice of the merged text.
+
+## 2026-11-16 - batch 4: headless test runner (project-owner contribution)
+
+| | Count |
+|---|---|
+| Skills before | 213 (109 slash commands + 104 knowledge) |
+| Skills after | 214 (110 slash commands + 104 knowledge) |
+| Added | 1 |
+
+Added: `/ue-headless-tests` (provenance `wlasny_PP`; owners qa-lead, qa-tester, gameplay-programmer, engine-programmer, tools-programmer, devops-engineer). Overlap check: `ue-automation-tests` writes tests and now hands every run to the new skill; `tools/ue_cmd_common.py` / `tools/ue_engine_path.py` provide the engine binding the runner reuses (no separate engines file). Identifiers checked in both installed trees: `Automation RunTests`, `-testexit=`, `Automation Test Queue Empty`, `index.json` fields, `EAutomationState`, Gauntlet `UE.EditorBootTest` / `UE.EditorAutomation` / `UE.TargetAutomation`, `ResumeOnCriticalFailure`, `Windows_SDK.json`.
+
+Updated, not added: `ue-import-interchange` gets the alias `ue-asset-import` and a terminal-only execution rule (no MCP / editor bridge).
