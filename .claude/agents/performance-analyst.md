@@ -158,7 +158,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-performance-optimization`, `perf-profile`, `plugin-interactiveworld-rt-budget`, `ue-insights-profile`, `ue-sky-weather-performance`
+**Owner of:** `disc-performance-optimization`, `perf-profile`, `plugin-interactiveworld-rt-budget`, `ue-frame-budget-gates`, `ue-insights-headless-capture`, `ue-insights-profile`, `ue-sky-weather-performance`
 
-**Also uses:** `soak-test`, `team-polish`, `ue-audio-insights`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-cpp-async-threading`, `ue-debugging-techniques`, `ue-fast-geometry-streaming`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-runtime`, `ue-nanite-foliage`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-niagara-vfx`, `ue-platform-targets`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`, `ue-xr-openxr`
+**Also uses:** `soak-test`, `team-polish`, `ue-audio-insights`, `ue-auto-landscape-materials`, `ue-clouds-and-fog-authoring`, `ue-cpp-async-threading`, `ue-csv-profiler`, `ue-debugging-techniques`, `ue-fast-geometry-streaming`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-lumen-gi`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-megalights`, `ue-metahuman-runtime`, `ue-nanite-foliage`, `ue-niagara-custom-modules`, `ue-niagara-flamethrower`, `ue-niagara-mesh-disintegration`, `ue-niagara-sequenced-effects`, `ue-niagara-vfx`, `ue-perf-regression-compare`, `ue-platform-targets`, `ue-volumetrics`, `ue-weather-precipitation-surfaces`, `ue-xr-openxr`
 <!-- skill-routing:end -->

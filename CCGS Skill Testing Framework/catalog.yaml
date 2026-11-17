@@ -4134,6 +4134,168 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-ik-rig-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [gameplay-programmer, art-director]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, animation]
+    keywords: ["ik", "rig", "setup", "asset", "authored", "checked", "character", "animal", "family", "skeleton", "preview", "mesh", "retarget", "root"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-ik-batch-retarget-python
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [unreal-specialist, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, animation, python]
+    keywords: ["ik", "batch", "retarget", "python", "animation", "sequences", "blendspaces", "montages", "duplicated", "retargeted", "blueprint", "uikretargetbatchoperation", "incl", "animal"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-control-rig-authoring
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [unreal-specialist, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint, animation, python]
+    keywords: ["control", "rig", "authoring", "modular", "created", "edited", "python", "controlrigdeveloper", "controlrigblueprintfactory", "hierarchy", "graph", "controllers", "complements", "physics"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-skeleton-reimport-compat
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [unreal-specialist, tools-programmer]
+    plugin: "none"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh]
+    keywords: ["skeleton", "reimport", "compat", "reimported", "skeletal", "mesh", "rebound", "compatible", "skeletons", "edited", "bone", "tree", "parent", "chain"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-abp-species-presets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ue-blueprint-specialist
+    consumers: [gameplay-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, blueprint, animation]
+    keywords: ["abp", "species", "presets", "animation", "blueprint", "chosen", "instanced", "linked", "family", "preset", "linkanimclasslayers", "linkanimgraphbytag", "uanimlayerinterface", "setaniminstanceclass"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-insights-headless-capture
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["tech-art/perf", "programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["insights", "headless", "capture", "utrace", "captured", "command", "line", "game", "trace", "tracefile", "complements", "profile", "analyses", "define"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-csv-profiler
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [performance-analyst, qa-lead]
+    plugin: "none"
+    role: ["programming", "tech-art/perf", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["csv", "profiler", "session", "recorded", "console", "command", "csvprofile", "csvcaptureframes", "csvgpustats", "exitaftercsvprofiling", "complements", "insights", "profile", "document"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-frame-budget-gates
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [qa-lead, engine-programmer]
+    plugin: "none"
+    role: ["tech-art/perf", "QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["frame", "budget", "gates", "time", "memory", "draw", "call", "budgets", "judged", "pass", "fail", "against", "measured", "data"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
+  - name: ue-perf-regression-compare
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [performance-analyst, engine-programmer]
+    plugin: "none"
+    role: ["QA", "tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["perf", "regression", "compare", "performance", "captures", "profiler", "files", "insights", "exports", "compared", "same", "scenario", "complements", "headless"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: medium
+    category: analysis
+
 agents:
   # Tier 1 Directors
   - name: creative-director
