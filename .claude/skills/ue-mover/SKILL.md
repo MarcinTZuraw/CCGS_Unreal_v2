@@ -6,6 +6,8 @@ allowed-tools: Read, Glob, Grep
 model: inherit
 owners: [gameplay-programmer, network-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
+license: "wlasny_PP"
+source: "CCGS original written from Epic documentation (2026-11-16); references/quodsoler-ue-mover.md, mover-recipes.md and mover-reference.md are MIT (quodsoler/unreal-engine-skills)"
 ---
 
 > **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
@@ -51,7 +53,7 @@ Shipping titles needing a stable movement stack now: stay on CMC (`/ue5-cpp-prog
 
 1. ADR first (`/architecture-decision`): Mover vs CMC, with `technical-director` and `network-programmer`.
 2. Enable Mover (and Network Prediction / ChaosMover as needed); start from Mover Examples.
-3. 5.8: NavWalking with Detour Crowd, better based movement (moving platforms), root motion/montage handling, schedulable layered moves, expanded rollback, optional Iris replication in Network Prediction, adaptive time dilation; ChaosMover trajectory prediction for motion matching and Chaos Visual Debugger integration.
+3. 5.8: NavWalking with Detour Crowd (the `NavWalkingMode` / `AsyncNavWalkingMode` headers already exist on 5.7.4; the 5.8 change is the crowd integration), better based movement (moving platforms), root motion/montage handling, schedulable layered moves, expanded rollback, optional Iris replication in Network Prediction, adaptive time dilation; ChaosMover trajectory prediction for motion matching and Chaos Visual Debugger integration.
 
 ## Verify
 
@@ -74,6 +76,7 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 ## Related skills
 
 - `ue-iris-replication`
+- `ue-motion-mover-proof` (headless proof that a UMoverComponent ticks; this skill keeps design, modes and networking)
 - `ue-motion-matching`
 - `ue-replication-audit`
 

@@ -76,6 +76,10 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 ## Related skills
 
 - `ue-mover`
+- `ue-motion-pose-search-db`
+- `ue-motion-chooser`
+- `ue-motion-warping`
+- `ue-motion-anim-warping`
 - `ue-ik-retargeting`
 - `ue5-cpp-programmer`
 

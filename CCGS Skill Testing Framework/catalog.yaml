@@ -5628,6 +5628,168 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-motion-pose-search-db
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [gameplay-programmer, qa-lead]
+    plugin: "PoseSearch"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["motion", "pose", "search", "db", "schema", "feature", "channels", "database", "authored", "indexed", "posedb", "line", "overview", "matching"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-chooser
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: systems-designer
+    consumers: [gameplay-programmer, unreal-specialist]
+    plugin: "Chooser"
+    role: ["game-design", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["motion", "chooser", "table", "authored", "evaluated", "uchoosertable", "uchooserfunctionlibrary", "evaluatechooser", "fanimnode", "chooserplayer", "line", "default", "overview", "matching"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-warping
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [unreal-specialist, systems-designer]
+    plugin: "MotionWarping"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["motion", "warping", "applied", "umotionwarpingcomponent", "warp", "targets", "uanimnotifystate", "motionwarping", "mwarp", "line", "beta", "default", "usemeshscale"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-anim-warping
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: unreal-specialist
+    consumers: [gameplay-programmer, engine-programmer]
+    plugin: "AnimationWarping"
+    role: ["programming", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["motion", "anim", "warping", "animation", "nodes", "stride", "orientation", "slope", "offset", "root", "foot", "placement", "wired", "proven"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-mover-proof
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: network-programmer
+    consumers: [gameplay-programmer, engine-programmer]
+    plugin: "Mover"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["motion", "mover", "proof", "experimental", "umovercomponent", "proven", "ticking", "line", "design", "modes", "networking", "stay", "default", "navwalkingmode"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-deformers
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [unreal-specialist, performance-analyst]
+    plugin: "MLDeformerFramework"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["motion", "deformers", "deformer", "graph", "uoptimusdeformer", "umldeformerasset", "umldeformercomponent", "bound", "proven", "deform", "line", "deformergraph", "vertexdelta", "nearestneighbor"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-import-anim
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [unreal-specialist, qa-lead]
+    plugin: "Interchange"
+    role: ["programming", "QA", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["motion", "import", "anim", "animation", "matching", "dataset", "imported", "interchange", "uanimsequence", "licence", "line", "general", "skeleton", "reimport"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-python-validation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: qa-lead
+    consumers: [tools-programmer, engine-programmer]
+    plugin: "PythonScriptPlugin"
+    role: ["QA", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation, python]
+    keywords: ["motion", "python", "validation", "headless", "pose", "search", "chooser", "warping", "mover", "deformers", "imported", "animation", "emit", "pyval"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-motion-perf-budgets
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [engine-programmer, unreal-specialist]
+    plugin: "AnimationBudgetAllocator"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation, config]
+    keywords: ["motion", "perf", "budgets", "animation", "tick", "pose", "search", "cost", "gated", "budget", "allocator", "ianimationbudgetallocator", "uskeletalmeshcomponentbudgeted", "budgetms"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
