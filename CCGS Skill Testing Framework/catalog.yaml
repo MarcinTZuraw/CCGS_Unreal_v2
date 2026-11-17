@@ -6816,6 +6816,240 @@ skills:
     priority: low
     category: reference
 
+  - name: vsc-ue-clangd-intellisense
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [tools-programmer, gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["vsc", "clangd", "intellisense", "code", "generate", "compile", "commands", "json", "generateclangdatabase", "vscode", "write", "exclude", "intermediate", "saved"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-ms-cpptools
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["vsc", "ms", "cpptools", "code", "microsoft", "vscode", "instead", "clangd", "files", "properties", "json", "compilecommands", "intellisense"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-cmake-third-party
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["vsc", "cmake", "third", "party", "library", "built", "code", "wrapped", "thirdparty", "module", "game", "plugin", "modules", "stay"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-project-files
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [engine-programmer, devops-engineer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["vsc", "files", "code", "workspaces", "generated", "refreshed", "projectfiles", "vscode", "launcher", "installs", "without", "generateprojectfiles", "build", "open"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-angelscript
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["vsc", "angelscript", "fork", "part", "stock", "scripts", "edited", "code", "formatting", "language", "server", "extensions", "pins", "assessed"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-python-editor
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [technical-director, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["vsc", "python", "editor", "code", "edits", "debugs", "bundled", "interpreter", "developer", "mode", "stub", "intermediate", "pythonstub", "pylance"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-descriptors-json-yaml-ini
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [devops-engineer, engine-programmer]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["vsc", "descriptors", "json", "yaml", "ini", "uproject", "uplugin", "config", "default", "cvars", "section", "syntax", "files", "edited"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-hlsl-usf-highlighting
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material, config]
+    keywords: ["vsc", "hlsl", "usf", "highlighting", "material", "custom", "edited", "code", "file", "associations", "choosing", "licence", "checked", "extension"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-attach-debugger
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, config]
+    keywords: ["vsc", "attach", "debugger", "code", "debugs", "launch", "configurations", "unrealeditor", "packaged", "builds", "symbol", "paths", "waitfordebugger", "debuggame"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-git-ccgs
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: devops-engineer
+    consumers: [release-manager, tools-programmer]
+    plugin: "none"
+    role: ["build/devops", "production", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["vsc", "git", "repository", "browsed", "reviewed", "committed", "code", "tools", "history", "gitignore", "extension", "commit", "rules", "stay"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-markdown-docs
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [producer, writer]
+    plugin: "none"
+    role: ["programming", "production", "narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["vsc", "markdown", "docs", "edited", "code", "endings", "contract", "headings", "intact", "preview", "running", "lint", "tests", "committing"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ue-logs-and-locres
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: qa-lead
+    consumers: [localization-lead, tools-programmer]
+    plugin: "none"
+    role: ["QA", "narrative", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["vsc", "logs", "locres", "saved", "test", "commandlet", "compiled", "localisation", "inspected", "code", "filtering", "category", "verbosity", "comparing"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: vsc-ccgs-recommended-extensions
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [devops-engineer, technical-director]
+    plugin: "none"
+    role: ["programming", "build/devops"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["vsc", "recommended", "extensions", "vscode", "json", "created", "changed", "licence", "recorded", "extension", "unlicensed", "excluded", "intellisense", "clangd"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

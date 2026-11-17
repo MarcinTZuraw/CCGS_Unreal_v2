@@ -234,5 +234,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 **Owner of:** `localize`, `ue-ui-localization-gather`
 
 
-**Also uses:** `plugin-accessibility-audio-captions`, `ue-cine-dialogue-subtitles`, `ue-ui-string-tables`
+**Also uses:** `plugin-accessibility-audio-captions`, `ue-cine-dialogue-subtitles`, `ue-ui-string-tables`, `vsc-ue-logs-and-locres`
 <!-- skill-routing:end -->

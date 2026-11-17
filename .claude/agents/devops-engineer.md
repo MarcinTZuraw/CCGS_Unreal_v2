@@ -158,7 +158,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
-**Owner of:** `safe-delete`, `settings`, `toolchain-check`, `toolchain-setup`, `ue-build-package`, `ue-platform-targets`, `ue-source-control`
+**Owner of:** `safe-delete`, `settings`, `toolchain-check`, `toolchain-setup`, `ue-build-package`, `ue-platform-targets`, `ue-source-control`, `vsc-git-ccgs`
 
-**Also uses:** `day-one-patch`, `hotfix`, `lock-status`, `setup-engine`, `smoke-check`, `team-release`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-cpp-module-build-system`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-headless-tests`, `ue-interchange-58`, `ue-live-link-hub`, `ue-mcp-live-operations`, `ue-pie-python`, `ue-unreal-mcp`, `unreal-ml-agents-commands-checkpoints`, `wf-steam-publish`
+**Also uses:** `day-one-patch`, `hotfix`, `lock-status`, `setup-engine`, `smoke-check`, `team-release`, `test-flakiness`, `test-setup`, `ue-automation-tests`, `ue-cpp-module-build-system`, `ue-editor-bridge-574`, `ue-editor-sandboxes`, `ue-headless-tests`, `ue-interchange-58`, `ue-live-link-hub`, `ue-mcp-live-operations`, `ue-pie-python`, `ue-unreal-mcp`, `unreal-ml-agents-commands-checkpoints`, `vsc-ccgs-recommended-extensions`, `vsc-ue-descriptors-json-yaml-ini`, `vsc-ue-project-files`, `wf-steam-publish`
 <!-- skill-routing:end -->

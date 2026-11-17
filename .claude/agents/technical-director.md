@@ -191,5 +191,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `adopt`, `architecture-decision`, `architecture-review`, `create-architecture`, `plugin-skill-extraction`, `reverse-document`, `setup-engine`, `ue-ai-assistant`, `ue-learning-agents-vs-unrealmlagents`
 
-**Also uses:** `create-control-manifest`, `gate-check`, `map-systems`, `project-stage-detect`, `settings`, `tech-debt`, `ue-platform-targets`, `unreal-ml-agents-policy-inference`, `wf-game-docs`
+**Also uses:** `create-control-manifest`, `gate-check`, `map-systems`, `project-stage-detect`, `settings`, `tech-debt`, `ue-platform-targets`, `unreal-ml-agents-policy-inference`, `vsc-ccgs-recommended-extensions`, `vsc-ue-python-editor`, `wf-game-docs`
 <!-- skill-routing:end -->
