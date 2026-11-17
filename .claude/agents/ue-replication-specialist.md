@@ -200,5 +200,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `ue-replication-audit`
 
-**Also uses:** `plugin-buffsystem-component-integration`, `plugin-objectreplication-uobject-net`, `ue-iris-replication`
+**Also uses:** `plugin-buffsystem-component-integration`, `plugin-objectreplication-uobject-net`, `ue-cpp-networking-replication`, `ue-iris-replication`
 <!-- skill-routing:end -->

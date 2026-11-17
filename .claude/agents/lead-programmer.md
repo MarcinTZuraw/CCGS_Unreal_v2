@@ -151,5 +151,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `code-review`, `create-control-manifest`, `dev-story`, `peer-review`, `story-done`, `ue-cpp-conventions`
 
-**Also uses:** `architecture-decision`, `architecture-review`, `create-architecture`, `create-stories`, `estimate`, `hotfix`, `sprint-plan`, `story-readiness`, `ue-bp-cpp-boundary`, `ue-cpp-project-context`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-source-control`
+**Also uses:** `architecture-decision`, `architecture-review`, `create-architecture`, `create-stories`, `estimate`, `hotfix`, `sprint-plan`, `story-readiness`, `ue-bp-cpp-boundary`, `ue-cpp-gameplay-framework`, `ue-cpp-project-context`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-source-control`
 <!-- skill-routing:end -->

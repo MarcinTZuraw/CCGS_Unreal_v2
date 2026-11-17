@@ -6240,6 +6240,150 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-cpp-actor-components
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, unreal-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["actor", "components", "writing", "debugging", "aactor", "uactorcomponent", "constructor", "beginplay", "postinitializecomponents", "endplay", "spawnactordeferred", "tick", "groups", "interfaces"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-character-movement
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [network-programmer, ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["character", "movement", "writing", "debugging", "ucharactermovementcomponent", "custom", "modes", "floor", "detection", "root", "motion", "network", "prediction", "saved"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-gameplay-framework
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [network-programmer, lead-programmer]
+    plugin: "APlayerState"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["gameplay", "framework", "writing", "fixing", "gamemode", "gamestate", "playercontroller", "playerstate", "pawn", "gameinstance", "owns", "exists", "multiplayer", "damage"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-level-streaming
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: engine-programmer
+    consumers: [level-designer, world-builder]
+    plugin: "none"
+    role: ["programming", "level-design", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, level]
+    keywords: ["level", "streaming", "levels", "data", "layers", "instances", "moving", "between", "maps", "openlevel", "servertravel", "seamless", "travel", "hlod"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-ai-navigation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, level-designer]
+    plugin: "none"
+    role: ["programming", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp, mesh]
+    keywords: ["ai", "navigation", "writing", "controllers", "blackboards", "perception", "navmesh", "pathfinding", "areas", "filters", "mesh", "links", "queries", "adapted"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-cpp-networking-replication
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: network-programmer
+    consumers: [gameplay-programmer, ue-replication-specialist]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["networking", "replication", "writing", "multiplayer", "replicated", "properties", "conditions", "choice", "push", "model", "fast", "arrays", "ownership", "relevancy"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-pcg-building-shape-grammar
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: world-builder
+    consumers: [tools-programmer, level-designer]
+    plugin: "none"
+    role: ["env-art", "programming", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, level]
+    keywords: ["pcg", "building", "shape", "grammar", "graphs", "generate", "buildings", "inputs", "filters", "footprint", "transforms", "subdivision", "grammarselection", "mesh"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-world-interaction-pickups
+    spec: CCGS Skill Testing Framework/skills/reference/ue-cpp-imported-skills.md
+    owner: gameplay-programmer
+    consumers: [level-designer, network-programmer]
+    plugin: "none"
+    role: ["programming", "level-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["world", "interaction", "pickups", "building", "interactive", "actors", "spawners", "overlap", "trace", "detection", "eligibility", "checks", "feedback", "post"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

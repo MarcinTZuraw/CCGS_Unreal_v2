@@ -61,6 +61,26 @@ Upstream targets UE 5.8; each skill lists the identifiers found only in the inst
 | `ue-cpp-materials-rendering` | `ue-materials-rendering` | technical-artist, engine-programmer | 97 | `FSubstrateTranslatorDataInterface` | - |
 | `ue-pcg-framework` (merged from `ue-cpp-procedural-generation`; `references/quodsoler-ue-procedural-generation.md`) | `ue-procedural-generation` | tools-programmer, world-builder | 259 | `FPCGCreateAccessorWithAttributeCreationParams`, `UPCGAlignPointsSettings`, `UPCGDownloadFromGPUSettings`, `UPCGMeshSelectorPrimitiveData` | - |
 
+| `ue-cpp-actor-components` | `ue-actor-component-architecture` | gameplay-programmer, engine-programmer, unreal-specialist | 163 | - | - |
+| `ue-cpp-character-movement` | `ue-character-movement` | gameplay-programmer, network-programmer, ai-programmer | 121 | `FMovementBaseInterfaceData`, `GetMovementBaseDataFromHitResult`, `GetMovementBaseDataFromPhysicsOwner`, `IsMovementBaseDataValid` | - |
+| `ue-cpp-gameplay-framework` | `ue-gameplay-framework` | gameplay-programmer, network-programmer, lead-programmer | 126 | `FDebugCameraManager`, `FMovementBaseInterfaceData`, `FTouchId` | - |
+| `ue-cpp-level-streaming` | `ue-world-level-streaming` | engine-programmer, level-designer, world-builder | 122 | `AWorldPartitionHLODSourceCellPlaceholder`, `UHLODRebuildPolicy`, `UHLODRebuildPolicyData` | - |
+| `ue-cpp-ai-navigation` | `ue-ai-navigation` | ai-programmer, gameplay-programmer, level-designer | 272 | `EEnvQueryPointSpacingMethod` | - |
+| `ue-cpp-networking-replication` | `ue-networking-replication` | network-programmer, gameplay-programmer, ue-replication-specialist | 110 | `AMyPickup`, `FDetachContext` | - |
+
+Rows above from `ue-cpp-actor-components` on: added 2026-11-17 (identifier check against both installed trees, Marketplace/ThirdParty excluded). Not adopted (CCGS already covers the topic): `ue-blueprint-cpp-interop` (ue-bp-cpp-boundary), `ue-cpp-foundations` (ue-core-types-and-containers, ue-cpp-conventions), `ue-input-system` (ue-enhanced-input), `ue-gameplay-abilities` (ue-gas-setup, ue-gas-ability-tasks), `ue-mass-entity` (ue-mass-*), `ue-audio-system` (ue-audio-*, ue-metasounds), `ue-niagara-effects` (ue-niagara-vfx), `ue-testing-debugging` (ue-automation-tests, ue-debugging-techniques), `ue-ui-umg-slate` (ue-umg-commonui, ue-ui-*).
+
+## UnrealXu/UnrealEngine5-Skills (MIT, commit c21bb87, 2026-11-17)
+
+Upstream targets UE 5.6-5.8. Body and `references/` copied unchanged; CCGS frontmatter, availability section and contract block added.
+
+| Skill CCGS | Upstream | Owners | Identifiers checked | Only in 5.8.4 | Only in 5.7.4 |
+|---|---|---|---|---|---|
+| `ue-pcg-building-shape-grammar` | `ue5-pcg-building` | world-builder, tools-programmer, level-designer | 23 | - | - |
+| `ue-world-interaction-pickups` | `ue5-world-interaction` | gameplay-programmer, level-designer, network-programmer | 7 | - | - |
+
+Not adopted: `ue5-architecture`, `ue5-auto-assistant`, `ue5-module-router` (CCGS routing: `tools/skill_index.py` and agent skill-routing blocks), `ue5-blueprint-workflow`, `ue5-cpp-gameplay`, `ue5-debug-validation`, `ue5-performance-packaging`, `ue5-save-load-replication`, `ue5-ui-umg-slate` (covered by existing CCGS skills).
+
 ## Written for CCGS from Epic docs (2026-11-16)
 
 36 knowledge skills for UE 5.7/5.8 features: see `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.

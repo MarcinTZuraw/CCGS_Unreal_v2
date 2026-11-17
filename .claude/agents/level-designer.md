@@ -174,5 +174,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `disc-level-design`, `disc-procedural-gen`, `plugin-interactiveworld-brushes-volumes`, `team-level`, `ue-pcg-graph-authoring`, `ue-world-partition`
 
-**Also uses:** `ue-audio-gameplay-volumes`, `ue-chaos-destruction`, `ue-editor-sandboxes`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-mass-city-population`, `ue-mass-crowd-zonegraph`, `ue-mesh-terrain`, `ue-pcg-density-biomes`, `ue-pcg-framework`, `ue-pcg-landscape-splines`, `ue-pcg-partitioned-world`, `ue-sky-time-of-day`, `ue-smart-objects`
+**Also uses:** `ue-audio-gameplay-volumes`, `ue-chaos-destruction`, `ue-cpp-ai-navigation`, `ue-cpp-level-streaming`, `ue-editor-sandboxes`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-mass-city-population`, `ue-mass-crowd-zonegraph`, `ue-mesh-terrain`, `ue-pcg-building-shape-grammar`, `ue-pcg-density-biomes`, `ue-pcg-framework`, `ue-pcg-landscape-splines`, `ue-pcg-partitioned-world`, `ue-sky-time-of-day`, `ue-smart-objects`, `ue-world-interaction-pickups`
 <!-- skill-routing:end -->
