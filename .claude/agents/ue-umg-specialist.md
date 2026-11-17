@@ -211,5 +211,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `ue-ui-mvvm`, `ue-umg-commonui`
 
-**Also uses:** `disc-game-ui-ux`, `genre-visual-novel`, `plugin-buffsystem-ui-widgets`, `plugin-gridinventory-ui-windows`, `plugin-polygonbutton-shaped-hit-areas`, `plugin-widgetmanager-layered-hud`, `team-ui`, `ue-niagara-vfx`, `ue-ui-commonui-actions`, `ue-ui-widget-invalidation`
+**Also uses:** `disc-game-ui-ux`, `genre-visual-novel`, `plugin-buffsystem-ui-widgets`, `plugin-gridinventory-ui-windows`, `plugin-polygonbutton-shaped-hit-areas`, `plugin-webview-browser-widget`, `plugin-widgetmanager-layered-hud`, `team-ui`, `ue-niagara-vfx`, `ue-ui-commonui-actions`, `ue-ui-widget-invalidation`
 <!-- skill-routing:end -->

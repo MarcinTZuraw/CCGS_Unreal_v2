@@ -8292,6 +8292,204 @@ skills:
     priority: low
     category: reference
 
+  - name: plugin-agx-simulation-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [level]
+    keywords: ["plugin", "agx", "simulation", "setup", "dynamics", "level", "uagx", "settings", "time", "step", "threads", "gravity", "amor", "rigidbodycomponent"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-agx-terrain-shovels
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [world-builder, gameplay-programmer]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [mesh, material, vfx]
+    keywords: ["plugin", "agx", "terrain", "shovels", "deformable", "aagx", "properties", "material", "uagx", "shovelcomponent", "cutting", "edges", "tooth", "direction"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-agx-wires-cables
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, technical-director]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "agx", "wires", "cables", "ropes", "winches", "simulated", "uagx", "wirecomponent", "route", "nodes", "motor", "brake", "force"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-agx-vehicles-tracks
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "agx", "vehicles", "tracks", "built", "uagx", "trackcomponent", "track", "properties", "wheeljointcomponent", "steering", "components", "parameter", "assets"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-agx-sensors-ros2
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: engine-programmer
+    consumers: [tools-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "agx", "sensors", "ros2", "feed", "robotics", "simulator", "pipelines", "uagx", "lidarsensorcomponent", "models", "ouster", "sweeps", "noise"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-webview-browser-widget
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [ue-umg-specialist, security-engineer]
+    plugin: "none"
+    role: ["programming", "ui/ux"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "webview", "browser", "widget", "game", "tool", "embeds", "pages", "asurgingriver", "webbase", "load", "navigation", "input", "modes"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-webview-js-bridge
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ui-programmer
+    consumers: [security-engineer, tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "webview", "js", "bridge", "page", "javascript", "exchange", "messages", "bindjseventone", "unbindjseventone", "executejavascript", "json", "payloads", "maturejson"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-webview-rest-files
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: tools-programmer
+    consumers: [ui-programmer, security-engineer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "webview", "rest", "files", "extra", "helpers", "tools", "webviewrestful", "request", "setmode", "openfiledialog", "savefiledialog", "zipreader", "unzip"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-convai-character-setup
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [narrative-director, security-engineer]
+    plugin: "none"
+    role: ["programming", "narrative"]
+    engine: ["5.7", "5.8"]
+    content_kind: [sound]
+    keywords: ["plugin", "convai", "character", "setup", "talks", "uconvaichatbotcomponent", "loadcharacter", "startsession", "stopsession", "updatecontext", "narrative", "template", "keys", "player"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-convai-actions-environment
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, game-designer]
+    plugin: "none"
+    role: ["programming", "game-design"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "convai", "actions", "environment", "npcs", "world", "action", "lists", "addaction", "addactions", "fetchfirstaction", "queue", "objects", "uconvaiobjectcomponent"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: plugin-convai-voice-lipsync
+    spec: CCGS Skill Testing Framework/skills/reference/ue-plugin-skills-wtyczki-57.md
+    owner: audio-director
+    consumers: [ai-programmer, technical-artist]
+    plugin: "none"
+    role: ["audio", "programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["plugin", "convai", "voice", "lipsync", "wired", "characters", "capture", "device", "selection", "player", "component", "emotion", "blendshapes", "scores"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director

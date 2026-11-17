@@ -159,7 +159,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
 
-**Owner of:** `disc-audio-design`, `team-audio`, `ue-audio-insights`, `ue-audio-modulation`, `ue-metasound-node-config`
+**Owner of:** `disc-audio-design`, `plugin-convai-voice-lipsync`, `team-audio`, `ue-audio-insights`, `ue-audio-modulation`, `ue-metasound-node-config`
 
 **Also uses:** `ue-audio-concurrency-voices`, `ue-audio-metasound-assets`, `ue-audio-perf-budgets`, `ue-audio-submix-spatial`, `ue-audio-subtitles`, `ue-designops-vo-loc`, `ue-metasounds`, `ue-weather-audio-and-gameplay-hooks`
 <!-- skill-routing:end -->
