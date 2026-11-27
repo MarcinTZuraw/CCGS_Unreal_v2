@@ -59,7 +59,7 @@ if [ "$FULL_GATE" = true ]; then
 
     # Step 5: Performance regression check
     echo "Checking performance baselines..."
-    # python tools/ci/perf_check.py || exit 1
+    # python tools/perf_csv_check.py --csv <capture.csv> --profile <approved.json> || exit 1
     echo "Performance: PASS"
 fi
 

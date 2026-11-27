@@ -777,7 +777,7 @@
       "domain": "CI/CD, build scripts, version-control workflow",
       "owns": [
         ".github/",
-        "tools/ci/"
+        "tools/ue_run.py"
       ],
       "skills": [
         "day-start",

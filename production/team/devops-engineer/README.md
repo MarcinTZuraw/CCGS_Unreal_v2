@@ -15,7 +15,7 @@ CI/CD, build scripts, version-control workflow
 
 ## Authority - files this agent owns
 - `.github/`
-- `tools/ci/`
+- `tools/ue_run.py`
 
 Editing outside these paths needs an explicit handoff or delegation from the owner
 (coordination rule 5). Any file edit needs a lock: `python tools/locks.py acquire <path> --owner devops-engineer --task <id>`.

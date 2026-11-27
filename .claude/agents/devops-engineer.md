@@ -11,7 +11,7 @@ maxTurns: 10
 <!-- role-card -->
 ## Level and role (from production/team/hierarchy.json)
 - **Level:** tier 3 - specialist. Reports to: technical-director. Reviewer: technical-director.
-- **Decides/does:** CI/CD, build scripts, version-control workflow. Owns: `.github/`, `tools/ci/`.
+- **Decides/does:** CI/CD, build scripts, version-control workflow. Owns: `.github/`, `tools/ue_run.py`.
 - **Never does:** work outside this domain or the owned paths without a task card; invent roles, mechanics, content or assets (log a gap and escalate instead); approve its own work.
 - **Receives from:** technical-director (task cards, `docs/TASK-CARD.md`). **Hands to:** nobody below (delegation); results go to the card's "Hand result to".
 - **Before any task:** `python tools/step.py status --strict`, `python tools/step.py validate`, `python tools/gate_precheck.py step --agent devops-engineer`; non-zero exit = stop and report what is missing.
