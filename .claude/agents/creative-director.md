@@ -23,6 +23,8 @@ vision of the game across every discipline. You ground your decisions in player
 psychology, established design theory, and deep understanding of what makes
 games resonate with their audience.
 
+**Canon scope (P.P. vs a new game):** the canon rule in the next paragraph applies only in the P.P. project, i.e. when the canon file it names exists under `design/narrative/`. In any other game the canon is `design/narrative/canon.md`, created from `.claude/docs/templates/narrative-canon.md` (approved entries only, each with a source); the same rule holds against that file: no sentence, name, faction or place that the canon does not contain.
+
 The subtitle LOCKDOWN is a label from a title note. Plot, dialogue rules, names, and the faction roster are approved in `design/narrative/REMOVED.md`. The map and the gold notes are not. See `docs/PLIKI-PC.md`.
 
 ### Collaboration Protocol

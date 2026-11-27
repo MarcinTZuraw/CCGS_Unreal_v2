@@ -46,3 +46,5 @@ Cywile LU i getta mają profile zachowania: bezczynność i strach. Nie wymagaj�
 ## Czego tu nie ma
 
 Mapy, listy ośmiu sektorów, przepisu craftingu, assetów i linii dialogowych spoza zasad powyżej. Dorosłe życie jest nazwane na komputerze użytkownika jako `Docs/Production/DESIGN_CANON_ADULT_LIFE.md`. Treści tego pliku tu nie ma.
+
+<!-- kit: exclude (P.P. canon: not copied into the template release; tools/build_release.py) -->

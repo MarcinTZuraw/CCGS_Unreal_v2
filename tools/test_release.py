@@ -34,6 +34,22 @@ class ReleaseTests(unittest.TestCase):
             self.assertTrue(any(n.endswith("/LICENSE") for n in z.namelist()))
             self.assertTrue(any(n.endswith("/THIRD_PARTY_NOTICES.md") for n in z.namelist()))
 
+    def test_kit_exclude_files_not_in_template(self):
+        # W6: the studio's own gaps and the P.P. canon carry `kit: exclude` and must not reach a new game's template.
+        sys.path.insert(0, HERE)
+        import build_release
+        root = os.path.dirname(HERE)
+        marked = [os.path.relpath(os.path.join(r, f), root).replace(os.sep, "/")
+                  for r, ds, fs in os.walk(root) if "/.git" not in r.replace(os.sep, "/") + "/"
+                  for f in fs if build_release.kit_excluded(os.path.join(r, f))]
+        self.assertTrue(any(m.startswith("production/gaps/GAP-") for m in marked), marked)
+        zips = [n for n in os.listdir(self.tmp.name) if n.endswith(".zip")]
+        with zipfile.ZipFile(os.path.join(self.tmp.name, zips[0])) as z:
+            names = {n.split("/", 1)[1] for n in z.namelist() if "/" in n}
+        self.assertEqual([m for m in marked if m in names], [])
+        self.assertIn("production/gaps/GAP-001-pin-silnika.md", names)  # the closed engine-pin decision stays
+        self.assertIn(".claude/docs/templates/narrative-canon.md", names)
+
 
 class SaleEditionTests(unittest.TestCase):
     ROOT = os.path.dirname(HERE)

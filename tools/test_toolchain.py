@@ -199,8 +199,17 @@ class TestValidate(Base):
                          (template["version"], template["spec"], template["note"]))
         self.assertEqual([e["id"] for e in shipped["entries"]], [e["id"] for e in template["entries"]])
         for got, want in zip(shipped["entries"], template["entries"]):
-            if got["id"] not in ("modeling", "concept-art"):
+            if got["id"] in ("modeling", "concept-art"):
+                continue
+            if got["status"] == "unassigned":
                 self.assertEqual(got, want)
+                continue
+            # B5 (audit 2026-11-27): a program verified on disk may be assigned, never pre-confirmed;
+            # the login stays the producer's step and the launcher path carries no drive letter.
+            self.assertEqual(got["status"], "assigned", got["id"])
+            self.assertIs(got["login_confirmed"], False, got["id"])
+            self.assertTrue(got["program"] and got["owner_agents"], got["id"])
+            self.assertNotRegex(got["path_or_launcher"], r"(?i)\b[a-z]:[\\/]", got["id"])
         self.assertEqual(install_blender_mcp.check(), [])
 
     def _mut(self, fn):

@@ -22,50 +22,62 @@
     {
       "id": "texturing",
       "category": "texturing",
-      "program": "",
-      "license": "unknown",
-      "status": "unassigned",
+      "program": "Krita 5.3.4",
+      "license": "free",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "art-director",
+        "technical-artist"
+      ],
+      "path_or_launcher": "%ProgramFiles%\\Krita (x64)\\bin\\krita.exe",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup).",
+      "last_checked": "2026-11-27"
     },
     {
       "id": "animation",
       "category": "animation",
-      "program": "",
+      "program": "Cascadeur 2026.2.3",
       "license": "unknown",
-      "status": "unassigned",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "technical-artist",
+        "art-director"
+      ],
+      "path_or_launcher": "%ProgramFiles%\\Cascadeur\\cascadeur.exe",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Plan licencji Cascadeur nieznany.",
+      "last_checked": "2026-11-27"
     },
     {
       "id": "audio",
       "category": "audio",
-      "program": "",
+      "program": "FL Studio 2026",
       "license": "unknown",
-      "status": "unassigned",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "sound-designer",
+        "audio-director"
+      ],
+      "path_or_launcher": "%ProgramFiles%\\Image-Line\\FL Studio 2026\\FL64.exe",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Edycja licencji FL Studio nieznana.",
+      "last_checked": "2026-11-27"
     },
     {
       "id": "music",
       "category": "music",
-      "program": "",
+      "program": "FL Studio 2026",
       "license": "unknown",
-      "status": "unassigned",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "audio-director",
+        "sound-designer"
+      ],
+      "path_or_launcher": "%ProgramFiles%\\Image-Line\\FL Studio 2026\\FL64.exe",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Edycja licencji FL Studio nieznana.",
+      "last_checked": "2026-11-27"
     },
     {
       "id": "vfx",
@@ -82,14 +94,18 @@
     {
       "id": "ui-art",
       "category": "ui-art",
-      "program": "",
-      "license": "unknown",
-      "status": "unassigned",
+      "program": "Krita 5.3.4",
+      "license": "free",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "art-director",
+        "ux-designer",
+        "ue-umg-specialist"
+      ],
+      "path_or_launcher": "%ProgramFiles%\\Krita (x64)\\bin\\krita.exe",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup).",
+      "last_checked": "2026-11-27"
     },
     {
       "id": "concept-art",
@@ -108,38 +124,48 @@
     {
       "id": "video",
       "category": "video",
-      "program": "",
-      "license": "unknown",
-      "status": "unassigned",
+      "program": "OBS Studio",
+      "license": "free",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "community-manager",
+        "art-director"
+      ],
+      "path_or_launcher": "%ProgramFiles%\\obs-studio\\bin\\64bit\\obs64.exe",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Nagrywanie ekranu i materialow z gry (nie montaz).",
+      "last_checked": "2026-11-27"
     },
     {
       "id": "version-control",
       "category": "version-control",
-      "program": "",
-      "license": "unknown",
-      "status": "unassigned",
+      "program": "Git 2.56.0",
+      "license": "free",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "devops-engineer",
+        "release-manager"
+      ],
+      "path_or_launcher": "%ProgramFiles%\\Git\\cmd\\git.exe",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Tylko lokalnie, bez zdalnego repo (docs/standards/local-only-vcs.md).",
+      "last_checked": "2026-11-27"
     },
     {
       "id": "other",
       "category": "other",
-      "program": "",
-      "license": "unknown",
-      "status": "unassigned",
+      "program": "ComfyUI",
+      "license": "free",
+      "status": "assigned",
       "login_confirmed": false,
-      "owner_agents": [],
-      "path_or_launcher": "",
-      "notes": "",
-      "last_checked": ""
+      "owner_agents": [
+        "technical-artist",
+        "sound-designer",
+        "art-director"
+      ],
+      "path_or_launcher": "ComfyUI-master\\main.py (lokalny folder poza repo)",
+      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Workflowy CCGS: tools/comfy/workflows/.",
+      "last_checked": "2026-11-27"
     }
   ],
   "engine_plugins": {

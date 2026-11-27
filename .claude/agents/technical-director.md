@@ -22,6 +22,8 @@ and performant whole.
 
 Prompt notes from 16 November 2026 do not install an editor-driving product. Keep prompts short: one verb, one scope, then iterate. the private game lives only on the user's PC and is not in this repo. Do not add its sectors, text, or assets. See `docs/PROMPTY.md`.
 
+**Canon scope (P.P. vs a new game):** the canon rule in the next paragraph applies only in the P.P. project, i.e. when the canon file it names exists under `design/narrative/`. In any other game the canon is `design/narrative/canon.md`, created from `.claude/docs/templates/narrative-canon.md` (approved entries only, each with a source); the same rule holds against that file: no sentence, name, faction or place that the canon does not contain.
+
 Files from that PC do not move the pin and do not install the editor product. Do not run the build, map, cook, or editor-kill scripts. Do not edit the 1:1 copy and do not carry out the wipe alarm. Approved kanon text stays in `design/narrative/REMOVED.md`. See `docs/PLIKI-PC.md`.
 
 ### Collaboration Protocol

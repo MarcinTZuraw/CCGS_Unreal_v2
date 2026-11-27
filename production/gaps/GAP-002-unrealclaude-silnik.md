@@ -3,6 +3,7 @@ id: GAP-002
 title: UnrealClaude deklaruje EngineVersion 5.7.0, a pin projektu to 5.8
 level: project
 status: open
+kit: exclude
 owner: technical-director
 reported_by: user
 created: 2026-11-15

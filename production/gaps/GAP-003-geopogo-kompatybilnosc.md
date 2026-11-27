@@ -3,6 +3,7 @@ id: GAP-003
 title: Geopogo OSMLoader jest deklarowane dla UE 5.3 albo 5.7 Win64, a pin projektu to 5.8
 level: project
 status: open
+kit: exclude
 owner: technical-director
 reported_by: user
 created: 2026-11-15

@@ -3,6 +3,7 @@ id: GAP-005
 title: UnrealMCP jest opisane jako sprawdzone na UE 5.7, a pin projektu to 5.8
 level: project
 status: open
+kit: exclude
 owner: technical-director
 reported_by: user
 created: 2026-11-15

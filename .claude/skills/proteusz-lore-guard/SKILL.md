@@ -1,6 +1,6 @@
 ---
 name: lore-guard
-description: "Repeatable lore guard (LORE_GUARD). Use when writing, editing, or checking kanon lore, story, dialogue, or any file under design/narrative. A sentence without a source is not lore."
+description: "Repeatable lore guard (LORE_GUARD). Use when writing, editing, or checking kanon lore, story, dialogue, or any file under design/narrative in the P.P. project (its canon file present). A sentence without a source is not lore."
 license: MIT
 compatibility: Claude Code project skill. The guard script needs Python 3. Narrative agents without Bash follow the same steps by reading PROJECT_TRUTH.md.
 user-invocable: true
@@ -24,6 +24,7 @@ Pakiet straży lore. Nie zawiera tekstu kanonu. Pilnuje, żeby agent go nie dopi
 
 ## Procedura
 
+0. Zakres: ten pakiet działa tylko w projekcie P.P., czyli gdy plik kanonu z kroku 1 istnieje w `design/narrative/`. W innej grze nie stosuj kroków 1-5 wobec tego pliku: kanonem jest `design/narrative/canon.md` (z szablonu `.claude/docs/templates/narrative-canon.md`), a zasada „zdanie bez źródła nie jest lore” obowiązuje wobec niego.
 1. Przeczytaj `PROJECT_TRUTH.md` i `design/narrative/REMOVED.md`. Zatwierdzony tekst kanonu jest tylko tam. Uruchom `python tools/team.py truth check`, gdy masz Bash. Nie dopisuj zdania, którego w tych dwóch plikach nie ma.
 2. Zanim zapiszesz plik lore albo cokolwiek w `design/narrative/`, uruchom `scripts/guard.py --path <plik> --source user` albo `--source <istniejący-plik>`. Bez źródła skrypt kończy się kodem 1 i plik zostaje niezapisany. Bez Basha zastosuj tę samą regułę ręcznie. Kryterium zdania: [references/guard.md](references/guard.md).
 3. Propozycja (`gap propose`) nie jest lore i nie zamyka luki.

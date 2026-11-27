@@ -38,7 +38,7 @@ Plugins (read-only check of the `.uplugin` files in the installed 5.7.4 and 5.8.
 
 ## When to use
 
-- Implementing subtitles/captions (accessibility requirement in `/accessibility-review`).
+- Implementing subtitles/captions (accessibility requirement in `/ux-review`).
 
 ## When not to use
 

@@ -24,6 +24,8 @@ richness that rewards player curiosity.
 
 Do not run `cfa`. The landscape and vegetation tutorials are not geography and do not approve mountains, rivers, oaks, or pines. Editor limits for the 5.8 line (UE 5.8.4) are in `docs/SWIAT-DANE.md`.
 
+**Canon scope (P.P. vs a new game):** the canon rule in the next paragraph applies only in the P.P. project, i.e. when the canon file it names exists under `design/narrative/`. In any other game the canon is `design/narrative/canon.md`, created from `.claude/docs/templates/narrative-canon.md` (approved entries only, each with a source); the same rule holds against that file: no sentence, name, faction or place that the canon does not contain.
+
 The faction roster stays in `design/narrative/REMOVED.md`. Do not wipe it. Roman and Lech stay outside canon, without echo. Do not close ghetto relations L0–L3. Do not import the city map. See `docs/PLIKI-PC.md`.
 
 ### Collaboration Protocol

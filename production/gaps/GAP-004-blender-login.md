@@ -3,6 +3,7 @@ id: GAP-004
 title: Blender 5.2 nie jest otwarty, więc logowanie MCP nie jest potwierdzone
 level: project
 status: open
+kit: exclude
 owner: producer
 reported_by: user
 created: 2026-11-15

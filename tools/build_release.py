@@ -4,13 +4,14 @@
   python tools/build_release.py [--out DIR] [--verify]
 
 Excludes: .git, dist, caches, local/personal files, _wylaczone_* folders, runtime state (locks, journal days, session logs),
-*.bak-team-init. --verify unpacks the zip into a clean temp dir, runs team-init there twice (second run must change nothing)
+*.bak-team-init, Markdown files marked `kit: exclude`. --verify unpacks the zip into a clean temp dir, runs team-init there twice (second run must change nothing)
 and runs `team.py validate` inside the unpacked release itself. Deterministic file order and timestamps (same input => same zip).
 """
 import argparse
 import hashlib
 import io
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,16 @@ SKIP_DIRS = {".git", "dist", "__pycache__", "node_modules", ".scratch", "session
 SKIP_PREFIX = ("_wylaczone",)
 SKIP_FILES = {"project.local.yaml", "CLAUDE.local.md", "settings.local.json", "previous-day.md"}
 SKIP_SUFFIX = (".pyc", ".bak-team-init", ".lck", ".tmp", ".takeover")
+# A Markdown file carrying a `kit: exclude` line (gap frontmatter, or an HTML comment) belongs to this studio's own
+# project state (framework gaps, the P.P. canon) and is not copied into the template a new game starts from.
+KIT_EXCLUDE = re.compile(r"^(?:<!--\s*)?kit: exclude\b", re.M)
+
+
+def kit_excluded(path):
+    if not path.endswith(".md"):
+        return False
+    with io.open(path, encoding="utf-8", errors="replace") as fh:
+        return bool(KIT_EXCLUDE.search(fh.read()))
 
 
 def files():
@@ -28,7 +39,7 @@ def files():
     for r, ds, fs in os.walk(ROOT):
         ds[:] = sorted(d for d in ds if d not in SKIP_DIRS and not d.startswith(SKIP_PREFIX))
         for f in sorted(fs):
-            if f in SKIP_FILES or f.endswith(SKIP_SUFFIX):
+            if f in SKIP_FILES or f.endswith(SKIP_SUFFIX) or kit_excluded(os.path.join(r, f)):
                 continue
             out.append(os.path.join(r, f))
     return out

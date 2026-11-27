@@ -95,9 +95,11 @@ enforced.**
 - **qa-lead** — Test sign-off, regression suite, release quality gate
 - **devops-engineer** — Build pipeline, artifacts, deployment automation
 - **godot-build-export-engineer** *(Godot projects)* — Export presets, headless export, template/version match, test run in CI; works with devops-engineer
+- **unreal-specialist** *(Unreal projects)* — Engine pin check (`project.yaml` `engine.version` vs `.uproject` `EngineAssociation`, `python tools/ue_engine_path.py --uproject <path>` reports CONSISTENT), `RunUAT BuildCookRun` per `ue-build-package`, package checks per `ue-build-package-validate`; works with devops-engineer
 - **security-engineer** — Pre-release security audit (invoke if game has online/multiplayer features or player data)
 - **network-programmer** — Netcode stability sign-off (invoke if game has multiplayer)
 - **godot-multiplayer-specialist** *(Godot multiplayer projects)* — Godot MultiplayerAPI/RPC/replication review feeding the netcode sign-off
+- **ue-replication-specialist** *(Unreal multiplayer projects)* — Unreal replication/RPC/relevancy review feeding the netcode sign-off
 - **analytics-engineer** — Verify telemetry events fire correctly and dashboards are live
 - **localization-lead** — Verify every shipped string is translated
 - **performance-analyst** — Benchmark the release build against its performance targets
@@ -111,12 +113,14 @@ Use the `Agent` tool to spawn each team member as a subagent:
 - `subagent_type: qa-lead` — Test sign-off, regression suite, release quality gate
 - `subagent_type: devops-engineer` — Build pipeline, artifacts, deployment automation
 - `subagent_type: godot-build-export-engineer` — Godot export presets and headless build verification (Godot projects; at `small` and above)
+- `subagent_type: unreal-specialist` — Unreal pin check and BuildCookRun/package verification (Unreal projects; at `small` and above)
 - `subagent_type: security-engineer` — Security audit for online/multiplayer/data features
 - `subagent_type: analytics-engineer` — Telemetry event verification and dashboard readiness
 - `subagent_type: community-manager` — Launch communication, written from the patch notes
 - `subagent_type: producer` — Go/no-go decision, stakeholder communication
 - `subagent_type: network-programmer` — Netcode stability sign-off (invoke if game has multiplayer)
 - `subagent_type: godot-multiplayer-specialist` — Godot netcode review, consulted by network-programmer (Godot multiplayer projects)
+- `subagent_type: ue-replication-specialist` — Unreal netcode review, consulted by network-programmer (Unreal multiplayer projects)
 - `subagent_type: localization-lead` — Translation completeness sign-off (Phase 4)
 - `subagent_type: performance-analyst` — Performance benchmarks against targets (Phase 4)
 
@@ -176,7 +180,7 @@ Delegate to **release-manager**:
 ### Phase 3: Quality Gate (parallel)
 Delegate in parallel:
 - **qa-lead**: Execute full regression test suite. Test all critical paths. Verify no open bugs at the severities `/gate-check release` blocks for this `workflow`: S1 at every tier, S2 and S3 too at `full`. Sign off on quality.
-- **devops-engineer** (with **godot-build-export-engineer** on Godot projects: it confirms `export_presets.cfg` presets, the export-template version vs `docs/engine-reference/godot/VERSION.md`, and the headless export + test commands; its findings go in `production/releases/build-[version].md`): Build release artifacts for all target platforms. Verify builds are clean and reproducible. Run automated tests in CI.
+- **devops-engineer** (with **unreal-specialist** on Unreal projects: it confirms `python tools/ue_engine_path.py --uproject <path>` reports CONSISTENT, the `RunUAT BuildCookRun` log ends in `BUILD SUCCESSFUL` with exit code 0 and the `ue-build-package-validate` checks pass, findings in `production/releases/build-[version].md`; with **godot-build-export-engineer** on Godot projects: it confirms `export_presets.cfg` presets, the export-template version vs `docs/engine-reference/godot/VERSION.md`, and the headless export + test commands; its findings go in `production/releases/build-[version].md`): Build release artifacts for all target platforms. Verify builds are clean and reproducible. Run automated tests in CI.
 - **security-engineer** *(if game has online features, multiplayer, or player data)*: Conduct pre-release security audit. Review authentication, anti-cheat, data privacy compliance. Sign off on security posture.
 - **network-programmer** *(if game has multiplayer)*: Sign off on netcode stability. Verify lag compensation, reconnect handling, and bandwidth usage under load.
 
