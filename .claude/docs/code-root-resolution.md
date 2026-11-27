@@ -12,8 +12,17 @@ code. This file is the procedure for applying it.
 | `engine.name` | Code root | Note |
 |---|---|---|
 | Godot | `src/` | No constraint; Godot loads from `res://` anywhere under the project root |
+| Unreal | `Source/<Module>/`, `Plugins/<Genre*>/Source/` | UnrealBuildTool builds only modules under `Source/` and under a plugin's `Source/` (genre GameFeature plugins of the AAA template: `Plugins/GameFeatures/Genre*/Source/`). Configuration lives in `Config/`, assets in `Content/` (and `Plugins/<Genre*>/Content/`); neither holds code. The authority is the Unreal row of `directory-structure.md`. |
 
 In the Godot edition the code root is `src/`.
+
+In the Unreal edition the code roots are `Source/<Module>/` plus every
+`Plugins/<Plugin>/Source/` of a code plugin. A scan globs all of them; a write
+goes to the module that owns the system (genre code to its `Genre*` plugin,
+shared code to the core module). Note: `resolve_code_root()` in
+`.claude/hooks/yaml-helper.sh` currently maps only `godot`; for `engine.name`
+unreal it returns unresolved, so a hook reports NOT ASSESSED rather than a
+false pass. Extending the hook is a separate change.
 
 ## Resolution order
 

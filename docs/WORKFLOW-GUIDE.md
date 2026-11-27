@@ -1573,7 +1573,7 @@ conflicts go to `producer`.
 
 ## Appendix B: Slash Command Quick-Reference
 
-### All 110 Commands by Category
+### All 111 Commands by Category
 
 #### Team journal and safety (10)
 
@@ -1739,6 +1739,7 @@ Unreal procedure skills of the v2 line. Details: `.claude/docs/skills-reference.
 
 | Command | Purpose | Phase |
 |---------|---------|-------|
+| `/ue-aaa-skeleton` | Generate the C++ AAA game skeleton (one GameFeature plugin per catalogue genre and modifier, presets, one-value genre switch, data-driven VFX/SFX, pl/en, Windows start files), verify it on both pins and import manifest effect assets into the game | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-asset-pipeline` | Asset naming, folder structure, soft-reference loading and validation audit for Unreal Content | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-automation-tests` | Write and run Unreal automated tests | Any (UE 5.7.4 / 5.8.4) |
 | `/ue-headless-tests` | Run tests headless on 5.7.4 / 5.8.4 (boot, automation, functional, Gauntlet, packaged build) with one JSON verdict per engine | Any (UE 5.7.4 / 5.8.4) |

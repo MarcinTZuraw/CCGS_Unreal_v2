@@ -1588,6 +1588,21 @@ skills:
     priority: high
     category: pipeline
 
+  - name: ue-aaa-skeleton
+    spec: CCGS Skill Testing Framework/skills/pipeline/ue-aaa-skeleton.md
+    owner: tools-programmer
+    consumers: [unreal-specialist]
+    plugin: "GameFeatures"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["aaa", "skeleton", "template", "genre", "game", "feature", "plugins", "vfx", "sfx", "effects", "import", "manifest", "fps", "rpg", "racing", "platformer", "strategy", "survival", "horror", "szkielet gry", "nowa gra", "szablon aaa", "gatunek gry", "zmien gatunek", "import efektow"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+
   - name: ue-cpp-conventions
     spec: CCGS Skill Testing Framework/skills/review/ue-cpp-conventions.md
     owner: lead-programmer
