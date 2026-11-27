@@ -1,0 +1,54 @@
+# Scenario pipeline - production in the author's order
+
+Machine-readable source: `scenario-pipeline.yaml` (JSON-compatible YAML; drop `#` lines, parse as JSON).
+Agent rules: `.claude/rules/author-scenario.md` (loaded through `.claude/rules/team-protocol.md`).
+Test: `python -m pytest -q tools/test_scenario_pipeline.py`.
+
+## Hard rule
+Only the human author approves the scenario and any scenario change. Agents never approve or decide
+on the author's behalf; they only propose and ask.
+
+## What the file holds
+| Key | Content |
+|---|---|
+| `scenario_spec` | scenario file, template, approval record, proposal path, section ids, `scenario_version` format and stamps |
+| `artifacts` | stable id, path globs (+ exclude), exactly one owner, readers, proposers, producing stage, sample paths |
+| `stages` | stable id `<phase>.<step>`, order, one owner, inputs, outputs, done_when, scenario scope, `hand_to`, `handoff` |
+| `agent_access` | per agent (40 + `user`): owned paths, read-only artifacts, proposals, stages |
+| `handoff_contract` | the existing team.py CARD plus four pipeline fields |
+| `enforcement_spec_for_technical_side` | what team.py, step.py and locks.py are to check (implemented on the technical side) |
+| `open_decisions_for_author` | choices only the author makes |
+
+## Ids
+- Scenario sections: `SC-META`, `SC-PREMISE`, `SC-TONE`, `SC-CAST`, `SC-STRUCTURE`, `SC-ENDINGS`, `SC-OPEN`;
+  act `A01`, chapter `A01.C02`, scene `A01.C02.S03`. Approved ids are never reused or renumbered.
+- `scenario_version`: `SV-<YYYYMMDD>-<NN>` (approval date + sequence), draft `SV-DRAFT`.
+  Markdown stamp on line 1: `<!-- scenario_version: SV-20261127-01 -->`.
+- Stages: `<phase>.<step>`; phases and step ids reuse `.claude/docs/workflow-catalog.yaml`
+  (`catalog_step`); stages without a catalog step have `catalog_step: null`.
+- Artifacts: kebab-case ids.
+
+## Stage order (summary)
+author.scenario -> concept (engine-setup, game-concept, narrative-canon, art-bible, map-systems)
+-> systems-design (design-system, balance, audio-direction, review-all-gdds, world-locations,
+narrative-content, level-design) -> technical-setup (architecture, engine-config, ADRs, review,
+control-manifest, accessibility, interaction-patterns, test-setup, ci) -> pre-production (asset-spec,
+prototype, epics, stories, sprint-plan) -> production (implement, content) -> polish (perf, playtest,
+security, release-checklist). Full list with inputs, outputs and done criteria: `stages` in the YAML.
+
+## Ownership
+Every game data path belongs to at most one artifact, and every artifact to exactly one owner.
+Path-level splits resolve the overlaps of the earlier folder lists: `design/gdd/` (concept and
+cross-review: creative-director; system GDDs and index: game-designer), `design/narrative/`
+(canon and scene-breakdown: narrative-director; characters and scenes: writer; world: world-builder),
+`Source/` and `Content/` (area folders per specialist, the rest lead-programmer / art-director),
+`production/` (sub-folders per lead; tool-managed folders written only through the tools).
+A stage owner is accountable for the stage; each output is written only by its artifact owner.
+
+## Flow of a scenario change
+1. An agent writes an SP proposal in its workspace and asks the author. 2. The author edits the
+scenario or rejects. 3. Only on the author's command a new `scenario_version` is recorded with
+`changed_ids`. 4. Owners of outputs covering those ids re-check them.
+
+## Example
+`example/scenario.example.md` and `example/plan.example.json` show the format; the test checks them.

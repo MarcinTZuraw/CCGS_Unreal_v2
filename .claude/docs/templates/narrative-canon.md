@@ -4,7 +4,7 @@
 narrative task (narrative-director asks "May I write design/narrative/canon.md?").
 The canon holds only approved facts. Writers and world-builders write nothing that is
 not here or in PROJECT_TRUTH.md; a missing fact is a gap (`python tools/team.py gap add`),
-never an invention. Each entry names its source (the user, a GDD section, an approved review). -->
+never an invention. Each entry names its source (the user, a scenario id such as A01.C02.S03 with its scenario_version, a GDD section, an approved review). -->
 
 **Status:** draft | approved
 **Approved by:** [creative-director / user]  **Date:** [YYYY-MM-DD]

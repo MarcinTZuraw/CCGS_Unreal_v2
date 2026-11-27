@@ -26,6 +26,9 @@
    (`python tools/team.py boundary impacts`). A row on that board is not
    permission to edit.
 
+## Author scenario order
+Work follows the stage order and data ownership in `.claude/docs/scenario/scenario-pipeline.yaml`; rules in `.claude/rules/author-scenario.md`. Only the human author approves the scenario and its changes; no tier approves on the author's behalf.
+
 ## Model Tier Assignment
 
 Read `.claude/docs/model-tiers.md` on demand. It carries the tier table, the

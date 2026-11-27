@@ -1,0 +1,7153 @@
+# scenario-pipeline.yaml - JSON-compatible YAML (parse: drop lines starting with '#', then json).
+# Design view of production by the author's scenario: (1) stage order, (2) agent -> owned / read-only data
+# as path globs, (3) what each stage hands to the next. Source of truth for game data ownership.
+# Rule: only the human author approves the scenario and any scenario change; agents only propose and ask.
+# Docs: .claude/docs/scenario/SCENARIO_PIPELINE.md  Rules: .claude/rules/author-scenario.md
+# Test: tools/test_scenario_pipeline.py  Licence: wlasny_PP
+{
+ "schema": "ccgs.scenario-pipeline/1",
+ "version": "1.0.0",
+ "licence": "wlasny_PP",
+ "author_rule": "Only the human author approves the scenario and any scenario change. Agents never approve or decide on the author's behalf; they only propose and ask.",
+ "scenario_spec": {
+  "file": "design/scenario/scenario.md",
+  "template": ".claude/docs/templates/author-scenario.md",
+  "approval_record": "production/truth/scenario-approval.json",
+  "proposal_path": "production/team/{agent}/proposals/scenario/SP-<NNNN>-<slug>.md",
+  "proposal_template": ".claude/docs/templates/scenario-change-proposal.md",
+  "owner": "user",
+  "agents": "read-only",
+  "linked_to": [
+   "PROJECT_TRUTH.md",
+   "design/narrative/canon.md"
+  ],
+  "project_truth_hash": "unchanged by this pipeline; approving PROJECT_TRUTH stays the author's decision (team.py truth approve)",
+  "section_ids": {
+   "act": {
+    "format": "A<NN>",
+    "regex": "^A\\d{2}$",
+    "example": "A01"
+   },
+   "chapter": {
+    "format": "A<NN>.C<NN>",
+    "regex": "^A\\d{2}\\.C\\d{2}$",
+    "example": "A01.C02"
+   },
+   "scene": {
+    "format": "A<NN>.C<NN>.S<NN>",
+    "regex": "^A\\d{2}\\.C\\d{2}\\.S\\d{2}$",
+    "example": "A01.C02.S03"
+   },
+   "fixed_sections": [
+    "SC-META",
+    "SC-PREMISE",
+    "SC-TONE",
+    "SC-CAST",
+    "SC-STRUCTURE",
+    "SC-ENDINGS",
+    "SC-OPEN"
+   ],
+   "heading_regex": "^#{2,4} (SC-[A-Z]+|A\\d{2}(\\.C\\d{2}(\\.S\\d{2})?)?) [-\\u2014] ",
+   "id_rules": [
+    "ids are never reused or renumbered once approved",
+    "a cut scene keeps its id with Status: cut",
+    "new scenes take the next free number in their chapter"
+   ]
+  },
+  "scenario_version": {
+   "format": "SV-<YYYYMMDD>-<NN>",
+   "regex": "^SV-\\d{8}-\\d{2}$",
+   "example": "SV-20261127-01",
+   "meaning": "date of the author's approval plus the sequence number of that day; a new id for every approved change",
+   "draft_value": "SV-DRAFT",
+   "stamp": {
+    "markdown": "first line: <!-- scenario_version: SV-20261127-01 -->",
+    "yaml": "top-level key scenario_version: SV-20261127-01",
+    "json": "top-level key \"scenario_version\": \"SV-20261127-01\"",
+    "other": "sidecar <file>.scenario.json with {\"scenario_version\": ..., \"scenario_ids\": [...]} (binary assets: in the provenance record)"
+   },
+   "stale_rule": "an output stamped with an older version than the approved one is stale only for the scene ids listed in the approval record's changed_ids; its owner re-checks those before the next handoff"
+  },
+  "approval_record_fields": {
+   "scenario_version": "SV-...",
+   "sha256": "sha256 of design/scenario/scenario.md",
+   "approved_by": "user",
+   "approved_at": "ISO-8601 with offset",
+   "changed_ids": [
+    "scene/chapter/act ids changed since the previous version"
+   ],
+   "proposals": [
+    "SP ids the author accepted or rejected"
+   ],
+   "previous": "SV-... or null"
+  }
+ },
+ "glob_semantics": "paths are repo-relative with '/', case-sensitive; '*' matches inside one path segment, '**' matches zero or more whole segments, '{agent}' is one agent id segment; an artifact covers paths minus exclude; every real path must match at most one artifact",
+ "artifacts": [
+  {
+   "id": "author-scenario",
+   "kind": "author",
+   "paths": [
+    "design/scenario/scenario.md"
+   ],
+   "exclude": [],
+   "owner": "user",
+   "readers": "all",
+   "proposers": [
+    "creative-director",
+    "narrative-director",
+    "game-designer",
+    "writer",
+    "world-builder",
+    "level-designer",
+    "producer"
+   ],
+   "produced_by": "author.scenario",
+   "samples": [
+    "design/scenario/scenario.md"
+   ],
+   "note": "Author-only. Agents read the approved version and propose changes through scenario-proposals."
+  },
+  {
+   "id": "scenario-approval",
+   "kind": "author",
+   "paths": [
+    "production/truth/scenario-approval.json"
+   ],
+   "exclude": [],
+   "owner": "user",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": "author.scenario",
+   "samples": [
+    "production/truth/scenario-approval.json"
+   ],
+   "note": "Approval record written only on the author's command (scenario_version, sha256, approved_by=user, changed ids)."
+  },
+  {
+   "id": "project-truth",
+   "kind": "author",
+   "paths": [
+    "PROJECT_TRUTH.md",
+    "production/truth/approval.json"
+   ],
+   "exclude": [],
+   "owner": "user",
+   "readers": "all",
+   "proposers": [
+    "creative-director",
+    "technical-director",
+    "producer"
+   ],
+   "produced_by": "author.scenario",
+   "samples": [
+    "PROJECT_TRUTH.md",
+    "production/truth/approval.json"
+   ],
+   "note": "Existing truth file and its approval; hash approval stays with the author."
+  },
+  {
+   "id": "scenario-proposals",
+   "kind": "proposal",
+   "paths": [
+    "production/team/{agent}/proposals/scenario/SP-*.md"
+   ],
+   "exclude": [],
+   "owner": "{agent}",
+   "readers": [
+    "user",
+    "creative-director",
+    "narrative-director",
+    "producer"
+   ],
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/team/writer/proposals/scenario/SP-0001-new-scene.md"
+   ],
+   "note": "Each agent writes only its own proposals; the author decides."
+  },
+  {
+   "id": "agent-workspace",
+   "kind": "workspace",
+   "paths": [
+    "production/team/{agent}/**"
+   ],
+   "exclude": [
+    "production/team/{agent}/proposals/scenario/SP-*.md"
+   ],
+   "owner": "{agent}",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/team/writer/README.md"
+   ],
+   "note": "Existing team workspaces (team.py workspaces)."
+  },
+  {
+   "id": "team-registry",
+   "kind": "process",
+   "paths": [
+    "production/team/*.json"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/team/hierarchy.json"
+   ],
+   "note": "hierarchy.json, departments.json."
+  },
+  {
+   "id": "project-config",
+   "kind": "design",
+   "paths": [
+    "project.yaml"
+   ],
+   "exclude": [],
+   "owner": "technical-director",
+   "readers": "all",
+   "proposers": [
+    "producer"
+   ],
+   "produced_by": "concept.engine-setup",
+   "samples": [
+    "project.yaml"
+   ],
+   "note": "Engine pin and modes. project.stage changes are proposed by the producer (gate-check) and written by the owner or by the tool on the owner's behalf."
+  },
+  {
+   "id": "game-brief",
+   "kind": "design",
+   "paths": [
+    "design/game-brief.md"
+   ],
+   "exclude": [],
+   "owner": "creative-director",
+   "readers": "all",
+   "proposers": [
+    "game-designer",
+    "producer"
+   ],
+   "produced_by": "concept.game-concept",
+   "samples": [
+    "design/game-brief.md"
+   ],
+   "note": "minimal tier writes this instead of game-concept"
+  },
+  {
+   "id": "game-concept",
+   "kind": "design",
+   "paths": [
+    "design/gdd/game-concept.md",
+    "design/gdd/game-pillars.md"
+   ],
+   "exclude": [],
+   "owner": "creative-director",
+   "readers": "all",
+   "proposers": [
+    "game-designer",
+    "producer"
+   ],
+   "produced_by": "concept.game-concept",
+   "samples": [
+    "design/gdd/game-concept.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "narrative-canon",
+   "kind": "design",
+   "paths": [
+    "design/narrative/canon.md"
+   ],
+   "exclude": [],
+   "owner": "narrative-director",
+   "readers": "all",
+   "proposers": [
+    "writer",
+    "world-builder",
+    "creative-director"
+   ],
+   "produced_by": "concept.narrative-canon",
+   "samples": [
+    "design/narrative/canon.md"
+   ],
+   "note": "Approved facts only, each with a source: a scenario id, a PROJECT_TRUTH section or an author answer."
+  },
+  {
+   "id": "scene-breakdown",
+   "kind": "design",
+   "paths": [
+    "design/narrative/scene-breakdown.md"
+   ],
+   "exclude": [],
+   "owner": "narrative-director",
+   "readers": "all",
+   "proposers": [
+    "game-designer",
+    "level-designer",
+    "writer"
+   ],
+   "produced_by": "concept.narrative-canon",
+   "samples": [
+    "design/narrative/scene-breakdown.md"
+   ],
+   "note": "One row per scenario scene id: level, quest/system, cutscene, owner stage."
+  },
+  {
+   "id": "entity-registry",
+   "kind": "design",
+   "paths": [
+    "design/registry/*.yaml"
+   ],
+   "exclude": [],
+   "owner": "narrative-director",
+   "readers": "all",
+   "proposers": [
+    "world-builder",
+    "writer",
+    "game-designer"
+   ],
+   "produced_by": "concept.narrative-canon",
+   "samples": [
+    "design/registry/entities.yaml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "art-bible",
+   "kind": "design",
+   "paths": [
+    "design/art/**"
+   ],
+   "exclude": [],
+   "owner": "art-director",
+   "readers": "all",
+   "proposers": [
+    "creative-director",
+    "technical-artist"
+   ],
+   "produced_by": "concept.art-bible",
+   "samples": [
+    "design/art/art-bible.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "systems-index",
+   "kind": "design",
+   "paths": [
+    "design/gdd/systems-index.md"
+   ],
+   "exclude": [],
+   "owner": "game-designer",
+   "readers": "all",
+   "proposers": [
+    "systems-designer",
+    "creative-director"
+   ],
+   "produced_by": "concept.map-systems",
+   "samples": [
+    "design/gdd/systems-index.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "system-gdds",
+   "kind": "design",
+   "paths": [
+    "design/gdd/*.md"
+   ],
+   "exclude": [
+    "design/gdd/game-concept.md",
+    "design/gdd/game-pillars.md",
+    "design/gdd/systems-index.md",
+    "design/gdd/gdd-cross-review-*.md"
+   ],
+   "owner": "game-designer",
+   "readers": "all",
+   "proposers": [
+    "systems-designer",
+    "economy-designer",
+    "ai-programmer",
+    "gameplay-programmer",
+    "ux-designer",
+    "creative-director"
+   ],
+   "produced_by": "systems-design.design-system",
+   "samples": [
+    "design/gdd/combat.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "gdd-cross-review",
+   "kind": "design",
+   "paths": [
+    "design/gdd/gdd-cross-review-*.md"
+   ],
+   "exclude": [],
+   "owner": "creative-director",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": "systems-design.review-all-gdds",
+   "samples": [
+    "design/gdd/gdd-cross-review-2026-11-27.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "balance",
+   "kind": "design",
+   "paths": [
+    "design/balance/**"
+   ],
+   "exclude": [],
+   "owner": "economy-designer",
+   "readers": "all",
+   "proposers": [
+    "game-designer",
+    "systems-designer"
+   ],
+   "produced_by": "systems-design.balance",
+   "samples": [
+    "design/balance/economy.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "characters",
+   "kind": "design",
+   "paths": [
+    "design/narrative/characters/*.md"
+   ],
+   "exclude": [],
+   "owner": "writer",
+   "readers": "all",
+   "proposers": [
+    "narrative-director"
+   ],
+   "produced_by": "systems-design.narrative-content",
+   "samples": [
+    "design/narrative/characters/hero.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "narrative-scenes",
+   "kind": "design",
+   "paths": [
+    "design/narrative/scenes/*.md"
+   ],
+   "exclude": [],
+   "owner": "writer",
+   "readers": "all",
+   "proposers": [
+    "narrative-director",
+    "level-designer"
+   ],
+   "produced_by": "systems-design.narrative-content",
+   "samples": [
+    "design/narrative/scenes/A01.C01.S01.md"
+   ],
+   "note": "One file per scenario scene id: design/narrative/scenes/<scene_id>.md"
+  },
+  {
+   "id": "narrative-other",
+   "kind": "design",
+   "paths": [
+    "design/narrative/**"
+   ],
+   "exclude": [
+    "design/narrative/canon.md",
+    "design/narrative/scene-breakdown.md",
+    "design/narrative/characters/*.md",
+    "design/narrative/scenes/*.md",
+    "design/narrative/world/**"
+   ],
+   "owner": "narrative-director",
+   "readers": "all",
+   "proposers": [
+    "writer",
+    "creative-director"
+   ],
+   "produced_by": null,
+   "samples": [
+    "design/narrative/story-outline.md"
+   ],
+   "note": "Remaining narrative files (in the P.P. project also its conditional canon file, per B4)."
+  },
+  {
+   "id": "world-locations",
+   "kind": "design",
+   "paths": [
+    "design/narrative/world/**"
+   ],
+   "exclude": [],
+   "owner": "world-builder",
+   "readers": "all",
+   "proposers": [
+    "narrative-director",
+    "level-designer"
+   ],
+   "produced_by": "systems-design.world-locations",
+   "samples": [
+    "design/narrative/world/harbour.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "audio-design",
+   "kind": "design",
+   "paths": [
+    "design/audio/**"
+   ],
+   "exclude": [],
+   "owner": "audio-director",
+   "readers": "all",
+   "proposers": [
+    "sound-designer"
+   ],
+   "produced_by": "systems-design.audio-direction",
+   "samples": [
+    "design/audio/audio-direction.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "level-designs",
+   "kind": "design",
+   "paths": [
+    "design/levels/*.md"
+   ],
+   "exclude": [],
+   "owner": "level-designer",
+   "readers": "all",
+   "proposers": [
+    "game-designer",
+    "world-builder"
+   ],
+   "produced_by": "systems-design.level-design",
+   "samples": [
+    "design/levels/A01.C01.md"
+   ],
+   "note": "One file per level; each lists the scenario scene ids it hosts."
+  },
+  {
+   "id": "architecture",
+   "kind": "design",
+   "paths": [
+    "docs/architecture/architecture.md"
+   ],
+   "exclude": [],
+   "owner": "technical-director",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer",
+    "unreal-specialist"
+   ],
+   "produced_by": "technical-setup.create-architecture",
+   "samples": [
+    "docs/architecture/architecture.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "adrs",
+   "kind": "design",
+   "paths": [
+    "docs/architecture/adr-*.md"
+   ],
+   "exclude": [],
+   "owner": "technical-director",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer",
+    "unreal-specialist",
+    "engine-programmer"
+   ],
+   "produced_by": "technical-setup.architecture-decision",
+   "samples": [
+    "docs/architecture/adr-0001-input.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "architecture-review",
+   "kind": "design",
+   "paths": [
+    "docs/architecture/architecture-review-*.md"
+   ],
+   "exclude": [],
+   "owner": "technical-director",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": "technical-setup.architecture-review",
+   "samples": [
+    "docs/architecture/architecture-review-2026-11-27.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "control-manifest",
+   "kind": "design",
+   "paths": [
+    "docs/architecture/control-manifest.md"
+   ],
+   "exclude": [],
+   "owner": "lead-programmer",
+   "readers": "all",
+   "proposers": [
+    "technical-director"
+   ],
+   "produced_by": "technical-setup.control-manifest",
+   "samples": [
+    "docs/architecture/control-manifest.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "architecture-other",
+   "kind": "design",
+   "paths": [
+    "docs/architecture/**"
+   ],
+   "exclude": [
+    "docs/architecture/architecture.md",
+    "docs/architecture/adr-*.md",
+    "docs/architecture/architecture-review-*.md",
+    "docs/architecture/control-manifest.md"
+   ],
+   "owner": "technical-director",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": null,
+   "samples": [
+    "docs/architecture/diagrams/overview.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "accessibility-req",
+   "kind": "design",
+   "paths": [
+    "design/accessibility-requirements.md",
+    "design/ux/accessibility/**"
+   ],
+   "exclude": [],
+   "owner": "accessibility-specialist",
+   "readers": "all",
+   "proposers": [
+    "ux-designer"
+   ],
+   "produced_by": "technical-setup.accessibility-doc",
+   "samples": [
+    "design/accessibility-requirements.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ux-specs",
+   "kind": "design",
+   "paths": [
+    "design/ux/*.md"
+   ],
+   "exclude": [],
+   "owner": "ux-designer",
+   "readers": "all",
+   "proposers": [
+    "ue-umg-specialist",
+    "ui-programmer",
+    "accessibility-specialist"
+   ],
+   "produced_by": "technical-setup.interaction-patterns",
+   "samples": [
+    "design/ux/interaction-patterns.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ci-tests",
+   "kind": "technical",
+   "paths": [
+    ".github/**"
+   ],
+   "exclude": [],
+   "owner": "devops-engineer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": "technical-setup.ci",
+   "samples": [
+    ".github/workflows/tests.yml"
+   ],
+   "note": ""
+  },
+  {
+   "id": "engine-config",
+   "kind": "technical",
+   "paths": [
+    "Config/**"
+   ],
+   "exclude": [],
+   "owner": "unreal-specialist",
+   "readers": "all",
+   "proposers": [
+    "technical-director",
+    "engine-programmer"
+   ],
+   "produced_by": "technical-setup.engine-config",
+   "samples": [
+    "Config/DefaultEngine.ini"
+   ],
+   "note": ""
+  },
+  {
+   "id": "asset-specs",
+   "kind": "design",
+   "paths": [
+    "design/assets/*.md"
+   ],
+   "exclude": [],
+   "owner": "art-director",
+   "readers": "all",
+   "proposers": [
+    "technical-artist",
+    "audio-director",
+    "level-designer"
+   ],
+   "produced_by": "pre-production.asset-spec",
+   "samples": [
+    "design/assets/asset-manifest.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "prototypes",
+   "kind": "design",
+   "paths": [
+    "prototypes/**"
+   ],
+   "exclude": [],
+   "owner": "prototyper",
+   "readers": "all",
+   "proposers": [
+    "game-designer"
+   ],
+   "produced_by": "pre-production.prototype",
+   "samples": [
+    "prototypes/combat-concept/REPORT.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "epics",
+   "kind": "design",
+   "paths": [
+    "production/epics/*/EPIC.md",
+    "production/epics/index.md"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [
+    "game-designer",
+    "lead-programmer"
+   ],
+   "produced_by": "pre-production.create-epics",
+   "samples": [
+    "production/epics/combat/EPIC.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "stories",
+   "kind": "design",
+   "paths": [
+    "production/epics/*/story-*.md"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer",
+    "gameplay-programmer",
+    "qa-lead"
+   ],
+   "produced_by": "pre-production.create-stories",
+   "samples": [
+    "production/epics/combat/story-001-light-attack.md"
+   ],
+   "note": "Implementers report status changes in their handoff; the producer updates the story file."
+  },
+  {
+   "id": "sprints",
+   "kind": "design",
+   "paths": [
+    "production/sprints/sprint-*.md"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "pre-production.sprint-plan",
+   "samples": [
+    "production/sprints/sprint-01.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-gameplay",
+   "kind": "technical",
+   "paths": [
+    "Source/*/Gameplay/**"
+   ],
+   "exclude": [],
+   "owner": "gameplay-programmer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/Gameplay/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-core",
+   "kind": "technical",
+   "paths": [
+    "Source/*/Core/**"
+   ],
+   "exclude": [],
+   "owner": "engine-programmer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/Core/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-rendering",
+   "kind": "technical",
+   "paths": [
+    "Source/*/Rendering/**"
+   ],
+   "exclude": [],
+   "owner": "engine-programmer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/Rendering/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-ai",
+   "kind": "technical",
+   "paths": [
+    "Source/*/AI/**"
+   ],
+   "exclude": [],
+   "owner": "ai-programmer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/AI/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-net",
+   "kind": "technical",
+   "paths": [
+    "Source/*/Net/**"
+   ],
+   "exclude": [],
+   "owner": "network-programmer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer",
+    "ue-replication-specialist"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/Net/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-ui",
+   "kind": "technical",
+   "paths": [
+    "Source/*/UI/**"
+   ],
+   "exclude": [],
+   "owner": "ui-programmer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/UI/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-gas",
+   "kind": "technical",
+   "paths": [
+    "Source/*/GAS/**"
+   ],
+   "exclude": [],
+   "owner": "ue-gas-specialist",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/GAS/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-tests",
+   "kind": "technical",
+   "paths": [
+    "Source/*/Private/Tests/**"
+   ],
+   "exclude": [],
+   "owner": "qa-lead",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer",
+    "gameplay-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/Private/Tests/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-editor",
+   "kind": "technical",
+   "paths": [
+    "Source/*Editor/**"
+   ],
+   "exclude": [],
+   "owner": "tools-programmer",
+   "readers": "all",
+   "proposers": [
+    "lead-programmer"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/GameEditor/File.cpp"
+   ],
+   "note": ""
+  },
+  {
+   "id": "code-other",
+   "kind": "technical",
+   "paths": [
+    "Source/**"
+   ],
+   "exclude": [
+    "Source/*/Gameplay/**",
+    "Source/*/Core/**",
+    "Source/*/Rendering/**",
+    "Source/*/AI/**",
+    "Source/*/Net/**",
+    "Source/*/UI/**",
+    "Source/*/GAS/**",
+    "Source/*/Private/Tests/**",
+    "Source/*Editor/**"
+   ],
+   "owner": "lead-programmer",
+   "readers": "all",
+   "proposers": [
+    "unreal-specialist"
+   ],
+   "produced_by": "production.implement",
+   "samples": [
+    "Source/Game/Game.Build.cs"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-maps",
+   "kind": "technical",
+   "paths": [
+    "Content/Maps/**"
+   ],
+   "exclude": [],
+   "owner": "level-designer",
+   "readers": "all",
+   "proposers": [
+    "art-director"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/Maps/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-vfx",
+   "kind": "technical",
+   "paths": [
+    "Content/VFX/**"
+   ],
+   "exclude": [],
+   "owner": "technical-artist",
+   "readers": "all",
+   "proposers": [
+    "art-director"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/VFX/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-materials",
+   "kind": "technical",
+   "paths": [
+    "Content/Materials/**"
+   ],
+   "exclude": [],
+   "owner": "technical-artist",
+   "readers": "all",
+   "proposers": [
+    "art-director"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/Materials/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-audio",
+   "kind": "technical",
+   "paths": [
+    "Content/Audio/**"
+   ],
+   "exclude": [],
+   "owner": "sound-designer",
+   "readers": "all",
+   "proposers": [
+    "art-director"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/Audio/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-ui",
+   "kind": "technical",
+   "paths": [
+    "Content/UI/**"
+   ],
+   "exclude": [],
+   "owner": "ue-umg-specialist",
+   "readers": "all",
+   "proposers": [
+    "art-director",
+    "ui-programmer"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/UI/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-blueprints",
+   "kind": "technical",
+   "paths": [
+    "Content/Blueprints/**"
+   ],
+   "exclude": [],
+   "owner": "ue-blueprint-specialist",
+   "readers": "all",
+   "proposers": [
+    "art-director"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/Blueprints/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-gas",
+   "kind": "technical",
+   "paths": [
+    "Content/GAS/**"
+   ],
+   "exclude": [],
+   "owner": "ue-gas-specialist",
+   "readers": "all",
+   "proposers": [
+    "art-director"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/GAS/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-localization",
+   "kind": "technical",
+   "paths": [
+    "Content/Localization/**"
+   ],
+   "exclude": [],
+   "owner": "localization-lead",
+   "readers": "all",
+   "proposers": [
+    "art-director"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/Localization/Asset.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "content-other",
+   "kind": "technical",
+   "paths": [
+    "Content/**"
+   ],
+   "exclude": [
+    "Content/Maps/**",
+    "Content/VFX/**",
+    "Content/Materials/**",
+    "Content/Audio/**",
+    "Content/UI/**",
+    "Content/Blueprints/**",
+    "Content/GAS/**",
+    "Content/Localization/**"
+   ],
+   "owner": "art-director",
+   "readers": "all",
+   "proposers": [
+    "technical-artist"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "Content/Characters/Hero.uasset"
+   ],
+   "note": ""
+  },
+  {
+   "id": "source-art",
+   "kind": "technical",
+   "paths": [
+    "SourceArt/**"
+   ],
+   "exclude": [],
+   "owner": "art-director",
+   "readers": "all",
+   "proposers": [
+    "technical-artist"
+   ],
+   "produced_by": "production.content",
+   "samples": [
+    "SourceArt/hero.blend"
+   ],
+   "note": ""
+  },
+  {
+   "id": "tests",
+   "kind": "technical",
+   "paths": [
+    "tests/**"
+   ],
+   "exclude": [],
+   "owner": "qa-lead",
+   "readers": "all",
+   "proposers": [
+    "qa-tester"
+   ],
+   "produced_by": "technical-setup.test-setup",
+   "samples": [
+    "tests/unit/test_x.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "qa-playtests",
+   "kind": "design",
+   "paths": [
+    "production/qa/playtests/*.md"
+   ],
+   "exclude": [],
+   "owner": "qa-lead",
+   "readers": "all",
+   "proposers": [
+    "qa-tester"
+   ],
+   "produced_by": "polish.playtest-polish",
+   "samples": [
+    "production/qa/playtests/playtest-01.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "qa-perf",
+   "kind": "design",
+   "paths": [
+    "production/qa/perf/**"
+   ],
+   "exclude": [],
+   "owner": "performance-analyst",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": "polish.perf-profile",
+   "samples": [
+    "production/qa/perf/report.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "qa-other",
+   "kind": "design",
+   "paths": [
+    "production/qa/**"
+   ],
+   "exclude": [
+    "production/qa/playtests/*.md",
+    "production/qa/perf/**"
+   ],
+   "owner": "qa-lead",
+   "readers": "all",
+   "proposers": [
+    "qa-tester"
+   ],
+   "produced_by": null,
+   "samples": [
+    "production/qa/evidence/shot.png"
+   ],
+   "note": ""
+  },
+  {
+   "id": "security",
+   "kind": "design",
+   "paths": [
+    "production/security/**",
+    "docs/security/**"
+   ],
+   "exclude": [],
+   "owner": "security-engineer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": "polish.security-audit",
+   "samples": [
+    "production/security/security-audit-2026-11-27.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "releases",
+   "kind": "design",
+   "paths": [
+    "production/releases/**",
+    "CHANGELOG.md"
+   ],
+   "exclude": [],
+   "owner": "release-manager",
+   "readers": "all",
+   "proposers": [
+    "producer",
+    "devops-engineer"
+   ],
+   "produced_by": "polish.release-checklist",
+   "samples": [
+    "production/releases/rc-1.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "localization-design",
+   "kind": "design",
+   "paths": [
+    "design/localization/**"
+   ],
+   "exclude": [],
+   "owner": "localization-lead",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "design/localization/languages.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "live-ops-design",
+   "kind": "design",
+   "paths": [
+    "design/live-ops/**"
+   ],
+   "exclude": [],
+   "owner": "live-ops-designer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "design/live-ops/season-1.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "analytics-design",
+   "kind": "design",
+   "paths": [
+    "design/analytics/**"
+   ],
+   "exclude": [],
+   "owner": "analytics-engineer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "design/analytics/events.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "community",
+   "kind": "design",
+   "paths": [
+    "production/community/**"
+   ],
+   "exclude": [],
+   "owner": "community-manager",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/community/plan.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "wugiel-reports",
+   "kind": "design",
+   "paths": [
+    "production/wugiel/**"
+   ],
+   "exclude": [],
+   "owner": "wugiel",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/wugiel/report.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "engine-reference-unreal",
+   "kind": "technical",
+   "paths": [
+    "docs/engine-reference/unreal/**"
+   ],
+   "exclude": [],
+   "owner": "unreal-specialist",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "docs/engine-reference/unreal/VERSION.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "engine-reference-other",
+   "kind": "technical",
+   "paths": [
+    "docs/engine-reference/**"
+   ],
+   "exclude": [
+    "docs/engine-reference/unreal/**"
+   ],
+   "owner": "technical-director",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "docs/engine-reference/README.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "standards",
+   "kind": "technical",
+   "paths": [
+    "docs/standards/**"
+   ],
+   "exclude": [],
+   "owner": "technical-director",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "docs/standards/definition-of-done.md"
+   ],
+   "note": ""
+  },
+  {
+   "id": "journal",
+   "kind": "tool",
+   "paths": [
+    "production/journal/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/journal/x.md"
+   ],
+   "note": "written only through team.py journal by any agent; the producer owns the process"
+  },
+  {
+   "id": "locks",
+   "kind": "tool",
+   "paths": [
+    "production/locks/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/locks/x.md"
+   ],
+   "note": "written only through locks.py by any agent; the producer owns the process"
+  },
+  {
+   "id": "handoffs",
+   "kind": "tool",
+   "paths": [
+    "production/handoffs/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/handoffs/x.md"
+   ],
+   "note": "written only through team.py handoff by any agent; the producer owns the process"
+  },
+  {
+   "id": "reviews",
+   "kind": "tool",
+   "paths": [
+    "production/reviews/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/reviews/x.md"
+   ],
+   "note": "written only through team.py review by any agent; the producer owns the process"
+  },
+  {
+   "id": "gaps",
+   "kind": "tool",
+   "paths": [
+    "production/gaps/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/gaps/x.md"
+   ],
+   "note": "written only through team.py gap by any agent; the producer owns the process"
+  },
+  {
+   "id": "checkpoints",
+   "kind": "tool",
+   "paths": [
+    "production/checkpoints/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/checkpoints/x.md"
+   ],
+   "note": "written only through step.py by any agent; the producer owns the process"
+  },
+  {
+   "id": "memory",
+   "kind": "tool",
+   "paths": [
+    "production/memory/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/memory/x.md"
+   ],
+   "note": "written only through team.py memory/briefing by any agent; the producer owns the process"
+  },
+  {
+   "id": "questions",
+   "kind": "tool",
+   "paths": [
+    "production/questions/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/questions/x.md"
+   ],
+   "note": "written only through ask.py by any agent; the producer owns the process"
+  },
+  {
+   "id": "tasks",
+   "kind": "tool",
+   "paths": [
+    "production/tasks/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/tasks/x.md"
+   ],
+   "note": "written only through team.py task by any agent; the producer owns the process"
+  },
+  {
+   "id": "stop-file",
+   "kind": "tool",
+   "paths": [
+    "production/STOP"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/STOP"
+   ],
+   "note": "written only through step.py stop/resume by any agent; the producer owns the process"
+  },
+  {
+   "id": "session-state",
+   "kind": "tool",
+   "paths": [
+    "production/session-state/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/session-state/x.md"
+   ],
+   "note": "written only through session hooks by any agent; the producer owns the process"
+  },
+  {
+   "id": "session-logs",
+   "kind": "tool",
+   "paths": [
+    "production/session-logs/**"
+   ],
+   "exclude": [],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/session-logs/x.md"
+   ],
+   "note": "written only through session hooks by any agent; the producer owns the process"
+  },
+  {
+   "id": "production-other",
+   "kind": "process",
+   "paths": [
+    "production/**"
+   ],
+   "exclude": [
+    "production/truth/scenario-approval.json",
+    "production/truth/approval.json",
+    "production/team/{agent}/proposals/scenario/SP-*.md",
+    "production/team/{agent}/**",
+    "production/team/*.json",
+    "production/epics/*/EPIC.md",
+    "production/epics/index.md",
+    "production/epics/*/story-*.md",
+    "production/sprints/sprint-*.md",
+    "production/qa/playtests/*.md",
+    "production/qa/perf/**",
+    "production/qa/**",
+    "production/security/**",
+    "production/releases/**",
+    "production/community/**",
+    "production/wugiel/**",
+    "production/journal/**",
+    "production/locks/**",
+    "production/handoffs/**",
+    "production/reviews/**",
+    "production/gaps/**",
+    "production/checkpoints/**",
+    "production/memory/**",
+    "production/questions/**",
+    "production/tasks/**",
+    "production/STOP",
+    "production/session-state/**",
+    "production/session-logs/**"
+   ],
+   "owner": "producer",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/milestones/m1.md"
+   ],
+   "note": ""
+  }
+ ],
+ "stages": [
+  {
+   "id": "author.scenario",
+   "phase": "author",
+   "catalog_step": null,
+   "command": null,
+   "owner": "user",
+   "scenario_scope": "whole",
+   "inputs": [],
+   "outputs": [
+    "author-scenario",
+    "scenario-approval",
+    "project-truth"
+   ],
+   "done_when": "design/scenario/scenario.md exists with a scenario_version; production/truth/scenario-approval.json records that version, its sha256 and approved_by=user",
+   "required": true,
+   "hand_to": [
+    "concept.engine-setup",
+    "concept.game-concept",
+    "concept.narrative-canon"
+   ],
+   "order": 1,
+   "handoff": {
+    "from": "user",
+    "to": [
+     "creative-director",
+     "narrative-director",
+     "technical-director"
+    ],
+    "carries": [
+     "author-scenario",
+     "scenario-approval",
+     "project-truth"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "concept.engine-setup",
+   "phase": "concept",
+   "catalog_step": "engine-setup",
+   "command": "/setup-engine",
+   "owner": "technical-director",
+   "scenario_scope": "none",
+   "inputs": [
+    "project-truth"
+   ],
+   "outputs": [
+    "project-config"
+   ],
+   "done_when": "project.yaml has engine name and version; python tools/ue_engine_path.py reports CONSISTENT",
+   "required": true,
+   "hand_to": [
+    "concept.game-concept",
+    "technical-setup.create-architecture",
+    "technical-setup.engine-config"
+   ],
+   "order": 2,
+   "handoff": {
+    "from": "technical-director",
+    "to": [
+     "creative-director",
+     "technical-director",
+     "unreal-specialist"
+    ],
+    "carries": [
+     "project-config"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "concept.game-concept",
+   "phase": "concept",
+   "catalog_step": "game-concept",
+   "command": "/brainstorm",
+   "owner": "creative-director",
+   "scenario_scope": "whole",
+   "inputs": [
+    "author-scenario",
+    "scenario-approval",
+    "project-truth",
+    "project-config"
+   ],
+   "outputs": [
+    "game-concept",
+    "game-brief"
+   ],
+   "done_when": "game-concept (or game-brief at minimal) records genre_id and the scenario_version it was written against; its core loop and pillars cite scenario ids",
+   "required": true,
+   "hand_to": [
+    "concept.narrative-canon",
+    "concept.art-bible",
+    "concept.map-systems",
+    "systems-design.audio-direction",
+    "systems-design.review-all-gdds",
+    "technical-setup.accessibility-doc"
+   ],
+   "order": 3,
+   "handoff": {
+    "from": "creative-director",
+    "to": [
+     "accessibility-specialist",
+     "art-director",
+     "audio-director",
+     "creative-director",
+     "game-designer",
+     "narrative-director"
+    ],
+    "carries": [
+     "game-concept",
+     "game-brief"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "concept.narrative-canon",
+   "phase": "concept",
+   "catalog_step": null,
+   "command": null,
+   "owner": "narrative-director",
+   "scenario_scope": "whole",
+   "inputs": [
+    "author-scenario",
+    "scenario-approval",
+    "project-truth",
+    "game-concept"
+   ],
+   "outputs": [
+    "narrative-canon",
+    "scene-breakdown",
+    "entity-registry"
+   ],
+   "done_when": "every canon entry names its source; scene-breakdown has exactly one row per scenario scene id and no row for an id the scenario lacks",
+   "required": true,
+   "hand_to": [
+    "concept.art-bible",
+    "concept.map-systems",
+    "systems-design.design-system",
+    "systems-design.audio-direction",
+    "systems-design.review-all-gdds",
+    "systems-design.world-locations",
+    "systems-design.narrative-content",
+    "systems-design.level-design",
+    "pre-production.create-epics"
+   ],
+   "order": 4,
+   "handoff": {
+    "from": "narrative-director",
+    "to": [
+     "art-director",
+     "audio-director",
+     "creative-director",
+     "game-designer",
+     "level-designer",
+     "producer",
+     "world-builder",
+     "writer"
+    ],
+    "carries": [
+     "narrative-canon",
+     "scene-breakdown",
+     "entity-registry"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "concept.art-bible",
+   "phase": "concept",
+   "catalog_step": "art-bible",
+   "command": "/art-bible",
+   "owner": "art-director",
+   "scenario_scope": "whole",
+   "inputs": [
+    "game-concept",
+    "narrative-canon"
+   ],
+   "outputs": [
+    "art-bible"
+   ],
+   "done_when": "design/art/art-bible.md exists and is stamped with the scenario_version",
+   "required": true,
+   "hand_to": [
+    "systems-design.audio-direction",
+    "systems-design.level-design",
+    "pre-production.asset-spec"
+   ],
+   "order": 5,
+   "handoff": {
+    "from": "art-director",
+    "to": [
+     "art-director",
+     "audio-director",
+     "level-designer"
+    ],
+    "carries": [
+     "art-bible"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "concept.map-systems",
+   "phase": "concept",
+   "catalog_step": "map-systems",
+   "command": "/map-systems",
+   "owner": "game-designer",
+   "scenario_scope": "whole",
+   "inputs": [
+    "game-concept",
+    "scene-breakdown"
+   ],
+   "outputs": [
+    "systems-index"
+   ],
+   "done_when": "every scene-breakdown row names at least one system in systems-index; every system lists the scene ids that need it",
+   "required": true,
+   "hand_to": [
+    "systems-design.design-system"
+   ],
+   "order": 6,
+   "handoff": {
+    "from": "game-designer",
+    "to": [
+     "game-designer"
+    ],
+    "carries": [
+     "systems-index"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "systems-design.design-system",
+   "phase": "systems-design",
+   "catalog_step": "design-system",
+   "command": "/design-system",
+   "owner": "game-designer",
+   "scenario_scope": "per_system",
+   "inputs": [
+    "systems-index",
+    "narrative-canon",
+    "scene-breakdown"
+   ],
+   "outputs": [
+    "system-gdds"
+   ],
+   "done_when": "each MVP system in systems-index has a GDD with Status: Approved (design approval) and the scenario ids it serves",
+   "required": true,
+   "hand_to": [
+    "systems-design.balance",
+    "systems-design.review-all-gdds",
+    "systems-design.level-design",
+    "technical-setup.architecture-review",
+    "technical-setup.interaction-patterns",
+    "pre-production.asset-spec",
+    "pre-production.prototype",
+    "pre-production.create-epics"
+   ],
+   "order": 7,
+   "handoff": {
+    "from": "game-designer",
+    "to": [
+     "art-director",
+     "creative-director",
+     "economy-designer",
+     "level-designer",
+     "producer",
+     "prototyper",
+     "technical-director",
+     "ux-designer"
+    ],
+    "carries": [
+     "system-gdds"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "systems-design.balance",
+   "phase": "systems-design",
+   "catalog_step": null,
+   "command": "/balance-check",
+   "owner": "economy-designer",
+   "scenario_scope": "per_system",
+   "inputs": [
+    "system-gdds"
+   ],
+   "outputs": [
+    "balance"
+   ],
+   "done_when": "balance files cover every economy-related system GDD",
+   "required": false,
+   "hand_to": [],
+   "order": 8,
+   "handoff": {
+    "from": "economy-designer",
+    "to": [],
+    "carries": [
+     "balance"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "systems-design.audio-direction",
+   "phase": "systems-design",
+   "catalog_step": null,
+   "command": null,
+   "owner": "audio-director",
+   "scenario_scope": "whole",
+   "inputs": [
+    "game-concept",
+    "scene-breakdown",
+    "art-bible"
+   ],
+   "outputs": [
+    "audio-design"
+   ],
+   "done_when": "audio direction names music states and tone per act; effects events follow .claude/docs/genres/effects-events.yaml",
+   "required": false,
+   "hand_to": [],
+   "order": 9,
+   "handoff": {
+    "from": "audio-director",
+    "to": [],
+    "carries": [
+     "audio-design"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "systems-design.review-all-gdds",
+   "phase": "systems-design",
+   "catalog_step": "review-all-gdds",
+   "command": "/review-all-gdds",
+   "owner": "creative-director",
+   "scenario_scope": "whole",
+   "inputs": [
+    "system-gdds",
+    "game-concept",
+    "narrative-canon"
+   ],
+   "outputs": [
+    "gdd-cross-review"
+   ],
+   "done_when": "design/gdd/gdd-cross-review-*.md exists with a verdict; conflicts with the scenario are listed as author questions, not resolved by agents",
+   "required": true,
+   "hand_to": [
+    "systems-design.narrative-content",
+    "technical-setup.create-architecture"
+   ],
+   "order": 10,
+   "handoff": {
+    "from": "creative-director",
+    "to": [
+     "technical-director",
+     "writer"
+    ],
+    "carries": [
+     "gdd-cross-review"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "systems-design.world-locations",
+   "phase": "systems-design",
+   "catalog_step": null,
+   "command": null,
+   "owner": "world-builder",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "narrative-canon",
+    "scene-breakdown"
+   ],
+   "outputs": [
+    "world-locations"
+   ],
+   "done_when": "one location sheet per location named in scene-breakdown, every field sourced (template world-location-sheet.md)",
+   "required": true,
+   "hand_to": [
+    "systems-design.narrative-content",
+    "systems-design.level-design"
+   ],
+   "order": 11,
+   "handoff": {
+    "from": "world-builder",
+    "to": [
+     "level-designer",
+     "writer"
+    ],
+    "carries": [
+     "world-locations"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "systems-design.narrative-content",
+   "phase": "systems-design",
+   "catalog_step": null,
+   "command": null,
+   "owner": "writer",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "narrative-canon",
+    "scene-breakdown",
+    "world-locations",
+    "gdd-cross-review"
+   ],
+   "outputs": [
+    "characters",
+    "narrative-scenes"
+   ],
+   "done_when": "one design/narrative/scenes/<scene_id>.md per scenario scene; nothing not in canon or scenario",
+   "required": true,
+   "hand_to": [
+    "systems-design.level-design",
+    "pre-production.asset-spec",
+    "polish.playtest-polish"
+   ],
+   "order": 12,
+   "handoff": {
+    "from": "writer",
+    "to": [
+     "art-director",
+     "level-designer",
+     "qa-lead"
+    ],
+    "carries": [
+     "characters",
+     "narrative-scenes"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "systems-design.level-design",
+   "phase": "systems-design",
+   "catalog_step": null,
+   "command": null,
+   "owner": "level-designer",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "scene-breakdown",
+    "system-gdds",
+    "art-bible",
+    "world-locations",
+    "narrative-scenes"
+   ],
+   "outputs": [
+    "level-designs"
+   ],
+   "done_when": "every scenario scene id is hosted by exactly one level design file",
+   "required": true,
+   "hand_to": [
+    "pre-production.asset-spec",
+    "pre-production.create-epics",
+    "production.content"
+   ],
+   "order": 13,
+   "handoff": {
+    "from": "level-designer",
+    "to": [
+     "art-director",
+     "producer"
+    ],
+    "carries": [
+     "level-designs"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.create-architecture",
+   "phase": "technical-setup",
+   "catalog_step": "create-architecture",
+   "command": "/create-architecture",
+   "owner": "technical-director",
+   "scenario_scope": "none",
+   "inputs": [
+    "gdd-cross-review",
+    "project-config"
+   ],
+   "outputs": [
+    "architecture"
+   ],
+   "done_when": "docs/architecture/architecture.md exists",
+   "required": true,
+   "hand_to": [
+    "technical-setup.engine-config",
+    "technical-setup.architecture-decision",
+    "technical-setup.architecture-review",
+    "technical-setup.test-setup"
+   ],
+   "order": 14,
+   "handoff": {
+    "from": "technical-director",
+    "to": [
+     "qa-lead",
+     "technical-director",
+     "unreal-specialist"
+    ],
+    "carries": [
+     "architecture"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.engine-config",
+   "phase": "technical-setup",
+   "catalog_step": null,
+   "command": null,
+   "owner": "unreal-specialist",
+   "scenario_scope": "none",
+   "inputs": [
+    "architecture",
+    "project-config"
+   ],
+   "outputs": [
+    "engine-config"
+   ],
+   "done_when": "Config/*.ini match the architecture and the engine pin",
+   "required": true,
+   "hand_to": [
+    "production.implement",
+    "polish.security-audit"
+   ],
+   "order": 15,
+   "handoff": {
+    "from": "unreal-specialist",
+    "to": [
+     "lead-programmer",
+     "security-engineer"
+    ],
+    "carries": [
+     "engine-config"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.architecture-decision",
+   "phase": "technical-setup",
+   "catalog_step": "architecture-decision",
+   "command": "/architecture-decision",
+   "owner": "technical-director",
+   "scenario_scope": "none",
+   "inputs": [
+    "architecture"
+   ],
+   "outputs": [
+    "adrs"
+   ],
+   "done_when": "at least 3 ADRs",
+   "required": true,
+   "hand_to": [
+    "technical-setup.architecture-review"
+   ],
+   "order": 16,
+   "handoff": {
+    "from": "technical-director",
+    "to": [
+     "technical-director"
+    ],
+    "carries": [
+     "adrs"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.architecture-review",
+   "phase": "technical-setup",
+   "catalog_step": "architecture-review",
+   "command": "/architecture-review",
+   "owner": "technical-director",
+   "scenario_scope": "none",
+   "inputs": [
+    "architecture",
+    "adrs",
+    "system-gdds"
+   ],
+   "outputs": [
+    "architecture-review"
+   ],
+   "done_when": "review file with traceability to the GDDs",
+   "required": true,
+   "hand_to": [
+    "technical-setup.control-manifest",
+    "pre-production.create-epics"
+   ],
+   "order": 17,
+   "handoff": {
+    "from": "technical-director",
+    "to": [
+     "lead-programmer",
+     "producer"
+    ],
+    "carries": [
+     "architecture-review"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.control-manifest",
+   "phase": "technical-setup",
+   "catalog_step": "control-manifest",
+   "command": "/create-control-manifest",
+   "owner": "lead-programmer",
+   "scenario_scope": "none",
+   "inputs": [
+    "architecture-review"
+   ],
+   "outputs": [
+    "control-manifest"
+   ],
+   "done_when": "docs/architecture/control-manifest.md exists",
+   "required": true,
+   "hand_to": [
+    "pre-production.prototype",
+    "pre-production.create-epics",
+    "production.implement"
+   ],
+   "order": 18,
+   "handoff": {
+    "from": "lead-programmer",
+    "to": [
+     "lead-programmer",
+     "producer",
+     "prototyper"
+    ],
+    "carries": [
+     "control-manifest"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.accessibility-doc",
+   "phase": "technical-setup",
+   "catalog_step": "accessibility-doc",
+   "command": "/ux-design",
+   "owner": "accessibility-specialist",
+   "scenario_scope": "whole",
+   "inputs": [
+    "game-concept"
+   ],
+   "outputs": [
+    "accessibility-req"
+   ],
+   "done_when": "design/accessibility-requirements.md exists",
+   "required": true,
+   "hand_to": [
+    "technical-setup.interaction-patterns"
+   ],
+   "order": 19,
+   "handoff": {
+    "from": "accessibility-specialist",
+    "to": [
+     "ux-designer"
+    ],
+    "carries": [
+     "accessibility-req"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.interaction-patterns",
+   "phase": "technical-setup",
+   "catalog_step": "interaction-patterns",
+   "command": "/ux-design",
+   "owner": "ux-designer",
+   "scenario_scope": "whole",
+   "inputs": [
+    "accessibility-req",
+    "system-gdds"
+   ],
+   "outputs": [
+    "ux-specs"
+   ],
+   "done_when": "design/ux/interaction-patterns.md exists",
+   "required": true,
+   "hand_to": [],
+   "order": 20,
+   "handoff": {
+    "from": "ux-designer",
+    "to": [],
+    "carries": [
+     "ux-specs"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.test-setup",
+   "phase": "technical-setup",
+   "catalog_step": "test-setup",
+   "command": "/test-setup",
+   "owner": "qa-lead",
+   "scenario_scope": "none",
+   "inputs": [
+    "architecture"
+   ],
+   "outputs": [
+    "tests"
+   ],
+   "done_when": "test layout exists for the engine (Source/<Module>/Private/Tests/ on Unreal)",
+   "required": true,
+   "hand_to": [
+    "technical-setup.ci"
+   ],
+   "order": 21,
+   "handoff": {
+    "from": "qa-lead",
+    "to": [
+     "devops-engineer"
+    ],
+    "carries": [
+     "tests"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "technical-setup.ci",
+   "phase": "technical-setup",
+   "catalog_step": null,
+   "command": null,
+   "owner": "devops-engineer",
+   "scenario_scope": "none",
+   "inputs": [
+    "tests"
+   ],
+   "outputs": [
+    "ci-tests"
+   ],
+   "done_when": ".github/workflows/tests.yml exists",
+   "required": false,
+   "hand_to": [],
+   "order": 22,
+   "handoff": {
+    "from": "devops-engineer",
+    "to": [],
+    "carries": [
+     "ci-tests"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "pre-production.asset-spec",
+   "phase": "pre-production",
+   "catalog_step": "asset-spec",
+   "command": "/asset-spec",
+   "owner": "art-director",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "art-bible",
+    "level-designs",
+    "system-gdds",
+    "narrative-scenes"
+   ],
+   "outputs": [
+    "asset-specs"
+   ],
+   "done_when": "every asset lists the scene ids that need it and its licence tag",
+   "required": true,
+   "hand_to": [
+    "production.content"
+   ],
+   "order": 23,
+   "handoff": {
+    "from": "art-director",
+    "to": [
+     "art-director"
+    ],
+    "carries": [
+     "asset-specs"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "pre-production.prototype",
+   "phase": "pre-production",
+   "catalog_step": "prototype",
+   "command": "/prototype",
+   "owner": "prototyper",
+   "scenario_scope": "per_system",
+   "inputs": [
+    "system-gdds",
+    "control-manifest"
+   ],
+   "outputs": [
+    "prototypes"
+   ],
+   "done_when": "prototypes/*-concept/REPORT.md with PROCEED/PIVOT",
+   "required": false,
+   "hand_to": [],
+   "order": 24,
+   "handoff": {
+    "from": "prototyper",
+    "to": [],
+    "carries": [
+     "prototypes"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "pre-production.create-epics",
+   "phase": "pre-production",
+   "catalog_step": "create-epics",
+   "command": "/create-epics",
+   "owner": "producer",
+   "scenario_scope": "whole",
+   "inputs": [
+    "system-gdds",
+    "architecture-review",
+    "control-manifest",
+    "scene-breakdown",
+    "level-designs"
+   ],
+   "outputs": [
+    "epics"
+   ],
+   "done_when": "every epic lists the scenario ids it delivers; every scene id is covered by at least one epic",
+   "required": true,
+   "hand_to": [
+    "pre-production.create-stories"
+   ],
+   "order": 25,
+   "handoff": {
+    "from": "producer",
+    "to": [
+     "producer"
+    ],
+    "carries": [
+     "epics"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "pre-production.create-stories",
+   "phase": "pre-production",
+   "catalog_step": "create-stories",
+   "command": "/create-stories",
+   "owner": "producer",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "epics"
+   ],
+   "outputs": [
+    "stories"
+   ],
+   "done_when": "every story names its stage, scene ids and owner agent",
+   "required": true,
+   "hand_to": [
+    "pre-production.sprint-plan",
+    "production.implement",
+    "production.content"
+   ],
+   "order": 26,
+   "handoff": {
+    "from": "producer",
+    "to": [
+     "art-director",
+     "lead-programmer",
+     "producer"
+    ],
+    "carries": [
+     "stories"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "pre-production.sprint-plan",
+   "phase": "pre-production",
+   "catalog_step": "sprint-plan",
+   "command": "/sprint-plan",
+   "owner": "producer",
+   "scenario_scope": "whole",
+   "inputs": [
+    "stories"
+   ],
+   "outputs": [
+    "sprints"
+   ],
+   "done_when": "sprint file orders stories by scenario order, then dependency",
+   "required": true,
+   "hand_to": [
+    "production.implement"
+   ],
+   "order": 27,
+   "handoff": {
+    "from": "producer",
+    "to": [
+     "lead-programmer"
+    ],
+    "carries": [
+     "sprints"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "production.implement",
+   "phase": "production",
+   "catalog_step": "implement",
+   "command": "/dev-story",
+   "owner": "lead-programmer",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "stories",
+    "sprints",
+    "control-manifest",
+    "engine-config"
+   ],
+   "outputs": [
+    "code-gameplay",
+    "code-core",
+    "code-rendering",
+    "code-ai",
+    "code-net",
+    "code-ui",
+    "code-gas",
+    "code-tests",
+    "code-editor",
+    "code-other"
+   ],
+   "done_when": "story acceptance criteria pass; area owners write only their code paths; automation tests under Source/<Module>/Private/Tests/ pass",
+   "required": true,
+   "hand_to": [
+    "polish.perf-profile",
+    "polish.playtest-polish",
+    "polish.security-audit"
+   ],
+   "order": 28,
+   "handoff": {
+    "from": "lead-programmer",
+    "to": [
+     "performance-analyst",
+     "qa-lead",
+     "security-engineer"
+    ],
+    "carries": [
+     "code-gameplay",
+     "code-core",
+     "code-rendering",
+     "code-ai",
+     "code-net",
+     "code-ui",
+     "code-gas",
+     "code-tests",
+     "code-editor",
+     "code-other"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "production.content",
+   "phase": "production",
+   "catalog_step": null,
+   "command": null,
+   "owner": "art-director",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "asset-specs",
+    "stories",
+    "level-designs"
+   ],
+   "outputs": [
+    "content-maps",
+    "content-vfx",
+    "content-materials",
+    "content-audio",
+    "content-ui",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-other",
+    "source-art"
+   ],
+   "done_when": "assets for the sprint's scene ids exist with provenance records",
+   "required": true,
+   "hand_to": [
+    "polish.perf-profile",
+    "polish.playtest-polish"
+   ],
+   "order": 29,
+   "handoff": {
+    "from": "art-director",
+    "to": [
+     "performance-analyst",
+     "qa-lead"
+    ],
+    "carries": [
+     "content-maps",
+     "content-vfx",
+     "content-materials",
+     "content-audio",
+     "content-ui",
+     "content-blueprints",
+     "content-gas",
+     "content-localization",
+     "content-other",
+     "source-art"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "polish.perf-profile",
+   "phase": "polish",
+   "catalog_step": "perf-profile",
+   "command": "/perf-profile",
+   "owner": "performance-analyst",
+   "scenario_scope": "whole",
+   "inputs": [
+    "code-gameplay",
+    "content-maps"
+   ],
+   "outputs": [
+    "qa-perf"
+   ],
+   "done_when": "perf report against the budgets",
+   "required": false,
+   "hand_to": [],
+   "order": 30,
+   "handoff": {
+    "from": "performance-analyst",
+    "to": [],
+    "carries": [
+     "qa-perf"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "polish.playtest-polish",
+   "phase": "polish",
+   "catalog_step": "playtest-polish",
+   "command": "/playtest-report",
+   "owner": "qa-lead",
+   "scenario_scope": "per_scene",
+   "inputs": [
+    "code-gameplay",
+    "content-maps",
+    "narrative-scenes"
+   ],
+   "outputs": [
+    "qa-playtests"
+   ],
+   "done_when": "playtest report per act",
+   "required": true,
+   "hand_to": [
+    "polish.release-checklist"
+   ],
+   "order": 31,
+   "handoff": {
+    "from": "qa-lead",
+    "to": [
+     "release-manager"
+    ],
+    "carries": [
+     "qa-playtests"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "polish.security-audit",
+   "phase": "polish",
+   "catalog_step": "security-audit",
+   "command": "/security-audit",
+   "owner": "security-engineer",
+   "scenario_scope": "none",
+   "inputs": [
+    "code-other",
+    "engine-config"
+   ],
+   "outputs": [
+    "security"
+   ],
+   "done_when": "production/security/security-audit-*.md",
+   "required": false,
+   "hand_to": [
+    "polish.release-checklist"
+   ],
+   "order": 32,
+   "handoff": {
+    "from": "security-engineer",
+    "to": [
+     "release-manager"
+    ],
+    "carries": [
+     "security"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  },
+  {
+   "id": "polish.release-checklist",
+   "phase": "polish",
+   "catalog_step": "release-checklist",
+   "command": "/release-checklist",
+   "owner": "release-manager",
+   "scenario_scope": "whole",
+   "inputs": [
+    "qa-playtests",
+    "security"
+   ],
+   "outputs": [
+    "releases"
+   ],
+   "done_when": "release checklist signed; every scenario scene playable or listed as cut by the author",
+   "required": true,
+   "hand_to": [],
+   "order": 33,
+   "handoff": {
+    "from": "release-manager",
+    "to": [],
+    "carries": [
+     "releases"
+    ],
+    "requires": [
+     "scenario_version",
+     "scenario_ids",
+     "stage_id",
+     "artifact_ids"
+    ]
+   }
+  }
+ ],
+ "agent_access": {
+  "accessibility-specialist": {
+   "owns_artifacts": [
+    "accessibility-req"
+   ],
+   "owns_paths": [
+    "production/team/accessibility-specialist/proposals/scenario/SP-*.md",
+    "production/team/accessibility-specialist/**",
+    "design/accessibility-requirements.md",
+    "design/ux/accessibility/**"
+   ],
+   "reads_artifacts": [
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "ux-specs"
+   ],
+   "stages": [
+    "technical-setup.accessibility-doc"
+   ]
+  },
+  "ai-programmer": {
+   "owns_artifacts": [
+    "code-ai"
+   ],
+   "owns_paths": [
+    "production/team/ai-programmer/proposals/scenario/SP-*.md",
+    "production/team/ai-programmer/**",
+    "Source/*/AI/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "system-gdds"
+   ],
+   "stages": []
+  },
+  "analytics-engineer": {
+   "owns_artifacts": [
+    "analytics-design"
+   ],
+   "owns_paths": [
+    "production/team/analytics-engineer/proposals/scenario/SP-*.md",
+    "production/team/analytics-engineer/**",
+    "design/analytics/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "art-director": {
+   "owns_artifacts": [
+    "art-bible",
+    "asset-specs",
+    "content-other",
+    "source-art"
+   ],
+   "owns_paths": [
+    "production/team/art-director/proposals/scenario/SP-*.md",
+    "production/team/art-director/**",
+    "design/art/**",
+    "design/assets/*.md",
+    "Content/**",
+    "SourceArt/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-ui",
+    "content-vfx"
+   ],
+   "stages": [
+    "concept.art-bible",
+    "pre-production.asset-spec",
+    "production.content"
+   ]
+  },
+  "audio-director": {
+   "owns_artifacts": [
+    "audio-design"
+   ],
+   "owns_paths": [
+    "production/team/audio-director/proposals/scenario/SP-*.md",
+    "production/team/audio-director/**",
+    "design/audio/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "asset-specs"
+   ],
+   "stages": [
+    "systems-design.audio-direction"
+   ]
+  },
+  "community-manager": {
+   "owns_artifacts": [
+    "community"
+   ],
+   "owns_paths": [
+    "production/team/community-manager/proposals/scenario/SP-*.md",
+    "production/team/community-manager/**",
+    "production/community/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "creative-director": {
+   "owns_artifacts": [
+    "game-brief",
+    "game-concept",
+    "gdd-cross-review"
+   ],
+   "owns_paths": [
+    "production/team/creative-director/proposals/scenario/SP-*.md",
+    "production/team/creative-director/**",
+    "design/game-brief.md",
+    "design/gdd/game-concept.md",
+    "design/gdd/game-pillars.md",
+    "design/gdd/gdd-cross-review-*.md"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "gaps",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "art-bible",
+    "author-scenario",
+    "narrative-canon",
+    "narrative-other",
+    "project-truth",
+    "system-gdds",
+    "systems-index"
+   ],
+   "stages": [
+    "concept.game-concept",
+    "systems-design.review-all-gdds"
+   ]
+  },
+  "devops-engineer": {
+   "owns_artifacts": [
+    "ci-tests"
+   ],
+   "owns_paths": [
+    "production/team/devops-engineer/proposals/scenario/SP-*.md",
+    "production/team/devops-engineer/**",
+    ".github/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "releases"
+   ],
+   "stages": [
+    "technical-setup.ci"
+   ]
+  },
+  "economy-designer": {
+   "owns_artifacts": [
+    "balance"
+   ],
+   "owns_paths": [
+    "production/team/economy-designer/proposals/scenario/SP-*.md",
+    "production/team/economy-designer/**",
+    "design/balance/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "system-gdds"
+   ],
+   "stages": [
+    "systems-design.balance"
+   ]
+  },
+  "engine-programmer": {
+   "owns_artifacts": [
+    "code-core",
+    "code-rendering"
+   ],
+   "owns_paths": [
+    "production/team/engine-programmer/proposals/scenario/SP-*.md",
+    "production/team/engine-programmer/**",
+    "Source/*/Core/**",
+    "Source/*/Rendering/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "adrs",
+    "engine-config"
+   ],
+   "stages": []
+  },
+  "game-designer": {
+   "owns_artifacts": [
+    "systems-index",
+    "system-gdds"
+   ],
+   "owns_paths": [
+    "production/team/game-designer/proposals/scenario/SP-*.md",
+    "production/team/game-designer/**",
+    "design/gdd/systems-index.md",
+    "design/gdd/*.md"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "author-scenario",
+    "balance",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "level-designs",
+    "prototypes",
+    "scene-breakdown"
+   ],
+   "stages": [
+    "concept.map-systems",
+    "systems-design.design-system"
+   ]
+  },
+  "gameplay-programmer": {
+   "owns_artifacts": [
+    "code-gameplay"
+   ],
+   "owns_paths": [
+    "production/team/gameplay-programmer/proposals/scenario/SP-*.md",
+    "production/team/gameplay-programmer/**",
+    "Source/*/Gameplay/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "code-tests",
+    "stories",
+    "system-gdds"
+   ],
+   "stages": []
+  },
+  "lead-programmer": {
+   "owns_artifacts": [
+    "control-manifest",
+    "code-other"
+   ],
+   "owns_paths": [
+    "production/team/lead-programmer/proposals/scenario/SP-*.md",
+    "production/team/lead-programmer/**",
+    "docs/architecture/control-manifest.md",
+    "Source/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "adrs",
+    "architecture",
+    "architecture-other",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "epics",
+    "sprints",
+    "stories"
+   ],
+   "stages": [
+    "technical-setup.control-manifest",
+    "production.implement"
+   ]
+  },
+  "level-designer": {
+   "owns_artifacts": [
+    "level-designs",
+    "content-maps"
+   ],
+   "owns_paths": [
+    "production/team/level-designer/proposals/scenario/SP-*.md",
+    "production/team/level-designer/**",
+    "design/levels/*.md",
+    "Content/Maps/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "asset-specs",
+    "author-scenario",
+    "narrative-scenes",
+    "scene-breakdown",
+    "world-locations"
+   ],
+   "stages": [
+    "systems-design.level-design"
+   ]
+  },
+  "live-ops-designer": {
+   "owns_artifacts": [
+    "live-ops-design"
+   ],
+   "owns_paths": [
+    "production/team/live-ops-designer/proposals/scenario/SP-*.md",
+    "production/team/live-ops-designer/**",
+    "design/live-ops/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "localization-lead": {
+   "owns_artifacts": [
+    "content-localization",
+    "localization-design"
+   ],
+   "owns_paths": [
+    "production/team/localization-lead/proposals/scenario/SP-*.md",
+    "production/team/localization-lead/**",
+    "Content/Localization/**",
+    "design/localization/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "narrative-director": {
+   "owns_artifacts": [
+    "narrative-canon",
+    "scene-breakdown",
+    "entity-registry",
+    "narrative-other"
+   ],
+   "owns_paths": [
+    "production/team/narrative-director/proposals/scenario/SP-*.md",
+    "production/team/narrative-director/**",
+    "design/narrative/canon.md",
+    "design/narrative/scene-breakdown.md",
+    "design/registry/*.yaml",
+    "design/narrative/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "author-scenario",
+    "characters",
+    "narrative-scenes",
+    "world-locations"
+   ],
+   "stages": [
+    "concept.narrative-canon"
+   ]
+  },
+  "network-programmer": {
+   "owns_artifacts": [
+    "code-net"
+   ],
+   "owns_paths": [
+    "production/team/network-programmer/proposals/scenario/SP-*.md",
+    "production/team/network-programmer/**",
+    "Source/*/Net/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "performance-analyst": {
+   "owns_artifacts": [
+    "qa-perf"
+   ],
+   "owns_paths": [
+    "production/team/performance-analyst/proposals/scenario/SP-*.md",
+    "production/team/performance-analyst/**",
+    "production/qa/perf/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": [
+    "polish.perf-profile"
+   ]
+  },
+  "producer": {
+   "owns_artifacts": [
+    "team-registry",
+    "epics",
+    "stories",
+    "sprints",
+    "journal",
+    "locks",
+    "handoffs",
+    "reviews",
+    "gaps",
+    "checkpoints",
+    "memory",
+    "questions",
+    "tasks",
+    "stop-file",
+    "session-state",
+    "session-logs",
+    "production-other"
+   ],
+   "owns_paths": [
+    "production/team/producer/proposals/scenario/SP-*.md",
+    "production/team/producer/**",
+    "production/team/*.json",
+    "production/epics/*/EPIC.md",
+    "production/epics/index.md",
+    "production/epics/*/story-*.md",
+    "production/sprints/sprint-*.md",
+    "production/journal/**",
+    "production/locks/**",
+    "production/handoffs/**",
+    "production/reviews/**",
+    "production/gaps/**",
+    "production/checkpoints/**",
+    "production/memory/**",
+    "production/questions/**",
+    "production/tasks/**",
+    "production/STOP",
+    "production/session-state/**",
+    "production/session-logs/**",
+    "production/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "game-brief",
+    "game-concept",
+    "gdd-cross-review",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "releases",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "source-art",
+    "standards",
+    "system-gdds",
+    "systems-index",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "author-scenario",
+    "game-brief",
+    "game-concept",
+    "project-config",
+    "project-truth",
+    "releases"
+   ],
+   "stages": [
+    "pre-production.create-epics",
+    "pre-production.create-stories",
+    "pre-production.sprint-plan"
+   ]
+  },
+  "prototyper": {
+   "owns_artifacts": [
+    "prototypes"
+   ],
+   "owns_paths": [
+    "production/team/prototyper/proposals/scenario/SP-*.md",
+    "production/team/prototyper/**",
+    "prototypes/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": [
+    "pre-production.prototype"
+   ]
+  },
+  "qa-lead": {
+   "owns_artifacts": [
+    "code-tests",
+    "tests",
+    "qa-playtests",
+    "qa-other"
+   ],
+   "owns_paths": [
+    "production/team/qa-lead/proposals/scenario/SP-*.md",
+    "production/team/qa-lead/**",
+    "Source/*/Private/Tests/**",
+    "tests/**",
+    "production/qa/playtests/*.md",
+    "production/qa/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-perf",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "stories"
+   ],
+   "stages": [
+    "technical-setup.test-setup",
+    "polish.playtest-polish"
+   ]
+  },
+  "qa-tester": {
+   "owns_artifacts": [],
+   "owns_paths": [
+    "production/team/qa-tester/proposals/scenario/SP-*.md",
+    "production/team/qa-tester/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "qa-other",
+    "qa-playtests",
+    "tests"
+   ],
+   "stages": []
+  },
+  "release-manager": {
+   "owns_artifacts": [
+    "releases"
+   ],
+   "owns_paths": [
+    "production/team/release-manager/proposals/scenario/SP-*.md",
+    "production/team/release-manager/**",
+    "production/releases/**",
+    "CHANGELOG.md"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": [
+    "polish.release-checklist"
+   ]
+  },
+  "security-engineer": {
+   "owns_artifacts": [
+    "security"
+   ],
+   "owns_paths": [
+    "production/team/security-engineer/proposals/scenario/SP-*.md",
+    "production/team/security-engineer/**",
+    "production/security/**",
+    "docs/security/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": [
+    "polish.security-audit"
+   ]
+  },
+  "sound-designer": {
+   "owns_artifacts": [
+    "content-audio"
+   ],
+   "owns_paths": [
+    "production/team/sound-designer/proposals/scenario/SP-*.md",
+    "production/team/sound-designer/**",
+    "Content/Audio/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "audio-design"
+   ],
+   "stages": []
+  },
+  "systems-designer": {
+   "owns_artifacts": [],
+   "owns_paths": [
+    "production/team/systems-designer/proposals/scenario/SP-*.md",
+    "production/team/systems-designer/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "balance",
+    "system-gdds",
+    "systems-index"
+   ],
+   "stages": []
+  },
+  "technical-artist": {
+   "owns_artifacts": [
+    "content-vfx",
+    "content-materials"
+   ],
+   "owns_paths": [
+    "production/team/technical-artist/proposals/scenario/SP-*.md",
+    "production/team/technical-artist/**",
+    "Content/VFX/**",
+    "Content/Materials/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-other",
+    "content-ui",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "art-bible",
+    "asset-specs",
+    "content-other",
+    "source-art"
+   ],
+   "stages": []
+  },
+  "technical-director": {
+   "owns_artifacts": [
+    "project-config",
+    "architecture",
+    "adrs",
+    "architecture-review",
+    "architecture-other",
+    "engine-reference-other",
+    "standards"
+   ],
+   "owns_paths": [
+    "production/team/technical-director/proposals/scenario/SP-*.md",
+    "production/team/technical-director/**",
+    "project.yaml",
+    "docs/architecture/architecture.md",
+    "docs/architecture/adr-*.md",
+    "docs/architecture/architecture-review-*.md",
+    "docs/architecture/**",
+    "docs/engine-reference/**",
+    "docs/standards/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "analytics-design",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "control-manifest",
+    "engine-config",
+    "project-truth"
+   ],
+   "stages": [
+    "concept.engine-setup",
+    "technical-setup.create-architecture",
+    "technical-setup.architecture-decision",
+    "technical-setup.architecture-review"
+   ]
+  },
+  "tools-programmer": {
+   "owns_artifacts": [
+    "code-editor"
+   ],
+   "owns_paths": [
+    "production/team/tools-programmer/proposals/scenario/SP-*.md",
+    "production/team/tools-programmer/**",
+    "Source/*Editor/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "ue-blueprint-specialist": {
+   "owns_artifacts": [
+    "content-blueprints"
+   ],
+   "owns_paths": [
+    "production/team/ue-blueprint-specialist/proposals/scenario/SP-*.md",
+    "production/team/ue-blueprint-specialist/**",
+    "Content/Blueprints/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "ue-gas-specialist": {
+   "owns_artifacts": [
+    "code-gas",
+    "content-gas"
+   ],
+   "owns_paths": [
+    "production/team/ue-gas-specialist/proposals/scenario/SP-*.md",
+    "production/team/ue-gas-specialist/**",
+    "Source/*/GAS/**",
+    "Content/GAS/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "ue-replication-specialist": {
+   "owns_artifacts": [],
+   "owns_paths": [
+    "production/team/ue-replication-specialist/proposals/scenario/SP-*.md",
+    "production/team/ue-replication-specialist/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "code-net"
+   ],
+   "stages": []
+  },
+  "ue-umg-specialist": {
+   "owns_artifacts": [
+    "content-ui"
+   ],
+   "owns_paths": [
+    "production/team/ue-umg-specialist/proposals/scenario/SP-*.md",
+    "production/team/ue-umg-specialist/**",
+    "Content/UI/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "ux-specs"
+   ],
+   "stages": []
+  },
+  "ui-programmer": {
+   "owns_artifacts": [
+    "code-ui"
+   ],
+   "owns_paths": [
+    "production/team/ui-programmer/proposals/scenario/SP-*.md",
+    "production/team/ui-programmer/**",
+    "Source/*/UI/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "content-ui",
+    "ux-specs"
+   ],
+   "stages": []
+  },
+  "unreal-specialist": {
+   "owns_artifacts": [
+    "engine-config",
+    "engine-reference-unreal"
+   ],
+   "owns_paths": [
+    "production/team/unreal-specialist/proposals/scenario/SP-*.md",
+    "production/team/unreal-specialist/**",
+    "Config/**",
+    "docs/engine-reference/unreal/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-reference-other",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "adrs",
+    "architecture",
+    "code-other"
+   ],
+   "stages": [
+    "technical-setup.engine-config"
+   ]
+  },
+  "ux-designer": {
+   "owns_artifacts": [
+    "ux-specs"
+   ],
+   "owns_paths": [
+    "production/team/ux-designer/proposals/scenario/SP-*.md",
+    "production/team/ux-designer/**",
+    "design/ux/*.md"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "accessibility-req",
+    "system-gdds"
+   ],
+   "stages": [
+    "technical-setup.interaction-patterns"
+   ]
+  },
+  "world-builder": {
+   "owns_artifacts": [
+    "world-locations"
+   ],
+   "owns_paths": [
+    "production/team/world-builder/proposals/scenario/SP-*.md",
+    "production/team/world-builder/**",
+    "design/narrative/world/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "author-scenario",
+    "entity-registry",
+    "level-designs",
+    "narrative-canon"
+   ],
+   "stages": [
+    "systems-design.world-locations"
+   ]
+  },
+  "writer": {
+   "owns_artifacts": [
+    "characters",
+    "narrative-scenes"
+   ],
+   "owns_paths": [
+    "production/team/writer/proposals/scenario/SP-*.md",
+    "production/team/writer/**",
+    "design/narrative/characters/*.md",
+    "design/narrative/scenes/*.md"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [
+    "author-scenario",
+    "entity-registry",
+    "narrative-canon",
+    "narrative-other",
+    "scene-breakdown"
+   ],
+   "stages": [
+    "systems-design.narrative-content"
+   ]
+  },
+  "wugiel": {
+   "owns_artifacts": [
+    "wugiel-reports"
+   ],
+   "owns_paths": [
+    "production/team/wugiel/proposals/scenario/SP-*.md",
+    "production/team/wugiel/**",
+    "production/wugiel/**"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "author-scenario",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "project-truth",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-approval",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations"
+   ],
+   "proposes_to": [],
+   "stages": []
+  },
+  "user": {
+   "owns_artifacts": [
+    "author-scenario",
+    "scenario-approval",
+    "project-truth"
+   ],
+   "owns_paths": [
+    "design/scenario/scenario.md",
+    "production/truth/scenario-approval.json",
+    "PROJECT_TRUTH.md",
+    "production/truth/approval.json"
+   ],
+   "reads_artifacts": [
+    "accessibility-req",
+    "adrs",
+    "agent-workspace",
+    "analytics-design",
+    "architecture",
+    "architecture-other",
+    "architecture-review",
+    "art-bible",
+    "asset-specs",
+    "audio-design",
+    "balance",
+    "characters",
+    "checkpoints",
+    "ci-tests",
+    "code-ai",
+    "code-core",
+    "code-editor",
+    "code-gameplay",
+    "code-gas",
+    "code-net",
+    "code-other",
+    "code-rendering",
+    "code-tests",
+    "code-ui",
+    "community",
+    "content-audio",
+    "content-blueprints",
+    "content-gas",
+    "content-localization",
+    "content-maps",
+    "content-materials",
+    "content-other",
+    "content-ui",
+    "content-vfx",
+    "control-manifest",
+    "engine-config",
+    "engine-reference-other",
+    "engine-reference-unreal",
+    "entity-registry",
+    "epics",
+    "game-brief",
+    "game-concept",
+    "gaps",
+    "gdd-cross-review",
+    "handoffs",
+    "journal",
+    "level-designs",
+    "live-ops-design",
+    "localization-design",
+    "locks",
+    "memory",
+    "narrative-canon",
+    "narrative-other",
+    "narrative-scenes",
+    "production-other",
+    "project-config",
+    "prototypes",
+    "qa-other",
+    "qa-perf",
+    "qa-playtests",
+    "questions",
+    "releases",
+    "reviews",
+    "scenario-proposals",
+    "scene-breakdown",
+    "security",
+    "session-logs",
+    "session-state",
+    "source-art",
+    "sprints",
+    "standards",
+    "stop-file",
+    "stories",
+    "system-gdds",
+    "systems-index",
+    "tasks",
+    "team-registry",
+    "tests",
+    "ux-specs",
+    "world-locations",
+    "wugiel-reports"
+   ],
+   "proposes_to": [],
+   "stages": [
+    "author.scenario"
+   ]
+  }
+ },
+ "handoff_contract": {
+  "format": "the existing team.py CARD (11 required sections) - one format for all 40 agents",
+  "card_sections": [
+   "Who/Kto",
+   "Supervisor/Nadzorca",
+   "Level/Poziom",
+   "Goal/Cel",
+   "Inputs/Wejście",
+   "Outputs/Wyjście",
+   "Done when/Gotowe gdy",
+   "Out of scope/Poza zakresem",
+   "Hand result to/Przekaż wynik do",
+   "Escalate to/Eskaluj do",
+   "Attempt budget/Budżet prób"
+  ],
+  "pipeline_fields": {
+   "Stage/Etap": "stage id from this file, e.g. concept.map-systems",
+   "Scenario version/Wersja scenariusza": "SV-... approved version the work was done against",
+   "Scenario ids/Id scenariusza": "act/chapter/scene ids covered, or 'whole'",
+   "Artifacts/Artefakty": "artifact ids delivered (each output path must belong to one of them and to the sender)"
+  },
+  "until_team_py_supports_fields": "write the four pipeline fields as lines under the optional 'Context/Kontekst' section",
+  "status_flow": [
+   "open",
+   "accepted",
+   "done",
+   "rejected"
+  ],
+  "delivered_means": "a handoff for every input artifact of the stage has status done, from that artifact's producing stage, stamped with the currently approved scenario_version"
+ },
+ "proposal_flow": [
+  "agent writes SP file in its own workspace (template scenario-change-proposal.md)",
+  "agent asks the author (tools/ask.py or team.py msg to the user channel) - nothing else changes",
+  "the author edits design/scenario/scenario.md or rejects",
+  "approval is recorded only on the author's command: new scenario_version + changed_ids",
+  "stage owners whose scene ids changed re-check their outputs"
+ ],
+ "enforcement_spec_for_technical_side": {
+  "team_py_validate": [
+   "load this file",
+   "every artifact owner is in hierarchy.json, 'user' or '{agent}'",
+   "no real path matches two artifacts",
+   "every stage input is an output of an earlier stage",
+   "reconcile hierarchy.json 'owns' with agent_access.owns_paths (this file is the source for game data paths)"
+  ],
+  "step_py_begin_gate": [
+   "refuse begin for a stage when production/truth/scenario-approval.json is missing or its sha256 does not match design/scenario/scenario.md",
+   "refuse when any stage input lacks a done handoff stamped with the approved scenario_version",
+   "refuse when the agent is not the stage owner or an output artifact owner"
+  ],
+  "locks_py_guard": [
+   "refuse acquire/write on a path whose artifact owner is a different agent (proposals go to the owner instead)",
+   "refuse any agent write to design/scenario/** and production/truth/scenario-approval.json"
+  ],
+  "stamp": "write and check the scenario_version stamp formats above",
+  "tests": "conflict simulations: two agents on one artifact, an unowned path, a stage before its input, a write to the scenario by an agent"
+ },
+ "open_decisions_for_author": [
+  "project.yaml: owner technical-director (engine pin); the producer proposes project.stage changes - or a split file",
+  "stories: the producer owns story files and implementers report status via handoff - or implementers may edit only the Status line",
+  "whether the scenario approval is a separate record (production/truth/scenario-approval.json) or a section of the PROJECT_TRUTH approval"
+ ]
+}

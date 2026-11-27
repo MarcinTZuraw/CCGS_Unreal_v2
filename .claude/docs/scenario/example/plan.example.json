@@ -1,0 +1,85 @@
+{
+ "scenario_version": "SV-20260101-01",
+ "note": "Example stage instances bound to scenario ids; checked by tools/test_scenario_pipeline.py",
+ "approval": {
+  "scenario_version": "SV-20260101-01",
+  "approved_by": "user",
+  "approved_at": "2026-01-01T12:00:00+00:00",
+  "changed_ids": [],
+  "proposals": [],
+  "previous": null
+ },
+ "instances": [
+  {
+   "stage": "concept.narrative-canon",
+   "scenario_ids": [
+    "whole"
+   ]
+  },
+  {
+   "stage": "systems-design.narrative-content",
+   "scenario_ids": [
+    "A01.C01.S01",
+    "A01.C01.S02"
+   ],
+   "outputs": [
+    "design/narrative/scenes/A01.C01.S01.md",
+    "design/narrative/scenes/A01.C01.S02.md"
+   ]
+  },
+  {
+   "stage": "systems-design.level-design",
+   "scenario_ids": [
+    "A01.C01"
+   ],
+   "outputs": [
+    "design/levels/A01.C01.md"
+   ]
+  },
+  {
+   "stage": "systems-design.level-design",
+   "scenario_ids": [
+    "A01.C02",
+    "A02.C01"
+   ],
+   "outputs": [
+    "design/levels/A01.C02-A02.C01.md"
+   ]
+  },
+  {
+   "stage": "pre-production.create-stories",
+   "scenario_ids": [
+    "A01.C01.S01"
+   ],
+   "outputs": [
+    "production/epics/opening/story-001-opening.md"
+   ]
+  },
+  {
+   "stage": "production.implement",
+   "scenario_ids": [
+    "A02.C01.S01"
+   ],
+   "outputs": [
+    "Source/Game/Gameplay/Climax.cpp"
+   ]
+  }
+ ],
+ "handoffs": [
+  {
+   "stage": "concept.narrative-canon",
+   "to_stage": "systems-design.narrative-content",
+   "from": "narrative-director",
+   "to": "writer",
+   "scenario_version": "SV-20260101-01",
+   "scenario_ids": [
+    "whole"
+   ],
+   "artifact_ids": [
+    "narrative-canon",
+    "scene-breakdown"
+   ],
+   "status": "done"
+  }
+ ]
+}

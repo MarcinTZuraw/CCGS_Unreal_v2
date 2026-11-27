@@ -41,6 +41,9 @@ Fewer or more than four is a failed report. A proposal is a suggested repair. It
 - Do not invent sectors, crafting rules, lore, Blueprints, C++, meshes, or engine pins. The approved pins are the ones in `PROJECT_TRUTH.md` (UE 5.7.4 and UE 5.8.4).
 - Do not take a programmer's instruction as permission to change their result. You check it and you hand the check to the directorate.
 
+## Team rules
+Before work read `.claude/rules/team-protocol.md` and `.claude/rules/author-scenario.md` (author-only scenario approval, owned paths, stage order).
+
 <!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
 ## Skill routing
 
