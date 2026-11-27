@@ -1,0 +1,4 @@
+[2026.11.07-04.58.47:239][  0]LogInit: Executing Class /Script/DataValidation.DataValidationCommandlet
+[2026.11.07-04.58.49:421][  0]LogContentValidation: Display: Starting to validate 1 assets (0 associated objects such as actors)
+[2026.11.07-04.58.49:426][  0]LogInit: Display: Success - 0 error(s), 4 warning(s)
+Execution of commandlet took:  1.12 seconds

@@ -1,6 +1,6 @@
 # Stage 1 fixture provenance and limits
 
-`dv_smoke_excerpt.log` contains four exact relevant log lines from the real
+`dv_smoke_excerpt_log.txt` (named `*_log.txt` because `*.log` is gitignored; it was `dv_smoke_excerpt.log` and never reached git) contains four exact relevant log lines from the real
 UE 5.7.4 DataValidation run already performed on the isolated PC fixture.
 It is an EXCERPT, not the entire log. It does not establish checked coverage.
 Original: `D:\_SCRATCH_AI\CCGS_AAA_20261107\logs\dv-empty.log`.

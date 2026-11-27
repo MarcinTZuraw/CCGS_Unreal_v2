@@ -188,7 +188,7 @@ class ParserContractTests(unittest.TestCase):
         spec.loader.exec_module(cls.dv)
 
     def test_real_smoke_is_not_quality_pass(self):
-        text = (TOOL.parent / "fixtures/aaa_ue574/dv_smoke_excerpt.log").read_text()
+        text = (TOOL.parent / "fixtures/aaa_ue574/dv_smoke_excerpt_log.txt").read_text()
         rc, reason = self.dv.parse_text(text)
         self.assertEqual(rc, 3)
         self.assertIn("checked", reason)
