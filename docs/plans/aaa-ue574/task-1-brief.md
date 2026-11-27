@@ -6,7 +6,7 @@ Lokalna bramka, która uruchamia oficjalny commandlet Data Validation na wskazan
 
 ## Źródła
 - Data Validation (UE 5.7, oficjalna; EN zwraca 404, wersja zh-cn działa): https://dev.epicgames.com/documentation/zh-cn/unreal-engine/data-validation-in-unreal-engine. Commandlet: `UnrealEditor-Cmd.exe <PROJECT>.uproject -run=DataValidation`. Domyślnie działają tylko reguły C++. Validatory C++/BP są wykrywane przy starcie edytora, a Python wymaga `AddValidator`.
-- API: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/DataValidation/UEditorValidatorBase
+- API: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/DataValidation/UEditorValidatorBase?application_version=5.7
 
 ## Pliki
 - Utwórz: `tools/ue_data_validation.py`, `tools/test_ue_data_validation.py`, `tools/fixtures/aaa_ue574/dv_*.log` (z realnego logu, patrz krok 3).

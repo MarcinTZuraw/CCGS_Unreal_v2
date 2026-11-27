@@ -246,6 +246,6 @@ velocity; an unexplained launch after leaving a wall often means stored into-wal
 was never removed. A slide while rising or away from a wall means the cap predicate is too broad.
 
 For an example of contact-query semantics, the primary
-[Godot CharacterBody2D reference](https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html)
+[Godot CharacterBody2D reference](https://docs.godotengine.org/en/4.4/classes/class_characterbody2d.html)
 documents wall normals and contact flags from the last movement call. Verify equivalent
 semantics against the actual engine/version before translating this pseudocode.

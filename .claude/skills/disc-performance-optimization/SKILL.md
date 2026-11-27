@@ -214,14 +214,14 @@ Last verified: 2026-11-11.
   `main/main.cpp`; headless sleeps `low_processor_usage_mode_sleep_usec` per frame
   (`core/os/os.cpp`); CLI `--disable-vsync`, `--max-fps`, `--print-fps`. Pipeline
   precompilation and its monitors arrived in 4.4, the shader baker in 4.5
-  (https://docs.godotengine.org/en/stable/tutorials/performance/pipeline_compilations.html).
+  (https://docs.godotengine.org/en/4.4/tutorials/performance/pipeline_compilations.html).
   The frame-time script was run on 4.7.2 headless.
 - Unity 6.3: `targetFrameRate` defaults and the 30 FPS mobile default
   (https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/application/targetframerate);
   `GraphicsStateCollection` is experimental
   (https://docs.unity.com/en-us/engine/6000.3/manual/materials-and-shaders/shaders/shader-troubleshooting/shader-reduce-stalling/shader-prevent-stutter/shader-pso-trace-warming/shader-pso-introduction).
 - Unreal: PSO precaching (https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine);
-  `csvprofile` (https://docs.unrealengine.com/4.27/en-US/TestingAndOptimization/PerformanceAndProfiling/CSVProfiler).
+  `csvprofile` (https://dev.epicgames.com/documentation/en-us/unreal-engine/csv-profiler-in-unreal-engine?application_version=5.7).
 - Roblox: MicroProfiler shortcuts and mobile web UI
   (https://create.roblox.com/docs/performance-optimization/microprofiler.md); built-in
   Assistant skills `rbx-perf-profiling` and `rbx-scene-analysis`

@@ -5,7 +5,7 @@
 Import (Interchange FBX/glTF) zachowuje i weryfikuje dane, które już są w pliku źródłowym: szkielet, wagi, LOD, sloty materiałów. NIE tworzy riga, animacji ani ABP. Braki robotów (brak ABP, KampfDog bez animacji, Combat_Robot jako ~140 siatek statycznych bez szkieletu) to praca animacyjna i riggingowa, poza tym etapem. Narzędzie ma je tylko WYKRYWAĆ i raportować.
 
 ## Źródła
-Interchange Framework, UE 5.7: https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine (pipeline konfigurowalny przez BP i Python). Konkretne klasy i funkcje Pythona `unreal.*` do importu sprawdź w instalacji 5.7.4 (dokumentacja Python API lub `dir(unreal)` w edytorze fixture'u). Bez tego: BLOKADA kroku 4.
+Interchange Framework, UE 5.7: https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.7 (pipeline konfigurowalny przez BP i Python). Konkretne klasy i funkcje Pythona `unreal.*` do importu sprawdź w instalacji 5.7.4 (dokumentacja Python API lub `dir(unreal)` w edytorze fixture'u). Bez tego: BLOKADA kroku 4.
 
 ## Pliki
 - Utwórz: `tools/ue_import_manifest.py`, `tools/test_ue_import_manifest.py`, `.claude/skills/ue-import-interchange/SKILL.md` (nagłówek frontmatter w stylu istniejących `ue-*`), fixtures `tools/fixtures/aaa_ue574/import_*.json`.
