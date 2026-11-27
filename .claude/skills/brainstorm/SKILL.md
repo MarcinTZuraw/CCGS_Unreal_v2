@@ -354,11 +354,12 @@ who this game is actually for:
 Ground the concept in reality:
 
 - **Target platform**: Use `AskUserQuestion` — "What platforms are you targeting for this game?"
-  Options: `PC (Steam / Epic)` / `Mobile (iOS / Android)` / `Console` / `Web / Browser` / `Multiple platforms`
-  Record the answer — it shapes renderer and export decisions and will be passed to `/setup-engine`.
-  Note platform implications if relevant (e.g., console means Godot has limitations; web means Godot exports cleanly).
+  Options: `PC — Windows 10/11 (Steam / Epic)` / `Console` / `Mobile (iOS / Android)` / `Multiple platforms`
+  Record the answer — it shapes rendering, packaging and certification decisions and will be passed to `/setup-engine`.
+  Note platform implications if relevant: the kit's verified target is Win64 (package and launch through `python tools/ue_run.py package` / `launch`); console needs the platform holder's SDK and approval outside this kit; mobile needs its own performance and rendering budget (no Lumen/Nanite assumptions). Unreal has no web export.
 
-- **Engine**: fixed — this is the Godot-only edition (Godot 4.6). Do not ask about engine choice; note any platform limitation Godot has for the concept (e.g. console export needs a publisher or extra work; web exports through the Compatibility renderer).
+- **Engine**: fixed — Unreal Engine, pinned in `project.yaml` (`engine.version` 5.7 -> 5.7.4, or 5.8 -> 5.8.4; check with `python tools/ue_engine_path.py`). Do not ask about engine choice. Ask which pin only when `engine.version` is absent, and say that assets saved in 5.8 do not open in 5.7. Note pin-specific limits the concept depends on (features that exist only in 5.8 are not available on a 5.7.4 project).
+- **Genre and template**: use the `genre_id` recorded earlier (and any hybrid ids in precedence order). Check the concept against that genre in `.claude/docs/genres/genres.json`: its systems (each mapped to UE features and CCGS skills), typical assets, milestones M0–M4 and risks. The game will be created from the AAA template (`python tools/ue_run.py new --template aaa`) with the genre as a Game Feature plugin; what that plugin must provide at start is in `.claude/docs/genres/genre-acceptance.json`. Name every concept system the genre entry does not cover — those are extra scope. With `Not decided yet`, record the genre as an open question rather than guessing.
 - **Art pipeline**: What's the art style and how labor-intensive is it?
 - **Content scope**: Estimate level/area count, item count, gameplay hours
 - **MVP definition**: What's the absolute minimum build that tests "is the
@@ -373,7 +374,7 @@ Ground the concept in reality:
 
 **After identifying biggest technical risks, spawn `technical-director` via `Agent` using gate TD-FEASIBILITY (`.claude/docs/director-gates/td-feasibility.md`) before scope tiers are defined.**
 
-Pass: core loop description, platform target, engine (Godot), list of identified technical risks.
+Pass: core loop description, platform target, engine and pin (Unreal 5.7.4 or 5.8.4 from `project.yaml`), `genre_id` (and hybrid ids) with the matching genre risks from `.claude/docs/genres/genres.json`, list of identified technical risks.
 
 Present the assessment to the user. If HIGH RISK, offer to revisit scope before finalising. If CONCERNS, note them and continue. If NOT ASSESSED, name the missing input and record feasibility as not assessed in the concept's risks — never as VIABLE.
 
