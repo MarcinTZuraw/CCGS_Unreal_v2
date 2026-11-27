@@ -7,6 +7,7 @@
 #include "__N__HUD.h"
 #include "__N__FxSubsystem.h"
 #include "__N__GenreFeatureComponent.h"
+#include "__N__SelfTestPawn.h"
 #include "__N__Settings.h"
 #include "__N__Log.h"
 #include "GameFeaturesSubsystem.h"
@@ -193,6 +194,27 @@ void A__N__GameMode::HandleStartingNewPlayer_Implementation(APlayerController* N
 
 void A__N__GameMode::RunSelfTest()
 {
+	APlayerController* PC0 = GetWorld()->GetFirstPlayerController();
+	I__N__SelfTestPawn* Check = PC0 ? Cast<I__N__SelfTestPawn>(PC0->GetPawn()) : nullptr;
+	if (!Check)
+	{
+		FinishSelfTest();
+		return;
+	}
+	Check->BeginSelfTest();
+	GetWorldTimerManager().SetTimer(SelfTestTimer, FTimerDelegate::CreateWeakLambda(this, [this]()
+	{
+		APlayerController* PC1 = GetWorld()->GetFirstPlayerController();
+		I__N__SelfTestPawn* C = PC1 ? Cast<I__N__SelfTestPawn>(PC1->GetPawn()) : nullptr;
+		FString Detail = TEXT("pawn lost");
+		bPawnCheckOk = C && C->EndSelfTest(Detail);
+		PawnCheck = Detail.Replace(TEXT(" "), TEXT("_"));
+		FinishSelfTest();
+	}), Check->SelfTestSeconds(), false);
+}
+
+void A__N__GameMode::FinishSelfTest()
+{
 	U__N__FxSubsystem* Fx = GetGameInstance()->GetSubsystem<U__N__FxSubsystem>();
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	APawn* Pawn = PC ? PC->GetPawn() : nullptr;
@@ -225,11 +247,11 @@ void A__N__GameMode::RunSelfTest()
 	const bool bMenu = Experience && Experience->bIsMenu;
 	const bool bPawnOk = Experience && (bMenu || (Pawn && Pawn->GetClass() == DefaultPawnClass && DefaultPawnClass != ASpectatorPawn::StaticClass()));
 	const bool bFeatureOk = bMenu || (PC && PC->FindComponentByClass<U__N__GenreFeatureComponent>() != nullptr);
-	const bool bPass = bPawnOk && bFeatureOk && Fired == Found && Problems.Num() == 0 && FailedFeatures == 0;
-	UE_LOG(LogCcgsGame, Log, TEXT("CCGS_SELFTEST %s genre=%s pawn=%s feature_component=%d fx_fired=%d fx_found=%d loops=%d events=%d slots=%d problems=%d features_failed=%d music=%s"),
+	const bool bPass = bPawnOk && bFeatureOk && bPawnCheckOk && Fired == Found && Problems.Num() == 0 && FailedFeatures == 0;
+	UE_LOG(LogCcgsGame, Log, TEXT("CCGS_SELFTEST %s genre=%s pawn=%s feature_component=%d fx_fired=%d fx_found=%d loops=%d events=%d slots=%d problems=%d features_failed=%d music=%s pawn_check=%s%s"),
 		bPass ? TEXT("PASS") : TEXT("FAIL"), Experience ? *Experience->GenreId.ToString() : TEXT("none"), *GetNameSafe(Pawn), bFeatureOk ? 1 : 0,
 		Fired, Found, LoopsOk, Fx ? Fx->NumEvents() : 0, Fx ? Fx->NumSlots() : 0, Problems.Num(), FailedFeatures,
-		Fx ? *Fx->GetMusicState().ToString() : TEXT("none"));
+		Fx ? *Fx->GetMusicState().ToString() : TEXT("none"), bPawnCheckOk ? TEXT("ok:") : TEXT("FAIL:"), *PawnCheck);
 	for (int32 i = 0; i < FMath::Min(Problems.Num(), 40); ++i)
 	{
 		UE_LOG(LogCcgsGame, Warning, TEXT("CCGS_SELFTEST problem: %s"), *Problems[i]);

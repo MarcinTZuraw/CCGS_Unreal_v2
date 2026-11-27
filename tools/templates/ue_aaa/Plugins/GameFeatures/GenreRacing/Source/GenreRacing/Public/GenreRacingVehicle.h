@@ -5,6 +5,7 @@
 #include "ChaosVehicleWheel.h"
 #include "InputActionValue.h"
 #include "__N__HudInfo.h"
+#include "__N__SelfTestPawn.h"
 #include "GenreRacingVehicle.generated.h"
 
 class USpringArmComponent;
@@ -30,7 +31,7 @@ public:
 /** racing pawn: Chaos wheeled vehicle with 4 wheels (ChaosVehiclesPlugin) on the own procedural mesh
  *  /GenreRacing/Vehicle/SK_GenreRacingCar (wlasny_PP); chase and bumper camera; engine / skid loops. */
 UCLASS()
-class GENRERACING_API AGenreRacingVehicle : public AWheeledVehiclePawn, public I__N__HudInfo
+class GENRERACING_API AGenreRacingVehicle : public AWheeledVehiclePawn, public I__N__HudInfo, public I__N__SelfTestPawn
 {
 	GENERATED_BODY()
 
@@ -42,6 +43,9 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void GetHudValues(TMap<FName, FText>& Out) const override;
+	/** -CcgsSelfTest: full throttle for SelfTestSeconds(), then the car must have moved forward and be at speed. */
+	virtual void BeginSelfTest() override;
+	virtual bool EndSelfTest(FString& OutDetail) override;
 
 	/** Applies the vehicle mesh (soft path) and rebuilds the Chaos vehicle. False when the mesh is missing. */
 	bool ApplyVehicleMesh();
@@ -75,4 +79,6 @@ private:
 	int32 EngineLoop = 0;
 	int32 SkidLoop = 0;
 	double LastCollisionFx = -10.0;
+	bool bSelfTestDrive = false;
+	FVector SelfTestStart = FVector::ZeroVector;
 };

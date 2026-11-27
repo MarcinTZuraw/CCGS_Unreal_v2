@@ -215,6 +215,13 @@ float AGenreRacingVehicle::GetSpeedKmh() const
 void AGenreRacingVehicle::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (bSelfTestDrive)
+	{
+		// direct input (no countdown lock): the self-test checks the vehicle physics, not the race rules
+		GetVehicleMovement()->SetHandbrakeInput(false);
+		GetVehicleMovement()->SetBrakeInput(0.f);
+		GetVehicleMovement()->SetThrottleInput(1.f);
+	}
 	UWorld* W = GetWorld();
 	if (UGenreRacingRace* R = W->GetSubsystem<UGenreRacingRace>())
 	{
@@ -253,6 +260,22 @@ void AGenreRacingVehicle::OnHit(UPrimitiveComponent* Comp, AActor* Other, UPrimi
 	{
 		Fx->PlayFx(this, TEXT("vehicle_collision"), U__N__FxSubsystem::SurfaceName(Hit.PhysMaterial.Get()), Hit.ImpactPoint, FRotator::ZeroRotator);
 	}
+}
+
+void AGenreRacingVehicle::BeginSelfTest()
+{
+	SelfTestStart = GetActorLocation();
+	bSelfTestDrive = true;
+}
+
+bool AGenreRacingVehicle::EndSelfTest(FString& OutDetail)
+{
+	bSelfTestDrive = false;
+	GetVehicleMovement()->SetThrottleInput(0.f);
+	const float Moved = FVector::DotProduct(GetActorLocation() - SelfTestStart, GetActorForwardVector());
+	const float Kmh = GetSpeedKmh();
+	OutDetail = FString::Printf(TEXT("vehicle moved %.0f cm at %.1f km/h"), Moved, Kmh);
+	return Moved > 100.f && Kmh > 5.f;
 }
 
 void AGenreRacingVehicle::GetHudValues(TMap<FName, FText>& Out) const

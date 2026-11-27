@@ -495,9 +495,11 @@ class Rendered(unittest.TestCase):
         for b in ("root", "wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"):
             self.assertIn(b, names)
         tr = {n["name"]: n.get("translation") for n in doc["nodes"]}
-        self.assertGreater(tr["wheel_fl"][2], 0)   # front = +Z (UE +X)
-        self.assertLess(tr["wheel_rl"][2], 0)
-        self.assertLess(tr["wheel_fl"][0], 0)      # left = -X (UE -Y)
+        # Interchange maps glTF (x, y, z) to UE (X, Z, Y): measured in the 5.7.4 editor, a wheel at glTF (-0.85, y, 1.35)
+        # ended up at UE (-85, 135); Chaos vehicles drive along UE +X, so front = glTF +X
+        self.assertGreater(tr["wheel_fl"][0], 0)
+        self.assertLess(tr["wheel_rl"][0], 0)
+        self.assertLess(tr["wheel_fl"][2], 0)      # left = -z (UE -Y)
         self.assertEqual(len(doc["skins"][0]["joints"]), 5)
         import base64
         blob = base64.b64decode(doc["buffers"][0]["uri"].split(",", 1)[1])
@@ -573,6 +575,27 @@ class CatalogueNaming(unittest.TestCase):
             if e.get("automation_test_prefix"):
                 tests = "".join(x.read_text(encoding="utf-8") for x in (GF / p).rglob("*Tests.cpp"))
                 self.assertIn('"%s' % e["automation_test_prefix"], tests, g)
+
+
+class RacingCar(unittest.TestCase):
+    """The procedural car must drive along UE +X (Chaos forward) and its collision must leave the tyres on the road."""
+
+    def test_wheels_face_forward(self):
+        doc = json.loads(T.car_gltf())
+        nodes = {n["name"]: n for n in doc["nodes"]}
+        fl, fr = nodes["wheel_fl"]["translation"], nodes["wheel_fr"]["translation"]
+        rl, rr = nodes["wheel_rl"]["translation"], nodes["wheel_rr"]["translation"]
+        self.assertGreater(fl[0], rl[0])  # glTF +X = UE +X (forward)
+        self.assertGreater(fr[0], rr[0])
+        self.assertLess(fl[2], fr[2])  # glTF z = UE Y, left is negative
+        self.assertEqual(fl[1], T.CAR_WHEEL_RADIUS)
+
+    def test_collision_box_above_wheel_centres(self):
+        box = T.car_collision_box()
+        bottom = box["center"][2] - box["size"][2] / 2
+        self.assertGreater(bottom, T.CAR_WHEEL_RADIUS * 100)  # suspension, not the chassis, carries the car
+        self.assertGreater(box["size"][0], box["size"][1])  # long along X
+        self.assertEqual(T.setup_config("Gra", T.parse_effects(T.EFFECTS_SPEC.read_text(encoding="utf-8")), T.GENRES[0])["car"]["collision_box"], box)
 
 
 if __name__ == "__main__":

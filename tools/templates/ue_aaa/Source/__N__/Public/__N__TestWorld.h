@@ -83,6 +83,11 @@ struct F__N__TestWorld
 	{
 		for (int32 i = 0; World && i < Frames; ++i)
 		{
+			// Each call is one engine frame. FTickTaskManager queues a tick function (StartPhysics/EndPhysics, actor and
+			// component ticks such as the Chaos vehicle movement) at most once per GFrameCounter (TickTaskManager.cpp,
+			// QueueTickFunction / TickVisitedGFrameCounter), and the automation test body runs inside a single editor
+			// frame, so without advancing the counter only the first World->Tick steps physics and actors.
+			++GFrameCounter;
 			World->Tick(LEVELTICK_All, Dt);
 		}
 	}

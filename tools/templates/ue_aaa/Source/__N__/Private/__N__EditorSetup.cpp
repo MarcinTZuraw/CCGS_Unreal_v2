@@ -5,6 +5,10 @@
 #include "GameFeatureAction_AddComponents.h"
 #include "Interfaces/IPluginManager.h"
 #include "Modules/ModuleManager.h"
+#include "Engine/SkeletalMesh.h"
+#include "PhysicsEngine/PhysicsAsset.h"
+#include "PhysicsEngine/SkeletalBodySetup.h"
+#include "PhysicsEngine/BoxElem.h"
 
 bool U__N__EditorSetup::ConfigureGameFeatureData(UGameFeatureData* Data, const FString& ActorClassPath, const FString& ComponentClassPath)
 {
@@ -75,4 +79,43 @@ TArray<FString> U__N__EditorSetup::LoadGenreModules()
 	}
 #endif
 	return Out;
+}
+
+FString U__N__EditorSetup::SetBoxCollision(USkeletalMesh* Mesh, FVector Center, FVector Size)
+{
+	UPhysicsAsset* PA = Mesh ? Mesh->GetPhysicsAsset() : nullptr;
+	if (!PA)
+	{
+		return TEXT("no skeletal mesh or physics asset");
+	}
+	if (PA->SkeletalBodySetups.Num() != 1 || !PA->SkeletalBodySetups[0])
+	{
+		return FString::Printf(TEXT("expected one body, found %d"), PA->SkeletalBodySetups.Num());
+	}
+	USkeletalBodySetup* Body = PA->SkeletalBodySetups[0];
+	const FReferenceSkeleton& Ref = Mesh->GetRefSkeleton();
+	int32 Bone = Ref.FindBoneIndex(Body->BoneName);
+	if (Bone == INDEX_NONE)
+	{
+		return FString::Printf(TEXT("body bone %s not in the skeleton"), *Body->BoneName.ToString());
+	}
+	// reference-pose component-space transform of the body bone: the box is stored in bone space
+	FTransform BoneCS = FTransform::Identity;
+	for (int32 B = Bone; B != INDEX_NONE; B = Ref.GetParentIndex(B))
+	{
+		BoneCS = BoneCS * Ref.GetRefBonePose()[B];
+	}
+	FKBoxElem Box(Size.X, Size.Y, Size.Z);
+	Box.Center = BoneCS.InverseTransformPosition(Center);
+	Box.Rotation = BoneCS.GetRotation().Inverse().Rotator();
+	Box.SetName(TEXT("Chassis"));
+	Body->Modify();
+	Body->AggGeom.EmptyElements();
+	Body->AggGeom.BoxElems.Add(Box);
+	Body->InvalidatePhysicsData();
+	Body->CreatePhysicsMeshes();
+	PA->UpdateBoundsBodiesArray();
+	PA->MarkPackageDirty();
+	UE_LOG(LogCcgsGame, Log, TEXT("CCGS_SETUP car collision: box %s size %s on bone %s"), *Center.ToString(), *Size.ToString(), *Body->BoneName.ToString());
+	return FString();
 }

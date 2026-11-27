@@ -298,6 +298,16 @@ try:
         res["car"] = "%s physics=%s" % (car_path, pa.get_path_name() if pa else "none")
         if pa is None:
             res["errors"].append("racing car has no physics asset")
+        else:
+            # the imported physics asset is the engine default capsule around body + wheels (it sticks out below the
+            # tyres, the Chaos wheels never reach the road); replace it with the chassis box from the generator
+            box = car["collision_box"]
+            err = EDITOR_SETUP.set_box_collision(sk, unreal.Vector(*box["center"]), unreal.Vector(*box["size"]))
+            if err:
+                res["errors"].append("racing car collision: %s" % err)
+            else:
+                save(pa)
+                res["car"] += " collision=box %s size %s" % (box["center"], box["size"])
 except Exception as e:
     res["errors"].append("racing car: %r" % e)
 

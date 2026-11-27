@@ -31,6 +31,10 @@ private:
 	void FinishExperience();
 	void PublishExperience();
 	void RunSelfTest();
+	/** Second half of the self-test, after the pawn check (I__N__SelfTestPawn) had its time. */
+	void FinishSelfTest();
+	FString PawnCheck = TEXT("none");
+	bool bPawnCheckOk = true;
 
 	UPROPERTY()
 	TObjectPtr<const U__N__ExperienceDefinition> Experience;

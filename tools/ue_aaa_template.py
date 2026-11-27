@@ -824,8 +824,24 @@ def matrix_stats(spec, slots, hybrids=None):
 
 
 # ------------------------------------------------------------------ racing car (wlasny_PP, procedural glTF)
-CAR_WHEELS = [("wheel_fl", -0.85, 1.35), ("wheel_fr", 0.85, 1.35), ("wheel_rl", -0.85, -1.35), ("wheel_rr", 0.85, -1.35)]
+# (bone, forward x, lateral z) in glTF metres. Interchange maps glTF (x, y, z) to UE (X, Z, Y): glTF +X is the vehicle
+# forward axis (UE +X, which Chaos vehicles drive along), glTF +Y is up, glTF z is lateral (UE Y, negative = left).
+CAR_WHEELS = [("wheel_fl", 1.35, -0.85), ("wheel_fr", 1.35, 0.85), ("wheel_rl", -1.35, -0.85), ("wheel_rr", -1.35, 0.85)]
 CAR_WHEEL_RADIUS = 0.35
+# chassis (cx, cy, cz, sx, sy, sz) in glTF metres; the body starts above the wheel centres so only the wheels touch the road
+CAR_BODY = [(0.0, 0.65, 0.0, 4.0, 0.5, 1.8), (-0.2, 1.1, 0.0, 1.8, 0.4, 1.5)]
+
+
+def car_collision_box():
+    """Single chassis box for the car physics asset in UE component space (cm): center and full size. The imported
+    physics asset uses the engine default capsule fitted around body and wheels, which sticks out below the tyres and
+    leaves the wheels in the air; Scripts/ccgs_aaa_setup.py replaces it with this box (U<Name>EditorSetup::SetBoxCollision)."""
+    lo = [min(c[i] - s / 2 for c in CAR_BODY for s in [c[3 + i]]) for i in range(3)]
+    hi = [max(c[i] + s / 2 for c in CAR_BODY for s in [c[3 + i]]) for i in range(3)]
+    g2u = (0, 2, 1)  # UE axis k takes glTF axis g2u[k]
+    center = [round((lo[g] + hi[g]) / 2 * 100, 2) for g in g2u]
+    size = [round((hi[g] - lo[g]) * 100, 2) for g in g2u]
+    return {"center": center, "size": size}
 
 
 def _box(cx, cy, cz, sx, sy, sz):
@@ -857,9 +873,9 @@ def _box(cx, cy, cz, sx, sy, sz):
 
 def car_gltf():
     """Skeletal car: joints root + wheel_fl/fr/rl/rr (Chaos vehicle wheel bones), every vertex skinned to root so the
-    generated physics asset gets one chassis body. glTF: +Z forward, +Y up, metres (Interchange: UE X = glTF Z)."""
-    parts = [(0, 0.55, 0, 1.8, 0.5, 4.0), (0, 1.0, -0.2, 1.5, 0.4, 1.8)]
-    parts += [(x, CAR_WHEEL_RADIUS, z, 0.25, CAR_WHEEL_RADIUS * 2, CAR_WHEEL_RADIUS * 2) for _, x, z in CAR_WHEELS]
+    generated physics asset gets one chassis body. glTF: +X forward, +Y up, z lateral, metres (see CAR_WHEELS)."""
+    parts = list(CAR_BODY)
+    parts += [(x, CAR_WHEEL_RADIUS, z, CAR_WHEEL_RADIUS * 2, CAR_WHEEL_RADIUS * 2, 0.25) for _, x, z in CAR_WHEELS]
     pos, nrm, idx = [], [], []
     for p in parts:
         a, b, c = _box(*p)
@@ -1069,7 +1085,7 @@ def setup_config(name, spec, default_genre, mods=()):
             "concurrency_classes": spec["concurrency_classes"], "attenuation_classes": sorted(spec["attenuation_classes"]),
             "buses": spec["buses"], "looping_sounds": looping_sounds(spec),
             "car": {"gltf": "SourceArt/Vehicle/SK_GenreRacingCar.gltf", "dest": "/GenreRacing/Vehicle",
-                    "asset": "SK_GenreRacingCar"}}
+                    "asset": "SK_GenreRacingCar", "collision_box": car_collision_box()}}
 
 
 def set_plugin_states(files, default_genre, mods=(), others=()):

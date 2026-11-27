@@ -55,19 +55,24 @@ bool FGenreRacingVehicleTest::RunTest(const FString& Parameters)
 	if (!TestNotNull(TEXT("vehicle"), Car)) { return false; }
 	TestTrue(TEXT("vehicle mesh present"), Car->GetMesh()->GetSkeletalMeshAsset() != nullptr);
 	TestEqual(TEXT("4 wheels"), CastChecked<UChaosWheeledVehicleMovementComponent>(Car->GetVehicleMovement())->WheelSetups.Num(), 4);
+	{
+		// Chaos drives along +X: the front wheel bones must be ahead of the rear ones in the reference pose
+		const FVector FL = Car->GetMesh()->GetBoneLocation(TEXT("wheel_fl"), EBoneSpaces::ComponentSpace);
+		const FVector RL = Car->GetMesh()->GetBoneLocation(TEXT("wheel_rl"), EBoneSpaces::ComponentSpace);
+		TestTrue(FString::Printf(TEXT("front wheels ahead of rear wheels (fl %s, rl %s)"), *FL.ToString(), *RL.ToString()), FL.X > RL.X + 100.f);
+	}
 	Car->GetVehicleMovement()->SetRequiresControllerForInputs(false);  // no PlayerController in the test world
-	const float Z0 = Car->GetActorLocation().Z;
-	AStaticMeshActor* Drop = W.Box(FVector(3000.f, 3000.f, 1000.f), FVector(50.f, 50.f, 50.f));  // diag: does physics step?
+	// free-falling cube: proves the test world steps physics on every W.Tick (not only the first one)
+	AStaticMeshActor* Drop = W.Box(FVector(3000.f, 3000.f, 1000.f), FVector(50.f, 50.f, 50.f));
 	if (Drop) { Drop->GetStaticMeshComponent()->SetSimulatePhysics(true); }
 	W.Tick(30);  // settle on the suspension
 	const FVector Start = Car->GetActorLocation();
-	USkeletalMeshComponent* Mesh = Car->GetMesh();
-	AddInfo(FString::Printf(TEXT("diag: drop cube z 1000 -> %.1f after 30 frames (free fall ~877); car velocity %s; world time %.2f s"),
-		Drop ? Drop->GetActorLocation().Z : -1.f, *Mesh->GetPhysicsLinearVelocity().ToString(), W.World->GetTimeSeconds()));
-	AddInfo(FString::Printf(TEXT("diag: z %.1f -> %.1f after settle; simulating=%d bodies=%d physics_asset=%s world_sim=%d phys_scene=%d"),
-		Z0, Start.Z, Mesh->IsSimulatingPhysics() ? 1 : 0, Mesh->Bodies.Num(),
-		Mesh->GetPhysicsAsset() ? *Mesh->GetPhysicsAsset()->GetName() : TEXT("none"),
-		W.World->bShouldSimulatePhysics ? 1 : 0, W.World->GetPhysicsScene() != nullptr ? 1 : 0));
+	if (Drop)
+	{
+		const float Fell = 1000.f - Drop->GetActorLocation().Z;
+		AddInfo(FString::Printf(TEXT("cube fell %.1f cm in 30 frames (free fall ~123 cm)"), Fell));
+		TestTrue(TEXT("physics steps every frame"), Fell > 50.f);
+	}
 	for (int32 i = 0; i < 180; ++i)
 	{
 		Car->SetThrottle(1.f);
@@ -75,9 +80,8 @@ bool FGenreRacingVehicleTest::RunTest(const FString& Parameters)
 	}
 	const FVector Moved = Car->GetActorLocation() - Start;
 	AddInfo(FString::Printf(TEXT("moved %.1f cm forward, %.1f km/h"), FVector::DotProduct(Moved, Car->GetActorForwardVector()), Car->GetSpeedKmh()));
-	AddInfo(FString::Printf(TEXT("diag: throttle_input=%.2f forward_speed=%.1f z=%.1f"), Car->GetVehicleMovement()->GetThrottleInput(),
-		Car->GetVehicleMovement()->GetForwardSpeed(), Car->GetActorLocation().Z));
 	TestTrue(TEXT("throttle moves the vehicle forward"), FVector::DotProduct(Moved, Car->GetActorForwardVector()) > 100.f);
+	TestTrue(TEXT("vehicle at speed after throttle"), Car->GetSpeedKmh() > 5.f);
 	Car->ToggleCamera();
 	TestFalse(TEXT("bumper camera after toggle"), Car->IsChaseCamera());
 	return true;
