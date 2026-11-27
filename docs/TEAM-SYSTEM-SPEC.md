@@ -559,6 +559,20 @@ also checks that the stamp equals the approved version. A later edit (sha256 dif
 author re-approves; the re-approval's `changed_ids` mark stale outputs and handoffs, whose downstream stages stay closed
 until a fresh handoff.
 
+Gates and order (`gates`, `stages[].starts_only_after`, `stages[].work_unit`): a stage that starts only after a gate
+needs that gate's check (`scenario_completeness`: SCN-01..SCN-12, one failure = closed, reason gate_closed); one that
+starts only after a stage needs that stage done (every output delivered with a fresh done handoff). Per-scene and
+per-system work units exist only after the gate and are never a reason to start early; the whole-scenario rule also
+covers a stage without `starts_only_after` (validate warns). `team.py validate` refuses a reference to an unknown gate
+or stage, to a later stage, or a gate check the tools do not implement; `team.py stage gaps` lists new keys of
+`enforcement_spec_for_technical_side` the tools do not implement yet.
+
+Ownership reconcile: the pipeline is the source for game-data paths. A production/team/hierarchy.json 'owns' entry the
+pipeline gives to another agent is superseded when the design data names that agent a proposer of the artifact (it
+proposes to the owner); otherwise validate warns (a design decision). `team.py owner reconcile --apply --by <author or
+owner of production/team/hierarchy.json>` moves such entries to `owns_superseded` (pattern, owner, artifact, why) -
+nothing is deleted.
+
 Milestones and departments (from the design file: `milestones`, `departments`, `criterion_types`): a stage of milestone
 N opens only when the entry criteria of N and every exit criterion of the milestone before N are met. Criterion types
 checked: `stage_done` (done, fresh handoffs for every output; an optional one may be skipped by a producer record),

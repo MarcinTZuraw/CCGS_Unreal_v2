@@ -23,7 +23,7 @@
   boundary request --from A --with B --path P --task T --summary S
   boundary grant|refuse <AG-id> --by B   audio-director decides an NPC audio agreement
   boundary impacts                       project-wide effect board for technical-director
-  owner who <path> | check <agent> <path> | brief <agent> | list | reconcile | hook
+  owner who <path> | check <agent> <path> | brief <agent> | list | reconcile [--apply --by <author|owner>] | hook
                                          data ownership from .claude/docs/scenario/scenario-pipeline.yaml (tools/data_order.py)
   stage list | check <id> [--agent A]    stage order of the author's scenario; check exits 1 while the gate is closed
   stage gaps                             design keys still missing for the gates (milestones, departments, completeness)
@@ -1569,11 +1569,22 @@ def cmd_owner(a):
             print("%-26s %-24s %-32s %s" % (x["id"], ",".join(x["owners"]) or "-", x.get("produced_by") or "-", " ".join(x["patterns"])))
         return 0
     if a.action == "reconcile":
-        rows = D.reconcile(root, pipe)
-        for agent, pat, owner in rows:
-            print("hierarchy.json %s owns %s -> the pipeline gives it to %s" % (agent, pat, owner))
-        print("%d hierarchy 'owns' entr%s disagree with %s (the pipeline is the source for game data paths)" % (
-            len(rows), "y" if len(rows) == 1 else "ies", pipe["source"]))
+        if getattr(a, "apply", False):
+            if not a.by:
+                print("usage: owner reconcile --apply --by <author|owner of production/team/hierarchy.json>", file=sys.stderr)
+                return 2
+            rc, msg = D.reconcile_apply(root, a.by, pipe)
+            print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+            return rc
+        rows = D.reconcile(root, pipe, detail=True)
+        for r in rows:
+            print("hierarchy.json %s owns %s -> the pipeline gives it to %s (%s)%s" % (
+                r["agent"], r["pattern"], r["owner"], r["artifact"] or "-",
+                " SUPERSEDED: %s is a proposer there" % r["agent"] if r["resolved"] else " DESIGN DECISION: no role for %s there" % r["agent"]))
+        print("%d hierarchy 'owns' entr%s disagree with %s (the pipeline is the source for game data paths; %d decided there as proposer roles)" % (
+            len(rows), "y" if len(rows) == 1 else "ies", pipe["source"], sum(1 for r in rows if r["resolved"])))
+        if rows:
+            print("sync the file: python tools/team.py owner reconcile --apply --by <author|owner of production/team/hierarchy.json>")
         return 0
     if a.action == "who":
         if not a.id:
@@ -1704,9 +1715,13 @@ def cmd_scenario(a):
                                                                    comp["counts"]["acts"], comp["counts"]["chapters"], comp["counts"]["scenes"]))
         for x in comp["problems"]:
             print("  %s: %s" % (x["code"], x["detail"]))
+        ok12, why12 = D.scn12(D.scenario_status(root, pipe))
+        print("  SCN-12 %s: %s" % ("ok" if ok12 else "FAIL", why12))
         for g in comp["gaps"]:
             print("  design gap: %s" % g)
-        return 0 if not comp["problems"] else 1
+        if not ok12 and not D.scenario_completeness(root, pipe, ignore_version=True)["problems"]:
+            print("content complete, not approved (the approval writes the version stamp): work starts only after python tools/team.py scenario approve --by <author>")
+        return 0 if not comp["problems"] and ok12 else 1
     if a.action == "approve":
         if not a.by:
             print("usage: scenario approve --by <author> [--changed-ids A01.C02,...|whole] [--proposals SP-0001,...]", file=sys.stderr)
@@ -1812,7 +1827,7 @@ def main(argv=None):
     s = sub.add_parser("validate"); s.set_defaults(fn=cmd_validate)
     s = sub.add_parser("brief"); s.add_argument("--refresh", action="store_true"); s.set_defaults(fn=cmd_brief)
     s = sub.add_parser("owner"); s.add_argument("action", choices=("who", "check", "brief", "list", "hook", "reconcile")); s.add_argument("id", nargs="?")
-    s.add_argument("target", nargs="?"); s.set_defaults(fn=cmd_owner)
+    s.add_argument("target", nargs="?"); s.add_argument("--apply", action="store_true"); s.add_argument("--by"); s.set_defaults(fn=cmd_owner)
     s = sub.add_parser("stage"); s.add_argument("action", choices=("list", "check", "gaps")); s.add_argument("id", nargs="?")
     s.add_argument("--agent"); s.set_defaults(fn=cmd_stage)
     s = sub.add_parser("milestone"); s.add_argument("action", choices=("list", "check", "approve", "skip", "signoff")); s.add_argument("id", nargs="?")

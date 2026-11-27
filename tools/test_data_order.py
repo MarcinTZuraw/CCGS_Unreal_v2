@@ -841,5 +841,113 @@ class MilestoneTests(Sandbox):
         self.assertFalse(D.criterion_state(self.root, D.load_pipeline(self.root), m, c)[0])
 
 
+GATE_PIPELINE = json.loads(json.dumps(PIPELINE))
+GATE_PIPELINE["gates"] = [{"id": "gate.whole-scenario", "after_stage": "author.scenario", "check": "scenario_completeness",
+                           "rule": "whole scenario first"}]
+for _s in GATE_PIPELINE["stages"][1:]:
+    _s["starts_only_after"] = "gate.whole-scenario"
+    _s["work_unit"] = "the whole scenario"
+GATE_PIPELINE["stages"][-1]["starts_only_after"] = ["gate.whole-scenario", "production.implement"]
+GATE_PIPELINE["enforcement_spec_for_technical_side"] = {k: "x" for k in D.IMPLEMENTED_SPEC}
+
+
+class GateTests(Sandbox):
+    """gates[] + stages[].starts_only_after: a gate id needs its check (SCN-01..12), a stage id needs that stage done."""
+    pipeline = GATE_PIPELINE
+
+    def test_whole_scenario_gate_and_starts_only_after_a_stage(self):
+        rc, out, err = self.team("stage", "check", "concept.game-concept", "--agent", "creative-director")
+        self.assertEqual(rc, 1)
+        self.assertIn("gate_closed: gate.whole-scenario", err)
+        self.assertEqual(D.validate(self.root), ([], []))
+        self.approve_all()
+        self.assertEqual(D.stage_gate(self.root, "concept.game-concept", "creative-director"), (True, []))
+        pipe = D.load_pipeline(self.root)
+        st = D.scenario_status(self.root, pipe)
+        content = D.stage_by_id(pipe, "production.content")
+        probs = D.starts_after_problems(self.root, pipe, content, st)
+        self.assertEqual([p["reason"] for p in probs], ["starts_only_after"])
+        self.assertIn("production.implement not done", probs[0]["detail"])
+        self.deliver("production.implement", "lead-programmer", "level-designer", "Source/Game/AI/Brain.cpp", artifacts="code-ai")
+        self.assertEqual(len(D.starts_after_problems(self.root, pipe, content, st)), 1)
+        self.deliver("production.implement", "lead-programmer", "level-designer", "Source/Game/Main.cpp", artifacts="code-other")
+        self.assertEqual(D.starts_after_problems(self.root, pipe, content, st), [])
+        self.assertIn("work unit: the whole scenario", D.brief(self.root, "creative-director"))
+        write(self.p("design", "scenario", "scenario.md"), read(self.p("design", "scenario", "scenario.md")) + "\nchanged\n")
+        self.assertIn("gate_closed", [p["reason"] for p in D.stage_gate(self.root, "concept.game-concept")[1]])
+
+    def test_validate_refuses_bad_references(self):
+        pipe = json.loads(json.dumps(GATE_PIPELINE))
+        pipe["stages"][1]["starts_only_after"] = "gate.nowhere"
+        pipe["stages"][2]["starts_only_after"] = "production.content"
+        pipe["gates"].append({"id": "gate.other", "check": "vibes"})
+        del pipe["stages"][3]["starts_only_after"]
+        pipe["enforcement_spec_for_technical_side"]["step_py_new_rule"] = ["x"]
+        write(self.p(".claude", "docs", "scenario", "scenario-pipeline.yaml"), json.dumps(pipe))
+        err, warn = D.validate(self.root)
+        self.assertTrue(any("concept.game-concept: starts_only_after gate.nowhere is neither" in e for e in err), err)
+        self.assertTrue(any("concept.narrative-canon: starts_only_after the later stage production.content" in e for e in err), err)
+        self.assertTrue(any("gate gate.other: check 'vibes' is not implemented" in e for e in err), err)
+        self.assertTrue(any("concept.art-bible: no starts_only_after" in w for w in warn), warn)
+        self.assertIn("starts_only_after", [p["reason"] for p in D.stage_gate(self.root, "concept.game-concept")[1]])
+        self.assertTrue(any("step_py_new_rule is new" in g for g in D.design_gaps(self.root)))
+
+    def test_scenario_check_runs_scn_01_to_12(self):
+        rc, out, err = self.team("scenario", "check")
+        self.assertEqual(rc, 1)
+        self.assertIn("SCN-12 FAIL", out)
+        self.assertIn("content complete, not approved", out)
+        self.approve_all()
+        rc, out, err = self.team("scenario", "check")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("SCN-12 ok", out)
+        write(self.p("design", "scenario", "scenario.md"), read(self.p("design", "scenario", "scenario.md")).replace("None.\n", "- [ ] who?\n"))
+        rc, out, err = self.team("scenario", "check")
+        self.assertEqual(rc, 1)
+        self.assertIn("open question", out)
+        self.assertIn("SCN-12 FAIL", out)
+        rc, out, err = py(STEP, "begin", "x", "--agent", "creative-director", "--step", "concept", "--stage", "concept.game-concept", root=self.root)
+        self.assertNotEqual(rc, 0)
+        self.assertIn("SCENARIO FIRST", out + err)
+
+
+class ReconcileTests(Sandbox):
+    """hierarchy.json 'owns' vs the pipeline: proposer roles are decided by the design data (superseded), other
+    disagreements stay warnings (design decision); --apply moves them to owns_superseded, only for the author/owner."""
+
+    def setUp(self):
+        super().setUp()
+        h = json.loads(read(self.p("production", "team", "hierarchy.json")))
+        h["agents"]["writer"]["owns"] = ["design/gdd/", "production/team/writer/"]
+        h["agents"]["level-designer"]["owns"] = ["design/art/"]
+        write(self.p("production", "team", "hierarchy.json"), json.dumps(h))
+        pipe = json.loads(json.dumps(PIPELINE))
+        for a in pipe["artifacts"]:
+            if a["id"] == "system-gdds":
+                a["proposers"] = ["writer"]
+        pipe["artifacts"].append(art("team-registry", "producer", ["production/team/*.json"], kind="production"))
+        write(self.p(".claude", "docs", "scenario", "scenario-pipeline.yaml"), json.dumps(pipe))
+
+    def test_proposer_roles_are_superseded_and_apply_is_guarded(self):
+        err, warn = D.validate(self.root)
+        self.assertEqual(err, [])
+        self.assertEqual(len(warn), 1, warn)
+        self.assertIn("level-designer owns design/art/**", warn[0])
+        rc, out, _e = self.team("owner", "reconcile")
+        self.assertIn("writer owns design/gdd/** -> the pipeline gives it to game-designer (system-gdds) SUPERSEDED", out)
+        self.assertIn("level-designer owns design/art/** -> the pipeline gives it to art-director (art-bible) DESIGN DECISION", out)
+        for who in ("writer", "creative-director"):
+            rc, out, err = self.team("owner", "reconcile", "--apply", "--by", who)
+            self.assertEqual(rc, 1, who)
+        rc, out, err = self.team("owner", "reconcile", "--apply", "--by", "producer")  # owner of production/team/*.json
+        self.assertEqual(rc, 0, err)
+        h = json.loads(read(self.p("production", "team", "hierarchy.json")))
+        self.assertEqual(h["agents"]["writer"]["owns"], ["production/team/writer/"])
+        self.assertEqual([x["pattern"] for x in h["agents"]["writer"]["owns_superseded"]], ["design/gdd/**"])
+        self.assertEqual(h["agents"]["level-designer"]["owns"], [])
+        self.assertEqual(D.validate(self.root), ([], []))
+        self.assertIn("already agrees", self.team("owner", "reconcile", "--apply", "--by", "user")[1])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

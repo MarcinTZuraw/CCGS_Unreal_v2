@@ -248,7 +248,8 @@ def _artifact(raw, i):
             "exclude": [norm_pattern(p) for p in _list(_get(raw, "exclude", "excludes")) if norm_pattern(p)],
             "owners": owners, "owner": owners[0] if len(owners) == 1 else None,
             "readers": ["*"] if readers == "all" else _list(readers), "produced_by": _get(raw, "produced_by", "stage"),
-            "kind": _get(raw, "kind", default=""), "samples": _list(_get(raw, "samples"))}
+            "kind": _get(raw, "kind", default=""), "samples": _list(_get(raw, "samples")),
+            "proposers": _list(_get(raw, "proposers", default=[]))}
 
 
 def _stage(raw, i):
@@ -263,7 +264,8 @@ def _stage(raw, i):
             "owner": owners[0] if len(owners) == 1 else None, "inputs": _list(_get(raw, "inputs")),
             "outputs": _list(_get(raw, "outputs")), "required": _get(raw, "required", default=True) is not False,
             "handoff_to": _list(_get(ho, "to")) if isinstance(ho, dict) else [], "scope": _get(raw, "scenario_scope"),
-            "phase": _get(raw, "phase"), "milestone": _get(raw, "milestone")}
+            "phase": _get(raw, "phase"), "milestone": _get(raw, "milestone"),
+            "starts_only_after": _list(_get(raw, "starts_only_after", default=[])), "work_unit": _get(raw, "work_unit")}
 
 
 def _from_simple(doc, pipe):
@@ -887,6 +889,42 @@ def delivery(root, pipe, stage, aid, st, cards=None):
     return "ok", None
 
 
+GATE_CHECKS = ("scenario_completeness",)
+# enforcement_spec_for_technical_side keys the tools implement (where: team.py validate / step.py begin / locks.py)
+IMPLEMENTED_SPEC = ("team_py_validate", "step_py_scenario_gate", "step_py_milestone_gate", "approval_chains", "step_py_begin_gate",
+                    "locks_py_guard", "stamp", "tests")
+
+
+def gates(pipe):
+    """Gates of the design data ('gates': [{id, after_stage, check, applies_to, rule}])."""
+    out = []
+    for g in _norm_list_or_dict((pipe.get("raw") or {}).get("gates")):
+        out.append({"id": str(g.get("id")), "check": g.get("check") or "scenario_completeness", "after_stage": g.get("after_stage"),
+                    "rule": g.get("rule") or ""})
+    return out
+
+
+def starts_after_problems(root, pipe, stage, st):
+    """starts_only_after: a gate id (its check must pass) or a stage id (that stage must be done)."""
+    probs = []
+    gmap = {g["id"]: g for g in gates(pipe)}
+    for ref in stage.get("starts_only_after") or []:
+        if ref in gmap:
+            if gmap[ref]["check"] == "scenario_completeness":
+                if st["problem"]:
+                    probs.append({"reason": "gate_closed", "detail": "%s: %s" % (ref, gmap[ref]["rule"] or "whole scenario first")})
+            else:
+                probs.append({"reason": "gate_unknown_check", "detail": "%s: check %r is not implemented" % (ref, gmap[ref]["check"])})
+        elif stage_by_id(pipe, ref):
+            ok, why = criterion_state(root, pipe, {"id": "starts_only_after"}, {"id": "starts_only_after", "type": "stage_done", "stage": ref},
+                                      _ctx(root, pipe, st))
+            if not ok:
+                probs.append({"reason": "starts_only_after", "detail": why})
+        else:
+            probs.append({"reason": "starts_only_after", "detail": "unknown gate or stage %s" % ref})
+    return probs
+
+
 def stage_gate(root, stage_id, agent=None, pipe=None):
     """(open, problems [{reason, detail}]) - see the module docstring."""
     pipe = pipe or load_pipeline(root)
@@ -911,6 +949,8 @@ def stage_gate(root, stage_id, agent=None, pipe=None):
                 st["path"], "; ".join(x["code"] for x in st["completeness"][:6])),
             "scenario_stamp_mismatch": "%s carries scenario_version %s, the approval says %s" % (st["path"], st["stamp"], st["version"]),
         }[st["problem"]]})
+    if not (set(stage["owners"]) & set(authors(pipe))):
+        probs.extend(starts_after_problems(root, pipe, stage, st))
     for p in milestone_problems(root, pipe, stage, st):
         probs.append(p)
     if pipe["requires_truth"]:
@@ -1077,9 +1117,23 @@ def validate(root, agents=None):
             unowned.setdefault(os.path.dirname(rel) or rel, []).append(rel)
     for d, files in sorted(unowned.items()):
         err.append("ownership: %d file(s) in %s/ have no owner in %s (e.g. %s)" % (len(files), d, pipe["source"], files[0]))
-    for agent, pat, owner in reconcile(root, pipe):
-        warn.append("hierarchy.json: %s owns %s, %s gives it to %s (the pipeline wins for game data; python tools/team.py owner reconcile)" % (
-            agent, pat, pipe["source"], owner))
+    for r in reconcile(root, pipe, detail=True):
+        if not r["resolved"]:  # a proposer entry is decided by the design data (superseded, see owner reconcile)
+            warn.append("hierarchy.json: %s owns %s, %s gives it to %s and no role to %s (design decision; python tools/team.py owner reconcile)" % (
+                r["agent"], r["pattern"], pipe["source"], r["owner"], r["agent"]))
+    gate_ids = {g["id"] for g in gates(pipe)}
+    stage_ids = {s["id"] for s in pipe["stages"]}
+    for g in gates(pipe):
+        if g["check"] not in GATE_CHECKS:
+            err.append("gate %s: check %r is not implemented (known: %s)" % (g["id"], g["check"], ", ".join(GATE_CHECKS)))
+    for s in pipe["stages"]:
+        for ref in s["starts_only_after"]:
+            if ref not in gate_ids and ref not in stage_ids:
+                err.append("stage %s: starts_only_after %s is neither a gate nor a stage" % (s["id"], ref))
+            elif ref in stage_ids and stage_by_id(pipe, ref)["order"] >= s["order"]:
+                err.append("stage %s: starts_only_after the later stage %s" % (s["id"], ref))
+        if gate_ids and not s["starts_only_after"] and not (set(s["owners"]) & set(authors(pipe))):
+            warn.append("stage %s: no starts_only_after (the whole-scenario gate applies anyway)" % s["id"])
     ids = [s["id"] for s in pipe["stages"]]
     for sid in sorted({x for x in ids if ids.count(x) > 1}):
         err.append("stage %s: id is used more than once" % sid)
@@ -1098,8 +1152,11 @@ def validate(root, agents=None):
     return sorted(set(err)), warn
 
 
-def reconcile(root, pipe=None):
-    """hierarchy.json 'owns' entries that the pipeline gives to another agent (the pipeline wins for game data)."""
+def reconcile(root, pipe=None, detail=False):
+    """hierarchy.json 'owns' entries that the pipeline gives to another agent (the pipeline wins for game data).
+    detail=True: dicts {agent, pattern, owner, artifact, resolved}. resolved=True when the design data itself names that
+    agent as a proposer of the artifact (the role is decided there: it writes proposals to the owner), so the entry is
+    superseded, not a conflict. resolved=False = the design data gives the agent no role on that path (a design decision)."""
     pipe = pipe or load_pipeline(root)
     out = []
     if not pipe["authoritative"]:
@@ -1109,12 +1166,54 @@ def reconcile(root, pipe=None):
         for p in a["patterns"]:
             for tail in ("x.md", "x/x.md", "x"):
                 probe = p.replace("**", tail).replace("*", "x")
-                o, _art, _c = owner_of(pipe, probe)
+                o, art, _c = owner_of(pipe, probe)
                 if o:
                     if o != agent:
-                        out.append((agent, p, o))
+                        out.append({"agent": agent, "pattern": p, "owner": o, "artifact": art["id"] if art else None,
+                                    "resolved": bool(art and agent in (art.get("proposers") or []))})
                     break
-    return out
+    return out if detail else [(r["agent"], r["pattern"], r["owner"]) for r in out]
+
+
+def reconcile_apply(root, who, pipe=None):
+    """Bring production/team/hierarchy.json 'owns' in line with the pipeline: every entry the pipeline gives to another
+    agent leaves 'owns' and is kept under 'owns_superseded' (pattern, owner, artifact, why) - nothing is deleted.
+    Only the author or the owner of hierarchy.json in the pipeline may run it, and the write guard must allow it.
+    (rc, message)."""
+    pipe = pipe or load_pipeline(root)
+    rel = "production/team/hierarchy.json"
+    if not pipe["authoritative"]:
+        return 2, "no authoritative pipeline - nothing to reconcile"
+    owner, _art, _c = owner_of(pipe, rel)
+    if who not in authors(pipe) and who != owner:
+        return 1, "only the author (%s) or the owner of %s (%s) applies the reconcile, not %s" % (
+            ", ".join(authors(pipe)), rel, owner or "-", who)
+    res = decide_write(root, who, rel, pipe)
+    if res["verdict"] == "forbid":
+        return 1, explain(res, who)
+    rows = reconcile(root, pipe, detail=True)
+    if not rows:
+        return 0, "hierarchy.json already agrees with %s" % pipe["source"]
+    fp = os.path.join(root, *rel.split("/"))
+    raw = _read(fp)
+    doc = json.loads(raw)
+    agents = doc.get("agents") or {}
+    now = utcnow().isoformat()
+    for r in rows:
+        v = agents.get(r["agent"]) or {}
+        owns = v.get("owns") or []
+        keep = [p for p in owns if norm_pattern(p) != r["pattern"]]
+        if len(keep) == len(owns):
+            continue
+        v["owns"] = keep
+        v.setdefault("owns_superseded", []).append({
+            "pattern": r["pattern"], "owner": r["owner"], "artifact": r["artifact"], "source": pipe["source"], "at": now,
+            "why": "proposer of %s in the pipeline" % r["artifact"] if r["resolved"] else "the pipeline gives this path to %s" % r["owner"]})
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+    with open(fp, "wb") as f:
+        f.write(text.replace("\n", nl).encode(ENC))
+    return 0, "hierarchy.json: %d 'owns' entr%s moved to owns_superseded (the pipeline owns them)" % (len(rows), "y" if len(rows) == 1 else "ies")
 
 
 # ---------------------------------------------------------------- agent brief (SubagentStart hook)
@@ -1134,7 +1233,8 @@ def brief(root, agent):
         outs = {o for aid in s["outputs"] for o in ((artifact_by_id(pipe, aid) or {}).get("owners") or [])}
         if agent in s["owners"] or agent in outs:
             ok, probs = stage_gate(root, s["id"], agent, pipe)
-            lines.append("Stage %s: %s" % (s["id"], "OPEN" if ok else "closed (%s)" % ", ".join(sorted({p["reason"] for p in probs}))))
+            lines.append("Stage %s: %s%s" % (s["id"], "OPEN" if ok else "closed (%s)" % ", ".join(sorted({p["reason"] for p in probs})),
+                                             " - work unit: %s" % s["work_unit"] if s.get("work_unit") else ""))
     return "\n".join(lines)
 
 
@@ -1466,6 +1566,15 @@ SCENARIO_PROBLEM_TEXT = {
     "scenario_incomplete": "the scenario is not complete",
     "scenario_stamp_mismatch": "the scenario's version stamp differs from the approval",
 }
+
+
+def scn12(st):
+    """SCN-12 (the approval) from scenario_status: (ok, detail)."""
+    if st["approved"]:
+        return True, "approved %s by %s (sha256 of the LF-normalised text matches)" % (st["version"], st["approved_by"])
+    if st["problem"] == "scenario_incomplete" and st.get("version"):
+        return True, "record %s present; SCN-01..11 fail" % st["version"]
+    return False, SCENARIO_PROBLEM_TEXT.get(st["problem"], st["problem"] or "not approved")
 
 
 def scenario_first(root, pipe=None):
@@ -1801,6 +1910,10 @@ def design_gaps(root, pipe=None):
         return []
     gaps = [] if completeness_spec(pipe) else list(_scenario_rules(pipe)["gaps"]) + ["scenario_completeness block"]
     gaps += scenario_completeness(root, pipe)["gaps"] if completeness_spec(pipe) else []
+    spec = (pipe.get("raw") or {}).get("enforcement_spec_for_technical_side")
+    if isinstance(spec, dict):
+        for k in sorted(set(spec) - set(IMPLEMENTED_SPEC)):
+            gaps.append("enforcement_spec_for_technical_side.%s is new - not implemented by tools/data_order.py yet" % k)
     ms = milestones(pipe)
     if not ms:
         gaps.append("milestones (id, order, stages, entry_criteria/exit_criteria typed by criterion_types) - milestone gates are inactive")
