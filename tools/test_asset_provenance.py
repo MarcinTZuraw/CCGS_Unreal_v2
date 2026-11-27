@@ -23,6 +23,10 @@ class AssetTests(unittest.TestCase):
         self.root=Path(self.tmp.name)
         for name in ('project-terms.txt','creation.py','receipt.txt','review.txt','interactive.txt','commercial.txt'):
             self.wf('Evidence/'+name,'SYNTHETIC TEST DATA ONLY; NOT A LICENCE, RECEIPT OR GRANT\n')
+    def case_sensitive(self):
+        """A.uasset and a.uasset are two files only on a case-sensitive file system (not on default Windows/macOS)."""
+        probe=self.root/'CaseProbe';probe.mkdir(exist_ok=True);(probe/'A').write_text('x',encoding='utf-8')
+        return not (probe/'a').exists()
     def module(self):
         self.assertTrue(TOOL.exists(),'asset inventory checker not implemented')
         spec=importlib.util.spec_from_file_location('asset_under_test',TOOL)
@@ -83,6 +87,7 @@ class AssetTests(unittest.TestCase):
             rc,out=self.audit();self.assertEqual(rc,1);self.assertIn('DUPLICATE_PREFIX',self.codes(out))
     def test_inventory_case_collision_and_record_spelling_mismatch_fail(self):
         self.wf('Content/A.uasset');self.manifest([self.row('Content/a.uasset')]);self.assertEqual(self.audit()[0],1)
+        if not self.case_sensitive():self.skipTest('case-insensitive file system: Content/a.uasset is the same file as Content/A.uasset')
         self.wf('Content/a.uasset');self.manifest([self.row('Content/')])
         rc,out=self.audit();self.assertEqual(rc,1);self.assertIn('INVENTORY_CASE_COLLISION',self.codes(out))
     def test_prefix_escape_drive_unc_ads_dot_and_noncanonical_forms(self):
@@ -245,6 +250,7 @@ class AssetTests(unittest.TestCase):
                 self.assertEqual(out['manifest_assessment']['status'],'NOT ASSESSED')
                 self.assertEqual(out['records'],[])
     def test_i1_manifest_unavailable_overrides_inventory_diagnostics(self):
+        if not self.case_sensitive():self.skipTest('case-insensitive file system: an inventory case collision cannot be created')
         self.wf('Content/A.uasset');self.wf('Content/a.uasset')
         rc,out=self.audit()
         self.assertEqual(rc,3,out);self.assertIn('INVENTORY_CASE_COLLISION',self.codes(out))

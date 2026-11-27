@@ -20,7 +20,8 @@ class BlenderMcpTests(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, str(ROOT / "tools" / "toolchain.py"), "--root", str(ROOT),
              "require", "--agent", "technical-artist", "--category", "modeling"],
-            cwd=str(ROOT), capture_output=True, text=True,
+            cwd=str(ROOT), capture_output=True, encoding="utf-8", errors="replace",
+            env=dict(__import__("os").environ, PYTHONIOENCODING="utf-8"),
         )
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
 

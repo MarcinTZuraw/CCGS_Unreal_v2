@@ -24,6 +24,18 @@ if "--python" in sys.argv or "--background" in sys.argv:
 """
 
 
+def fake_blender(tmp, label):
+    """A fake `blender` that prints its version. Windows cannot run a shebang script, so it gets a .cmd wrapper."""
+    path = Path(tmp) / ("blender-" + label)
+    path.write_text(FAKE % label, encoding="utf-8")
+    path.chmod(path.stat().st_mode | stat.S_IEXEC)
+    if os.name != "nt":
+        return path
+    wrapper = Path(tmp) / ("blender-" + label + ".cmd")
+    wrapper.write_text('@"%s" "%s" %%*\r\n' % (sys.executable, path), encoding="utf-8")
+    return wrapper
+
+
 class ConfigureBlender52Tests(unittest.TestCase):
     def test_only_52_is_the_ccgs_version(self):
         self.assertTrue(C.is_ccgs_blender((5, 2, 0)))
@@ -49,15 +61,13 @@ class ConfigureBlender52Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             paths = []
             for label in ("4.10.0", "5.1.0", "5.2.1"):
-                path = Path(tmp) / ("blender-" + label)
-                path.write_text(FAKE % label, encoding="utf-8")
-                path.chmod(path.stat().st_mode | stat.S_IEXEC)
-                paths.append(str(path))
+                paths.append(str(fake_blender(tmp, label)))
             env = dict(os.environ)
             env["CCGS_BLENDER_CANDIDATES"] = os.pathsep.join(paths)
+            env["PYTHONIOENCODING"] = "utf-8"
             proc = subprocess.run(
                 [sys.executable, str(ROOT / "tools" / "configure_blender_52.py"), "--dry-run"],
-                cwd=str(ROOT), env=env, capture_output=True, text=True,
+                cwd=str(ROOT), env=env, capture_output=True, encoding="utf-8", errors="replace",
             )
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
             self.assertIn("zostawiam Blender 4.10.0", proc.stdout)
@@ -76,10 +86,7 @@ class ConfigureBlender52Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             paths = []
             for label in ("4.10.0", "5.1.0"):
-                path = Path(tmp) / ("blender-" + label)
-                path.write_text(FAKE % label, encoding="utf-8")
-                path.chmod(path.stat().st_mode | stat.S_IEXEC)
-                paths.append(path)
+                paths.append(fake_blender(tmp, label))
             previous = os.environ.get("CCGS_BLENDER_CANDIDATES")
             os.environ["CCGS_BLENDER_CANDIDATES"] = os.pathsep.join(str(p) for p in paths)
             try:

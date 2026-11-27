@@ -15,7 +15,8 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FW = os.path.join(ROOT, "CCGS Skill Testing Framework")
-SKIP = re.compile(r"[\\/](\.git|_wylaczone[^\\/]*|__pycache__|node_modules)([\\/]|$)")
+# _DO_USUNIECIA = parked files; third_party/ and Plugins/ = vendored upstream code under its own licence (optional, untracked)
+SKIP = re.compile(r"[\\/](\.git|_wylaczone[^\\/]*|_DO_USUNIECIA|third_party|Plugins|__pycache__|node_modules)([\\/]|$)")
 BASH = shutil.which("bash")
 if os.name == "nt" and os.path.isfile(r"C:\Program Files\Git\bin\bash.exe"):
     BASH = r"C:\Program Files\Git\bin\bash.exe"
@@ -232,9 +233,11 @@ class Hygiene(unittest.TestCase):
 
     def test_no_personal_paths_projects_or_drives(self):
         me = os.path.abspath(__file__)
+        # the generic personal-path lint holds sample drive strings for its own self-test
+        lint = os.path.abspath(os.path.join(ROOT, "tests", "lint", "test_no_personal_refs.py"))
         bad = []
         for p in files(".md", ".json", ".yaml", ".yml", ".py", ".sh", ".txt", ".cfg"):
-            if os.path.abspath(p) == me:
+            if os.path.abspath(p) in (me, lint):
                 continue
             rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
             for i, line in enumerate(rd(p).splitlines(), 1):
@@ -272,13 +275,14 @@ class Hygiene(unittest.TestCase):
     def test_documented_repo_paths_exist(self):
         docs = ["docs/TEAM-SYSTEM.md", "docs/TEAM-SYSTEM-SPEC.md", ".claude/rules/toolchain-protocol.md", ".claude/rules/pro-standards.md"] + \
                glob.glob(os.path.join(ROOT, "docs", "standards", "*.md"))
-        runtime = ("production/journal/", "production/locks/", "production/qa/", "production/STOP", "production/checkpoints/", "production/toolchain.json.lck", ".claude/agent-memory/", "docs/engine-reference/godot")
+        runtime = ("production/journal/", "production/locks/", "production/qa/", "production/STOP", "production/checkpoints/", "production/toolchain.json.lck", ".claude/agent-memory/", "docs/engine-reference/godot",
+                   "production/memory/", "production/impacts/")  # day-start memory and the impact board are written at run time
         miss = []
         for d in docs:
             p = d if os.path.isabs(d) else os.path.join(ROOT, d)
             for m in re.finditer(r"`((?:docs|tools|production|\.claude|\.github)/[A-Za-z0-9_./-]+)`", rd(p)):
                 x = m.group(1).rstrip(".,")
-                if any(x.startswith(r) for r in runtime) or "YYYY" in x or "RRRR" in x:
+                if any(x.startswith(r) for r in runtime) or "YYYY" in x or "RRRR" in x or "NNNN" in x:
                     continue
                 if not os.path.exists(os.path.join(ROOT, *x.split("/"))):
                     miss.append((os.path.relpath(p, ROOT), x))
