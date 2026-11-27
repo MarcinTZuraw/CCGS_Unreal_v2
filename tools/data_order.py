@@ -1619,7 +1619,8 @@ def scenario_hard_rule(root, pipe, agent, rel):
 
 # ---------------------------------------------------------------- milestones, departments, approval chains
 APPROVAL_LOG = "production/milestones/approvals.jsonl"
-EVALUABLE = ("stage_done", "scenario_gate", "exit_review", "author_signoff", "file_glob", "glob_none_with", "milestone_exit")
+EVALUABLE = ("stage_done", "scenario_gate", "exit_review", "author_signoff", "file_glob", "glob_none_with", "milestone_exit",
+             "story_status", "coverage", "command")
 
 
 def _norm_list_or_dict(x):
@@ -1726,8 +1727,9 @@ def _ctx(root, pipe, st=None):
 
 
 def criterion_state(root, pipe, m, c, ctx=None):
-    """(met, detail) for one typed criterion (criterion_types of the design data). Types without a machine-readable
-    form yet (story_status, coverage, command, unknown) are never met - fail closed - and appear in design_gaps."""
+    """(met, detail) for one typed criterion (criterion_types of the design data). story_status / coverage / command
+    follow criterion_formats (fail closed: a missing field, file, id or evidence = not met; commands are never run).
+    Unknown types are never met and appear in design_gaps."""
     ctx = ctx or _ctx(root, pipe)
     st, t = ctx["st"], c.get("type")
     if t == "scenario_gate":
@@ -1789,7 +1791,288 @@ def criterion_state(root, pipe, m, c, ctx=None):
         finally:
             ctx["depth"] -= 1
         return (not open_, "milestone %s open: %s" % (tm["id"], ", ".join(open_[:8]) + (" ..." if len(open_) > 8 else "")))
+    if t in FORMAT_TYPES:
+        fmt = criterion_format(pipe, t)
+        if fmt is None:
+            return False, "criterion_formats.%s is missing in %s (design gap)" % (t, pipe["source"])
+        miss = [k for k in _list(fmt.get("required")) if k not in c]
+        if miss:
+            return False, "%s lacks required field(s) %s (criterion_formats.%s)" % (c["id"], ", ".join(miss), t)
+        return {"story_status": _story_status, "coverage": _coverage, "command": _command_evidence}[t](root, pipe, c, fmt, st)
     return False, "type %r is not machine-checkable yet (design gap)" % t
+
+
+# ---------------------------------------------------------------- criterion_formats: story_status, coverage, command
+FORMAT_TYPES = ("story_status", "coverage", "command")
+EVIDENCE_SCHEMA = "ccgs.command-evidence/1"
+ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$")
+SCENE_ID_RE = re.compile(r"^A\d{2}\.C\d{2}\.S\d{2}$")
+
+
+def criterion_format(pipe, t):
+    f = ((pipe.get("raw") or {}).get("criterion_formats") or {})
+    return f.get(t) if isinstance(f, dict) and isinstance(f.get(t), dict) else None
+
+
+def id_covers(a, b, mode="prefix"):
+    """id_match: prefix = a covers itself and every id below it by whole segments; exact = equal."""
+    a, b = a.strip(), b.strip()
+    return a == b or (mode == "prefix" and b.startswith(a + "."))
+
+
+def file_ids(root, rel, source="stamp"):
+    """Scene ids of a file (scene_ids_source: stamp = its scenario stamp ids: markdown comment, YAML/JSON key, sidecar)."""
+    if source != "stamp":
+        return None
+    return [x for x in read_stamp(os.path.join(root, rel))["ids"] if x and x != WHOLE]
+
+
+def field_value(text, field):
+    """Value of a line '<field>: <value>' (also '- **Field:** value') - the status_line_regex format."""
+    rx = re.compile(r"^(?:[-*] )?(?:\*\*)?%s(?:\*\*)?:(?:\*\*)?\s*(?:\*\*)?([A-Za-z0-9_][A-Za-z0-9_ ./-]*?)(?:\*\*)?\s*$" % re.escape(field))
+    for line in text.splitlines():
+        m = rx.match(line.strip())
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def _status_regex(fmt, field):
+    pat = fmt.get("status_line_regex")
+    if pat:
+        try:
+            return re.compile(pat.replace("{status_field}", re.escape(field)))
+        except re.error:
+            pass
+    return None
+
+
+def _field_of(text, field, fmt):
+    rx = _status_regex(fmt, field)
+    if rx is None:
+        return field_value(text, field)
+    for line in text.splitlines():
+        m = rx.match(line.strip())
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def _story_status(root, pipe, c, fmt, st):
+    if c.get("scene_ids_source") != "stamp":
+        return False, "scene_ids_source %r is not supported (stamp)" % c.get("scene_ids_source")
+    scope = c.get("scope") if isinstance(c.get("scope"), dict) else {"kind": c.get("scope")}
+    kind = scope.get("kind")
+    if kind not in ("all", "scene_ids_of", "field"):
+        return False, "scope kind %r is unknown (all, scene_ids_of, field)" % kind
+    scope_ids = None
+    if kind == "scene_ids_of":
+        f = scope.get("file") or ""
+        if not f or not os.path.isfile(os.path.join(root, f)):
+            return False, "scope file %s missing" % (f or "(none)")
+        scope_ids = file_ids(root, f)
+        if not scope_ids:
+            return False, "scope file %s has no scenario_ids stamp" % f
+    if kind == "field" and not (scope.get("field") and scope.get("value") is not None):
+        return False, "scope kind field needs field and value"
+    field, want, ignore = c["status_field"], str(c["status"]), [str(x) for x in _list(c.get("ignore_status"))]
+    in_scope, bad = [], []
+    for rel in sorted(_walk_pattern(root, c["stories"])):
+        try:
+            text = _read(os.path.join(root, rel))
+        except OSError:
+            continue
+        if kind == "scene_ids_of" and not ids_touch(file_ids(root, rel), scope_ids):
+            continue
+        if kind == "field" and _field_of(text, scope["field"], fmt) != str(scope["value"]):
+            continue
+        status = _field_of(text, field, fmt)
+        if status in ignore:
+            continue
+        in_scope.append(rel)
+        if status is None:
+            bad.append("%s (no %s line)" % (rel, field))
+        elif status != want:
+            bad.append("%s (%s: %s)" % (rel, field, status))
+    try:
+        need = int(c["min_matches"])
+    except (TypeError, ValueError):
+        return False, "min_matches %r is not an integer" % c.get("min_matches")
+    if len(in_scope) < need:
+        return False, "%d stor%s in scope (%s), need %d" % (len(in_scope), "y" if len(in_scope) == 1 else "ies", c["stories"], need)
+    if bad:
+        return False, "not %s: %s" % (want, ", ".join(bad[:6]) + (" ..." if len(bad) > 6 else ""))
+    return True, "%d stor%s %s" % (len(in_scope), "y" if len(in_scope) == 1 else "ies", want)
+
+
+def scenario_scenes(root, pipe):
+    """[(scene id, Status)] of design/scenario/scenario.md (heading_regex / field_regex of scenario_completeness)."""
+    spec = completeness_spec(pipe) or {}
+    try:
+        text = scenario_text(os.path.join(root, pipe["scenario"]["path"]))
+    except OSError:
+        return []
+    try:
+        head = re.compile(spec.get("heading_regex") or r"^(#{2,4}) (SC-[A-Z]+|A\d{2}(?:\.C\d{2}(?:\.S\d{2})?)?) [-\u2014] (.+)$")
+        fld = re.compile(spec.get("field_regex") or r"^- ([A-Za-z][A-Za-z0-9_ ]*): (.+)$")
+    except re.error:
+        return []
+    out, cur = [], None
+    for line in text.split("\n"):
+        m = head.match(line)
+        if m:
+            sid = m.group(2) if head.groups >= 2 else m.group(1)
+            cur = [sid, None] if SCENE_ID_RE.match(sid) else None
+            if cur:
+                out.append(cur)
+        elif cur is not None and cur[1] is None:
+            mf = fld.match(line)
+            if mf and mf.group(1).strip() == "Status":
+                cur[1] = mf.group(2).strip()
+    return [tuple(x) for x in out]
+
+
+def _coverage(root, pipe, c, fmt, st):
+    if c.get("scene_ids_source") != "stamp":
+        return False, "scene_ids_source %r is not supported (stamp)" % c.get("scene_ids_source")
+    if c.get("against") != "scenario_scene_ids":
+        return False, "against %r is not supported (scenario_scene_ids)" % c.get("against")
+    mode = c.get("id_match")
+    if mode not in ("prefix", "exact"):
+        return False, "id_match %r is unknown (prefix, exact)" % mode
+    if not st["approved"]:
+        return False, "coverage is measured against the approved scenario (%s)" % st["problem"]
+    scenes = [sid for sid, status in scenario_scenes(root, pipe) if not (c.get("skip_cut_scenes") is True and (status or "").lower() == "cut")]
+    if not scenes:
+        return False, "the approved scenario has no scene ids"
+    rf = c.get("require_field")
+    if rf is not None and not (isinstance(rf, dict) and rf.get("field") and rf.get("path_template")):
+        return False, "require_field needs field and path_template"
+    files, cover, skipped = 0, [], []
+    for rel in sorted(_walk_pattern(root, c["source"])):
+        if rf:
+            try:
+                v = _field_of(_read(os.path.join(root, rel)), rf["field"], fmt)
+            except OSError:
+                v = None
+            target = rf["path_template"].replace("{value}", v or "")
+            if not v or not os.path.isfile(os.path.join(root, *target.split("/"))):
+                skipped.append("%s (%s)" % (rel, ("no %s line" % rf["field"]) if not v else "%s missing" % target))
+                continue
+        files += 1
+        cover.extend(file_ids(root, rel) or [])
+    try:
+        need = int(c["min_files"])
+    except (TypeError, ValueError):
+        return False, "min_files %r is not an integer" % c.get("min_files")
+    if files < need:
+        return False, "%d counting file(s) match %s, need %d%s" % (files, c["source"], need, ("; not counted: " + ", ".join(skipped[:4])) if skipped else "")
+    missing = [sid for sid in scenes if not any(id_covers(a, sid, mode) for a in cover)]
+    if missing:
+        return False, "%d of %d scene(s) not covered: %s" % (len(missing), len(scenes), ", ".join(missing[:8]) + (" ..." if len(missing) > 8 else ""))
+    return True, "%d scene(s) covered by %d file(s)" % (len(scenes), files)
+
+
+def evidence_problems(root, c, st, ev_rel=None):
+    """Strict check of a ccgs.command-evidence/1 file (never runs anything). [] = valid and current."""
+    rel = ev_rel or c.get("evidence") or ""
+    if c.get("evidence_format") != EVIDENCE_SCHEMA:
+        return ["evidence_format %r is not supported (%s)" % (c.get("evidence_format"), EVIDENCE_SCHEMA)]
+    fp = os.path.join(root, *rel.split("/")) if rel else ""
+    if not rel or not os.path.isfile(fp):
+        return ["evidence %s missing (the owner runs the command and writes it; the gate never runs it)" % (rel or "(none)")]
+    try:
+        with open(fp, "rb") as f:
+            d = json.loads(f.read().decode("utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError) as e:
+        return ["evidence %s is not valid UTF-8 JSON (%s)" % (rel, e.__class__.__name__)]
+    if not isinstance(d, dict):
+        return ["evidence %s is not a JSON object" % rel]
+    probs = []
+    req = ("schema", "command", "exit_code", "started_at", "finished_at", "scenario_version", "log", "log_sha256")
+    miss = [k for k in req if k not in d]
+    if miss:
+        return ["evidence %s lacks %s" % (rel, ", ".join(miss))]
+    allowed = set(req) | {"passed", "failed", "errors", "skipped", "error_lines", "engine_version", "engine_pin", "configuration", "platform", "by"}
+    extra = sorted(set(d) - allowed)
+    if extra:
+        probs.append("unknown field(s) %s" % ", ".join(extra))
+    isint = lambda v: isinstance(v, int) and not isinstance(v, bool)
+    if d["schema"] != EVIDENCE_SCHEMA:
+        probs.append("schema %r, expected %s" % (d["schema"], EVIDENCE_SCHEMA))
+    if d["command"] != c.get("command"):
+        probs.append("command %r differs from the criterion's %r" % (d["command"], c.get("command")))
+    if not isint(d["exit_code"]):
+        probs.append("exit_code is not an integer")
+    for k in ("passed", "failed", "errors", "skipped", "error_lines"):
+        if k in d and not (isint(d[k]) and d[k] >= 0):
+            probs.append("%s is not a non-negative integer" % k)
+    for k in ("engine_version", "configuration", "platform", "by"):
+        if k in d and not isinstance(d[k], str):
+            probs.append("%s is not a string" % k)
+    if "engine_pin" in d and not isinstance(d["engine_pin"], bool):
+        probs.append("engine_pin is not true/false")
+    times = []
+    for k in ("started_at", "finished_at"):
+        v = d[k]
+        if not (isinstance(v, str) and ISO_UTC_RE.match(v)):
+            probs.append("%s is not ISO 8601 UTC" % k)
+            continue
+        try:
+            times.append(dt.datetime.fromisoformat(v.replace("Z", "+00:00")))
+        except ValueError:
+            probs.append("%s is not a valid time" % k)
+    if len(times) == 2 and times[1] < times[0]:
+        probs.append("finished_at is before started_at")
+    sv = d["scenario_version"]
+    if not (isinstance(sv, str) and VERSION_RE.match(sv)):
+        probs.append("scenario_version %r is not SV-YYYYMMDD-NN" % sv)
+    elif not st["approved"]:
+        probs.append("the scenario is not approved (%s)" % st["problem"])
+    elif sv != st["version"]:
+        probs.append("STALE: run against scenario %s, current %s - run it again" % (sv, st["version"]))
+    log = d["log"]
+    if not isinstance(log, str) or not log or os.path.isabs(log) or ".." in log.replace("\\", "/").split("/") or re.match(r"^[A-Za-z]:", log):
+        probs.append("log %r is not a repo-relative path" % (log,))
+    else:
+        lp = os.path.join(root, *log.replace("\\", "/").split("/"))
+        if not os.path.isfile(lp):
+            probs.append("log %s missing" % log)
+        else:
+            h = hashlib.sha256()
+            with open(lp, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+            if not (isinstance(d["log_sha256"], str) and d["log_sha256"].lower() == h.hexdigest()):
+                probs.append("log_sha256 does not match %s" % log)
+    return ["evidence %s: %s" % (rel, p) for p in probs]
+
+
+def _command_evidence(root, pipe, c, fmt, st):
+    """Reads the evidence; never runs c['command']."""
+    probs = evidence_problems(root, c, st)
+    if probs:
+        return False, "; ".join(probs)
+    with open(os.path.join(root, *c["evidence"].split("/")), "rb") as f:
+        d = json.loads(f.read().decode("utf-8"))
+    exp = c.get("expect")
+    if not isinstance(exp, dict) or not exp:
+        return False, "expect must be a non-empty object"
+    known = fmt.get("expect_keys") if isinstance(fmt.get("expect_keys"), dict) else {}
+    fails = []
+    for k, v in exp.items():
+        if known and k not in known:
+            fails.append("expect key %s is unknown" % k)
+        elif k == "min_passed":
+            if not (isinstance(d.get("passed"), int) and d.get("passed") >= v):
+                fails.append("passed %s < %s" % (d.get("passed", "missing"), v))
+        elif k not in d:
+            fails.append("%s missing in the evidence" % k)
+        elif d[k] != v or type(d[k]) is not type(v):
+            fails.append("%s is %r, expected %r" % (k, d[k], v))
+    if fails:
+        return False, "evidence %s: %s" % (c["evidence"], "; ".join(fails))
+    return True, "evidence %s ok (%s)" % (c["evidence"], ", ".join("%s=%s" % (k, d.get(k if k != "min_passed" else "passed")) for k in exp))
 
 
 def milestone_problems(root, pipe, stage, st=None):
@@ -1925,9 +2208,16 @@ def design_gaps(root, pipe=None):
                     by_type.setdefault(str(c.get("type")), []).append(c["id"])
                 elif c.get("type") == "exit_review" and not criterion_chain(root, pipe, c):
                     gaps.append("%s: exit_review without approval_chain" % c["id"])
-        need = {"story_status": "a machine-readable scope (story glob or scene-id list) instead of prose",
-                "coverage": "a machine-readable rule (which field of which file carries scene ids)",
-                "command": "an evidence file format (path + exit code + counts) - the gate never runs builds itself"}
+                elif c.get("type") in FORMAT_TYPES:
+                    fmt = criterion_format(pipe, c["type"])
+                    if fmt is None:
+                        by_type.setdefault(c["type"], []).append(c["id"])
+                    else:
+                        miss = [k for k in _list(fmt.get("required")) if k not in c]
+                        if miss:
+                            gaps.append("%s (%s) lacks %s (criterion_formats.%s.required); never met until then" % (
+                                c["id"], c["type"], ", ".join(miss), c["type"]))
+        need = {t: "criterion_formats.%s in the design data" % t for t in FORMAT_TYPES}
         for t, ids in sorted(by_type.items()):
             gaps.append("criterion type %s needs %s; never met until then: %s" % (t, need.get(t, "a definition in criterion_types"), ", ".join(ids)))
         unmapped = [s["id"] for s in pipe["stages"] if not stage_milestone(pipe, s, ms)]

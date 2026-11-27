@@ -949,5 +949,197 @@ class ReconcileTests(Sandbox):
         self.assertIn("already agrees", self.team("owner", "reconcile", "--apply", "--by", "user")[1])
 
 
+CRITERION_FORMATS = {
+    "story_status": {"required": ["stories", "scene_ids_source", "status_field", "status", "scope", "min_matches"],
+                     "optional": ["ignore_status", "scope_note"],
+                     "status_line_regex": "^(?:[-*] )?(?:\\*\\*)?{status_field}(?:\\*\\*)?:(?:\\*\\*)?\\s*(?:\\*\\*)?([A-Za-z0-9_][A-Za-z0-9_ ./-]*?)(?:\\*\\*)?\\s*$"},
+    "coverage": {"required": ["source", "scene_ids_source", "against", "skip_cut_scenes", "id_match", "min_files"], "optional": ["require_field", "rule"]},
+    "command": {"required": ["command", "evidence", "evidence_format", "expect"],
+                "expect_keys": {"exit_code": "equal", "failed": "equal", "errors": "equal", "error_lines": "equal", "min_passed": "passed >= value",
+                                "engine_pin": "equal", "configuration": "equal", "platform": "equal"}},
+}
+STORY = {"id": "MS-T-EX-01", "type": "story_status", "stories": "production/epics/*/story-*.md", "scene_ids_source": "stamp",
+         "status_field": "Status", "status": "Done", "ignore_status": ["Cut"], "scope": {"kind": "all"}, "min_matches": 1}
+COVER = {"id": "MS-T-EX-02", "type": "coverage", "source": "production/epics/*/EPIC.md", "scene_ids_source": "stamp",
+         "against": "scenario_scene_ids", "skip_cut_scenes": True, "id_match": "prefix", "min_files": 1}
+CMD = {"id": "MS-T-EX-03", "type": "command", "command": "python tools/never_run_me.py", "evidence": "production/milestones/t/evidence/run.json",
+       "evidence_format": "ccgs.command-evidence/1", "expect": {"exit_code": 0, "failed": 0, "min_passed": 1}}
+FORMAT_PIPELINE = json.loads(json.dumps(PIPELINE))
+FORMAT_PIPELINE["criterion_formats"] = CRITERION_FORMATS
+FORMAT_PIPELINE["milestones"] = [{"id": "t", "order": 1, "stages": [s["id"] for s in PIPELINE["stages"]], "entry_criteria": [],
+                                  "exit_criteria": [STORY, COVER, CMD]}]
+
+
+class CriterionFormatTests(Sandbox):
+    """criterion_formats: story_status, coverage and command evidence - positive and negative fixtures; fail closed."""
+    pipeline = FORMAT_PIPELINE
+
+    def state(self, c, **over):
+        c = dict(c, **over)
+        pipe = D.load_pipeline(self.root)
+        return D.criterion_state(self.root, pipe, D.milestones(pipe)[0], c)
+
+    def md(self, rel, ids=None, body=""):
+        head = ("<!-- scenario_version: SV-20261127-01 -->\n<!-- scenario_ids: %s -->\n" % ids) if ids else ""
+        write(self.p(*rel.split("/")), head + body)
+
+    def test_no_design_gap_for_the_three_types(self):
+        self.assertEqual([g for g in D.design_gaps(self.root) if "criterion" in g], [])
+        pipe = json.loads(json.dumps(FORMAT_PIPELINE))
+        del pipe["criterion_formats"]["coverage"]
+        del pipe["milestones"][0]["exit_criteria"][0]["min_matches"]
+        write(self.p(".claude", "docs", "scenario", "scenario-pipeline.yaml"), json.dumps(pipe))
+        gaps = D.design_gaps(self.root)
+        self.assertTrue(any("criterion type coverage needs criterion_formats.coverage" in g for g in gaps), gaps)
+        self.assertTrue(any("MS-T-EX-01 (story_status) lacks min_matches" in g for g in gaps), gaps)
+        ok, why = self.state({k: v for k, v in STORY.items() if k != "min_matches"})
+        self.assertFalse(ok)
+        self.assertIn("lacks required field(s) min_matches", why)
+
+    def test_story_status(self):
+        ok, why = self.state(STORY)
+        self.assertFalse(ok)
+        self.assertIn("0 stories in scope", why)
+        self.md("production/epics/e1/story-001.md", "A01.C01.S01", "# Story\n- **Status:** Done\n- Tier: MVP\n")
+        self.assertEqual(self.state(STORY)[0], True)
+        self.md("production/epics/e1/story-002.md", "A01.C02.S01", "# Story\nStatus: In Progress\nTier: Polish\n")
+        ok, why = self.state(STORY)
+        self.assertFalse(ok)
+        self.assertIn("story-002.md (Status: In Progress)", why)
+        self.assertTrue(self.state(STORY, scope={"kind": "field", "field": "Tier", "value": "MVP"})[0])
+        ok, why = self.state(STORY, scope={"kind": "field", "field": "Tier", "value": "Gold"})
+        self.assertIn("0 stories in scope", why)
+        self.md("production/epics/e1/story-003.md", None, "# Story without a status line\n")
+        self.assertIn("story-003.md (no Status line)", self.state(STORY)[1])
+        write(self.p("production", "epics", "e1", "story-003.md"), "Status: Cut\n")
+        write(self.p("production", "epics", "e1", "story-002.md"), "Status: Cut\n")
+        self.assertTrue(self.state(STORY)[0])  # Cut stories are left out
+        slice_ = {"kind": "scene_ids_of", "file": "production/milestones/vertical_slice/slice-scope.md"}
+        self.assertIn("scope file production/milestones/vertical_slice/slice-scope.md missing", self.state(STORY, scope=slice_)[1])
+        self.md("production/milestones/vertical_slice/slice-scope.md", None, "# no ids\n")
+        self.assertIn("has no scenario_ids stamp", self.state(STORY, scope=slice_)[1])
+        self.md("production/milestones/vertical_slice/slice-scope.md", "A01.C02")
+        self.md("production/epics/e2/story-010.md", "A01.C02.S01", "Status: Review\n")
+        ok, why = self.state(STORY, scope=slice_)
+        self.assertFalse(ok)
+        self.assertIn("story-010.md", why)
+        self.assertNotIn("story-001.md", why)
+        self.md("production/epics/e2/story-010.md", "A01.C02.S01", "Status: Done\n")
+        self.assertTrue(self.state(STORY, scope=slice_)[0])
+        self.assertIn("scope kind 'later' is unknown", self.state(STORY, scope={"kind": "later"})[1])
+        self.assertIn("min_matches 'x' is not an integer", self.state(STORY, min_matches="x")[1])
+        self.assertIn("need 9", self.state(STORY, min_matches=9)[1])
+
+    def test_coverage(self):
+        self.md("production/epics/e1/EPIC.md", "A01.C01")
+        ok, why = self.state(COVER)
+        self.assertFalse(ok)
+        self.assertIn("approved scenario", why)
+        self.approve_all()
+        ok, why = self.state(COVER)
+        self.assertFalse(ok)
+        self.assertIn("1 of 3 scene(s) not covered: A01.C02.S01", why)
+        self.md("production/epics/e2/EPIC.md", "A01.C0")  # whole segments only: A01.C0 covers nothing
+        self.assertFalse(self.state(COVER)[0])
+        self.md("production/epics/e2/EPIC.md", "A01.C02")
+        self.assertTrue(self.state(COVER)[0])
+        self.assertFalse(self.state(COVER, id_match="exact")[0])
+        self.md("production/epics/e1/EPIC.md", "A01.C01.S01, A01.C01.S02")
+        self.md("production/epics/e2/EPIC.md", "A01.C02.S01")
+        self.assertTrue(self.state(COVER, id_match="exact")[0])
+        self.assertIn("2 counting file(s) match production/epics/*/EPIC.md, need 5", self.state(COVER, min_files=5)[1])
+        level = dict(COVER, source="design/levels/*.md", require_field={"field": "Map", "path_template": "Content/Maps/{value}.umap"})
+        self.md("design/levels/harbour.md", "A01", "# Level\nMap: Harbour\n")
+        ok, why = self.state(level)
+        self.assertFalse(ok)
+        self.assertIn("Content/Maps/Harbour.umap missing", why)
+        write(self.p("Content", "Maps", "Harbour.umap"), "x")
+        self.assertTrue(self.state(level)[0])
+        self.assertIn("against 'stories' is not supported", self.state(COVER, against="stories")[1])
+        self.assertIn("id_match 'fuzzy' is unknown", self.state(COVER, id_match="fuzzy")[1])
+        sc = self.p("design", "scenario", "scenario.md")
+        write(sc, read(sc) + "\nedited\n")  # coverage needs the approved text
+        self.assertIn("approved scenario", self.state(COVER)[1])
+
+    def evidence(self, **over):
+        log = "production/milestones/t/evidence/run.log"
+        write(self.p(*log.split("/")), "Ran 3 tests\nOK\n")
+        import hashlib
+        with open(self.p(*log.split("/")), "rb") as f:
+            sha = hashlib.sha256(f.read()).hexdigest()
+        st = D.scenario_status(self.root)
+        d = {"schema": "ccgs.command-evidence/1", "command": CMD["command"], "exit_code": 0, "started_at": "2026-11-27T18:00:00Z",
+             "finished_at": "2026-11-27T18:05:00Z", "scenario_version": st["version"], "log": log, "log_sha256": sha,
+             "passed": 3, "failed": 0, "errors": 0, "by": "qa-lead"}
+        for k, v in over.items():
+            if v is D:
+                d.pop(k, None)
+            else:
+                d[k] = v
+        write(self.p(*CMD["evidence"].split("/")), json.dumps(d))
+        return d
+
+    def test_command_evidence_strict_and_never_run(self):
+        ok, why = self.state(CMD)
+        self.assertFalse(ok)
+        self.assertIn("missing", why)
+        self.approve_all()
+        self.evidence()
+        ok, why = self.state(CMD)
+        self.assertTrue(ok, why)
+        bad = {
+            "lacks scenario_version": {"scenario_version": D},
+            "lacks log_sha256": {"log_sha256": D},
+            "schema 'ccgs.command-evidence/2'": {"schema": "ccgs.command-evidence/2"},
+            "differs from the criterion's": {"command": "python tools/other.py"},
+            "exit_code is not an integer": {"exit_code": "0"},
+            "failed is not a non-negative integer": {"failed": -1},
+            "started_at is not ISO 8601 UTC": {"started_at": "27/11/2026 18:00"},
+            "finished_at is before started_at": {"finished_at": "2026-11-27T17:00:00Z"},
+            "STALE: run against scenario SV-20200101-01": {"scenario_version": "SV-20200101-01"},
+            "is not SV-YYYYMMDD-NN": {"scenario_version": "SV-DRAFT"},
+            "log_sha256 does not match": {"log_sha256": "0" * 64},
+            "is not a repo-relative path": {"log": "../outside.log"},
+            "log production/x.log missing": {"log": "production/x.log"},
+            "unknown field(s) verdict": {"verdict": "ok"},
+            "engine_pin is not true/false": {"engine_pin": "yes"},
+            "failed is 2, expected 0": {"failed": 2},
+            "passed 0 < 1": {"passed": 0},
+        }
+        for needle, over in bad.items():
+            self.evidence(**over)
+            ok, why = self.state(CMD)
+            self.assertFalse(ok, needle)
+            self.assertIn(needle, why)
+        write(self.p(*CMD["evidence"].split("/")), "{not json")
+        self.assertIn("is not valid UTF-8 JSON", self.state(CMD)[1])
+        write(self.p(*CMD["evidence"].split("/")), "[1, 2]")
+        self.assertIn("is not a JSON object", self.state(CMD)[1])
+        self.evidence(engine_pin=True, configuration="Shipping", platform="Win64")
+        pkg = dict(CMD, expect={"exit_code": 0, "engine_pin": True, "configuration": "Shipping", "platform": "Win64"})
+        self.assertTrue(self.state(pkg)[0])
+        self.assertIn("configuration is 'Shipping', expected 'Development'", self.state(pkg, expect={"configuration": "Development"})[1])
+        self.assertIn("error_lines missing in the evidence", self.state(pkg, expect={"error_lines": 0})[1])
+        self.assertIn("expect key speed is unknown", self.state(pkg, expect={"speed": 1})[1])
+        self.assertIn("evidence_format 'junit' is not supported", self.state(CMD, evidence_format="junit")[1])
+        sc = self.p("design", "scenario", "scenario.md")
+        write(sc, read(sc).replace("Act goal.", "Act goal, revised."))
+        rc, out, err = self.team("scenario", "approve", "--by", "user", "--changed-ids", "A01")
+        self.assertEqual(rc, 0, err)
+        self.evidence()  # current version
+        d = json.loads(read(self.p(*CMD["evidence"].split("/"))))
+        d["scenario_version"] = re.sub(r"\d{2}$", lambda m: "%02d" % (int(m.group(0)) - 1), d["scenario_version"])
+        write(self.p(*CMD["evidence"].split("/")), json.dumps(d))
+        self.assertIn("STALE", self.state(CMD)[1])  # a scenario change makes old evidence stale
+        self.assertFalse(os.path.exists(self.p("tools", "never_run_me.py")))
+        src = read(D.__file__)
+        for call in ("subprocess", "os.system", "Popen", "os.exec"):
+            self.assertNotIn(call, src)  # the gate has no way to run a command
+        rc, out, err = self.team("milestone", "check", "t")
+        self.assertEqual(rc, 1)
+        self.assertIn("MS-T-EX-03", out)
+        self.assertNotIn("design gap", out)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

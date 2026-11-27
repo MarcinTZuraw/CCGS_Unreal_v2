@@ -578,8 +578,12 @@ N opens only when the entry criteria of N and every exit criterion of the milest
 checked: `stage_done` (done, fresh handoffs for every output; an optional one may be skipped by a producer record),
 `scenario_gate`, `exit_review` (the record file exists and the `approval_chain` approved it in order, department lead
 first), `author_signoff` (record written only on the author's command, current scenario version), `file_glob`,
-`glob_none_with`, `milestone_exit`. `story_status`, `coverage` and `command` have no machine-readable form yet: never
-met, listed by `team.py stage gaps`. Commands: `team.py milestone list | check [id] | approve <criterion> --by <agent> |
+`glob_none_with`, `milestone_exit`, and from `criterion_formats`: `story_status` (stories in scope - all, a field value,
+or the stamp ids of a scope file - each with the status line; at least `min_matches`), `coverage` (every non-cut scene of
+the approved scenario covered by the stamp ids of counting `source` files, prefix or exact match, optional
+`require_field` whose path must exist) and `command` (a strict ccgs.command-evidence/1 file: required fields and types,
+same command, current scenario version - older is STALE -, log present with matching sha256, every `expect` key; the gate
+never runs the command). A missing field, file, id or format = not met. Commands: `team.py milestone list | check [id] | approve <criterion> --by <agent> |
 skip <criterion> --by producer | signoff <milestone> --by <author>` (log production/milestones/approvals.jsonl, per
 scenario version, so a scenario change re-opens approvals and sign-offs).
 
