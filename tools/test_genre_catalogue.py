@@ -1,10 +1,10 @@
 """Genre and modifier catalogue consistency (design side of the AAA template; wlasny_PP).
 
-19 genre ids and 3 modifier ids must agree across the catalogue, the GDD genre template, the routing skills, the
+20 genre ids and 3 modifier ids must agree across the catalogue, the GDD genre template, the routing skills, the
 acceptance criteria for the technical template and the effects event spec; every entry carries kind genre or
 modifier; every referenced skill, agent, team and event must exist; hybrid resolution is checked on every set of
 one to three ids (with every genre as primary), on a seeded sample of larger sets and by structural properties,
-instead of enumerating all 2^22 sets."""
+instead of enumerating all 2^23 sets. Presets must be built only from existing ids with a genre as main."""
 import csv
 import itertools
 import json
@@ -18,7 +18,7 @@ ROOT = os.path.dirname(HERE)
 GDIR = os.path.join(ROOT, ".claude", "docs", "genres")
 IDS = ["fps", "tpp_action", "rpg", "strategy", "racing", "platformer", "survival_horror", "action_adventure",
        "fighting", "sports", "puzzle", "sim_management", "stealth", "roguelike", "metroidvania", "narrative_adventure", "rhythm",
-       "sandbox_building", "card_deckbuilder"]
+       "sandbox_building", "card_deckbuilder", "moba"]
 MOD_IDS = ["open_world", "multiplayer_online", "coop"]
 BASE = ["footstep", "jump", "land", "hit", "shot", "explosion", "pickup", "death", "ui_click", "ui_confirm", "ui_error", "ambient",
         "music_state_explore", "music_state_combat", "music_state_tension", "music_state_victory", "music_state_defeat"]
@@ -167,6 +167,8 @@ class CatalogueReferences(unittest.TestCase):
         outside = " ".join(c["steam_tags"] for c in cov["outside"])
         for word in ("VR", "MMO"):
             self.assertIn(word, outside)
+        self.assertNotIn("MOBA", outside)
+        self.assertTrue(any("moba" in c["ids"] for c in cov["covered"]))
         self.assertTrue(all(c["gap"] for c in cov["partial"]) and all(c["reason"] for c in cov["outside"]))
 
 
@@ -307,6 +309,52 @@ class WglManifest(unittest.TestCase):
             head = r["slot"].split(".")[0]
             self.assertTrue(head in evs or head in ("surface", "do_oceny"), r["slot"])
 
+
+
+
+class MobaAndPresets(unittest.TestCase):
+    def test_moba_everywhere(self):
+        cat, acc, ev = load_json("genres.json"), load_json("genre-acceptance.json"), load_events()
+        g = {x["id"]: x for x in cat["genres"]}["moba"]
+        self.assertEqual((g["kind"], g["game_feature_plugin_proposal"], g["automation_test_prefix"], g["readme_line"]),
+                         ("genre", "GenreMoba", "Genre.moba.", "genre_id: moba"))
+        self.assertIn("moba", cat["genre_order"])
+        self.assertEqual(acc["genres"]["moba"]["plugin_name_proposal"], "GenreMoba")
+        self.assertIn("moba", ev["genre_order"])
+        own = [e["id"] for e in ev["events"] if not e.get("base") and "moba" in e["genres"]]
+        self.assertGreaterEqual(len(own), 6, own)
+        self.assertIn("## moba", rd(".claude", "docs", "genres", "GENRE_CATALOGUE.md").replace("## `moba`", "## moba"))
+        self.assertIn("<!-- genre:moba -->", rd(".claude", "docs", "templates", "game-design-document-genre.md"))
+        for s in ("start", "brainstorm"):
+            t = rd(".claude", "skills", s, "SKILL.md")
+            self.assertIn("`moba`", t, s)
+            self.assertIn("presets", t, s)
+
+    def test_presets_reference_existing_ids(self):
+        cat = load_json("genres.json")
+        presets = cat["presets"]
+        self.assertIsInstance(presets, list)
+        ids = [p["id"] for p in presets]
+        self.assertEqual(len(ids), len(set(ids)))
+        for need in ("online_shooter", "battle_royale"):
+            self.assertIn(need, ids)
+        genres, mods = set(cat["genre_order"]), set(cat["modifier_order"])
+        for p in presets:
+            self.assertTrue(re.fullmatch(r"[a-z][a-z0-9_]*", p["id"]), p["id"])
+            self.assertTrue(p["label_pl"].strip(), p["id"])
+            self.assertIn(p["main_genre"], genres, p["id"])
+            self.assertTrue(set(p.get("main_genre_alternatives", [])) <= genres, p["id"])
+            self.assertTrue(set(p.get("other_genres", [])) <= genres, p["id"])
+            self.assertTrue(set(p["modifiers"]) <= mods, p["id"])
+            self.assertNotIn(p["main_genre"], p.get("other_genres", []), p["id"])
+            self.assertNotIn(p["id"], genres | mods, "preset id must not shadow a catalogue id")
+        by = {p["id"]: p for p in presets}
+        self.assertEqual(by["online_shooter"]["main_genre"], "fps")
+        self.assertIn("tpp_action", by["online_shooter"]["main_genre_alternatives"])
+        self.assertEqual(by["online_shooter"]["modifiers"], ["multiplayer_online"])
+        self.assertEqual({by["battle_royale"]["main_genre"]} | set(by["battle_royale"]["main_genre_alternatives"]), {"fps", "tpp_action"})
+        self.assertEqual(set(by["battle_royale"]["modifiers"]), {"multiplayer_online", "open_world"})
+        self.assertNotIn("mmo", ids)
 
 if __name__ == "__main__":
     unittest.main()

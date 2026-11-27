@@ -27,6 +27,7 @@ Every catalogue entry has `kind`: **genre** (exactly one primary genre per game,
 | `rhythm` | genre | Gra rytmiczna | none (use the system skills) | `GenreRhythm` |
 | `sandbox_building` | genre | Sandbox / budowanie | `genre-survival-crafting` | `GenreSandboxBuilding` |
 | `card_deckbuilder` | genre | Karcianka / deckbuilder | `genre-card-game` | `GenreCardDeckbuilder` |
+| `moba` | genre | MOBA (arena bitewna) | none (use the system skills) | `GenreMoba` |
 | `open_world` | modifier | Otwarty świat | none (use the system skills) | `ModOpenWorld` |
 | `multiplayer_online` | modifier | Multiplayer online | none (use the system skills) | `ModMultiplayerOnline` |
 | `coop` | modifier | Kooperacja | none (use the system skills) | `ModCoop` |
@@ -1097,6 +1098,66 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.card_deckbuilder`.
 
+## moba - MOBA (arena bitewna)
+
+**Kind:** genre. **Plugin:** `GenreMoba`, README line `genre_id: moba`, tests `Genre.moba.*`.
+
+**Core loop:** pick a hero -> lane phase: last-hit minions for gold and XP -> level abilities -> skirmish and gank -> take towers and objectives -> buy items -> team fight -> destroy the enemy core
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Hero kit: 4 abilities with cooldowns, mana and levels | GAS abilities, attributes, effects and cues | `ue-gas-setup`, `ue-gas-attribute-sets`, `ue-gas-ability-tasks`, `ue-gas-gameplay-cues` |
+| Click-to-move and attack-move on a navmesh | navigation, path following, Enhanced Input | `ue-cpp-ai-navigation`, `ue-enhanced-input`, `disc-input-systems` |
+| Lanes, minion waves and jungle camps | wave spawner, StateTree minions on lane splines | `ue-cpp-state-trees`, `disc-ai-behavior-trees-utility-ai`, `disc-game-ai` |
+| Towers, inhibitors and core with target priority | actor components, gameplay tags | `ue-cpp-actor-components`, `ue-cpp-gameplay-tags-messaging` |
+| Gold, XP, levels and the item shop | GAS attributes, data tables | `ue-gas-effect-calculations`, `ue-cpp-data-assets-tables` |
+| Fog of war and vision | team visibility grid; replication relevancy | `ue-cpp-networking-replication`, `ue-iris-replication` |
+| Top-down camera with edge scroll and camera lock | gameplay camera | `ue-cpp-gameplay-cameras`, `disc-camera-systems` |
+| 5v5 match flow, bots and sessions | GameMode / GameState, sessions and lobbies | `ue-cpp-gameplay-framework`, `ue-onlgeo-sessions-lobbies` |
+| HUD: ability bar, minimap, scoreboard, shop | CommonUI, MVVM | `ue-umg-commonui`, `ue-ui-mvvm` |
+
+**Typical assets:** 3+ hero rigs with 4 ability animations each; one 3-lane map with jungle, towers, inhibitors and cores; melee, ranged and siege minions; ability VFX per hero with team colours; tower shot and destruction VFX; ability, tower and announcer-free UI SFX; HUD: ability bar with cooldowns, minimap, scoreboard, shop.
+
+**Owners:**
+
+- heroes, abilities and match rules: `game-designer`
+- ability numbers and balance: `systems-designer`
+- gold, XP and item economy: `economy-designer`
+- map and lanes: `level-designer`
+- hero code and click-to-move: `gameplay-programmer`
+- abilities (GAS): `ue-gas-specialist`
+- minions, towers and bots: `ai-programmer`
+- netcode, fog of war relevancy, sessions: `network-programmer`, `ue-replication-specialist`
+- hero animation and VFX: `technical-artist`, `art-director`
+- audio: `sound-designer`, `audio-director`
+- HUD and shop: `ue-umg-specialist`, `ux-designer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-combat`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): grey-box lane, one hero with 4 abilities, minion waves, one tower, click-to-move
+- M1 Vertical slice: 3 heroes and the 3-lane map at target quality, fog of war, moba events paired
+- M2 Alpha (feature complete): hero roster, items and shop, bots, 5v5 online match on a dedicated server
+- M3 Beta (content complete): hero and economy balance from bot matches and playtests
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** hero balance across the roster; netcode and server cost for 10 players; fog of war leaking through replication; matchmaking and player population (live service outside the template); toxicity and reporting tools.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Hero core: Click-to-move and attack-move on the navmesh (`gameplay-programmer`); 4-ability hero kit with cooldowns and mana in GAS (`ue-gas-specialist`)
+- [M0] Lane: Minion wave spawner and lane StateTree (`ai-programmer`); Tower target priority and damage (`gameplay-programmer`)
+- [M0] Economy: Gold and XP on last hit, levels, item shop (`economy-designer`)
+- [M1] Vision: Team fog of war with replication relevancy (`network-programmer`)
+- [M1] HUD: Ability bar, minimap, scoreboard, shop (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair minion/tower/ability/respawn VFX+SFX per effects-events.yaml (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `ability_cast`, `ability_impact`, `level_up`, `item_equip`, `minion_wave_spawn`, `tower_shot`, `structure_destroyed`, `cooldown_ready`, `hero_respawn`, `last_hit_gold`, `ping_marker`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.moba`.
+
 # Modifiers
 
 A modifier adds an outer loop or a mode to any genre; the genre pawn, camera and input stay. a game has exactly one primary genre, optionally further genres in precedence order, and any number of modifiers (open_world, multiplayer_online, coop); a set without a genre is invalid.
@@ -1252,6 +1313,22 @@ A modifier adds an outer loop or a mode to any genre; the genre pawn, camera and
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `modifiers.coop`.
 
+# Presets
+
+A preset is a named starting combination built only from catalogue ids: one main genre (alternatives allowed), optional further genres and modifiers. presets never introduce new ids; main_genre and every alternative are genres, modifiers are modifiers; choosing a preset writes genre_id = main_genre (or a chosen alternative), the other genres and the modifiers into design/gdd/game-concept.md
+
+| id | Label | main_genre | Alternatives | Other genres | Modifiers | Scope |
+|---|---|---|---|---|---|---|
+| `online_shooter` | Strzelanka sieciowa | `fps` | `tpp_action` | - | `multiplayer_online` | session-based PvP matches; tpp_action for a third-person shooter |
+| `battle_royale` | Battle royale | `fps` | `tpp_action` | - | `multiplayer_online`, `open_world` | shrinking zone from skill plugin-das-shrinking-zone; 100-player server scale is a project risk |
+| `moba_online` | MOBA sieciowa | `moba` | - | - | `multiplayer_online` | 5v5 on a dedicated server; matchmaking and ranked need an external backend |
+| `coop_shooter` | Strzelanka kooperacyjna | `fps` | `tpp_action` | - | `coop` | PvE against AI; online co-op also adds multiplayer_online |
+| `coop_survival` | Przetrwanie w kooperacji | `sandbox_building` | `survival_horror` | - | `open_world`, `coop` | crafting survival in a shared world for a small group |
+| `open_world_rpg` | RPG z otwartym światem | `rpg` | - | - | `open_world` | single-player by default |
+| `open_world_action_adventure` | Przygodowa gra akcji w otwartym świecie | `action_adventure` | `tpp_action` | - | `open_world` | single-player by default |
+| `roguelite_coop` | Roguelite w kooperacji | `roguelike` | - | - | `coop` | seeded runs shared by 2-4 players |
+| `mmo_lite` | Wspólny świat sesyjny (nie MMO) | `rpg` | - | - | `open_world`, `multiplayer_online`, `coop` | session-based shared world for a few dozen players on one server; persistent shards, MMO backend and live economy stay outside the template |
+
 # Market coverage
 
 Method: qualitative mapping of common Steam store tags to catalogue ids; no market-share figures are claimed.
@@ -1284,10 +1361,11 @@ Method: qualitative mapping of common Steam store tags to catalogue ids; no mark
 - Open World: `open_world`
 - Multiplayer / Online PvP: `multiplayer_online`
 - Co-op / Online Co-op / Local Co-op / Split Screen: `coop`
+- MOBA: `moba`, `multiplayer_online`
 
 **Partially covered** (combination of entries, with the gap stated):
 
-- Battle Royale: `fps`, `multiplayer_online` - no shrinking-zone or 100-player design in the catalogue; skill plugin-das-shrinking-zone exists
+- Battle Royale: `fps`, `tpp_action`, `multiplayer_online`, `open_world` - preset battle_royale combines the entries; shrinking zone comes from skill plugin-das-shrinking-zone, 100-player server scale is a project risk
 - Tower Defense: `strategy` - no dedicated genre entry; skill genre-tower-defense exists
 - Turn-Based Strategy / Tactics / 4X / Grand Strategy: `strategy`, `card_deckbuilder` - the strategy entry is real-time; turn structure only in card_deckbuilder
 - Visual Novel: `narrative_adventure` - covered as a narrative adventure without free movement
@@ -1299,10 +1377,10 @@ Method: qualitative mapping of common Steam store tags to catalogue ids; no mark
 **Outside the template** (stated as such):
 
 - VR: no VR genre or modifier in the template; skill ue-xr-openxr exists for a later modifier
-- MMO / MMORPG: persistent shards, backend and live economy at MMO scale are outside the template
-- MOBA: no lane / hero / matchmaking design
+- MMO / MMORPG: persistent shards, backend and live economy at MMO scale are outside the template; preset mmo_lite is a session-based shared world, not an MMO
 - Flight and space simulation: no flight model entry
 - Mobile free-to-play / gacha monetisation: target platform is Windows 10/11; monetisation design not in the catalogue
+- Matchmaking, ranked ladders and live-service backend: the template has sessions and lobbies only; MOBA and online presets need an external backend
 - Idle / clicker: no entry
 - Trivia / educational: no entry
 - AR: no entry

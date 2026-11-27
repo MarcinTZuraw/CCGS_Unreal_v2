@@ -13,7 +13,7 @@ effects events: .claude/docs/genres/effects-events.yaml. Licence of this templat
 | Field | Value |
 |---|---|
 | Title | |
-| genre_id | one of: fps, tpp_action, rpg, strategy, racing, platformer, survival_horror, action_adventure, fighting, sports, puzzle, sim_management, stealth, roguelike, metroidvania, narrative_adventure, rhythm, sandbox_building, card_deckbuilder |
+| genre_id | one of: fps, tpp_action, rpg, strategy, racing, platformer, survival_horror, action_adventure, fighting, sports, puzzle, sim_management, stealth, roguelike, metroidvania, narrative_adventure, rhythm, sandbox_building, card_deckbuilder, moba |
 | Hybrid genres (optional) | further genre ids, in precedence order (see EFFECTS_PAIRING.md, Genre and modifier hybrids) |
 | Modifiers (optional) | any of: open_world, multiplayer_online, coop |
 | Elevator pitch | one sentence |
@@ -370,6 +370,21 @@ Design skill: `/genre-card-game`.
 - Feedback events: card_draw, card_play, card_shuffle, turn_end, deck_add
 
 Acceptance for the technical template: `genre-acceptance.json` -> `genres.card_deckbuilder`.
+
+<!-- genre:moba -->
+## Genre chapter: moba - MOBA (multiplayer online battle arena)
+
+- Hero list: role, 4 abilities each with cooldown, cost, range, scaling per level
+- Map: lanes, jungle camps, towers, inhibitors, core, fountain; minion wave composition and timer
+- Tower rules: range, target priority, damage ramp
+- Economy: gold and XP per last hit, assist, kill, passive income; level curve
+- Item shop: items, costs, build paths
+- Fog of war and vision: ranges, wards, bushes
+- Match flow: team size, respawn timer curve, surrender, bots
+- Online: dedicated server, sessions; matchmaking and ranked as external backend (outside the template)
+- Feedback events: minion_wave_spawn, tower_shot, structure_destroyed, cooldown_ready, hero_respawn, last_hit_gold
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.moba`.
 
 <!-- modifier:open_world -->
 ## Modifier chapter: open_world - Open world

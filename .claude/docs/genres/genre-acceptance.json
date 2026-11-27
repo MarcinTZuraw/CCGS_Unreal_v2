@@ -1444,6 +1444,83 @@
           "check": "Paired effects for events: card_draw, card_play, card_shuffle, turn_end, deck_add, hit"
         }
       ]
+    },
+    "moba": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreMoba",
+      "readme_line": "genre_id: moba",
+      "test_map": "/GenreMoba/Maps/L_GenreMoba_Test",
+      "automation_test_prefix": "Genre.moba.",
+      "input_actions": [
+        "IA_MoveClick",
+        "IA_AttackMove",
+        "IA_Stop",
+        "IA_AbilityQ",
+        "IA_AbilityW",
+        "IA_AbilityE",
+        "IA_AbilityR",
+        "IA_CameraLock",
+        "IA_Ping",
+        "IA_Shop",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "ability bar with cooldowns",
+        "health and mana",
+        "gold",
+        "minimap"
+      ],
+      "events": [
+        "minion_wave_spawn",
+        "tower_shot",
+        "structure_destroyed",
+        "cooldown_ready",
+        "hero_respawn",
+        "last_hit_gold",
+        "ability_cast"
+      ],
+      "criteria": [
+        {
+          "id": "AC-MOBA-01",
+          "area": "input",
+          "check": "Input actions: IA_MoveClick, IA_AttackMove, IA_Stop, IA_AbilityQ, IA_AbilityW, IA_AbilityE, IA_AbilityR, IA_CameraLock, IA_Ping, IA_Shop, IA_Pause"
+        },
+        {
+          "id": "AC-MOBA-02",
+          "area": "pawn",
+          "check": "Pawn and movement: hero Character moved by click-to-move on the navmesh"
+        },
+        {
+          "id": "AC-MOBA-03",
+          "area": "camera",
+          "check": "Camera: top-down camera with edge scroll and camera lock on the hero"
+        },
+        {
+          "id": "AC-MOBA-04",
+          "area": "component",
+          "check": "Core genre component(s): 4-ability hero kit with cooldowns and mana on GAS, minion wave spawner with lane StateTree, tower with target priority, gold and XP on last hit, team fog of war"
+        },
+        {
+          "id": "AC-MOBA-05",
+          "area": "hud",
+          "check": "HUD stub shows: ability bar with cooldowns, health and mana, gold, minimap"
+        },
+        {
+          "id": "AC-MOBA-06",
+          "area": "map",
+          "check": "Test map /GenreMoba/Maps/L_GenreMoba_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-MOBA-07",
+          "area": "test",
+          "check": "Automation tests: Genre.moba.Smoke (click-to-move reaches the target and Q starts its cooldown); Genre.moba.Tower (tower targets a minion before a hero unless the hero attacked an allied hero); Genre.moba.LastHit (last hit grants gold, assist does not); Genre.moba.Fog (an enemy outside team vision is not visible to the client)"
+        },
+        {
+          "id": "AC-MOBA-08",
+          "area": "effects",
+          "check": "Paired effects for events: minion_wave_spawn, tower_shot, structure_destroyed, cooldown_ready, hero_respawn, last_hit_gold, ability_cast"
+        }
+      ]
     }
   },
   "modifiers": {

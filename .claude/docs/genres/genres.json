@@ -21,7 +21,8 @@
     "narrative_adventure",
     "rhythm",
     "sandbox_building",
-    "card_deckbuilder"
+    "card_deckbuilder",
+    "moba"
   ],
   "modifier_order": [
     "open_world",
@@ -5918,6 +5919,349 @@
       "game_feature_plugin_proposal": "GenreCardDeckbuilder",
       "readme_line": "genre_id: card_deckbuilder",
       "automation_test_prefix": "Genre.card_deckbuilder."
+    },
+    {
+      "id": "moba",
+      "kind": "genre",
+      "label_pl": "MOBA (arena bitewna)",
+      "label_en": "MOBA (multiplayer online battle arena)",
+      "genre_skill": null,
+      "core_loop": "pick a hero -> lane phase: last-hit minions for gold and XP -> level abilities -> skirmish and gank -> take towers and objectives -> buy items -> team fight -> destroy the enemy core",
+      "systems": [
+        {
+          "system": "Hero kit: 4 abilities with cooldowns, mana and levels",
+          "ue_features": "GAS abilities, attributes, effects and cues",
+          "skills": [
+            "ue-gas-setup",
+            "ue-gas-attribute-sets",
+            "ue-gas-ability-tasks",
+            "ue-gas-gameplay-cues"
+          ]
+        },
+        {
+          "system": "Click-to-move and attack-move on a navmesh",
+          "ue_features": "navigation, path following, Enhanced Input",
+          "skills": [
+            "ue-cpp-ai-navigation",
+            "ue-enhanced-input",
+            "disc-input-systems"
+          ]
+        },
+        {
+          "system": "Lanes, minion waves and jungle camps",
+          "ue_features": "wave spawner, StateTree minions on lane splines",
+          "skills": [
+            "ue-cpp-state-trees",
+            "disc-ai-behavior-trees-utility-ai",
+            "disc-game-ai"
+          ]
+        },
+        {
+          "system": "Towers, inhibitors and core with target priority",
+          "ue_features": "actor components, gameplay tags",
+          "skills": [
+            "ue-cpp-actor-components",
+            "ue-cpp-gameplay-tags-messaging"
+          ]
+        },
+        {
+          "system": "Gold, XP, levels and the item shop",
+          "ue_features": "GAS attributes, data tables",
+          "skills": [
+            "ue-gas-effect-calculations",
+            "ue-cpp-data-assets-tables"
+          ]
+        },
+        {
+          "system": "Fog of war and vision",
+          "ue_features": "team visibility grid; replication relevancy",
+          "skills": [
+            "ue-cpp-networking-replication",
+            "ue-iris-replication"
+          ]
+        },
+        {
+          "system": "Top-down camera with edge scroll and camera lock",
+          "ue_features": "gameplay camera",
+          "skills": [
+            "ue-cpp-gameplay-cameras",
+            "disc-camera-systems"
+          ]
+        },
+        {
+          "system": "5v5 match flow, bots and sessions",
+          "ue_features": "GameMode / GameState, sessions and lobbies",
+          "skills": [
+            "ue-cpp-gameplay-framework",
+            "ue-onlgeo-sessions-lobbies"
+          ]
+        },
+        {
+          "system": "HUD: ability bar, minimap, scoreboard, shop",
+          "ue_features": "CommonUI, MVVM",
+          "skills": [
+            "ue-umg-commonui",
+            "ue-ui-mvvm"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "3+ hero rigs with 4 ability animations each",
+        "one 3-lane map with jungle, towers, inhibitors and cores",
+        "melee, ranged and siege minions",
+        "ability VFX per hero with team colours",
+        "tower shot and destruction VFX",
+        "ability, tower and announcer-free UI SFX",
+        "HUD: ability bar with cooldowns, minimap, scoreboard, shop"
+      ],
+      "owners": [
+        {
+          "part": "heroes, abilities and match rules",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "ability numbers and balance",
+          "agents": [
+            "systems-designer"
+          ]
+        },
+        {
+          "part": "gold, XP and item economy",
+          "agents": [
+            "economy-designer"
+          ]
+        },
+        {
+          "part": "map and lanes",
+          "agents": [
+            "level-designer"
+          ]
+        },
+        {
+          "part": "hero code and click-to-move",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "abilities (GAS)",
+          "agents": [
+            "ue-gas-specialist"
+          ]
+        },
+        {
+          "part": "minions, towers and bots",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "netcode, fog of war relevancy, sessions",
+          "agents": [
+            "network-programmer",
+            "ue-replication-specialist"
+          ]
+        },
+        {
+          "part": "hero animation and VFX",
+          "agents": [
+            "technical-artist",
+            "art-director"
+          ]
+        },
+        {
+          "part": "audio",
+          "agents": [
+            "sound-designer",
+            "audio-director"
+          ]
+        },
+        {
+          "part": "HUD and shop",
+          "agents": [
+            "ue-umg-specialist",
+            "ux-designer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-combat",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "grey-box lane, one hero with 4 abilities, minion waves, one tower, click-to-move"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "3 heroes and the 3-lane map at target quality, fog of war, moba events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "hero roster, items and shop, bots, 5v5 online match on a dedicated server"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "hero and economy balance from bot matches and playtests"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "hero balance across the roster",
+        "netcode and server cost for 10 players",
+        "fog of war leaking through replication",
+        "matchmaking and player population (live service outside the template)",
+        "toxicity and reporting tools"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Hero core",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Click-to-move and attack-move on the navmesh",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "4-ability hero kit with cooldowns and mana in GAS",
+              "owner": "ue-gas-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Lane",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Minion wave spawner and lane StateTree",
+              "owner": "ai-programmer"
+            },
+            {
+              "title": "Tower target priority and damage",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Economy",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Gold and XP on last hit, levels, item shop",
+              "owner": "economy-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Vision",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Team fog of war with replication relevancy",
+              "owner": "network-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "HUD",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Ability bar, minimap, scoreboard, shop",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair minion/tower/ability/respawn VFX+SFX per effects-events.yaml",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:moba",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "ability_cast",
+        "ability_impact",
+        "level_up",
+        "item_equip",
+        "minion_wave_spawn",
+        "tower_shot",
+        "structure_destroyed",
+        "cooldown_ready",
+        "hero_respawn",
+        "last_hit_gold",
+        "ping_marker"
+      ],
+      "game_feature_plugin_proposal": "GenreMoba",
+      "readme_line": "genre_id: moba",
+      "automation_test_prefix": "Genre.moba."
     }
   ],
   "modifiers": [
@@ -6616,6 +6960,160 @@
       "automation_test_prefix": "Mod.coop."
     }
   ],
+  "presets": [
+    {
+      "id": "online_shooter",
+      "label_pl": "Strzelanka sieciowa",
+      "main_genre": "fps",
+      "main_genre_alternatives": [
+        "tpp_action"
+      ],
+      "other_genres": [],
+      "modifiers": [
+        "multiplayer_online"
+      ],
+      "steam_tags": [
+        "FPS",
+        "Shooter",
+        "Online PvP"
+      ],
+      "scope_note": "session-based PvP matches; tpp_action for a third-person shooter"
+    },
+    {
+      "id": "battle_royale",
+      "label_pl": "Battle royale",
+      "main_genre": "fps",
+      "main_genre_alternatives": [
+        "tpp_action"
+      ],
+      "other_genres": [],
+      "modifiers": [
+        "multiplayer_online",
+        "open_world"
+      ],
+      "steam_tags": [
+        "Battle Royale"
+      ],
+      "scope_note": "shrinking zone from skill plugin-das-shrinking-zone; 100-player server scale is a project risk"
+    },
+    {
+      "id": "moba_online",
+      "label_pl": "MOBA sieciowa",
+      "main_genre": "moba",
+      "main_genre_alternatives": [],
+      "other_genres": [],
+      "modifiers": [
+        "multiplayer_online"
+      ],
+      "steam_tags": [
+        "MOBA"
+      ],
+      "scope_note": "5v5 on a dedicated server; matchmaking and ranked need an external backend"
+    },
+    {
+      "id": "coop_shooter",
+      "label_pl": "Strzelanka kooperacyjna",
+      "main_genre": "fps",
+      "main_genre_alternatives": [
+        "tpp_action"
+      ],
+      "other_genres": [],
+      "modifiers": [
+        "coop"
+      ],
+      "steam_tags": [
+        "Co-op",
+        "Shooter"
+      ],
+      "scope_note": "PvE against AI; online co-op also adds multiplayer_online"
+    },
+    {
+      "id": "coop_survival",
+      "label_pl": "Przetrwanie w kooperacji",
+      "main_genre": "sandbox_building",
+      "main_genre_alternatives": [
+        "survival_horror"
+      ],
+      "other_genres": [],
+      "modifiers": [
+        "open_world",
+        "coop"
+      ],
+      "steam_tags": [
+        "Survival",
+        "Crafting",
+        "Open World",
+        "Co-op"
+      ],
+      "scope_note": "crafting survival in a shared world for a small group"
+    },
+    {
+      "id": "open_world_rpg",
+      "label_pl": "RPG z otwartym światem",
+      "main_genre": "rpg",
+      "main_genre_alternatives": [],
+      "other_genres": [],
+      "modifiers": [
+        "open_world"
+      ],
+      "steam_tags": [
+        "RPG",
+        "Open World"
+      ],
+      "scope_note": "single-player by default"
+    },
+    {
+      "id": "open_world_action_adventure",
+      "label_pl": "Przygodowa gra akcji w otwartym świecie",
+      "main_genre": "action_adventure",
+      "main_genre_alternatives": [
+        "tpp_action"
+      ],
+      "other_genres": [],
+      "modifiers": [
+        "open_world"
+      ],
+      "steam_tags": [
+        "Action-Adventure",
+        "Open World"
+      ],
+      "scope_note": "single-player by default"
+    },
+    {
+      "id": "roguelite_coop",
+      "label_pl": "Roguelite w kooperacji",
+      "main_genre": "roguelike",
+      "main_genre_alternatives": [],
+      "other_genres": [],
+      "modifiers": [
+        "coop"
+      ],
+      "steam_tags": [
+        "Roguelite",
+        "Co-op"
+      ],
+      "scope_note": "seeded runs shared by 2-4 players"
+    },
+    {
+      "id": "mmo_lite",
+      "label_pl": "Wspólny świat sesyjny (nie MMO)",
+      "main_genre": "rpg",
+      "main_genre_alternatives": [],
+      "other_genres": [],
+      "modifiers": [
+        "open_world",
+        "multiplayer_online",
+        "coop"
+      ],
+      "steam_tags": [
+        "Online Co-op",
+        "Open World",
+        "RPG"
+      ],
+      "scope_note": "session-based shared world for a few dozen players on one server; persistent shards, MMO backend and live economy stay outside the template"
+    }
+  ],
+  "presets_rule": "presets never introduce new ids; main_genre and every alternative are genres, modifiers are modifiers; choosing a preset writes genre_id = main_genre (or a chosen alternative), the other genres and the modifiers into design/gdd/game-concept.md",
   "market_coverage": {
     "method": "qualitative mapping of common Steam store tags to catalogue ids; no market-share figures are claimed",
     "covered": [
@@ -6780,6 +7278,13 @@
         "ids": [
           "coop"
         ]
+      },
+      {
+        "steam_tags": "MOBA",
+        "ids": [
+          "moba",
+          "multiplayer_online"
+        ]
       }
     ],
     "partial": [
@@ -6787,9 +7292,11 @@
         "steam_tags": "Battle Royale",
         "ids": [
           "fps",
-          "multiplayer_online"
+          "tpp_action",
+          "multiplayer_online",
+          "open_world"
         ],
-        "gap": "no shrinking-zone or 100-player design in the catalogue; skill plugin-das-shrinking-zone exists"
+        "gap": "preset battle_royale combines the entries; shrinking zone comes from skill plugin-das-shrinking-zone, 100-player server scale is a project risk"
       },
       {
         "steam_tags": "Tower Defense",
@@ -6852,11 +7359,7 @@
       },
       {
         "steam_tags": "MMO / MMORPG",
-        "reason": "persistent shards, backend and live economy at MMO scale are outside the template"
-      },
-      {
-        "steam_tags": "MOBA",
-        "reason": "no lane / hero / matchmaking design"
+        "reason": "persistent shards, backend and live economy at MMO scale are outside the template; preset mmo_lite is a session-based shared world, not an MMO"
       },
       {
         "steam_tags": "Flight and space simulation",
@@ -6865,6 +7368,10 @@
       {
         "steam_tags": "Mobile free-to-play / gacha monetisation",
         "reason": "target platform is Windows 10/11; monetisation design not in the catalogue"
+      },
+      {
+        "steam_tags": "Matchmaking, ranked ladders and live-service backend",
+        "reason": "the template has sessions and lobbies only; MOBA and online presets need an external backend"
       },
       {
         "steam_tags": "Idle / clicker",

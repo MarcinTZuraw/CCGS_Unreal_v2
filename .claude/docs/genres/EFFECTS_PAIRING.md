@@ -83,11 +83,11 @@ Licence: `wlasny_PP`. Machine-readable spec: `.claude/docs/genres/effects-events
 | `dodge` | tpp_action, action_adventure, roguelike, metroidvania | - | yes | short afterimage or dust burst per surface | cloth whoosh + surface scuff | same_trigger | 50 | cc_footstep | att_near |
 | `block_parry` | tpp_action, rpg, action_adventure, fighting, metroidvania | - | no | spark burst; brighter for a perfect parry | metal clash; perfect parry adds a bright layer | same_trigger | 72 | cc_impact | att_mid |
 | `lock_on` | tpp_action, action_adventure | - | no | target marker (UI) | soft lock tone | same_trigger | 80 | cc_ui | att_2d |
-| `ability_cast` | tpp_action, rpg, action_adventure, roguelike, metroidvania, card_deckbuilder | - | no | cast charge + release, element colour | charge + release, element variant | same_trigger | 68 | cc_ability | att_mid |
-| `ability_impact` | tpp_action, rpg, action_adventure, roguelike, metroidvania | - | yes | element burst at the target | element impact | same_trigger | 70 | cc_ability | att_mid |
-| `level_up` | rpg, action_adventure, roguelike, metroidvania | - | no | rising column/glow around the character | level-up fanfare (short) | same_trigger | 80 | cc_feedback | att_2d |
+| `ability_cast` | tpp_action, rpg, action_adventure, roguelike, metroidvania, card_deckbuilder, moba | - | no | cast charge + release, element colour | charge + release, element variant | same_trigger | 68 | cc_ability | att_mid |
+| `ability_impact` | tpp_action, rpg, action_adventure, roguelike, metroidvania, moba | - | yes | element burst at the target | element impact | same_trigger | 70 | cc_ability | att_mid |
+| `level_up` | rpg, action_adventure, roguelike, metroidvania, moba | - | no | rising column/glow around the character | level-up fanfare (short) | same_trigger | 80 | cc_feedback | att_2d |
 | `quest_update` | rpg, survival_horror, action_adventure, metroidvania, narrative_adventure, sandbox_building | - | no | UI toast animation | quest chime | same_trigger | 78 | cc_ui | att_2d |
-| `item_equip` | fps, rpg, survival_horror, roguelike, sandbox_building | - | no | none (UI) | equip foley per item category | same_trigger | 70 | cc_ui | att_2d |
+| `item_equip` | fps, rpg, survival_horror, roguelike, sandbox_building, moba | - | no | none (UI) | equip foley per item category | same_trigger | 70 | cc_ui | att_2d |
 | `unit_select` | strategy | - | no | selection ring decal | unit acknowledgement (non-verbal by default) | same_trigger | 75 | cc_ui | att_2d |
 | `unit_order` | strategy | - | no | command marker at the target point | order acknowledgement | same_trigger | 76 | cc_ui | att_2d |
 | `build_place` | strategy, survival_horror, sim_management, sandbox_building | - | yes | placement dust + ghost-to-solid transition | placement thud per surface | same_trigger | 55 | cc_world_oneshot | att_mid |
@@ -166,6 +166,12 @@ Licence: `wlasny_PP`. Machine-readable spec: `.claude/docs/genres/effects-events
 | `card_shuffle` | card_deckbuilder | - | no | riffle animation (UI) | riffle shuffle | same_trigger | 60 | cc_ui | att_2d |
 | `turn_end` | strategy, card_deckbuilder | - | no | turn banner (UI) | soft turn gong | same_trigger | 85 | cc_ui | att_2d |
 | `deck_add` | card_deckbuilder | - | no | card flies into the deck | deck add chime | same_trigger | 75 | cc_ui | att_2d |
+| `minion_wave_spawn` | moba | - | no | spawn portal pulse at the base, team colour | wave horn (short, distant) | same_trigger | 70 | cc_world_oneshot | att_far |
+| `tower_shot` | moba | - | no | tower beam / bolt from the tower to its target, team colour | tower charge and fire | same_trigger | 72 | cc_weapon | att_far |
+| `structure_destroyed` | moba | - | no | tower collapse with debris and dust | heavy collapse; music ducked | same_trigger | 92 | cc_stinger | att_far |
+| `cooldown_ready` | moba | - | no | ability icon flash (UI) | soft ready tick | same_trigger | 60 | cc_ui | att_2d |
+| `hero_respawn` | moba | - | no | respawn column at the fountain | respawn swell | same_trigger | 84 | cc_feedback | att_mid |
+| `last_hit_gold` | moba | - | no | gold coins pop over the minion (UI) | coin clink | same_trigger | 66 | cc_feedback | att_2d |
 | `poi_discover` | - | open_world | no | landmark reveal shimmer and map ping | discovery sting | sfx_lead +30 ms | 84 | cc_stinger | att_2d |
 | `fast_travel` | - | open_world | no | fade-out swirl (post-process) | travel whoosh | same_trigger | 86 | cc_feedback | att_2d |
 | `day_night_change` | - | open_world | no | sky transition (light, not Niagara) | ambient bed crossfade day / night | state_change | 12 | cc_ambient | att_bed |
@@ -173,7 +179,7 @@ Licence: `wlasny_PP`. Machine-readable spec: `.claude/docs/genres/effects-events
 | `player_leave` | - | multiplayer_online, coop | no | fade-out at the leaving player | leave tone | same_trigger | 78 | cc_ui | att_2d |
 | `match_start` | - | multiplayer_online | no | match banner (UI) | match start horn | same_trigger | 92 | cc_stinger | att_2d |
 | `match_end` | - | multiplayer_online | no | results banner (UI) | match end sting | same_trigger | 92 | cc_stinger | att_2d |
-| `ping_marker` | - | multiplayer_online, coop | no | world marker at the pinged point | ping blip | same_trigger | 82 | cc_ui | att_2d |
+| `ping_marker` | moba | multiplayer_online, coop | no | world marker at the pinged point | ping blip | same_trigger | 82 | cc_ui | att_2d |
 | `chat_notify` | - | multiplayer_online | no | chat line toast (UI) | soft chat tick | same_trigger | 70 | cc_ui | att_2d |
 | `ally_down` | - | coop | no | downed marker over the ally | ally down alert | same_trigger | 90 | cc_stinger | att_2d |
 | `revive` | - | coop | no | revive progress ring and rise glow | revive rising tone | same_trigger | 75 | cc_feedback | att_near |
@@ -193,9 +199,9 @@ Licence: `wlasny_PP`. Machine-readable spec: `.claude/docs/genres/effects-events
 - **ambient_weather:** driven by biome/weather volumes, not by genre or modifier; union, never duplicated
 - **ducking:** bus-based table above, independent of genres and modifiers; ui is never ducked; stinger has the highest duck authority
 - **tie_break:** equal precedence cannot occur (genre_order and modifier_order are total); equal priority voices: nearer, then newer
-- **verification:** never enumerate all 2^19-1 genre subsets x 8 modifier subsets; check every set of 1-3 ids over the 22 ids with every genre as primary, a seeded sample of larger sets, and the structural properties: order independence and locality (an event's slot depends only on the primary genre and the active genres that list it)
+- **verification:** never enumerate all 2^20-1 genre subsets x 8 modifier subsets; check every set of 1-3 ids over the 23 ids with every genre as primary, a seeded sample of larger sets, and the structural properties: order independence and locality (an event's slot depends only on the primary genre and the active genres that list it)
 
-Every combination resolves to one slot per event without enumerating all sets; `tools/test_genre_catalogue.py` checks all sets of one to three ids over the 19 genres and 3 modifiers with every genre as primary, a seeded sample of larger sets, and order independence and locality.
+Every combination resolves to one slot per event without enumerating all sets; `tools/test_genre_catalogue.py` checks all sets of one to three ids over the 20 genres and 3 modifiers with every genre as primary, a seeded sample of larger sets, and order independence and locality.
 
 ## Asset inventory manifest
 

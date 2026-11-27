@@ -23,7 +23,8 @@
     "narrative_adventure",
     "rhythm",
     "sandbox_building",
-    "card_deckbuilder"
+    "card_deckbuilder",
+    "moba"
   ],
   "modifier_order": [
     "open_world",
@@ -248,7 +249,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": true,
       "vfx_intent": "small dust/splash/snow puff per surface, only for running or landing-weight steps",
@@ -285,7 +287,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": true,
       "vfx_intent": "optional take-off dust per surface",
@@ -322,7 +325,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": true,
       "vfx_intent": "impact dust ring scaled by fall speed, per surface",
@@ -359,7 +363,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": true,
       "vfx_intent": "impact spark/chip/splash per surface; flesh uses a no-gore default",
@@ -396,7 +401,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "muzzle flash, light pulse, smoke wisp; no VFX for genres without weapons",
@@ -433,7 +439,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "fireball, shockwave, debris, scorch decal, light",
@@ -470,7 +477,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "short sparkle/glint at the item, item-category colour",
@@ -507,7 +515,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": true,
       "vfx_intent": "dissolve or collapse puff, no gore by default",
@@ -544,7 +553,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "button press state (UI animation, not Niagara)",
@@ -581,7 +591,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "confirm flash on the widget",
@@ -618,7 +629,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "shake/red pulse on the widget",
@@ -655,7 +667,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "biome particles (dust motes, leaves, snowflakes, insects)",
@@ -692,7 +705,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "none",
@@ -729,7 +743,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "none",
@@ -766,7 +781,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "none",
@@ -803,7 +819,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "optional confetti/flare on win screen",
@@ -840,7 +857,8 @@
         "narrative_adventure",
         "rhythm",
         "sandbox_building",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "optional desaturation post-process",
@@ -1177,7 +1195,8 @@
         "action_adventure",
         "roguelike",
         "metroidvania",
-        "card_deckbuilder"
+        "card_deckbuilder",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "cast charge + release, element colour",
@@ -1200,7 +1219,8 @@
         "rpg",
         "action_adventure",
         "roguelike",
-        "metroidvania"
+        "metroidvania",
+        "moba"
       ],
       "surface_dependent": true,
       "vfx_intent": "element burst at the target",
@@ -1222,7 +1242,8 @@
         "rpg",
         "action_adventure",
         "roguelike",
-        "metroidvania"
+        "metroidvania",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "rising column/glow around the character",
@@ -1269,7 +1290,8 @@
         "rpg",
         "survival_horror",
         "roguelike",
-        "sandbox_building"
+        "sandbox_building",
+        "moba"
       ],
       "surface_dependent": false,
       "vfx_intent": "none (UI)",
@@ -2843,6 +2865,120 @@
       "base": false
     },
     {
+      "id": "minion_wave_spawn",
+      "category": "match",
+      "genres": [
+        "moba"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "spawn portal pulse at the base, team colour",
+      "sfx_intent": "wave horn (short, distant)",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 70,
+      "concurrency": "cc_world_oneshot",
+      "attenuation": "att_far",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "tower_shot",
+      "category": "combat",
+      "genres": [
+        "moba"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "tower beam / bolt from the tower to its target, team colour",
+      "sfx_intent": "tower charge and fire",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 72,
+      "concurrency": "cc_weapon",
+      "attenuation": "att_far",
+      "bus": "combat",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "structure_destroyed",
+      "category": "combat",
+      "genres": [
+        "moba"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "tower collapse with debris and dust",
+      "sfx_intent": "heavy collapse; music ducked",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 92,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_far",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "cooldown_ready",
+      "category": "ability",
+      "genres": [
+        "moba"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "ability icon flash (UI)",
+      "sfx_intent": "soft ready tick",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 60,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "hero_respawn",
+      "category": "match",
+      "genres": [
+        "moba"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "respawn column at the fountain",
+      "sfx_intent": "respawn swell",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 84,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_mid",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "last_hit_gold",
+      "category": "economy",
+      "genres": [
+        "moba"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "gold coins pop over the minion (UI)",
+      "sfx_intent": "coin clink",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 66,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
       "id": "poi_discover",
       "category": "exploration",
       "genres": [],
@@ -2980,7 +3116,9 @@
     {
       "id": "ping_marker",
       "category": "feedback",
-      "genres": [],
+      "genres": [
+        "moba"
+      ],
       "surface_dependent": false,
       "vfx_intent": "world marker at the pinged point",
       "sfx_intent": "ping blip",
@@ -3087,6 +3225,6 @@
     "ambient_weather": "driven by biome/weather volumes, not by genre or modifier; union, never duplicated",
     "ducking": "bus-based table above, independent of genres and modifiers; ui is never ducked; stinger has the highest duck authority",
     "tie_break": "equal precedence cannot occur (genre_order and modifier_order are total); equal priority voices: nearer, then newer",
-    "verification": "never enumerate all 2^19-1 genre subsets x 8 modifier subsets; check every set of 1-3 ids over the 22 ids with every genre as primary, a seeded sample of larger sets, and the structural properties: order independence and locality (an event's slot depends only on the primary genre and the active genres that list it)"
+    "verification": "never enumerate all 2^20-1 genre subsets x 8 modifier subsets; check every set of 1-3 ids over the 23 ids with every genre as primary, a seeded sample of larger sets, and the structural properties: order independence and locality (an event's slot depends only on the primary genre and the active genres that list it)"
   }
 }
