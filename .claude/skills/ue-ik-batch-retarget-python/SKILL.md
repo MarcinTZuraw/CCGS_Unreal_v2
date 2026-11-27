@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Batch IK retarget from Python
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 `UIKRetargetBatchOperation` duplicates a list of animation assets and retargets the copies from a source skeletal mesh onto a target skeletal mesh using a `UIKRetargeter`. This is the path for family transfers (cat clips onto puma or lion, a horse-family member onto another horse-family mesh) once both IK Rigs and the retargeter already exist.
 
 The public function is pin-specific:

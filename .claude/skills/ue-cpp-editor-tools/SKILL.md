@@ -32,6 +32,8 @@ On a 5.7 pin (`project.yaml` `engine.version: "5.7"`): treat anything in the *On
 
 # UE Editor Tools
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Target engine: **UE 5.8**. APIs below are verified against the 5.8 headers; older forms are listed under "Deprecated — do not use".
 
 Editor extensions live in a module with `"Type": "Editor"` and depend on `UnrealEd`, `Slate`, `SlateCore`, `PropertyEditor` (detail panels), `ToolMenus` (menus and toolbars), `EditorSubsystem` (`UEditorSubsystem`), `Blutility` (editor utility widgets and scripted actions), `AssetTools` and `AssetDefinition` (Content Browser asset types). None of these may be referenced unconditionally from a Runtime module (engine runtime modules add them only under `if (Target.bBuildEditor)` plus `#if WITH_EDITOR`, e.g. `AIModule.Build.cs:31-34`).

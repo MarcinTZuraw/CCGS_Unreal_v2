@@ -5,11 +5,13 @@ owners: [release-manager, devops-engineer, qa-lead]
 argument-hint: "[scope: known-bugs | cert-feedback | all]"
 user-invocable: true
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Agent, AskUserQuestion
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Agent, AskUserQuestion, Bash(python tools/ue_run.py *), Bash(py tools/ue_run.py *)
 model: sonnet
 ---
 
 # Day-One Patch
+
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
 
 Every shipped game has a day-one patch. Planning it before launch day prevents
 chaos. This skill scopes the patch to only what is safe and necessary, gates it

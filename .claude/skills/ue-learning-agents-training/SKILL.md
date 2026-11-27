@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Official Learning Agents training
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Runtime PPO training uses `ULearningAgentsPPOTrainer` (`MakePPOTrainer`, `BeginTraining`, `EndTraining`, `ProcessExperience`, `IsTraining`, `HasTrainingFailed`, `GetEpisodeStepNum`). Those methods exist on both 5.7.4 and 5.8.4. Imitation from recordings is `ULearningAgentsImitationTrainer` (`BeginTraining` with a `ULearningAgentsRecording`, `IterateTraining`) and is covered in more detail by `ue-learning-agents-recording-imitation`.
 
 The Python trainer is an external process launched by official communicator helpers (`FLearningAgentsCommunicator::MakeSharedMemoryTrainingProcess`, `MakeSocketCommunicator`) or by the editor commandlet `ULearningSocketPPOTrainerServerCommandlet` (`-run=LearningSocketPPOTrainerServerCommandlet`). The commandlet `Main` is compiled under `WITH_EDITOR` on both pins. Its parameter names, as parsed in official source, include `PythonExecutiblePath` (this spelling), `PythonContentPath`, `IntermediatePath`, `IpAddress`, `Port`, and `LogSettings` (`Normal` or `Silent`). On 5.8.4 only, the commandlet also reads `NneCpuPath`.

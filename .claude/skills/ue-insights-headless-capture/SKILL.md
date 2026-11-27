@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Headless Unreal Insights capture
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 `FTraceAuxiliary` on both pins parses these command-line arguments (see `Engine/Source/Runtime/Core/Private/ProfilingDebugging/TraceAuxiliary.cpp`):
 
 - `-trace=<channels>` (required for a named channel set)

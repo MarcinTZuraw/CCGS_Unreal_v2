@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Partitioned PCG in World Partition
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 A component is partitioned when `UPCGComponent::bIsComponentPartitioned` is true. Partition actors are `APCGPartitionActor`; the world actor is `APCGWorldActor`. A placed volume, when used, is `APCGVolume`. These types are in the official `PCG` plugin on both 5.7.4 and 5.8.4.
 
 There is no official `PCGCommandlet`. Official batch generation on a World Partition map uses `UWorldPartitionBuilderCommandlet` with `-Builder=PCGWorldPartitionBuilder` (`UPCGWorldPartitionBuilder` in the `PCGEditor` module). `RequiresCommandletRendering()` returns true on both pins (GPU present is required for some sampling paths). The header documents this example (same wording on 5.7.4 and 5.8.4):

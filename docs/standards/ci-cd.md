@@ -13,7 +13,7 @@ Szablon workflow: `.github/workflows/ci.yml` (GitHub Actions). **Nie był urucho
 ## Budowanie (polecenia do zweryfikowania w UAT `-help`, patrz `/ue-build-package`)
 - `RunUAT.bat BuildCookRun -project=<proj>.uproject -platform=Win64 -clientconfig=Development -build -cook -stage -pak -iostore -archive -archivedirectory=<out> -utf8output -unattended`
 - **BuildGraph** (UAT): `RunUAT.bat BuildGraph -Script=<plik>.xml -Target=<węzeł>` (opcje `-Script`, `-Target`, `-ListOnly`, `-Set:<Property>=<Value>` potwierdzone w źródłach UAT 5.7.4). Skrypt grafu jest własnością projektu (`Build/`), tego repo nie narzuca; dla jednej platformy wystarcza `BuildCookRun`.
-- Testy: `UnrealEditor-Cmd.exe <proj>.uproject -ExecCmds="Automation RunTests <Filtr>; Quit" -unattended -nullrhi -log` — **niezweryfikowane** w tej instalacji; wzorzec i typy testów: `/ue-automation-tests`. Gauntlet (`Engine/Source/Programs/AutomationTool/Gauntlet`) obecny w instalacji — do testów na urządzeniach/sesjach.
+- Testy: `UnrealEditor-Cmd.exe <proj>.uproject -ExecCmds="Automation RunTests <Filtr>; Quit" -unattended -RenderOffScreen -muteaudio -log` (nigdy `-nullrhi`; opakowanie: `python tools/ue_run.py test`) — **niezweryfikowane** w tej instalacji; wzorzec i typy testów: `/ue-automation-tests`. Gauntlet (`Engine/Source/Programs/AutomationTool/Gauntlet`) obecny w instalacji — do testów na urządzeniach/sesjach.
 - Po pakowaniu: rozmiar `.pak/.ucas` zapisz jako artefakt i porównaj z budżetem (`docs/standards/performance-budgets.md`), przejrzyj `Saved/Logs` pod kątem `Error`/`Fatal`.
 
 ## Zasady

@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Policy inference and NNE deploy
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 A trained policy is `ULearningAgentsPolicy`. After `MakePolicy` / `SetupPolicy` (manager + interactor + network assets), inference is `EncodeObservations`, `EvaluatePolicy`, `DecodeAndSampleActions`, or the combined `RunInference` (optional `ActionNoiseScale`, default 1.0). Network assets are `ULearningAgentsNeuralNetwork`; the policy exposes `GetEncoderNetworkAsset`, `GetPolicyNetworkAsset`, and `GetDecoderNetworkAsset`. Load/save helpers on the network object include `LoadNetworkFromSnapshot`, `SaveNetworkToSnapshot`, `LoadNetworkFromAsset`, `SaveNetworkToAsset`, and `ResetNetwork`. All of these exist on both 5.7.4 and 5.8.4.
 
 The official Learning Agents plugin depends on `NNERuntimeBasicCpu` (Experimental, `EnabledByDefault` false on both pins). The engine NNE module lives at `Engine/Source/Runtime/NNE`. Other NNE runtimes exist (`NNERuntimeORT` is Beta and not enabled by default; `NNERuntimeRDG` is Experimental and not enabled by default) but are not Learning Agents plugin dependencies. Do not require them unless a sourced check on this pin says the project actually uses that runtime. On 5.8.4, training-process settings can override an NNE CPU content path (`GetNneCpuContentPath`, command-line `NneCpuPath` / `LearningAgentsNneCpuPath`); those overrides are not present as official commandlet parameters on 5.7.4.

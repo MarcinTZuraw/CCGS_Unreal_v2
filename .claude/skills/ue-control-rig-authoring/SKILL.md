@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Control Rig Python authoring
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Control Rig authoring from Python goes through the `ControlRigDeveloper` module and `UControlRigBlueprintFactory`. Epic's Control Rig Python page documents loading that module, creating an empty rig with `create_new_control_rig_asset`, or creating a rig from a Skeleton or Skeletal Mesh with `create_control_rig_from_skeletal_mesh_or_skeleton`. Both factory methods take a `modular_rig` flag on 5.7.4 and 5.8.4.
 
 `UModularRigController` and `GetModularRigController` are present on both pins. Control Rig Physics, Control Rig Dynamics and Direct Mesh Controls stay in `ue-control-rig-physics` and need their own plugin and sign-off rules.

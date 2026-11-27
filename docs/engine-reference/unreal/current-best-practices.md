@@ -37,7 +37,7 @@ the `.uproject` disables stay disabled. Give the project as an absolute path.
 | Packaged build | `Engine/Binaries/DotNET/AutomationTool/AutomationTool.exe BuildCookRun … -platform=Win64` | `Engine/Build/BatchFiles/RunUAT.sh BuildCookRun … -platform=Linux` | `Engine/Build/BatchFiles/RunUAT.sh BuildCookRun … -platform=Mac` |
 
 The automation arguments are the same on every platform:
-`"<abs>/<Project>.uproject" -ExecCmds="Automation RunTests <Project>.; Quit" -unattended -nullrhi -stdout -FullStdOutLogOutput`.
+`"<abs>/<Project>.uproject" -ExecCmds="Automation RunTests <Project>.; Quit" -unattended -RenderOffScreen -muteaudio -stdout -FullStdOutLogOutput`. Never `-nullrhi`: the 5.7.4 editor asserts "Null assigned to TNotNull" under it.
 `RunTests` is a partial (substring) match. Each test prints
 `Test Completed. Result={<status>}`, and the run ends with
 `**** TEST COMPLETE. EXIT CODE: <n> ****` — exit code 0 means no test failed.

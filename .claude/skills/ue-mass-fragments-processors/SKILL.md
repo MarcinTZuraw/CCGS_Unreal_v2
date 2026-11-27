@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Mass fragments, processors and traits
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Mass Entity code lives in the engine module at `Engine/Source/Runtime/MassEntity` on both pins. On 5.8.4 there is also `Engine/Source/Runtime/Mass` (MassCore, MassEngine, MassSignals, MassDeveloper). The 5.7.4 plugin `Engine/Plugins/Runtime/MassEntity` is a deprecated stub (`DeprecatedEngineVersion` 5.5, empty `Modules`, `EnabledByDefault` false): its description says the code moved into the engine and the plugin does not need to be enabled. On 5.8.4 that plugin file is gone. Do not add a project dependency on the deprecated plugin.
 
 Gameplay, AI and crowd features still come from official plugins that are Experimental and `EnabledByDefault` false on both pins (`MassGameplay`, `MassAI`, `MassCrowd`). Enabling them needs `technical-director` sign-off, a lock, and "May I write this to [path]?".

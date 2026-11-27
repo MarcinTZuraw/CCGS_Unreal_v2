@@ -4,7 +4,7 @@ description: "Map test coverage to GDD critical paths, find fixed bugs lacking r
 owners: [qa-lead, qa-tester]
 argument-hint: "[update | audit | report]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Bash(bash "*/.claude/skills/regression-suite/../../hooks/yaml-helper.sh" resolve_config *)
+allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Bash(bash "*/.claude/skills/regression-suite/../../hooks/yaml-helper.sh" resolve_config *), Bash(python tools/ue_run.py *), Bash(py tools/ue_run.py *)
 model: sonnet
 ---
 
@@ -15,6 +15,8 @@ Resolved above — use as-is. No block → defaults in
 
 
 # Regression Suite
+
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
 
 This skill ensures that every bug fix is backed by a test that would have
 caught the original bug — and that the regression suite stays current as the

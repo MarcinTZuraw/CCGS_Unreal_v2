@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Weather state system (native)
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Unreal has no weather system; a native one is built from documented parts. Material Parameter Collections hold up to 1024 scalar and 1024 vector parameters that any material can read and that Blueprint or C++ updates once per change (Epic: Updating Material Parameter Collections through Blueprints; limitations section). Weather presets become data assets; one owner (a World Subsystem, see `ue-subsystems`) holds the current and target preset, blends values over a transition time, writes the MPC (cloud coverage, fog density, wetness, snow, wind direction/strength), updates component properties (clouds, fog, lights), raises events for gameplay and audio, and is the only thing saved or replicated. Wind for Niagara uses the documented Wind Force module with values read from the same source; foliage wind is covered by `ue-nanite-foliage` (Dynamic Wind plugin).
 
 ## Availability per engine pin

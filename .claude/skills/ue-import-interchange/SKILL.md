@@ -6,6 +6,8 @@ aliases: [ue-asset-import]
 ---
 # Experimental static-fixture Interchange workflow
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 **RUNTIME UNVERIFIED / full phase OPEN. No automatic import after a plan.**
 No global settings/plugin changes, rig/ABP generation, human fallback, slot setter,
 force overwrite, redirector consolidation or asset deletion. This is NOT an AAA

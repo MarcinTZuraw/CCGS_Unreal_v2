@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Play In Editor from editor Python
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Epic is explicit that Python runs only in the editor: it is not available in Play In Editor gameplay code, Standalone or cooked builds, so it can never be gameplay logic. What editor Python can do is drive the editor around a PIE session. `ULevelEditorSubsystem` (module LevelEditor) exposes `EditorRequestBeginPlay`, `EditorRequestEndPlay`, `EditorPlaySimulate` and `IsInPlayInEditor`; `UUnrealEditorSubsystem` exposes `GetEditorWorld` and `GetGameWorld`. In Python these appear in snake_case on the subsystem objects returned by `unreal.get_editor_subsystem(...)`. The Python plugin registers `unreal.register_slate_post_tick_callback`, `register_slate_pre_tick_callback` and `unregister_slate_post_tick_callback` (PySlate.cpp) for code that must wait across editor ticks.
 
 ## Availability per engine pin

@@ -45,6 +45,7 @@ engine has a native way.
 | `engine.name` | Launch | Capture | Output lands in | Never use | Scaffold needed |
 |---|---|---|---|---|---|
 | Godot 4 | `godot --path . --windowed --resolution 1280x720 <scene>.tscn` | `--write-movie <path>.png --quit-after <N>` | beside the given path, `<name>00000000.png` … | `--headless` | **none** |
+| Unreal 5.7.4 / 5.8.4 | `python tools/ue_run.py shot --engine <pin> --map /Game/Maps/<Map>` (runs `UnrealEditor.exe <uproject> <map> -game -RenderOffScreen -muteaudio -ResX=1280 -ResY=720`) | `-ExecCmds="HighResShot 1280x720"`; the runner waits for the PNG, then stops the process | `<project>/Saved/Screenshots/<Platform>/HighresScreenshot*.png`; `--copy-to` copies it | `-nullrhi` | **none** (the map must be saved; `/setup-engine` 7.5 creates `L_Start`) |
 
 ### Godot 4 — zero scaffold
 
@@ -63,6 +64,22 @@ autoload that on the wanted condition does
 `await RenderingServer.frame_post_draw`, then
 `get_viewport().get_texture().get_image().save_png(path)`, then
 `get_tree().quit()`.
+
+### Unreal Engine 5.7.4 / 5.8.4 — `tools/ue_run.py shot`
+
+```
+python tools/ue_run.py shot --engine 5.8 --map /Game/Maps/L_Start --copy-to production/qa/evidence/shop-panel/01-shop-open.png
+```
+
+The editor binary runs the map as a game (`-game`) and renders off screen
+(`-RenderOffScreen` keeps the real renderer, unlike `-nullrhi`, which renders
+nothing and crashes the 5.7.4 editor). `HighResShot` writes the PNG under the
+game project's `Saved/Screenshots/`; the runner waits up to `--seconds` (180)
+for a new file, copies it to `--copy-to` and stops the game. `--copy-to` is
+relative to the current folder, the kit root, where `production/qa/evidence/`
+lives (the `.uproject` folder is separate, see `/setup-engine` 7.5). No PNG within the time is `FAIL` with the log path —
+`Run result: NOT VERIFIED`. A packaged build is checked with
+`python tools/ue_run.py launch --archive <folder>` (it must reach `LoadMap`).
 
 ### OS capture fallback
 
@@ -119,6 +136,8 @@ not is a story that will be marked `NOT VERIFIED` every time.
 Godot does not install onto `PATH` on Windows. `engine.path` in
 `project.yaml` is where the editor lives; resolve it before concluding "no
 engine on this machine". Absence of a path is not absence of an engine.
+Unreal: `python tools/ue_engine_path.py` resolves `UE_ROOT_5_7` / `UE_ROOT_5_8`
+/ `UE_ROOT` or `engine.path_5_x` in `project.local.yaml`.
 
 ---
 

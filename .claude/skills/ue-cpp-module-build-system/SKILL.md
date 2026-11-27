@@ -168,8 +168,8 @@ public class MyGameTarget : TargetRules
     public MyGameTarget(TargetInfo Target) : base(Target)
     {
         Type = TargetType.Game;
-        DefaultBuildSettings = BuildSettingsVersion.V7;
-        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
+        DefaultBuildSettings = BuildSettingsVersion.V7;            // 5.7.4: V6
+        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8; // 5.7.4: Unreal5_7
         ExtraModuleNames.Add("MyGame");
     }
 }
@@ -177,8 +177,8 @@ public class MyGameTarget : TargetRules
 
 `Source/MyGameEditor.Target.cs` declares `MyGameEditorTarget` with the same body except `Type = TargetType.Editor;` and `ExtraModuleNames.AddRange(new string[] { "MyGame", "MyGameEditor" });`.
 
-- `BuildSettingsVersion.V7` is what 5.8 project templates emit (`Latest` also equals `V7`). Pin the explicit value; `Latest` changes meaning on every engine upgrade.
-- `EngineIncludeOrderVersion.Unreal5_8` selects the `UE_ENABLE_INCLUDE_ORDER_DEPRECATED_IN_5_8` define that keeps removed implicit engine includes available to your code. `Unreal5_1`–`Unreal5_5` are `[Obsolete]` and unsupported; `Unreal5_6` is deprecated. A module may override with `ModuleRules.IncludeOrderVersion`.
+- The two values follow the engine pin. **5.8.4:** `BuildSettingsVersion.V7` / `EngineIncludeOrderVersion.Unreal5_8` (what 5.8 project templates emit; `Latest` equals `V7`). **5.7.4:** `BuildSettingsVersion.V6` / `EngineIncludeOrderVersion.Unreal5_7`; `V7` and `Unreal5_8` do not exist in the 5.7.4 UBT and fail rules compilation with `error CS0117` (checked by building a blank C++ project on both pins, 2026-11-27). Pin the explicit value; `Latest` changes meaning on every engine upgrade. `python tools/ue_run.py new --engine 5.7|5.8` writes the right pair.
+- `EngineIncludeOrderVersion.Unreal5_8` selects (on 5.8.4) the `UE_ENABLE_INCLUDE_ORDER_DEPRECATED_IN_5_8` define that keeps removed implicit engine includes available to your code. `Unreal5_1`–`Unreal5_5` are `[Obsolete]` and unsupported; `Unreal5_6` is deprecated. A module may override with `ModuleRules.IncludeOrderVersion`. On 5.7.4 use `Unreal5_7`.
 
 | `BuildSettingsVersion` | Defaults it turns on |
 |---|---|

@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Skeleton compatibility and reimport conflicts
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 `USkeleton` stores a bone tree that every animation asset and skinned mesh on that skeleton depends on. The engine exposes `CompatibleSkeletons` (an array of soft pointers), `AddCompatibleSkeleton`, `AddCompatibleSkeletonSoft`, `RemoveCompatibleSkeleton`, `GetCompatibleSkeletons`, and `IsCompatibleMesh`. The header states that Compatible Skeletons is not bi-directional: skeleton A listing B can use animation that originated on B; the reverse is not implied.
 
 `IsCompatibleMesh` documents its own checks, including that the parent chain must match (a tree A->B->C fails against a ref pose A->C) and that more than 50 percent of bones must match. A reimport that changes the bone tree or parent chain so that `IsCompatibleMesh` becomes false is FAIL. Do not "fix" that by silently appending the old skeleton to `CompatibleSkeletons`.

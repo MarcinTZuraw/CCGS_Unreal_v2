@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # MetaSound Node Configuration, Templates and CAT
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Node Configuration lets a MetaSound node change its own inputs/outputs via the Details panel; Templates (5.8) are C++ UStructs that rebuild a MetaSound graph from designer-facing properties; CAT carries multichannel audio of any format in one pin type.
 
 ## Availability per engine pin

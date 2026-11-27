@@ -107,8 +107,8 @@ Say which of these you ran.
 3. **Regression test (optional but cheap once written):** a functional test in a test map can
    inject an action with the subsystem's input injection functions (for example
    `InjectInputForAction`) and assert the pawn moved. Run it with
-   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest Project.Functional Tests;Quit" -unattended -nullrhi -ReportExportPath="<dir>"`
-   (swap `-nullrhi` for `-RenderOffscreen` if the map needs a renderer).
+   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest Project.Functional Tests;Quit" -unattended -RenderOffScreen -muteaudio -ReportExportPath="<dir>"`
+   (never `-nullrhi`: it crashes the 5.7.4 editor; `python tools/ue_run.py test` wraps this run).
 4. **Ask the user** to start PIE, open the console, run `showdebug enhancedinput`, press the
    keys in question and report which contexts are active, their priorities and the action
    values. `Input.+key <Key>` injects a key press from the console when no device is handy.

@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Mass spawning
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Place `AMassSpawner` in the level and point it at official `UMassEntityConfigAsset` traits. Runtime API on both pins: `DoSpawning`, `DoDespawning`, `ClearTemplates`, `UnloadConfig`, `ScaleSpawningCount`, `GetCount`, `GetSpawningCountScale`. Editor-only `DEBUG_Spawn` / `DEBUG_Clear` are `WITH_EDITOR` and are not the headless proof. The spawner subsystem is `UMassSpawnerSubsystem`.
 
 Density can be scaled with `ScaleSpawningCount` and with the official cvar `ai.mass.scalability.SpawnDensityMultiplier` (present on both pins). Other official spawn-related cvars on both pins include `ai.mass.ForceSpawn`, `ai.mass.ForceDespawn`, and `ai.mass.ResetSpawning`. Confirm the exact spelling before use; do not invent names.

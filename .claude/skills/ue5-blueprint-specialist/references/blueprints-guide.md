@@ -83,12 +83,12 @@ WBP_HUD Construct -> Get Player Pawn -> Cast To BP_Player -> Bind Event to OnHea
 Say which of these you ran; describing a graph is not a test.
 
 1. **Compile every Blueprint headless:**
-   `UnrealEditor-Cmd <Project>.uproject -run=CompileAllBlueprints -unattended -nullrhi`
+   `UnrealEditor-Cmd <Project>.uproject -run=CompileAllBlueprints -unattended -RenderOffScreen -muteaudio`
    (`UnrealEditor-Cmd.exe` on Windows). Read the summary at the end of the log and every
    `Error` or `Warning` line that names your assets; don't rely on the exit code alone.
 2. **Validate assets:** `UnrealEditor-Cmd <Project>.uproject -run=DataValidation -unattended`.
 3. **Behavior:** if the project has functional tests or automation tests for this feature, run
-   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest <Filter>;Quit" -unattended -nullrhi -ReportExportPath="<dir>"`
+   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest <Filter>;Quit" -unattended -RenderOffScreen -muteaudio -ReportExportPath="<dir>"`
    and read the report. Otherwise ask the user to run PIE with a breakpoint (F9) on the node
    in question, and report whether it hit and the values in the Watch window. Print String on
    each branch is the quick fallback.

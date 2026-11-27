@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Motion Matching (Pose Search) and Chooser integration
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Motion Matching is a query-based pose selection system in the Pose Search plugin: the Motion Matching Anim Blueprint node queries channels defined by a schema (e.g. bone position and velocity) against animation stored in a Database asset; adding animation data increases fidelity without new state-machine logic.
 
 ## Availability per engine pin

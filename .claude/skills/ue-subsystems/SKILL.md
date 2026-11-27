@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Programming subsystems
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Subsystems are automatically instanced classes with managed lifetimes. Epic lists four lifetimes: Engine (`UEngineSubsystem`), Editor (`UEditorSubsystem`), GameInstance (`UGameInstanceSubsystem`) and LocalPlayer (`ULocalPlayerSubsystem`). The engine creates the subsystem with its owner, calls `Initialize()` when the owner initializes and `Deinitialize()` when it shuts down; after that the reference is dropped and the subsystem is garbage-collected if nothing else references it.
 
 ## Availability per engine pin

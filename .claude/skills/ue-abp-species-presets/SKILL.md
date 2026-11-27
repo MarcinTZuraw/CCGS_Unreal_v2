@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Animation Blueprint species presets
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Family characters (a cat preset reused for puma or lion, a horse-family preset, a hybrid that swaps only some layers) should share an Animation Blueprint structure through linked anim graphs and anim layers, not through a one-off copy of an entire AnimBP per mesh.
 
 Identifiers present on both pins:

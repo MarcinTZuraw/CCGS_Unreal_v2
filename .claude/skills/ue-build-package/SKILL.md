@@ -5,11 +5,13 @@ owners: [devops-engineer, release-manager, unreal-specialist, tools-programmer]
 aliases: [ue-packaging, ue-cook-iteration]
 argument-hint: "[editor|game|package] [platform] [config]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *), Write
+allowed-tools: Read, Glob, Grep, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(python tools/locks.py *), Bash(py tools/locks.py *), Bash(python tools/ue_run.py *), Bash(py tools/ue_run.py *), Write, Bash(python tools/ue_run.py *), Bash(py tools/ue_run.py *)
 model: sonnet
 ---
 
 # ue-build-package
+
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
 
 **Responsible agents:** `devops-engineer`, `release-manager`. Skill authored for this repo (UE 5.7.4 and 5.8.4 C++/Blueprint; differences in docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md); see THIRD_PARTY_NOTICES.md for sources consulted.
 
@@ -23,12 +25,23 @@ model: sonnet
 3. `Content/` and `SourceArt/`: follow the project's asset policy (art bible, `.claude/docs/technical-preferences.md`); reuse existing assets and propose-and-ask before creating any new binary asset.
 4. Verdict vocabulary: `PASS`, `CONCERNS`, `FAIL`, `NOT ASSESSED - <reason>` (an input you could not read or run is never a pass).
 
+## Runner (use first)
+
+`tools/ue_run.py` runs the commands below with the pin resolved from `project.yaml` / `EngineAssociation`, a timeout and one verdict line (`--json` for the full record):
+
+- Compile: `python tools/ue_run.py build --uproject <path>.uproject [--target game] [--config Shipping]` (FAIL `UBT RulesError: ...` names duplicate engine plugins; ENV_BLOCKED only for a Windows SDK error in the log).
+- Package: `python tools/ue_run.py package --uproject <path>.uproject --out <archive dir>` (RunUAT BuildCookRun; PASS needs `BUILD SUCCESSFUL` and exit 0).
+- Verify: `python tools/ue_run.py launch --archive <archive dir> [--seconds 180]` starts the packaged exe with `-log -RenderOffScreen -muteaudio -abslog=<archive>/CCGS-launch.log` and a timeout; PASS needs `LoadMap ... Load map complete` and no `Error:` line in that log.
+- Screenshot of the start map: `python tools/ue_run.py shot --uproject <path>.uproject --map /Game/Maps/L_Start --copy-to production/qa/evidence/<story>/01-start.png`.
+
+The raw commands in the Steps section are what the runner executes; use them directly only when the runner reports NOT_READY.
+
 ## Steps
 
 1. **Preflight (read-only).** Resolve: `.uproject` path, engine root (`UE_ROOT` env var or the Epic Games Launcher install path, as recorded in `.claude/docs/technical-preferences.md`; never hard-code a drive), free disk space (packaging needs tens of GB), no other editor/UBT instance running, clean working tree or an explicit approval to build dirty, project asset-policy checks green. Anything unresolved = `NOT ASSESSED - <what>`; do not guess paths. Never write to a drive or folder the user has not named.
 2. **Compile.** Editor target: `"<UE_ROOT>/Engine/Build/BatchFiles/Build.bat" <Project>Editor Win64 Development -Project="<path>.uproject" -WaitMutex`. Game target same with `<Project>`. Run in the background and read the log tail. Live Coding (Ctrl+Alt+F11 in the editor) is for function-body iteration only; header/reflection changes (`UCLASS`/`UPROPERTY`/`USTRUCT` layout) need an editor restart and a full build - say so instead of trusting a Live Coding "success".
 3. **Package.** `"<UE_ROOT>/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun -project="<path>.uproject" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -iostore -archive -archivedirectory="<out>" -utf8output -unattended` (use `Shipping` for release candidates; add `-map=` or cook settings per the packaging settings). Confirm each flag against the installed UAT `-help` output (`NOT SOURCEABLE` otherwise).
-4. **Verify the package.** Launch the packaged executable with `-log`, reach the main menu and one gameplay map, then read `Saved/Logs/*.log` for `Error`/`Fatal` and missing asset warnings; compare size to the previous build. No cooked `.pak/.ucas` is ever treated as source of truth.
+4. **Verify the package.** `python tools/ue_run.py launch --archive <out>` (or launch the packaged executable with `-log -RenderOffScreen -muteaudio`), reach the main menu and one gameplay map, then read `Saved/Logs/*.log` for `Error`/`Fatal` and missing asset warnings; compare size to the previous build. No cooked `.pak/.ucas` is ever treated as source of truth.
 5. **Record.** Write build number, config, duration, log path and result into `production/releases/` (ask before writing) and the journal; failures become a bug via `/bug-report`.
 6. **Long runs.** Builds and cooks exceed hook and tool time limits: start in the background, poll, never from a hook script.
 
@@ -92,7 +105,7 @@ You MUST use this skill when cook times or cook iteration must be improved.
 2. Preflight (read-only). Resolve: `.uproject` path, engine root (`UE_ROOT` env var or the Epic Games Launcher install path, as recorded in ...
 3. Compile. Editor target: `"<UE_ROOT>/Engine/Build/BatchFiles/Build.bat" <Project>Editor Win64 Development -Project="<path>.uproject" -WaitMutex`. Game ...
 4. Package. `"<UE_ROOT>/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun -project="<path>.uproject" -noP4 -platform=Win64 -clientconfig=Development ...
-5. Verify the package. Launch the packaged executable with `-log`, reach the main menu and one gameplay map, then read `Saved/Logs/*.log` for ...
+5. Verify the package. `python tools/ue_run.py launch --archive <out>`: launch the packaged executable with `-log`, reach the main menu and one gameplay map, then read `Saved/Logs/*.log` for ...
 6. Record. Write build number, config, duration, log path and result into `production/releases/` (ask before writing) and the journal; failures become a ...
 7. Long runs. Builds and cooks exceed hook and tool time limits: start in the background, poll, never from a hook script.
 8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.

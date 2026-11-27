@@ -25,6 +25,8 @@ metadata:
 
 # Plugin skill extraction: turning one Unreal plugin into many role-specific skills
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 One plugin holds far more usable knowledge than one skill: setup, workflows, pipeline hooks, budgets, pitfalls, per-pin differences, and a different angle for every role that touches it. This method looks at the plugin the way a game producer would, splits it into modules and content kinds, and turns each into a focused skill with a prompt, an engine mapping and evidence-based verification. The PCG topic skills are owned by another stream and are not part of this skill.
 
 ## Method inputs

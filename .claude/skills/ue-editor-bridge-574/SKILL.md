@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Editor bridge on UE 5.7.4 (no official MCP): Python and Remote Control
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Unreal MCP ships only with 5.8. On the 5.7.4 pin an agent can still reach the editor through two Epic-documented paths: Python scripts run by the editor (batch, headless via UnrealEditor-Cmd) and the Remote Control API, an HTTP server inside the editor that reads/writes properties and calls functions. Third-party MCP bridges are a separate owner decision (UnrealClaude is pending; chongdashu/unreal-mcp has no licence and must not be copied; EngineWire/ChiR24 and db-lyon/ue-mcp are MIT but not vetted in this kit).
 
 ## Availability per engine pin

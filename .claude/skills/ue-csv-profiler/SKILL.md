@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Engine CSV Profiler
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 `FCsvProfiler` lives in `Engine/Source/Runtime/Core/Private/ProfilingDebugging/CsvProfiler.cpp` on both pins. The console command registered there is `CsvProfile` (not a different spelling). Its argument handler accepts:
 
 - `START` — `BeginCapture(-1, ...)`

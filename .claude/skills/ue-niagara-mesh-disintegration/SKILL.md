@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Niagara mesh disintegration
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 No Epic page describes a complete disintegration effect; the recipe uses documented parts. Spawn on the mesh: Skeletal Mesh Location / Sample Skeletal Mesh Surface or Skeleton, Static Mesh Location / Sample Static Mesh, Static Mesh Velocity (data interfaces `UNiagaraDataInterfaceSkeletalMesh`, `UNiagaraDataInterfaceStaticMesh`). Initialize/Update Mesh Reproduction Sprite make sprites that reproduce the mesh surface: Render Alignment Custom, Facing Mode Custom Facing, Custom Facing Vector Mask 1,1,1, square skeletal mesh UVs assumed, Overwrite Intrinsic Variables for non-animating meshes, and `Niagara_MeshReproductionSpriteUVs` in the material. Motion and removal: Curl Noise Force, Kill Particles, Kill Particles in Volume. The mesh itself fades with a material dissolve driven by the same parameter.
 
 ## Availability per engine pin

@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # IK Rig setup for character and animal-family skeletons
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 An IK Rig (`UIKRigDefinition`) describes one skeleton: the preview mesh, the retarget root, named retarget chains, goals, and a solver stack. A later IK Retargeter asset then points at a source IK Rig and a target IK Rig. Family transfers such as cat to puma or lion, or members of a horse family, start here: each species gets its own IK Rig with the same chain names before any clip is duplicated.
 
 Do not use this skill to run the batch retarget (`ue-ik-batch-retarget-python`), to author Control Rig (`ue-control-rig-authoring`), or to decide skeleton compatibility after a reimport (`ue-skeleton-reimport-compat`).

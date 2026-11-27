@@ -16,6 +16,8 @@ source: "CCGS original written from Epic documentation (2026-11-16); references/
 
 # Mover plugin (next-gen character movement)
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Mover supports modular actor movement with rollback networking through the Network Prediction Plugin or Chaos networked physics. Epic intends it to eventually replace the Character Movement Component (CMC), but it is Experimental; a README lives in Engine/Plugins/Experimental/Mover/ and a Mover Examples plugin ships example content.
 
 ## Availability per engine pin

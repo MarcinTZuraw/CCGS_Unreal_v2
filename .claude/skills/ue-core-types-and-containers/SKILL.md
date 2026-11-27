@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Core types: strings and containers
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Epic documents three string classes with different jobs. `FName` is a case-insensitive, immutable handle into a global name table (index plus instance number), compared by index and therefore cheap. `FText` is the localization-aware type for every user-facing string; `FText::AsCultureInvariant` / `INVTEXT` make non-localized text. `FString` is the only mutable, searchable string and therefore the most expensive. `TArray` is a value-type sequence container, `TMap` stores key/value pairs (`TMultiMap` allows duplicate keys) and `TSet` stores unique values; map and set keys need `operator==` and a non-member `GetTypeHash` overload, or custom KeyFuncs.
 
 ## Availability per engine pin

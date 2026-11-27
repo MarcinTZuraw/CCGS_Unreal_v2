@@ -17,6 +17,8 @@ engine-pin: "Unreal Engine 5.8"
 
 # Unreal Behavior Trees, EQS and StateTree
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Author NPC decision-making in UE5: a Behavior Tree reads a Blackboard, decorators gate
 branches, services keep keys fresh, EQS picks locations or targets, and an AIController runs
 it all. StateTree is the alternative for mode-based AI. Targets **UE 5.8**.
@@ -132,10 +134,10 @@ Say which of these you actually ran; reading the assets is not a test.
    a Functional Test actor whose test waits a few seconds and then checks the Blackboard key or
    the NPC's distance to the target before calling `FinishTest`. Run it headless and read the
    exit status and report:
-   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest Project.Functional Tests;Quit" -unattended -nullrhi -ReportExportPath="<dir>"`.
+   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest Project.Functional Tests;Quit" -unattended -RenderOffScreen -muteaudio -ReportExportPath="<dir>"`.
    Run `-ExecCmds="Automation List;Quit"` first if the test path is unclear. The **Functional
-   Testing Editor** plugin must be enabled. If the map won't run without a renderer, swap
-   `-nullrhi` for `-RenderOffscreen` (needs a GPU).
+   Testing Editor** plugin must be enabled. Never use
+   `-nullrhi` (it crashes the 5.7.4 editor); `python tools/ue_run.py test` wraps this run.
 4. **When a run in the editor is needed, ask the user** to start PIE, press the apostrophe key
    for the Gameplay Debugger (or open the Behavior Tree editor while PIE runs), and report which
    branch is highlighted and the live Blackboard values. EQS results also show in the Visual

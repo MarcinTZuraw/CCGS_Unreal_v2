@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Substrate materials
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Substrate is a modular, physically grounded material framework replacing fixed shading models. Two rendering paths: Adaptive GBuffer (per-pixel topology, layered closures on modern hardware) and Blendable GBuffer (simplified fallback for broad platform support).
 
 ## Availability per engine pin

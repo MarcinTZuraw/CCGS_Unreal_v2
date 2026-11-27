@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # UAT BuildCookRun official flag profiles
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 `ue-build-package` already gives one default `RunUAT.bat BuildCookRun` line. This skill selects and proves an official flag profile (Development vs Shipping, cook/stage/pak/IoStore combinations) using the spellings registered in UAT source.
 
 Global flags (exact case, both pins, `Program.cs` / `Automation.cs`): `-UTF8Output`, `-NoP4`, and BuildCookRun `-unattended`. Do not invent a lowercase `-utf8output` or `-noP4` as a different flag. `-NoP4` is the registered global switch (`AutomationToolCommandLine.IsSetGlobal("-NoP4")`).

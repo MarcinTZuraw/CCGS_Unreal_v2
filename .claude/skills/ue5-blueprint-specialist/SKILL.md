@@ -19,6 +19,8 @@ source: CCGS_Unreal_v2
 
 # UE5_BLUEPRINT_SPECIALIST
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Pakiet procedury dla grafów Blueprint. Nie tworzy zasobu, którego nie ma w projekcie.
 
 ## Availability per engine pin

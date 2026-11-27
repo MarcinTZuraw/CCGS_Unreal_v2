@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Control Rig Physics, Dynamics and Direct Mesh Controls
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Control Rig gains physics-driven animation: Control Rig Physics (world collisions in 5.7; forces and layered behaviour in 5.8) and the lightweight particle-based Control Rig Dynamics solver for cosmetic secondary motion (Epic cites 5x runtime improvement over existing solutions).
 
 ## Availability per engine pin

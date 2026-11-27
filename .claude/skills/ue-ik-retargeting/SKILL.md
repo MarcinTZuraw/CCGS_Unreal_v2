@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # IK Rig retargeting (5.7/5.8 changes)
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 The IK Retargeter transfers animation across characters with an op stack. 5.7 focused on runtime performance and proportion/ground contact; 5.8 on feet and per-context overrides.
 
 ## Availability per engine pin

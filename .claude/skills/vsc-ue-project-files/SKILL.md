@@ -25,6 +25,8 @@ metadata:
 
 # VS Code: generating Unreal project files and running build/editor tasks
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Launcher installs have no `GenerateProjectFiles.bat`; UBT itself generates the VS Code workspace. Build and editor tasks should call the active pin's binaries through the CCGS engine binding.
 
 ## Inputs and tools

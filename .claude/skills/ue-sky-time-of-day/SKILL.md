@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Sky and time of day (native)
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 A native day/night cycle needs four documented parts: a Sky Atmosphere component (physically based sky and aerial perspective), one Directional Light with Atmosphere Sun Light enabled and Atmosphere Sun Light Index 0 (sun) and optionally a second with index 1 (moon), a movable Sky Light with Real Time Capture (dynamic diffuse and specular sky lighting; time-sliced over frames, `r.SkyLight.RealTimeReflectionCapture.TimeSlice`), and Exponential Height Fog (needs Support Sky Atmosphere Affecting Height Fog in Project Settings to be lit by the atmosphere). Time of day is then just the sun (and moon) rotation plus intensity/colour curves driven by one game-time value. There is no native star field or moon disc material: those are project-authored sky materials (NOT SOURCEABLE as an engine feature).
 
 ## Availability per engine pin

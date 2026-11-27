@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # PCG Framework (5.7 Production Ready, 5.8 additions)
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 PCG is Epic's procedural content framework (graphs evaluated in-editor or at runtime). This skill covers what changed in 5.7/5.8; the kit's district generator and level tools should prefer these documented nodes over custom code.
 
 ## Availability per engine pin

@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Recording demonstrations and imitation training
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Record with `ULearningAgentsRecorder`: `MakeRecorder` / `SetupRecorder` against a manager and interactor, then `BeginRecording`, `AddExperience` each step, and `EndRecording` (or `EndRecordingAndDiscard`). `IsRecording` and `GetRecordingAsset` exist on both pins. The asset type is `ULearningAgentsRecording`, which can report `GetRecordNum`, `GetRecordStepNum`, and per-step observation/action vectors with compatibility hashes.
 
 Imitation uses `ULearningAgentsImitationTrainer` (`MakeImitationTrainer`, `BeginTraining` with the `ULearningAgentsRecording`, `IterateTraining`, `EndTraining`, `IsTraining`, `HasTrainingFailed`). Those methods exist on both 5.7.4 and 5.8.4.

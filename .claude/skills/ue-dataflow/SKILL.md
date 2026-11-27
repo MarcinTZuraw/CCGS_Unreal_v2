@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Dataflow graphs (Chaos assets) and Chaos Flesh
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Dataflow is a pull-based node graph: nodes produce cached outputs from their inputs. It procedurally authors simulation assets; Chaos Cloth, Destruction, Flesh and Hair share it.
 
 ## Availability per engine pin

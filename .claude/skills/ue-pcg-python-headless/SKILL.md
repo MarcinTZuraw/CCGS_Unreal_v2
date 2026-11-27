@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Headless PCG generate proof
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 There is no official `PCGCommandlet` in the installed 5.7.4 or 5.8.4 PCG trees. Headless proof uses the editor command-line process `UnrealEditor-Cmd` with `-ExecutePythonScript=` pointing at a project-local Python file. On 5.7.4 NEVER pass `-nullrhi` (Null can be assigned to TNotNull and abort the run). Use `-RenderOffScreen` on both pins unless a later, sourced check on that exact binary says otherwise.
 
 The script must resolve a `UPCGComponent`, call its Blueprint-callable generate API, wait until generation finishes, count spawned instances from managed resources or ISM components, measure wall time, and print one machine-readable line:

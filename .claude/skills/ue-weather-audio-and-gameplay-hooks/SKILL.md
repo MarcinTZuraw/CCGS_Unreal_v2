@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Weather audio and gameplay hooks (native)
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Audio and gameplay should listen to the weather owner's events and values instead of polling materials. MetaSound sources expose inputs that gameplay sets on the Audio Component (float/bool/int parameter setters; see `ue-metasounds`), so one rain MetaSound can crossfade light to heavy rain from a single intensity input, and wind layers follow wind strength. Thunder is scheduled from the lightning event with a distance-based delay. Gameplay hooks (movement friction when wet, AI sight range in fog, fire extinguishing in rain, shelter detection) subscribe to the same delegates and read the same values; each hook is a design decision recorded in the GDD.
 
 ## Availability per engine pin

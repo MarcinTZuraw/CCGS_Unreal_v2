@@ -113,7 +113,7 @@ check.
    macOS: `Engine/Build/BatchFiles/Mac/Build.sh <Project>Editor Mac Development ...`). Fix
    every error and every warning in files you touched.
 2. **Run the tests headless:**
-   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest MyGame;Quit" -unattended -nullrhi -nosplash -ReportExportPath="<dir>"`.
+   `UnrealEditor-Cmd <Project>.uproject -ExecCmds="Automation RunTest MyGame;Quit" -unattended -RenderOffScreen -muteaudio -nosplash -ReportExportPath="<dir>"`.
    `RunTest` takes a full name, a dotted prefix, `Test1+Test2`, or `Group:<name>`. Read the
    JSON report or the `Test Completed` lines in the log, and confirm the expected tests ran: a
    wrong filter runs nothing and still looks clean.

@@ -20,6 +20,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Unreal Niagara VFX
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Build UE5 effects that gameplay can spawn, drive and clean up, and that keep rendering where
 the camera actually looks. Upstream text targeted **UE 5.8**; the availability table below gives the per-pin status for 5.7.4 and 5.8.4. Niagara replaced Cascade, which is deprecated.
 

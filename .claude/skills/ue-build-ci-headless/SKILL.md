@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # CI headless packaging (not test runs)
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 This skill proves a headless **package** job on CI. It does not run Automation, Functional or Gauntlet tests and does not replace `ue-headless-tests` or `scripts/run_tests.py`. If the job also needs tests, hand that part to `ue-headless-tests` and keep this proof about cook/stage/archive.
 
 Official unattended packaging flags (both pins, exact case):

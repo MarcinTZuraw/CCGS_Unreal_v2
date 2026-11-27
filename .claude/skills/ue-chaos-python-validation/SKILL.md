@@ -14,6 +14,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Headless and Python validation for Chaos
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 On both pins the official Python plugin is `PythonScriptPlugin` (Beta, `EnabledByDefault` false). Enable it only after sign-off, a lock, and "May I write this to [path]?". Official library APIs on `UPythonScriptLibrary` include `IsPythonAvailable`, `IsPythonConfigured`, `IsPythonInitialized`, and `ExecutePythonCommand`. Confirm `IsPythonAvailable` before treating a script failure as a Chaos failure.
 
 Command line, confirmed in `EditorPythonExecuter.cpp` on both pins:

@@ -161,7 +161,7 @@ jobs:
       - name: Run Automation Tests
         run: |
           "$UE_ROOT/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "${{ github.workspace }}/[ProjectName].uproject" \
-            -nullrhi -muteaudio \
+            -RenderOffScreen -muteaudio \
             -ExecCmds="Automation RunTests [ProjectName].; Quit" \
             -unattended -stdout -FullStdOutLogOutput
         shell: bash --noprofile --norc -eo pipefail "{0}"

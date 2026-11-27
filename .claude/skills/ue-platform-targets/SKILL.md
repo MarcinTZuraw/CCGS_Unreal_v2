@@ -13,6 +13,8 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 
 # Platform targets and device profiles
 
+> **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
+
 Platform scaling is configured with device profiles: Epic recommends a project `Config/DefaultDeviceProfiles.ini` overriding the engine `BaseDeviceProfiles.ini`, with iOS and Android selecting profiles through selector plugins (default iOSDeviceProfileSelector / AndroidDeviceProfileSelector) and memory buckets (for example `DefaultMemoryBucket_MinGB`) for memory-based options. SDKs can be distributed with AutoSDK: UnrealBuildTool selects its preferred SDK version per platform, developers sync a separate AutoSDK tree and set `UE_SDKS_ROOT`. 5.8 adds experimental Windows ARM64 game targets: native ARM64 or ARM64EC (interoperates with x64 DLLs), single or combined builds via `RunUAT BuildCookRun -clientarchitecture=...`; the editor itself does not run on ARM64.
 
 ## Availability per engine pin
