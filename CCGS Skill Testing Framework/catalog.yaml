@@ -9444,6 +9444,222 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-riged-control-rig-runtime
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["riged", "control", "rig", "runtime", "driven", "component", "proven", "crruntime", "line", "ucontrolrigcomponent", "ucontrolrig", "complements", "physics", "authoring"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-physics-control
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["riged", "physics", "control", "component", "asset", "proven", "physctrl", "line", "uphysicscontrolcomponent", "uphysicscontrolasset", "beta", "experimental"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-ik-runtime
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["riged", "ik", "runtime", "driven", "uikrigcomponent", "proven", "ikruntime", "line", "setikriggoal", "complements", "setup", "retargeting", "uikretargetercomponent", "exists"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-editor-utility-widget
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-lead, engine-programmer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [cpp]
+    keywords: ["riged", "editor", "utility", "widget", "spawned", "proven", "line", "ueditorutilitywidget", "ueditorutilitysubsystem", "spawnandregistertab", "complements", "tools"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-editor-utility-blueprint
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [blueprint]
+    keywords: ["riged", "editor", "utility", "blueprint", "object", "widget", "proven", "eubp", "line", "ueditorutilityblueprint", "ueditorutilityobject", "ueditorutilitytask", "tryrun", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-editor-scripting-libs
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["riged", "editor", "scripting", "libs", "utilities", "unrealed", "subsystems", "called", "proven", "scriptlibs", "line", "ueditorassetlibrary", "ueditorassetsubsystem", "ueditoractorsubsystem"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-python-editor
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-lead, engine-programmer]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [python]
+    keywords: ["riged", "python", "editor", "commandlet", "executed", "proven", "line", "executepythonscript", "pythonscript", "complements", "plugin", "beta", "default"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-scriptable-tools
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [engine-programmer, qa-lead]
+    plugin: "none"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["riged", "scriptable", "tools", "enabled", "tool", "class", "proven", "scripttools", "line", "uscriptableinteractivetool", "uscriptabletoolseditormode", "both", "plugins", "beta"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-material-functions
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [art-director, tools-programmer]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["riged", "material", "functions", "function", "assets", "identified", "instanced", "proven", "matfunc", "line", "umaterialfunctioninterface", "umaterialfunction", "umaterialfunctioninstance", "complements"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-material-layers
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: art-director
+    consumers: [engine-programmer]
+    plugin: "none"
+    role: ["env-art", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["riged", "material", "layers", "layer", "blend", "assets", "proven", "matlayer", "line", "umaterialfunctionmateriallayer", "umaterialfunctionmateriallayerblend", "instances", "complements", "functions"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-mpc
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: engine-programmer
+    consumers: [gameplay-programmer, art-director]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["riged", "mpc", "material", "parameter", "collection", "read", "runtime", "proven", "line", "setters", "ukismetmateriallibrary", "umaterialparametercollection"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-riged-mid-runtime
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [engine-programmer, art-director]
+    plugin: "none"
+    role: ["programming", "env-art"]
+    engine: ["5.7", "5.8"]
+    content_kind: [material]
+    keywords: ["riged", "mid", "runtime", "material", "instance", "created", "parameterised", "proven", "line", "createdynamicmaterialinstance", "several", "owners", "setters", "live"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
