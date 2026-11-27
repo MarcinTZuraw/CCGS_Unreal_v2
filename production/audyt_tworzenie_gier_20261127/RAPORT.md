@@ -12,13 +12,13 @@ Drzewo: `ccgs-aaa-ue574-20261107`, baza `92a46fb` (548 skilli, 40 agentów, 206 
 | GDD / systemy | game-designer, systems-designer | `/map-systems`, `/design-system`, `/quick-design`, `/review-all-gdds` | T (szablony) | nie dotyczy |
 | Backlog / zadania | producer | `/create-epics`, `/create-stories`, `/sprint-plan`, `tools/team.py task` | T | `team.py validate` = 0 błędów |
 | Bootstrap projektu UE | technical-director, unreal-specialist | `/setup-engine` (krok 7.5 tylko Godot) | N (B2, technika) | projekt założony ręcznie; `ue_engine_path.py` = CONSISTENT |
-| C++ + UBT | gameplay-/engine-programmer | `ue-cpp-*`, `ue-build-package` | T (Build.bat prozą, runner) | FAIL przed B1 (próba 1: wzorzec tylko dla 5.8, próba 2: RulesError z wtyczek silnika); po B1 pusty projekt C++ buduje się na 5.7.4 (część techniczna) |
-| Blueprinty | ue-blueprint-specialist | `ue-bp-*`, `ue-editor-bridge-574` | częściowo (Python) | czeka na ponowienie |
-| Import zasobów | technical-artist, tools-programmer | `ue-import-interchange`, `tools/ue_fixture_import.py` | T | czeka na ponowienie |
-| Poziom / świat | level-designer, world-builder | `ue-world-*`, `ue-pcg-*` | częściowo (Python) | czeka na ponowienie |
-| UI / audio / AI | ue-umg-specialist; audio-director; ai-programmer | `ue-umg-*`, `ue-audio-*`, `ue-behavior-trees`, `ue-cpp-state-trees` | prozą | czeka na ponowienie |
-| Testy automatyczne | qa-lead | `ue-automation-tests`, `ue-headless-tests` | T | przed B1 ENV_BLOCKED ze złą diagnozą (W2); test `Project.Smoke.AddScore` jest napisany |
-| Build / package | devops-engineer, release-manager | `ue-build-*` (12) | prozą (RunUAT) | czeka na ponowienie |
+| C++ + UBT | gameplay-/engine-programmer | `ue-cpp-*`, `ue-build-package` | T (Build.bat prozą, runner) | PASS 2026-11-27 po B1 (Build.bat SmokeGameEditor, kod 0; `logs/10_build_editor_go.log`); wcześniej FAIL (W1, B1) |
+| Blueprinty | ue-blueprint-specialist | `ue-bp-*`, `ue-editor-bridge-574` | częściowo (Python, brak gotowego skryptu: S1) | PASS: `BP_SmokeActor` z klasy C++ utworzony i skompilowany przez `-ExecutePythonScript` (`logs/20_editor_python_bp_map.log`) |
+| Import zasobów | technical-artist, tools-programmer | `ue-import-interchange`, `tools/ue_fixture_import.py` | T | nie testowano w tym przebiegu |
+| Poziom / świat | level-designer, world-builder | `ue-world-*`, `ue-pcg-*` | częściowo (Python) | PASS: mapa `/Game/Maps/SmokeMap` z BP, PlayerStart i światłem zapisana tym samym skryptem |
+| UI / audio / AI | ue-umg-specialist; audio-director; ai-programmer | `ue-umg-*`, `ue-audio-*`, `ue-behavior-trees`, `ue-cpp-state-trees` | prozą | nie testowano w tym przebiegu |
+| Testy automatyczne | qa-lead | `ue-automation-tests`, `ue-headless-tests` | T | PASS 1/1 `Project.Smoke.AddScore` przez `run_tests.py` (z `--no-build` i z własnym buildem runnera); diagnoza SDK nadal błędna przy nieudanym buildzie (W2) |
+| Build / package | devops-engineer, release-manager | `ue-build-*` (12) | prozą (RunUAT) | PASS: BuildCookRun Win64 Development, BUILD SUCCESSFUL, 0 błędów, 4 ostrzeżenia środowiska (E1); gra z paczki wczytała `SmokeMap`, 0 linii `Error:` |
 | QA / wydanie | qa-lead, release-manager, producer | `/qa-plan`, `/release-checklist`, `/team-release` | T | specjalista Unreal dodany (W3) |
 | „Zobacz grę” (Visual/UI) | qa-tester | `.claude/docs/run-and-observe.md` | N dla Unreal (B3, technika) | nie dotyczy |
 
@@ -88,14 +88,26 @@ Co działa (sprawdzone skryptem statycznym): 40 agentów i 548 skilli nie mają 
 
 Gotowy wzorzec plików projektu i test: `<SCRATCH>\ccgs_test_gry_20261127\SmokeGame` (aktor `ASmokeActor`, test `Project.Smoke.AddScore`, `GameDefaultMap=/Game/Maps/SmokeMap`).
 
-## 4. Test dymny 5.7.4: stan
+## 4. Test dymny 5.7.4: wynik (ponowienie 2026-11-27, 07:39–07:52 UTC)
 
-| Krok | Wynik |
-|---|---|
-| Założenie projektu | brak narzędzia w CCGS (B2), projekt zrobiony według wzorca ze skilla; `ue_engine_path.py` = CONSISTENT (`logs/00_ue_engine_path.txt`) |
-| Kompilacja C++ | próba 1: FAIL (W1); próba 2: FAIL (B1, środowisko); po B1 pusty projekt buduje się (część techniczna) |
-| Test automatyczny (runner CCGS) | ENV_BLOCKED, zła diagnoza SDK (W2), `logs/03_ccgs_run_tests_automation.log` |
-| Blueprint, mapa, paczka Win64 | czekają na sygnał do ponowienia testu |
+Środowisko: 5.7.4, wtyczki silnika po porządku w części technicznej (11 przeniesionych: 4 duplikaty i 7 wywracających edytor; pozostałe 112 się ładują). Projekt gry: `<SCRATCH>\ccgs_test_gry_20261127\SmokeGame`. `tools/ue_run.py` nie było jeszcze w drzewie, więc każdy krok szedł ścieżką opisaną w skillach (`ue-build-package`, `ue-headless-tests`, `-ExecutePythonScript` według skilli `ue-*-python-*`). Flagi: `-RenderOffScreen -muteaudio`, bez `-nullrhi` i `-nosound` (wyjątek: runner sam nie dodaje `-muteaudio`, W2). Logi w `<SCRATCH>\ccgs_test_gry_20261127\logs`.
+
+| Krok | Wynik | Dowód |
+|---|---|---|
+| Założenie projektu | brak narzędzia w CCGS (B2; folder `ue-game-bootstrap` pusty, W7); projekt zrobiony ręcznie według wzorca; `ue_engine_path.py` = CONSISTENT | `00_ue_engine_path.txt` |
+| Kompilacja C++ (Build.bat SmokeGameEditor Win64 Development) | **PASS**, kod 0, 224 s, próba 1 | `10_build_editor_go.log` |
+| Blueprint + mapa (edytor, `-ExecutePythonScript`) | **PASS**, próba 1: `BP_SmokeActor` (rodzic `ASmokeActor`) skompilowany i zapisany, mapa `SmokeMap` zapisana, kod 0. Skrypt trzeba było napisać od zera (S1). Przy starcie edytora 6 linii `LogAutomationTest: Error: Condition failed` przed wczytaniem projektu (E2) | `20_editor_python_bp_map.log`, `SmokeGame/Saved/Smoke/bp_map_result.json` |
+| Test automatyczny (`run_tests.py --engine 5.7 --mode automation --filter Project.Smoke`) | **PASS** 1/1, próba 1 z `--no-build`; kontrolnie także z buildem runnera: PASS 1/1 | `30_run_tests_automation_go.log`, `31_run_tests_with_build.log` |
+| Paczka (RunUAT BuildCookRun Win64 Development, `-pak -iostore -archive -map=/Game/Maps/SmokeMap`) | **PASS**, BUILD SUCCESSFUL, kod 0, 0 błędów, 4 ostrzeżenia o zdublowanych wtyczkach Marketplace (E1), 4 min 37 s | `40_package_win64_dev.log` |
+| Uruchomienie gry z paczki (`-log -RenderOffScreen -muteaudio`, 45 s, potem zamknięcie) | **PASS**: `LoadMap /Game/Maps/SmokeMap` zakończone, 0 linii `Error:`; brak narzędzia CCGS do tego kroku (S2) | `50_packaged_run.log` |
+
+Braki ujawnione w tym przebiegu:
+
+- **W2 (potwierdzone, technika).** `run_tests.py`, `one_engine()`: warunek `SDK_BLOCK_RE.search(btext) or (sdk and not sdk.get("meets_required"))` zwraca ENV_BLOCKED „Windows SDK” przy każdym nieudanym buildzie, bo na tym PC `meets_required` jest False (wymagany 10.0.22621.0, kompletny 10.0.19041.0, niekompletny 10.0.26100.0), a build 5.7.4 mimo to przechodzi. Poprawka: ENV_BLOCKED tylko przy trafieniu `SDK_BLOCK_RE`; dane SDK dołączać jako kontekst; RulesError dawać jako FAIL z powodem „UBT RulesError”. `automation_cmd()` dodaje `-muteaudio`. Test: fikstura logu z RulesError i z błędem SDK w `tools/test_ue_headless_tests.py`.
+- **S1 (technika, z W7).** Brak gotowego skryptu „Blueprint z klasy C++ + mapa startowa” w CCGS. Wzorzec działający na 5.7.4: `SmokeGame/Scripts/smoke_bp_map.py` (BlueprintFactory z `parent_class`, `BlueprintEditorLibrary.compile_blueprint`, `LevelEditorSubsystem.new_level` / `save_current_level`, `EditorActorSubsystem.spawn_actor_from_class`, na końcu `SystemLibrary.quit_editor`). Proponowane miejsce: pakiet `ue-game-bootstrap` (W7) albo etap `editor-python` w `tools/ue_run.py`.
+- **S2 (technika).** `ue-build-package` wymaga dowodu „gra z paczki doszła do pierwszej mapy bez `Error:`”, ale nie podaje komendy ani narzędzia. Poprawka: etap `run` w `tools/ue_run.py` (exe z `-log -RenderOffScreen -muteaudio -abslog=<log>`, limit czasu, zamknięcie procesu, sprawdzenie `LoadMap ... complete` i braku `Error:`) oraz jedna linia komendy w skillu.
+- **E1 (środowisko, technika).** Zdublowane wtyczki Marketplace w silniku 5.7: MossPlugin, PlantingSystem, RestartEditor, ScreenFade (kopie w `Engine/Plugins/Marketplace` i `_MarketplaceQuarantine_20260805`). Nie blokują, tylko ostrzeżenia przy cookowaniu.
+- **E2 (silnik/środowisko, technika).** 6 linii `LogAutomationTest: Error: Condition failed` przy starcie edytora, zaraz po wczytaniu wtyczek (FabLauncher), przed projektem. Nie wpływa na wyniki; do sprawdzenia, która wtyczka silnika je wypisuje.
 
 ## 5. Znane 22 nieudane testy (nie badano ponownie)
 
