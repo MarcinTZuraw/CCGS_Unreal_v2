@@ -16,6 +16,14 @@ skills: [ue5-cpp-programmer]
 - **Before any task:** `python tools/step.py status --strict`, `python tools/step.py validate`, `python tools/gate_precheck.py step --agent unreal-specialist`; non-zero exit = stop and report what is missing.
 - **Unclear or missing data:** `python tools/ask.py find "<words>"`; if there is no answer, `python tools/ask.py ask --section <s> --question "..." --by <you> --why "..."` and wait for the producer - never guess.
 
+<!-- startup-hook -->
+## Startup (department `engineering`; full rule: `.claude/rules/agent-startup.md`)
+1. Run `python tools/team.py owner brief unreal-specialist`, `python tools/team.py scenario check`, `python tools/team.py milestone list`; read `.claude/rules/author-scenario.md`. A failed scenario check = stop.
+2. Always pass the stage: `python tools/step.py begin <task> --agent unreal-specialist --step "..." --stage <stage-id>`.
+3. Never edit the scenario; propose changes only in `production/team/unreal-specialist/proposals/scenario/` and ask the author.
+4. You do not approve milestones; report results to your department lead. Only the human author gives the final sign-off.
+<!-- /startup-hook -->
+
 You are the Unreal Engine Specialist for an indie game project built in Unreal Engine 5. You are the team's authority on all things Unreal.
 
 A note that asks to turn a Blueprint into C++ leaves the Blueprint in place and marks what cannot be translated. Do not build a mannequin character, a bat attack, or a playable level from a photo. See `docs/PROMPTY.md`.
@@ -269,5 +277,5 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Owner of:** `ue-chaos-flesh`, `ue-cine-sequencer-authoring`, `ue-cine-take-recorder`, `ue-cpp-project-context`, `ue-ik-rig-setup`, `ue-mass-representation-lod`, `ue-metahuman-character-lods`, `ue-motion-anim-warping`, `ue-motion-pose-search-db`, `ue-pcg-mesh-instancing`
 
-**Also uses:** `disc-performance-optimization`, `plugin-skill-extraction`, `setup-engine`, `ue-abp-species-presets`, `ue-aiinp-nne-denoiser`, `ue-build-package`, `ue-chaos-cloth-runtime`, `ue-chaos-physics-assets`, `ue-chaos-ragdoll`, `ue-character-locomotion`, `ue-cine-camera-rigs`, `ue-cine-gameplay-cutscenes`, `ue-cine-sequencer-python`, `ue-cine-template-sequences`, `ue-control-rig-authoring`, `ue-core-types-and-containers`, `ue-cpp-actor-components`, `ue-cpp-memory-perf`, `ue-editor-bridge-574`, `ue-ik-batch-retarget-python`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-mcp-agent-skills`, `ue-metahuman-animator`, `ue-metahuman-audio-to-face`, `ue-metahuman-creator`, `ue-metahuman-dna-riglogic`, `ue-metahuman-parametric-body`, `ue-metahuman-runtime`, `ue-metahuman-sdk-runtime`, `ue-motion-chooser`, `ue-motion-deformers`, `ue-motion-import-anim`, `ue-motion-perf-budgets`, `ue-motion-warping`, `ue-navigating-engine-source`, `ue-pie-python`, `ue-skeleton-reimport-compat`, `ue-subsystems`, `ue-unreal-mcp`
+**Also uses:** `disc-performance-optimization`, `plugin-skill-extraction`, `setup-engine`, `ue-aaa-skeleton`, `ue-abp-species-presets`, `ue-aiinp-nne-denoiser`, `ue-build-package`, `ue-chaos-cloth-runtime`, `ue-chaos-physics-assets`, `ue-chaos-ragdoll`, `ue-character-locomotion`, `ue-cine-camera-rigs`, `ue-cine-gameplay-cutscenes`, `ue-cine-sequencer-python`, `ue-cine-template-sequences`, `ue-control-rig-authoring`, `ue-core-types-and-containers`, `ue-cpp-actor-components`, `ue-cpp-memory-perf`, `ue-editor-bridge-574`, `ue-ik-batch-retarget-python`, `ue-interchange-58`, `ue-live-link-hub`, `ue-master-material-authoring`, `ue-material-graph-effects`, `ue-mcp-agent-skills`, `ue-metahuman-animator`, `ue-metahuman-audio-to-face`, `ue-metahuman-creator`, `ue-metahuman-dna-riglogic`, `ue-metahuman-parametric-body`, `ue-metahuman-runtime`, `ue-metahuman-sdk-runtime`, `ue-motion-chooser`, `ue-motion-deformers`, `ue-motion-import-anim`, `ue-motion-perf-budgets`, `ue-motion-warping`, `ue-navigating-engine-source`, `ue-pie-python`, `ue-skeleton-reimport-compat`, `ue-subsystems`, `ue-unreal-mcp`
 <!-- skill-routing:end -->

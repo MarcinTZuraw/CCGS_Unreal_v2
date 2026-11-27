@@ -10,7 +10,7 @@ AGENTS = ROOT / ".claude" / "agents"
 RULE = ROOT / ".claude" / "rules" / "agent-startup.md"
 DATA = ROOT / ".claude" / "docs" / "scenario" / "scenario-pipeline.yaml"
 # Agent files held under another agent's live lock when the hook was added; remove an id once its file has the hook.
-PENDING_LOCKED = {"tools-programmer", "unreal-specialist"}
+PENDING_LOCKED = set()
 
 
 def pipeline():
