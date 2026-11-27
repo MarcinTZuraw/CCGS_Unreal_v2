@@ -9660,6 +9660,222 @@ skills:
     priority: low
     category: reference
 
+  - name: ue-aiinp-nne-runtime
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ai-programmer
+    consumers: [gameplay-programmer, performance-analyst]
+    plugin: "none"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "nne", "runtime", "official", "neural", "network", "model", "resolved", "instanced", "proven", "line", "unnemodeldata", "getruntime", "inneruntimecpu"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-nne-denoiser
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [unreal-specialist]
+    plugin: "none"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [config]
+    keywords: ["aiinp", "nne", "denoiser", "settings", "assets", "selected", "proven", "nnedenoise", "line", "unnedenoisersettings", "cvars", "nnedenoiser", "runtime", "type"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-ml-adapter
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: ai-programmer
+    consumers: [tools-programmer]
+    plugin: "MLAdapter"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "ml", "adapter", "official", "experimental", "mladapter", "plugin", "identified", "manager", "proved", "line", "umladaptermanager", "uobject", "isready"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-targeting
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "targeting", "gameplay", "system", "proven", "target", "line", "executetargetingrequest", "lives", "utargetingsubsystem", "game", "instance", "subsystem", "utargetingpreset"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-gameplay-tasks
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [ai-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "gameplay", "created", "proven", "gptask", "line", "rungameplaytask", "live", "ugameplaytaskscomponent", "ugameplaytask", "uobject"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-significance
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [gameplay-programmer]
+    plugin: "SignificanceManager"
+    role: ["tech-art/perf", "programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "significance", "manager", "registration", "queries", "proven", "signif", "line", "usignificancemanager", "uobject", "reached", "const", "uworld", "subsystem"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-input-debug
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: tools-programmer
+    consumers: [qa-lead, gameplay-programmer]
+    plugin: "InputDebugging"
+    role: ["programming", "QA"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "input", "debug", "debugging", "identified", "modular", "feature", "proven", "inpdbg", "line", "iinputdebugginginterface", "inputcore", "uinputdebugging", "playerinputdebugger"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-input-devices
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [tools-programmer]
+    plugin: "none"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "input", "devices", "windows", "device", "plugins", "xinputdevice", "windualshock", "identified", "proven", "inpdev", "line", "quoting", "public"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-anim-budget
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [gameplay-programmer]
+    plugin: "AnimationBudgetAllocator"
+    role: ["tech-art/perf", "programming", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["aiinp", "anim", "budget", "animation", "allocator", "registration", "proven", "animbudget", "line", "ianimationbudgetallocator", "uworld", "uskeletalmeshcomponentbudgeted", "quote", "updatecomponenttickprerequsites"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-anim-sharing
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: performance-analyst
+    consumers: [gameplay-programmer, ai-programmer]
+    plugin: "AnimationSharing"
+    role: ["tech-art/perf", "programming", "animation"]
+    engine: ["5.7", "5.8"]
+    content_kind: [animation]
+    keywords: ["aiinp", "anim", "sharing", "animation", "created", "retrieved", "proven", "animshare", "line", "static", "getanimationsharingmanager", "createanimationsharingmanager", "uanimationsharingmanager", "world"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-instanced-actors
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [performance-analyst]
+    plugin: "InstancedActors"
+    role: ["programming", "tech-art/perf"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "instanced", "actors", "experimental", "identified", "manager", "proven", "iactors", "line", "ainstancedactorsmanager", "apartitionactor", "uinstancedactorscomponent", "complements", "mass"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
+  - name: ue-aiinp-common-conversation
+    spec: CCGS Skill Testing Framework/skills/reference/ue-wlasny-pp-skills.md
+    owner: gameplay-programmer
+    consumers: [ai-programmer]
+    plugin: "CommonConversation"
+    role: ["programming"]
+    engine: ["5.7", "5.8"]
+    content_kind: [docs]
+    keywords: ["aiinp", "common", "conversation", "experimental", "started", "advanced", "proven", "conv", "line", "serverstartconversation", "lives", "uconversationinstance", "participant", "component"]
+    last_static: ""
+    last_static_result: ""
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    priority: low
+    category: reference
+
 agents:
   # Tier 1 Directors
   - name: creative-director
