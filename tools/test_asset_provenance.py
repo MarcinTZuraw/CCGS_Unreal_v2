@@ -28,7 +28,7 @@ class AssetTests(unittest.TestCase):
         spec=importlib.util.spec_from_file_location('asset_under_test',TOOL)
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
     def wf(self,path,text='SYNTHETIC PLACEHOLDER; NOT AN ASSET\n'):
-        p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8');return p
+        p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8',newline='');return p
     def row(self,path='Content/A.uasset',**updates):
         row=dict(zip(HEADER,['']*len(HEADER)))
         row.update(path_prefix=path,source='SYNTHETIC from scratch',licence='own',interactive_licence='no',schema_version='2',tag='wlasny_PP',source_files='[]',terms_ref='Evidence/project-terms.txt',evidence_ref='Evidence/creation.py',terms_status='reviewed',review_ref='Evidence/review.txt',commercial_use='yes')
