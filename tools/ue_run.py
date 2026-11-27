@@ -25,6 +25,11 @@ Common: --engine 5.7|5.8 (default: project.yaml engine.version, else the .uproje
 
 Rules: never -nullrhi (the 5.7.4 editor asserts "Null assigned to TNotNull" under it, and nothing renders); editor processes always get -RenderOffScreen
 -muteaudio -unattended -nosplash -nop4. Logs: <project>/Saved/CCGS/<engine>-<command>-<stamp>/.
+Single UBT: build and package hold the machine-wide UBT guard (tools/ue_ubt_guard.py, lock file ccgs_ubt.lock in
+CCGS_UBT_LOCK_DIR / CCGS_SCRATCH_ROOT); python, test and shot first write Intermediate/TargetInfo.json with
+UnrealBuildTool -Mode=QueryTargets under the guard, so the editor does not query targets at startup behind another UBT.
+Timeouts: CCGS_UE_TIMEOUT (default 7200 s), CCGS_UE_SETUP_TIMEOUT for editor Python steps (2700 s), CCGS_UBT_QUERY_TIMEOUT
+(900 s), CCGS_UBT_WAIT for the guard (3600 s); on timeout the process tree we started is ended and the exit is 1 (TIMEOUT).
 Exit: 0 PASS | 1 FAIL | 2 usage | 3 ENV_BLOCKED / NOT READY (engine, project or SDK missing, RulesError in engine plugins).
 """
 import argparse
@@ -42,6 +47,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import ue_cmd_common as common  # noqa: E402
+import ue_ubt_guard as ubt_guard  # noqa: E402
 
 PINS = {"5.7": "5.7.4", "5.8": "5.8.4"}
 # Target.cs settings per pin (checked in the installed UnrealBuildTool: BuildSettingsVersion.V7 and
@@ -50,6 +56,10 @@ TARGET_SETTINGS = {"5.7": ("V6", "Unreal5_7"), "5.8": ("V7", "Unreal5_8")}
 EDITOR_FLAGS = ["-unattended", "-nosplash", "-RenderOffScreen", "-muteaudio", "-nop4", "-stdout", "-FullStdOutLogOutput"]
 FORBIDDEN = re.compile(r"^-nullrhi$", re.I)
 TIMEOUT = int(os.environ.get("CCGS_UE_TIMEOUT") or 7200)
+# editor Python steps (content setup) normally take minutes; a hang behind UnrealBuildTool must end, not wait forever
+SETUP_TIMEOUT = int(os.environ.get("CCGS_UE_SETUP_TIMEOUT") or 2700)
+# UnrealBuildTool -Mode=QueryTargets run before an editor start (see prewarm_targets)
+QUERY_TIMEOUT = int(os.environ.get("CCGS_UBT_QUERY_TIMEOUT") or 900)
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{1,30}$")
 
 
@@ -126,23 +136,69 @@ def editor_cmd(root):
 
 
 # ---------------------------------------------------------------- running
-def run(a, argv, log, cwd=None):
+def kill_tree(proc):
+    """End a process we started and all its children (editor -> UnrealBuildTool, Build.bat -> dotnet/cl)."""
+    if proc.poll() is not None:
+        return
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+    else:
+        proc.kill()
+    try:
+        proc.wait(60)
+    except subprocess.TimeoutExpired:
+        pass
+
+
+def guarded(a, purpose):
+    """Machine-wide single-UBT guard (tools/ue_ubt_guard.py); nothing to hold in a dry run."""
+    if getattr(a, "dry_run", False):
+        import contextlib
+        return contextlib.nullcontext()
+    return ubt_guard.UbtGuard(purpose)
+
+
+def run(a, argv, log, cwd=None, timeout=None):
     for x in argv:
         if FORBIDDEN.match(str(x)):
             raise Stop(1, "FAIL", "refused: -nullrhi is never passed by this runner")
     if a.dry_run:
         return 0, ""
     log.parent.mkdir(parents=True, exist_ok=True)
+    timeout = timeout or TIMEOUT
     try:
         with open(log, "w", encoding="utf-8", errors="replace") as fh:
-            p = subprocess.run(argv, stdout=fh, stderr=subprocess.STDOUT, cwd=cwd, timeout=TIMEOUT,
-                               stdin=subprocess.DEVNULL)
-        rc = p.returncode
-    except subprocess.TimeoutExpired:
-        raise Stop(1, "TIMEOUT", "timed out after %ss" % TIMEOUT, log=str(log))
+            p = subprocess.Popen(argv, stdout=fh, stderr=subprocess.STDOUT, cwd=cwd, stdin=subprocess.DEVNULL)
+            try:
+                rc = p.wait(timeout)
+            except subprocess.TimeoutExpired:
+                kill_tree(p)
+                msg = "CCGS_TIMEOUT %s did not finish within %ss; process tree ended (exit non-zero)" % (Path(argv[0]).name, timeout)
+                fh.write("\n" + msg + "\n")
+                print(msg, file=sys.stderr, flush=True)
+                raise Stop(1, "TIMEOUT", msg, log=str(log), command=argv)
     except OSError as e:
         raise Stop(3, "ENV_BLOCKED", "could not start %s: %s" % (argv[0], e), log=str(log))
     return rc, log.read_text(encoding="utf-8", errors="replace")
+
+
+def prewarm_targets(a, root, up, od):
+    """Write <project>/Intermediate/TargetInfo.json ourselves, under the UBT guard and with a timeout, before an editor
+    start. The editor otherwise runs `UnrealBuildTool -Mode=QueryTargets` at startup when that file is missing or older
+    than the Target.cs files (FDesktopPlatformBase::GetTargetsForProject, DesktopPlatformBase.cpp, 5.7.4 and 5.8.4; no
+    editor switch skips it), and that query is what hung behind a second UBT. Same arguments as the engine uses."""
+    ubt = Path(root) / "Engine" / "Binaries" / "DotNET" / "UnrealBuildTool" / "UnrealBuildTool.exe"
+    info = Path(up).parent / "Intermediate" / "TargetInfo.json"
+    argv = [str(ubt), "-Mode=QueryTargets", "-Project=%s" % up, "-Output=%s" % info, "-IncludeAllTargets",
+            "-DontIncludeParentAssembly", "-WaitMutex"]
+    if a.dry_run or not (Path(up).parent / "Source").is_dir() or not ubt.is_file():
+        return {"command": argv, "ran": False}
+    try:
+        with guarded(a, "QueryTargets %s" % Path(up).stem):
+            rc, _ = run(a, argv, od / "query_targets.log", timeout=QUERY_TIMEOUT)
+    except ubt_guard.GuardTimeout as e:
+        raise Stop(1, "TIMEOUT", str(e), command=argv)
+    return {"command": argv, "ran": True, "exit": rc, "target_info": str(info) if info.is_file() else None}
 
 
 RULES_DUP = re.compile(r"error CS0101: The namespace '<global namespace>' already contains a definition for '(\w+)'")
@@ -382,7 +438,11 @@ def cmd_build(a):
         g = subprocess.run([sys.executable, str(genre_sync), "sync"], capture_output=True, text=True)
         if g.returncode != 0:
             return 1, "FAIL", "genre sync failed: %s" % (g.stdout + g.stderr).strip()[-800:], {"genre_sync": str(genre_sync)}
-    rc, text = run(a, argv, od / "ubt.log")
+    try:
+        with guarded(a, "build %s" % target):
+            rc, text = run(a, argv, od / "ubt.log")
+    except ubt_guard.GuardTimeout as e:
+        return 1, "TIMEOUT", str(e), {"command": argv}
     if rc == 0 and "Result: Succeeded" in text:
         return 0, "PASS", "UBT %s succeeded on %s" % (target, PINS[version]), {"command": argv, "log": str(od / "ubt.log")}
     verdict, code, msg = ubt_diagnosis(text)
@@ -399,9 +459,20 @@ def cmd_python(a):
     od = out_dir(up, version, "python")
     log = od / "editor.log"
     argv = [editor_cmd(root), str(up), "-ExecutePythonScript=%s" % script.resolve()] + EDITOR_FLAGS + ["-abslog=%s" % log]
-    rc, _ = run(a, argv, od / "stdout.log")
     if a.dry_run:
-        return 0, "DRY_RUN", "command prepared", {"command": argv}
+        return 0, "DRY_RUN", "command prepared", {"command": argv, "timeout_s": SETUP_TIMEOUT,
+                                                   "prewarm": prewarm_targets(a, root, up, od)["command"]}
+    pre = prewarm_targets(a, root, up, od)
+    try:
+        rc, _ = run(a, argv, od / "stdout.log", timeout=SETUP_TIMEOUT)
+    except Stop as s:
+        if s.verdict == "TIMEOUT":
+            tail = log.read_text(encoding="utf-8", errors="replace").splitlines()[-40:] if log.is_file() else []
+            behind = [l for l in tail if "UnrealBuildTool" in l or "QueryTargets" in l]
+            s.message += ("; the editor was waiting for UnrealBuildTool (%s) - another UBT run held it" % behind[-1].strip()[:200]
+                          if behind else "; last editor log line: %s" % (tail[-1].strip()[:200] if tail else "none"))
+            s.data.update({"log": str(log), "prewarm": pre, "ubt_processes": ubt_guard.ubt_processes()})
+        raise
     text = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
     errs = [l for l in text.splitlines() if "LogPython: Error" in l or "appError called" in l][:10]
     ok = rc == 0 and not errs
@@ -419,6 +490,7 @@ def cmd_test(a):
         return 0, "DRY_RUN", "command prepared", {"command": argv}
     env = dict(os.environ)
     env["UE_ROOT_" + version.replace(".", "_")] = str(root)
+    prewarm_targets(a, root, up, out_dir(up, version, "test"))
     p = subprocess.run(argv, capture_output=True, text=True, env=env, timeout=TIMEOUT)
     try:
         res = json.loads(p.stdout)
@@ -442,9 +514,13 @@ def cmd_package(a):
     argv = [bat(root, "RunUAT.bat"), "BuildCookRun", "-project=%s" % up, "-platform=Win64",
             "-clientconfig=%s" % a.config, "-build", "-cook", "-stage", "-pak", "-iostore", "-archive",
             "-archivedirectory=%s" % out, "-utf8output", "-unattended", "-nop4"]
-    rc, text = run(a, argv, od / "uat.log")
     if a.dry_run:
         return 0, "DRY_RUN", "command prepared", {"command": argv}
+    try:  # BuildCookRun builds with UBT and cooks with an editor process: hold the UBT guard for the whole run
+        with guarded(a, "package %s" % Path(up).stem):
+            rc, text = run(a, argv, od / "uat.log")
+    except ubt_guard.GuardTimeout as e:
+        return 1, "TIMEOUT", str(e), {"command": argv}
     if rc == 0 and "BUILD SUCCESSFUL" in text:
         exes = [str(p) for p in out.rglob("*.exe")] if out.is_dir() else []
         return 0, "PASS", "BuildCookRun succeeded on %s" % PINS[version], {"command": argv, "log": str(od / "uat.log"), "executables": exes}
@@ -502,6 +578,7 @@ def cmd_shot(a):
         "-ResX=%d" % a.width, "-ResY=%d" % a.height, "-ExecCmds=HighResShot %s" % res, "-abslog=%s" % log]
     if a.dry_run:
         return 0, "DRY_RUN", "command prepared", {"command": argv}
+    prewarm_targets(a, root, up, log.parent)
     before = {q: q.stat().st_mtime for q in shots.rglob("*.png")} if shots.is_dir() else {}
     log.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
