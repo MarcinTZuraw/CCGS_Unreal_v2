@@ -704,6 +704,11 @@
      "id": "MS-PRE_PRODUCTION-EX-23",
      "type": "coverage",
      "source": "production/epics/*/EPIC.md",
+     "scene_ids_source": "stamp",
+     "against": "scenario_scene_ids",
+     "skip_cut_scenes": true,
+     "id_match": "prefix",
+     "min_files": 1,
      "rule": "every non-cut scene id is covered by at least one epic",
      "check": "every scene of the approved scenario has an epic"
     }
@@ -756,15 +761,33 @@
     {
      "id": "MS-VERTICAL_SLICE-EX-04",
      "type": "story_status",
-     "scope": "stories whose scene ids are in the slice scope",
+     "stories": "production/epics/*/story-*.md",
+     "scene_ids_source": "stamp",
+     "status_field": "Status",
      "status": "Done",
+     "ignore_status": [
+      "Cut"
+     ],
+     "scope": {
+      "kind": "scene_ids_of",
+      "file": "production/milestones/vertical_slice/slice-scope.md"
+     },
+     "min_matches": 1,
+     "scope_note": "stories whose scene ids are in the slice scope",
      "check": "all slice stories done"
     },
     {
      "id": "MS-VERTICAL_SLICE-EX-05",
      "type": "command",
      "command": "python tools/ue_run.py test --filter Genre.",
-     "expect": "exit 0, 0 failed",
+     "evidence": "production/milestones/vertical_slice/evidence/genre-tests.json",
+     "evidence_format": "ccgs.command-evidence/1",
+     "expect": {
+      "exit_code": 0,
+      "failed": 0,
+      "errors": 0,
+      "min_passed": 1
+     },
      "check": "genre automation tests pass on the slice build"
     },
     {
@@ -812,14 +835,35 @@
     {
      "id": "MS-ALPHA-EX-02",
      "type": "story_status",
-     "scope": "all MVP stories",
+     "stories": "production/epics/*/story-*.md",
+     "scene_ids_source": "stamp",
+     "status_field": "Status",
      "status": "Done",
+     "ignore_status": [
+      "Cut"
+     ],
+     "scope": {
+      "kind": "field",
+      "field": "Tier",
+      "value": "MVP"
+     },
+     "min_matches": 1,
+     "scope_note": "all MVP stories",
      "check": "every MVP system implemented"
     },
     {
      "id": "MS-ALPHA-EX-03",
      "type": "coverage",
      "source": "design/levels/*.md",
+     "scene_ids_source": "stamp",
+     "against": "scenario_scene_ids",
+     "skip_cut_scenes": true,
+     "id_match": "prefix",
+     "min_files": 1,
+     "require_field": {
+      "field": "Map",
+      "path_template": "Content/Maps/{value}.umap"
+     },
      "rule": "every non-cut scene id is hosted by a level with a playable map",
      "check": "every scene playable (placeholder content allowed)"
     },
@@ -876,8 +920,18 @@
     {
      "id": "MS-BETA-EX-03",
      "type": "story_status",
-     "scope": "all stories",
+     "stories": "production/epics/*/story-*.md",
+     "scene_ids_source": "stamp",
+     "status_field": "Status",
      "status": "Done",
+     "ignore_status": [
+      "Cut"
+     ],
+     "scope": {
+      "kind": "all"
+     },
+     "min_matches": 1,
+     "scope_note": "all stories",
      "check": "all content in"
     },
     {
@@ -936,14 +990,26 @@
      "id": "MS-RELEASE_CANDIDATE-EX-02",
      "type": "command",
      "command": "python tools/ue_run.py package",
-     "expect": "exit 0 on the pinned engine, Win64 Shipping",
+     "evidence": "production/milestones/release_candidate/evidence/package.json",
+     "evidence_format": "ccgs.command-evidence/1",
+     "expect": {
+      "exit_code": 0,
+      "engine_pin": true,
+      "configuration": "Shipping",
+      "platform": "Win64"
+     },
      "check": "Shipping package builds"
     },
     {
      "id": "MS-RELEASE_CANDIDATE-EX-03",
      "type": "command",
      "command": "python tools/ue_run.py launch",
-     "expect": "exit 0, 0 'Error:' lines",
+     "evidence": "production/milestones/release_candidate/evidence/launch.json",
+     "evidence_format": "ccgs.command-evidence/1",
+     "expect": {
+      "exit_code": 0,
+      "error_lines": 0
+     },
      "check": "packaged launch clean"
     },
     {
@@ -1027,11 +1093,124 @@
   "exit_review": "`record` exists and team.py review records it approved by every id of `approval_chain` in order",
   "author_signoff": "`record` exists with approved_by=user and the current scenario_version (written only on the author's command)",
   "file_glob": "at least `min` files match `glob`",
-  "story_status": "every story in `scope` has `Status: <status>`",
-  "coverage": "`rule` holds for the files of `source` against the approved scenario ids",
-  "command": "`command` meets `expect`; evidence file under production/milestones/<milestone>/",
+  "story_status": "every story in `scope` has `<status_field>: <status>` (data format: criterion_formats.story_status)",
+  "coverage": "every scene id of `against` is covered by the stamp ids of the files of `source` (criterion_formats.coverage)",
+  "command": "the evidence file at `evidence` (format `evidence_format`, criterion_formats.command) shows `command` met `expect`; the gate never runs it",
   "glob_none_with": "no file matching `glob` contains all strings of `all_of` (and one of `any_of` when given)",
   "milestone_exit": "every exit criterion of `milestone` is met"
+ },
+ "criterion_formats": {
+  "note": "machine-readable data for the criterion types the gate cannot evaluate from prose; field names fixed here, evaluation by tools/data_order.py (fail closed: a missing field, file or id = not met)",
+  "scene_ids_source": {
+   "stamp": "the scene ids of a file are its scenario stamp ids: Markdown line <!-- scenario_ids: A01.C01.S01, A01.C02 -->, YAML/JSON key scenario_ids, sidecar <file>.scenario.json (python tools/team.py scenario stamp <file> --ids ..)"
+  },
+  "id_match": {
+   "prefix": "an id covers itself and every id below it by whole segments (A01 covers A01.C02.S03; A01.C1 does not cover A01.C10)",
+   "exact": "ids must be equal"
+  },
+  "story_status": {
+   "required": [
+    "stories",
+    "scene_ids_source",
+    "status_field",
+    "status",
+    "scope",
+    "min_matches"
+   ],
+   "optional": [
+    "ignore_status",
+    "scope_note"
+   ],
+   "status_line_regex": "^(?:[-*] )?(?:\\*\\*)?{status_field}(?:\\*\\*)?:(?:\\*\\*)?\\s*(?:\\*\\*)?([A-Za-z0-9_][A-Za-z0-9_ ./-]*?)(?:\\*\\*)?\\s*$",
+   "scope_kinds": {
+    "all": "every story file matching `stories`",
+    "scene_ids_of": "stories whose stamp ids overlap (id_match prefix) the stamp ids of `file`; `file` missing or without ids = not met",
+    "field": "stories with a line `<field>: <value>` (same line format as the status line)"
+   },
+   "met_when": "at least min_matches stories are in scope and every one in scope has status `status` (stories with a status in ignore_status are left out); a story without a status line = not met"
+  },
+  "coverage": {
+   "required": [
+    "source",
+    "scene_ids_source",
+    "against",
+    "skip_cut_scenes",
+    "id_match",
+    "min_files"
+   ],
+   "optional": [
+    "require_field",
+    "rule"
+   ],
+   "against": {
+    "scenario_scene_ids": "every scene id A##.C##.S## of the approved design/scenario/scenario.md (a scene with `- Status: cut` is left out when skip_cut_scenes is true)"
+   },
+   "require_field": "a covering file counts only when it has the line `<field>: <value>` and path_template with {value} exists",
+   "met_when": "at least min_files files match `source` and every scene id of `against` is covered by the stamp ids of at least one counting file"
+  },
+  "command": {
+   "required": [
+    "command",
+    "evidence",
+    "evidence_format",
+    "expect"
+   ],
+   "never_runs": "the gate never runs the command (no builds, no UE); it reads the evidence file the owner of the step wrote after running it",
+   "evidence_format": {
+    "ccgs.command-evidence/1": {
+     "file": "JSON object, UTF-8, at `evidence`",
+     "required": [
+      "schema",
+      "command",
+      "exit_code",
+      "started_at",
+      "finished_at",
+      "scenario_version",
+      "log",
+      "log_sha256"
+     ],
+     "optional": [
+      "passed",
+      "failed",
+      "errors",
+      "skipped",
+      "error_lines",
+      "engine_version",
+      "engine_pin",
+      "configuration",
+      "platform",
+      "by"
+     ],
+     "fields": {
+      "schema": "ccgs.command-evidence/1",
+      "command": "the exact command run (must equal the criterion's command)",
+      "exit_code": "integer",
+      "started_at / finished_at": "ISO 8601 UTC",
+      "scenario_version": "SV-YYYYMMDD-NN the run was made against (must be the current approved version)",
+      "log": "repo-relative path of the full log",
+      "log_sha256": "sha256 of the log file (must match)",
+      "passed / failed / errors / skipped": "integer test counts",
+      "error_lines": "integer count of 'Error:' lines in the log",
+      "engine_version": "e.g. 5.7.4",
+      "engine_pin": "true when engine_version is one of the project pins",
+      "configuration": "e.g. Shipping",
+      "platform": "e.g. Win64",
+      "by": "agent id that ran the command"
+     }
+    }
+   },
+   "expect_keys": {
+    "exit_code": "equal",
+    "failed": "equal",
+    "errors": "equal",
+    "error_lines": "equal",
+    "min_passed": "passed >= value",
+    "engine_pin": "equal",
+    "configuration": "equal",
+    "platform": "equal"
+   },
+   "met_when": "the evidence file exists, has every required field, schema and command match, scenario_version is current, the log hash matches and every expect key holds"
+  }
  },
  "artifacts": [
   {
@@ -1934,10 +2113,10 @@
     "Source/*/Private/Tests/**",
     "Source/*Editor/**"
    ],
-   "owner": "lead-programmer",
+   "owner": "unreal-specialist",
    "readers": "all",
    "proposers": [
-    "unreal-specialist"
+    "lead-programmer"
    ],
    "produced_by": "production.implement",
    "samples": [
@@ -2124,10 +2303,10 @@
     "SourceArt/**"
    ],
    "exclude": [],
-   "owner": "art-director",
+   "owner": "technical-artist",
    "readers": "all",
    "proposers": [
-    "technical-artist"
+    "art-director"
    ],
    "produced_by": "production.content",
    "samples": [
@@ -2142,10 +2321,10 @@
     "tests/**"
    ],
    "exclude": [],
-   "owner": "qa-lead",
+   "owner": "qa-tester",
    "readers": "all",
    "proposers": [
-    "qa-tester"
+    "qa-lead"
    ],
    "produced_by": "technical-setup.test-setup",
    "samples": [
@@ -4338,16 +4517,14 @@
    "owns_artifacts": [
     "art-bible",
     "asset-specs",
-    "content-other",
-    "source-art"
+    "content-other"
    ],
    "owns_paths": [
     "production/team/art-director/proposals/scenario/SP-*.md",
     "production/team/art-director/**",
     "design/art/**",
     "design/assets/*.md",
-    "Content/**",
-    "SourceArt/**"
+    "Content/**"
    ],
    "reads_artifacts": [
     "accessibility-req",
@@ -4417,6 +4594,7 @@
     "security",
     "session-logs",
     "session-state",
+    "source-art",
     "sprints",
     "standards",
     "stop-file",
@@ -4438,7 +4616,8 @@
     "content-maps",
     "content-materials",
     "content-ui",
-    "content-vfx"
+    "content-vfx",
+    "source-art"
    ],
    "stages": [
     "concept.art-bible",
@@ -5273,14 +5452,12 @@
   },
   "lead-programmer": {
    "owns_artifacts": [
-    "control-manifest",
-    "code-other"
+    "control-manifest"
    ],
    "owns_paths": [
     "production/team/lead-programmer/proposals/scenario/SP-*.md",
     "production/team/lead-programmer/**",
-    "docs/architecture/control-manifest.md",
-    "Source/**"
+    "docs/architecture/control-manifest.md"
    ],
    "reads_artifacts": [
     "accessibility-req",
@@ -5304,6 +5481,7 @@
     "code-gameplay",
     "code-gas",
     "code-net",
+    "code-other",
     "code-rendering",
     "code-tests",
     "code-ui",
@@ -5375,6 +5553,7 @@
     "code-gameplay",
     "code-gas",
     "code-net",
+    "code-other",
     "code-rendering",
     "code-tests",
     "code-ui",
@@ -6219,7 +6398,6 @@
   "qa-lead": {
    "owns_artifacts": [
     "code-tests",
-    "tests",
     "qa-playtests",
     "qa-other"
    ],
@@ -6227,7 +6405,6 @@
     "production/team/qa-lead/proposals/scenario/SP-*.md",
     "production/team/qa-lead/**",
     "Source/*/Private/Tests/**",
-    "tests/**",
     "production/qa/playtests/*.md",
     "production/qa/**"
    ],
@@ -6308,12 +6485,14 @@
     "systems-index",
     "tasks",
     "team-registry",
+    "tests",
     "ux-specs",
     "world-locations",
     "wugiel-reports"
    ],
    "proposes_to": [
-    "stories"
+    "stories",
+    "tests"
    ],
    "stages": [
     "technical-setup.test-setup",
@@ -6322,10 +6501,13 @@
    "department": "qa"
   },
   "qa-tester": {
-   "owns_artifacts": [],
+   "owns_artifacts": [
+    "tests"
+   ],
    "owns_paths": [
     "production/team/qa-tester/proposals/scenario/SP-*.md",
-    "production/team/qa-tester/**"
+    "production/team/qa-tester/**",
+    "tests/**"
    ],
    "reads_artifacts": [
     "accessibility-req",
@@ -6407,15 +6589,13 @@
     "systems-index",
     "tasks",
     "team-registry",
-    "tests",
     "ux-specs",
     "world-locations",
     "wugiel-reports"
    ],
    "proposes_to": [
     "qa-other",
-    "qa-playtests",
-    "tests"
+    "qa-playtests"
    ],
    "stages": [],
    "department": "qa"
@@ -6821,13 +7001,15 @@
   "technical-artist": {
    "owns_artifacts": [
     "content-vfx",
-    "content-materials"
+    "content-materials",
+    "source-art"
    ],
    "owns_paths": [
     "production/team/technical-artist/proposals/scenario/SP-*.md",
     "production/team/technical-artist/**",
     "Content/VFX/**",
-    "Content/Materials/**"
+    "Content/Materials/**",
+    "SourceArt/**"
    ],
    "reads_artifacts": [
     "accessibility-req",
@@ -6898,7 +7080,6 @@
     "security",
     "session-logs",
     "session-state",
-    "source-art",
     "sprints",
     "standards",
     "stop-file",
@@ -6915,8 +7096,7 @@
    "proposes_to": [
     "art-bible",
     "asset-specs",
-    "content-other",
-    "source-art"
+    "content-other"
    ],
    "stages": [],
    "department": "art"
@@ -7624,12 +7804,14 @@
   "unreal-specialist": {
    "owns_artifacts": [
     "engine-config",
+    "code-other",
     "engine-reference-unreal"
    ],
    "owns_paths": [
     "production/team/unreal-specialist/proposals/scenario/SP-*.md",
     "production/team/unreal-specialist/**",
     "Config/**",
+    "Source/**",
     "docs/engine-reference/unreal/**"
    ],
    "reads_artifacts": [
@@ -7654,7 +7836,6 @@
     "code-gameplay",
     "code-gas",
     "code-net",
-    "code-other",
     "code-rendering",
     "code-tests",
     "code-ui",
@@ -7717,8 +7898,7 @@
    ],
    "proposes_to": [
     "adrs",
-    "architecture",
-    "code-other"
+    "architecture"
    ],
    "stages": [
     "technical-setup.engine-config"

@@ -407,5 +407,202 @@ class Pipeline(unittest.TestCase):
             self.assertTrue("team-protocol.md" in t or "author-scenario.md" in t, p.name)
 
 
+NEEDS_DATA = {"MS-PRE_PRODUCTION-EX-23": "coverage", "MS-VERTICAL_SLICE-EX-04": "story_status", "MS-VERTICAL_SLICE-EX-05": "command",
+              "MS-ALPHA-EX-02": "story_status", "MS-ALPHA-EX-03": "coverage", "MS-BETA-EX-03": "story_status",
+              "MS-RELEASE_CANDIDATE-EX-02": "command", "MS-RELEASE_CANDIDATE-EX-03": "command"}
+SCENE_RE = re.compile(r"^#### (A\d{2}\.C\d{2}\.S\d{2}) ", re.M)
+STAMP_IDS_RE = re.compile(r"<!--\s*scenario_ids:\s*([^>]*?)\s*-->")
+
+
+def stamp_ids(text):
+    m = STAMP_IDS_RE.search(text)
+    return [x.strip() for x in m.group(1).split(",") if x.strip()] if m else []
+
+
+def covers(a, b):
+    return b == a or b.startswith(a + ".")
+
+
+def overlap(xs, ys):
+    return any(covers(x, y) or covers(y, x) for x in xs for y in ys)
+
+
+def field_value(text, fmt, field):
+    rx = re.compile(fmt["status_line_regex"].replace("{status_field}", re.escape(field)), re.M)
+    m = rx.search(text)
+    return m.group(1).strip() if m else None
+
+
+def evaluate(root, c, fm, scenario_text, version):
+    """Reference reading of criterion_formats (design side): (met, reason). Fail closed."""
+    t = c["type"]
+    if t == "story_status":
+        f = fm["story_status"]
+        stories = sorted(root.glob(c["stories"]))
+        sc = c["scope"]
+        if sc["kind"] == "scene_ids_of":
+            sp = root / sc["file"]
+            ids = stamp_ids(sp.read_text(encoding="utf-8")) if sp.is_file() else []
+            if not ids:
+                return False, "scope file %s missing or without scenario_ids" % sc["file"]
+            stories = [s for s in stories if overlap(stamp_ids(s.read_text(encoding="utf-8")), ids)]
+        elif sc["kind"] == "field":
+            stories = [s for s in stories if field_value(s.read_text(encoding="utf-8"), f, sc["field"]) == sc["value"]]
+        states = {s.name: field_value(s.read_text(encoding="utf-8"), f, c["status_field"]) for s in stories}
+        states = {k: v for k, v in states.items() if v not in c.get("ignore_status", [])}
+        if len(states) < c["min_matches"]:
+            return False, "%d stories in scope, need %d" % (len(states), c["min_matches"])
+        bad = sorted(k for k, v in states.items() if v != c["status"])
+        return (not bad, "not %s: %s" % (c["status"], ", ".join(bad)))
+    if t == "coverage":
+        files = sorted(root.glob(c["source"]))
+        if len(files) < c["min_files"]:
+            return False, "%d files match %s, need %d" % (len(files), c["source"], c["min_files"])
+        scenes, cut = SCENE_RE.findall(scenario_text), set()
+        for block in re.split(r"^#### ", scenario_text, flags=re.M)[1:]:
+            if re.search(r"^- Status: cut\s*$", block, re.M):
+                cut.add(block.split(" ", 1)[0])
+        need = [s for s in scenes if not (c["skip_cut_scenes"] and s in cut)]
+        got = []
+        for fp in files:
+            text = fp.read_text(encoding="utf-8")
+            rf = c.get("require_field")
+            if rf:
+                v = field_value(text, fm["story_status"], rf["field"])
+                if not v or not (root / rf["path_template"].format(value=v)).is_file():
+                    continue
+            got += stamp_ids(text)
+        miss = [s for s in need if not any(covers(g, s) for g in got)]
+        return (not miss, "uncovered scenes: %s" % ", ".join(miss))
+    if t == "command":
+        ev = root / c["evidence"]
+        if not ev.is_file():
+            return False, "evidence %s missing" % c["evidence"]
+        d = json.loads(ev.read_text(encoding="utf-8"))
+        spec = fm["command"]["evidence_format"][c["evidence_format"]]
+        miss = [k for k in spec["required"] if k not in d]
+        if miss:
+            return False, "evidence lacks %s" % ", ".join(miss)
+        if d["schema"] != c["evidence_format"] or d["command"] != c["command"]:
+            return False, "evidence is for another schema or command"
+        if d["scenario_version"] != version:
+            return False, "evidence made against %s, current %s" % (d["scenario_version"], version)
+        log = root / d["log"]
+        if not log.is_file() or hashlib.sha256(log.read_bytes()).hexdigest() != d["log_sha256"]:
+            return False, "log missing or hash differs"
+        for k, want in c["expect"].items():
+            if k == "min_passed":
+                if int(d.get("passed", -1)) < want:
+                    return False, "passed %s < %s" % (d.get("passed"), want)
+            elif d.get(k) != want:
+                return False, "%s is %r, expected %r" % (k, d.get(k), want)
+        return True, ""
+    raise AssertionError(t)
+
+
+class CriterionData(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = load_jsonish(DATA)
+        cls.fm = cls.d["criterion_formats"]
+        cls.crit = {c["id"]: (m["id"], c) for m in cls.d["milestones"] for c in m["exit_criteria"] + m["entry_criteria"]}
+        cls.scenario = EXAMPLE_SCENARIO.read_text(encoding="utf-8")
+
+    def test_every_listed_criterion_has_its_data(self):
+        for cid, typ in NEEDS_DATA.items():
+            self.assertIn(cid, self.crit)
+            mid, c = self.crit[cid]
+            self.assertEqual(c["type"], typ, cid)
+            for k in self.fm[typ]["required"]:
+                self.assertIn(k, c, "%s lacks %s" % (cid, k))
+
+    def test_no_prose_only_criterion_left(self):
+        for cid, (mid, c) in self.crit.items():
+            if c["type"] in ("story_status", "coverage", "command"):
+                self.assertIn(cid, NEEDS_DATA, "new %s criterion %s: add it here with its data" % (c["type"], cid))
+                f = self.fm[c["type"]]
+                for k in f["required"]:
+                    self.assertIn(k, c, cid)
+                if c["type"] == "story_status":
+                    self.assertIn(c["scope"]["kind"], f["scope_kinds"], cid)
+                    self.assertIn(c["scene_ids_source"], self.fm["scene_ids_source"], cid)
+                    self.assertTrue(c["stories"].startswith("production/epics/"), cid)
+                if c["type"] == "coverage":
+                    self.assertIn(c["against"], f["against"], cid)
+                    self.assertIn(c["id_match"], self.fm["id_match"], cid)
+                    self.assertIn(c["scene_ids_source"], self.fm["scene_ids_source"], cid)
+                if c["type"] == "command":
+                    self.assertIn(c["evidence_format"], f["evidence_format"], cid)
+                    self.assertRegex(c["evidence"], r"^production/milestones/%s/evidence/[a-z0-9-]+\.json$" % mid)
+                    self.assertTrue(set(c["expect"]) <= set(f["expect_keys"]), cid)
+                    self.assertIsInstance(c["expect"], dict)
+        evs = [c["evidence"] for _m, c in self.crit.values() if c["type"] == "command"]
+        self.assertEqual(len(evs), len(set(evs)))
+        self.assertIn("never runs", " ".join(self.fm["command"].keys()).replace("_", " "))
+
+    def test_empty_project_fails_for_a_real_reason(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for cid in NEEDS_DATA:
+                ok, why = evaluate(root, self.crit[cid][1], self.fm, self.scenario, "SV-20260101-01")
+                self.assertFalse(ok, cid)
+                self.assertRegex(why, r"missing|stories in scope|files match", cid)
+
+    def test_example_project_meets_the_data(self):
+        import tempfile
+        v = "SV-20260101-01"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def w(rel, text):
+                fp = root / rel
+                fp.parent.mkdir(parents=True, exist_ok=True)
+                fp.write_text(text, encoding="utf-8")
+            scenes = SCENE_RE.findall(self.scenario)
+            stamp = "<!-- scenario_version: %s -->\n<!-- scenario_ids: %%s -->\n" % v
+            w("production/milestones/vertical_slice/slice-scope.md", stamp % "A01.C01")
+            w("production/epics/flood/EPIC.md", stamp % "A01, A02" + "# Epic\n")
+            w("production/epics/flood/story-001-x.md", stamp % "A01.C01.S01" + "# Story\n- Status: Done\n- Tier: MVP\n")
+            w("production/epics/flood/story-002-y.md", stamp % "A02.C01.S01" + "# Story\n**Status:** Cut\n")
+            w("Content/Maps/L_Flood.umap", "x")
+            w("design/levels/A01.md", stamp % "A01, A02" + "# Level\n- Map: L_Flood\n")
+            for cid in NEEDS_DATA:
+                mid, c = self.crit[cid]
+                if c["type"] == "command":
+                    log = "production/milestones/%s/evidence/%s.log" % (mid, cid)
+                    w(log, "ok\n")
+                    d = {"schema": c["evidence_format"], "command": c["command"], "exit_code": 0, "started_at": "2026-01-01T10:00:00Z",
+                         "finished_at": "2026-01-01T10:05:00Z", "scenario_version": v, "log": log,
+                         "log_sha256": hashlib.sha256((root / log).read_bytes()).hexdigest(), "passed": 3, "failed": 0, "errors": 0,
+                         "error_lines": 0, "engine_version": "5.7.4", "engine_pin": True, "configuration": "Shipping", "platform": "Win64"}
+                    w(c["evidence"], json.dumps(d))
+            for cid in NEEDS_DATA:
+                ok, why = evaluate(root, self.crit[cid][1], self.fm, self.scenario, v)
+                self.assertTrue(ok, "%s: %s" % (cid, why))
+            self.assertTrue(scenes)
+            # one stale evidence and one open story make them fail again, with the reason
+            w("production/epics/flood/story-003-z.md", stamp % "A01.C01.S02" + "# Story\n- Status: In Progress\n- Tier: MVP\n")
+            ok, why = evaluate(root, self.crit["MS-VERTICAL_SLICE-EX-04"][1], self.fm, self.scenario, v)
+            self.assertFalse(ok)
+            self.assertIn("story-003-z.md", why)
+            ok, why = evaluate(root, self.crit["MS-RELEASE_CANDIDATE-EX-02"][1], self.fm, self.scenario, "SV-20260102-01")
+            self.assertFalse(ok)
+            self.assertIn("current", why)
+
+
+class Executors(unittest.TestCase):
+    def test_executors_write_their_own_work_paths(self):
+        d = load_jsonish(DATA)
+        arts = {a["id"]: a for a in d["artifacts"]}
+        want = {"tests": "qa-tester", "source-art": "technical-artist", "code-other": "unreal-specialist", "content-ui": "ue-umg-specialist", "code-ui": "ui-programmer"}
+        for aid, owner in want.items():
+            self.assertEqual(arts[aid]["owner"], owner, aid)
+        leads = {dep["lead"] for dep in d["departments"]}
+        for aid in want:
+            self.assertNotIn(arts[aid]["owner"], leads, aid)
+            self.assertTrue(set(arts[aid]["proposers"]) & (leads | {"art-director"}) or aid in ("content-ui", "code-ui"), aid)
+
+
 if __name__ == "__main__":
     unittest.main()
