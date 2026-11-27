@@ -1,0 +1,661 @@
+{
+  "schema": 1,
+  "licence": "wlasny_PP",
+  "status": "design spec for the technical template; genre ids confirmed by the technical owner, plugin names are proposals",
+  "template_command": "python tools/ue_run.py new --template aaa --name <Game> --dir <SCRATCH>/<folder>",
+  "pins": [
+    "5.7.4",
+    "5.8.4"
+  ],
+  "ue_flags": "editor and game processes: -RenderOffScreen -muteaudio; never -nullrhi or -nosound",
+  "common": [
+    {
+      "id": "AC-C01",
+      "area": "plugin",
+      "check": "Game Feature plugin descriptor Plugins/GameFeatures/<plugin>/<plugin>.uplugin exists, is valid JSON, has ExplicitlyLoaded=true, CanContainContent=true and BuiltInInitialFeatureState (Active only for the default genre, Registered for the others).",
+      "verify": "read the .uplugin"
+    },
+    {
+      "id": "AC-C02",
+      "area": "plugin",
+      "check": "Plugin README.md names `genre_id: <id>` on its own line and lists what the plugin adds.",
+      "verify": "grep the README"
+    },
+    {
+      "id": "AC-C03",
+      "area": "plugin",
+      "check": "Plugin depends only on the core runtime module and engine/bundled plugins present in both UE 5.7.4 and 5.8.4 (GameFeatures, ModularGameplay, EnhancedInput, CommonUI, GameplayAbilities, StateTree, GameplayStateTree, Niagara, Metasound and, for racing, ChaosVehiclesPlugin); no Marketplace/Fab or proprietary plugin.",
+      "verify": "read Plugins in the .uplugin"
+    },
+    {
+      "id": "AC-C04",
+      "area": "plugin",
+      "check": "A GameFeatureData asset adds the genre input mapping context, components and HUD through Game Feature actions; nothing genre-specific lives in the core module.",
+      "verify": "open the GameFeatureData; grep core module for genre names"
+    },
+    {
+      "id": "AC-C05",
+      "area": "config",
+      "check": "Exactly one genre is active by default through one config value; switching to another genre is documented in README_START and needs only that value plus a rebuild.",
+      "verify": "switch genre, rebuild, run the genre test"
+    },
+    {
+      "id": "AC-C06",
+      "area": "input",
+      "check": "Genre InputMappingContext with keyboard+mouse and gamepad bindings for every listed input action.",
+      "verify": "list IMC mappings"
+    },
+    {
+      "id": "AC-C07",
+      "area": "map",
+      "check": "Genre test map exists at the listed path, has a PlayerStart and a GameMode override for the genre.",
+      "verify": "open the map in editor Python"
+    },
+    {
+      "id": "AC-C08",
+      "area": "hud",
+      "check": "HUD stub widget (CommonUI/UMG) added by the Game Feature shows the listed live values.",
+      "verify": "automation test reads the widget values"
+    },
+    {
+      "id": "AC-C09",
+      "area": "test",
+      "check": "At least one automation test named Genre.<id>.Smoke, plus the listed genre tests, pass with `python tools/ue_run.py test --filter Genre.<id>` (1/1 or more, 0 failed).",
+      "verify": "ue_run test"
+    },
+    {
+      "id": "AC-C10",
+      "area": "build",
+      "check": "Editor and Game targets build with the genre active on UE 5.7.4 and on UE 5.8.4 (`python tools/ue_run.py build`).",
+      "verify": "ue_run build on both pins"
+    },
+    {
+      "id": "AC-C11",
+      "area": "package",
+      "check": "Win64 Development package with the genre active (`python tools/ue_run.py package`) and packaged launch (`python tools/ue_run.py launch`) load the genre test map with 0 `Error:` lines, on both pins.",
+      "verify": "ue_run package + launch on both pins"
+    },
+    {
+      "id": "AC-C12",
+      "area": "effects",
+      "check": "Every listed genre event resolves to a paired VFX slot and SFX slot (for surface-dependent events: for every surface id, `default` allowed as fallback) in the effects table; no empty combination.",
+      "verify": "effects table test"
+    },
+    {
+      "id": "AC-C13",
+      "area": "licence",
+      "check": "Every asset in the plugin has a licence tag and provenance record; template assets are wlasny_PP or explicitly redistributable; no licencja_nieznana in Shipping.",
+      "verify": "provenance check"
+    },
+    {
+      "id": "AC-C14",
+      "area": "hygiene",
+      "check": "No personal names, personal paths, drive letters or P.P. content in the plugin.",
+      "verify": "tests/lint/test_no_personal_refs.py"
+    }
+  ],
+  "genres": {
+    "fps": {
+      "plugin_name_proposal": "GenreFps",
+      "readme_line": "genre_id: fps",
+      "test_map": "/GenreFps/Maps/L_GenreFps_Test",
+      "automation_test_prefix": "Genre.fps.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Jump",
+        "IA_Crouch",
+        "IA_Sprint",
+        "IA_Fire",
+        "IA_Aim",
+        "IA_Reload",
+        "IA_Interact"
+      ],
+      "hud_values": [
+        "crosshair",
+        "ammo in magazine / reserve",
+        "hit marker"
+      ],
+      "events": [
+        "shot",
+        "hit",
+        "reload",
+        "dry_fire",
+        "shell_casing",
+        "footstep",
+        "land",
+        "explosion"
+      ],
+      "criteria": [
+        {
+          "id": "AC-FPS-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Jump, IA_Crouch, IA_Sprint, IA_Fire, IA_Aim, IA_Reload, IA_Interact"
+        },
+        {
+          "id": "AC-FPS-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Character with CharacterMovement (walk, sprint, crouch, jump)"
+        },
+        {
+          "id": "AC-FPS-03",
+          "area": "camera",
+          "check": "Camera: first-person camera at eye height; ADS lowers FOV via a curve"
+        },
+        {
+          "id": "AC-FPS-04",
+          "area": "component",
+          "check": "Core genre component(s): weapon component: hitscan line trace, fixed-clock fire rate independent of frame time, magazine and reload; target dummy with health"
+        },
+        {
+          "id": "AC-FPS-05",
+          "area": "hud",
+          "check": "HUD stub shows: crosshair, ammo in magazine / reserve, hit marker"
+        },
+        {
+          "id": "AC-FPS-06",
+          "area": "map",
+          "check": "Test map /GenreFps/Maps/L_GenreFps_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-FPS-07",
+          "area": "test",
+          "check": "Automation tests: Genre.fps.Smoke (fire at dummy: damage applied, ammo decremented); Genre.fps.FireRate (shots per second equal at 30 and 120 FPS step sizes)"
+        },
+        {
+          "id": "AC-FPS-08",
+          "area": "effects",
+          "check": "Paired effects for events: shot, hit, reload, dry_fire, shell_casing, footstep, land, explosion"
+        }
+      ]
+    },
+    "tpp_action": {
+      "plugin_name_proposal": "GenreTppAction",
+      "readme_line": "genre_id: tpp_action",
+      "test_map": "/GenreTppAction/Maps/L_GenreTppAction_Test",
+      "automation_test_prefix": "Genre.tpp_action.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Jump",
+        "IA_Dodge",
+        "IA_LightAttack",
+        "IA_HeavyAttack",
+        "IA_Block",
+        "IA_LockOn"
+      ],
+      "hud_values": [
+        "health bar",
+        "stamina bar",
+        "lock-on marker"
+      ],
+      "events": [
+        "melee_swing",
+        "hit",
+        "dodge",
+        "block_parry",
+        "lock_on",
+        "footstep",
+        "death"
+      ],
+      "criteria": [
+        {
+          "id": "AC-TPP_ACTION-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Jump, IA_Dodge, IA_LightAttack, IA_HeavyAttack, IA_Block, IA_LockOn"
+        },
+        {
+          "id": "AC-TPP_ACTION-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Character with orient-rotation-to-movement"
+        },
+        {
+          "id": "AC-TPP_ACTION-03",
+          "area": "camera",
+          "check": "Camera: spring-arm camera with collision probe; lock-on keeps the target framed"
+        },
+        {
+          "id": "AC-TPP_ACTION-04",
+          "area": "component",
+          "check": "Core genre component(s): melee combo component (input window, trace/overlap hit detection, stamina cost) and dodge with an invulnerability window"
+        },
+        {
+          "id": "AC-TPP_ACTION-05",
+          "area": "hud",
+          "check": "HUD stub shows: health bar, stamina bar, lock-on marker"
+        },
+        {
+          "id": "AC-TPP_ACTION-06",
+          "area": "map",
+          "check": "Test map /GenreTppAction/Maps/L_GenreTppAction_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-TPP_ACTION-07",
+          "area": "test",
+          "check": "Automation tests: Genre.tpp_action.Smoke (3-hit combo advances and damages a dummy); Genre.tpp_action.Dodge (invulnerable during the window)"
+        },
+        {
+          "id": "AC-TPP_ACTION-08",
+          "area": "effects",
+          "check": "Paired effects for events: melee_swing, hit, dodge, block_parry, lock_on, footstep, death"
+        }
+      ]
+    },
+    "rpg": {
+      "plugin_name_proposal": "GenreRpg",
+      "readme_line": "genre_id: rpg",
+      "test_map": "/GenreRpg/Maps/L_GenreRpg_Test",
+      "automation_test_prefix": "Genre.rpg.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Interact",
+        "IA_Inventory",
+        "IA_QuestLog",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "health",
+        "XP bar",
+        "quest tracker"
+      ],
+      "events": [
+        "level_up",
+        "pickup",
+        "item_equip",
+        "quest_update",
+        "ability_cast",
+        "ability_impact",
+        "ui_confirm"
+      ],
+      "criteria": [
+        {
+          "id": "AC-RPG-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Interact, IA_Inventory, IA_QuestLog, IA_Pause"
+        },
+        {
+          "id": "AC-RPG-02",
+          "area": "pawn",
+          "check": "Pawn and movement: third-person Character"
+        },
+        {
+          "id": "AC-RPG-03",
+          "area": "camera",
+          "check": "Camera: spring-arm camera"
+        },
+        {
+          "id": "AC-RPG-04",
+          "area": "component",
+          "check": "Core genre component(s): stats component (Health, Level, XP; GAS-ready attribute names), inventory component with data-table items, quest component (NotStarted/Active/Completed), one NPC interactable with a string-table line"
+        },
+        {
+          "id": "AC-RPG-05",
+          "area": "hud",
+          "check": "HUD stub shows: health, XP bar, quest tracker"
+        },
+        {
+          "id": "AC-RPG-06",
+          "area": "map",
+          "check": "Test map /GenreRpg/Maps/L_GenreRpg_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-RPG-07",
+          "area": "test",
+          "check": "Automation tests: Genre.rpg.Smoke (XP reaches the threshold and levels up from the data table); Genre.rpg.Inventory (add/remove/equip); Genre.rpg.Save (stats and quest state round-trip through the core save subsystem)"
+        },
+        {
+          "id": "AC-RPG-08",
+          "area": "effects",
+          "check": "Paired effects for events: level_up, pickup, item_equip, quest_update, ability_cast, ability_impact, ui_confirm"
+        }
+      ]
+    },
+    "strategy": {
+      "plugin_name_proposal": "GenreStrategy",
+      "readme_line": "genre_id: strategy",
+      "test_map": "/GenreStrategy/Maps/L_GenreStrategy_Test",
+      "automation_test_prefix": "Genre.strategy.",
+      "input_actions": [
+        "IA_CameraPan",
+        "IA_CameraZoom",
+        "IA_CameraRotate",
+        "IA_Select",
+        "IA_SelectBox",
+        "IA_Command",
+        "IA_Cancel"
+      ],
+      "hud_values": [
+        "resources",
+        "selected unit count",
+        "minimap placeholder"
+      ],
+      "events": [
+        "unit_select",
+        "unit_order",
+        "build_place",
+        "build_complete",
+        "resource_gather",
+        "alert_under_attack"
+      ],
+      "criteria": [
+        {
+          "id": "AC-STRATEGY-01",
+          "area": "input",
+          "check": "Input actions: IA_CameraPan, IA_CameraZoom, IA_CameraRotate, IA_Select, IA_SelectBox, IA_Command, IA_Cancel"
+        },
+        {
+          "id": "AC-STRATEGY-02",
+          "area": "pawn",
+          "check": "Pawn and movement: RTS camera pawn (no character): edge scroll, keyboard pan, zoom, rotate, map bounds"
+        },
+        {
+          "id": "AC-STRATEGY-03",
+          "area": "camera",
+          "check": "Camera: top-down perspective camera on the pawn"
+        },
+        {
+          "id": "AC-STRATEGY-04",
+          "area": "component",
+          "check": "Core genre component(s): selection subsystem (click and box), unit actor with AIController move-to on NavMesh, resource component with gather tick, grid placement validation"
+        },
+        {
+          "id": "AC-STRATEGY-05",
+          "area": "hud",
+          "check": "HUD stub shows: resources, selected unit count, minimap placeholder"
+        },
+        {
+          "id": "AC-STRATEGY-06",
+          "area": "map",
+          "check": "Test map /GenreStrategy/Maps/L_GenreStrategy_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-STRATEGY-07",
+          "area": "test",
+          "check": "Automation tests: Genre.strategy.Smoke (box-select 3 units, move command, all reach the target); Genre.strategy.Gather (resource total increases per tick)"
+        },
+        {
+          "id": "AC-STRATEGY-08",
+          "area": "effects",
+          "check": "Paired effects for events: unit_select, unit_order, build_place, build_complete, resource_gather, alert_under_attack"
+        }
+      ]
+    },
+    "racing": {
+      "plugin_name_proposal": "GenreRacing",
+      "readme_line": "genre_id: racing",
+      "test_map": "/GenreRacing/Maps/L_GenreRacing_Test",
+      "automation_test_prefix": "Genre.racing.",
+      "input_actions": [
+        "IA_Throttle",
+        "IA_Brake",
+        "IA_Steer",
+        "IA_Handbrake",
+        "IA_ResetVehicle",
+        "IA_CameraToggle"
+      ],
+      "hud_values": [
+        "speed",
+        "lap x/y",
+        "current lap time"
+      ],
+      "events": [
+        "vehicle_engine",
+        "vehicle_skid",
+        "vehicle_collision",
+        "countdown",
+        "lap_complete",
+        "checkpoint"
+      ],
+      "criteria": [
+        {
+          "id": "AC-RACING-01",
+          "area": "input",
+          "check": "Input actions: IA_Throttle, IA_Brake, IA_Steer, IA_Handbrake, IA_ResetVehicle, IA_CameraToggle"
+        },
+        {
+          "id": "AC-RACING-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Chaos wheeled vehicle pawn with 4 wheels (ChaosVehiclesPlugin)"
+        },
+        {
+          "id": "AC-RACING-03",
+          "area": "camera",
+          "check": "Camera: chase camera and bumper camera, toggled"
+        },
+        {
+          "id": "AC-RACING-04",
+          "area": "component",
+          "check": "Core genre component(s): ordered checkpoint and lap subsystem with lap times and race state (countdown, racing, finished)"
+        },
+        {
+          "id": "AC-RACING-05",
+          "area": "hud",
+          "check": "HUD stub shows: speed, lap x/y, current lap time"
+        },
+        {
+          "id": "AC-RACING-06",
+          "area": "map",
+          "check": "Test map /GenreRacing/Maps/L_GenreRacing_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-RACING-07",
+          "area": "test",
+          "check": "Automation tests: Genre.racing.Smoke (checkpoints out of order do not count; a full ordered lap completes); Genre.racing.Vehicle (throttle input moves the vehicle forward)"
+        },
+        {
+          "id": "AC-RACING-08",
+          "area": "effects",
+          "check": "Paired effects for events: vehicle_engine, vehicle_skid, vehicle_collision, countdown, lap_complete, checkpoint"
+        }
+      ]
+    },
+    "platformer": {
+      "plugin_name_proposal": "GenrePlatformer",
+      "readme_line": "genre_id: platformer",
+      "test_map": "/GenrePlatformer/Maps/L_GenrePlatformer_Test",
+      "automation_test_prefix": "Genre.platformer.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Jump",
+        "IA_Dash",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "collectible count",
+        "lives"
+      ],
+      "events": [
+        "jump",
+        "double_jump",
+        "land",
+        "collectible",
+        "checkpoint",
+        "hazard_kill",
+        "spring_bounce"
+      ],
+      "criteria": [
+        {
+          "id": "AC-PLATFORMER-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Jump, IA_Dash, IA_Pause"
+        },
+        {
+          "id": "AC-PLATFORMER-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Character with coyote time, jump buffer, variable jump height and air control"
+        },
+        {
+          "id": "AC-PLATFORMER-03",
+          "area": "camera",
+          "check": "Camera: follow camera with dead zone; 2.5D side mode selectable in config"
+        },
+        {
+          "id": "AC-PLATFORMER-04",
+          "area": "component",
+          "check": "Core genre component(s): checkpoint/respawn component, collectible actor, hazard kill volume"
+        },
+        {
+          "id": "AC-PLATFORMER-05",
+          "area": "hud",
+          "check": "HUD stub shows: collectible count, lives"
+        },
+        {
+          "id": "AC-PLATFORMER-06",
+          "area": "map",
+          "check": "Test map /GenrePlatformer/Maps/L_GenrePlatformer_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-PLATFORMER-07",
+          "area": "test",
+          "check": "Automation tests: Genre.platformer.Smoke (jump allowed inside the coyote window, refused after it); Genre.platformer.Checkpoint (respawn at the last checkpoint)"
+        },
+        {
+          "id": "AC-PLATFORMER-08",
+          "area": "effects",
+          "check": "Paired effects for events: jump, double_jump, land, collectible, checkpoint, hazard_kill, spring_bounce"
+        }
+      ]
+    },
+    "survival_horror": {
+      "plugin_name_proposal": "GenreSurvivalHorror",
+      "readme_line": "genre_id: survival_horror",
+      "test_map": "/GenreSurvivalHorror/Maps/L_GenreSurvivalHorror_Test",
+      "automation_test_prefix": "Genre.survival_horror.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Interact",
+        "IA_Flashlight",
+        "IA_Inventory",
+        "IA_Crouch",
+        "IA_Run"
+      ],
+      "hud_values": [
+        "health state",
+        "flashlight battery"
+      ],
+      "events": [
+        "horror_stinger",
+        "heartbeat",
+        "flashlight_toggle",
+        "threat_detect",
+        "craft",
+        "door_creak",
+        "footstep"
+      ],
+      "criteria": [
+        {
+          "id": "AC-SURVIVAL_HORROR-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Interact, IA_Flashlight, IA_Inventory, IA_Crouch, IA_Run"
+        },
+        {
+          "id": "AC-SURVIVAL_HORROR-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Character (first person or over-the-shoulder, config) with stamina"
+        },
+        {
+          "id": "AC-SURVIVAL_HORROR-03",
+          "area": "camera",
+          "check": "Camera: first-person or over-the-shoulder camera, low sway"
+        },
+        {
+          "id": "AC-SURVIVAL_HORROR-04",
+          "area": "component",
+          "check": "Core genre component(s): slot-limited inventory, crafting from a recipe data table, flashlight with battery drain, threat AI with AIPerception sight+hearing (search, chase, lose), save-room interactable using the core save subsystem"
+        },
+        {
+          "id": "AC-SURVIVAL_HORROR-05",
+          "area": "hud",
+          "check": "HUD stub shows: health state, flashlight battery"
+        },
+        {
+          "id": "AC-SURVIVAL_HORROR-06",
+          "area": "map",
+          "check": "Test map /GenreSurvivalHorror/Maps/L_GenreSurvivalHorror_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-SURVIVAL_HORROR-07",
+          "area": "test",
+          "check": "Automation tests: Genre.survival_horror.Smoke (recipe consumes inputs and yields the output); Genre.survival_horror.Battery (drain per second); Genre.survival_horror.Hearing (noise event alerts the threat)"
+        },
+        {
+          "id": "AC-SURVIVAL_HORROR-08",
+          "area": "effects",
+          "check": "Paired effects for events: horror_stinger, heartbeat, flashlight_toggle, threat_detect, craft, door_creak, footstep"
+        }
+      ]
+    },
+    "action_adventure": {
+      "plugin_name_proposal": "GenreActionAdventure",
+      "readme_line": "genre_id: action_adventure",
+      "test_map": "/GenreActionAdventure/Maps/L_GenreActionAdventure_Test",
+      "automation_test_prefix": "Genre.action_adventure.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Jump",
+        "IA_Interact",
+        "IA_Attack",
+        "IA_Traverse",
+        "IA_UseAbility"
+      ],
+      "hud_values": [
+        "health",
+        "interaction prompt"
+      ],
+      "events": [
+        "mantle",
+        "climb_grab",
+        "puzzle_solve",
+        "secret_found",
+        "door_open",
+        "ability_cast",
+        "melee_swing"
+      ],
+      "criteria": [
+        {
+          "id": "AC-ACTION_ADVENTURE-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Jump, IA_Interact, IA_Attack, IA_Traverse, IA_UseAbility"
+        },
+        {
+          "id": "AC-ACTION_ADVENTURE-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Character with ledge-trace mantle and climb"
+        },
+        {
+          "id": "AC-ACTION_ADVENTURE-03",
+          "area": "camera",
+          "check": "Camera: spring-arm camera with context offsets (traversal, combat)"
+        },
+        {
+          "id": "AC-ACTION_ADVENTURE-04",
+          "area": "component",
+          "check": "Core genre component(s): ability gating by gameplay tags (granted ability opens a gate), switch/door puzzle element with state, basic melee on the GAS-ready hooks"
+        },
+        {
+          "id": "AC-ACTION_ADVENTURE-05",
+          "area": "hud",
+          "check": "HUD stub shows: health, interaction prompt"
+        },
+        {
+          "id": "AC-ACTION_ADVENTURE-06",
+          "area": "map",
+          "check": "Test map /GenreActionAdventure/Maps/L_GenreActionAdventure_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-ACTION_ADVENTURE-07",
+          "area": "test",
+          "check": "Automation tests: Genre.action_adventure.Smoke (gate opens only with the ability tag); Genre.action_adventure.Mantle (ledge found on the test geometry); Genre.action_adventure.Puzzle (switch toggles the door)"
+        },
+        {
+          "id": "AC-ACTION_ADVENTURE-08",
+          "area": "effects",
+          "check": "Paired effects for events: mantle, climb_grab, puzzle_solve, secret_found, door_open, ability_cast, melee_swing"
+        }
+      ]
+    }
+  }
+}

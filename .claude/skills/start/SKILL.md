@@ -149,6 +149,16 @@ The user needs creative exploration before anything else.
    so Phase 4 prints it. Say: "I'll lay out the full path once I know how much
    process you want — two quick questions away."
 
+#### Genre pick (after B or C; Unreal AAA template)
+
+Ask with `AskUserQuestion` which genre the game starts from: one pick, an optional
+second pick for a hybrid, or `Not decided yet`. Options: `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure).
+Ids and per-genre data live in `.claude/docs/genres/genres.json` (readable form:
+`.claude/docs/genres/GENRE_CATALOGUE.md`). Write no file here; pass the pick on as
+`/brainstorm [hint] --genre <id>[,<id2>]`. The genre later picks the GDD chapter in
+`.claude/docs/templates/game-design-document-genre.md` and the starter backlog seeded
+by `/create-epics` (or `/create-stories` at `minimal`).
+
 ---
 
 ## Phase 3c: Write Initial Stage

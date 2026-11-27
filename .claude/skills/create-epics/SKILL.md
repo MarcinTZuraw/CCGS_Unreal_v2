@@ -87,6 +87,16 @@ ADRs) are structural and stay whole at every density.
 
 ---
 
+## 1b. Genre starter backlog (AAA template games)
+
+If `design/gdd/game-concept.md` records a `genre_id` from `.claude/docs/genres/genres.json`,
+read that genre's `starter_backlog` and present it as proposed starter epics (milestone
+M0/M1) with their stories and owner agents, next to the epics derived from GDDs and
+architecture. Merge, do not duplicate: a starter epic that matches a system epic becomes a
+story list inside it. Nothing is written without the usual approval; a starter epic's
+EPIC.md Overview says `Source: genre starter backlog (<id>)`. For a hybrid, add the second
+genre's starter epics that are not already covered. No `genre_id` -> skip this step.
+
 ## 2. Load Inputs
 
 ### Step 2a — Summary scan (fast, fail-open)

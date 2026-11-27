@@ -113,6 +113,11 @@ Scan the game concept for directly mentioned systems and mechanics:
 - Technical Considerations section (networking, procedural generation, etc.)
 - MVP Definition section (required features = required systems)
 
+**Genre seed (AAA template games).** If the concept records a `genre_id`, add the
+`systems` rows of that genre from `.claude/docs/genres/genres.json` as candidate systems
+(each row names its UE features and CCGS skills; for a hybrid, the union without
+duplicates). They are candidates for Step 2c, not decisions.
+
 ### Step 2b: Identify Implicit Systems
 
 For each explicit system, identify the **hidden systems** it implies. Games always

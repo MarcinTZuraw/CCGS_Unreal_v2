@@ -51,6 +51,14 @@ one-page template `.claude/docs/templates/game-brief.md` (6 required fields + 3
 one-liners). If `design/game-brief.md` already exists, read it and resume/refine
 rather than restart.
 
+**Genre (Unreal AAA template).** Take `--genre <id>[,<id2>]` from the argument when
+given; otherwise ask once with `AskUserQuestion` (one pick, optional second for a hybrid,
+`Not decided yet` allowed): `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure). Read that genre's entry in
+`.claude/docs/genres/genres.json` and offer its core loop, systems and risks as the
+starting point (the user changes them freely). Record `genre_id: <id>` (hybrid ids in
+precedence order) in the document this flow writes. At this tier that is the brief
+(`design/game-brief.md`, one extra line).
+
 1. **Concept** — from the argument hint (or one quick open question if none), propose
    **2–3 one-line concepts** (verb-first or mashup, per Phase 2's techniques). One
    `AskUserQuestion` to pick or combine — the only guaranteed creative prompt.
@@ -100,6 +108,15 @@ flow above):
 1. **Parse the argument** for an optional genre/theme hint (e.g., `roguelike`,
    `space survival`, `cozy farming`). If `open` or no argument, start from
    scratch.
+
+   **Genre (Unreal AAA template).** Take `--genre <id>[,<id2>]` from the argument when
+   given; otherwise ask once with `AskUserQuestion` (one pick, optional second for a hybrid,
+   `Not decided yet` allowed): `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure). Read that genre's entry in
+   `.claude/docs/genres/genres.json` and offer its core loop, systems and risks as the
+   starting point (the user changes them freely). Record `genre_id: <id>` (hybrid ids in
+   precedence order) in the document this flow writes. Here that is the Core Identity table of
+   `design/gdd/game-concept.md`; the full GDD later uses
+   `.claude/docs/templates/game-design-document-genre.md` with only that genre chapter kept.
 
 2. **Check for existing concept work**:
    - Read `design/gdd/game-concept.md` if it exists (resume, don't restart)

@@ -94,6 +94,13 @@ criteria are structural and are never trimmed by density.
 
 ---
 
+## 1b. Genre starter backlog (`minimal`, AAA template games)
+
+At `minimal`, when `design/game-brief.md` records a `genre_id` from
+`.claude/docs/genres/genres.json`, offer that genre's `starter_backlog` stories (with their
+owner agents) alongside the stories derived from the brief's MVP list; the user picks which
+to keep. Above `minimal` the starter backlog arrives through `/create-epics` step 1b.
+
 ## 2. Load Everything for This Epic
 
 > **`minimal` tier — synthesize the epic from the brief** (Option A). At

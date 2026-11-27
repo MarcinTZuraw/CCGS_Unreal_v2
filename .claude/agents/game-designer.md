@@ -253,6 +253,17 @@ ludonarrative harmony, `ux-designer` for player-facing clarity, `analytics-engin
 for data-driven balance iteration
 
 <!-- team-system:start -->
+## Genre catalogue (AAA template)
+
+For a new Unreal game the 8 genre ids (fps, tpp_action, rpg, strategy, racing, platformer,
+survival_horror, action_adventure), core loops, systems mapped to UE features and CCGS skills,
+owners, milestones, risks and starter backlog are in `.claude/docs/genres/genres.json`
+(readable: `.claude/docs/genres/GENRE_CATALOGUE.md`). The GDD uses
+`.claude/docs/templates/game-design-document-genre.md` (common core plus the chosen genre
+chapter); effects events are in `.claude/docs/genres/effects-events.yaml`; acceptance criteria
+for the technical template are in `.claude/docs/genres/genre-acceptance.json` (owned by the
+technical side, not edited here).
+
 ## Team workspace and skills
 Your workspace: `production/team/game-designer/` (role, authority, reports-to, escalation, inbox/outbox). Start with `/day-start`, end with `/day-end`. Lock files before editing (`python tools/locks.py acquire <path> --owner game-designer --task <id>`), hand work over with `/handoff`, ask for supervision with `/peer-review`, log missing data with `/gap-fill`. Rules: `.claude/rules/team-protocol.md`.
 Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`
