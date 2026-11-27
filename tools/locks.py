@@ -123,13 +123,15 @@ def norm_rel(root, path):
     if not path.strip() or "\0" in path:
         raise ValueError("empty or invalid path")
     ap = path if os.path.isabs(path) or re.match(r"^[A-Za-z]:/", path) else os.path.join(root, path)
-    is_dir = path.endswith("/") or os.path.isdir(ap)
     try:
         rel = fix_path(os.path.relpath(os.path.abspath(ap), root))
     except ValueError:  # other drive on Windows
         raise ValueError("path is outside the project root: " + path)
     if rel.startswith("../") or rel == "..":
         raise ValueError("path is outside the project root: " + path)
+    # Touch the filesystem only for paths inside the root: a stat on an unmapped
+    # drive letter or a UNC share can block for minutes when the network is down.
+    is_dir = path.endswith("/") or os.path.isdir(ap)
     if rel == ".":
         raise ValueError("refusing to lock the whole project root")
     return rel + "/" if is_dir and not rel.endswith("/") else rel
