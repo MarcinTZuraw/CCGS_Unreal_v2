@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "licence": "wlasny_PP",
-  "status": "design spec for the technical template; genre ids confirmed by the technical owner, plugin names are proposals",
+  "status": "design spec for the technical template; genre and modifier ids confirmed by the technical owner, plugin names are proposals",
   "template_command": "python tools/ue_run.py new --template aaa --name <Game> --dir <SCRATCH>/<folder>",
   "pins": [
     "5.7.4",
@@ -12,19 +12,19 @@
     {
       "id": "AC-C01",
       "area": "plugin",
-      "check": "Game Feature plugin descriptor Plugins/GameFeatures/<plugin>/<plugin>.uplugin exists, is valid JSON, has ExplicitlyLoaded=true, CanContainContent=true and BuiltInInitialFeatureState (Active only for the default genre, Registered for the others).",
+      "check": "Game Feature plugin descriptor Plugins/GameFeatures/<plugin>/<plugin>.uplugin exists, is valid JSON, has ExplicitlyLoaded=true, CanContainContent=true and BuiltInInitialFeatureState (Active only for the default genre, Registered for the other genres and for every modifier unless the config enables it).",
       "verify": "read the .uplugin"
     },
     {
       "id": "AC-C02",
       "area": "plugin",
-      "check": "Plugin README.md names `genre_id: <id>` on its own line and lists what the plugin adds.",
+      "check": "Plugin README.md names `genre_id: <id>` (genre plugin Genre<Pascal>) or `modifier_id: <id>` (modifier plugin Mod<Pascal>) on its own line and lists what the plugin adds.",
       "verify": "grep the README"
     },
     {
       "id": "AC-C03",
       "area": "plugin",
-      "check": "Plugin depends only on the core runtime module and engine/bundled plugins present in both UE 5.7.4 and 5.8.4 (GameFeatures, ModularGameplay, EnhancedInput, CommonUI, GameplayAbilities, StateTree, GameplayStateTree, Niagara, Metasound and, for racing, ChaosVehiclesPlugin); no Marketplace/Fab or proprietary plugin.",
+      "check": "Plugin depends only on the core runtime module and engine/bundled plugins present in both UE 5.7.4 and 5.8.4 (GameFeatures, ModularGameplay, EnhancedInput, CommonUI, GameplayAbilities, StateTree, GameplayStateTree, Niagara, Metasound and, for racing, ChaosVehiclesPlugin; for multiplayer_online, OnlineSubsystem and OnlineSubsystemUtils; for open_world, PCG); no Marketplace/Fab or proprietary plugin.",
       "verify": "read Plugins in the .uplugin"
     },
     {
@@ -36,7 +36,7 @@
     {
       "id": "AC-C05",
       "area": "config",
-      "check": "Exactly one genre is active by default through one config value; switching to another genre is documented in README_START and needs only that value plus a rebuild.",
+      "check": "Exactly one genre is active by default through one config value; modifiers (none by default) are enabled through one config list and combine with any genre; switching genre or modifiers is documented in README_START and needs only those values plus a rebuild.",
       "verify": "switch genre, rebuild, run the genre test"
     },
     {
@@ -60,7 +60,7 @@
     {
       "id": "AC-C09",
       "area": "test",
-      "check": "At least one automation test named Genre.<id>.Smoke, plus the listed genre tests, pass with `python tools/ue_run.py test --filter Genre.<id>` (1/1 or more, 0 failed).",
+      "check": "At least one automation test named Genre.<id>.Smoke (genre) or Mod.<id>.Smoke (modifier), plus the listed tests, pass with `python tools/ue_run.py test --filter Genre.<id>` or `--filter Mod.<id>` (1/1 or more, 0 failed).",
       "verify": "ue_run test"
     },
     {
@@ -78,7 +78,7 @@
     {
       "id": "AC-C12",
       "area": "effects",
-      "check": "Every listed genre event resolves to a paired VFX slot and SFX slot (for surface-dependent events: for every surface id, `default` allowed as fallback) in the effects table; no empty combination.",
+      "check": "Every listed genre or modifier event resolves to a paired VFX slot and SFX slot (for surface-dependent events: for every surface id, `default` allowed as fallback) in the effects table; no empty combination.",
       "verify": "effects table test"
     },
     {
@@ -96,6 +96,7 @@
   ],
   "genres": {
     "fps": {
+      "kind": "genre",
       "plugin_name_proposal": "GenreFps",
       "readme_line": "genre_id: fps",
       "test_map": "/GenreFps/Maps/L_GenreFps_Test",
@@ -170,6 +171,7 @@
       ]
     },
     "tpp_action": {
+      "kind": "genre",
       "plugin_name_proposal": "GenreTppAction",
       "readme_line": "genre_id: tpp_action",
       "test_map": "/GenreTppAction/Maps/L_GenreTppAction_Test",
@@ -242,6 +244,7 @@
       ]
     },
     "rpg": {
+      "kind": "genre",
       "plugin_name_proposal": "GenreRpg",
       "readme_line": "genre_id: rpg",
       "test_map": "/GenreRpg/Maps/L_GenreRpg_Test",
@@ -312,6 +315,7 @@
       ]
     },
     "strategy": {
+      "kind": "genre",
       "plugin_name_proposal": "GenreStrategy",
       "readme_line": "genre_id: strategy",
       "test_map": "/GenreStrategy/Maps/L_GenreStrategy_Test",
@@ -382,6 +386,7 @@
       ]
     },
     "racing": {
+      "kind": "genre",
       "plugin_name_proposal": "GenreRacing",
       "readme_line": "genre_id: racing",
       "test_map": "/GenreRacing/Maps/L_GenreRacing_Test",
@@ -451,6 +456,7 @@
       ]
     },
     "platformer": {
+      "kind": "genre",
       "plugin_name_proposal": "GenrePlatformer",
       "readme_line": "genre_id: platformer",
       "test_map": "/GenrePlatformer/Maps/L_GenrePlatformer_Test",
@@ -518,6 +524,7 @@
       ]
     },
     "survival_horror": {
+      "kind": "genre",
       "plugin_name_proposal": "GenreSurvivalHorror",
       "readme_line": "genre_id: survival_horror",
       "test_map": "/GenreSurvivalHorror/Maps/L_GenreSurvivalHorror_Test",
@@ -588,6 +595,7 @@
       ]
     },
     "action_adventure": {
+      "kind": "genre",
       "plugin_name_proposal": "GenreActionAdventure",
       "readme_line": "genre_id: action_adventure",
       "test_map": "/GenreActionAdventure/Maps/L_GenreActionAdventure_Test",
@@ -654,6 +662,971 @@
           "id": "AC-ACTION_ADVENTURE-08",
           "area": "effects",
           "check": "Paired effects for events: mantle, climb_grab, puzzle_solve, secret_found, door_open, ability_cast, melee_swing"
+        }
+      ]
+    },
+    "fighting": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreFighting",
+      "readme_line": "genre_id: fighting",
+      "test_map": "/GenreFighting/Maps/L_GenreFighting_Test",
+      "automation_test_prefix": "Genre.fighting.",
+      "input_actions": [
+        "IA_Move",
+        "IA_LightAttack",
+        "IA_MediumAttack",
+        "IA_HeavyAttack",
+        "IA_Special",
+        "IA_Block",
+        "IA_Throw",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "health bars",
+        "meter",
+        "round timer"
+      ],
+      "events": [
+        "hit",
+        "block_parry",
+        "special_move",
+        "combo_hit",
+        "round_start",
+        "ko"
+      ],
+      "criteria": [
+        {
+          "id": "AC-FIGHTING-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_LightAttack, IA_MediumAttack, IA_HeavyAttack, IA_Special, IA_Block, IA_Throw, IA_Pause"
+        },
+        {
+          "id": "AC-FIGHTING-02",
+          "area": "pawn",
+          "check": "Pawn and movement: fighter Character constrained to the versus plane, always facing the opponent"
+        },
+        {
+          "id": "AC-FIGHTING-03",
+          "area": "camera",
+          "check": "Camera: versus camera framing both fighters inside the stage bounds"
+        },
+        {
+          "id": "AC-FIGHTING-04",
+          "area": "component",
+          "check": "Core genre component(s): fighter state machine on a fixed 60 Hz tick with frame data (startup / active / recovery), hitbox / hurtbox resolution, input buffer with one motion input"
+        },
+        {
+          "id": "AC-FIGHTING-05",
+          "area": "hud",
+          "check": "HUD stub shows: health bars, meter, round timer"
+        },
+        {
+          "id": "AC-FIGHTING-06",
+          "area": "map",
+          "check": "Test map /GenreFighting/Maps/L_GenreFighting_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-FIGHTING-07",
+          "area": "test",
+          "check": "Automation tests: Genre.fighting.Smoke (light attack hits the dummy on its listed active frame and applies damage); Genre.fighting.Buffer (motion input inside the buffer window triggers the special); Genre.fighting.Block (blocked hit applies chip damage only)"
+        },
+        {
+          "id": "AC-FIGHTING-08",
+          "area": "effects",
+          "check": "Paired effects for events: hit, block_parry, special_move, combo_hit, round_start, ko"
+        }
+      ]
+    },
+    "sports": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreSports",
+      "readme_line": "genre_id: sports",
+      "test_map": "/GenreSports/Maps/L_GenreSports_Test",
+      "automation_test_prefix": "Genre.sports.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Sprint",
+        "IA_Pass",
+        "IA_Shoot",
+        "IA_SwitchPlayer",
+        "IA_Tackle",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "score",
+        "match clock",
+        "controlled player marker"
+      ],
+      "events": [
+        "ball_strike",
+        "ball_bounce",
+        "whistle",
+        "score_goal",
+        "crowd_cheer",
+        "footstep"
+      ],
+      "criteria": [
+        {
+          "id": "AC-SPORTS-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Sprint, IA_Pass, IA_Shoot, IA_SwitchPlayer, IA_Tackle, IA_Pause"
+        },
+        {
+          "id": "AC-SPORTS-02",
+          "area": "pawn",
+          "check": "Pawn and movement: athlete Character; one controlled player at a time, switchable"
+        },
+        {
+          "id": "AC-SPORTS-03",
+          "area": "camera",
+          "check": "Camera: broadcast side camera following the ball"
+        },
+        {
+          "id": "AC-SPORTS-04",
+          "area": "component",
+          "check": "Core genre component(s): ball actor with physics and possession, match state machine (kick-off, play, goal, end) with score, two teams with simple positioning AI"
+        },
+        {
+          "id": "AC-SPORTS-05",
+          "area": "hud",
+          "check": "HUD stub shows: score, match clock, controlled player marker"
+        },
+        {
+          "id": "AC-SPORTS-06",
+          "area": "map",
+          "check": "Test map /GenreSports/Maps/L_GenreSports_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-SPORTS-07",
+          "area": "test",
+          "check": "Automation tests: Genre.sports.Smoke (shot into the goal volume increments the score and restarts at kick-off); Genre.sports.Possession (ball attaches to the nearest player in range); Genre.sports.Clock (match ends when the clock runs out)"
+        },
+        {
+          "id": "AC-SPORTS-08",
+          "area": "effects",
+          "check": "Paired effects for events: ball_strike, ball_bounce, whistle, score_goal, crowd_cheer, footstep"
+        }
+      ]
+    },
+    "puzzle": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenrePuzzle",
+      "readme_line": "genre_id: puzzle",
+      "test_map": "/GenrePuzzle/Maps/L_GenrePuzzle_Test",
+      "automation_test_prefix": "Genre.puzzle.",
+      "input_actions": [
+        "IA_Point",
+        "IA_Select",
+        "IA_Move",
+        "IA_Rotate",
+        "IA_Undo",
+        "IA_Reset",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "moves",
+        "level name",
+        "undo available"
+      ],
+      "events": [
+        "piece_move",
+        "piece_place",
+        "puzzle_solve",
+        "undo",
+        "hint_reveal",
+        "level_complete"
+      ],
+      "criteria": [
+        {
+          "id": "AC-PUZZLE-01",
+          "area": "input",
+          "check": "Input actions: IA_Point, IA_Select, IA_Move, IA_Rotate, IA_Undo, IA_Reset, IA_Pause"
+        },
+        {
+          "id": "AC-PUZZLE-02",
+          "area": "pawn",
+          "check": "Pawn and movement: board pawn with a cursor (no character unless the design uses one)"
+        },
+        {
+          "id": "AC-PUZZLE-03",
+          "area": "camera",
+          "check": "Camera: fixed or orbit camera framing the board"
+        },
+        {
+          "id": "AC-PUZZLE-04",
+          "area": "component",
+          "check": "Core genre component(s): grid board with typed pieces from a data asset, move validation, undo stack, win-condition check, level loader"
+        },
+        {
+          "id": "AC-PUZZLE-05",
+          "area": "hud",
+          "check": "HUD stub shows: moves, level name, undo available"
+        },
+        {
+          "id": "AC-PUZZLE-06",
+          "area": "map",
+          "check": "Test map /GenrePuzzle/Maps/L_GenrePuzzle_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-PUZZLE-07",
+          "area": "test",
+          "check": "Automation tests: Genre.puzzle.Smoke (scripted move list solves level 1 and fires the win); Genre.puzzle.Undo (undo restores the exact previous board); Genre.puzzle.Invalid (illegal move is rejected)"
+        },
+        {
+          "id": "AC-PUZZLE-08",
+          "area": "effects",
+          "check": "Paired effects for events: piece_move, piece_place, puzzle_solve, undo, hint_reveal, level_complete"
+        }
+      ]
+    },
+    "sim_management": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreSimManagement",
+      "readme_line": "genre_id: sim_management",
+      "test_map": "/GenreSimManagement/Maps/L_GenreSimManagement_Test",
+      "automation_test_prefix": "Genre.sim_management.",
+      "input_actions": [
+        "IA_CameraPan",
+        "IA_CameraZoom",
+        "IA_CameraRotate",
+        "IA_Select",
+        "IA_Place",
+        "IA_Demolish",
+        "IA_TimeSpeed",
+        "IA_Cancel"
+      ],
+      "hud_values": [
+        "money",
+        "time speed",
+        "population or key metric"
+      ],
+      "events": [
+        "build_place",
+        "build_complete",
+        "money_income",
+        "time_speed_change",
+        "alert_notification",
+        "ui_confirm"
+      ],
+      "criteria": [
+        {
+          "id": "AC-SIM_MANAGEMENT-01",
+          "area": "input",
+          "check": "Input actions: IA_CameraPan, IA_CameraZoom, IA_CameraRotate, IA_Select, IA_Place, IA_Demolish, IA_TimeSpeed, IA_Cancel"
+        },
+        {
+          "id": "AC-SIM_MANAGEMENT-02",
+          "area": "pawn",
+          "check": "Pawn and movement: top-down management camera pawn (no character)"
+        },
+        {
+          "id": "AC-SIM_MANAGEMENT-03",
+          "area": "camera",
+          "check": "Camera: top-down perspective camera with zoom levels"
+        },
+        {
+          "id": "AC-SIM_MANAGEMENT-04",
+          "area": "component",
+          "check": "Core genre component(s): placement subsystem with grid validation and cost, building actor with upkeep and income, time controller (pause, 1x-3x) driving a fixed-step simulation, budget component"
+        },
+        {
+          "id": "AC-SIM_MANAGEMENT-05",
+          "area": "hud",
+          "check": "HUD stub shows: money, time speed, population or key metric"
+        },
+        {
+          "id": "AC-SIM_MANAGEMENT-06",
+          "area": "map",
+          "check": "Test map /GenreSimManagement/Maps/L_GenreSimManagement_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-SIM_MANAGEMENT-07",
+          "area": "test",
+          "check": "Automation tests: Genre.sim_management.Smoke (placing a building deducts its cost and adds income per tick); Genre.sim_management.TimeSpeed (3x runs 3 simulation steps per real step); Genre.sim_management.Pause (no simulation step while paused)"
+        },
+        {
+          "id": "AC-SIM_MANAGEMENT-08",
+          "area": "effects",
+          "check": "Paired effects for events: build_place, build_complete, money_income, time_speed_change, alert_notification, ui_confirm"
+        }
+      ]
+    },
+    "stealth": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreStealth",
+      "readme_line": "genre_id: stealth",
+      "test_map": "/GenreStealth/Maps/L_GenreStealth_Test",
+      "automation_test_prefix": "Genre.stealth.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Crouch",
+        "IA_Interact",
+        "IA_Takedown",
+        "IA_Throw",
+        "IA_Lean"
+      ],
+      "hud_values": [
+        "detection meter",
+        "alert state"
+      ],
+      "events": [
+        "threat_detect",
+        "detection_rise",
+        "takedown",
+        "noise_distract",
+        "alarm_raise",
+        "footstep"
+      ],
+      "criteria": [
+        {
+          "id": "AC-STEALTH-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Crouch, IA_Interact, IA_Takedown, IA_Throw, IA_Lean"
+        },
+        {
+          "id": "AC-STEALTH-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Character with crouch and sneak speeds; movement noise radius by speed"
+        },
+        {
+          "id": "AC-STEALTH-03",
+          "area": "camera",
+          "check": "Camera: third-person over-the-shoulder camera (first person selectable in config)"
+        },
+        {
+          "id": "AC-STEALTH-04",
+          "area": "component",
+          "check": "Core genre component(s): guard with AIPerception sight scaled by light level and hearing, patrol / suspicious / search / alert StateTree, detection meter component, noise event emitter"
+        },
+        {
+          "id": "AC-STEALTH-05",
+          "area": "hud",
+          "check": "HUD stub shows: detection meter, alert state"
+        },
+        {
+          "id": "AC-STEALTH-06",
+          "area": "map",
+          "check": "Test map /GenreStealth/Maps/L_GenreStealth_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-STEALTH-07",
+          "area": "test",
+          "check": "Automation tests: Genre.stealth.Smoke (player in light inside the cone fills the meter to alert); Genre.stealth.Hearing (noise event inside the radius makes the guard suspicious); Genre.stealth.Shadow (player in darkness is not detected at range)"
+        },
+        {
+          "id": "AC-STEALTH-08",
+          "area": "effects",
+          "check": "Paired effects for events: threat_detect, detection_rise, takedown, noise_distract, alarm_raise, footstep"
+        }
+      ]
+    },
+    "roguelike": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreRoguelike",
+      "readme_line": "genre_id: roguelike",
+      "test_map": "/GenreRoguelike/Maps/L_GenreRoguelike_Test",
+      "automation_test_prefix": "Genre.roguelike.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Attack",
+        "IA_Dodge",
+        "IA_Interact",
+        "IA_UseItem",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "health",
+        "run currency",
+        "items held"
+      ],
+      "events": [
+        "run_start",
+        "room_clear",
+        "relic_acquire",
+        "meta_unlock",
+        "death",
+        "door_open"
+      ],
+      "criteria": [
+        {
+          "id": "AC-ROGUELIKE-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Attack, IA_Dodge, IA_Interact, IA_UseItem, IA_Pause"
+        },
+        {
+          "id": "AC-ROGUELIKE-02",
+          "area": "pawn",
+          "check": "Pawn and movement: Character (top-down or third person, config)"
+        },
+        {
+          "id": "AC-ROGUELIKE-03",
+          "area": "camera",
+          "check": "Camera: top-down or follow camera (config)"
+        },
+        {
+          "id": "AC-ROGUELIKE-04",
+          "area": "component",
+          "check": "Core genre component(s): seeded room-graph generator (same seed gives the same layout), run state subsystem, item / relic effects with stacking, meta-currency save that survives death"
+        },
+        {
+          "id": "AC-ROGUELIKE-05",
+          "area": "hud",
+          "check": "HUD stub shows: health, run currency, items held"
+        },
+        {
+          "id": "AC-ROGUELIKE-06",
+          "area": "map",
+          "check": "Test map /GenreRoguelike/Maps/L_GenreRoguelike_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-ROGUELIKE-07",
+          "area": "test",
+          "check": "Automation tests: Genre.roguelike.Smoke (seed 42 generates the same room graph twice); Genre.roguelike.Death (death ends the run and keeps the meta currency); Genre.roguelike.Items (two stacked items apply both effects)"
+        },
+        {
+          "id": "AC-ROGUELIKE-08",
+          "area": "effects",
+          "check": "Paired effects for events: run_start, room_clear, relic_acquire, meta_unlock, death, door_open"
+        }
+      ]
+    },
+    "metroidvania": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreMetroidvania",
+      "readme_line": "genre_id: metroidvania",
+      "test_map": "/GenreMetroidvania/Maps/L_GenreMetroidvania_Test",
+      "automation_test_prefix": "Genre.metroidvania.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Jump",
+        "IA_Dash",
+        "IA_Attack",
+        "IA_Map",
+        "IA_Interact",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "health",
+        "map indicator",
+        "ability icons"
+      ],
+      "events": [
+        "ability_unlock",
+        "double_jump",
+        "dash",
+        "map_reveal",
+        "save_point",
+        "secret_found"
+      ],
+      "criteria": [
+        {
+          "id": "AC-METROIDVANIA-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Jump, IA_Dash, IA_Attack, IA_Map, IA_Interact, IA_Pause"
+        },
+        {
+          "id": "AC-METROIDVANIA-02",
+          "area": "pawn",
+          "check": "Pawn and movement: side-scrolling Character on a 2.5D plane with coyote time and dash"
+        },
+        {
+          "id": "AC-METROIDVANIA-03",
+          "area": "camera",
+          "check": "Camera: side camera with room bounds"
+        },
+        {
+          "id": "AC-METROIDVANIA-04",
+          "area": "component",
+          "check": "Core genre component(s): ability gating by gameplay tags, room streaming between connected rooms, map reveal component, save point using the core save subsystem"
+        },
+        {
+          "id": "AC-METROIDVANIA-05",
+          "area": "hud",
+          "check": "HUD stub shows: health, map indicator, ability icons"
+        },
+        {
+          "id": "AC-METROIDVANIA-06",
+          "area": "map",
+          "check": "Test map /GenreMetroidvania/Maps/L_GenreMetroidvania_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-METROIDVANIA-07",
+          "area": "test",
+          "check": "Automation tests: Genre.metroidvania.Smoke (gate stays closed without the ability tag and opens with it); Genre.metroidvania.Map (entering a room reveals it on the map); Genre.metroidvania.Save (save point restores position and abilities)"
+        },
+        {
+          "id": "AC-METROIDVANIA-08",
+          "area": "effects",
+          "check": "Paired effects for events: ability_unlock, double_jump, dash, map_reveal, save_point, secret_found"
+        }
+      ]
+    },
+    "narrative_adventure": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreNarrativeAdventure",
+      "readme_line": "genre_id: narrative_adventure",
+      "test_map": "/GenreNarrativeAdventure/Maps/L_GenreNarrativeAdventure_Test",
+      "automation_test_prefix": "Genre.narrative_adventure.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Interact",
+        "IA_Advance",
+        "IA_Choice",
+        "IA_Journal",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "dialogue box with speaker",
+        "choice list",
+        "journal notification"
+      ],
+      "events": [
+        "dialogue_advance",
+        "choice_select",
+        "choice_consequence",
+        "clue_found",
+        "chapter_transition",
+        "quest_update"
+      ],
+      "criteria": [
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Interact, IA_Advance, IA_Choice, IA_Journal, IA_Pause"
+        },
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-02",
+          "area": "pawn",
+          "check": "Pawn and movement: exploration Character (or a point-and-click cursor pawn, config)"
+        },
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-03",
+          "area": "camera",
+          "check": "Camera: third-person camera or fixed scene cameras"
+        },
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-04",
+          "area": "component",
+          "check": "Core genre component(s): dialogue runner with choices and conditions on story flags, story-flag store saved by the core save subsystem, clue / journal component"
+        },
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-05",
+          "area": "hud",
+          "check": "HUD stub shows: dialogue box with speaker, choice list, journal notification"
+        },
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-06",
+          "area": "map",
+          "check": "Test map /GenreNarrativeAdventure/Maps/L_GenreNarrativeAdventure_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-07",
+          "area": "test",
+          "check": "Automation tests: Genre.narrative_adventure.Smoke (choice B sets the flag and the next node branches on it); Genre.narrative_adventure.Save (story flags round-trip through save); Genre.narrative_adventure.Journal (a clue adds a journal entry)"
+        },
+        {
+          "id": "AC-NARRATIVE_ADVENTURE-08",
+          "area": "effects",
+          "check": "Paired effects for events: dialogue_advance, choice_select, choice_consequence, clue_found, chapter_transition, quest_update"
+        }
+      ]
+    },
+    "rhythm": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreRhythm",
+      "readme_line": "genre_id: rhythm",
+      "test_map": "/GenreRhythm/Maps/L_GenreRhythm_Test",
+      "automation_test_prefix": "Genre.rhythm.",
+      "input_actions": [
+        "IA_Lane1",
+        "IA_Lane2",
+        "IA_Lane3",
+        "IA_Lane4",
+        "IA_Pause",
+        "IA_Calibrate"
+      ],
+      "hud_values": [
+        "score",
+        "combo",
+        "judgement text"
+      ],
+      "events": [
+        "note_hit",
+        "note_miss",
+        "combo_milestone",
+        "beat_tick",
+        "song_complete",
+        "ui_confirm"
+      ],
+      "criteria": [
+        {
+          "id": "AC-RHYTHM-01",
+          "area": "input",
+          "check": "Input actions: IA_Lane1, IA_Lane2, IA_Lane3, IA_Lane4, IA_Pause, IA_Calibrate"
+        },
+        {
+          "id": "AC-RHYTHM-02",
+          "area": "pawn",
+          "check": "Pawn and movement: rhythm pawn reading lane inputs (no character)"
+        },
+        {
+          "id": "AC-RHYTHM-03",
+          "area": "camera",
+          "check": "Camera: fixed camera on the note highway"
+        },
+        {
+          "id": "AC-RHYTHM-04",
+          "area": "component",
+          "check": "Core genre component(s): song conductor on the audio clock (Quartz), note chart data asset, judgement windows in ms with a user latency offset, combo / score component"
+        },
+        {
+          "id": "AC-RHYTHM-05",
+          "area": "hud",
+          "check": "HUD stub shows: score, combo, judgement text"
+        },
+        {
+          "id": "AC-RHYTHM-06",
+          "area": "map",
+          "check": "Test map /GenreRhythm/Maps/L_GenreRhythm_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-RHYTHM-07",
+          "area": "test",
+          "check": "Automation tests: Genre.rhythm.Smoke (input on the note time is Perfect, 80 ms late is Good, 200 ms late is Miss with the default windows); Genre.rhythm.Offset (latency offset shifts the judgement); Genre.rhythm.Clock (song position follows the audio clock, not frame time)"
+        },
+        {
+          "id": "AC-RHYTHM-08",
+          "area": "effects",
+          "check": "Paired effects for events: note_hit, note_miss, combo_milestone, beat_tick, song_complete, ui_confirm"
+        }
+      ]
+    },
+    "sandbox_building": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreSandboxBuilding",
+      "readme_line": "genre_id: sandbox_building",
+      "test_map": "/GenreSandboxBuilding/Maps/L_GenreSandboxBuilding_Test",
+      "automation_test_prefix": "Genre.sandbox_building.",
+      "input_actions": [
+        "IA_Move",
+        "IA_Look",
+        "IA_Jump",
+        "IA_Interact",
+        "IA_Place",
+        "IA_Remove",
+        "IA_BuildMenu",
+        "IA_Inventory"
+      ],
+      "hud_values": [
+        "selected piece",
+        "resource counts"
+      ],
+      "events": [
+        "block_place",
+        "block_break",
+        "craft",
+        "resource_gather",
+        "tool_use",
+        "build_complete"
+      ],
+      "criteria": [
+        {
+          "id": "AC-SANDBOX_BUILDING-01",
+          "area": "input",
+          "check": "Input actions: IA_Move, IA_Look, IA_Jump, IA_Interact, IA_Place, IA_Remove, IA_BuildMenu, IA_Inventory"
+        },
+        {
+          "id": "AC-SANDBOX_BUILDING-02",
+          "area": "pawn",
+          "check": "Pawn and movement: first- or third-person Character (config)"
+        },
+        {
+          "id": "AC-SANDBOX_BUILDING-03",
+          "area": "camera",
+          "check": "Camera: first-person or follow camera"
+        },
+        {
+          "id": "AC-SANDBOX_BUILDING-04",
+          "area": "component",
+          "check": "Core genre component(s): build component with snap sockets and placement validation, resource node with yield, recipe crafting from a data table, world-edit save through the core save subsystem"
+        },
+        {
+          "id": "AC-SANDBOX_BUILDING-05",
+          "area": "hud",
+          "check": "HUD stub shows: selected piece, resource counts"
+        },
+        {
+          "id": "AC-SANDBOX_BUILDING-06",
+          "area": "map",
+          "check": "Test map /GenreSandboxBuilding/Maps/L_GenreSandboxBuilding_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-SANDBOX_BUILDING-07",
+          "area": "test",
+          "check": "Automation tests: Genre.sandbox_building.Smoke (placing a piece consumes resources and snaps to the socket); Genre.sandbox_building.Save (placed pieces round-trip through save); Genre.sandbox_building.Craft (recipe yields its output)"
+        },
+        {
+          "id": "AC-SANDBOX_BUILDING-08",
+          "area": "effects",
+          "check": "Paired effects for events: block_place, block_break, craft, resource_gather, tool_use, build_complete"
+        }
+      ]
+    },
+    "card_deckbuilder": {
+      "kind": "genre",
+      "plugin_name_proposal": "GenreCardDeckbuilder",
+      "readme_line": "genre_id: card_deckbuilder",
+      "test_map": "/GenreCardDeckbuilder/Maps/L_GenreCardDeckbuilder_Test",
+      "automation_test_prefix": "Genre.card_deckbuilder.",
+      "input_actions": [
+        "IA_Point",
+        "IA_Select",
+        "IA_Drag",
+        "IA_EndTurn",
+        "IA_Cancel",
+        "IA_Pause"
+      ],
+      "hud_values": [
+        "energy",
+        "draw / discard counts",
+        "enemy intent"
+      ],
+      "events": [
+        "card_draw",
+        "card_play",
+        "card_shuffle",
+        "turn_end",
+        "deck_add",
+        "hit"
+      ],
+      "criteria": [
+        {
+          "id": "AC-CARD_DECKBUILDER-01",
+          "area": "input",
+          "check": "Input actions: IA_Point, IA_Select, IA_Drag, IA_EndTurn, IA_Cancel, IA_Pause"
+        },
+        {
+          "id": "AC-CARD_DECKBUILDER-02",
+          "area": "pawn",
+          "check": "Pawn and movement: card table pawn (no character)"
+        },
+        {
+          "id": "AC-CARD_DECKBUILDER-03",
+          "area": "camera",
+          "check": "Camera: fixed camera on the table"
+        },
+        {
+          "id": "AC-CARD_DECKBUILDER-04",
+          "area": "component",
+          "check": "Core genre component(s): card data assets with an ordered effect list, deck / hand / discard piles with seeded shuffle, turn state machine with energy, enemy intent"
+        },
+        {
+          "id": "AC-CARD_DECKBUILDER-05",
+          "area": "hud",
+          "check": "HUD stub shows: energy, draw / discard counts, enemy intent"
+        },
+        {
+          "id": "AC-CARD_DECKBUILDER-06",
+          "area": "map",
+          "check": "Test map /GenreCardDeckbuilder/Maps/L_GenreCardDeckbuilder_Test loads in editor and in the packaged game"
+        },
+        {
+          "id": "AC-CARD_DECKBUILDER-07",
+          "area": "test",
+          "check": "Automation tests: Genre.card_deckbuilder.Smoke (a 1-energy damage card spends energy and damages the enemy); Genre.card_deckbuilder.Shuffle (the same seed gives the same draw order); Genre.card_deckbuilder.Turn (end turn discards the hand and draws a new one)"
+        },
+        {
+          "id": "AC-CARD_DECKBUILDER-08",
+          "area": "effects",
+          "check": "Paired effects for events: card_draw, card_play, card_shuffle, turn_end, deck_add, hit"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "open_world": {
+      "kind": "modifier",
+      "plugin_name_proposal": "ModOpenWorld",
+      "readme_line": "modifier_id: open_world",
+      "test_map": "/ModOpenWorld/Maps/L_ModOpenWorld_Test",
+      "automation_test_prefix": "Mod.open_world.",
+      "input_actions": [
+        "IA_Map",
+        "IA_FastTravel",
+        "IA_Marker"
+      ],
+      "hud_values": [
+        "compass or minimap",
+        "discovered point toast"
+      ],
+      "events": [
+        "poi_discover",
+        "fast_travel",
+        "day_night_change",
+        "map_reveal",
+        "weather_rain",
+        "ambient"
+      ],
+      "criteria": [
+        {
+          "id": "AC-MOD-OPEN_WORLD-01",
+          "area": "input",
+          "check": "Input actions added: IA_Map, IA_FastTravel, IA_Marker"
+        },
+        {
+          "id": "AC-MOD-OPEN_WORLD-02",
+          "area": "component",
+          "check": "Modifier component(s): World Partition test map with a streaming source on the player, point-of-interest discovery component, fast travel to discovered points, time-of-day controller"
+        },
+        {
+          "id": "AC-MOD-OPEN_WORLD-03",
+          "area": "hud",
+          "check": "HUD stub adds: compass or minimap, discovered point toast"
+        },
+        {
+          "id": "AC-MOD-OPEN_WORLD-04",
+          "area": "map",
+          "check": "Test map /ModOpenWorld/Maps/L_ModOpenWorld_Test loads with the default genre active, in editor and in the packaged game"
+        },
+        {
+          "id": "AC-MOD-OPEN_WORLD-05",
+          "area": "test",
+          "check": "Automation tests: Mod.open_world.Smoke (walking into a point of interest discovers it and enables fast travel to it); Mod.open_world.Streaming (cells around the player load inside the radius); Mod.open_world.TimeOfDay (time advances at the configured rate)"
+        },
+        {
+          "id": "AC-MOD-OPEN_WORLD-06",
+          "area": "effects",
+          "check": "Paired effects for events: poi_discover, fast_travel, day_night_change, map_reveal, weather_rain, ambient"
+        },
+        {
+          "id": "AC-MOD-OPEN_WORLD-07",
+          "area": "compat",
+          "check": "Compatibility: combines with every genre: genre pawn, camera and input stay; the modifier adds streaming, discovery and travel; Mod.open_world.Smoke passes with every genre plugin active in turn"
+        }
+      ]
+    },
+    "multiplayer_online": {
+      "kind": "modifier",
+      "plugin_name_proposal": "ModMultiplayerOnline",
+      "readme_line": "modifier_id: multiplayer_online",
+      "test_map": "/ModMultiplayerOnline/Maps/L_ModMultiplayerOnline_Test",
+      "automation_test_prefix": "Mod.multiplayer_online.",
+      "input_actions": [
+        "IA_Scoreboard",
+        "IA_Chat",
+        "IA_Ping"
+      ],
+      "hud_values": [
+        "scoreboard / player list",
+        "connection state"
+      ],
+      "events": [
+        "player_join",
+        "player_leave",
+        "match_start",
+        "match_end",
+        "ping_marker",
+        "chat_notify"
+      ],
+      "criteria": [
+        {
+          "id": "AC-MOD-MULTIPLAYER_ONLINE-01",
+          "area": "input",
+          "check": "Input actions added: IA_Scoreboard, IA_Chat, IA_Ping"
+        },
+        {
+          "id": "AC-MOD-MULTIPLAYER_ONLINE-02",
+          "area": "component",
+          "check": "Modifier component(s): server-authoritative replication of the active genre components, session create / find / join over the Null online subsystem for tests, dedicated server target, server-side validation of gameplay RPCs"
+        },
+        {
+          "id": "AC-MOD-MULTIPLAYER_ONLINE-03",
+          "area": "hud",
+          "check": "HUD stub adds: scoreboard / player list, connection state"
+        },
+        {
+          "id": "AC-MOD-MULTIPLAYER_ONLINE-04",
+          "area": "map",
+          "check": "Test map /ModMultiplayerOnline/Maps/L_ModMultiplayerOnline_Test loads with the default genre active, in editor and in the packaged game"
+        },
+        {
+          "id": "AC-MOD-MULTIPLAYER_ONLINE-05",
+          "area": "test",
+          "check": "Automation tests: Mod.multiplayer_online.Smoke (two PIE clients join one session and see each other); Mod.multiplayer_online.Authority (a client cannot change server-owned state without a validated RPC); Mod.multiplayer_online.Travel (match start travels every client)"
+        },
+        {
+          "id": "AC-MOD-MULTIPLAYER_ONLINE-06",
+          "area": "effects",
+          "check": "Paired effects for events: player_join, player_leave, match_start, match_end, ping_marker, chat_notify"
+        },
+        {
+          "id": "AC-MOD-MULTIPLAYER_ONLINE-07",
+          "area": "compat",
+          "check": "Compatibility: combines with every genre: the genre components replicate; single-player rules stay valid offline; Mod.multiplayer_online.Smoke passes with every genre plugin active in turn"
+        }
+      ]
+    },
+    "coop": {
+      "kind": "modifier",
+      "plugin_name_proposal": "ModCoop",
+      "readme_line": "modifier_id: coop",
+      "test_map": "/ModCoop/Maps/L_ModCoop_Test",
+      "automation_test_prefix": "Mod.coop.",
+      "input_actions": [
+        "IA_Ping",
+        "IA_Revive",
+        "IA_JoinGame"
+      ],
+      "hud_values": [
+        "ally health",
+        "ping markers",
+        "revive prompt"
+      ],
+      "events": [
+        "ally_down",
+        "revive",
+        "ping_marker",
+        "shared_objective",
+        "player_join"
+      ],
+      "criteria": [
+        {
+          "id": "AC-MOD-COOP-01",
+          "area": "input",
+          "check": "Input actions added: IA_Ping, IA_Revive, IA_JoinGame"
+        },
+        {
+          "id": "AC-MOD-COOP-02",
+          "area": "component",
+          "check": "Modifier component(s): join for 2-4 local players with input device assignment (or online peers with multiplayer_online), downed / revive state, shared objective tracker, difficulty scaling by player count"
+        },
+        {
+          "id": "AC-MOD-COOP-03",
+          "area": "hud",
+          "check": "HUD stub adds: ally health, ping markers, revive prompt"
+        },
+        {
+          "id": "AC-MOD-COOP-04",
+          "area": "map",
+          "check": "Test map /ModCoop/Maps/L_ModCoop_Test loads with the default genre active, in editor and in the packaged game"
+        },
+        {
+          "id": "AC-MOD-COOP-05",
+          "area": "test",
+          "check": "Automation tests: Mod.coop.Smoke (a second local player joins and gets a pawn); Mod.coop.Revive (a downed player is revived by an ally inside the time); Mod.coop.Scaling (enemy health follows the player-count table)"
+        },
+        {
+          "id": "AC-MOD-COOP-06",
+          "area": "effects",
+          "check": "Paired effects for events: ally_down, revive, ping_marker, shared_objective, player_join"
+        },
+        {
+          "id": "AC-MOD-COOP-07",
+          "area": "compat",
+          "check": "Compatibility: combines with every genre: one pawn of the genre per player; split-screen or shared camera by config; Mod.coop.Smoke passes with every genre plugin active in turn"
         }
       ]
     }

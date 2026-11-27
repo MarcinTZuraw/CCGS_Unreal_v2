@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "licence": "wlasny_PP",
-  "note": "Genre catalogue for new UE 5.7.4 / 5.8.4 games built from the AAA template (python tools/ue_run.py new --template aaa --name <Game> --dir <SCRATCH>/<folder>). Ids are shared with the template's Game Feature plugins, .claude/docs/genres/genre-acceptance.json and .claude/docs/genres/effects-events.yaml.",
+  "note": "Genre and modifier catalogue for new UE 5.7.4 / 5.8.4 games built from the AAA template (python tools/ue_run.py new --template aaa --name <Game> --dir <SCRATCH>/<folder>). Every entry has kind genre or modifier. Ids are shared with the template's Game Feature plugins (Genre<Pascal> / Mod<Pascal>), .claude/docs/genres/genre-acceptance.json and .claude/docs/genres/effects-events.yaml.",
   "genre_order": [
     "fps",
     "tpp_action",
@@ -10,11 +10,33 @@
     "racing",
     "platformer",
     "survival_horror",
-    "action_adventure"
+    "action_adventure",
+    "fighting",
+    "sports",
+    "puzzle",
+    "sim_management",
+    "stealth",
+    "roguelike",
+    "metroidvania",
+    "narrative_adventure",
+    "rhythm",
+    "sandbox_building",
+    "card_deckbuilder"
   ],
+  "modifier_order": [
+    "open_world",
+    "multiplayer_online",
+    "coop"
+  ],
+  "combination": {
+    "rule": "a game has exactly one primary genre, optionally further genres in precedence order, and any number of modifiers (open_world, multiplayer_online, coop); a set without a genre is invalid",
+    "precedence": "primary genre, other genres in genre_order, then modifiers in modifier_order",
+    "effects": ".claude/docs/genres/effects-events.yaml hybrid_rules"
+  },
   "genres": [
     {
       "id": "fps",
+      "kind": "genre",
       "label_pl": "FPS (strzelanka pierwszoosobowa)",
       "label_en": "First-person shooter",
       "genre_skill": "genre-fps-shooter",
@@ -199,30 +221,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "one hitscan weapon, one target dummy, grey-box arena"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "3 weapons, 1 enemy type with AI, final arena slice, all fps events paired"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "full arsenal and enemy roster, optional multiplayer stub"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all levels, TTK balance pass"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -344,10 +371,13 @@
         "threat_detect",
         "door_open"
       ],
-      "game_feature_plugin_proposal": "GenreFps"
+      "game_feature_plugin_proposal": "GenreFps",
+      "readme_line": "genre_id: fps",
+      "automation_test_prefix": "Genre.fps."
     },
     {
       "id": "tpp_action",
+      "kind": "genre",
       "label_pl": "Akcja TPP (trzecioosobowa)",
       "label_en": "Third-person action",
       "genre_skill": null,
@@ -518,30 +548,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "hero with 3-hit combo and dodge vs a dummy"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "lock-on, 2 enemy archetypes, final arena slice"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "full move set and roster"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all encounters, combat balance pass"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -657,12 +692,16 @@
         "ability_cast",
         "ability_impact",
         "threat_detect",
-        "mantle"
+        "mantle",
+        "combo_hit"
       ],
-      "game_feature_plugin_proposal": "GenreTppAction"
+      "game_feature_plugin_proposal": "GenreTppAction",
+      "readme_line": "genre_id: tpp_action",
+      "automation_test_prefix": "Genre.tpp_action."
     },
     {
       "id": "rpg",
+      "kind": "genre",
       "label_pl": "RPG",
       "label_en": "Role-playing game",
       "genre_skill": "genre-rpg",
@@ -869,30 +908,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "stats + XP + one quest + inventory in a grey-box town"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "one region slice with dialogue, loot, save/load"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "all systems, main quest skeleton"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all quests and content, balance and localisation gather"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -1014,12 +1058,17 @@
         "puzzle_solve",
         "secret_found",
         "door_open",
-        "swim_splash"
+        "swim_splash",
+        "dialogue_advance",
+        "choice_select"
       ],
-      "game_feature_plugin_proposal": "GenreRpg"
+      "game_feature_plugin_proposal": "GenreRpg",
+      "readme_line": "genre_id: rpg",
+      "automation_test_prefix": "Genre.rpg."
     },
     {
       "id": "strategy",
+      "kind": "genre",
       "label_pl": "Strategia (RTS)",
       "label_en": "Strategy / RTS",
       "genre_skill": null,
@@ -1198,30 +1247,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "camera, box selection, move command on NavMesh, one resource"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "one faction, building + production, AI opponent v1, final slice map"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "all factions and tech tree"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all maps, balance pass"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -1334,12 +1388,17 @@
         "build_complete",
         "resource_gather",
         "alert_under_attack",
-        "door_open"
+        "door_open",
+        "money_income",
+        "turn_end"
       ],
-      "game_feature_plugin_proposal": "GenreStrategy"
+      "game_feature_plugin_proposal": "GenreStrategy",
+      "readme_line": "genre_id: strategy",
+      "automation_test_prefix": "Genre.strategy."
     },
     {
       "id": "racing",
+      "kind": "genre",
       "label_pl": "Wyścigi",
       "label_en": "Racing",
       "genre_skill": null,
@@ -1507,30 +1566,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "one Chaos vehicle on a grey-box loop with checkpoints and lap timer"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "final slice track, AI drivers, engine audio layers"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "all vehicles and events, replays"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all tracks, handling balance"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -1640,10 +1704,13 @@
         "lap_complete",
         "checkpoint"
       ],
-      "game_feature_plugin_proposal": "GenreRacing"
+      "game_feature_plugin_proposal": "GenreRacing",
+      "readme_line": "genre_id: racing",
+      "automation_test_prefix": "Genre.racing."
     },
     {
       "id": "platformer",
+      "kind": "genre",
       "label_pl": "Platformówka",
       "label_en": "Platformer",
       "genre_skill": "genre-platformer",
@@ -1779,30 +1846,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "tuned jump with coyote time and buffer in a grey-box course"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "one final-quality level with collectibles and checkpoints"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "all mechanics (dash, moving platforms)"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all levels, difficulty curve"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -1895,12 +1967,17 @@
         "spring_bounce",
         "hazard_kill",
         "mantle",
-        "secret_found"
+        "secret_found",
+        "level_complete",
+        "dash"
       ],
-      "game_feature_plugin_proposal": "GenrePlatformer"
+      "game_feature_plugin_proposal": "GenrePlatformer",
+      "readme_line": "genre_id: platformer",
+      "automation_test_prefix": "Genre.platformer."
     },
     {
       "id": "survival_horror",
+      "kind": "genre",
       "label_pl": "Survival / horror",
       "label_en": "Survival horror",
       "genre_skill": "genre-survival-crafting",
@@ -2074,30 +2151,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "dark grey-box level, flashlight with battery, one threat that hears and chases"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "final-quality slice with safe room, crafting and scares"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "full item and threat set"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all areas, pacing and accessibility pass"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -2205,12 +2287,17 @@
         "craft",
         "door_creak",
         "puzzle_solve",
-        "swim_splash"
+        "swim_splash",
+        "hide_enter",
+        "clue_found"
       ],
-      "game_feature_plugin_proposal": "GenreSurvivalHorror"
+      "game_feature_plugin_proposal": "GenreSurvivalHorror",
+      "readme_line": "genre_id: survival_horror",
+      "automation_test_prefix": "Genre.survival_horror."
     },
     {
       "id": "action_adventure",
+      "kind": "genre",
       "label_pl": "Przygodowa gra akcji",
       "label_en": "Action-adventure",
       "genre_skill": null,
@@ -2384,30 +2471,35 @@
         {
           "id": "M0",
           "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
           "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
           "genre_deliverable": "mantle + one puzzle door + ability-gated gate in grey box"
         },
         {
           "id": "M1",
           "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
           "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
           "genre_deliverable": "one final-quality area with traversal, puzzle, fight, cutscene"
         },
         {
           "id": "M2",
           "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
           "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
           "genre_deliverable": "all abilities and puzzle types"
         },
         {
           "id": "M3",
           "name": "Beta (content complete)",
+          "studio_milestone": "beta",
           "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
           "genre_deliverable": "all areas, pacing"
         },
         {
           "id": "M4",
           "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
           "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
           "genre_deliverable": "Win64 Shipping package"
         }
@@ -2525,9 +2617,4271 @@
         "puzzle_solve",
         "secret_found",
         "door_open",
-        "swim_splash"
+        "swim_splash",
+        "ability_unlock"
       ],
-      "game_feature_plugin_proposal": "GenreActionAdventure"
+      "game_feature_plugin_proposal": "GenreActionAdventure",
+      "readme_line": "genre_id: action_adventure",
+      "automation_test_prefix": "Genre.action_adventure."
+    },
+    {
+      "id": "fighting",
+      "kind": "genre",
+      "label_pl": "Bijatyka",
+      "label_en": "Fighting",
+      "genre_skill": null,
+      "core_loop": "pick fighter -> read the opponent -> footsies / pressure -> combo on hit -> win the round -> best of three -> rematch / unlock",
+      "systems": [
+        {
+          "system": "Fighter state machine with frame data (startup / active / recovery)",
+          "ue_features": "fixed-tick simulation, anim montages, gameplay tags",
+          "skills": [
+            "ue-cpp-gameplay-tags-messaging",
+            "ue-cpp-animation-system",
+            "ue-cpp-state-trees"
+          ]
+        },
+        {
+          "system": "Hitboxes / hurtboxes, hit, block and throw resolution",
+          "ue_features": "per-frame collision shapes on actor components",
+          "skills": [
+            "ue-cpp-actor-components",
+            "ue-physics-chaos"
+          ]
+        },
+        {
+          "system": "Input buffer, motion inputs, negative edge",
+          "ue_features": "Enhanced Input with a buffer",
+          "skills": [
+            "ue-enhanced-input",
+            "disc-input-systems",
+            "ue-aiinp-input-devices"
+          ]
+        },
+        {
+          "system": "Combos, juggle, damage scaling, meter",
+          "ue_features": "GAS attributes and effects",
+          "skills": [
+            "ue-gas-attribute-sets",
+            "ue-gas-effect-calculations"
+          ]
+        },
+        {
+          "system": "Versus camera and stage bounds",
+          "ue_features": "2.5D camera framing both fighters",
+          "skills": [
+            "ue-cpp-gameplay-cameras",
+            "disc-camera-systems"
+          ]
+        },
+        {
+          "system": "CPU opponent",
+          "ue_features": "StateTree / utility AI",
+          "skills": [
+            "ue-cpp-state-trees",
+            "disc-ai-behavior-trees-utility-ai"
+          ]
+        },
+        {
+          "system": "Game feel: hit stop, shake, rumble",
+          "ue_features": "time dilation, camera shakes",
+          "skills": [
+            "disc-game-feel"
+          ]
+        },
+        {
+          "system": "Online versus with rollback (optional)",
+          "ue_features": "network prediction, replication",
+          "skills": [
+            "ue-nianet-network-prediction",
+            "ue-cpp-networking-replication"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "2+ fighter rigs with normals, specials, throws, hit and block reactions",
+        "one versus stage with bounds",
+        "hit sparks by strength and block sparks",
+        "KO effect",
+        "impact SFX by strength, whoosh per attack weight",
+        "HUD: health bars, meter, round timer, combo counter"
+      ],
+      "owners": [
+        {
+          "part": "move sets and round rules",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "frame data and balance",
+          "agents": [
+            "systems-designer"
+          ]
+        },
+        {
+          "part": "fighter code and input buffer",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "meter and damage (GAS)",
+          "agents": [
+            "ue-gas-specialist"
+          ]
+        },
+        {
+          "part": "CPU opponent",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "rollback netcode",
+          "agents": [
+            "network-programmer",
+            "ue-replication-specialist"
+          ]
+        },
+        {
+          "part": "fighter animation and VFX",
+          "agents": [
+            "technical-artist",
+            "art-director"
+          ]
+        },
+        {
+          "part": "impact audio",
+          "agents": [
+            "sound-designer",
+            "audio-director"
+          ]
+        },
+        {
+          "part": "HUD",
+          "agents": [
+            "ue-umg-specialist",
+            "ux-designer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-combat",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "two grey-box fighters, 3 normals and 1 special each, round flow"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "2 fighters and 1 stage at target quality, all fighting events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "full roster, CPU levels, training mode, online stub"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "frame-data balance pass, all stages"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "input latency and frame consistency",
+        "balance across the roster",
+        "rollback netcode cost",
+        "animation volume per fighter"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Fighter core",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Fixed-tick fighter state machine driven by a frame data table",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Input buffer with motion inputs",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Hit resolution",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Hitbox/hurtbox per frame with hit, block and throw resolution",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Damage scaling and meter attributes",
+              "owner": "ue-gas-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Round flow",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Round timer, best of three, KO",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "HUD",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Health bars, meter, timer, combo counter",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "CPU opponent",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "CPU with block and punish StateTree",
+              "owner": "ai-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair hit/block/special/ko VFX+SFX per effects-events.yaml",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:fighting",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "block_parry",
+        "special_move",
+        "combo_hit",
+        "round_start",
+        "ko",
+        "guard_break"
+      ],
+      "game_feature_plugin_proposal": "GenreFighting",
+      "readme_line": "genre_id: fighting",
+      "automation_test_prefix": "Genre.fighting."
+    },
+    {
+      "id": "sports",
+      "kind": "genre",
+      "label_pl": "Gra sportowa",
+      "label_en": "Sports (team ball sports)",
+      "genre_skill": null,
+      "core_loop": "possess -> pass / move -> create a chance -> shoot / score -> restart -> match result -> season progression",
+      "systems": [
+        {
+          "system": "Player control and switching",
+          "ue_features": "Character movement, Enhanced Input",
+          "skills": [
+            "ue-cpp-character-movement",
+            "ue-enhanced-input"
+          ]
+        },
+        {
+          "system": "Ball physics and possession",
+          "ue_features": "Chaos physics, tuned contact",
+          "skills": [
+            "ue-physics-chaos",
+            "disc-physics-tuning"
+          ]
+        },
+        {
+          "system": "Team AI positioning and pressing",
+          "ue_features": "StateTree, NavMesh",
+          "skills": [
+            "ue-cpp-state-trees",
+            "disc-game-ai",
+            "ue-cpp-ai-navigation"
+          ]
+        },
+        {
+          "system": "Rules and match state",
+          "ue_features": "GameMode / GameState, gameplay tags",
+          "skills": [
+            "ue-cpp-gameplay-framework",
+            "ue-cpp-gameplay-tags-messaging"
+          ]
+        },
+        {
+          "system": "Broadcast camera",
+          "ue_features": "camera rigs following the ball",
+          "skills": [
+            "ue-cpp-gameplay-cameras",
+            "ue-cine-camera-rigs"
+          ]
+        },
+        {
+          "system": "Athlete animation",
+          "ue_features": "Motion Matching",
+          "skills": [
+            "ue-motion-matching",
+            "ue-character-locomotion"
+          ]
+        },
+        {
+          "system": "Crowd and stadium audio",
+          "ue_features": "crowds, MetaSounds, audio volumes",
+          "skills": [
+            "ue-metahuman-crowds",
+            "ue-metasounds",
+            "ue-audio-gameplay-volumes"
+          ]
+        },
+        {
+          "system": "Scoreboard HUD",
+          "ue_features": "CommonUI / UMG",
+          "skills": [
+            "ue-umg-commonui"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "athlete rigs with locomotion and ball-contact animations (motion matching database)",
+        "ball",
+        "pitch / court and stadium kit",
+        "crowd with LODs",
+        "fictional team kits and colours",
+        "goal / net",
+        "kick, bounce, whistle and crowd SFX",
+        "scoreboard HUD"
+      ],
+      "owners": [
+        {
+          "part": "rules and match flow",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "player ratings and balance",
+          "agents": [
+            "systems-designer"
+          ]
+        },
+        {
+          "part": "player and ball code",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "team AI",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "athlete animation",
+          "agents": [
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "stadium",
+          "agents": [
+            "level-designer",
+            "art-director"
+          ]
+        },
+        {
+          "part": "crowd and audio",
+          "agents": [
+            "sound-designer",
+            "audio-director"
+          ]
+        },
+        {
+          "part": "broadcast HUD",
+          "agents": [
+            "ue-umg-specialist",
+            "ux-designer"
+          ]
+        },
+        {
+          "part": "online matches",
+          "agents": [
+            "network-programmer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-combat",
+        "team-level",
+        "team-audio",
+        "team-ui",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "1v1 grey-box pitch, ball physics, scoring"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "5v5 with team AI, stadium slice at target quality, sports events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "full teams, rules (fouls, restarts), season mode stub"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "ratings balance, all stadiums"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "ball physics vs animation sync",
+        "team AI positioning",
+        "animation volume",
+        "real names and likeness rights (use fictional teams by default)"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Player control",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Athlete Character with sprint and player switching",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Ball possession and dribble",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Ball",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Ball physics with kick power and spin",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Match rules",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Match state: kick-off, goal, half-time, full-time",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Rules table",
+              "owner": "game-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Team AI",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Positioning and pressing StateTree",
+              "owner": "ai-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "HUD",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Scoreboard and match clock",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair ball_strike/score_goal/whistle VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:sports",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "weather_rain",
+        "weather_wind",
+        "ball_strike",
+        "ball_bounce",
+        "whistle",
+        "score_goal",
+        "crowd_cheer"
+      ],
+      "game_feature_plugin_proposal": "GenreSports",
+      "readme_line": "genre_id: sports",
+      "automation_test_prefix": "Genre.sports."
+    },
+    {
+      "id": "puzzle",
+      "kind": "genre",
+      "label_pl": "Gra logiczna",
+      "label_en": "Puzzle",
+      "genre_skill": "genre-puzzle",
+      "core_loop": "observe the puzzle -> form a hypothesis -> manipulate pieces -> feedback -> solve -> next puzzle with one new rule",
+      "systems": [
+        {
+          "system": "Board / grid state with undo",
+          "ue_features": "data assets, actor components",
+          "skills": [
+            "ue-cpp-data-assets-tables",
+            "ue-cpp-actor-components"
+          ]
+        },
+        {
+          "system": "Piece interaction",
+          "ue_features": "Enhanced Input, pointer and gamepad",
+          "skills": [
+            "ue-enhanced-input",
+            "disc-input-systems"
+          ]
+        },
+        {
+          "system": "Level data and authoring tools",
+          "ue_features": "data assets, editor utility widgets",
+          "skills": [
+            "ue-cpp-data-assets-tables",
+            "ue-riged-editor-utility-widget"
+          ]
+        },
+        {
+          "system": "Hints",
+          "ue_features": "hint steps per level",
+          "skills": [
+            "genre-puzzle"
+          ]
+        },
+        {
+          "system": "Solvability checks",
+          "ue_features": "automation tests per level",
+          "skills": [
+            "ue-automation-tests"
+          ]
+        },
+        {
+          "system": "Progress and save",
+          "ue_features": "SaveGame",
+          "skills": [
+            "ue-cpp-savegames"
+          ]
+        },
+        {
+          "system": "UI",
+          "ue_features": "CommonUI / UMG",
+          "skills": [
+            "ue-umg-commonui"
+          ]
+        },
+        {
+          "system": "Feedback VFX and audio",
+          "ue_features": "Niagara, MetaSounds",
+          "skills": [
+            "ue-niagara-vfx",
+            "ue-metasounds"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "piece set",
+        "board / tiles",
+        "2-3 background themes",
+        "solve celebration VFX",
+        "move, place, undo SFX",
+        "menu and level-select UI"
+      ],
+      "owners": [
+        {
+          "part": "puzzle rules and level order",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "level authoring",
+          "agents": [
+            "level-designer"
+          ]
+        },
+        {
+          "part": "board code",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "level editor tools",
+          "agents": [
+            "tools-programmer"
+          ]
+        },
+        {
+          "part": "UI",
+          "agents": [
+            "ue-umg-specialist",
+            "ux-designer"
+          ]
+        },
+        {
+          "part": "art",
+          "agents": [
+            "art-director"
+          ]
+        },
+        {
+          "part": "audio",
+          "agents": [
+            "sound-designer"
+          ]
+        },
+        {
+          "part": "solver tests",
+          "agents": [
+            "qa-lead"
+          ]
+        }
+      ],
+      "teams": [
+        "team-level",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "one rule, 5 grey-box levels with undo"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "3 rules, 20 levels at target look, puzzle events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "all rules, level editor, hints"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "all levels, difficulty curve from playtests"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "difficulty spikes",
+        "unsolvable levels",
+        "content volume",
+        "rules not taught clearly"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Board",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Grid board model with move validation",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Undo/redo stack",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Levels",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Level data asset format and loader",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "First 5 levels",
+              "owner": "level-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Solver",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Automated solvability test per level",
+              "owner": "qa-lead"
+            }
+          ]
+        },
+        {
+          "epic": "Hints",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Hint step data and UI",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair piece_move/piece_place/puzzle_solve VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:puzzle",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "collectible",
+        "puzzle_solve",
+        "piece_move",
+        "piece_place",
+        "undo",
+        "hint_reveal",
+        "level_complete"
+      ],
+      "game_feature_plugin_proposal": "GenrePuzzle",
+      "readme_line": "genre_id: puzzle",
+      "automation_test_prefix": "Genre.puzzle."
+    },
+    {
+      "id": "sim_management",
+      "kind": "genre",
+      "label_pl": "Symulacja / zarządzanie",
+      "label_en": "Simulation / management (tycoon, city, colony)",
+      "genre_skill": null,
+      "core_loop": "plan -> build / place -> simulate (agents, economy) -> read the metrics -> adjust -> expand",
+      "systems": [
+        {
+          "system": "Placement and buildings",
+          "ue_features": "GameMode, data tables",
+          "skills": [
+            "ue-cpp-gameplay-framework",
+            "ue-cpp-data-assets-tables"
+          ]
+        },
+        {
+          "system": "Simulated agents with needs",
+          "ue_features": "Mass, Smart Objects",
+          "skills": [
+            "ue-mass-ai",
+            "ue-mass-fragments-processors",
+            "ue-smart-objects"
+          ]
+        },
+        {
+          "system": "Economy: sources and sinks",
+          "ue_features": "design ops tables",
+          "skills": [
+            "ue-designops-source-sink",
+            "ue-designops-currency"
+          ]
+        },
+        {
+          "system": "Time control and fixed-step simulation",
+          "ue_features": "subsystems",
+          "skills": [
+            "ue-subsystems"
+          ]
+        },
+        {
+          "system": "Overlays and data UI",
+          "ue_features": "MVVM, CommonUI",
+          "skills": [
+            "ue-ui-mvvm",
+            "ue-umg-commonui"
+          ]
+        },
+        {
+          "system": "Management camera",
+          "ue_features": "top-down camera pawn",
+          "skills": [
+            "ue-cpp-gameplay-cameras"
+          ]
+        },
+        {
+          "system": "Large-state save",
+          "ue_features": "SaveGame, async",
+          "skills": [
+            "ue-cpp-savegames",
+            "ue-cpp-async-threading"
+          ]
+        },
+        {
+          "system": "Scale and frame budget",
+          "ue_features": "Mass budgets",
+          "skills": [
+            "ue-mass-perf-budgets"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "modular building set with construction stages",
+        "agent characters with crowd LODs",
+        "terrain and biome",
+        "UI icons and data overlays",
+        "build, income and alert SFX",
+        "ambient city / colony bed"
+      ],
+      "owners": [
+        {
+          "part": "economy",
+          "agents": [
+            "economy-designer"
+          ]
+        },
+        {
+          "part": "simulation rules",
+          "agents": [
+            "systems-designer"
+          ]
+        },
+        {
+          "part": "scenarios and goals",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "agents",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "buildings and time code",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "UI and overlays",
+          "agents": [
+            "ue-umg-specialist",
+            "ux-designer"
+          ]
+        },
+        {
+          "part": "scale and frame budget",
+          "agents": [
+            "performance-analyst"
+          ]
+        },
+        {
+          "part": "art",
+          "agents": [
+            "art-director"
+          ]
+        },
+        {
+          "part": "audio",
+          "agents": [
+            "sound-designer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-level",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "place 3 building types, one resource loop, time speeds"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "agents with needs, art slice at target quality, simulation events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "all buildings, overlays, scenarios"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "economy balance, scale target reached"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "runaway economy",
+        "simulation cost at scale",
+        "UI overload",
+        "save size"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Placement",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Grid placement with validation and cost",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Building data table",
+              "owner": "economy-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Simulation",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Time controller with pause, 1x, 2x, 3x",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Agents with needs using Mass and Smart Objects",
+              "owner": "ai-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Economy",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Income/upkeep tick and budget",
+              "owner": "economy-designer"
+            }
+          ]
+        },
+        {
+          "epic": "UI",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Budget panel and overlays",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair build_place/build_complete/money_income VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:sim_management",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "weather_rain",
+        "weather_wind",
+        "build_place",
+        "build_complete",
+        "resource_gather",
+        "alert_under_attack",
+        "money_income",
+        "time_speed_change",
+        "alert_notification"
+      ],
+      "game_feature_plugin_proposal": "GenreSimManagement",
+      "readme_line": "genre_id: sim_management",
+      "automation_test_prefix": "Genre.sim_management."
+    },
+    {
+      "id": "stealth",
+      "kind": "genre",
+      "label_pl": "Skradanka",
+      "label_en": "Stealth",
+      "genre_skill": null,
+      "core_loop": "observe patrols -> plan a route -> move unseen / distract -> reach the objective or take down -> escape -> rating",
+      "systems": [
+        {
+          "system": "Detection: sight cones, light level, hearing",
+          "ue_features": "AIPerception",
+          "skills": [
+            "ue-npc-sector-ai",
+            "disc-game-ai"
+          ]
+        },
+        {
+          "system": "Guard AI states (patrol, suspicious, search, alert)",
+          "ue_features": "StateTree / Behavior Trees, NavMesh",
+          "skills": [
+            "ue-cpp-state-trees",
+            "ue-behavior-trees",
+            "ue-cpp-ai-navigation"
+          ]
+        },
+        {
+          "system": "Stealth movement: crouch, cover, lean",
+          "ue_features": "CharacterMovement, locomotion, Motion Warping",
+          "skills": [
+            "ue-cpp-character-movement",
+            "ue-character-locomotion",
+            "ue-motion-warping"
+          ]
+        },
+        {
+          "system": "Noise and distraction",
+          "ue_features": "gameplay tags messaging, audio volumes",
+          "skills": [
+            "ue-cpp-gameplay-tags-messaging",
+            "ue-audio-gameplay-volumes"
+          ]
+        },
+        {
+          "system": "Takedowns",
+          "ue_features": "GAS abilities, anim warping",
+          "skills": [
+            "ue-gas-setup",
+            "ue-motion-anim-warping"
+          ]
+        },
+        {
+          "system": "Light and shadow readability",
+          "ue_features": "Lumen, MegaLights",
+          "skills": [
+            "ue-lumen-gi",
+            "ue-megalights"
+          ]
+        },
+        {
+          "system": "Detection HUD",
+          "ue_features": "CommonUI, accessible HUD",
+          "skills": [
+            "ue-umg-commonui",
+            "ue-ui-accessibility-hud"
+          ]
+        },
+        {
+          "system": "Routes in level design",
+          "ue_features": "level design rules",
+          "skills": [
+            "disc-level-design"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "player rig with crouch, sneak, cover and takedown animations",
+        "guard characters with alert-state animations",
+        "level kit with cover, shadows and vents",
+        "switchable light sources",
+        "detection meter UI",
+        "footsteps per surface by speed",
+        "alert stingers"
+      ],
+      "owners": [
+        {
+          "part": "detection rules and level goals",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "guard AI",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "player movement",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "takedowns",
+          "agents": [
+            "ue-gas-specialist",
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "levels and routes",
+          "agents": [
+            "level-designer"
+          ]
+        },
+        {
+          "part": "lighting",
+          "agents": [
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "audio cues",
+          "agents": [
+            "sound-designer",
+            "audio-director"
+          ]
+        },
+        {
+          "part": "HUD",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-combat",
+        "team-level",
+        "team-audio",
+        "team-ui",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "one guard with sight cone and patrol, crouch, grey-box room"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "3 guard states, noise, light, slice at target quality, stealth events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "takedowns, distractions, all guard types"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "all levels, detection tuning"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "unreadable detection",
+        "AI that feels unfair",
+        "light cost",
+        "save-scumming as the only strategy"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Detection",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "AIPerception sight scaled by light level and noise hearing",
+              "owner": "ai-programmer"
+            },
+            {
+              "title": "Detection meter values",
+              "owner": "game-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Guard AI",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Patrol / suspicious / search / alert StateTree",
+              "owner": "ai-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Player",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Crouch and sneak speeds with noise radius",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Distraction",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Throwable noise maker",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "HUD",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Detection indicator",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair threat_detect/detection_rise/alarm_raise VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:stealth",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "damage_taken",
+        "weather_rain",
+        "weather_wind",
+        "weather_thunder",
+        "melee_swing",
+        "heartbeat",
+        "flashlight_toggle",
+        "threat_detect",
+        "door_creak",
+        "mantle",
+        "climb_grab",
+        "door_open",
+        "detection_rise",
+        "takedown",
+        "noise_distract",
+        "alarm_raise",
+        "hide_enter"
+      ],
+      "game_feature_plugin_proposal": "GenreStealth",
+      "readme_line": "genre_id: stealth",
+      "automation_test_prefix": "Genre.stealth."
+    },
+    {
+      "id": "roguelike",
+      "kind": "genre",
+      "label_pl": "Roguelike / roguelite",
+      "label_en": "Roguelike / roguelite",
+      "genre_skill": "genre-roguelike",
+      "core_loop": "start a run -> procedural rooms -> fight / pick rewards -> build synergies -> die or win -> meta unlocks -> next run",
+      "systems": [
+        {
+          "system": "Procedural layout from a seed",
+          "ue_features": "PCG, level streaming",
+          "skills": [
+            "disc-procedural-gen",
+            "ue-pcg-framework",
+            "ue-cpp-level-streaming"
+          ]
+        },
+        {
+          "system": "Run state and seed",
+          "ue_features": "subsystems, SaveGame",
+          "skills": [
+            "ue-subsystems",
+            "ue-cpp-savegames"
+          ]
+        },
+        {
+          "system": "Items and relics with synergies",
+          "ue_features": "GAS effects, loot tables",
+          "skills": [
+            "ue-gas-setup",
+            "ue-gas-effect-calculations",
+            "ue-designops-loot-datatables"
+          ]
+        },
+        {
+          "system": "Combat",
+          "ue_features": "GAS ability tasks, game feel",
+          "skills": [
+            "ue-gas-ability-tasks",
+            "disc-game-feel"
+          ]
+        },
+        {
+          "system": "Enemies and bosses",
+          "ue_features": "StateTree",
+          "skills": [
+            "ue-cpp-state-trees"
+          ]
+        },
+        {
+          "system": "Meta progression",
+          "ue_features": "SaveGame, currency",
+          "skills": [
+            "ue-cpp-savegames",
+            "ue-designops-currency"
+          ]
+        },
+        {
+          "system": "Reward choice UI",
+          "ue_features": "CommonUI",
+          "skills": [
+            "ue-umg-commonui"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "modular room kit tagged by room type",
+        "enemy roster and bosses",
+        "item and relic icons",
+        "reward VFX by rarity",
+        "run start and death SFX",
+        "meta hub"
+      ],
+      "owners": [
+        {
+          "part": "run structure and rewards",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "synergy balance",
+          "agents": [
+            "systems-designer",
+            "economy-designer"
+          ]
+        },
+        {
+          "part": "generator",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "items (GAS)",
+          "agents": [
+            "ue-gas-specialist"
+          ]
+        },
+        {
+          "part": "enemies",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "rooms",
+          "agents": [
+            "level-designer"
+          ]
+        },
+        {
+          "part": "UI",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "art",
+          "agents": [
+            "art-director"
+          ]
+        },
+        {
+          "part": "audio",
+          "agents": [
+            "sound-designer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-combat",
+        "team-level",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "seeded 5-room run, one weapon, death restarts"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "3 room types, 10 items, one biome at target quality, roguelike events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "all biomes, meta progression, bosses"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "synergy balance, run length target"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "dominant builds",
+        "procedural sameness",
+        "run length",
+        "seed reproducibility bugs"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Generator",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Seeded room-graph generator",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Room templates",
+              "owner": "level-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Run",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Run state subsystem with seed",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Items",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Item effects as GAS effects plus loot table",
+              "owner": "ue-gas-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Meta",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Meta currency and unlock save",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "UI",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Reward choice screen",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair run_start/room_clear/relic_acquire VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:roguelike",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "damage_taken",
+        "heal",
+        "melee_swing",
+        "dodge",
+        "ability_cast",
+        "ability_impact",
+        "level_up",
+        "item_equip",
+        "secret_found",
+        "door_open",
+        "run_start",
+        "room_clear",
+        "relic_acquire",
+        "meta_unlock",
+        "dash"
+      ],
+      "game_feature_plugin_proposal": "GenreRoguelike",
+      "readme_line": "genre_id: roguelike",
+      "automation_test_prefix": "Genre.roguelike."
+    },
+    {
+      "id": "metroidvania",
+      "kind": "genre",
+      "label_pl": "Metroidvania",
+      "label_en": "Metroidvania",
+      "genre_skill": "genre-platformer",
+      "core_loop": "explore an interconnected map -> hit a gate -> find an ability -> backtrack to open gates -> new area -> boss",
+      "systems": [
+        {
+          "system": "Side-scrolling movement (2.5D plane)",
+          "ue_features": "CharacterMovement or Mover",
+          "skills": [
+            "ue-cpp-character-movement",
+            "ue-mover"
+          ]
+        },
+        {
+          "system": "Ability gating by tags",
+          "ue_features": "gameplay tags, GAS",
+          "skills": [
+            "ue-cpp-gameplay-tags-messaging",
+            "ue-gas-setup"
+          ]
+        },
+        {
+          "system": "Interconnected world streaming",
+          "ue_features": "level streaming, World Partition",
+          "skills": [
+            "ue-cpp-level-streaming",
+            "ue-world-partition"
+          ]
+        },
+        {
+          "system": "Map with fog reveal and markers",
+          "ue_features": "CommonUI, MVVM",
+          "skills": [
+            "ue-umg-commonui",
+            "ue-ui-mvvm"
+          ]
+        },
+        {
+          "system": "Combat",
+          "ue_features": "GAS ability tasks, game feel",
+          "skills": [
+            "ue-gas-ability-tasks",
+            "disc-game-feel"
+          ]
+        },
+        {
+          "system": "Save rooms",
+          "ue_features": "SaveGame",
+          "skills": [
+            "ue-cpp-savegames"
+          ]
+        },
+        {
+          "system": "2D sprite option",
+          "ue_features": "PaperZD",
+          "skills": [
+            "plugin-paperzd-anim-blueprints"
+          ]
+        },
+        {
+          "system": "Bosses",
+          "ue_features": "StateTree",
+          "skills": [
+            "ue-cpp-state-trees"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "player rig or sprites with traversal abilities",
+        "area kits / tilesets per biome",
+        "enemies and bosses",
+        "ability pickup VFX",
+        "map UI",
+        "save point"
+      ],
+      "owners": [
+        {
+          "part": "world map and gating graph",
+          "agents": [
+            "level-designer",
+            "game-designer"
+          ]
+        },
+        {
+          "part": "abilities",
+          "agents": [
+            "gameplay-programmer",
+            "ue-gas-specialist"
+          ]
+        },
+        {
+          "part": "room streaming",
+          "agents": [
+            "engine-programmer"
+          ]
+        },
+        {
+          "part": "map UI",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "bosses",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "art",
+          "agents": [
+            "art-director",
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "audio",
+          "agents": [
+            "sound-designer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-level",
+        "team-combat",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "3 connected rooms, one ability gate, save point"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "one area with 2 abilities at target quality, metroidvania events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "all areas and abilities, bosses, map"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "backtracking flow polish, no soft locks"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "soft locks",
+        "players getting lost",
+        "streaming hitches",
+        "map scope"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Movement",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Platform movement with coyote time and dash",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Gating",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Ability tags open gates",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Gating graph of the world",
+              "owner": "level-designer"
+            }
+          ]
+        },
+        {
+          "epic": "World",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Room streaming with seamless transitions",
+              "owner": "engine-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Map",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Map reveal and markers",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Save",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Save rooms",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair ability_unlock/map_reveal/save_point VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:metroidvania",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "damage_taken",
+        "heal",
+        "melee_swing",
+        "dodge",
+        "block_parry",
+        "ability_cast",
+        "ability_impact",
+        "level_up",
+        "quest_update",
+        "double_jump",
+        "collectible",
+        "checkpoint",
+        "spring_bounce",
+        "hazard_kill",
+        "mantle",
+        "climb_grab",
+        "puzzle_solve",
+        "secret_found",
+        "swim_splash",
+        "ability_unlock",
+        "dash",
+        "map_reveal",
+        "save_point"
+      ],
+      "game_feature_plugin_proposal": "GenreMetroidvania",
+      "readme_line": "genre_id: metroidvania",
+      "automation_test_prefix": "Genre.metroidvania."
+    },
+    {
+      "id": "narrative_adventure",
+      "kind": "genre",
+      "label_pl": "Przygodówka fabularna",
+      "label_en": "Narrative adventure (story-driven, choices)",
+      "genre_skill": "genre-visual-novel",
+      "core_loop": "explore a scene -> talk / find clues -> choose -> the consequence is remembered -> next chapter",
+      "systems": [
+        {
+          "system": "Dialogue graphs with choices and conditions",
+          "ue_features": "dialogue runtime",
+          "skills": [
+            "disc-dialogue-systems",
+            "plugin-mountea-dialogue-graphs"
+          ]
+        },
+        {
+          "system": "Story state flags",
+          "ue_features": "gameplay tags, SaveGame",
+          "skills": [
+            "ue-cpp-gameplay-tags-messaging",
+            "ue-cpp-savegames"
+          ]
+        },
+        {
+          "system": "Cutscenes",
+          "ue_features": "Sequencer",
+          "skills": [
+            "ue-cine-gameplay-cutscenes",
+            "ue-cine-sequencer-authoring"
+          ]
+        },
+        {
+          "system": "Characters and faces",
+          "ue_features": "MetaHuman",
+          "skills": [
+            "ue-metahuman-creator",
+            "ue-metahuman-animator"
+          ]
+        },
+        {
+          "system": "Interaction with objects",
+          "ue_features": "interaction components",
+          "skills": [
+            "plugin-mountea-interaction-components"
+          ]
+        },
+        {
+          "system": "Subtitles and localisation",
+          "ue_features": "subtitles, string tables, gather",
+          "skills": [
+            "ue-audio-subtitles",
+            "ue-ui-localization-gather"
+          ]
+        },
+        {
+          "system": "Dialogue and journal UI",
+          "ue_features": "CommonUI",
+          "skills": [
+            "ue-umg-commonui"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "main characters with facial animation",
+        "scene sets per location",
+        "dialogue VO (optional)",
+        "cutscenes",
+        "clue and item props",
+        "dialogue and journal UI"
+      ],
+      "owners": [
+        {
+          "part": "story structure (from the approved author scenario)",
+          "agents": [
+            "narrative-director"
+          ]
+        },
+        {
+          "part": "dialogue",
+          "agents": [
+            "writer"
+          ]
+        },
+        {
+          "part": "choice consequences",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "dialogue system",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "cutscenes",
+          "agents": [
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "characters",
+          "agents": [
+            "art-director"
+          ]
+        },
+        {
+          "part": "localisation",
+          "agents": [
+            "localization-lead"
+          ]
+        },
+        {
+          "part": "UI",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-narrative",
+        "team-level",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "one scene with dialogue and one choice stored as a flag"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "one chapter at target quality with a cutscene, narrative events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "all chapters in placeholder, branch coverage"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "VO and localisation, all branches tested"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "branch explosion",
+        "inconsistent story flags",
+        "VO and localisation cost",
+        "pacing"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Dialogue",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Dialogue graph runtime with choices and conditions",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Dialogue data format",
+              "owner": "writer"
+            }
+          ]
+        },
+        {
+          "epic": "Story state",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Persistent story flags",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Scenes",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Interactables and clues",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Cutscenes",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Chapter intro sequence",
+              "owner": "technical-artist"
+            }
+          ]
+        },
+        {
+          "epic": "UI",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Dialogue box, choice list, journal",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair choice_select/clue_found/chapter_transition VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:narrative_adventure",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "quest_update",
+        "door_creak",
+        "puzzle_solve",
+        "door_open",
+        "hint_reveal",
+        "dialogue_advance",
+        "choice_select",
+        "choice_consequence",
+        "clue_found",
+        "chapter_transition"
+      ],
+      "game_feature_plugin_proposal": "GenreNarrativeAdventure",
+      "readme_line": "genre_id: narrative_adventure",
+      "automation_test_prefix": "Genre.narrative_adventure."
+    },
+    {
+      "id": "rhythm",
+      "kind": "genre",
+      "label_pl": "Gra rytmiczna",
+      "label_en": "Rhythm",
+      "genre_skill": null,
+      "core_loop": "pick a song -> read the note chart -> hit inputs on the beat -> combo / score -> grade -> unlock songs",
+      "systems": [
+        {
+          "system": "Audio clock and quantisation",
+          "ue_features": "Quartz, MetaSounds",
+          "skills": [
+            "ue-audio-quartz",
+            "ue-metasounds"
+          ]
+        },
+        {
+          "system": "Note charts and chart editor",
+          "ue_features": "data assets, editor utility widgets",
+          "skills": [
+            "ue-cpp-data-assets-tables",
+            "ue-riged-editor-utility-widget"
+          ]
+        },
+        {
+          "system": "Judgement windows and latency calibration",
+          "ue_features": "Enhanced Input, input devices",
+          "skills": [
+            "ue-enhanced-input",
+            "ue-aiinp-input-devices"
+          ]
+        },
+        {
+          "system": "Score and combo",
+          "ue_features": "GameMode / GameState",
+          "skills": [
+            "ue-cpp-gameplay-framework"
+          ]
+        },
+        {
+          "system": "Note highway visuals",
+          "ue_features": "Niagara, CommonUI",
+          "skills": [
+            "ue-niagara-vfx",
+            "ue-umg-commonui"
+          ]
+        },
+        {
+          "system": "Song import",
+          "ue_features": "WAV import",
+          "skills": [
+            "ue-audio-import-wav"
+          ]
+        },
+        {
+          "system": "Accessibility: timing assists, visual cues",
+          "ue_features": "accessibility plugins, HUD",
+          "skills": [
+            "plugin-accessibility-input-assists",
+            "ue-ui-accessibility-hud"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "songs (wlasny_PP or licensed for the game)",
+        "note charts per difficulty",
+        "note highway visuals",
+        "hit and miss VFX",
+        "hit SFX per lane",
+        "results screen"
+      ],
+      "owners": [
+        {
+          "part": "charts and difficulty",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "music",
+          "agents": [
+            "audio-director",
+            "sound-designer"
+          ]
+        },
+        {
+          "part": "timing code",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "audio clock integration",
+          "agents": [
+            "engine-programmer"
+          ]
+        },
+        {
+          "part": "chart editor",
+          "agents": [
+            "tools-programmer"
+          ]
+        },
+        {
+          "part": "UI and visuals",
+          "agents": [
+            "ue-umg-specialist",
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-audio",
+        "team-ui",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "one song, one chart, judgement windows, latency offset"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "3 songs with final visuals, rhythm events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "song list, difficulties, chart editor"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "calibration and accessibility, all charts"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "audio and input latency",
+        "frame-time jitter against the audio clock",
+        "music rights",
+        "chart quality"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Clock",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Quartz clock driving the song position",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Charts",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Note chart asset and loader",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "First charts",
+              "owner": "game-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Judgement",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Perfect / good / miss windows with a latency offset",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Score",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Combo and score multiplier",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "UI",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Note highway and results screen",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair note_hit/note_miss/combo_milestone VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:rhythm",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "countdown",
+        "note_hit",
+        "note_miss",
+        "combo_milestone",
+        "beat_tick",
+        "song_complete"
+      ],
+      "game_feature_plugin_proposal": "GenreRhythm",
+      "readme_line": "genre_id: rhythm",
+      "automation_test_prefix": "Genre.rhythm."
+    },
+    {
+      "id": "sandbox_building",
+      "kind": "genre",
+      "label_pl": "Sandbox / budowanie",
+      "label_en": "Sandbox / building (crafting, piece or voxel building)",
+      "genre_skill": "genre-survival-crafting",
+      "core_loop": "gather -> craft -> build -> explore -> new materials -> bigger builds",
+      "systems": [
+        {
+          "system": "Piece building with snapping",
+          "ue_features": "actor components, runtime PCG",
+          "skills": [
+            "ue-cpp-actor-components",
+            "ue-pcg-runtime-generation"
+          ]
+        },
+        {
+          "system": "World and terrain generation",
+          "ue_features": "PCG, World Partition",
+          "skills": [
+            "ue-pcg-framework",
+            "ue-world-partition"
+          ]
+        },
+        {
+          "system": "Gathering and destruction",
+          "ue_features": "Chaos destruction, pickups",
+          "skills": [
+            "ue-chaos-destruction",
+            "ue-world-interaction-pickups"
+          ]
+        },
+        {
+          "system": "Inventory and crafting",
+          "ue_features": "data tables, inventory",
+          "skills": [
+            "ue-cpp-data-assets-tables",
+            "plugin-simpleinventory-bag-shop"
+          ]
+        },
+        {
+          "system": "World-edit save",
+          "ue_features": "SaveGame, save integrity",
+          "skills": [
+            "ue-cpp-savegames",
+            "ue-sec-save-integrity"
+          ]
+        },
+        {
+          "system": "Day and night",
+          "ue_features": "time of day",
+          "skills": [
+            "ue-sky-time-of-day"
+          ]
+        },
+        {
+          "system": "Build-count budgets",
+          "ue_features": "world budgets",
+          "skills": [
+            "ue-world-perf-budgets"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "building piece set with snap sockets",
+        "material variants",
+        "tools",
+        "resource nodes",
+        "terrain biomes",
+        "place / break VFX and SFX per material"
+      ],
+      "owners": [
+        {
+          "part": "building rules and recipes",
+          "agents": [
+            "game-designer",
+            "systems-designer"
+          ]
+        },
+        {
+          "part": "economy",
+          "agents": [
+            "economy-designer"
+          ]
+        },
+        {
+          "part": "building system code",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "world generation",
+          "agents": [
+            "engine-programmer"
+          ]
+        },
+        {
+          "part": "destruction",
+          "agents": [
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "inventory UI",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "build-count budget",
+          "agents": [
+            "performance-analyst"
+          ]
+        },
+        {
+          "part": "art",
+          "agents": [
+            "art-director"
+          ]
+        },
+        {
+          "part": "audio",
+          "agents": [
+            "sound-designer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-level",
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "gather one resource, craft one piece, place and remove with snapping"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "10 pieces, 3 materials, biome slice at target quality, building events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "all pieces, world generation, day and night"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "economy and build-count budget"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "cost at high build counts",
+        "save size and corruption",
+        "physics of large structures",
+        "griefing when multiplayer"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Building",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Piece placement with snap sockets and validity",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Piece data table",
+              "owner": "systems-designer"
+            }
+          ]
+        },
+        {
+          "epic": "Gathering",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Resource nodes with yield",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Crafting",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Recipe table and crafting",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Save",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "World-edit save and load",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "UI",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Inventory and build menu",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair block_place/block_break/craft VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:sandbox_building",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "damage_taken",
+        "weather_rain",
+        "weather_wind",
+        "weather_thunder",
+        "melee_swing",
+        "quest_update",
+        "item_equip",
+        "build_place",
+        "build_complete",
+        "resource_gather",
+        "craft",
+        "mantle",
+        "swim_splash",
+        "alert_notification",
+        "block_place",
+        "block_break",
+        "tool_use"
+      ],
+      "game_feature_plugin_proposal": "GenreSandboxBuilding",
+      "readme_line": "genre_id: sandbox_building",
+      "automation_test_prefix": "Genre.sandbox_building."
+    },
+    {
+      "id": "card_deckbuilder",
+      "kind": "genre",
+      "label_pl": "Karcianka / deckbuilder",
+      "label_en": "Card game / deckbuilder",
+      "genre_skill": "genre-card-game",
+      "core_loop": "draw a hand -> spend energy to play cards -> resolve effects -> enemy turn -> reward card -> refine the deck",
+      "systems": [
+        {
+          "system": "Card data and ordered effects",
+          "ue_features": "data assets, GAS effect calculations",
+          "skills": [
+            "ue-cpp-data-assets-tables",
+            "ue-gas-effect-calculations"
+          ]
+        },
+        {
+          "system": "Deck, hand, discard with seeded shuffle",
+          "ue_features": "subsystems",
+          "skills": [
+            "ue-subsystems"
+          ]
+        },
+        {
+          "system": "Turn system with energy",
+          "ue_features": "StateTree, GameMode",
+          "skills": [
+            "ue-cpp-state-trees",
+            "ue-cpp-gameplay-framework"
+          ]
+        },
+        {
+          "system": "Enemy intent AI",
+          "ue_features": "utility AI",
+          "skills": [
+            "disc-ai-behavior-trees-utility-ai"
+          ]
+        },
+        {
+          "system": "Card UI: drag and target",
+          "ue_features": "CommonUI, MVVM, UI actions",
+          "skills": [
+            "ue-umg-commonui",
+            "ue-ui-mvvm",
+            "ue-ui-commonui-actions"
+          ]
+        },
+        {
+          "system": "Run and meta progression",
+          "ue_features": "SaveGame",
+          "skills": [
+            "ue-cpp-savegames"
+          ]
+        },
+        {
+          "system": "Card animation and VFX",
+          "ue_features": "Niagara, motion design",
+          "skills": [
+            "ue-niagara-vfx",
+            "ue-motion-design"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "card frame templates",
+        "card art",
+        "enemy portraits or models",
+        "effect VFX",
+        "draw, play and shuffle SFX",
+        "table background"
+      ],
+      "owners": [
+        {
+          "part": "card design and balance",
+          "agents": [
+            "game-designer",
+            "systems-designer"
+          ]
+        },
+        {
+          "part": "rewards economy",
+          "agents": [
+            "economy-designer"
+          ]
+        },
+        {
+          "part": "card engine",
+          "agents": [
+            "gameplay-programmer"
+          ]
+        },
+        {
+          "part": "enemy AI",
+          "agents": [
+            "ai-programmer"
+          ]
+        },
+        {
+          "part": "card UI",
+          "agents": [
+            "ue-umg-specialist",
+            "ux-designer"
+          ]
+        },
+        {
+          "part": "art",
+          "agents": [
+            "art-director"
+          ]
+        },
+        {
+          "part": "audio",
+          "agents": [
+            "sound-designer"
+          ]
+        },
+        {
+          "part": "tests and packaging",
+          "agents": [
+            "qa-lead",
+            "devops-engineer"
+          ]
+        }
+      ],
+      "teams": [
+        "team-ui",
+        "team-audio",
+        "team-qa",
+        "team-polish",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "10 cards, one enemy, turn loop"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "40 cards, 5 enemies, final card UI, card events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "all cards, run map, relics"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "balance with simulated runs"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "dominant combos",
+        "effect ordering bugs",
+        "UI clarity",
+        "content volume"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Card engine",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Card data asset and effect pipeline",
+              "owner": "gameplay-programmer"
+            },
+            {
+              "title": "Deck/hand/discard with seeded shuffle",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Turns",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Turn state machine with energy",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Enemy",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Enemy intent selection",
+              "owner": "ai-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "UI",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Hand, drag-to-target, intent display",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair card_draw/card_play/turn_end VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "genre:card_deckbuilder",
+      "events": [
+        "footstep",
+        "jump",
+        "land",
+        "hit",
+        "shot",
+        "explosion",
+        "pickup",
+        "death",
+        "ui_click",
+        "ui_confirm",
+        "ui_error",
+        "ambient",
+        "music_state_explore",
+        "music_state_combat",
+        "music_state_tension",
+        "music_state_victory",
+        "music_state_defeat",
+        "heal",
+        "ability_cast",
+        "relic_acquire",
+        "meta_unlock",
+        "card_draw",
+        "card_play",
+        "card_shuffle",
+        "turn_end",
+        "deck_add"
+      ],
+      "game_feature_plugin_proposal": "GenreCardDeckbuilder",
+      "readme_line": "genre_id: card_deckbuilder",
+      "automation_test_prefix": "Genre.card_deckbuilder."
     }
-  ]
+  ],
+  "modifiers": [
+    {
+      "id": "open_world",
+      "kind": "modifier",
+      "label_pl": "Otwarty świat",
+      "label_en": "Open world",
+      "genre_skill": null,
+      "core_loop": "outer loop added to the genre: see a landmark -> travel -> discover a point of interest -> activity of the genre -> reward -> more of the map opens",
+      "systems": [
+        {
+          "system": "World Partition streaming and HLOD",
+          "ue_features": "World Partition, HLOD",
+          "skills": [
+            "ue-world-partition",
+            "ue-world-wp-streaming",
+            "ue-world-hlod"
+          ]
+        },
+        {
+          "system": "Data layers and points of interest",
+          "ue_features": "data layers, level instances",
+          "skills": [
+            "ue-world-data-layers",
+            "ue-world-level-instances"
+          ]
+        },
+        {
+          "system": "Landscape, foliage and PCG",
+          "ue_features": "Landscape, PCG",
+          "skills": [
+            "ue-landscape-and-foliage",
+            "ue-pcg-framework",
+            "ue-pcg-partitioned-world"
+          ]
+        },
+        {
+          "system": "Time of day and weather",
+          "ue_features": "sky, weather state",
+          "skills": [
+            "ue-sky-time-of-day",
+            "ue-weather-state-system"
+          ]
+        },
+        {
+          "system": "World map and fast travel",
+          "ue_features": "CommonUI, SaveGame",
+          "skills": [
+            "ue-umg-commonui",
+            "ue-cpp-savegames"
+          ]
+        },
+        {
+          "system": "Ambient life",
+          "ue_features": "Mass",
+          "skills": [
+            "ue-mass-ai",
+            "ue-mass-city-population"
+          ]
+        },
+        {
+          "system": "World budgets",
+          "ue_features": "world and PCG budgets",
+          "skills": [
+            "ue-world-perf-budgets",
+            "ue-pcg-perf-budgets"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "landscape and biome materials",
+        "foliage",
+        "point-of-interest kits",
+        "HLOD setup",
+        "world map UI",
+        "sky and weather"
+      ],
+      "owners": [
+        {
+          "part": "world layout",
+          "agents": [
+            "level-designer",
+            "world-builder"
+          ]
+        },
+        {
+          "part": "streaming",
+          "agents": [
+            "engine-programmer"
+          ]
+        },
+        {
+          "part": "PCG",
+          "agents": [
+            "technical-artist"
+          ]
+        },
+        {
+          "part": "world budget",
+          "agents": [
+            "performance-analyst"
+          ]
+        },
+        {
+          "part": "map UI",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "tests",
+          "agents": [
+            "qa-lead"
+          ]
+        }
+      ],
+      "teams": [
+        "team-level",
+        "team-ui",
+        "team-qa",
+        "team-polish"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "2 x 2 km grey-box streaming map with 3 points of interest"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "one region at target quality, fast travel, open-world events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "full map in placeholder, all point-of-interest types"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "streaming and budget pass"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package with World Partition cooked"
+        }
+      ],
+      "risks": [
+        "streaming hitches",
+        "empty world",
+        "content volume",
+        "memory"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Streaming",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "World Partition grid and streaming source on the player",
+              "owner": "engine-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Points of interest",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "POI actor with discovery state",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Travel",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Fast travel between discovered POIs",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Map",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "World map with fog and markers",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair poi_discover/fast_travel VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "modifier:open_world",
+      "events": [
+        "weather_rain",
+        "weather_wind",
+        "weather_thunder",
+        "swim_splash",
+        "map_reveal",
+        "poi_discover",
+        "fast_travel",
+        "day_night_change"
+      ],
+      "game_feature_plugin_proposal": "ModOpenWorld",
+      "readme_line": "modifier_id: open_world",
+      "automation_test_prefix": "Mod.open_world."
+    },
+    {
+      "id": "multiplayer_online",
+      "kind": "modifier",
+      "label_pl": "Multiplayer online",
+      "label_en": "Online multiplayer (sessions, dedicated server)",
+      "genre_skill": null,
+      "core_loop": "outer loop added to the genre: find a match -> lobby -> play the genre loop with others -> results -> progression -> queue again",
+      "systems": [
+        {
+          "system": "Replication of genre systems (server authoritative)",
+          "ue_features": "replication, Iris",
+          "skills": [
+            "ue-cpp-networking-replication",
+            "ue-iris-replication"
+          ]
+        },
+        {
+          "system": "Sessions and lobbies",
+          "ue_features": "online sessions",
+          "skills": [
+            "ue-onlgeo-sessions-lobbies",
+            "ue-onlgeo-null-testing"
+          ]
+        },
+        {
+          "system": "Dedicated server build",
+          "ue_features": "server target",
+          "skills": [
+            "ue-build-dedicated-server"
+          ]
+        },
+        {
+          "system": "Server-side validation",
+          "ue_features": "RPC validation",
+          "skills": [
+            "ue-sec-server-rpc-validation"
+          ]
+        },
+        {
+          "system": "Prediction",
+          "ue_features": "network prediction",
+          "skills": [
+            "ue-nianet-network-prediction"
+          ]
+        },
+        {
+          "system": "Network tests and budgets",
+          "ue_features": "network emulation, net budgets",
+          "skills": [
+            "ue-rep-network-emulation-tests",
+            "ue-nianet-net-perf"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "scoreboard and lobby UI",
+        "player name plates",
+        "join, leave and match SFX"
+      ],
+      "owners": [
+        {
+          "part": "network architecture",
+          "agents": [
+            "network-programmer",
+            "ue-replication-specialist"
+          ]
+        },
+        {
+          "part": "validation and anti-cheat",
+          "agents": [
+            "security-engineer"
+          ]
+        },
+        {
+          "part": "servers and CI",
+          "agents": [
+            "devops-engineer"
+          ]
+        },
+        {
+          "part": "match flow",
+          "agents": [
+            "live-ops-designer",
+            "game-designer"
+          ]
+        },
+        {
+          "part": "lobby UI",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "tests",
+          "agents": [
+            "qa-lead"
+          ]
+        }
+      ],
+      "teams": [
+        "team-ui",
+        "team-qa",
+        "team-live-ops",
+        "team-release"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "2 clients and a listen server, replicated movement"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "dedicated server, sessions, multiplayer events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "matchmaking, every genre system replicated"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "network budget and cheat validation"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 client and server packages"
+        }
+      ],
+      "risks": [
+        "latency and desync",
+        "cheating",
+        "server cost",
+        "dependency on an online backend"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Replication",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Server-authoritative genre components",
+              "owner": "network-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Sessions",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Create/find/join over the Null subsystem for tests",
+              "owner": "network-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Server",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Dedicated server target and CI build",
+              "owner": "devops-engineer"
+            }
+          ]
+        },
+        {
+          "epic": "Validation",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Server-side validation of gameplay RPCs",
+              "owner": "security-engineer"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair player_join/match_start/ping_marker VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "modifier:multiplayer_online",
+      "events": [
+        "player_join",
+        "player_leave",
+        "match_start",
+        "match_end",
+        "ping_marker",
+        "chat_notify"
+      ],
+      "game_feature_plugin_proposal": "ModMultiplayerOnline",
+      "readme_line": "modifier_id: multiplayer_online",
+      "automation_test_prefix": "Mod.multiplayer_online."
+    },
+    {
+      "id": "coop",
+      "kind": "modifier",
+      "label_pl": "Kooperacja",
+      "label_en": "Co-op (2-4 players, local or online)",
+      "genre_skill": null,
+      "core_loop": "outer loop added to the genre: join -> share the objective -> split roles -> revive and support -> shared reward",
+      "systems": [
+        {
+          "system": "Shared objectives, downed and revive",
+          "ue_features": "GAS, GameState",
+          "skills": [
+            "ue-gas-setup",
+            "ue-cpp-gameplay-framework"
+          ]
+        },
+        {
+          "system": "Local split-screen and device assignment",
+          "ue_features": "local multiplayer, input devices",
+          "skills": [
+            "plugin-gamepadcoop-local-multiplayer",
+            "ue-aiinp-input-devices"
+          ]
+        },
+        {
+          "system": "Online co-op",
+          "ue_features": "replication",
+          "skills": [
+            "ue-cpp-networking-replication"
+          ]
+        },
+        {
+          "system": "Difficulty scaling by player count",
+          "ue_features": "data tables",
+          "skills": [
+            "ue-cpp-data-assets-tables"
+          ]
+        },
+        {
+          "system": "Ping and communication",
+          "ue_features": "CommonUI",
+          "skills": [
+            "ue-umg-commonui"
+          ]
+        },
+        {
+          "system": "Drop-in / drop-out",
+          "ue_features": "sessions",
+          "skills": [
+            "ue-onlgeo-sessions-lobbies"
+          ]
+        }
+      ],
+      "common_skills": [
+        "ue-game-bootstrap",
+        "ue-cpp-game-features",
+        "ue-cpp-gameplay-framework",
+        "ue-gameplay-core",
+        "ue-enhanced-input",
+        "ue-umg-commonui",
+        "ue-cpp-savegames",
+        "ue-automation-tests",
+        "ue-headless-tests",
+        "ue-build-package",
+        "ue-vfx-audio-loop"
+      ],
+      "typical_assets": [
+        "ally markers and name plates",
+        "revive and downed VFX",
+        "ping markers",
+        "split-screen HUD layout"
+      ],
+      "owners": [
+        {
+          "part": "co-op design",
+          "agents": [
+            "game-designer"
+          ]
+        },
+        {
+          "part": "scaling tables",
+          "agents": [
+            "systems-designer"
+          ]
+        },
+        {
+          "part": "split-screen and join",
+          "agents": [
+            "gameplay-programmer",
+            "ui-programmer"
+          ]
+        },
+        {
+          "part": "online co-op",
+          "agents": [
+            "network-programmer"
+          ]
+        },
+        {
+          "part": "HUD",
+          "agents": [
+            "ue-umg-specialist"
+          ]
+        },
+        {
+          "part": "tests",
+          "agents": [
+            "qa-lead"
+          ]
+        }
+      ],
+      "teams": [
+        "team-combat",
+        "team-ui",
+        "team-qa",
+        "team-polish"
+      ],
+      "milestones": [
+        {
+          "id": "M0",
+          "name": "Prototype (grey box)",
+          "studio_milestone": "pre_production",
+          "common_goal": "core loop playable in a grey-box test map, one of each core element, no final assets",
+          "genre_deliverable": "2-player local with shared camera or split-screen"
+        },
+        {
+          "id": "M1",
+          "name": "Vertical slice",
+          "studio_milestone": "vertical_slice",
+          "common_goal": "one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load",
+          "genre_deliverable": "revive, ping, online 2 players, co-op events paired"
+        },
+        {
+          "id": "M2",
+          "name": "Alpha (feature complete)",
+          "studio_milestone": "alpha",
+          "common_goal": "all systems in, placeholder content allowed, automation tests per system, perf budget measured",
+          "genre_deliverable": "4 players, drop-in / drop-out, scaling"
+        },
+        {
+          "id": "M3",
+          "name": "Beta (content complete)",
+          "studio_milestone": "beta",
+          "common_goal": "all content in, balancing, accessibility pass, localisation gather, bug burn-down",
+          "genre_deliverable": "balance by player count"
+        },
+        {
+          "id": "M4",
+          "name": "Release candidate (Win64 package)",
+          "studio_milestone": "release_candidate",
+          "common_goal": "Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed",
+          "genre_deliverable": "Win64 Shipping package"
+        }
+      ],
+      "risks": [
+        "split-screen cost",
+        "scaling balance",
+        "griefing",
+        "input device assignment"
+      ],
+      "starter_backlog": [
+        {
+          "epic": "Join",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Local player join with device assignment",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Revive",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Downed state and revive by an ally",
+              "owner": "gameplay-programmer"
+            }
+          ]
+        },
+        {
+          "epic": "Scaling",
+          "milestone": "M0",
+          "stories": [
+            {
+              "title": "Enemy scaling table by player count",
+              "owner": "systems-designer"
+            }
+          ]
+        },
+        {
+          "epic": "HUD",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Ally health, ping markers, revive prompt",
+              "owner": "ue-umg-specialist"
+            }
+          ]
+        },
+        {
+          "epic": "Feedback pairs",
+          "milestone": "M1",
+          "stories": [
+            {
+              "title": "Pair ally_down/revive/ping_marker VFX+SFX",
+              "owner": "technical-artist"
+            }
+          ]
+        }
+      ],
+      "gdd_chapter": "modifier:coop",
+      "events": [
+        "player_join",
+        "player_leave",
+        "ping_marker",
+        "ally_down",
+        "revive",
+        "shared_objective"
+      ],
+      "game_feature_plugin_proposal": "ModCoop",
+      "readme_line": "modifier_id: coop",
+      "automation_test_prefix": "Mod.coop."
+    }
+  ],
+  "market_coverage": {
+    "method": "qualitative mapping of common Steam store tags to catalogue ids; no market-share figures are claimed",
+    "covered": [
+      {
+        "steam_tags": "FPS / Shooter",
+        "ids": [
+          "fps"
+        ]
+      },
+      {
+        "steam_tags": "Third-Person Shooter",
+        "ids": [
+          "tpp_action",
+          "fps"
+        ]
+      },
+      {
+        "steam_tags": "Hack and Slash / Souls-like",
+        "ids": [
+          "tpp_action"
+        ]
+      },
+      {
+        "steam_tags": "Action",
+        "ids": [
+          "tpp_action",
+          "fps",
+          "action_adventure"
+        ]
+      },
+      {
+        "steam_tags": "RPG / Action RPG / JRPG",
+        "ids": [
+          "rpg"
+        ]
+      },
+      {
+        "steam_tags": "Strategy / RTS",
+        "ids": [
+          "strategy"
+        ]
+      },
+      {
+        "steam_tags": "Racing / Driving",
+        "ids": [
+          "racing"
+        ]
+      },
+      {
+        "steam_tags": "Platformer (2D, 3D, precision)",
+        "ids": [
+          "platformer"
+        ]
+      },
+      {
+        "steam_tags": "Survival Horror / Horror",
+        "ids": [
+          "survival_horror"
+        ]
+      },
+      {
+        "steam_tags": "Action-Adventure / Adventure",
+        "ids": [
+          "action_adventure",
+          "narrative_adventure"
+        ]
+      },
+      {
+        "steam_tags": "Fighting / 2D Fighter",
+        "ids": [
+          "fighting"
+        ]
+      },
+      {
+        "steam_tags": "Sports / Football (Soccer) / Basketball",
+        "ids": [
+          "sports"
+        ]
+      },
+      {
+        "steam_tags": "Puzzle / Logic",
+        "ids": [
+          "puzzle"
+        ]
+      },
+      {
+        "steam_tags": "Puzzle Platformer",
+        "ids": [
+          "puzzle",
+          "platformer"
+        ]
+      },
+      {
+        "steam_tags": "Simulation / City Builder / Colony Sim / Management / Tycoon",
+        "ids": [
+          "sim_management"
+        ]
+      },
+      {
+        "steam_tags": "Stealth",
+        "ids": [
+          "stealth"
+        ]
+      },
+      {
+        "steam_tags": "Roguelike / Roguelite / Action Roguelike",
+        "ids": [
+          "roguelike"
+        ]
+      },
+      {
+        "steam_tags": "Metroidvania",
+        "ids": [
+          "metroidvania"
+        ]
+      },
+      {
+        "steam_tags": "Story Rich / Choices Matter / Interactive Fiction / Walking Simulator",
+        "ids": [
+          "narrative_adventure"
+        ]
+      },
+      {
+        "steam_tags": "Rhythm / Music",
+        "ids": [
+          "rhythm"
+        ]
+      },
+      {
+        "steam_tags": "Sandbox / Building / Crafting / Base Building",
+        "ids": [
+          "sandbox_building"
+        ]
+      },
+      {
+        "steam_tags": "Survival (crafting)",
+        "ids": [
+          "sandbox_building",
+          "survival_horror"
+        ]
+      },
+      {
+        "steam_tags": "Card Game / Deckbuilding / Card Battler",
+        "ids": [
+          "card_deckbuilder"
+        ]
+      },
+      {
+        "steam_tags": "Open World",
+        "ids": [
+          "open_world"
+        ]
+      },
+      {
+        "steam_tags": "Multiplayer / Online PvP",
+        "ids": [
+          "multiplayer_online"
+        ]
+      },
+      {
+        "steam_tags": "Co-op / Online Co-op / Local Co-op / Split Screen",
+        "ids": [
+          "coop"
+        ]
+      }
+    ],
+    "partial": [
+      {
+        "steam_tags": "Battle Royale",
+        "ids": [
+          "fps",
+          "multiplayer_online"
+        ],
+        "gap": "no shrinking-zone or 100-player design in the catalogue; skill plugin-das-shrinking-zone exists"
+      },
+      {
+        "steam_tags": "Tower Defense",
+        "ids": [
+          "strategy"
+        ],
+        "gap": "no dedicated genre entry; skill genre-tower-defense exists"
+      },
+      {
+        "steam_tags": "Turn-Based Strategy / Tactics / 4X / Grand Strategy",
+        "ids": [
+          "strategy",
+          "card_deckbuilder"
+        ],
+        "gap": "the strategy entry is real-time; turn structure only in card_deckbuilder"
+      },
+      {
+        "steam_tags": "Visual Novel",
+        "ids": [
+          "narrative_adventure"
+        ],
+        "gap": "covered as a narrative adventure without free movement"
+      },
+      {
+        "steam_tags": "Life Sim / Farming Sim",
+        "ids": [
+          "sim_management",
+          "sandbox_building"
+        ],
+        "gap": "no relationship or farming systems as such"
+      },
+      {
+        "steam_tags": "Hero Shooter / Extraction Shooter",
+        "ids": [
+          "fps",
+          "multiplayer_online"
+        ],
+        "gap": "no hero kit or extraction loop entry"
+      },
+      {
+        "steam_tags": "Beat 'em up",
+        "ids": [
+          "fighting",
+          "tpp_action"
+        ],
+        "gap": "no side-scrolling crowd combat entry"
+      },
+      {
+        "steam_tags": "Party / Local Multiplayer",
+        "ids": [
+          "coop"
+        ],
+        "gap": "no party minigame entry"
+      }
+    ],
+    "outside": [
+      {
+        "steam_tags": "VR",
+        "reason": "no VR genre or modifier in the template; skill ue-xr-openxr exists for a later modifier"
+      },
+      {
+        "steam_tags": "MMO / MMORPG",
+        "reason": "persistent shards, backend and live economy at MMO scale are outside the template"
+      },
+      {
+        "steam_tags": "MOBA",
+        "reason": "no lane / hero / matchmaking design"
+      },
+      {
+        "steam_tags": "Flight and space simulation",
+        "reason": "no flight model entry"
+      },
+      {
+        "steam_tags": "Mobile free-to-play / gacha monetisation",
+        "reason": "target platform is Windows 10/11; monetisation design not in the catalogue"
+      },
+      {
+        "steam_tags": "Idle / clicker",
+        "reason": "no entry"
+      },
+      {
+        "steam_tags": "Trivia / educational",
+        "reason": "no entry"
+      },
+      {
+        "steam_tags": "AR",
+        "reason": "no entry"
+      },
+      {
+        "steam_tags": "Text-only / MUD",
+        "reason": "no entry"
+      }
+    ]
+  }
 }

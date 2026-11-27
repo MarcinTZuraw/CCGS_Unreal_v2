@@ -2,24 +2,42 @@
 
 Licence: `wlasny_PP`. Source of truth: `.claude/docs/genres/genres.json` (this page is its readable form). Acceptance criteria for the technical template: `.claude/docs/genres/genre-acceptance.json`. Effects events: `.claude/docs/genres/effects-events.yaml` and `EFFECTS_PAIRING.md`. GDD chapters: `.claude/docs/templates/game-design-document-genre.md`.
 
-New game: `python tools/ue_run.py new --template aaa --name <Game> --dir <SCRATCH>/<folder>` (technical template, owned by devops-engineer / tools-programmer). The design path asks for the genre in `/start` and `/brainstorm`, writes `genre_id` into `design/gdd/game-concept.md`, uses the matching GDD chapter and seeds the backlog in `/create-epics` from `starter_backlog`.
+New game: `python tools/ue_run.py new --template aaa --name <Game> --dir <SCRATCH>/<folder>` (technical template, owned by devops-engineer / tools-programmer). The design path asks for the genre (and optional modifiers) in `/start` and `/brainstorm`, writes `genre_id` and `modifiers` into `design/gdd/game-concept.md`, uses the matching GDD chapters and seeds the backlog in `/create-epics` from `starter_backlog`.
 
-| id | Genre | Genre skill | Game Feature plugin (proposal) |
-|---|---|---|---|
-| `fps` | FPS (strzelanka pierwszoosobowa) | `genre-fps-shooter` | `GenreFps` |
-| `tpp_action` | Akcja TPP (trzecioosobowa) | none (use the system skills) | `GenreTppAction` |
-| `rpg` | RPG | `genre-rpg` | `GenreRpg` |
-| `strategy` | Strategia (RTS) | none (use the system skills) | `GenreStrategy` |
-| `racing` | Wyścigi | none (use the system skills) | `GenreRacing` |
-| `platformer` | Platformówka | `genre-platformer` | `GenrePlatformer` |
-| `survival_horror` | Survival / horror | `genre-survival-crafting` | `GenreSurvivalHorror` |
-| `action_adventure` | Przygodowa gra akcji | none (use the system skills) | `GenreActionAdventure` |
+Every catalogue entry has `kind`: **genre** (exactly one primary genre per game, plugin `Genre<Pascal>`, README line `genre_id: <id>`, tests `Genre.<id>.*`) or **modifier** (any number, combined with any genre, plugin `Mod<Pascal>`, README line `modifier_id: <id>`, tests `Mod.<id>.*`).
 
-Common skills for every genre: `ue-game-bootstrap`, `ue-cpp-game-features`, `ue-cpp-gameplay-framework`, `ue-gameplay-core`, `ue-enhanced-input`, `ue-umg-commonui`, `ue-cpp-savegames`, `ue-automation-tests`, `ue-headless-tests`, `ue-build-package`, `ue-vfx-audio-loop`.
+| id | kind | Name | Design skill | Game Feature plugin (proposal) |
+|---|---|---|---|---|
+| `fps` | genre | FPS (strzelanka pierwszoosobowa) | `genre-fps-shooter` | `GenreFps` |
+| `tpp_action` | genre | Akcja TPP (trzecioosobowa) | none (use the system skills) | `GenreTppAction` |
+| `rpg` | genre | RPG | `genre-rpg` | `GenreRpg` |
+| `strategy` | genre | Strategia (RTS) | none (use the system skills) | `GenreStrategy` |
+| `racing` | genre | Wyścigi | none (use the system skills) | `GenreRacing` |
+| `platformer` | genre | Platformówka | `genre-platformer` | `GenrePlatformer` |
+| `survival_horror` | genre | Survival / horror | `genre-survival-crafting` | `GenreSurvivalHorror` |
+| `action_adventure` | genre | Przygodowa gra akcji | none (use the system skills) | `GenreActionAdventure` |
+| `fighting` | genre | Bijatyka | none (use the system skills) | `GenreFighting` |
+| `sports` | genre | Gra sportowa | none (use the system skills) | `GenreSports` |
+| `puzzle` | genre | Gra logiczna | `genre-puzzle` | `GenrePuzzle` |
+| `sim_management` | genre | Symulacja / zarządzanie | none (use the system skills) | `GenreSimManagement` |
+| `stealth` | genre | Skradanka | none (use the system skills) | `GenreStealth` |
+| `roguelike` | genre | Roguelike / roguelite | `genre-roguelike` | `GenreRoguelike` |
+| `metroidvania` | genre | Metroidvania | `genre-platformer` | `GenreMetroidvania` |
+| `narrative_adventure` | genre | Przygodówka fabularna | `genre-visual-novel` | `GenreNarrativeAdventure` |
+| `rhythm` | genre | Gra rytmiczna | none (use the system skills) | `GenreRhythm` |
+| `sandbox_building` | genre | Sandbox / budowanie | `genre-survival-crafting` | `GenreSandboxBuilding` |
+| `card_deckbuilder` | genre | Karcianka / deckbuilder | `genre-card-game` | `GenreCardDeckbuilder` |
+| `open_world` | modifier | Otwarty świat | none (use the system skills) | `ModOpenWorld` |
+| `multiplayer_online` | modifier | Multiplayer online | none (use the system skills) | `ModMultiplayerOnline` |
+| `coop` | modifier | Kooperacja | none (use the system skills) | `ModCoop` |
 
-Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playable in a grey-box test map, one of each core element, no final assets; M1 Vertical slice - one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load; M2 Alpha (feature complete) - all systems in, placeholder content allowed, automation tests per system, perf budget measured; M3 Beta (content complete) - all content in, balancing, accessibility pass, localisation gather, bug burn-down; M4 Release candidate (Win64 package) - Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed.
+Common skills for every entry: `ue-game-bootstrap`, `ue-cpp-game-features`, `ue-cpp-gameplay-framework`, `ue-gameplay-core`, `ue-enhanced-input`, `ue-umg-commonui`, `ue-cpp-savegames`, `ue-automation-tests`, `ue-headless-tests`, `ue-build-package`, `ue-vfx-audio-loop`.
+
+Milestones (same ids for every entry, mapped to the studio milestones in `.claude/docs/scenario/scenario-pipeline.yaml`): M0 Prototype (grey box) (pre_production) - core loop playable in a grey-box test map, one of each core element, no final assets; M1 Vertical slice (vertical_slice) - one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load; M2 Alpha (feature complete) (alpha) - all systems in, placeholder content allowed, automation tests per system, perf budget measured; M3 Beta (content complete) (beta) - all content in, balancing, accessibility pass, localisation gather, bug burn-down; M4 Release candidate (Win64 package) (release_candidate) - Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed.
 
 ## fps - FPS (strzelanka pierwszoosobowa)
+
+**Kind:** genre. **Plugin:** `GenreFps`, README line `genre_id: fps`, tests `Genre.fps.*`.
 
 **Core loop:** move -> spot -> aim -> shoot -> take cover / reload -> reward (ammo, score, progress) -> next encounter
 
@@ -77,6 +95,8 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 
 ## tpp_action - Akcja TPP (trzecioosobowa)
 
+**Kind:** genre. **Plugin:** `GenreTppAction`, README line `genre_id: tpp_action`, tests `Genre.tpp_action.*`.
+
 **Core loop:** explore -> encounter -> fight (combo, dodge, block) -> reward -> upgrade -> harder encounter
 
 | System | UE features | CCGS skills |
@@ -126,11 +146,13 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 - [M1] HUD: Health/stamina bars and lock-on marker (`ue-umg-specialist`)
 - [M1] Feedback pairs: Pair melee_swing/hit/dodge VFX+SFX (`technical-artist`)
 
-**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `dodge`, `block_parry`, `lock_on`, `ability_cast`, `ability_impact`, `threat_detect`, `mantle`.
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `dodge`, `block_parry`, `lock_on`, `ability_cast`, `ability_impact`, `threat_detect`, `mantle`, `combo_hit`.
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.tpp_action`.
 
 ## rpg - RPG
+
+**Kind:** genre. **Plugin:** `GenreRpg`, README line `genre_id: rpg`, tests `Genre.rpg.*`.
 
 **Core loop:** take quest -> explore -> fight / talk -> loot -> gain XP -> level up / equip -> next quest (story advances)
 
@@ -185,11 +207,13 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 - [M1] Menus: Inventory and quest log screens (CommonUI) (`ue-umg-specialist`)
 - [M1] Narrative canon: Create design/narrative/canon.md from the template (`narrative-director`)
 
-**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `block_parry`, `ability_cast`, `ability_impact`, `level_up`, `quest_update`, `item_equip`, `craft`, `door_creak`, `puzzle_solve`, `secret_found`, `door_open`, `swim_splash`.
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `block_parry`, `ability_cast`, `ability_impact`, `level_up`, `quest_update`, `item_equip`, `craft`, `door_creak`, `puzzle_solve`, `secret_found`, `door_open`, `swim_splash`, `dialogue_advance`, `choice_select`.
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.rpg`.
 
 ## strategy - Strategia (RTS)
+
+**Kind:** genre. **Plugin:** `GenreStrategy`, README line `genre_id: strategy`, tests `Genre.strategy.*`.
 
 **Core loop:** gather resources -> build -> produce units -> scout -> command / fight -> expand -> win condition
 
@@ -240,11 +264,13 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 - [M1] UI: Resource bar and selection panel (`ue-umg-specialist`)
 - [M1] Feedback pairs: Pair unit_select/unit_order/build_place VFX+SFX (`technical-artist`)
 
-**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `weather_rain`, `weather_wind`, `unit_select`, `unit_order`, `build_place`, `build_complete`, `resource_gather`, `alert_under_attack`, `door_open`.
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `weather_rain`, `weather_wind`, `unit_select`, `unit_order`, `build_place`, `build_complete`, `resource_gather`, `alert_under_attack`, `door_open`, `money_income`, `turn_end`.
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.strategy`.
 
 ## racing - Wyścigi
+
+**Kind:** genre. **Plugin:** `GenreRacing`, README line `genre_id: racing`, tests `Genre.racing.*`.
 
 **Core loop:** pick vehicle -> race (checkpoints, laps) -> place -> earn -> upgrade / unlock -> next event
 
@@ -301,6 +327,8 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 
 ## platformer - Platformówka
 
+**Kind:** genre. **Plugin:** `GenrePlatformer`, README line `genre_id: platformer`, tests `Genre.platformer.*`.
+
 **Core loop:** run -> jump -> overcome obstacle -> collect -> reach checkpoint -> finish level -> next level
 
 | System | UE features | CCGS skills |
@@ -344,11 +372,13 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 - [M1] HUD: Collectible counter and lives (`ue-umg-specialist`)
 - [M1] Feedback pairs: Pair jump/land/collectible/checkpoint VFX+SFX (`technical-artist`)
 
-**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `weather_wind`, `double_jump`, `collectible`, `checkpoint`, `spring_bounce`, `hazard_kill`, `mantle`, `secret_found`.
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `weather_wind`, `double_jump`, `collectible`, `checkpoint`, `spring_bounce`, `hazard_kill`, `mantle`, `secret_found`, `level_complete`, `dash`.
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.platformer`.
 
 ## survival_horror - Survival / horror
+
+**Kind:** genre. **Plugin:** `GenreSurvivalHorror`, README line `genre_id: survival_horror`, tests `Genre.survival_horror.*`.
 
 **Core loop:** explore -> scavenge -> manage scarce resources (craft, ammo, light) -> avoid or fight the threat -> reach a safe room (save) -> progress
 
@@ -398,11 +428,13 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 - [M1] Atmosphere: Lighting and fog setup for the test map (`technical-artist`)
 - [M1] Feedback pairs: Pair horror_stinger/heartbeat/flashlight_toggle VFX+SFX (`sound-designer`)
 
-**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `reload`, `dry_fire`, `melee_swing`, `quest_update`, `item_equip`, `build_place`, `horror_stinger`, `heartbeat`, `flashlight_toggle`, `threat_detect`, `craft`, `door_creak`, `puzzle_solve`, `swim_splash`.
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `reload`, `dry_fire`, `melee_swing`, `quest_update`, `item_equip`, `build_place`, `horror_stinger`, `heartbeat`, `flashlight_toggle`, `threat_detect`, `craft`, `door_creak`, `puzzle_solve`, `swim_splash`, `hide_enter`, `clue_found`.
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.survival_horror`.
 
 ## action_adventure - Przygodowa gra akcji
+
+**Kind:** genre. **Plugin:** `GenreActionAdventure`, README line `genre_id: action_adventure`, tests `Genre.action_adventure.*`.
 
 **Core loop:** explore -> traverse (climb, mantle) -> solve puzzle -> fight -> unlock ability -> reach a new area (ability-gated)
 
@@ -453,6 +485,825 @@ Milestones (same ids for every genre): M0 Prototype (grey box) - core loop playa
 - [M1] Story: Create design/narrative/canon.md from the template (`narrative-director`)
 - [M1] Feedback pairs: Pair mantle/puzzle_solve/secret_found VFX+SFX (`technical-artist`)
 
-**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `dodge`, `block_parry`, `lock_on`, `ability_cast`, `ability_impact`, `level_up`, `quest_update`, `double_jump`, `checkpoint`, `threat_detect`, `door_creak`, `mantle`, `climb_grab`, `puzzle_solve`, `secret_found`, `door_open`, `swim_splash`.
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `dodge`, `block_parry`, `lock_on`, `ability_cast`, `ability_impact`, `level_up`, `quest_update`, `double_jump`, `checkpoint`, `threat_detect`, `door_creak`, `mantle`, `climb_grab`, `puzzle_solve`, `secret_found`, `door_open`, `swim_splash`, `ability_unlock`.
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.action_adventure`.
+
+## fighting - Bijatyka
+
+**Kind:** genre. **Plugin:** `GenreFighting`, README line `genre_id: fighting`, tests `Genre.fighting.*`.
+
+**Core loop:** pick fighter -> read the opponent -> footsies / pressure -> combo on hit -> win the round -> best of three -> rematch / unlock
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Fighter state machine with frame data (startup / active / recovery) | fixed-tick simulation, anim montages, gameplay tags | `ue-cpp-gameplay-tags-messaging`, `ue-cpp-animation-system`, `ue-cpp-state-trees` |
+| Hitboxes / hurtboxes, hit, block and throw resolution | per-frame collision shapes on actor components | `ue-cpp-actor-components`, `ue-physics-chaos` |
+| Input buffer, motion inputs, negative edge | Enhanced Input with a buffer | `ue-enhanced-input`, `disc-input-systems`, `ue-aiinp-input-devices` |
+| Combos, juggle, damage scaling, meter | GAS attributes and effects | `ue-gas-attribute-sets`, `ue-gas-effect-calculations` |
+| Versus camera and stage bounds | 2.5D camera framing both fighters | `ue-cpp-gameplay-cameras`, `disc-camera-systems` |
+| CPU opponent | StateTree / utility AI | `ue-cpp-state-trees`, `disc-ai-behavior-trees-utility-ai` |
+| Game feel: hit stop, shake, rumble | time dilation, camera shakes | `disc-game-feel` |
+| Online versus with rollback (optional) | network prediction, replication | `ue-nianet-network-prediction`, `ue-cpp-networking-replication` |
+
+**Typical assets:** 2+ fighter rigs with normals, specials, throws, hit and block reactions; one versus stage with bounds; hit sparks by strength and block sparks; KO effect; impact SFX by strength, whoosh per attack weight; HUD: health bars, meter, round timer, combo counter.
+
+**Owners:**
+
+- move sets and round rules: `game-designer`
+- frame data and balance: `systems-designer`
+- fighter code and input buffer: `gameplay-programmer`
+- meter and damage (GAS): `ue-gas-specialist`
+- CPU opponent: `ai-programmer`
+- rollback netcode: `network-programmer`, `ue-replication-specialist`
+- fighter animation and VFX: `technical-artist`, `art-director`
+- impact audio: `sound-designer`, `audio-director`
+- HUD: `ue-umg-specialist`, `ux-designer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-combat`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): two grey-box fighters, 3 normals and 1 special each, round flow
+- M1 Vertical slice: 2 fighters and 1 stage at target quality, all fighting events paired
+- M2 Alpha (feature complete): full roster, CPU levels, training mode, online stub
+- M3 Beta (content complete): frame-data balance pass, all stages
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** input latency and frame consistency; balance across the roster; rollback netcode cost; animation volume per fighter.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Fighter core: Fixed-tick fighter state machine driven by a frame data table (`gameplay-programmer`); Input buffer with motion inputs (`gameplay-programmer`)
+- [M0] Hit resolution: Hitbox/hurtbox per frame with hit, block and throw resolution (`gameplay-programmer`); Damage scaling and meter attributes (`ue-gas-specialist`)
+- [M0] Round flow: Round timer, best of three, KO (`gameplay-programmer`)
+- [M1] HUD: Health bars, meter, timer, combo counter (`ue-umg-specialist`)
+- [M1] CPU opponent: CPU with block and punish StateTree (`ai-programmer`)
+- [M1] Feedback pairs: Pair hit/block/special/ko VFX+SFX per effects-events.yaml (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `block_parry`, `special_move`, `combo_hit`, `round_start`, `ko`, `guard_break`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.fighting`.
+
+## sports - Gra sportowa
+
+**Kind:** genre. **Plugin:** `GenreSports`, README line `genre_id: sports`, tests `Genre.sports.*`.
+
+**Core loop:** possess -> pass / move -> create a chance -> shoot / score -> restart -> match result -> season progression
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Player control and switching | Character movement, Enhanced Input | `ue-cpp-character-movement`, `ue-enhanced-input` |
+| Ball physics and possession | Chaos physics, tuned contact | `ue-physics-chaos`, `disc-physics-tuning` |
+| Team AI positioning and pressing | StateTree, NavMesh | `ue-cpp-state-trees`, `disc-game-ai`, `ue-cpp-ai-navigation` |
+| Rules and match state | GameMode / GameState, gameplay tags | `ue-cpp-gameplay-framework`, `ue-cpp-gameplay-tags-messaging` |
+| Broadcast camera | camera rigs following the ball | `ue-cpp-gameplay-cameras`, `ue-cine-camera-rigs` |
+| Athlete animation | Motion Matching | `ue-motion-matching`, `ue-character-locomotion` |
+| Crowd and stadium audio | crowds, MetaSounds, audio volumes | `ue-metahuman-crowds`, `ue-metasounds`, `ue-audio-gameplay-volumes` |
+| Scoreboard HUD | CommonUI / UMG | `ue-umg-commonui` |
+
+**Typical assets:** athlete rigs with locomotion and ball-contact animations (motion matching database); ball; pitch / court and stadium kit; crowd with LODs; fictional team kits and colours; goal / net; kick, bounce, whistle and crowd SFX; scoreboard HUD.
+
+**Owners:**
+
+- rules and match flow: `game-designer`
+- player ratings and balance: `systems-designer`
+- player and ball code: `gameplay-programmer`
+- team AI: `ai-programmer`
+- athlete animation: `technical-artist`
+- stadium: `level-designer`, `art-director`
+- crowd and audio: `sound-designer`, `audio-director`
+- broadcast HUD: `ue-umg-specialist`, `ux-designer`
+- online matches: `network-programmer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-combat`, `/team-level`, `/team-audio`, `/team-ui`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): 1v1 grey-box pitch, ball physics, scoring
+- M1 Vertical slice: 5v5 with team AI, stadium slice at target quality, sports events paired
+- M2 Alpha (feature complete): full teams, rules (fouls, restarts), season mode stub
+- M3 Beta (content complete): ratings balance, all stadiums
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** ball physics vs animation sync; team AI positioning; animation volume; real names and likeness rights (use fictional teams by default).
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Player control: Athlete Character with sprint and player switching (`gameplay-programmer`); Ball possession and dribble (`gameplay-programmer`)
+- [M0] Ball: Ball physics with kick power and spin (`gameplay-programmer`)
+- [M0] Match rules: Match state: kick-off, goal, half-time, full-time (`gameplay-programmer`); Rules table (`game-designer`)
+- [M1] Team AI: Positioning and pressing StateTree (`ai-programmer`)
+- [M1] HUD: Scoreboard and match clock (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair ball_strike/score_goal/whistle VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `weather_rain`, `weather_wind`, `ball_strike`, `ball_bounce`, `whistle`, `score_goal`, `crowd_cheer`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.sports`.
+
+## puzzle - Gra logiczna
+
+**Kind:** genre. **Plugin:** `GenrePuzzle`, README line `genre_id: puzzle`, tests `Genre.puzzle.*`.
+
+**Core loop:** observe the puzzle -> form a hypothesis -> manipulate pieces -> feedback -> solve -> next puzzle with one new rule
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Board / grid state with undo | data assets, actor components | `ue-cpp-data-assets-tables`, `ue-cpp-actor-components` |
+| Piece interaction | Enhanced Input, pointer and gamepad | `ue-enhanced-input`, `disc-input-systems` |
+| Level data and authoring tools | data assets, editor utility widgets | `ue-cpp-data-assets-tables`, `ue-riged-editor-utility-widget` |
+| Hints | hint steps per level | `genre-puzzle` |
+| Solvability checks | automation tests per level | `ue-automation-tests` |
+| Progress and save | SaveGame | `ue-cpp-savegames` |
+| UI | CommonUI / UMG | `ue-umg-commonui` |
+| Feedback VFX and audio | Niagara, MetaSounds | `ue-niagara-vfx`, `ue-metasounds` |
+
+**Typical assets:** piece set; board / tiles; 2-3 background themes; solve celebration VFX; move, place, undo SFX; menu and level-select UI.
+
+**Owners:**
+
+- puzzle rules and level order: `game-designer`
+- level authoring: `level-designer`
+- board code: `gameplay-programmer`
+- level editor tools: `tools-programmer`
+- UI: `ue-umg-specialist`, `ux-designer`
+- art: `art-director`
+- audio: `sound-designer`
+- solver tests: `qa-lead`
+
+**Teams:** `/team-level`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): one rule, 5 grey-box levels with undo
+- M1 Vertical slice: 3 rules, 20 levels at target look, puzzle events paired
+- M2 Alpha (feature complete): all rules, level editor, hints
+- M3 Beta (content complete): all levels, difficulty curve from playtests
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** difficulty spikes; unsolvable levels; content volume; rules not taught clearly.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Board: Grid board model with move validation (`gameplay-programmer`); Undo/redo stack (`gameplay-programmer`)
+- [M0] Levels: Level data asset format and loader (`gameplay-programmer`); First 5 levels (`level-designer`)
+- [M0] Solver: Automated solvability test per level (`qa-lead`)
+- [M1] Hints: Hint step data and UI (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair piece_move/piece_place/puzzle_solve VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `collectible`, `puzzle_solve`, `piece_move`, `piece_place`, `undo`, `hint_reveal`, `level_complete`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.puzzle`.
+
+## sim_management - Symulacja / zarządzanie
+
+**Kind:** genre. **Plugin:** `GenreSimManagement`, README line `genre_id: sim_management`, tests `Genre.sim_management.*`.
+
+**Core loop:** plan -> build / place -> simulate (agents, economy) -> read the metrics -> adjust -> expand
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Placement and buildings | GameMode, data tables | `ue-cpp-gameplay-framework`, `ue-cpp-data-assets-tables` |
+| Simulated agents with needs | Mass, Smart Objects | `ue-mass-ai`, `ue-mass-fragments-processors`, `ue-smart-objects` |
+| Economy: sources and sinks | design ops tables | `ue-designops-source-sink`, `ue-designops-currency` |
+| Time control and fixed-step simulation | subsystems | `ue-subsystems` |
+| Overlays and data UI | MVVM, CommonUI | `ue-ui-mvvm`, `ue-umg-commonui` |
+| Management camera | top-down camera pawn | `ue-cpp-gameplay-cameras` |
+| Large-state save | SaveGame, async | `ue-cpp-savegames`, `ue-cpp-async-threading` |
+| Scale and frame budget | Mass budgets | `ue-mass-perf-budgets` |
+
+**Typical assets:** modular building set with construction stages; agent characters with crowd LODs; terrain and biome; UI icons and data overlays; build, income and alert SFX; ambient city / colony bed.
+
+**Owners:**
+
+- economy: `economy-designer`
+- simulation rules: `systems-designer`
+- scenarios and goals: `game-designer`
+- agents: `ai-programmer`
+- buildings and time code: `gameplay-programmer`
+- UI and overlays: `ue-umg-specialist`, `ux-designer`
+- scale and frame budget: `performance-analyst`
+- art: `art-director`
+- audio: `sound-designer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-level`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): place 3 building types, one resource loop, time speeds
+- M1 Vertical slice: agents with needs, art slice at target quality, simulation events paired
+- M2 Alpha (feature complete): all buildings, overlays, scenarios
+- M3 Beta (content complete): economy balance, scale target reached
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** runaway economy; simulation cost at scale; UI overload; save size.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Placement: Grid placement with validation and cost (`gameplay-programmer`); Building data table (`economy-designer`)
+- [M0] Simulation: Time controller with pause, 1x, 2x, 3x (`gameplay-programmer`); Agents with needs using Mass and Smart Objects (`ai-programmer`)
+- [M0] Economy: Income/upkeep tick and budget (`economy-designer`)
+- [M1] UI: Budget panel and overlays (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair build_place/build_complete/money_income VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `weather_rain`, `weather_wind`, `build_place`, `build_complete`, `resource_gather`, `alert_under_attack`, `money_income`, `time_speed_change`, `alert_notification`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.sim_management`.
+
+## stealth - Skradanka
+
+**Kind:** genre. **Plugin:** `GenreStealth`, README line `genre_id: stealth`, tests `Genre.stealth.*`.
+
+**Core loop:** observe patrols -> plan a route -> move unseen / distract -> reach the objective or take down -> escape -> rating
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Detection: sight cones, light level, hearing | AIPerception | `ue-npc-sector-ai`, `disc-game-ai` |
+| Guard AI states (patrol, suspicious, search, alert) | StateTree / Behavior Trees, NavMesh | `ue-cpp-state-trees`, `ue-behavior-trees`, `ue-cpp-ai-navigation` |
+| Stealth movement: crouch, cover, lean | CharacterMovement, locomotion, Motion Warping | `ue-cpp-character-movement`, `ue-character-locomotion`, `ue-motion-warping` |
+| Noise and distraction | gameplay tags messaging, audio volumes | `ue-cpp-gameplay-tags-messaging`, `ue-audio-gameplay-volumes` |
+| Takedowns | GAS abilities, anim warping | `ue-gas-setup`, `ue-motion-anim-warping` |
+| Light and shadow readability | Lumen, MegaLights | `ue-lumen-gi`, `ue-megalights` |
+| Detection HUD | CommonUI, accessible HUD | `ue-umg-commonui`, `ue-ui-accessibility-hud` |
+| Routes in level design | level design rules | `disc-level-design` |
+
+**Typical assets:** player rig with crouch, sneak, cover and takedown animations; guard characters with alert-state animations; level kit with cover, shadows and vents; switchable light sources; detection meter UI; footsteps per surface by speed; alert stingers.
+
+**Owners:**
+
+- detection rules and level goals: `game-designer`
+- guard AI: `ai-programmer`
+- player movement: `gameplay-programmer`
+- takedowns: `ue-gas-specialist`, `technical-artist`
+- levels and routes: `level-designer`
+- lighting: `technical-artist`
+- audio cues: `sound-designer`, `audio-director`
+- HUD: `ue-umg-specialist`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-combat`, `/team-level`, `/team-audio`, `/team-ui`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): one guard with sight cone and patrol, crouch, grey-box room
+- M1 Vertical slice: 3 guard states, noise, light, slice at target quality, stealth events paired
+- M2 Alpha (feature complete): takedowns, distractions, all guard types
+- M3 Beta (content complete): all levels, detection tuning
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** unreadable detection; AI that feels unfair; light cost; save-scumming as the only strategy.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Detection: AIPerception sight scaled by light level and noise hearing (`ai-programmer`); Detection meter values (`game-designer`)
+- [M0] Guard AI: Patrol / suspicious / search / alert StateTree (`ai-programmer`)
+- [M0] Player: Crouch and sneak speeds with noise radius (`gameplay-programmer`)
+- [M1] Distraction: Throwable noise maker (`gameplay-programmer`)
+- [M1] HUD: Detection indicator (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair threat_detect/detection_rise/alarm_raise VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `heartbeat`, `flashlight_toggle`, `threat_detect`, `door_creak`, `mantle`, `climb_grab`, `door_open`, `detection_rise`, `takedown`, `noise_distract`, `alarm_raise`, `hide_enter`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.stealth`.
+
+## roguelike - Roguelike / roguelite
+
+**Kind:** genre. **Plugin:** `GenreRoguelike`, README line `genre_id: roguelike`, tests `Genre.roguelike.*`.
+
+**Core loop:** start a run -> procedural rooms -> fight / pick rewards -> build synergies -> die or win -> meta unlocks -> next run
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Procedural layout from a seed | PCG, level streaming | `disc-procedural-gen`, `ue-pcg-framework`, `ue-cpp-level-streaming` |
+| Run state and seed | subsystems, SaveGame | `ue-subsystems`, `ue-cpp-savegames` |
+| Items and relics with synergies | GAS effects, loot tables | `ue-gas-setup`, `ue-gas-effect-calculations`, `ue-designops-loot-datatables` |
+| Combat | GAS ability tasks, game feel | `ue-gas-ability-tasks`, `disc-game-feel` |
+| Enemies and bosses | StateTree | `ue-cpp-state-trees` |
+| Meta progression | SaveGame, currency | `ue-cpp-savegames`, `ue-designops-currency` |
+| Reward choice UI | CommonUI | `ue-umg-commonui` |
+
+**Typical assets:** modular room kit tagged by room type; enemy roster and bosses; item and relic icons; reward VFX by rarity; run start and death SFX; meta hub.
+
+**Owners:**
+
+- run structure and rewards: `game-designer`
+- synergy balance: `systems-designer`, `economy-designer`
+- generator: `gameplay-programmer`
+- items (GAS): `ue-gas-specialist`
+- enemies: `ai-programmer`
+- rooms: `level-designer`
+- UI: `ue-umg-specialist`
+- art: `art-director`
+- audio: `sound-designer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-combat`, `/team-level`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): seeded 5-room run, one weapon, death restarts
+- M1 Vertical slice: 3 room types, 10 items, one biome at target quality, roguelike events paired
+- M2 Alpha (feature complete): all biomes, meta progression, bosses
+- M3 Beta (content complete): synergy balance, run length target
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** dominant builds; procedural sameness; run length; seed reproducibility bugs.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Generator: Seeded room-graph generator (`gameplay-programmer`); Room templates (`level-designer`)
+- [M0] Run: Run state subsystem with seed (`gameplay-programmer`)
+- [M0] Items: Item effects as GAS effects plus loot table (`ue-gas-specialist`)
+- [M1] Meta: Meta currency and unlock save (`gameplay-programmer`)
+- [M1] UI: Reward choice screen (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair run_start/room_clear/relic_acquire VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `melee_swing`, `dodge`, `ability_cast`, `ability_impact`, `level_up`, `item_equip`, `secret_found`, `door_open`, `run_start`, `room_clear`, `relic_acquire`, `meta_unlock`, `dash`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.roguelike`.
+
+## metroidvania - Metroidvania
+
+**Kind:** genre. **Plugin:** `GenreMetroidvania`, README line `genre_id: metroidvania`, tests `Genre.metroidvania.*`.
+
+**Core loop:** explore an interconnected map -> hit a gate -> find an ability -> backtrack to open gates -> new area -> boss
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Side-scrolling movement (2.5D plane) | CharacterMovement or Mover | `ue-cpp-character-movement`, `ue-mover` |
+| Ability gating by tags | gameplay tags, GAS | `ue-cpp-gameplay-tags-messaging`, `ue-gas-setup` |
+| Interconnected world streaming | level streaming, World Partition | `ue-cpp-level-streaming`, `ue-world-partition` |
+| Map with fog reveal and markers | CommonUI, MVVM | `ue-umg-commonui`, `ue-ui-mvvm` |
+| Combat | GAS ability tasks, game feel | `ue-gas-ability-tasks`, `disc-game-feel` |
+| Save rooms | SaveGame | `ue-cpp-savegames` |
+| 2D sprite option | PaperZD | `plugin-paperzd-anim-blueprints` |
+| Bosses | StateTree | `ue-cpp-state-trees` |
+
+**Typical assets:** player rig or sprites with traversal abilities; area kits / tilesets per biome; enemies and bosses; ability pickup VFX; map UI; save point.
+
+**Owners:**
+
+- world map and gating graph: `level-designer`, `game-designer`
+- abilities: `gameplay-programmer`, `ue-gas-specialist`
+- room streaming: `engine-programmer`
+- map UI: `ue-umg-specialist`
+- bosses: `ai-programmer`
+- art: `art-director`, `technical-artist`
+- audio: `sound-designer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-level`, `/team-combat`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): 3 connected rooms, one ability gate, save point
+- M1 Vertical slice: one area with 2 abilities at target quality, metroidvania events paired
+- M2 Alpha (feature complete): all areas and abilities, bosses, map
+- M3 Beta (content complete): backtracking flow polish, no soft locks
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** soft locks; players getting lost; streaming hitches; map scope.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Movement: Platform movement with coyote time and dash (`gameplay-programmer`)
+- [M0] Gating: Ability tags open gates (`gameplay-programmer`); Gating graph of the world (`level-designer`)
+- [M0] World: Room streaming with seamless transitions (`engine-programmer`)
+- [M1] Map: Map reveal and markers (`ue-umg-specialist`)
+- [M1] Save: Save rooms (`gameplay-programmer`)
+- [M1] Feedback pairs: Pair ability_unlock/map_reveal/save_point VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `heal`, `melee_swing`, `dodge`, `block_parry`, `ability_cast`, `ability_impact`, `level_up`, `quest_update`, `double_jump`, `collectible`, `checkpoint`, `spring_bounce`, `hazard_kill`, `mantle`, `climb_grab`, `puzzle_solve`, `secret_found`, `swim_splash`, `ability_unlock`, `dash`, `map_reveal`, `save_point`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.metroidvania`.
+
+## narrative_adventure - Przygodówka fabularna
+
+**Kind:** genre. **Plugin:** `GenreNarrativeAdventure`, README line `genre_id: narrative_adventure`, tests `Genre.narrative_adventure.*`.
+
+**Core loop:** explore a scene -> talk / find clues -> choose -> the consequence is remembered -> next chapter
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Dialogue graphs with choices and conditions | dialogue runtime | `disc-dialogue-systems`, `plugin-mountea-dialogue-graphs` |
+| Story state flags | gameplay tags, SaveGame | `ue-cpp-gameplay-tags-messaging`, `ue-cpp-savegames` |
+| Cutscenes | Sequencer | `ue-cine-gameplay-cutscenes`, `ue-cine-sequencer-authoring` |
+| Characters and faces | MetaHuman | `ue-metahuman-creator`, `ue-metahuman-animator` |
+| Interaction with objects | interaction components | `plugin-mountea-interaction-components` |
+| Subtitles and localisation | subtitles, string tables, gather | `ue-audio-subtitles`, `ue-ui-localization-gather` |
+| Dialogue and journal UI | CommonUI | `ue-umg-commonui` |
+
+**Typical assets:** main characters with facial animation; scene sets per location; dialogue VO (optional); cutscenes; clue and item props; dialogue and journal UI.
+
+**Owners:**
+
+- story structure (from the approved author scenario): `narrative-director`
+- dialogue: `writer`
+- choice consequences: `game-designer`
+- dialogue system: `gameplay-programmer`
+- cutscenes: `technical-artist`
+- characters: `art-director`
+- localisation: `localization-lead`
+- UI: `ue-umg-specialist`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-narrative`, `/team-level`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): one scene with dialogue and one choice stored as a flag
+- M1 Vertical slice: one chapter at target quality with a cutscene, narrative events paired
+- M2 Alpha (feature complete): all chapters in placeholder, branch coverage
+- M3 Beta (content complete): VO and localisation, all branches tested
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** branch explosion; inconsistent story flags; VO and localisation cost; pacing.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Dialogue: Dialogue graph runtime with choices and conditions (`gameplay-programmer`); Dialogue data format (`writer`)
+- [M0] Story state: Persistent story flags (`gameplay-programmer`)
+- [M0] Scenes: Interactables and clues (`gameplay-programmer`)
+- [M1] Cutscenes: Chapter intro sequence (`technical-artist`)
+- [M1] UI: Dialogue box, choice list, journal (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair choice_select/clue_found/chapter_transition VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `quest_update`, `door_creak`, `puzzle_solve`, `door_open`, `hint_reveal`, `dialogue_advance`, `choice_select`, `choice_consequence`, `clue_found`, `chapter_transition`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.narrative_adventure`.
+
+## rhythm - Gra rytmiczna
+
+**Kind:** genre. **Plugin:** `GenreRhythm`, README line `genre_id: rhythm`, tests `Genre.rhythm.*`.
+
+**Core loop:** pick a song -> read the note chart -> hit inputs on the beat -> combo / score -> grade -> unlock songs
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Audio clock and quantisation | Quartz, MetaSounds | `ue-audio-quartz`, `ue-metasounds` |
+| Note charts and chart editor | data assets, editor utility widgets | `ue-cpp-data-assets-tables`, `ue-riged-editor-utility-widget` |
+| Judgement windows and latency calibration | Enhanced Input, input devices | `ue-enhanced-input`, `ue-aiinp-input-devices` |
+| Score and combo | GameMode / GameState | `ue-cpp-gameplay-framework` |
+| Note highway visuals | Niagara, CommonUI | `ue-niagara-vfx`, `ue-umg-commonui` |
+| Song import | WAV import | `ue-audio-import-wav` |
+| Accessibility: timing assists, visual cues | accessibility plugins, HUD | `plugin-accessibility-input-assists`, `ue-ui-accessibility-hud` |
+
+**Typical assets:** songs (wlasny_PP or licensed for the game); note charts per difficulty; note highway visuals; hit and miss VFX; hit SFX per lane; results screen.
+
+**Owners:**
+
+- charts and difficulty: `game-designer`
+- music: `audio-director`, `sound-designer`
+- timing code: `gameplay-programmer`
+- audio clock integration: `engine-programmer`
+- chart editor: `tools-programmer`
+- UI and visuals: `ue-umg-specialist`, `technical-artist`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-audio`, `/team-ui`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): one song, one chart, judgement windows, latency offset
+- M1 Vertical slice: 3 songs with final visuals, rhythm events paired
+- M2 Alpha (feature complete): song list, difficulties, chart editor
+- M3 Beta (content complete): calibration and accessibility, all charts
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** audio and input latency; frame-time jitter against the audio clock; music rights; chart quality.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Clock: Quartz clock driving the song position (`gameplay-programmer`)
+- [M0] Charts: Note chart asset and loader (`gameplay-programmer`); First charts (`game-designer`)
+- [M0] Judgement: Perfect / good / miss windows with a latency offset (`gameplay-programmer`)
+- [M1] Score: Combo and score multiplier (`gameplay-programmer`)
+- [M1] UI: Note highway and results screen (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair note_hit/note_miss/combo_milestone VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `countdown`, `note_hit`, `note_miss`, `combo_milestone`, `beat_tick`, `song_complete`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.rhythm`.
+
+## sandbox_building - Sandbox / budowanie
+
+**Kind:** genre. **Plugin:** `GenreSandboxBuilding`, README line `genre_id: sandbox_building`, tests `Genre.sandbox_building.*`.
+
+**Core loop:** gather -> craft -> build -> explore -> new materials -> bigger builds
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Piece building with snapping | actor components, runtime PCG | `ue-cpp-actor-components`, `ue-pcg-runtime-generation` |
+| World and terrain generation | PCG, World Partition | `ue-pcg-framework`, `ue-world-partition` |
+| Gathering and destruction | Chaos destruction, pickups | `ue-chaos-destruction`, `ue-world-interaction-pickups` |
+| Inventory and crafting | data tables, inventory | `ue-cpp-data-assets-tables`, `plugin-simpleinventory-bag-shop` |
+| World-edit save | SaveGame, save integrity | `ue-cpp-savegames`, `ue-sec-save-integrity` |
+| Day and night | time of day | `ue-sky-time-of-day` |
+| Build-count budgets | world budgets | `ue-world-perf-budgets` |
+
+**Typical assets:** building piece set with snap sockets; material variants; tools; resource nodes; terrain biomes; place / break VFX and SFX per material.
+
+**Owners:**
+
+- building rules and recipes: `game-designer`, `systems-designer`
+- economy: `economy-designer`
+- building system code: `gameplay-programmer`
+- world generation: `engine-programmer`
+- destruction: `technical-artist`
+- inventory UI: `ue-umg-specialist`
+- build-count budget: `performance-analyst`
+- art: `art-director`
+- audio: `sound-designer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-level`, `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): gather one resource, craft one piece, place and remove with snapping
+- M1 Vertical slice: 10 pieces, 3 materials, biome slice at target quality, building events paired
+- M2 Alpha (feature complete): all pieces, world generation, day and night
+- M3 Beta (content complete): economy and build-count budget
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** cost at high build counts; save size and corruption; physics of large structures; griefing when multiplayer.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Building: Piece placement with snap sockets and validity (`gameplay-programmer`); Piece data table (`systems-designer`)
+- [M0] Gathering: Resource nodes with yield (`gameplay-programmer`)
+- [M0] Crafting: Recipe table and crafting (`gameplay-programmer`)
+- [M1] Save: World-edit save and load (`gameplay-programmer`)
+- [M1] UI: Inventory and build menu (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair block_place/block_break/craft VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `damage_taken`, `weather_rain`, `weather_wind`, `weather_thunder`, `melee_swing`, `quest_update`, `item_equip`, `build_place`, `build_complete`, `resource_gather`, `craft`, `mantle`, `swim_splash`, `alert_notification`, `block_place`, `block_break`, `tool_use`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.sandbox_building`.
+
+## card_deckbuilder - Karcianka / deckbuilder
+
+**Kind:** genre. **Plugin:** `GenreCardDeckbuilder`, README line `genre_id: card_deckbuilder`, tests `Genre.card_deckbuilder.*`.
+
+**Core loop:** draw a hand -> spend energy to play cards -> resolve effects -> enemy turn -> reward card -> refine the deck
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Card data and ordered effects | data assets, GAS effect calculations | `ue-cpp-data-assets-tables`, `ue-gas-effect-calculations` |
+| Deck, hand, discard with seeded shuffle | subsystems | `ue-subsystems` |
+| Turn system with energy | StateTree, GameMode | `ue-cpp-state-trees`, `ue-cpp-gameplay-framework` |
+| Enemy intent AI | utility AI | `disc-ai-behavior-trees-utility-ai` |
+| Card UI: drag and target | CommonUI, MVVM, UI actions | `ue-umg-commonui`, `ue-ui-mvvm`, `ue-ui-commonui-actions` |
+| Run and meta progression | SaveGame | `ue-cpp-savegames` |
+| Card animation and VFX | Niagara, motion design | `ue-niagara-vfx`, `ue-motion-design` |
+
+**Typical assets:** card frame templates; card art; enemy portraits or models; effect VFX; draw, play and shuffle SFX; table background.
+
+**Owners:**
+
+- card design and balance: `game-designer`, `systems-designer`
+- rewards economy: `economy-designer`
+- card engine: `gameplay-programmer`
+- enemy AI: `ai-programmer`
+- card UI: `ue-umg-specialist`, `ux-designer`
+- art: `art-director`
+- audio: `sound-designer`
+- tests and packaging: `qa-lead`, `devops-engineer`
+
+**Teams:** `/team-ui`, `/team-audio`, `/team-qa`, `/team-polish`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): 10 cards, one enemy, turn loop
+- M1 Vertical slice: 40 cards, 5 enemies, final card UI, card events paired
+- M2 Alpha (feature complete): all cards, run map, relics
+- M3 Beta (content complete): balance with simulated runs
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** dominant combos; effect ordering bugs; UI clarity; content volume.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Card engine: Card data asset and effect pipeline (`gameplay-programmer`); Deck/hand/discard with seeded shuffle (`gameplay-programmer`)
+- [M0] Turns: Turn state machine with energy (`gameplay-programmer`)
+- [M0] Enemy: Enemy intent selection (`ai-programmer`)
+- [M1] UI: Hand, drag-to-target, intent display (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair card_draw/card_play/turn_end VFX+SFX (`technical-artist`)
+
+**Effects events:** `footstep`, `jump`, `land`, `hit`, `shot`, `explosion`, `pickup`, `death`, `ui_click`, `ui_confirm`, `ui_error`, `ambient`, `music_state_explore`, `music_state_combat`, `music_state_tension`, `music_state_victory`, `music_state_defeat`, `heal`, `ability_cast`, `relic_acquire`, `meta_unlock`, `card_draw`, `card_play`, `card_shuffle`, `turn_end`, `deck_add`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `genres.card_deckbuilder`.
+
+# Modifiers
+
+A modifier adds an outer loop or a mode to any genre; the genre pawn, camera and input stay. a game has exactly one primary genre, optionally further genres in precedence order, and any number of modifiers (open_world, multiplayer_online, coop); a set without a genre is invalid.
+
+## open_world - Otwarty świat
+
+**Kind:** modifier. **Plugin:** `ModOpenWorld`, README line `modifier_id: open_world`, tests `Mod.open_world.*`.
+
+**Core loop:** outer loop added to the genre: see a landmark -> travel -> discover a point of interest -> activity of the genre -> reward -> more of the map opens
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| World Partition streaming and HLOD | World Partition, HLOD | `ue-world-partition`, `ue-world-wp-streaming`, `ue-world-hlod` |
+| Data layers and points of interest | data layers, level instances | `ue-world-data-layers`, `ue-world-level-instances` |
+| Landscape, foliage and PCG | Landscape, PCG | `ue-landscape-and-foliage`, `ue-pcg-framework`, `ue-pcg-partitioned-world` |
+| Time of day and weather | sky, weather state | `ue-sky-time-of-day`, `ue-weather-state-system` |
+| World map and fast travel | CommonUI, SaveGame | `ue-umg-commonui`, `ue-cpp-savegames` |
+| Ambient life | Mass | `ue-mass-ai`, `ue-mass-city-population` |
+| World budgets | world and PCG budgets | `ue-world-perf-budgets`, `ue-pcg-perf-budgets` |
+
+**Typical assets:** landscape and biome materials; foliage; point-of-interest kits; HLOD setup; world map UI; sky and weather.
+
+**Owners:**
+
+- world layout: `level-designer`, `world-builder`
+- streaming: `engine-programmer`
+- PCG: `technical-artist`
+- world budget: `performance-analyst`
+- map UI: `ue-umg-specialist`
+- tests: `qa-lead`
+
+**Teams:** `/team-level`, `/team-ui`, `/team-qa`, `/team-polish`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): 2 x 2 km grey-box streaming map with 3 points of interest
+- M1 Vertical slice: one region at target quality, fast travel, open-world events paired
+- M2 Alpha (feature complete): full map in placeholder, all point-of-interest types
+- M3 Beta (content complete): streaming and budget pass
+- M4 Release candidate (Win64 package): Win64 Shipping package with World Partition cooked
+
+**Risks:** streaming hitches; empty world; content volume; memory.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Streaming: World Partition grid and streaming source on the player (`engine-programmer`)
+- [M0] Points of interest: POI actor with discovery state (`gameplay-programmer`)
+- [M0] Travel: Fast travel between discovered POIs (`gameplay-programmer`)
+- [M1] Map: World map with fog and markers (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair poi_discover/fast_travel VFX+SFX (`technical-artist`)
+
+**Effects events:** `weather_rain`, `weather_wind`, `weather_thunder`, `swim_splash`, `map_reveal`, `poi_discover`, `fast_travel`, `day_night_change`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `modifiers.open_world`.
+
+## multiplayer_online - Multiplayer online
+
+**Kind:** modifier. **Plugin:** `ModMultiplayerOnline`, README line `modifier_id: multiplayer_online`, tests `Mod.multiplayer_online.*`.
+
+**Core loop:** outer loop added to the genre: find a match -> lobby -> play the genre loop with others -> results -> progression -> queue again
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Replication of genre systems (server authoritative) | replication, Iris | `ue-cpp-networking-replication`, `ue-iris-replication` |
+| Sessions and lobbies | online sessions | `ue-onlgeo-sessions-lobbies`, `ue-onlgeo-null-testing` |
+| Dedicated server build | server target | `ue-build-dedicated-server` |
+| Server-side validation | RPC validation | `ue-sec-server-rpc-validation` |
+| Prediction | network prediction | `ue-nianet-network-prediction` |
+| Network tests and budgets | network emulation, net budgets | `ue-rep-network-emulation-tests`, `ue-nianet-net-perf` |
+
+**Typical assets:** scoreboard and lobby UI; player name plates; join, leave and match SFX.
+
+**Owners:**
+
+- network architecture: `network-programmer`, `ue-replication-specialist`
+- validation and anti-cheat: `security-engineer`
+- servers and CI: `devops-engineer`
+- match flow: `live-ops-designer`, `game-designer`
+- lobby UI: `ue-umg-specialist`
+- tests: `qa-lead`
+
+**Teams:** `/team-ui`, `/team-qa`, `/team-live-ops`, `/team-release`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): 2 clients and a listen server, replicated movement
+- M1 Vertical slice: dedicated server, sessions, multiplayer events paired
+- M2 Alpha (feature complete): matchmaking, every genre system replicated
+- M3 Beta (content complete): network budget and cheat validation
+- M4 Release candidate (Win64 package): Win64 client and server packages
+
+**Risks:** latency and desync; cheating; server cost; dependency on an online backend.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Replication: Server-authoritative genre components (`network-programmer`)
+- [M0] Sessions: Create/find/join over the Null subsystem for tests (`network-programmer`)
+- [M0] Server: Dedicated server target and CI build (`devops-engineer`)
+- [M1] Validation: Server-side validation of gameplay RPCs (`security-engineer`)
+- [M1] Feedback pairs: Pair player_join/match_start/ping_marker VFX+SFX (`technical-artist`)
+
+**Effects events:** `player_join`, `player_leave`, `match_start`, `match_end`, `ping_marker`, `chat_notify`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `modifiers.multiplayer_online`.
+
+## coop - Kooperacja
+
+**Kind:** modifier. **Plugin:** `ModCoop`, README line `modifier_id: coop`, tests `Mod.coop.*`.
+
+**Core loop:** outer loop added to the genre: join -> share the objective -> split roles -> revive and support -> shared reward
+
+| System | UE features | CCGS skills |
+|---|---|---|
+| Shared objectives, downed and revive | GAS, GameState | `ue-gas-setup`, `ue-cpp-gameplay-framework` |
+| Local split-screen and device assignment | local multiplayer, input devices | `plugin-gamepadcoop-local-multiplayer`, `ue-aiinp-input-devices` |
+| Online co-op | replication | `ue-cpp-networking-replication` |
+| Difficulty scaling by player count | data tables | `ue-cpp-data-assets-tables` |
+| Ping and communication | CommonUI | `ue-umg-commonui` |
+| Drop-in / drop-out | sessions | `ue-onlgeo-sessions-lobbies` |
+
+**Typical assets:** ally markers and name plates; revive and downed VFX; ping markers; split-screen HUD layout.
+
+**Owners:**
+
+- co-op design: `game-designer`
+- scaling tables: `systems-designer`
+- split-screen and join: `gameplay-programmer`, `ui-programmer`
+- online co-op: `network-programmer`
+- HUD: `ue-umg-specialist`
+- tests: `qa-lead`
+
+**Teams:** `/team-combat`, `/team-ui`, `/team-qa`, `/team-polish`.
+
+**Milestones:**
+
+- M0 Prototype (grey box): 2-player local with shared camera or split-screen
+- M1 Vertical slice: revive, ping, online 2 players, co-op events paired
+- M2 Alpha (feature complete): 4 players, drop-in / drop-out, scaling
+- M3 Beta (content complete): balance by player count
+- M4 Release candidate (Win64 package): Win64 Shipping package
+
+**Risks:** split-screen cost; scaling balance; griefing; input device assignment.
+
+**Starter backlog** (seeded by `/create-epics`):
+
+- [M0] Join: Local player join with device assignment (`gameplay-programmer`)
+- [M0] Revive: Downed state and revive by an ally (`gameplay-programmer`)
+- [M0] Scaling: Enemy scaling table by player count (`systems-designer`)
+- [M1] HUD: Ally health, ping markers, revive prompt (`ue-umg-specialist`)
+- [M1] Feedback pairs: Pair ally_down/revive/ping_marker VFX+SFX (`technical-artist`)
+
+**Effects events:** `player_join`, `player_leave`, `ping_marker`, `ally_down`, `revive`, `shared_objective`.
+
+**Acceptance (technical template):** see `genre-acceptance.json` -> `modifiers.coop`.
+
+# Market coverage
+
+Method: qualitative mapping of common Steam store tags to catalogue ids; no market-share figures are claimed.
+
+**Covered** (Steam tags -> ids):
+
+- FPS / Shooter: `fps`
+- Third-Person Shooter: `tpp_action`, `fps`
+- Hack and Slash / Souls-like: `tpp_action`
+- Action: `tpp_action`, `fps`, `action_adventure`
+- RPG / Action RPG / JRPG: `rpg`
+- Strategy / RTS: `strategy`
+- Racing / Driving: `racing`
+- Platformer (2D, 3D, precision): `platformer`
+- Survival Horror / Horror: `survival_horror`
+- Action-Adventure / Adventure: `action_adventure`, `narrative_adventure`
+- Fighting / 2D Fighter: `fighting`
+- Sports / Football (Soccer) / Basketball: `sports`
+- Puzzle / Logic: `puzzle`
+- Puzzle Platformer: `puzzle`, `platformer`
+- Simulation / City Builder / Colony Sim / Management / Tycoon: `sim_management`
+- Stealth: `stealth`
+- Roguelike / Roguelite / Action Roguelike: `roguelike`
+- Metroidvania: `metroidvania`
+- Story Rich / Choices Matter / Interactive Fiction / Walking Simulator: `narrative_adventure`
+- Rhythm / Music: `rhythm`
+- Sandbox / Building / Crafting / Base Building: `sandbox_building`
+- Survival (crafting): `sandbox_building`, `survival_horror`
+- Card Game / Deckbuilding / Card Battler: `card_deckbuilder`
+- Open World: `open_world`
+- Multiplayer / Online PvP: `multiplayer_online`
+- Co-op / Online Co-op / Local Co-op / Split Screen: `coop`
+
+**Partially covered** (combination of entries, with the gap stated):
+
+- Battle Royale: `fps`, `multiplayer_online` - no shrinking-zone or 100-player design in the catalogue; skill plugin-das-shrinking-zone exists
+- Tower Defense: `strategy` - no dedicated genre entry; skill genre-tower-defense exists
+- Turn-Based Strategy / Tactics / 4X / Grand Strategy: `strategy`, `card_deckbuilder` - the strategy entry is real-time; turn structure only in card_deckbuilder
+- Visual Novel: `narrative_adventure` - covered as a narrative adventure without free movement
+- Life Sim / Farming Sim: `sim_management`, `sandbox_building` - no relationship or farming systems as such
+- Hero Shooter / Extraction Shooter: `fps`, `multiplayer_online` - no hero kit or extraction loop entry
+- Beat 'em up: `fighting`, `tpp_action` - no side-scrolling crowd combat entry
+- Party / Local Multiplayer: `coop` - no party minigame entry
+
+**Outside the template** (stated as such):
+
+- VR: no VR genre or modifier in the template; skill ue-xr-openxr exists for a later modifier
+- MMO / MMORPG: persistent shards, backend and live economy at MMO scale are outside the template
+- MOBA: no lane / hero / matchmaking design
+- Flight and space simulation: no flight model entry
+- Mobile free-to-play / gacha monetisation: target platform is Windows 10/11; monetisation design not in the catalogue
+- Idle / clicker: no entry
+- Trivia / educational: no entry
+- AR: no entry
+- Text-only / MUD: no entry

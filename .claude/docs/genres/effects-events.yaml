@@ -1,7 +1,7 @@
 # Effects event spec for the AAA template (wlasny_PP). Design spec only: the technical effects table must match it.
-# Ids are stable snake_case; genre ids as in genres.json.
+# Ids are stable snake_case; genre and modifier ids as in genres.json.
 {
-  "schema": 1,
+  "schema": 2,
   "licence": "wlasny_PP",
   "format_note": "JSON-compatible YAML 1.2: parse with json.loads after dropping the leading # comment lines, or with any YAML parser.",
   "genre_order": [
@@ -12,7 +12,23 @@
     "racing",
     "platformer",
     "survival_horror",
-    "action_adventure"
+    "action_adventure",
+    "fighting",
+    "sports",
+    "puzzle",
+    "sim_management",
+    "stealth",
+    "roguelike",
+    "metroidvania",
+    "narrative_adventure",
+    "rhythm",
+    "sandbox_building",
+    "card_deckbuilder"
+  ],
+  "modifier_order": [
+    "open_world",
+    "multiplayer_online",
+    "coop"
   ],
   "surfaces": [
     {
@@ -94,7 +110,8 @@
     "distance_delay": "VFX at the trigger; SFX delayed by distance / 343 m/s, capped at 400 ms (explosions, thunder)",
     "sfx_lead": "SFX starts first; VFX follows after offset_ms (stingers, tension cues)",
     "loop_bound": "looping VFX and SFX start and stop together, bound to a state; fade out <= 250 ms",
-    "state_change": "music/ambient state switch on a quantised boundary (bar or 1 s); VFX optional"
+    "state_change": "music/ambient state switch on a quantised boundary (bar or 1 s); VFX optional",
+    "beat_quantised": "VFX and SFX fire on the audio clock (Quartz) at the next quantised beat; frame time never decides the timing (rhythm)"
   },
   "concurrency_classes": {
     "cc_ui": {
@@ -220,7 +237,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": true,
       "vfx_intent": "small dust/splash/snow puff per surface, only for running or landing-weight steps",
@@ -232,6 +260,7 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -245,7 +274,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": true,
       "vfx_intent": "optional take-off dust per surface",
@@ -257,6 +297,7 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -270,7 +311,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": true,
       "vfx_intent": "impact dust ring scaled by fall speed, per surface",
@@ -282,6 +334,7 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -295,7 +348,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": true,
       "vfx_intent": "impact spark/chip/splash per surface; flesh uses a no-gore default",
@@ -307,6 +371,7 @@
       "attenuation": "att_mid",
       "bus": "combat",
       "genre_override_allowed": true,
+      "modifiers": [],
       "base": true
     },
     {
@@ -320,7 +385,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "muzzle flash, light pulse, smoke wisp; no VFX for genres without weapons",
@@ -332,6 +408,7 @@
       "attenuation": "att_far",
       "bus": "combat",
       "genre_override_allowed": true,
+      "modifiers": [],
       "base": true
     },
     {
@@ -345,7 +422,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "fireball, shockwave, debris, scorch decal, light",
@@ -357,6 +445,7 @@
       "attenuation": "att_huge",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -370,7 +459,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "short sparkle/glint at the item, item-category colour",
@@ -382,6 +482,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": true,
+      "modifiers": [],
       "base": true
     },
     {
@@ -395,7 +496,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": true,
       "vfx_intent": "dissolve or collapse puff, no gore by default",
@@ -407,6 +519,7 @@
       "attenuation": "att_mid",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -420,7 +533,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "button press state (UI animation, not Niagara)",
@@ -432,6 +556,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -445,7 +570,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "confirm flash on the widget",
@@ -457,6 +593,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -470,7 +607,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "shake/red pulse on the widget",
@@ -482,6 +630,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -495,7 +644,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "biome particles (dust motes, leaves, snowflakes, insects)",
@@ -507,6 +667,7 @@
       "attenuation": "att_bed",
       "bus": "ambient",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -520,7 +681,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "none",
@@ -532,6 +704,7 @@
       "attenuation": "att_2d",
       "bus": "music",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -545,7 +718,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "none",
@@ -557,6 +741,7 @@
       "attenuation": "att_2d",
       "bus": "music",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -570,7 +755,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "none",
@@ -582,6 +778,7 @@
       "attenuation": "att_2d",
       "bus": "music",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -595,7 +792,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "optional confetti/flare on win screen",
@@ -607,6 +815,7 @@
       "attenuation": "att_2d",
       "bus": "music",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -620,7 +829,18 @@
         "racing",
         "platformer",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "fighting",
+        "sports",
+        "puzzle",
+        "sim_management",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "narrative_adventure",
+        "rhythm",
+        "sandbox_building",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "optional desaturation post-process",
@@ -632,6 +852,7 @@
       "attenuation": "att_2d",
       "bus": "music",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": true
     },
     {
@@ -641,9 +862,13 @@
         "fps",
         "tpp_action",
         "rpg",
+        "platformer",
         "survival_horror",
         "action_adventure",
-        "platformer"
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "screen-edge vignette pulse (post-process), not a Niagara system",
@@ -655,6 +880,7 @@
       "attenuation": "att_2d",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -665,7 +891,10 @@
         "tpp_action",
         "rpg",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "roguelike",
+        "metroidvania",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "soft green/white rise on the character",
@@ -677,6 +906,7 @@
       "attenuation": "att_near",
       "bus": "world",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -686,10 +916,14 @@
         "fps",
         "tpp_action",
         "rpg",
+        "strategy",
         "racing",
         "survival_horror",
         "action_adventure",
-        "strategy"
+        "sports",
+        "sim_management",
+        "stealth",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "rain sheets, splashes on surfaces",
@@ -701,6 +935,9 @@
       "attenuation": "att_bed",
       "bus": "ambient",
       "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
       "base": false
     },
     {
@@ -710,11 +947,15 @@
         "fps",
         "tpp_action",
         "rpg",
+        "strategy",
         "racing",
+        "platformer",
         "survival_horror",
         "action_adventure",
-        "strategy",
-        "platformer"
+        "sports",
+        "sim_management",
+        "stealth",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "wind-driven particles",
@@ -726,6 +967,9 @@
       "attenuation": "att_bed",
       "bus": "ambient",
       "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
       "base": false
     },
     {
@@ -736,7 +980,9 @@
         "tpp_action",
         "rpg",
         "survival_horror",
-        "action_adventure"
+        "action_adventure",
+        "stealth",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "lightning flash (light + sky)",
@@ -748,6 +994,9 @@
       "attenuation": "att_huge",
       "bus": "ambient",
       "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
       "base": false
     },
     {
@@ -767,6 +1016,7 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -786,6 +1036,7 @@
       "attenuation": "att_near",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -804,6 +1055,7 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -822,6 +1074,7 @@
       "attenuation": "att_near",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -829,9 +1082,13 @@
       "category": "combat",
       "genres": [
         "tpp_action",
-        "action_adventure",
         "rpg",
-        "survival_horror"
+        "survival_horror",
+        "action_adventure",
+        "stealth",
+        "roguelike",
+        "metroidvania",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "weapon trail",
@@ -843,6 +1100,7 @@
       "attenuation": "att_near",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -850,7 +1108,9 @@
       "category": "movement",
       "genres": [
         "tpp_action",
-        "action_adventure"
+        "action_adventure",
+        "roguelike",
+        "metroidvania"
       ],
       "surface_dependent": true,
       "vfx_intent": "short afterimage or dust burst per surface",
@@ -862,6 +1122,7 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -869,8 +1130,10 @@
       "category": "combat",
       "genres": [
         "tpp_action",
+        "rpg",
         "action_adventure",
-        "rpg"
+        "fighting",
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "spark burst; brighter for a perfect parry",
@@ -882,6 +1145,7 @@
       "attenuation": "att_mid",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -901,15 +1165,19 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "ability_cast",
       "category": "ability",
       "genres": [
-        "rpg",
         "tpp_action",
-        "action_adventure"
+        "rpg",
+        "action_adventure",
+        "roguelike",
+        "metroidvania",
+        "card_deckbuilder"
       ],
       "surface_dependent": false,
       "vfx_intent": "cast charge + release, element colour",
@@ -921,15 +1189,18 @@
       "attenuation": "att_mid",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "ability_impact",
       "category": "ability",
       "genres": [
-        "rpg",
         "tpp_action",
-        "action_adventure"
+        "rpg",
+        "action_adventure",
+        "roguelike",
+        "metroidvania"
       ],
       "surface_dependent": true,
       "vfx_intent": "element burst at the target",
@@ -941,6 +1212,7 @@
       "attenuation": "att_mid",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -948,7 +1220,9 @@
       "category": "progression",
       "genres": [
         "rpg",
-        "action_adventure"
+        "action_adventure",
+        "roguelike",
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "rising column/glow around the character",
@@ -960,6 +1234,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -967,8 +1242,11 @@
       "category": "progression",
       "genres": [
         "rpg",
+        "survival_horror",
         "action_adventure",
-        "survival_horror"
+        "metroidvania",
+        "narrative_adventure",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "UI toast animation",
@@ -980,15 +1258,18 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "item_equip",
       "category": "interaction",
       "genres": [
+        "fps",
         "rpg",
         "survival_horror",
-        "fps"
+        "roguelike",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "none (UI)",
@@ -1000,6 +1281,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1018,6 +1300,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1036,6 +1319,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1043,7 +1327,9 @@
       "category": "construction",
       "genres": [
         "strategy",
-        "survival_horror"
+        "survival_horror",
+        "sim_management",
+        "sandbox_building"
       ],
       "surface_dependent": true,
       "vfx_intent": "placement dust + ghost-to-solid transition",
@@ -1055,13 +1341,16 @@
       "attenuation": "att_mid",
       "bus": "world",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "build_complete",
       "category": "construction",
       "genres": [
-        "strategy"
+        "strategy",
+        "sim_management",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "completion sparkle",
@@ -1073,13 +1362,16 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "resource_gather",
       "category": "economy",
       "genres": [
-        "strategy"
+        "strategy",
+        "sim_management",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "small resource particle toward the collector",
@@ -1091,13 +1383,15 @@
       "attenuation": "att_near",
       "bus": "world",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "alert_under_attack",
       "category": "feedback",
       "genres": [
-        "strategy"
+        "strategy",
+        "sim_management"
       ],
       "surface_dependent": false,
       "vfx_intent": "minimap ping (UI)",
@@ -1109,6 +1403,7 @@
       "attenuation": "att_2d",
       "bus": "stinger",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1127,6 +1422,7 @@
       "attenuation": "att_far",
       "bus": "vehicle",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1145,6 +1441,7 @@
       "attenuation": "att_mid",
       "bus": "vehicle",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1163,6 +1460,7 @@
       "attenuation": "att_far",
       "bus": "vehicle",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1181,13 +1479,15 @@
       "attenuation": "att_mid",
       "bus": "vehicle",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "countdown",
       "category": "race",
       "genres": [
-        "racing"
+        "racing",
+        "rhythm"
       ],
       "surface_dependent": false,
       "vfx_intent": "UI countdown animation",
@@ -1199,6 +1499,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1217,6 +1518,7 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1224,7 +1526,8 @@
       "category": "movement",
       "genres": [
         "platformer",
-        "action_adventure"
+        "action_adventure",
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "air puff ring",
@@ -1236,13 +1539,16 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "collectible",
       "category": "interaction",
       "genres": [
-        "platformer"
+        "platformer",
+        "puzzle",
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "pop + sparkle",
@@ -1254,15 +1560,17 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "checkpoint",
       "category": "progression",
       "genres": [
+        "racing",
         "platformer",
         "action_adventure",
-        "racing"
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "flag/light activation burst",
@@ -1274,13 +1582,15 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "spring_bounce",
       "category": "movement",
       "genres": [
-        "platformer"
+        "platformer",
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "spring squash puff",
@@ -1292,13 +1602,15 @@
       "attenuation": "att_near",
       "bus": "world",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "hazard_kill",
       "category": "combat",
       "genres": [
-        "platformer"
+        "platformer",
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "poof/dissolve",
@@ -1310,6 +1622,7 @@
       "attenuation": "att_2d",
       "bus": "combat",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
@@ -1328,13 +1641,15 @@
       "attenuation": "att_2d",
       "bus": "stinger",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "heartbeat",
       "category": "tension",
       "genres": [
-        "survival_horror"
+        "survival_horror",
+        "stealth"
       ],
       "surface_dependent": false,
       "vfx_intent": "subtle vignette pulse synced to beats",
@@ -1346,14 +1661,16 @@
       "attenuation": "att_2d",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "flashlight_toggle",
       "category": "interaction",
       "genres": [
+        "fps",
         "survival_horror",
-        "fps"
+        "stealth"
       ],
       "surface_dependent": false,
       "vfx_intent": "light cone on/off (light, not Niagara)",
@@ -1365,16 +1682,18 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "threat_detect",
       "category": "tension",
       "genres": [
-        "survival_horror",
         "fps",
         "tpp_action",
-        "action_adventure"
+        "survival_horror",
+        "action_adventure",
+        "stealth"
       ],
       "surface_dependent": false,
       "vfx_intent": "none or subtle eye glint",
@@ -1386,14 +1705,16 @@
       "attenuation": "att_2d",
       "bus": "stinger",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "craft",
       "category": "construction",
       "genres": [
+        "rpg",
         "survival_horror",
-        "rpg"
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "UI crafting sparkle",
@@ -1405,15 +1726,18 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "door_creak",
       "category": "interaction",
       "genres": [
+        "rpg",
         "survival_horror",
         "action_adventure",
-        "rpg"
+        "stealth",
+        "narrative_adventure"
       ],
       "surface_dependent": true,
       "vfx_intent": "dust fall from the frame",
@@ -1425,15 +1749,19 @@
       "attenuation": "att_mid",
       "bus": "world",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "mantle",
       "category": "movement",
       "genres": [
-        "action_adventure",
         "tpp_action",
-        "platformer"
+        "platformer",
+        "action_adventure",
+        "stealth",
+        "metroidvania",
+        "sandbox_building"
       ],
       "surface_dependent": true,
       "vfx_intent": "small dust at the hand contact",
@@ -1445,13 +1773,16 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "climb_grab",
       "category": "movement",
       "genres": [
-        "action_adventure"
+        "action_adventure",
+        "stealth",
+        "metroidvania"
       ],
       "surface_dependent": true,
       "vfx_intent": "dust/chips at the grip",
@@ -1463,15 +1794,19 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "puzzle_solve",
       "category": "progression",
       "genres": [
-        "action_adventure",
         "rpg",
-        "survival_horror"
+        "survival_horror",
+        "action_adventure",
+        "puzzle",
+        "metroidvania",
+        "narrative_adventure"
       ],
       "surface_dependent": false,
       "vfx_intent": "mechanism glow + dust",
@@ -1483,15 +1818,18 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "secret_found",
       "category": "progression",
       "genres": [
-        "action_adventure",
+        "rpg",
         "platformer",
-        "rpg"
+        "action_adventure",
+        "roguelike",
+        "metroidvania"
       ],
       "surface_dependent": false,
       "vfx_intent": "reveal sparkle",
@@ -1503,16 +1841,20 @@
       "attenuation": "att_2d",
       "bus": "ui",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "door_open",
       "category": "interaction",
       "genres": [
-        "action_adventure",
+        "fps",
         "rpg",
         "strategy",
-        "fps"
+        "action_adventure",
+        "stealth",
+        "roguelike",
+        "narrative_adventure"
       ],
       "surface_dependent": true,
       "vfx_intent": "dust from the frame",
@@ -1524,15 +1866,18 @@
       "attenuation": "att_mid",
       "bus": "world",
       "genre_override_allowed": false,
+      "modifiers": [],
       "base": false
     },
     {
       "id": "swim_splash",
       "category": "movement",
       "genres": [
-        "action_adventure",
         "rpg",
-        "survival_horror"
+        "survival_horror",
+        "action_adventure",
+        "metroidvania",
+        "sandbox_building"
       ],
       "surface_dependent": false,
       "vfx_intent": "water splash and ripples",
@@ -1544,21 +1889,1204 @@
       "attenuation": "att_near",
       "bus": "foley",
       "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
+      "base": false
+    },
+    {
+      "id": "special_move",
+      "category": "combat",
+      "genres": [
+        "fighting"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "charge flash and motion trail, element colour",
+      "sfx_intent": "special whoosh plus layered impact on hit",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 72,
+      "concurrency": "cc_ability",
+      "attenuation": "att_mid",
+      "bus": "combat",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "combo_hit",
+      "category": "combat",
+      "genres": [
+        "tpp_action",
+        "fighting"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "hit spark scaled by combo step",
+      "sfx_intent": "impact layer pitched up per combo step",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 66,
+      "concurrency": "cc_impact",
+      "attenuation": "att_mid",
+      "bus": "combat",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "round_start",
+      "category": "match",
+      "genres": [
+        "fighting"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "round banner (UI)",
+      "sfx_intent": "round call / bell",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 92,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "ko",
+      "category": "combat",
+      "genres": [
+        "fighting"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "slow-motion flash and KO burst",
+      "sfx_intent": "heavy KO impact; music ducked",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 94,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "guard_break",
+      "category": "combat",
+      "genres": [
+        "fighting"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "shatter flash on the guard",
+      "sfx_intent": "guard crack",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 76,
+      "concurrency": "cc_impact",
+      "attenuation": "att_mid",
+      "bus": "combat",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "ball_strike",
+      "category": "sport",
+      "genres": [
+        "sports"
+      ],
+      "surface_dependent": true,
+      "vfx_intent": "small kick-up at contact, per surface",
+      "sfx_intent": "ball strike by power",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 64,
+      "concurrency": "cc_impact",
+      "attenuation": "att_mid",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "ball_bounce",
+      "category": "sport",
+      "genres": [
+        "sports"
+      ],
+      "surface_dependent": true,
+      "vfx_intent": "dust / splash per surface",
+      "sfx_intent": "bounce thud per surface by speed",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 40,
+      "concurrency": "cc_impact",
+      "attenuation": "att_mid",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "whistle",
+      "category": "sport",
+      "genres": [
+        "sports"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "none",
+      "sfx_intent": "referee whistle (short / long)",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 90,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_far",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "score_goal",
+      "category": "sport",
+      "genres": [
+        "sports"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "net ripple and flare",
+      "sfx_intent": "goal horn and crowd swell; music ducked",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 93,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "crowd_cheer",
+      "category": "sport",
+      "genres": [
+        "sports"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "crowd wave (crowd animation, not Niagara)",
+      "sfx_intent": "crowd reaction layer by intensity",
+      "sync": "loop_bound",
+      "offset_ms": 0,
+      "priority": 30,
+      "concurrency": "cc_ambient",
+      "attenuation": "att_bed",
+      "bus": "ambient",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "piece_move",
+      "category": "puzzle",
+      "genres": [
+        "puzzle"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "subtle slide trail",
+      "sfx_intent": "soft slide / tick per piece material",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 45,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "piece_place",
+      "category": "puzzle",
+      "genres": [
+        "puzzle"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "snap pulse",
+      "sfx_intent": "snap click",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 55,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "undo",
+      "category": "ui",
+      "genres": [
+        "puzzle"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "rewind shimmer on the board",
+      "sfx_intent": "reverse whoosh",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 60,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "hint_reveal",
+      "category": "ui",
+      "genres": [
+        "puzzle",
+        "narrative_adventure"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "highlight glow on the hint target",
+      "sfx_intent": "gentle hint chime",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 70,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "level_complete",
+      "category": "progression",
+      "genres": [
+        "platformer",
+        "puzzle"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "board celebration burst",
+      "sfx_intent": "completion jingle",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 85,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "money_income",
+      "category": "economy",
+      "genres": [
+        "strategy",
+        "sim_management"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "coin pop over the building",
+      "sfx_intent": "soft coin tick",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 30,
+      "concurrency": "cc_world_oneshot",
+      "attenuation": "att_near",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "time_speed_change",
+      "category": "ui",
+      "genres": [
+        "sim_management"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "speed icon pulse (UI)",
+      "sfx_intent": "speed tick, pitch up / down",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 88,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "alert_notification",
+      "category": "feedback",
+      "genres": [
+        "sim_management",
+        "sandbox_building"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "notification toast (UI)",
+      "sfx_intent": "notification ping by severity",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 86,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "detection_rise",
+      "category": "tension",
+      "genres": [
+        "stealth"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "detection meter fill (UI) and guard eye glint",
+      "sfx_intent": "rising tension tone bound to the meter",
+      "sync": "loop_bound",
+      "offset_ms": 0,
+      "priority": 84,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "takedown",
+      "category": "combat",
+      "genres": [
+        "stealth"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "small dust puff at the takedown",
+      "sfx_intent": "muffled struggle, no gore",
+      "sync": "anim_notify",
+      "offset_ms": 0,
+      "priority": 70,
+      "concurrency": "cc_impact",
+      "attenuation": "att_near",
+      "bus": "foley",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "noise_distract",
+      "category": "interaction",
+      "genres": [
+        "stealth"
+      ],
+      "surface_dependent": true,
+      "vfx_intent": "small debris puff at the landing point, per surface",
+      "sfx_intent": "object clatter per surface",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 58,
+      "concurrency": "cc_world_oneshot",
+      "attenuation": "att_far",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "alarm_raise",
+      "category": "tension",
+      "genres": [
+        "stealth"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "beacon lights flash",
+      "sfx_intent": "alarm siren loop; music to combat",
+      "sync": "loop_bound",
+      "offset_ms": 0,
+      "priority": 92,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_far",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "hide_enter",
+      "category": "movement",
+      "genres": [
+        "survival_horror",
+        "stealth"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "screen-edge vignette (post-process)",
+      "sfx_intent": "cloth rustle and muffled ambience",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 52,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "foley",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "run_start",
+      "category": "progression",
+      "genres": [
+        "roguelike"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "portal flash at the spawn",
+      "sfx_intent": "run start sting",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 86,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "room_clear",
+      "category": "progression",
+      "genres": [
+        "roguelike"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "door unlock glow",
+      "sfx_intent": "room clear sting",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 82,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "relic_acquire",
+      "category": "progression",
+      "genres": [
+        "roguelike",
+        "card_deckbuilder"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "rarity-coloured burst",
+      "sfx_intent": "pickup fanfare by rarity",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 84,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "meta_unlock",
+      "category": "progression",
+      "genres": [
+        "roguelike",
+        "card_deckbuilder"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "unlock card flip (UI)",
+      "sfx_intent": "unlock chime",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 80,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "ability_unlock",
+      "category": "progression",
+      "genres": [
+        "action_adventure",
+        "metroidvania"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "ability pickup burst and light column",
+      "sfx_intent": "ability fanfare; music ducked",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 90,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "dash",
+      "category": "movement",
+      "genres": [
+        "platformer",
+        "roguelike",
+        "metroidvania"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "dash streak / afterimage",
+      "sfx_intent": "dash whoosh",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 46,
+      "concurrency": "cc_footstep",
+      "attenuation": "att_near",
+      "bus": "foley",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "map_reveal",
+      "category": "ui",
+      "genres": [
+        "metroidvania"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "map fog clears (UI)",
+      "sfx_intent": "map reveal tick",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 70,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
+      "base": false
+    },
+    {
+      "id": "save_point",
+      "category": "progression",
+      "genres": [
+        "metroidvania"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "save shrine glow",
+      "sfx_intent": "save chime",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 80,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_near",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "dialogue_advance",
+      "category": "ui",
+      "genres": [
+        "rpg",
+        "narrative_adventure"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "text box advance (UI)",
+      "sfx_intent": "soft page tick",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 85,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "choice_select",
+      "category": "ui",
+      "genres": [
+        "rpg",
+        "narrative_adventure"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "choice highlight (UI)",
+      "sfx_intent": "choice confirm tone",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 88,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "choice_consequence",
+      "category": "feedback",
+      "genres": [
+        "narrative_adventure"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "subtle screen-edge shimmer and UI note",
+      "sfx_intent": "consequence chime (distinct, low)",
+      "sync": "sfx_lead",
+      "offset_ms": 40,
+      "priority": 86,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "clue_found",
+      "category": "progression",
+      "genres": [
+        "survival_horror",
+        "narrative_adventure"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "clue glint on the object",
+      "sfx_intent": "discovery chime",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 78,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "chapter_transition",
+      "category": "progression",
+      "genres": [
+        "narrative_adventure"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "fade and title card (UI, post-process)",
+      "sfx_intent": "chapter sting",
+      "sync": "state_change",
+      "offset_ms": 0,
+      "priority": 89,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "note_hit",
+      "category": "rhythm",
+      "genres": [
+        "rhythm"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "hit burst coloured by judgement",
+      "sfx_intent": "lane hit sound, layer by judgement",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 95,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "note_miss",
+      "category": "rhythm",
+      "genres": [
+        "rhythm"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "lane dim / crack",
+      "sfx_intent": "soft miss thud, never harsh",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 94,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "combo_milestone",
+      "category": "rhythm",
+      "genres": [
+        "rhythm"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "highway flare",
+      "sfx_intent": "combo sting on the beat",
+      "sync": "beat_quantised",
+      "offset_ms": 0,
+      "priority": 90,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "beat_tick",
+      "category": "rhythm",
+      "genres": [
+        "rhythm"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "beat pulse on the highway",
+      "sfx_intent": "optional metronome tick",
+      "sync": "beat_quantised",
+      "offset_ms": 0,
+      "priority": 20,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "song_complete",
+      "category": "rhythm",
+      "genres": [
+        "rhythm"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "results screen burst",
+      "sfx_intent": "song end sting, then results loop",
+      "sync": "state_change",
+      "offset_ms": 0,
+      "priority": 88,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "block_place",
+      "category": "construction",
+      "genres": [
+        "sandbox_building"
+      ],
+      "surface_dependent": true,
+      "vfx_intent": "placement dust per material",
+      "sfx_intent": "place thud per material",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 55,
+      "concurrency": "cc_world_oneshot",
+      "attenuation": "att_mid",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "block_break",
+      "category": "construction",
+      "genres": [
+        "sandbox_building"
+      ],
+      "surface_dependent": true,
+      "vfx_intent": "break debris per material",
+      "sfx_intent": "break crunch per material",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 60,
+      "concurrency": "cc_impact",
+      "attenuation": "att_mid",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "tool_use",
+      "category": "interaction",
+      "genres": [
+        "sandbox_building"
+      ],
+      "surface_dependent": true,
+      "vfx_intent": "tool impact chips per surface",
+      "sfx_intent": "tool hit per surface",
+      "sync": "anim_notify",
+      "offset_ms": 0,
+      "priority": 50,
+      "concurrency": "cc_impact",
+      "attenuation": "att_near",
+      "bus": "foley",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "card_draw",
+      "category": "cards",
+      "genres": [
+        "card_deckbuilder"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "card slide trail (UI)",
+      "sfx_intent": "card slide",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 70,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "card_play",
+      "category": "cards",
+      "genres": [
+        "card_deckbuilder"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "card flare toward the target",
+      "sfx_intent": "card snap and effect cue",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 80,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "card_shuffle",
+      "category": "cards",
+      "genres": [
+        "card_deckbuilder"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "riffle animation (UI)",
+      "sfx_intent": "riffle shuffle",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 60,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "turn_end",
+      "category": "cards",
+      "genres": [
+        "strategy",
+        "card_deckbuilder"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "turn banner (UI)",
+      "sfx_intent": "soft turn gong",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 85,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "deck_add",
+      "category": "cards",
+      "genres": [
+        "card_deckbuilder"
+      ],
+      "surface_dependent": false,
+      "vfx_intent": "card flies into the deck",
+      "sfx_intent": "deck add chime",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 75,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [],
+      "base": false
+    },
+    {
+      "id": "poi_discover",
+      "category": "exploration",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "landmark reveal shimmer and map ping",
+      "sfx_intent": "discovery sting",
+      "sync": "sfx_lead",
+      "offset_ms": 30,
+      "priority": 84,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
+      "base": false
+    },
+    {
+      "id": "fast_travel",
+      "category": "exploration",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "fade-out swirl (post-process)",
+      "sfx_intent": "travel whoosh",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 86,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
+      "base": false
+    },
+    {
+      "id": "day_night_change",
+      "category": "environment",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "sky transition (light, not Niagara)",
+      "sfx_intent": "ambient bed crossfade day / night",
+      "sync": "state_change",
+      "offset_ms": 0,
+      "priority": 12,
+      "concurrency": "cc_ambient",
+      "attenuation": "att_bed",
+      "bus": "ambient",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "open_world"
+      ],
+      "base": false
+    },
+    {
+      "id": "player_join",
+      "category": "network",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "spawn shimmer at the new player",
+      "sfx_intent": "join chime",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 80,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "multiplayer_online",
+        "coop"
+      ],
+      "base": false
+    },
+    {
+      "id": "player_leave",
+      "category": "network",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "fade-out at the leaving player",
+      "sfx_intent": "leave tone",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 78,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "multiplayer_online",
+        "coop"
+      ],
+      "base": false
+    },
+    {
+      "id": "match_start",
+      "category": "network",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "match banner (UI)",
+      "sfx_intent": "match start horn",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 92,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "multiplayer_online"
+      ],
+      "base": false
+    },
+    {
+      "id": "match_end",
+      "category": "network",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "results banner (UI)",
+      "sfx_intent": "match end sting",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 92,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "multiplayer_online"
+      ],
+      "base": false
+    },
+    {
+      "id": "ping_marker",
+      "category": "feedback",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "world marker at the pinged point",
+      "sfx_intent": "ping blip",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 82,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "multiplayer_online",
+        "coop"
+      ],
+      "base": false
+    },
+    {
+      "id": "chat_notify",
+      "category": "network",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "chat line toast (UI)",
+      "sfx_intent": "soft chat tick",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 70,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "multiplayer_online"
+      ],
+      "base": false
+    },
+    {
+      "id": "ally_down",
+      "category": "feedback",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "downed marker over the ally",
+      "sfx_intent": "ally down alert",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 90,
+      "concurrency": "cc_stinger",
+      "attenuation": "att_2d",
+      "bus": "stinger",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "coop"
+      ],
+      "base": false
+    },
+    {
+      "id": "revive",
+      "category": "feedback",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "revive progress ring and rise glow",
+      "sfx_intent": "revive rising tone",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 75,
+      "concurrency": "cc_feedback",
+      "attenuation": "att_near",
+      "bus": "world",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "coop"
+      ],
+      "base": false
+    },
+    {
+      "id": "shared_objective",
+      "category": "progression",
+      "genres": [],
+      "surface_dependent": false,
+      "vfx_intent": "objective marker pulse",
+      "sfx_intent": "objective update chime",
+      "sync": "same_trigger",
+      "offset_ms": 0,
+      "priority": 80,
+      "concurrency": "cc_ui",
+      "attenuation": "att_2d",
+      "bus": "ui",
+      "genre_override_allowed": false,
+      "modifiers": [
+        "coop"
+      ],
       "base": false
     }
   ],
   "hybrid_rules": {
-    "active_set": "any non-empty subset of genre_order (255 combinations); every rule below is a pure function of the set and the primary genre",
+    "active_set": "one or more genres from genre_order plus any subset of modifier_order; a set without a genre is invalid and rejected; every rule below is a pure function of the active set and the primary genre",
     "primary_genre": "the config value primary genre if it is in the active set, else the first active id in genre_order",
-    "precedence": "primary genre first, then the other active genres in genre_order",
-    "event_set": "union of the events of all active genres; an event id exists once (one record, one priority, one concurrency class, one bus)",
-    "slot_resolution": "events with genre_override_allowed=true use the variant slot <event>@<genre> of the highest-precedence active genre that defines a variant; otherwise, and for all other events, the shared slot <event>[.<surface>]",
+    "precedence": "primary genre first, then the other active genres in genre_order, then the active modifiers in modifier_order",
+    "event_set": "base events, plus the union of the events of all active genres (genres field) and all active modifiers (modifiers field); an event id exists once (one record, one priority, one concurrency class, one bus)",
+    "slot_resolution": "events with genre_override_allowed=true use the variant slot <event>@<genre> of the highest-precedence active genre that lists the event and defines a variant; modifiers never define variants; otherwise, and for all other events, the shared slot <event>[.<surface>]",
     "surface_resolution": "surface-dependent events use the surface of the hit physical material; missing surface id or missing slot -> the default surface slot",
-    "priority": "fixed per event (not per genre); voice stealing: higher priority wins, then nearer source, then newer",
+    "priority": "fixed per event (not per genre or modifier); voice stealing: higher priority wins, then nearer source, then newer",
     "concurrency": "per event class (concurrency_classes); global cap 64 voices and 24 simultaneous Niagara bursts of the impact category",
-    "music": "one music controller; music_state_* use the music set of the primary genre; state changes are quantised (state_change)",
-    "ambient_weather": "driven by biome/weather volumes, not by genre; union, never duplicated",
-    "ducking": "bus-based table above, independent of genres; ui is never ducked; stinger has the highest duck authority",
-    "tie_break": "equal precedence cannot occur (genre_order is total); equal priority voices: nearer, then newer"
+    "music": "one music controller; music_state_* use the music set of the primary genre; state changes are quantised (state_change); rhythm events on the audio clock (beat_quantised)",
+    "ambient_weather": "driven by biome/weather volumes, not by genre or modifier; union, never duplicated",
+    "ducking": "bus-based table above, independent of genres and modifiers; ui is never ducked; stinger has the highest duck authority",
+    "tie_break": "equal precedence cannot occur (genre_order and modifier_order are total); equal priority voices: nearer, then newer",
+    "verification": "never enumerate all 2^19-1 genre subsets x 8 modifier subsets; check every set of 1-3 ids over the 22 ids with every genre as primary, a seeded sample of larger sets, and the structural properties: order independence and locality (an event's slot depends only on the primary genre and the active genres that list it)"
   }
 }

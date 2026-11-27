@@ -53,7 +53,7 @@ rather than restart.
 
 **Genre (Unreal AAA template).** Take `--genre <id>[,<id2>]` from the argument when
 given; otherwise ask once with `AskUserQuestion` (one pick, optional second for a hybrid,
-`Not decided yet` allowed): `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure). Read that genre's entry in
+`Not decided yet` allowed): `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure), `fighting` (fighting), `sports` (sports), `puzzle` (puzzle), `sim_management` (simulation / management), `stealth` (stealth), `roguelike` (roguelike / roguelite), `metroidvania` (metroidvania), `narrative_adventure` (narrative adventure), `rhythm` (rhythm), `sandbox_building` (sandbox / building), `card_deckbuilder` (card game / deckbuilder); then optional modifiers, any number, combined with the genre: `open_world`, `multiplayer_online`, `coop` (record them as `modifiers: <ids>` next to `genre_id`). Read that genre's entry in
 `.claude/docs/genres/genres.json` and offer its core loop, systems and risks as the
 starting point (the user changes them freely). Record `genre_id: <id>` (hybrid ids in
 precedence order) in the document this flow writes. At this tier that is the brief
@@ -111,7 +111,7 @@ flow above):
 
    **Genre (Unreal AAA template).** Take `--genre <id>[,<id2>]` from the argument when
    given; otherwise ask once with `AskUserQuestion` (one pick, optional second for a hybrid,
-   `Not decided yet` allowed): `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure). Read that genre's entry in
+   `Not decided yet` allowed): `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure), `fighting` (fighting), `sports` (sports), `puzzle` (puzzle), `sim_management` (simulation / management), `stealth` (stealth), `roguelike` (roguelike / roguelite), `metroidvania` (metroidvania), `narrative_adventure` (narrative adventure), `rhythm` (rhythm), `sandbox_building` (sandbox / building), `card_deckbuilder` (card game / deckbuilder); then optional modifiers, any number, combined with the genre: `open_world`, `multiplayer_online`, `coop` (record them as `modifiers: <ids>` next to `genre_id`). Read that genre's entry in
    `.claude/docs/genres/genres.json` and offer its core loop, systems and risks as the
    starting point (the user changes them freely). Record `genre_id: <id>` (hybrid ids in
    precedence order) in the document this flow writes. Here that is the Core Identity table of

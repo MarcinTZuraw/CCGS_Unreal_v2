@@ -152,7 +152,7 @@ The user needs creative exploration before anything else.
 #### Genre pick (after B or C; Unreal AAA template)
 
 Ask with `AskUserQuestion` which genre the game starts from: one pick, an optional
-second pick for a hybrid, or `Not decided yet`. Options: `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure).
+second pick for a hybrid, or `Not decided yet`. Options: `fps` (FPS), `tpp_action` (third-person action), `rpg` (RPG), `strategy` (strategy / RTS), `racing` (racing), `platformer` (platformer), `survival_horror` (survival horror), `action_adventure` (action-adventure), `fighting` (fighting), `sports` (sports), `puzzle` (puzzle), `sim_management` (simulation / management), `stealth` (stealth), `roguelike` (roguelike / roguelite), `metroidvania` (metroidvania), `narrative_adventure` (narrative adventure), `rhythm` (rhythm), `sandbox_building` (sandbox / building), `card_deckbuilder` (card game / deckbuilder); then optional modifiers, any number, combined with the genre: `open_world`, `multiplayer_online`, `coop` (record them as `modifiers: <ids>` next to `genre_id`).
 Ids and per-genre data live in `.claude/docs/genres/genres.json` (readable form:
 `.claude/docs/genres/GENRE_CATALOGUE.md`). Write no file here; pass the pick on as
 `/brainstorm [hint] --genre <id>[,<id2>]`. The genre later picks the GDD chapter in

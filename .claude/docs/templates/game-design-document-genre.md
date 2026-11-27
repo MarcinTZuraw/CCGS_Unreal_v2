@@ -1,7 +1,7 @@
 # Game Design Document: [Game title]
 
 <!-- Template for a new UE game built from the AAA template (python tools/ue_run.py new --template aaa).
-Common core first, then exactly ONE genre chapter: keep the chapter whose marker matches genre_id
+Common core first, then exactly ONE genre chapter: keep the chapter whose marker matches genre_id, plus one modifier chapter per chosen modifier
 (and a second one for a hybrid), delete the others when the document is written to design/gdd/.
 Genre data: .claude/docs/genres/genres.json; acceptance for the technical template: .claude/docs/genres/genre-acceptance.json;
 effects events: .claude/docs/genres/effects-events.yaml. Licence of this template: wlasny_PP. -->
@@ -13,8 +13,9 @@ effects events: .claude/docs/genres/effects-events.yaml. Licence of this templat
 | Field | Value |
 |---|---|
 | Title | |
-| genre_id | one of: fps, tpp_action, rpg, strategy, racing, platformer, survival_horror, action_adventure |
-| Hybrid genres (optional) | further genre ids, in precedence order (see EFFECTS_PAIRING.md, Genre hybrids) |
+| genre_id | one of: fps, tpp_action, rpg, strategy, racing, platformer, survival_horror, action_adventure, fighting, sports, puzzle, sim_management, stealth, roguelike, metroidvania, narrative_adventure, rhythm, sandbox_building, card_deckbuilder |
+| Hybrid genres (optional) | further genre ids, in precedence order (see EFFECTS_PAIRING.md, Genre and modifier hybrids) |
+| Modifiers (optional) | any of: open_world, multiplayer_online, coop |
 | Elevator pitch | one sentence |
 | Target platform | Windows 10/11 (Win64) |
 | Engine pin | UE 5.7.4 or 5.8.4 (project.yaml engine.version) |
@@ -58,7 +59,7 @@ Link the art bible (`/art-bible`).
 
 ## 11. Narrative
 
-Built on the game's own canon file `design/narrative/canon.md`, created from `.claude/docs/templates/narrative-canon.md` (approved entries only, each with a source). Nothing in this GDD may add a name, faction, place or event that the canon does not hold; a missing fact is a gap (`python tools/team.py gap add`), not an invention.
+Built on the approved author scenario `design/scenario/scenario.md` (whole scenario approved before production starts) and on the game's own canon file `design/narrative/canon.md`, created from `.claude/docs/templates/narrative-canon.md` (approved entries only, each with a source). Nothing in this GDD may add a name, faction, place or event that the canon does not hold; a missing fact is a gap (`python tools/team.py gap add`), not an invention.
 
 | Item | Canon section | Status |
 |---|---|---|
@@ -207,3 +208,204 @@ Acceptance for the technical template: `genre-acceptance.json` -> `genres.surviv
 - Feedback events: mantle, climb_grab, puzzle_solve, secret_found, door_open, ability_cast
 
 Acceptance for the technical template: `genre-acceptance.json` -> `genres.action_adventure`.
+
+<!-- genre:fighting -->
+## Genre chapter: fighting - Fighting
+
+- Frame data table per move: startup, active, recovery, on-block and on-hit advantage, damage, chip
+- Move list per fighter: normals, specials, supers, throws; motion inputs
+- Input buffer window ms, negative edge, input priority
+- Combo rules: juggle limit, damage scaling curve, meter gain and spend
+- Rounds: count, timer, KO and time-out rules
+- Training mode features
+- Netcode: offline only, delay or rollback (frames)
+- Feedback events: hit, block_parry, special_move, combo_hit, round_start, ko, guard_break
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.fighting`.
+
+<!-- genre:sports -->
+## Genre chapter: sports - Sports (team ball sports)
+
+- Sport rules table (fictional or licensed; fictional by default): restarts, fouls, scoring
+- Team size, positions and player ratings
+- Ball physics targets: speed, spin, bounce per surface
+- Team AI: formations, pressing, positioning
+- Controls: pass, shoot, switch, tackle; assists
+- Match length, difficulty levels
+- Modes: exhibition, season, online
+- Feedback events: ball_strike, ball_bounce, whistle, score_goal, crowd_cheer
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.sports`.
+
+<!-- genre:puzzle -->
+## Genre chapter: puzzle - Puzzle
+
+Design skill: `/genre-puzzle`.
+
+- Rule list and the teaching order (one new rule per world)
+- Board model: grid size, piece types, legal moves
+- Level list with par moves and difficulty
+- Undo, reset and hint rules
+- Solvability: how each level is proved solvable (automated test)
+- Progression and unlock rules
+- Feedback events: piece_move, piece_place, puzzle_solve, undo, hint_reveal, level_complete
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.puzzle`.
+
+<!-- genre:sim_management -->
+## Genre chapter: sim_management - Simulation / management (tycoon, city, colony)
+
+- Simulation model: entities, needs, fixed time step
+- Economy: sources and sinks table, upkeep, income
+- Buildings table: cost, footprint, effect, unlock
+- Goals and scenarios; fail states
+- Time control: speeds and pause rules
+- Overlays and data views
+- Scale target: entities and frame budget
+- Feedback events: build_place, build_complete, money_income, time_speed_change, alert_notification
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.sim_management`.
+
+<!-- genre:stealth -->
+## Genre chapter: stealth - Stealth
+
+- Detection model: sight range and cone per guard type, light-level factor, hearing radius per noise
+- Guard states and transitions (patrol, suspicious, search, alert, return)
+- Player stealth movement numbers: speeds and noise radius per stance
+- Takedowns and non-lethal options
+- Distraction tools
+- Level routes: at least two per objective
+- Readability and accessibility of detection
+- Feedback events: threat_detect, detection_rise, takedown, noise_distract, alarm_raise, hide_enter
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.stealth`.
+
+<!-- genre:roguelike -->
+## Genre chapter: roguelike - Roguelike / roguelite
+
+Design skill: `/genre-roguelike`.
+
+- Run structure: biomes, rooms per biome, boss rooms, run length target
+- Generator rules and seed handling
+- Items and relics table with stacking rules
+- Reward choices per room
+- Meta progression: currency, unlocks, what persists after death
+- Difficulty scaling within a run
+- Feedback events: run_start, room_clear, relic_acquire, meta_unlock
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.roguelike`.
+
+<!-- genre:metroidvania -->
+## Genre chapter: metroidvania - Metroidvania
+
+Design skill: `/genre-platformer`.
+
+- World map: areas, connections and gates (gating graph, no soft locks)
+- Ability list with the gates each opens and the order found
+- Movement numbers (as platformer)
+- Save rooms and fast travel
+- Map and markers
+- Bosses per area
+- Feedback events: ability_unlock, double_jump, dash, map_reveal, save_point, secret_found
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.metroidvania`.
+
+<!-- genre:narrative_adventure -->
+## Genre chapter: narrative_adventure - Narrative adventure (story-driven, choices)
+
+Design skill: `/genre-visual-novel`.
+
+- Chapter list mapped to the approved author scenario ids (no story content outside the scenario and canon)
+- Choice list: where choices happen and which flags they set
+- Consequence map: where each flag changes content
+- Dialogue format, string tables, VO plan
+- Clues and journal rules
+- Cutscene list
+- Feedback events: dialogue_advance, choice_select, choice_consequence, clue_found, chapter_transition
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.narrative_adventure`.
+
+<!-- genre:rhythm -->
+## Genre chapter: rhythm - Rhythm
+
+- Song list with BPM, length, difficulty levels
+- Chart format and lanes
+- Judgement windows ms (perfect, good, miss) and scoring
+- Latency calibration flow
+- Combo and multipliers
+- Accessibility: timing assists, visual cues, colour-blind lanes
+- Music rights per song
+- Feedback events: note_hit, note_miss, combo_milestone, beat_tick, song_complete
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.rhythm`.
+
+<!-- genre:sandbox_building -->
+## Genre chapter: sandbox_building - Sandbox / building (crafting, piece or voxel building)
+
+Design skill: `/genre-survival-crafting`.
+
+- Piece list with sockets, materials and costs
+- Resources and gathering yields
+- Recipes table
+- World generation rules and biomes
+- Building limits and structural rules
+- Save model for world edits
+- Build-count target and frame budget
+- Feedback events: block_place, block_break, craft, resource_gather, tool_use
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.sandbox_building`.
+
+<!-- genre:card_deckbuilder -->
+## Genre chapter: card_deckbuilder - Card game / deckbuilder
+
+Design skill: `/genre-card-game`.
+
+- Card list: cost, type, rarity, ordered effects
+- Deck rules: starting deck, hand size, draw, discard, exhaust
+- Turn structure and energy
+- Enemy list with intents
+- Rewards and deck editing
+- Relics / meta progression
+- Effect ordering rules (stack or queue)
+- Feedback events: card_draw, card_play, card_shuffle, turn_end, deck_add
+
+Acceptance for the technical template: `genre-acceptance.json` -> `genres.card_deckbuilder`.
+
+<!-- modifier:open_world -->
+## Modifier chapter: open_world - Open world
+
+- World size and regions; streaming grid and cell size
+- Points of interest: types, density, rewards
+- Traversal and fast travel rules
+- Time of day and weather plan
+- World map, markers, fog of war
+- Memory and streaming budget
+- Feedback events: poi_discover, fast_travel, day_night_change, map_reveal
+
+Acceptance for the technical template: `genre-acceptance.json` -> `modifiers.open_world`.
+
+<!-- modifier:multiplayer_online -->
+## Modifier chapter: multiplayer_online - Online multiplayer (sessions, dedicated server)
+
+- Mode list and player counts
+- Authority model: what the server owns
+- Sessions, lobby, matchmaking
+- Dedicated or listen server; hosting
+- Cheat and validation rules
+- Network budget: tick rate, bandwidth per player
+- Feedback events: player_join, player_leave, match_start, match_end, ping_marker, chat_notify
+
+Acceptance for the technical template: `genre-acceptance.json` -> `modifiers.multiplayer_online`.
+
+<!-- modifier:coop -->
+## Modifier chapter: coop - Co-op (2-4 players, local or online)
+
+- Player count and local / online split
+- Roles and shared objectives
+- Downed and revive rules
+- Difficulty scaling table by player count
+- Camera: split-screen or shared
+- Drop-in / drop-out rules
+- Feedback events: ally_down, revive, ping_marker, shared_objective, player_join
+
+Acceptance for the technical template: `genre-acceptance.json` -> `modifiers.coop`.
