@@ -36,8 +36,12 @@ def load(path=CAT):
     return out
 
 
+FOLD = str.maketrans("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ", "acelnoszzACELNOSZZ")
+
+
 def _norm(s):
-    return " " + re.sub(r"[^a-z0-9+.]+", " ", s.lower()).strip() + " "
+    """Lower case, Polish diacritics folded to ASCII (catalog keywords are stored folded), other symbols to spaces."""
+    return " " + re.sub(r"[^a-z0-9+.]+", " ", s.translate(FOLD).lower()).strip() + " "
 
 
 def _df(idx):

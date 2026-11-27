@@ -40,6 +40,15 @@ FIXTURE = [
     ("Run the automation tests headless on both engines and report the verdict", None, {"ue-headless-tests"}),
     ("Gauntlet boot test before running tests", None, {"ue-headless-tests"}),
     ("ue-asset-import a static mesh with licence tags from a terminal script", None, {"ue-import-interchange"}),
+    # Polish requests (W4 of the 2026-11-27 game-creation audit): diacritics are folded on both sides
+    ("Nowa gra: od czego zacząć?", None, {"start"}),
+    ("Zbuduj grę i spakuj ją na Windows", None, {"ue-build-package"}),
+    ("Uruchom testy automatyczne projektu", None, {"ue-headless-tests"}),
+    ("Zaprojektuj system walki", None, {"design-system"}),
+    ("Rozpisz historie do backlogu", None, {"create-stories"}),
+    ("Zgłoś błąd w HUD", None, {"bug-report"}),
+    ("Sprawdź wydajność i klatki na sekundę", None, {"perf-profile"}),
+    ("Połącz z edytorem przez MCP", None, {"ue-unreal-mcp"}),
 ]
 
 # merged skills: old name -> skill that now holds it (catalog `aliases`, SKILL.md frontmatter `aliases`)

@@ -149,7 +149,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `code-review`, `create-control-manifest`, `dev-story`, `peer-review`, `story-done`, `ue-cpp-conventions`
+**Owner of:** `code-review`, `create-control-manifest`, `dev-story`, `peer-review`, `story-done`, `ue-cpp-conventions`, `ue-cpp-memory-perf`
 
-**Also uses:** `architecture-decision`, `architecture-review`, `create-architecture`, `create-stories`, `estimate`, `hotfix`, `sprint-plan`, `story-readiness`, `ue-bp-cpp-boundary`, `ue-cpp-gameplay-framework`, `ue-cpp-project-context`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-source-control`
+**Also uses:** `architecture-decision`, `architecture-review`, `create-architecture`, `create-stories`, `estimate`, `hotfix`, `sprint-plan`, `story-readiness`, `ue-bp-cpp-boundary`, `ue-cpp-gameplay-framework`, `ue-cpp-project-context`, `ue-game-bootstrap`, `ue-logging-and-assertions`, `ue-navigating-engine-source`, `ue-source-control`
 <!-- skill-routing:end -->

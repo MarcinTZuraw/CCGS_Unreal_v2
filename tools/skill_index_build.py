@@ -2,7 +2,7 @@
 
 Run after adding a skill: python tools/skill_index_build.py
 Role comes from SKILL.md owners, engine from the section-6 pin rows ("Not available" = other pin only),
-plugin from the availability table or the PLUG overrides, keywords from EXTRA plus name and description words.
+plugin from the availability table or the PLUG overrides, keywords from EXTRA plus name and description words, then the Polish phrases in PL.
 """
 import os,re,json
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S=ROOT+'/.claude/skills'; CAT=ROOT+'/CCGS Skill Testing Framework/catalog.yaml'
@@ -49,6 +49,60 @@ PLUG.update({"ue-cine-camera-rigs": "CineCameraRigs", "ue-cine-dialogue-subtitle
 PLUG.update({"ue-gas-ability-tasks": "GameplayAbilities"})  # GAS ability tasks
 KIND={"plugin-accessibility-audio-captions": ["blueprint", "sound"], "plugin-accessibility-input-assists": ["blueprint"], "plugin-accessibility-visual-options": ["blueprint", "material", "texture"], "plugin-buffsystem-buff-table-design": ["blueprint", "texture"], "plugin-buffsystem-component-integration": ["cpp", "blueprint"], "plugin-buffsystem-ui-widgets": ["blueprint", "texture"], "plugin-converttools-sav-json-inspection": ["cpp", "config"], "plugin-das-shrinking-zone": ["cpp", "blueprint", "mesh", "texture"], "plugin-dynamicsave-manager-setup": ["cpp", "blueprint"], "plugin-dynamicsave-qa-roundtrip": ["blueprint"], "plugin-easyultrawide-camera-fov": ["cpp", "config"], "plugin-flexible-recoil-patterns": ["cpp", "blueprint", "config", "texture"], "plugin-fuzzylogicx-mamdani-ai": ["cpp", "blueprint", "config"], "plugin-fuzzylogicx-rule-authoring": ["config", "blueprint"], "plugin-gamepadcoop-local-multiplayer": ["cpp", "blueprint"], "plugin-gas-ability-task-registry": ["cpp", "blueprint"], "plugin-interactiveworld-brushes-volumes": ["blueprint", "cpp"], "plugin-interactiveworld-drawing-boards": ["material", "texture", "mesh", "blueprint", "cpp"], "plugin-interactiveworld-rt-budget": ["texture", "material", "cpp"], "plugin-objectreplication-uobject-net": ["cpp", "blueprint"], "plugin-polygonbutton-shaped-hit-areas": ["cpp"], "plugin-resourcecomp-damage-modifiers": ["cpp", "blueprint"], "plugin-resourcecomp-health-widgets-net": ["cpp", "material"], "plugin-resourcecomp-resource-setup": ["cpp", "blueprint"], "plugin-simplehttpserver-local-api": ["cpp", "blueprint"], "plugin-skill-extraction": ["cpp", "blueprint", "mesh", "texture", "material", "sound", "animation", "config", "python"], "plugin-stomp-websockets-client": ["cpp", "blueprint"], "plugin-tcpclient-binary-protocol": ["cpp", "blueprint"], "plugin-widgetmanager-layered-hud": ["cpp", "blueprint"], "unreal-ml-agents-behavior-training": ["cpp", "blueprint", "python", "config"], "unreal-ml-agents-blueprints-validation": ["blueprint", "cpp", "config"], "unreal-ml-agents-commands-checkpoints": ["python", "config"], "unreal-ml-agents-environment-setup": ["cpp", "blueprint", "config", "python"], "unreal-ml-agents-heuristic-actionmasking": ["cpp", "blueprint"], "unreal-ml-agents-policy-inference": ["cpp", "blueprint"], "unreal-ml-agents-reward-design": ["cpp", "blueprint", "config"], "unreal-ml-agents-sensors-observations": ["cpp", "blueprint"]}
 EXTRA.update({"plugin-accessibility-audio-captions": ["closed captions", "subtitles", "sound classes", "volume sliders", "opendyslexic", "directional captions"], "plugin-accessibility-input-assists": ["aim assist", "coyote time", "ping wheel", "input assists", "bpc_3daimassist", "communication wheel"], "plugin-accessibility-visual-options": ["colour blind", "colour grading lut", "crosshair", "high visibility mode", "camera settings", "accessibility"], "plugin-buffsystem-buff-table-design": ["buff", "debuff", "status effect", "stack", "buffsystem", "fs_buff_information"], "plugin-buffsystem-component-integration": ["uac_buffsystem", "abuffactorbase", "buff replication", "activatebuff", "status effect component"], "plugin-buffsystem-ui-widgets": ["buff bar", "status icons", "uw_buffwidgetbase", "uw_buffwidgetboxbase", "debuff hud"], "plugin-converttools-sav-json-inspection": [".sav to json", "save inspection", "fobjectrecord", "savjsonconverter", "debug save file"], "plugin-das-shrinking-zone": ["das", "death area system", "battle royale zone", "adeatharea", "icharacterdas", "shrinking circle"], "plugin-dynamicsave-manager-setup": ["save game", "adynamicsavemanager", "udynamicsavecomponent", "savegame flag", "autosave"], "plugin-dynamicsave-qa-roundtrip": ["save load test", "round trip", "save corruption", "regression", "dynamicsavesystem qa"], "plugin-easyultrawide-camera-fov": ["ultrawide", "hor+", "fov", "aspect ratio", "pillarbox", "ueasyultrawidecameramodifier"], "plugin-flexible-recoil-patterns": ["recoil pattern", "frecoilsettings", "fpatterndata", "recoilsettings_dt", "euw_recoilsystem_editor", "spray pattern"], "plugin-fuzzylogicx-mamdani-ai": ["fuzzy logic", "mamdani", "defuzzification", "ufuzzylogicxcomponent", "ai decision"], "plugin-fuzzylogicx-rule-authoring": ["fuzzy rules", "membership function", "fuzzy set design", "fuzzylogiclighteditor", "ai tuning"], "plugin-gamepadcoop-local-multiplayer": ["local co-op", "split screen", "gamepad assignment", "fplatformuserid", "finputdeviceid", "ugamepadcoopmanager"], "plugin-gas-ability-task-registry": ["abilitytask", "uabilitytask_inputlock", "instantmovetolocation", "moveindirection", "ontickevent", "gas tasks"], "plugin-interactiveworld-brushes-volumes": ["uinteractbrush", "aworldinteractvolume", "footprint brush", "wheel tracks", "interact volume"], "plugin-interactiveworld-drawing-boards": ["snow deformation", "mud tracks", "interactive water", "render target", "aworlddrawingboard", "footprints"], "plugin-interactiveworld-rt-budget": ["render target memory", "rtsize", "sleeptime", "interactive snow cost", "gpu budget"], "plugin-objectreplication-uobject-net": ["uobject replication", "subobject", "uormanagercomponent", "uorreplicatedobject", "registered subobject list", "blueprint replication"], "plugin-polygonbutton-shaped-hit-areas": ["polygon button", "custom hit area", "upolygonbutton", "map regions", "radial menu", "upolygonoverlay"], "plugin-resourcecomp-damage-modifiers": ["damage modifier", "armor", "headshot", "weak spot", "udamagemodificationdata", "resistance"], "plugin-resourcecomp-health-widgets-net": ["health bar", "overhead widget", "nameplate", "uhealthresourcewithui", "world space widget"], "plugin-resourcecomp-resource-setup": ["health component", "stamina", "mana", "regen", "uresourcecomponentbase", "resourcename"], "plugin-simplehttpserver-local-api": ["http server", "rest endpoint", "usimplehttpserver", "bindroute", "httpserver module", "test automation api"], "plugin-skill-extraction": ["extract skills from plugin", "plugin analysis", "skill per role", "content kinds", "prompt template", "skill growth"], "plugin-stomp-websockets-client": ["stomp", "websocket", "message broker", "subscribe", "ustompwebsocketclient", "authtoken"], "plugin-tcpclient-binary-protocol": ["tcp client", "utcpsessionbase", "packet id", "binary protocol", "utcpclientsubsystem", "socket"], "plugin-widgetmanager-layered-hud": ["widget manager", "hud layers", "ubasewidget", "activatewidgetbyclass", "menu stack", "awidgetmanagerservicehud"], "unreal-ml-agents-behavior-training": ["unrealmlagents", "reward shaping", "curriculum", "maze navigation", "addreward", "ueagents trainer"], "unreal-ml-agents-blueprints-validation": ["unrealmlagents validation", "vectorobservationsize", "observations truncated", "behaviorname", "actionspec", "pre-training check"], "unreal-ml-agents-commands-checkpoints": ["ue-agents-learn", "run-id", "resume", "initialize-from", "checkpoint", "keep_checkpoints"], "unreal-ml-agents-environment-setup": ["unrealmlagents", "uacademy", "mlagentport", "episode reset", "maxstep", "training environment"], "unreal-ml-agents-heuristic-actionmasking": ["heuristic", "action mask", "writediscreteactionmask", "setactionenabled", "factionbuffers", "unrealmlagents"], "unreal-ml-agents-policy-inference": ["unrealmlagents", "inference", "trained model", "heuristiconly", "inferenceonly", "deploy policy"], "unreal-ml-agents-reward-design": ["reward shaping", "setreward", "addreward", "sparse reward", "dense reward", "unrealmlagents"], "unreal-ml-agents-sensors-observations": ["unrealmlagents", "uraysensorcomponent", "vectorsensor", "observations", "raycast sensor", "proprioception"]})
+PL={  # Polish trigger phrases (ASCII-folded: tools/skill_index.py folds diacritics in the query too)
+ 'start':['nowa gra','zacznij','od czego zaczac','nowy projekt'],
+ 'brainstorm':['pomysl na gre','burza mozgow','koncepcja gry'],
+ 'setup-engine':['skonfiguruj silnik','wersja silnika','zaloz projekt','projekt unreal'],
+ 'onboard':['wdrozenie','jak zaczac'],
+ 'help':['co dalej','pomoc','nastepny krok'],
+ 'project-stage-detect':['etap projektu','na jakim etapie'],
+ 'map-systems':['mapa systemow','lista systemow'],
+ 'design-system':['zaprojektuj system','dokument projektowy','projekt systemu','gdd'],
+ 'quick-design':['szybki projekt','mala zmiana projektu'],
+ 'design-review':['przeglad projektu','recenzja gdd'],
+ 'review-all-gdds':['przeglad wszystkich gdd'],
+ 'art-bible':['biblia grafiki','styl graficzny'],
+ 'create-architecture':['architektura','architektura techniczna'],
+ 'architecture-decision':['decyzja architektoniczna','adr'],
+ 'create-epics':['epiki','podziel na epiki'],
+ 'create-stories':['historie','historyjki','zadania do zrobienia','backlog'],
+ 'story-readiness':['gotowosc historii'],
+ 'dev-story':['zaimplementuj','napisz kod','zrob historie','implementacja'],
+ 'story-done':['zamknij historie','historia gotowa'],
+ 'code-review':['przeglad kodu','recenzja kodu'],
+ 'sprint-plan':['plan sprintu','zaplanuj sprint'],
+ 'sprint-status':['stan sprintu'],
+ 'estimate':['oszacuj','wycena zadania'],
+ 'gate-check':['bramka','przejscie etapu','czy mozemy przejsc'],
+ 'prototype':['prototyp','zrob prototyp'],
+ 'vertical-slice':['pionowy wycinek'],
+ 'test-setup':['przygotuj testy','konfiguracja testow'],
+ 'qa-plan':['plan testow'],
+ 'smoke-check':['test dymny','szybki test'],
+ 'regression-suite':['testy regresji'],
+ 'playtest-report':['raport z testow gry','playtest'],
+ 'bug-report':['zglos blad','raport bledu'],
+ 'bug-triage':['triage bledow','priorytety bledow'],
+ 'perf-profile':['wydajnosc','profilowanie','klatki na sekunde'],
+ 'balance-check':['balans','zbalansuj'],
+ 'asset-spec':['specyfikacja assetu','zasob graficzny'],
+ 'localize':['tlumaczenie','lokalizacja'],
+ 'release-checklist':['lista wydania','przed wydaniem'],
+ 'launch-checklist':['premiera','lista premierowa'],
+ 'hotfix':['pilna poprawka'],
+ 'patch-notes':['notatki do latki','lista zmian'],
+ 'team-qa':['zespol testow','testy zespolowe'],
+ 'team-release':['wydanie gry','wydaj gre'],
+ 'ue-build-package':['zbuduj gre','spakuj gre','paczka gry','kompilacja','zbuduj projekt'],
+ 'ue-headless-tests':['testy automatyczne','uruchom testy','testy bez okna'],
+ 'ue-automation-tests':['napisz test automatyczny','test automatyzacji'],
+ 'ue-unreal-mcp':['polacz z edytorem','steruj edytorem','serwer mcp'],
+}
+
+
+def fold(s):
+    """Polish diacritics to ASCII, the same folding tools/skill_index.py applies to queries."""
+    return s.translate(str.maketrans("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ", "acelnoszzACELNOSZZ"))
 def fm(t):
     m=re.match(r'---\r?\n(.*?)\r?\n---',t,re.S); return m.group(1) if m else ''
 def field(f,k):
@@ -90,7 +144,8 @@ def build():
             if x not in kw and not re.search(r'(?i)prote|\bwgl\b',x): kw.append(x)  # personal/canon terms stay out of the shared index
         am=re.search(r'^aliases:\s*\[(.*)\]',f,re.M)
         al=[x.strip() for x in am.group(1).split(',') if x.strip()] if am else []
-        kw=kw[:14]+[x for x in al if x not in kw]  # an old (merged) skill name still finds its new home
+        kw=kw[:14]+[fold(x) for x in PL.get(s,[]) if fold(x) not in kw]  # Polish phrases ride after the English cap
+        kw=kw+[x for x in al if x not in kw]  # an old (merged) skill name still finds its new home
         out[s]=dict(plugin=plug,role=roles,engine=eng,content_kind=KIND.get(s) or kind(s,desc),keywords=kw,aliases=al)
     return out
 def q(x): return '"%s"'%x.replace('"','')

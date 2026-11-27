@@ -172,7 +172,7 @@ Owner of a skill = you run it and answer for its result; "also uses" = read it w
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 
-**Owner of:** `disc-level-design`, `disc-procedural-gen`, `plugin-interactiveworld-brushes-volumes`, `team-level`, `ue-pcg-graph-authoring`, `ue-world-data-layers`, `ue-world-landscape-splines`, `ue-world-level-instances`, `ue-world-partition`
+**Owner of:** `disc-level-design`, `disc-procedural-gen`, `plugin-interactiveworld-brushes-volumes`, `team-level`, `ue-pcg-graph-authoring`, `ue-world-build`, `ue-world-data-layers`, `ue-world-landscape-splines`, `ue-world-level-instances`, `ue-world-partition`
 
 **Also uses:** `plugin-cesium-flyto-height-sunsky`, `plugin-cesium-georeference-origin`, `plugin-metaroad-road-networks`, `plugin-pcgex-asset-collections`, `plugin-pcgex-cluster-building`, `plugin-pcgex-paths-clipper2`, `ue-audio-gameplay-volumes`, `ue-chaos-destruction`, `ue-cpp-ai-navigation`, `ue-cpp-level-streaming`, `ue-editor-sandboxes`, `ue-landscape-and-foliage`, `ue-landscape-rvt-and-grass`, `ue-mass-city-population`, `ue-mass-crowd-zonegraph`, `ue-mesh-terrain`, `ue-pcg-building-shape-grammar`, `ue-pcg-density-biomes`, `ue-pcg-framework`, `ue-pcg-landscape-splines`, `ue-pcg-partitioned-world`, `ue-sky-time-of-day`, `ue-smart-objects`, `ue-world-interaction-pickups`, `ue-world-landmass`, `ue-world-landscape-edit-layers`, `ue-world-packed-level-actors`, `ue-world-procedural-foliage`, `ue-world-water`
 <!-- skill-routing:end -->

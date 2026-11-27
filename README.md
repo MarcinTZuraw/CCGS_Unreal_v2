@@ -3,14 +3,14 @@
   <p align="center">
     Turn a single Claude Code session into a full game development studio.
     <br />
-    40 agents. 548 skills (110 slash commands + 438 knowledge skills). One coordinated AI team.
+    40 agents. 556 skills (110 slash commands + 446 knowledge skills). One coordinated AI team.
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-40-blueviolet" alt="40 Agents"></a>
-  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-548-green" alt="548 Skills"></a>
+  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-556-green" alt="556 Skills"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-16-orange" alt="16 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-13-red" alt="13 Rules"></a>
   <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
@@ -53,7 +53,7 @@ The result: you still make every decision, but now you have a team that asks the
 | Category | Count | Description |
 |----------|-------|-------------|
 | **Agents** | 40 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 548 | 110 slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) plus 438 knowledge skills |
+| **Skills** | 556 | 110 slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) plus 446 knowledge skills |
 | **Hooks** | 14 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit trail, and gap detection |
 | **Rules** | 13 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
 | **Templates** | 39 | Document templates for GDDs, UX specs, ADRs, sprint plans, HUD design, accessibility, and more |
@@ -181,7 +181,6 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 1. **Clone or use as template**:
    ```bash
    git clone <set before sale: repository URL> my-game
-   git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
    cd my-game
    ```
 
@@ -198,8 +197,21 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 
    Or jump directly to a specific skill if you already know what you need:
    - `/brainstorm` — explore game ideas from scratch
-   - `/setup-engine godot 4.6` — configure your engine if you already know
+   - `/setup-engine unreal 5.7` (or `5.8`) — configure your engine if you already know
    - `/project-stage-detect` — analyze an existing project
+
+### New game in 6 steps (Unreal)
+
+The kit (this folder) and the game project (`.uproject`) sit side by side in separate folders, one project per
+engine line. Engine and project paths go only into `project.local.yaml` (gitignored) or `UE_ROOT_5_7` / `UE_ROOT_5_8`.
+
+1. `/start` in this folder (idea → `/brainstorm`, then `/setup-engine`).
+2. `python tools/ue_run.py new --name MyGame --dir <folder next to the kit>/MyGame --engine 5.7` (or `5.8`), then set
+   `engine.project_5_7` and `engine.path_5_7` in `project.local.yaml`; check with `python tools/ue_engine_path.py`.
+3. `python tools/ue_run.py build`, then `python tools/ue_run.py python --script <folder>/MyGame/Scripts/ccgs_make_start_level.py`.
+4. `/design-system` → `/create-stories` → `/dev-story`.
+5. `python tools/ue_run.py test --filter MyGame` and `python tools/ue_run.py shot --map /Game/Maps/L_Start --copy-to production/qa/evidence/<story>/01-start.png`.
+6. `python tools/ue_run.py package --out <folder>`, then `python tools/ue_run.py launch --archive <folder>`.
 
 ## Configuration
 
@@ -261,7 +273,7 @@ CLAUDE.md                           # Master configuration
 .claude/
   settings.json                     # Hooks, permissions, safety rules
   agents/                           # 40 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 548 skills (110 slash commands + 438 knowledge skills; subdirectory per skill)
+  skills/                           # 556 skills (110 slash commands + 446 knowledge skills; subdirectory per skill)
   hooks/                            # 18 scripts (bash) + guard-paths.py — 16 event hooks, yaml-helper.sh,
                                     #   and one opt-in diagnostic you wire yourself
   rules/                            # 13 path-scoped coding standards
@@ -286,7 +298,7 @@ CCGS Skill Testing Framework/       # QA for the skills and agents themselves �
 
 CCGS is a template you are meant to edit. `CCGS Skill Testing Framework/` is how
 you check that an edited or newly written skill still holds up — a catalog of all
-548 skills and 40 agents (all catalogued with a spec since the 2026-11-16 merge), per-category quality rubrics, behavioral specs, and
+556 skills and 40 agents (all catalogued with a spec since the 2026-11-16 merge), per-category quality rubrics, behavioral specs, and
 templates for writing specs of your own.
 
 ```
