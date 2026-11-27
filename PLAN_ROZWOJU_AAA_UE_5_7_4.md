@@ -1,23 +1,23 @@
 # PLAN ROZWOJU CCGS for UE → UE 5.7.4 (kierunek AAA)
 
-> Zlecenie użytkownika (wlascicielu, 2026-11-07): „zapisz sobie to wszystko w pliku w CCGS i wykonuj wszystkie czynności po kolei”.
+> Zlecenie użytkownika (właściciel projektu, 2026-11-07): „zapisz sobie to wszystko w pliku w CCGS i wykonuj wszystkie czynności po kolei”.
 > Dla implementera: każdy etap ma własny brief w `docs/plans/aaa-ue574/task-N-brief.md`. Nie trzeba czytać historii czatu.
 > Status planu (aktualizacja 2026-11-07 08:31 UTC+1, zegar PC): wszystkie 5 obszarów ma dostarczone programy i instrukcje. Etapy 1/2: diagnostyka i sprawdzanie metadanych, bez quality/compilation PASS. Etap 3: ocena dostarczonego CSV w jawnym zakresie, bez aktywnych budżetów. Etap 4: `--assets` zweryfikowane CLI na fixtures (PASS/FAIL/NOT ASSESSED), werdykt prawny NOT ASSESSED. Etap 5: eksperymentalna biblioteka importu statycznego fixture, ręczny opt-in, runtime UE 5.7.4/Windows NIEZWERYFIKOWANY. Pełny etap 5 OTWARTY. Luki UE/PerfReportTool/progów/quality PASS w etapach 1–3 pozostają OTWARTE. Całość AAA NIE jest ukończona. Podsumowanie dla użytkownika: `docs/plans/aaa-ue574/WYNIK_WDROZENIA.md`.
 
 ## 0. Stan bazowy (2026-11-07, ~04:55 GMT)
-- Repo: `C:\Users\marci\Desktop\CCGS_Unreal_v2`, gałąź `main`, HEAD `be8993bbc5a1f016bc770b2846ce06272d284526`.
+- Repo: `<REPO>`, gałąź `main`, HEAD `be8993bbc5a1f016bc770b2846ce06272d284526`.
 - Working tree jest BARDZO brudny: 574 wpisy w `git status`. Prawie cały `tools/`, skille `ue-*`, `ci.yml` i `docs/THIRD_PARTY_INVENTORY.md` są NIEŚLEDZONE (`??`). `project.yaml`, `.gitignore`, `validate-assets.sh`, `perf-profile`, `smoke-check` i `setup-engine/.../5.5-project-yaml.md` są zmodyfikowane (`M`). To praca użytkownika, nie wolno jej ruszać.
-- Migawki: `D:\_SCRATCH_AI\CCGS_AAA_20261107\BASELINE_HEAD.txt`, `BASELINE_GIT_STATUS.txt`, `BASELINE_MANIFEST.json` (SHA256 + rozmiar + mtime 16 plików, które etapy mogą dotknąć).
+- Migawki: `<SCRATCH>\CCGS_AAA_20261107\BASELINE_HEAD.txt`, `BASELINE_GIT_STATUS.txt`, `BASELINE_MANIFEST.json` (SHA256 + rozmiar + mtime 16 plików, które etapy mogą dotknąć).
 - Python na PC: 3.14.6 (`python`; launchera `py` brak).
 - Locki: `production/locks/` zawiera tylko `.gitkeep` (brak aktywnych blokad w chwili zapisu).
 
 ## 1. Izolacja — decyzja (ZAKTUALIZOWANA 2026-11-07 06:15 UTC+1; zastępuje wersję z ~04:55 GMT)
-**Historia:** pierwotnie planowano kopię roboczą na `D:\_SCRATCH_AI\CCGS_AAA_20261107\work\`. Ten wariant jest WYCOFANY. Zapis do `D:\...\work\tools\` oraz odczyt kopii na D: i nagłówków UE w `C:\Program Files` zostały odrzucone przez kontrolę dostępu. Tych operacji nie ponawiamy żadną inną drogą. Żadnych nowych operacji na D: i żadnych testów na PC w katalogach tymczasowych C:. Migawki `BASELINE_*` zapisane wcześniej na D: zostają jako zapis historyczny i nie są już częścią przepływu.
-**Uwaga dla briefów:** wszystkie wzmianki o pracy w `D:\_SCRATCH_AI\...\work\`, fixtures i logach na D: w `task-1…5-brief.md` są NIEAKTUALNE. Obowiązuje ta sekcja.
+**Historia:** pierwotnie planowano kopię roboczą na `<SCRATCH>\CCGS_AAA_20261107\work\`. Ten wariant jest WYCOFANY. Zapis do `<SCRATCH>\...\work\tools\` oraz odczyt kopii na <SCRATCH> i nagłówków UE w `C:\Program Files` zostały odrzucone przez kontrolę dostępu. Tych operacji nie ponawiamy żadną inną drogą. Żadnych nowych operacji na <SCRATCH> i żadnych testów na PC w katalogach tymczasowych C:. Migawki `BASELINE_*` zapisane wcześniej na <SCRATCH> zostają jako zapis historyczny i nie są już częścią przepływu.
+**Uwaga dla briefów:** wszystkie wzmianki o pracy w `<SCRATCH>\...\work\`, fixtures i logach na <SCRATCH> w `task-1…5-brief.md` są NIEAKTUALNE. Obowiązuje ta sekcja.
 
 **Obecny model:**
 1. Nowe skrypty i testy powstają i są testowane wyłącznie w odizolowanym środowisku wykonania (Linux), bez kopiowania repo użytkownika. Etap 1: katalog roboczy wykonania `/workspace/ccgs-aaa-stage1`. Udostępniamy tylko nasz nowy kod, nie wysyłamy plików użytkownika.
-2. Po niezależnym przeglądzie ukończone pliki trafiają wyłącznie do tego folderu: `C:\Users\marci\Desktop\CCGS_Unreal_v2`. To nie jest przeniesienie na D: i nie poszerza zatwierdzonych lokalizacji.
+2. Po niezależnym przeglądzie ukończone pliki trafiają wyłącznie do tego folderu: `<REPO>`. To nie jest przeniesienie na <SCRATCH> i nie poszerza zatwierdzonych lokalizacji.
 3. Domyślnie publikujemy tylko NOWE pliki (np. `tools/ue_data_validation.py` i jego test). Istniejące pliki i skille użytkownika (status `M`/`??`) zostają NIEZMIENIONE, dopóki nie ma potwierdzonej ochrony oryginału z pkt 1a.
 4. Zakazy bez zmian: żadnego `git add -A`, reset, stash, clean ani checkout plików. Żadnych commitów bez osobnej prośby. Bez GitHub/chmury i bez uruchamiania CI. Pliki `.bak`, `VERSION` i `framework.version` zostają nietknięte.
 5. Locki: przed zapisem `python tools/locks.py acquire <path> --owner tools-programmer --task aaa-ue574-<etap> --ttl 30`, po zapisie `release`. Uwaga z `--help`: bez tożsamości wywołującego (`CCGS_AGENT`) guard działa tylko doradczo.
@@ -32,7 +32,7 @@ Przed pierwszą zmianą ISTNIEJĄCEGO pliku (nie dotyczy nowych plików):
 5. Opcjonalna izolacja gałęzią (NIE tworzymy teraz): `git switch -c aaa-ue574` zachowuje drzewo robocze, indeks i pliki nieśledzone, nie przesuwa `main` i nie wymaga commitu cudzej pracy. Ryzyko: zmienia aktywną gałąź dla każdego, kto pracuje w tym folderze (np. inny agent lub edytor), a każdy commit musi mieć jawną listę plików. Powrót: `git switch main` (przy tym samym drzewie roboczym). Utworzenie gałęzi tylko na osobne zlecenie.
 6. Jeśli migawki z kroku 2 nie da się wykonać zatwierdzonymi narzędziami w tej ścieżce, istniejące pliki użytkownika pozostają niezmienione, a publikujemy wyłącznie nowe pliki po przeglądzie. Zmiany w istniejących skillach (`ue-asset-pipeline`, `smoke-check` itd.) czekają wtedy jako opis proponowanego diffu.
 
-**Ocena bezpieczeństwa względem starego planu:** publikacja nowych plików do folderu CCGS nie nadpisuje pracy użytkownika i nie wymaga D:. Zmiana istniejących plików jest bezpieczna tylko z migawką z 1a i kontrolą SHA256 tuż przed zapisem (jeśli plik zmienił się od odczytu: STOP).
+**Ocena bezpieczeństwa względem starego planu:** publikacja nowych plików do folderu CCGS nie nadpisuje pracy użytkownika i nie wymaga <SCRATCH>. Zmiana istniejących plików jest bezpieczna tylko z migawką z 1a i kontrolą SHA256 tuż przed zapisem (jeśli plik zmienił się od odczytu: STOP).
 
 ## 2. Wynik audytu (poprawiony — tylko te fakty są podstawą)
 Istnieje:
@@ -53,8 +53,8 @@ Niespójność do wyjaśnienia (nie błąd): `VERSION`=1.2.0, a `project.yaml fr
 - R1 TDD: najpierw test, który się wywala z oczekiwanego powodu, potem minimalna implementacja, potem zielony. Wynik RED i GREEN (polecenie, kod wyjścia, ostatnie linie) zapisz w rejestrze (pkt 5).
 - R2 Werdykty: `PASS` / `FAIL` / `NOT ASSESSED - <powód>`. Brak danych, brak UE i brak kolumny to NIGDY PASS. Kody wyjścia nowych narzędzi: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED.
 - R3 Bez wymyślonego API UE: każda nazwa commandletu, flagi, klasy Pythona `unreal.*`, kolumny CSV i formatu logu musi pochodzić z instalacji 5.7.4 (grep w `Engine/Source`, `-help`, realny log z fixture) albo z oficjalnej dokumentacji. Inaczej: `BLOKADA: <test>` w rejestrze.
-- R4 Fixtures: tylko syntetyczne pliki tekstowe w `tools/fixtures/aaa_ue574/` oraz izolowany projekt `D:\_SCRATCH_AI\CCGS_AAA_20261107\fixture_uproject\`. Testy negatywne NIGDY na `ABP_ExampleHero` ani na zasobach P.P.
-- R5 Uruchomienie UE: tylko na fixture, w tle, z logiem pod `D:\_SCRATCH_AI\...\logs\`. `-NullRHI` i tryb bez okna NIE gwarantują braku zapisów (DDC, `Saved/`, `Intermediate/`, możliwe resave), więc fixture traktujemy jako jednorazowy.
+- R4 Fixtures: tylko syntetyczne pliki tekstowe w `tools/fixtures/aaa_ue574/` oraz izolowany projekt `<SCRATCH>\CCGS_AAA_20261107\fixture_uproject\`. Testy negatywne NIGDY na `ABP_ExampleHero` ani na zasobach P.P.
+- R5 Uruchomienie UE: tylko na fixture, w tle, z logiem pod `<SCRATCH>\...\logs\`. `-NullRHI` i tryb bez okna NIE gwarantują braku zapisów (DDC, `Saved/`, `Intermediate/`, możliwe resave), więc fixture traktujemy jako jednorazowy.
 - R6 Wydajność: żadnych progów ogłaszanych jako zatwierdzone AAA. Wartości przykładowe tylko w nieaktywnym profilu opt-in. Aktywne wartości wpisuje wyłącznie użytkownik.
 - R7 `VERSION` i `framework.version`: bez zmian. Ewentualny etap porządkowy po ustaleniu kontraktu w `.claude/docs/effects-map.md`.
 - R8 Przegląd: po każdym etapie niezależny przegląd (inny wykonawca niż autor kodu) ma checklistę z briefu. Na końcu przegląd końcowy wszystkich etapów i publikacji.
@@ -74,11 +74,11 @@ Uwaga: etap 4 da się zrobić w całości bez UE. Etapy 1, 2, 3 i 5 mają częś
 ## 5. Rejestr wyników (uzupełnia implementer i recenzent)
 | Czas ze strefą | Etap | Krok | Polecenie | Kod | Wynik (PASS/FAIL/NOT ASSESSED/BLOKADA) | Dowód (ścieżka logu) | Kto |
 |---|---|---|---|---|---|---|---|
-| 2026-11-07 ~04:55 GMT | 0 | baza | git rev-parse/status, manifest SHA256 | 0 | PASS (migawka zapisana) | D:\_SCRATCH_AI\CCGS_AAA_20261107\BASELINE_* | wykonanie |
+| 2026-11-07 ~04:55 GMT | 0 | baza | git rev-parse/status, manifest SHA256 | 0 | PASS (migawka zapisana) | <SCRATCH>\CCGS_AAA_20261107\BASELINE_* | wykonanie |
 | 2026-11-07 (UTC+1) | 1 | testy jednostkowe | zestaw testów etapu 1 w środowisku wykonania Linux (`/workspace/ccgs-aaa-stage1`) | 0 | 33 testy zaliczone. To NIE oznacza ukończenia etapu | środowisko wykonania | wykonanie |
 | 2026-11-07 (UTC+1) | 1 | przegląd | niezależny przegląd kodu etapu 1 | — | FAIL: wykryto 2 błędy, poprawki w toku; etap OTWARTY, kod niedostarczony do CCGS | raport przeglądu | przegląd |
-| 2026-11-07 (UTC+1) | 1 | smoke silnika | `-run=DataValidation` na osobnym projekcie testowym na D: | 0 | Kod wyjścia 0. To NIE jest werdykt jakości PASS (brak własnych validatorów projektu i przypadku negatywnego) | log na D: (historyczny) | wykonanie |
-| 2026-11-07 (UTC+1) | 1 | Windows/runtime | testy narzędzia na Windows i kalibracja parsera na prawdziwym logu | — | BLOKADA: zapis do `D:\...\work\tools\` odrzucony; brak testów na PC | — | wykonanie |
+| 2026-11-07 (UTC+1) | 1 | smoke silnika | `-run=DataValidation` na osobnym projekcie testowym na <SCRATCH> | 0 | Kod wyjścia 0. To NIE jest werdykt jakości PASS (brak własnych validatorów projektu i przypadku negatywnego) | log na <SCRATCH> (historyczny) | wykonanie |
+| 2026-11-07 (UTC+1) | 1 | Windows/runtime | testy narzędzia na Windows i kalibracja parsera na prawdziwym logu | — | BLOKADA: zapis do `<SCRATCH>\...\work\tools\` odrzucony; brak testów na PC | — | wykonanie |
 | 2026-11-07 (UTC+1) | 1b | validatory projektu | odczyt nagłówka `EditorValidatorBase.h` w `C:\Program Files\...` | — | BLOKADA: odczyt odrzucony; reguły naming/material/skeleton nie zaimplementowane | — | wykonanie |
 | 2026-11-07 06:15 (UTC+1) | — | plan | aktualizacja planu: izolacja wykonania, 1a, 1b, rejestr | 0 | zapisano (SHA przed zapisem zgodny z wersją autorską) | ten plik | wykonanie |
 | 2026-11-07 ~06:30 UTC+1 | 1/1b | przegląd końcowy kodu | niezależne przeglądy etapu 1 i 1b | — | Critical 0, Important 0 (otwarte); zatwierdzone jako prototyp diagnostyczny z jawnymi ograniczeniami, nie gotowa bramka | raporty przeglądów w środowisku wykonania | przegląd |
@@ -129,7 +129,7 @@ Uwaga: etap 4 da się zrobić w całości bez UE. Etapy 1, 2, 3 i 5 mają częś
 | Integracja skilli | 5 skilli + komentarze w `project.yaml`, tylko dodane akapity; akapit Provenance zachowany | brak nowych bramek; dokumentacja ≠ działająca integracja runtime |
 
 ## 6. Przegląd końcowy (po etapie 5)
-- Wszystkie testy nowych narzędzi zielone w środowisku wykonania, a istniejące testy `tools/test_*.py` (bez wgl) nie gorsze niż przed etapem 1. Linia bazowa istniejących testów: zmierzyć w etapie 1, krok 0.
+- Wszystkie testy nowych narzędzi zielone w środowisku wykonania, a istniejące testy `tools/test_*.py` (bez testu integracji ze specyfikacji 24) nie gorsze niż przed etapem 1. Linia bazowa istniejących testów: zmierzyć w etapie 1, krok 0.
 - Każdy opublikowany plik ma wpis: SHA256 przed i po. Dla zmienionych istniejących plików także SHA-1 migawki z 1a i test przywrócenia.
 - Brak zmian poza listą z manifestu i nowymi plikami etapów. Brak zmian w `VERSION`, `.bak`, D:, E:, I:, P.P.
 - Lista BLOKAD z konkretnym testem, który ich wymaga.

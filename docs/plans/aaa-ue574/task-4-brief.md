@@ -1,5 +1,5 @@
 # Etap 4 — Proweniencja i licencje Content/ i SourceArt/
-> Część planu `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (katalog główny CCGS). Obowiązują reguły R1–R8 i izolacja z pkt 1 planu: pracuj w `D:\_SCRATCH_AI\CCGS_AAA_20261107\work\`, synchronizuj na pulpit tylko przy zgodnym SHA z `BASELINE_MANIFEST.json`, bez git add/commit/reset/stash, bez `tools/wgl.py`, bez E:/I:/P.P./local bridge/ProPostacie. Werdykty i kody wyjścia: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED. Każdy brak danych = BLOKADA konkretnego testu, nigdy PASS.
+> Część planu `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (katalog główny CCGS). Obowiązują reguły R1–R8 i izolacja z pkt 1 planu: pracuj w `<SCRATCH>\CCGS_AAA_20261107\work\`, synchronizuj na pulpit tylko przy zgodnym SHA z `BASELINE_MANIFEST.json`, bez git add/commit/reset/stash, bez narzędzia integracji ze specyfikacji 24, bez dysków i projektów osobistych właściciela. Werdykty i kody wyjścia: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED. Każdy brak danych = BLOKADA konkretnego testu, nigdy PASS.
 
 ## Fakty
 `tools/third_party_check.py` (66 linii) sprawdza tylko `Plugins/*` i `Source/ThirdParty/*`. Tego zachowania NIE zmieniamy. Dodajemy osobny tryb. Dla CCGS obowiązuje zasada użytkownika: zasoby Daz offline są dopuszczone pod kontrolą Interactive Licence. Zakazu z ProPostacie NIE przenosimy.

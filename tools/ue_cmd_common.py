@@ -12,7 +12,9 @@ import subprocess
 import time
 import uuid
 
-SCRATCH = r"D:\_SCRATCH_AI"
+# Scratch root for disposable UE fixture projects. Set CCGS_SCRATCH_ROOT on the machine (for example to the
+# scratch folder on a data drive); the neutral default keeps machine-specific drive letters out of the kit.
+SCRATCH = os.environ.get("CCGS_SCRATCH_ROOT") or r"C:\_SCRATCH_AI"
 
 def inside(path, root):
     """Canonical ancestry, including symlinks/junctions on the running host."""
@@ -229,7 +231,7 @@ def execute(args, commandlet, config_path, *, engine_resolver=None, extra_flags=
         log=log_dir/('ue-'+uuid.uuid4().hex+'.log')
         console=log.with_suffix('.console.log')
         command=[str(executable),str(project),'-run='+commandlet,'-unattended',*extra_flags,
-                 '-nosplash','-NullRHI','-abslog='+str(log)]
+                 '-nosplash','-RenderOffScreen','-muteaudio','-abslog='+str(log)]
         result.update(command=command,log=str(log),console_log=str(console))
         if args.dry_run:
             return finish(0,'DRY_RUN','DRY RUN / NOT EXECUTED - asset quality NOT ASSESSED\n'+subprocess.list2cmdline(command))

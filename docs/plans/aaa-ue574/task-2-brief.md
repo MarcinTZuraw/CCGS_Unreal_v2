@@ -1,5 +1,5 @@
 # Etap 2 — Osobny raport kompilacji Blueprintów / ABP
-> Część planu `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (katalog główny CCGS). Obowiązują reguły R1–R8 i izolacja z pkt 1 planu: pracuj w `D:\_SCRATCH_AI\CCGS_AAA_20261107\work\`, synchronizuj na pulpit tylko przy zgodnym SHA z `BASELINE_MANIFEST.json`, bez git add/commit/reset/stash, bez `tools/wgl.py`, bez E:/I:/P.P./local bridge/ProPostacie. Werdykty i kody wyjścia: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED. Każdy brak danych = BLOKADA konkretnego testu, nigdy PASS.
+> Część planu `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (katalog główny CCGS). Obowiązują reguły R1–R8 i izolacja z pkt 1 planu: pracuj w `<SCRATCH>\CCGS_AAA_20261107\work\`, synchronizuj na pulpit tylko przy zgodnym SHA z `BASELINE_MANIFEST.json`, bez git add/commit/reset/stash, bez narzędzia integracji ze specyfikacji 24, bez dysków i projektów osobistych właściciela. Werdykty i kody wyjścia: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED. Każdy brak danych = BLOKADA konkretnego testu, nigdy PASS.
 
 ## Cel
 Czytelny raport „które Blueprinty/ABP się nie kompilują i dlaczego”, niezależny od pakowania. BuildCookRun kompiluje BP przy cooku, ale nie daje takiego raportu (luka G2). Przykład z życia: `ABP_ExampleHero` (brak szkieletu, nieistniejące funkcje Mover). Tego zasobu NIE używamy jako fixture.

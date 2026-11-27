@@ -3,8 +3,8 @@
 `dv_smoke_excerpt_log.txt` (named `*_log.txt` because `*.log` is gitignored; it was `dv_smoke_excerpt.log` and never reached git) contains four exact relevant log lines from the real
 UE 5.7.4 DataValidation run already performed on the isolated PC fixture.
 It is an EXCERPT, not the entire log. It does not establish checked coverage.
-Original: `D:\_SCRATCH_AI\CCGS_AAA_20261107\logs\dv-empty.log`.
-Terminal evidence: `C:\Users\marci\terminals\638986.txt`, lines 171–185.
+Original: `<SCRATCH>\CCGS_AAA_20261107\logs\dv-empty.log`.
+Terminal evidence: `<USER_HOME>\terminals\638986.txt`, lines 171–185.
 Log timestamp strings retain their original UTC zone; e.g. 04:58:49 UTC means
 05:58:49 UTC+1 on 2026-11-07. Smoke engine exit was 0 with four plugin warnings.
 No dv_pass.log or dv_fail.log was obtained. Do not rename the excerpt to PASS.

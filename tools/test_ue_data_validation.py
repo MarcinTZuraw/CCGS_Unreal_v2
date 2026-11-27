@@ -254,14 +254,15 @@ class ParserContractTests(unittest.TestCase):
 
     def test_windows_lexical_contract_only(self):
         cases = [
-            (r"D:\_SCRATCH_AI\Fixture\a.uproject", True),
-            (r"d:\_scratch_ai\Fixture\a.uproject", True),
-            (r"D:\_SCRATCH_AI_NEIGHBOR\a.uproject", False),
-            (r"D:\_SCRATCH_AI\..\live\a.uproject", False),
+            (r"X:\_SCRATCH_AI\Fixture\a.uproject", True),
+            (r"x:\_scratch_ai\Fixture\a.uproject", True),
+            (r"X:\_SCRATCH_AI_NEIGHBOR\a.uproject", False),
+            (r"X:\_SCRATCH_AI\..\live\a.uproject", False),
             (r"C:\live\a.uproject", False),
         ]
-        for path, expected in cases:
-            self.assertEqual(self.dv.windows_scratch_contract(path), expected)
+        with patch.object(self.dv.common, "SCRATCH", r"X:\_SCRATCH_AI"):
+            for path, expected in cases:
+                self.assertEqual(self.dv.windows_scratch_contract(path), expected)
         # Pure lexical tests cannot establish junction/symlink runtime safety on Windows.
 
     @staticmethod
@@ -432,7 +433,7 @@ class ProcessContractTests(unittest.TestCase):
     def test_windows_cli_path_is_not_posix_relative_filename(self):
         if os.name == "nt":
             self.skipTest("POSIX-only input rejection")
-        self.assertEqual(self.call(["run", "--uproject", r"D:\_SCRATCH_AI\A.uproject"])[0], 2)
+        self.assertEqual(self.call(["run", "--uproject", r"X:\_SCRATCH_AI\A.uproject"])[0], 2)
 
     def test_opt_in_profile_is_disabled_and_explicitly_pending(self):
         import json
