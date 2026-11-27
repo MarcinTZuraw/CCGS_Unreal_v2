@@ -8,10 +8,21 @@ Test: `python -m pytest -q tools/test_scenario_pipeline.py`.
 Only the human author approves the scenario and any scenario change. Agents never approve or decide
 on the author's behalf; they only propose and ask.
 
+## Whole scenario first
+`gate.whole-scenario`: no stage after `author.scenario` starts until the whole scenario passes
+`scenario_completeness` (checks SCN-01..SCN-12: all SC-* sections filled, every act, chapter and scene
+written, endings defined, SC-OPEN without open items, no unfinished-work markers or placeholders, version
+not `SV-DRAFT`, approval record sha256 matches). One failed check blocks everything. `per_scene` and
+`per_system` are work units after the gate only. Example that passes: `example/scenario.example.md`;
+fixture that must fail: `example/scenario.incomplete.example.md`.
+
 ## What the file holds
 | Key | Content |
 |---|---|
 | `scenario_spec` | scenario file, template, approval record, proposal path, section ids, `scenario_version` format and stamps |
+| `gates`, `scenario_completeness` | the whole-scenario gate and its machine checks (pure data for step.py) |
+| `departments`, `department_notes` | nine studio departments: lead, members, ordered `approval_chain` (see STUDIO_STRUCTURE.md) |
+| `milestones`, `milestone_rule`, `criterion_types` | seven milestones with stages, `entry_criteria`, `exit_criteria` (stable ids) |
 | `artifacts` | stable id, path globs (+ exclude), exactly one owner, readers, proposers, producing stage, sample paths |
 | `stages` | stable id `<phase>.<step>`, order, one owner, inputs, outputs, done_when, scenario scope, `hand_to`, `handoff` |
 | `agent_access` | per agent (40 + `user`): owned paths, read-only artifacts, proposals, stages |

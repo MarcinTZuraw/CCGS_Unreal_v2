@@ -1,13 +1,14 @@
 {
  "scenario_version": "SV-20260101-01",
- "note": "Example stage instances bound to scenario ids; checked by tools/test_scenario_pipeline.py",
+ "note": "Example stage instances bound to scenario ids; every instance starts only after gate.whole-scenario passes; checked by tools/test_scenario_pipeline.py",
  "approval": {
   "scenario_version": "SV-20260101-01",
   "approved_by": "user",
   "approved_at": "2026-01-01T12:00:00+00:00",
   "changed_ids": [],
   "proposals": [],
-  "previous": null
+  "previous": null,
+  "sha256": "f396f669e36add00f8a7e2bfe7729eb3679b29e7f0285fa79526cc2dbd9faf0f"
  },
  "instances": [
   {

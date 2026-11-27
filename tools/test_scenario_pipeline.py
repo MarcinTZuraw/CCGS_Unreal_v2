@@ -1,6 +1,7 @@
 """Checks the author-scenario pipeline data (.claude/docs/scenario/scenario-pipeline.yaml)
 and its example: one owner per artifact and per path, stage order and inputs, no cycles,
 scenario ids, real agents, rule wiring. Stdlib only."""
+import hashlib
 import json
 import re
 import unittest
@@ -11,6 +12,7 @@ DOC = ROOT / ".claude" / "docs" / "scenario"
 DATA = DOC / "scenario-pipeline.yaml"
 EXAMPLE_SCENARIO = DOC / "example" / "scenario.example.md"
 EXAMPLE_PLAN = DOC / "example" / "plan.example.json"
+INCOMPLETE = DOC / "example" / "scenario.incomplete.example.md"
 TEMPLATE = ROOT / ".claude" / "docs" / "templates" / "author-scenario.md"
 RULE = ROOT / ".claude" / "rules" / "author-scenario.md"
 PROTOCOL = ROOT / ".claude" / "rules" / "team-protocol.md"
@@ -59,6 +61,87 @@ def scenario_ids(path):
         if m:
             ids.append(m.group(1))
     return ids
+
+
+def completeness(text, spec, approval):
+    """Reference implementation of scenario_completeness: returns the list of failed check ids (empty = complete)."""
+    text = text.replace("\r\n", "\n")
+    lines = text.split("\n")
+    fails = set()
+    head = re.compile(spec["heading_regex"])
+    field = re.compile(spec["field_regex"])
+    blocks, cur = [], None
+    for ln in lines:
+        m = head.match(ln)
+        if m:
+            cur = {"id": m.group(2), "body": []}
+            blocks.append(cur)
+        elif cur is not None:
+            cur["body"].append(ln)
+    ids = [b["id"] for b in blocks]
+    by = {b["id"]: b for b in blocks}
+
+    def has_body(b):
+        return any(l.strip() for l in b["body"])
+
+    def fields(b):
+        out = {}
+        for l in b["body"]:
+            m = field.match(l)
+            if m:
+                out[m.group(1)] = m.group(2).strip()
+        return out
+    for s in spec["required_fixed_sections"]:
+        if ids.count(s) != 1:
+            fails.add("SCN-01")
+    for s in spec["sections_need_body"]:
+        if s not in by or not has_body(by[s]):
+            fails.add("SCN-02")
+    meta = fields(by["SC-META"]) if "SC-META" in by else {}
+    if any(not meta.get(f) for f in spec["meta_required_fields"]) or meta.get("Status") not in spec["meta_status_values"]:
+        fails.add("SCN-03")
+    acts = [i for i in ids if re.match(r"^A\d{2}$", i)]
+    chapters = [i for i in ids if re.match(r"^A\d{2}\.C\d{2}$", i)]
+    scenes = [i for i in ids if re.match(r"^A\d{2}\.C\d{2}\.S\d{2}$", i)]
+    rs = spec["required_structure"]
+    ok = len(acts) >= rs["acts_min"] and all(c.rsplit(".", 1)[0] in acts for c in chapters) and all(s.rsplit(".", 1)[0] in chapters for s in scenes)
+    ok = ok and all(sum(1 for c in chapters if c.startswith(a + ".")) >= rs["chapters_per_act_min"] for a in acts)
+    ok = ok and all(sum(1 for s in scenes if s.startswith(c + ".")) >= rs["scenes_per_chapter_min"] for c in chapters)
+    if not ok:
+        fails.add("SCN-04")
+    if any(not has_body(by[i]) for i in acts + chapters):
+        fails.add("SCN-05")
+    live, targets = [], []
+    for s in scenes:
+        f = fields(by[s])
+        if f.get("Status") not in spec["scene_status_values"]:
+            fails.add("SCN-06")
+            continue
+        if f["Status"] == "cut":
+            continue
+        live.append(s)
+        if any(not f.get(k) for k in spec["scene_required_fields"]):
+            fails.add("SCN-06")
+        targets += [x.strip() for x in f.get("Leads to", "").split(",") if x.strip()]
+    endings = []
+    if "SC-ENDINGS" in by:
+        endings = [m.group(1) for m in (re.match(spec["ending_regex"], l) for l in by["SC-ENDINGS"]["body"]) if m]
+    if any(t not in live and t not in endings for t in targets):
+        fails.add("SCN-07")
+    if len(endings) < rs["endings_min"] or any(e not in targets for e in endings):
+        fails.add("SCN-08")
+    if any(m in text for m in spec["blocking_markers"] + spec["open_question_markers"]):
+        fails.add("SCN-09")
+    if re.search(spec["placeholder_regex"], text):
+        fails.add("SCN-10")
+    m = re.match(spec["version"]["stamp_line_regex"], lines[0])
+    if not m or m.group(1) != meta.get("scenario_version"):
+        fails.add("SCN-11")
+    sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    if not approval or not m or approval.get("scenario_version") != m.group(1) or approval.get("sha256") != sha \
+            or approval.get("approved_by") != spec["approval"]["approved_by"]:
+        fails.add("SCN-12")
+    return sorted(fails)
 
 
 class Pipeline(unittest.TestCase):
@@ -163,7 +246,7 @@ class Pipeline(unittest.TestCase):
             for p in acc["owns_paths"]:
                 self.assertNotIn("{agent}", p)
             self.assertEqual(acc["stages"], [s["id"] for s in self.stages if s["owner"] == ag], ag)
-        self.assertEqual(self.d["agent_access"]["user"]["owns_artifacts"], ["author-scenario", "scenario-approval", "project-truth"])
+        self.assertEqual(self.d["agent_access"]["user"]["owns_artifacts"], ["author-scenario", "scenario-approval", "project-truth", "author-signoffs"])
         for ag in self.agents:
             for p in self.d["agent_access"][ag]["owns_paths"]:
                 self.assertFalse(p.startswith("design/scenario/") or p.startswith("production/truth/"), (ag, p))
@@ -223,10 +306,100 @@ class Pipeline(unittest.TestCase):
             for sid in h["scenario_ids"]:
                 self.assertTrue(sid == "whole" or sid in ids, sid)
 
+    # ---- whole-scenario gate
+    def test_gate_on_every_stage_after_author(self):
+        gate = self.d["gates"][0]
+        self.assertEqual(gate["id"], "gate.whole-scenario")
+        self.assertEqual(self.d["scenario_completeness"]["gate"], gate["id"])
+        for s in self.stages[1:]:
+            self.assertEqual(s["starts_only_after"], gate["id"], s["id"])
+        self.assertIsNone(self.stages[0]["starts_only_after"])
+
+    def test_no_input_chain_bypasses_the_approved_scenario(self):
+        prod = {o: s for s in self.stages for o in s["outputs"]}
+        for s in self.stages[1:]:
+            seen, todo = set(), list(s["inputs"])
+            while todo:
+                a = todo.pop()
+                if a in seen:
+                    continue
+                seen.add(a)
+                todo += prod[a]["inputs"]
+            self.assertIn("scenario-approval", seen, s["id"])
+
+    def test_completeness_spec_is_data(self):
+        c = self.d["scenario_completeness"]
+        self.assertEqual(c["required_fixed_sections"][:6], ["SC-META", "SC-PREMISE", "SC-TONE", "SC-CAST", "SC-STRUCTURE", "SC-ENDINGS"])
+        self.assertIn("SC-OPEN", c["required_fixed_sections"])
+        self.assertIn("- [ ]", c["open_question_markers"])
+        self.assertIn("SV-DRAFT", c["blocking_markers"])
+        self.assertEqual([x["id"] for x in c["checks"]], ["SCN-%02d" % i for i in range(1, 13)])
+        for a in ("acts_min", "chapters_per_act_min", "scenes_per_chapter_min", "endings_min"):
+            self.assertGreaterEqual(c["required_structure"][a], 1)
+
+    def test_example_is_complete_and_fixture_and_template_are_not(self):
+        c = self.d["scenario_completeness"]
+        plan = json.loads(EXAMPLE_PLAN.read_text(encoding="utf-8"))
+        self.assertEqual(completeness(EXAMPLE_SCENARIO.read_text(encoding="utf-8"), c, plan["approval"]), [])
+        bad = completeness(INCOMPLETE.read_text(encoding="utf-8"), c, None)
+        for chk in ("SCN-01", "SCN-02", "SCN-03", "SCN-05", "SCN-06", "SCN-07", "SCN-08", "SCN-09", "SCN-10", "SCN-11", "SCN-12"):
+            self.assertIn(chk, bad)
+        self.assertTrue(completeness(TEMPLATE.read_text(encoding="utf-8"), c, None))
+        good = EXAMPLE_SCENARIO.read_text(encoding="utf-8")
+        self.assertIn("SCN-12", completeness(good + "\n", c, plan["approval"]))
+        self.assertIn("SCN-09", completeness(good.replace("None.", "- [ ] new question"), c, plan["approval"]))
+
+    # ---- studio structure
+    def test_departments(self):
+        seen = []
+        for d in self.d["departments"]:
+            self.assertIn(d["lead"], d["members"], d["id"])
+            self.assertEqual(d["approval_chain"][0], d["lead"], d["id"])
+            for a in d["members"] + d["approval_chain"]:
+                self.assertIn(a, self.agents, d["id"])
+            seen += d["members"]
+        self.assertEqual(sorted(seen), sorted(self.agents))
+        self.assertEqual(len(seen), len(set(seen)))
+        self.assertEqual({d["id"] for d in self.d["departments"]},
+                         {"direction", "production", "game_design", "narrative", "art", "audio", "engineering", "qa", "release_liveops"})
+        for ag, acc in self.d["agent_access"].items():
+            if ag != "user":
+                self.assertIn(ag, next(d for d in self.d["departments"] if d["id"] == acc["department"])["members"])
+
+    def test_milestones(self):
+        ms = self.d["milestones"]
+        self.assertEqual([m["id"] for m in ms], ["concept", "pre_production", "vertical_slice", "alpha", "beta", "release_candidate", "gold"])
+        where = {}
+        for m in ms:
+            for sid in m["stages"]:
+                self.assertNotIn(sid, where)
+                where[sid] = m["order"]
+        self.assertEqual(set(where), {s["id"] for s in self.stages})
+        orders = [where[s["id"]] for s in self.stages]
+        self.assertEqual(orders, sorted(orders))
+        for s in self.stages:
+            self.assertEqual(ms[where[s["id"]] - 1]["id"], s["milestone"])
+        types = set(self.d["criterion_types"])
+        ids = []
+        for i, m in enumerate(ms):
+            self.assertTrue(m["exit_criteria"], m["id"])
+            for c in m["exit_criteria"] + m["entry_criteria"]:
+                self.assertIn(c["type"], types, c["id"])
+                self.assertRegex(c["id"], r"^MS-[A-Z_]+-(EX|EN)-\d{2}$")
+                ids.append(c["id"])
+                for a in c.get("approval_chain", []):
+                    self.assertIn(a, self.agents)
+            if i:
+                self.assertEqual(m["entry_criteria"][0], dict(m["entry_criteria"][0], type="milestone_exit", milestone=ms[i - 1]["id"]))
+            self.assertEqual({c["stage"] for c in m["exit_criteria"] if c["type"] == "stage_done"}, set(m["stages"]))
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertIn("scenario_gate", [c["type"] for c in ms[0]["exit_criteria"]])
+
     def test_rules_wired(self):
         rule = RULE.read_text(encoding="utf-8")
         self.assertIn("Only the human author approves the scenario", rule)
         self.assertIn("scenario-pipeline.yaml", rule)
+        self.assertIn("gate.whole-scenario", rule)
         self.assertIn("author-scenario.md", PROTOCOL.read_text(encoding="utf-8"))
         self.assertIn("author-scenario.md", (ROOT / ".claude" / "docs" / "coordination-rules.md").read_text(encoding="utf-8"))
         for p in AGENTS_DIR.glob("*.md"):

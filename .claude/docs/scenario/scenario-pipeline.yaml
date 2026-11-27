@@ -6,7 +6,7 @@
 # Test: tools/test_scenario_pipeline.py  Licence: wlasny_PP
 {
  "schema": "ccgs.scenario-pipeline/1",
- "version": "1.0.0",
+ "version": "1.1.0",
  "licence": "wlasny_PP",
  "author_rule": "Only the human author approves the scenario and any scenario change. Agents never approve or decide on the author's behalf; they only propose and ask.",
  "scenario_spec": {
@@ -83,6 +83,956 @@
   }
  },
  "glob_semantics": "paths are repo-relative with '/', case-sensitive; '*' matches inside one path segment, '**' matches zero or more whole segments, '{agent}' is one agent id segment; an artifact covers paths minus exclude; every real path must match at most one artifact",
+ "gates": [
+  {
+   "id": "gate.whole-scenario",
+   "after_stage": "author.scenario",
+   "applies_to": "every stage except author.scenario",
+   "check": "scenario_completeness",
+   "rule": "no stage after author.scenario may begin until the whole scenario is complete and approved by the author; there is no per-scene or per-act start"
+  }
+ ],
+ "scenario_completeness": {
+  "file": "design/scenario/scenario.md",
+  "gate": "gate.whole-scenario",
+  "result": "blocked when any single check fails; nothing starts on a partial scenario",
+  "normalise": "decode UTF-8, replace CRLF with LF; all checks and the sha256 use the normalised text",
+  "heading_regex": "^(#{2,4}) (SC-[A-Z]+|A\\d{2}(?:\\.C\\d{2}(?:\\.S\\d{2})?)?) [-\\u2014] (.+)$",
+  "required_fixed_sections": [
+   "SC-META",
+   "SC-PREMISE",
+   "SC-TONE",
+   "SC-CAST",
+   "SC-STRUCTURE",
+   "SC-ENDINGS",
+   "SC-OPEN"
+  ],
+  "sections_need_body": [
+   "SC-META",
+   "SC-PREMISE",
+   "SC-TONE",
+   "SC-CAST",
+   "SC-STRUCTURE",
+   "SC-ENDINGS"
+  ],
+  "body_rule": "a section, act or chapter body is the text up to the next heading; it must contain at least one non-blank line that is not a heading",
+  "meta_required_fields": [
+   "scenario_version",
+   "Game title",
+   "genre_id",
+   "Status"
+  ],
+  "meta_status_values": [
+   "complete"
+  ],
+  "required_structure": {
+   "acts_min": 1,
+   "chapters_per_act_min": 1,
+   "scenes_per_chapter_min": 1,
+   "endings_min": 1
+  },
+  "acts_need_body": true,
+  "chapters_need_body": true,
+  "field_regex": "^- ([A-Za-z][A-Za-z0-9_ ]*): (.+)$",
+  "scene_required_fields": [
+   "Status",
+   "Summary",
+   "Location",
+   "Characters",
+   "Player does",
+   "Must happen",
+   "Leads to"
+  ],
+  "scene_status_values": [
+   "planned",
+   "cut"
+  ],
+  "cut_scene_required_fields": [
+   "Status"
+  ],
+  "leads_to_rule": "every id in 'Leads to' (comma separated) is an existing scene id of a non-cut scene or an ending id",
+  "ending_regex": "^- (E\\d{2}) [-\\u2014] (.+)$",
+  "ending_rule": "SC-ENDINGS lists at least endings_min endings; every ending id is reached by at least one 'Leads to'",
+  "blocking_markers": [
+   "TBD",
+   "TODO",
+   "FIXME",
+   "???",
+   "SV-DRAFT"
+  ],
+  "open_question_markers": [
+   "- [ ]",
+   "OPEN:"
+  ],
+  "resolved_question_markers": [
+   "- [x]",
+   "- [X]"
+  ],
+  "marker_rule": "presence of any blocking or open-question marker anywhere in the file (comments included) blocks; case-sensitive substring match",
+  "placeholder_regex": "\\[[A-Za-z][^\\]\\n]+\\](?!\\()",
+  "placeholder_rule": "a bracketed template placeholder such as [title] blocks; markdown links [text](url) do not",
+  "version": {
+   "stamp_line_regex": "^<!-- scenario_version: (SV-\\d{8}-\\d{2}) -->$",
+   "stamp_line": 1,
+   "rule": "line 1 stamp matches the regex and equals the SC-META scenario_version"
+  },
+  "approval": {
+   "record": "production/truth/scenario-approval.json",
+   "approved_by": "user",
+   "rule": "record exists; scenario_version equals the stamp; sha256 equals sha256 of the normalised file; approved_by is user"
+  },
+  "checks": [
+   {
+    "id": "SCN-01",
+    "check": "every required_fixed_section heading exists exactly once"
+   },
+   {
+    "id": "SCN-02",
+    "check": "every section in sections_need_body has a body"
+   },
+   {
+    "id": "SCN-03",
+    "check": "SC-META has every meta_required_field; Status is one of meta_status_values"
+   },
+   {
+    "id": "SCN-04",
+    "check": "required_structure minimums hold; every chapter has its act, every scene its chapter"
+   },
+   {
+    "id": "SCN-05",
+    "check": "every act and chapter has a body"
+   },
+   {
+    "id": "SCN-06",
+    "check": "every non-cut scene has every scene_required_field with a value; Status in scene_status_values"
+   },
+   {
+    "id": "SCN-07",
+    "check": "leads_to_rule"
+   },
+   {
+    "id": "SCN-08",
+    "check": "ending_rule"
+   },
+   {
+    "id": "SCN-09",
+    "check": "no blocking_markers, no open_question_markers"
+   },
+   {
+    "id": "SCN-10",
+    "check": "no placeholder_regex match"
+   },
+   {
+    "id": "SCN-11",
+    "check": "version rule; the version is not SV-DRAFT"
+   },
+   {
+    "id": "SCN-12",
+    "check": "approval rule (sha256 matches)"
+   }
+  ]
+ },
+ "departments": [
+  {
+   "id": "direction",
+   "name": "Direction",
+   "lead": "creative-director",
+   "members": [
+    "creative-director",
+    "technical-director"
+   ],
+   "approval_chain": [
+    "creative-director",
+    "technical-director",
+    "producer"
+   ],
+   "aligned_from_departments_json": [
+    "directorate"
+   ]
+  },
+  {
+   "id": "production",
+   "name": "Production",
+   "lead": "producer",
+   "members": [
+    "producer",
+    "localization-lead"
+   ],
+   "approval_chain": [
+    "producer",
+    "creative-director"
+   ],
+   "aligned_from_departments_json": [
+    "directorate",
+    "production"
+   ]
+  },
+  {
+   "id": "game_design",
+   "name": "Game Design",
+   "lead": "game-designer",
+   "members": [
+    "game-designer",
+    "systems-designer",
+    "economy-designer",
+    "level-designer",
+    "ux-designer"
+   ],
+   "approval_chain": [
+    "game-designer",
+    "creative-director"
+   ],
+   "aligned_from_departments_json": [
+    "gameplay",
+    "world"
+   ]
+  },
+  {
+   "id": "narrative",
+   "name": "Narrative",
+   "lead": "narrative-director",
+   "members": [
+    "narrative-director",
+    "writer",
+    "world-builder"
+   ],
+   "approval_chain": [
+    "narrative-director",
+    "creative-director"
+   ],
+   "aligned_from_departments_json": [
+    "narrative"
+   ]
+  },
+  {
+   "id": "art",
+   "name": "Art",
+   "lead": "art-director",
+   "members": [
+    "art-director",
+    "technical-artist"
+   ],
+   "approval_chain": [
+    "art-director",
+    "creative-director"
+   ],
+   "aligned_from_departments_json": [
+    "world"
+   ]
+  },
+  {
+   "id": "audio",
+   "name": "Audio",
+   "lead": "audio-director",
+   "members": [
+    "audio-director",
+    "sound-designer"
+   ],
+   "approval_chain": [
+    "audio-director",
+    "creative-director"
+   ],
+   "aligned_from_departments_json": [
+    "audio"
+   ]
+  },
+  {
+   "id": "engineering",
+   "name": "Engineering",
+   "lead": "lead-programmer",
+   "members": [
+    "lead-programmer",
+    "engine-programmer",
+    "gameplay-programmer",
+    "ai-programmer",
+    "network-programmer",
+    "tools-programmer",
+    "ui-programmer",
+    "unreal-specialist",
+    "ue-blueprint-specialist",
+    "ue-gas-specialist",
+    "ue-replication-specialist",
+    "ue-umg-specialist",
+    "performance-analyst",
+    "devops-engineer",
+    "analytics-engineer",
+    "security-engineer",
+    "prototyper"
+   ],
+   "approval_chain": [
+    "lead-programmer",
+    "technical-director"
+   ],
+   "aligned_from_departments_json": [
+    "technical",
+    "gameplay"
+   ]
+  },
+  {
+   "id": "qa",
+   "name": "QA",
+   "lead": "qa-lead",
+   "members": [
+    "qa-lead",
+    "qa-tester",
+    "accessibility-specialist",
+    "wugiel"
+   ],
+   "approval_chain": [
+    "qa-lead",
+    "producer"
+   ],
+   "aligned_from_departments_json": [
+    "quality",
+    "wugiel"
+   ]
+  },
+  {
+   "id": "release_liveops",
+   "name": "Release / LiveOps",
+   "lead": "release-manager",
+   "members": [
+    "release-manager",
+    "live-ops-designer",
+    "community-manager"
+   ],
+   "approval_chain": [
+    "release-manager",
+    "producer"
+   ],
+   "aligned_from_departments_json": [
+    "production"
+   ]
+  }
+ ],
+ "department_notes": {
+  "source": "production/team/departments.json (team.py data, unchanged here); this block is the AAA studio view aligned to it",
+  "final_authority": "user: the human author approves the scenario, scenario changes and the author sign-offs; no department or chain approves on the author's behalf",
+  "wugiel": "member of QA for the studio view; keeps its independent reporting line to the producer and directorate (departments.json independent_of)",
+  "approval_chain_rule": "ordered agent ids: the department lead reviews first, the last id gives the studio approval; a chain never replaces the author"
+ },
+ "milestones": [
+  {
+   "id": "concept",
+   "name": "Concept",
+   "order": 1,
+   "stages": [
+    "author.scenario",
+    "concept.engine-setup",
+    "concept.game-concept",
+    "concept.narrative-canon",
+    "concept.art-bible",
+    "concept.map-systems"
+   ],
+   "entry_criteria": [
+    {
+     "id": "MS-CONCEPT-EN-01",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "approved whole scenario is still the current approved version"
+    }
+   ],
+   "exit_criteria": [
+    {
+     "id": "MS-CONCEPT-EX-01",
+     "type": "stage_done",
+     "stage": "author.scenario",
+     "optional": false,
+     "check": "stage author.scenario done"
+    },
+    {
+     "id": "MS-CONCEPT-EX-02",
+     "type": "stage_done",
+     "stage": "concept.engine-setup",
+     "optional": false,
+     "check": "stage concept.engine-setup done"
+    },
+    {
+     "id": "MS-CONCEPT-EX-03",
+     "type": "stage_done",
+     "stage": "concept.game-concept",
+     "optional": false,
+     "check": "stage concept.game-concept done"
+    },
+    {
+     "id": "MS-CONCEPT-EX-04",
+     "type": "stage_done",
+     "stage": "concept.narrative-canon",
+     "optional": false,
+     "check": "stage concept.narrative-canon done"
+    },
+    {
+     "id": "MS-CONCEPT-EX-05",
+     "type": "stage_done",
+     "stage": "concept.art-bible",
+     "optional": false,
+     "check": "stage concept.art-bible done"
+    },
+    {
+     "id": "MS-CONCEPT-EX-06",
+     "type": "stage_done",
+     "stage": "concept.map-systems",
+     "optional": false,
+     "check": "stage concept.map-systems done"
+    },
+    {
+     "id": "MS-CONCEPT-EX-07",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "whole scenario complete and approved by the author"
+    },
+    {
+     "id": "MS-CONCEPT-EX-08",
+     "type": "exit_review",
+     "record": "production/milestones/concept/exit-review.md",
+     "approval_chain": [
+      "creative-director",
+      "technical-director",
+      "producer"
+     ],
+     "check": "concept exit review approved by the direction chain"
+    },
+    {
+     "id": "MS-CONCEPT-EX-09",
+     "type": "author_signoff",
+     "record": "production/truth/milestone-concept-signoff.json",
+     "check": "the author signs off the concept"
+    }
+   ]
+  },
+  {
+   "id": "pre_production",
+   "name": "Pre-production",
+   "order": 2,
+   "stages": [
+    "systems-design.design-system",
+    "systems-design.balance",
+    "systems-design.audio-direction",
+    "systems-design.review-all-gdds",
+    "systems-design.world-locations",
+    "systems-design.narrative-content",
+    "systems-design.level-design",
+    "technical-setup.create-architecture",
+    "technical-setup.engine-config",
+    "technical-setup.architecture-decision",
+    "technical-setup.architecture-review",
+    "technical-setup.control-manifest",
+    "technical-setup.accessibility-doc",
+    "technical-setup.interaction-patterns",
+    "technical-setup.test-setup",
+    "technical-setup.ci",
+    "pre-production.asset-spec",
+    "pre-production.prototype",
+    "pre-production.create-epics",
+    "pre-production.create-stories",
+    "pre-production.sprint-plan"
+   ],
+   "entry_criteria": [
+    {
+     "id": "MS-PRE_PRODUCTION-EN-01",
+     "type": "milestone_exit",
+     "milestone": "concept",
+     "check": "every exit criterion of concept is met"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EN-02",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "approved whole scenario is still the current approved version"
+    }
+   ],
+   "exit_criteria": [
+    {
+     "id": "MS-PRE_PRODUCTION-EX-01",
+     "type": "stage_done",
+     "stage": "systems-design.design-system",
+     "optional": false,
+     "check": "stage systems-design.design-system done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-02",
+     "type": "stage_done",
+     "stage": "systems-design.balance",
+     "optional": true,
+     "check": "stage systems-design.balance done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-03",
+     "type": "stage_done",
+     "stage": "systems-design.audio-direction",
+     "optional": true,
+     "check": "stage systems-design.audio-direction done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-04",
+     "type": "stage_done",
+     "stage": "systems-design.review-all-gdds",
+     "optional": false,
+     "check": "stage systems-design.review-all-gdds done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-05",
+     "type": "stage_done",
+     "stage": "systems-design.world-locations",
+     "optional": false,
+     "check": "stage systems-design.world-locations done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-06",
+     "type": "stage_done",
+     "stage": "systems-design.narrative-content",
+     "optional": false,
+     "check": "stage systems-design.narrative-content done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-07",
+     "type": "stage_done",
+     "stage": "systems-design.level-design",
+     "optional": false,
+     "check": "stage systems-design.level-design done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-08",
+     "type": "stage_done",
+     "stage": "technical-setup.create-architecture",
+     "optional": false,
+     "check": "stage technical-setup.create-architecture done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-09",
+     "type": "stage_done",
+     "stage": "technical-setup.engine-config",
+     "optional": false,
+     "check": "stage technical-setup.engine-config done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-10",
+     "type": "stage_done",
+     "stage": "technical-setup.architecture-decision",
+     "optional": false,
+     "check": "stage technical-setup.architecture-decision done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-11",
+     "type": "stage_done",
+     "stage": "technical-setup.architecture-review",
+     "optional": false,
+     "check": "stage technical-setup.architecture-review done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-12",
+     "type": "stage_done",
+     "stage": "technical-setup.control-manifest",
+     "optional": false,
+     "check": "stage technical-setup.control-manifest done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-13",
+     "type": "stage_done",
+     "stage": "technical-setup.accessibility-doc",
+     "optional": false,
+     "check": "stage technical-setup.accessibility-doc done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-14",
+     "type": "stage_done",
+     "stage": "technical-setup.interaction-patterns",
+     "optional": false,
+     "check": "stage technical-setup.interaction-patterns done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-15",
+     "type": "stage_done",
+     "stage": "technical-setup.test-setup",
+     "optional": false,
+     "check": "stage technical-setup.test-setup done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-16",
+     "type": "stage_done",
+     "stage": "technical-setup.ci",
+     "optional": true,
+     "check": "stage technical-setup.ci done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-17",
+     "type": "stage_done",
+     "stage": "pre-production.asset-spec",
+     "optional": false,
+     "check": "stage pre-production.asset-spec done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-18",
+     "type": "stage_done",
+     "stage": "pre-production.prototype",
+     "optional": true,
+     "check": "stage pre-production.prototype done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-19",
+     "type": "stage_done",
+     "stage": "pre-production.create-epics",
+     "optional": false,
+     "check": "stage pre-production.create-epics done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-20",
+     "type": "stage_done",
+     "stage": "pre-production.create-stories",
+     "optional": false,
+     "check": "stage pre-production.create-stories done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-21",
+     "type": "stage_done",
+     "stage": "pre-production.sprint-plan",
+     "optional": false,
+     "check": "stage pre-production.sprint-plan done"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-22",
+     "type": "exit_review",
+     "record": "production/milestones/pre_production/exit-review.md",
+     "approval_chain": [
+      "producer",
+      "creative-director",
+      "technical-director"
+     ],
+     "check": "pre-production exit review approved"
+    },
+    {
+     "id": "MS-PRE_PRODUCTION-EX-23",
+     "type": "coverage",
+     "source": "production/epics/*/EPIC.md",
+     "rule": "every non-cut scene id is covered by at least one epic",
+     "check": "every scene of the approved scenario has an epic"
+    }
+   ]
+  },
+  {
+   "id": "vertical_slice",
+   "name": "Vertical slice",
+   "order": 3,
+   "stages": [
+    "production.implement",
+    "production.content"
+   ],
+   "entry_criteria": [
+    {
+     "id": "MS-VERTICAL_SLICE-EN-01",
+     "type": "milestone_exit",
+     "milestone": "pre_production",
+     "check": "every exit criterion of pre_production is met"
+    },
+    {
+     "id": "MS-VERTICAL_SLICE-EN-02",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "approved whole scenario is still the current approved version"
+    }
+   ],
+   "exit_criteria": [
+    {
+     "id": "MS-VERTICAL_SLICE-EX-01",
+     "type": "stage_done",
+     "stage": "production.implement",
+     "optional": false,
+     "check": "stage production.implement done"
+    },
+    {
+     "id": "MS-VERTICAL_SLICE-EX-02",
+     "type": "stage_done",
+     "stage": "production.content",
+     "optional": false,
+     "check": "stage production.content done"
+    },
+    {
+     "id": "MS-VERTICAL_SLICE-EX-03",
+     "type": "file_glob",
+     "glob": "production/milestones/vertical_slice/slice-scope.md",
+     "min": 1,
+     "check": "slice scope names the scene ids of the slice"
+    },
+    {
+     "id": "MS-VERTICAL_SLICE-EX-04",
+     "type": "story_status",
+     "scope": "stories whose scene ids are in the slice scope",
+     "status": "Done",
+     "check": "all slice stories done"
+    },
+    {
+     "id": "MS-VERTICAL_SLICE-EX-05",
+     "type": "command",
+     "command": "python tools/ue_run.py test --filter Genre.",
+     "expect": "exit 0, 0 failed",
+     "check": "genre automation tests pass on the slice build"
+    },
+    {
+     "id": "MS-VERTICAL_SLICE-EX-06",
+     "type": "exit_review",
+     "record": "production/milestones/vertical_slice/exit-review.md",
+     "approval_chain": [
+      "producer",
+      "creative-director",
+      "technical-director"
+     ],
+     "check": "slice at target quality, approved"
+    }
+   ]
+  },
+  {
+   "id": "alpha",
+   "name": "Alpha (feature complete)",
+   "order": 4,
+   "stages": [
+    "polish.perf-profile"
+   ],
+   "entry_criteria": [
+    {
+     "id": "MS-ALPHA-EN-01",
+     "type": "milestone_exit",
+     "milestone": "vertical_slice",
+     "check": "every exit criterion of vertical_slice is met"
+    },
+    {
+     "id": "MS-ALPHA-EN-02",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "approved whole scenario is still the current approved version"
+    }
+   ],
+   "exit_criteria": [
+    {
+     "id": "MS-ALPHA-EX-01",
+     "type": "stage_done",
+     "stage": "polish.perf-profile",
+     "optional": true,
+     "check": "stage polish.perf-profile done"
+    },
+    {
+     "id": "MS-ALPHA-EX-02",
+     "type": "story_status",
+     "scope": "all MVP stories",
+     "status": "Done",
+     "check": "every MVP system implemented"
+    },
+    {
+     "id": "MS-ALPHA-EX-03",
+     "type": "coverage",
+     "source": "design/levels/*.md",
+     "rule": "every non-cut scene id is hosted by a level with a playable map",
+     "check": "every scene playable (placeholder content allowed)"
+    },
+    {
+     "id": "MS-ALPHA-EX-04",
+     "type": "exit_review",
+     "record": "production/milestones/alpha/exit-review.md",
+     "approval_chain": [
+      "producer",
+      "technical-director",
+      "creative-director"
+     ],
+     "check": "alpha exit review approved"
+    }
+   ]
+  },
+  {
+   "id": "beta",
+   "name": "Beta (content complete)",
+   "order": 5,
+   "stages": [
+    "polish.playtest-polish",
+    "polish.security-audit"
+   ],
+   "entry_criteria": [
+    {
+     "id": "MS-BETA-EN-01",
+     "type": "milestone_exit",
+     "milestone": "alpha",
+     "check": "every exit criterion of alpha is met"
+    },
+    {
+     "id": "MS-BETA-EN-02",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "approved whole scenario is still the current approved version"
+    }
+   ],
+   "exit_criteria": [
+    {
+     "id": "MS-BETA-EX-01",
+     "type": "stage_done",
+     "stage": "polish.playtest-polish",
+     "optional": false,
+     "check": "stage polish.playtest-polish done"
+    },
+    {
+     "id": "MS-BETA-EX-02",
+     "type": "stage_done",
+     "stage": "polish.security-audit",
+     "optional": true,
+     "check": "stage polish.security-audit done"
+    },
+    {
+     "id": "MS-BETA-EX-03",
+     "type": "story_status",
+     "scope": "all stories",
+     "status": "Done",
+     "check": "all content in"
+    },
+    {
+     "id": "MS-BETA-EX-04",
+     "type": "glob_none_with",
+     "glob": "production/qa/bugs/*.md",
+     "all_of": [
+      "Severity: S1",
+      "Status: open"
+     ],
+     "check": "no open S1 bug"
+    },
+    {
+     "id": "MS-BETA-EX-05",
+     "type": "exit_review",
+     "record": "production/milestones/beta/exit-review.md",
+     "approval_chain": [
+      "qa-lead",
+      "producer",
+      "creative-director"
+     ],
+     "check": "beta exit review approved"
+    }
+   ]
+  },
+  {
+   "id": "release_candidate",
+   "name": "Release candidate",
+   "order": 6,
+   "stages": [
+    "polish.release-checklist"
+   ],
+   "entry_criteria": [
+    {
+     "id": "MS-RELEASE_CANDIDATE-EN-01",
+     "type": "milestone_exit",
+     "milestone": "beta",
+     "check": "every exit criterion of beta is met"
+    },
+    {
+     "id": "MS-RELEASE_CANDIDATE-EN-02",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "approved whole scenario is still the current approved version"
+    }
+   ],
+   "exit_criteria": [
+    {
+     "id": "MS-RELEASE_CANDIDATE-EX-01",
+     "type": "stage_done",
+     "stage": "polish.release-checklist",
+     "optional": false,
+     "check": "stage polish.release-checklist done"
+    },
+    {
+     "id": "MS-RELEASE_CANDIDATE-EX-02",
+     "type": "command",
+     "command": "python tools/ue_run.py package",
+     "expect": "exit 0 on the pinned engine, Win64 Shipping",
+     "check": "Shipping package builds"
+    },
+    {
+     "id": "MS-RELEASE_CANDIDATE-EX-03",
+     "type": "command",
+     "command": "python tools/ue_run.py launch",
+     "expect": "exit 0, 0 'Error:' lines",
+     "check": "packaged launch clean"
+    },
+    {
+     "id": "MS-RELEASE_CANDIDATE-EX-04",
+     "type": "glob_none_with",
+     "glob": "production/qa/bugs/*.md",
+     "all_of": [
+      "Status: open"
+     ],
+     "any_of": [
+      "Severity: S1",
+      "Severity: S2"
+     ],
+     "check": "no open S1/S2 bug"
+    },
+    {
+     "id": "MS-RELEASE_CANDIDATE-EX-05",
+     "type": "exit_review",
+     "record": "production/milestones/release_candidate/exit-review.md",
+     "approval_chain": [
+      "release-manager",
+      "qa-lead",
+      "producer"
+     ],
+     "check": "release checklist signed"
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "name": "Gold",
+   "order": 7,
+   "stages": [],
+   "entry_criteria": [
+    {
+     "id": "MS-GOLD-EN-01",
+     "type": "milestone_exit",
+     "milestone": "release_candidate",
+     "check": "every exit criterion of release_candidate is met"
+    },
+    {
+     "id": "MS-GOLD-EN-02",
+     "type": "scenario_gate",
+     "gate": "gate.whole-scenario",
+     "check": "approved whole scenario is still the current approved version"
+    }
+   ],
+   "exit_criteria": [
+    {
+     "id": "MS-GOLD-EX-01",
+     "type": "file_glob",
+     "glob": "production/releases/gold-*.md",
+     "min": 1,
+     "check": "gold master record (build id, engine pin, checksums)"
+    },
+    {
+     "id": "MS-GOLD-EX-02",
+     "type": "exit_review",
+     "record": "production/milestones/gold/exit-review.md",
+     "approval_chain": [
+      "release-manager",
+      "producer",
+      "creative-director",
+      "technical-director"
+     ],
+     "check": "gold review approved"
+    },
+    {
+     "id": "MS-GOLD-EX-03",
+     "type": "author_signoff",
+     "record": "production/truth/milestone-gold-signoff.json",
+     "check": "the author signs off the gold master"
+    }
+   ]
+  }
+ ],
+ "milestone_rule": "milestones run in `order`; nobody enters milestone N+1 until every exit criterion of milestone N is met; a stage belongs to exactly one milestone (production.implement and production.content repeat per sprint through alpha and beta but start in vertical_slice)",
+ "criterion_types": {
+  "stage_done": "every output artifact of `stage` has a done handoff stamped with the approved scenario_version; optional=true: done or skipped by a producer record",
+  "scenario_gate": "scenario_completeness passes for `gate`",
+  "exit_review": "`record` exists and team.py review records it approved by every id of `approval_chain` in order",
+  "author_signoff": "`record` exists with approved_by=user and the current scenario_version (written only on the author's command)",
+  "file_glob": "at least `min` files match `glob`",
+  "story_status": "every story in `scope` has `Status: <status>`",
+  "coverage": "`rule` holds for the files of `source` against the approved scenario ids",
+  "command": "`command` meets `expect`; evidence file under production/milestones/<milestone>/",
+  "glob_none_with": "no file matching `glob` contains all strings of `all_of` (and one of `any_of` when given)",
+  "milestone_exit": "every exit criterion of `milestone` is met"
+ },
  "artifacts": [
   {
    "id": "author-scenario",
@@ -1618,6 +2568,22 @@
    "note": "written only through session hooks by any agent; the producer owns the process"
   },
   {
+   "id": "author-signoffs",
+   "kind": "author",
+   "paths": [
+    "production/truth/milestone-*-signoff.json"
+   ],
+   "exclude": [],
+   "owner": "user",
+   "readers": "all",
+   "proposers": [],
+   "produced_by": null,
+   "samples": [
+    "production/truth/milestone-gold-signoff.json"
+   ],
+   "note": "Milestone sign-offs that only the author gives (concept, gold); written only on the author's command."
+  },
+  {
    "id": "production-other",
    "kind": "process",
    "paths": [
@@ -1651,7 +2617,8 @@
     "production/tasks/**",
     "production/STOP",
     "production/session-state/**",
-    "production/session-logs/**"
+    "production/session-logs/**",
+    "production/truth/milestone-*-signoff.json"
    ],
    "owner": "producer",
    "readers": "all",
@@ -1703,7 +2670,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "concept",
+   "starts_only_after": null,
+   "work_unit": "the whole scenario"
   },
   {
    "id": "concept.engine-setup",
@@ -1713,7 +2683,8 @@
    "owner": "technical-director",
    "scenario_scope": "none",
    "inputs": [
-    "project-truth"
+    "project-truth",
+    "scenario-approval"
    ],
    "outputs": [
     "project-config"
@@ -1742,7 +2713,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "concept",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "concept.game-concept",
@@ -1792,7 +2766,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "concept",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "concept.narrative-canon",
@@ -1849,7 +2826,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "concept",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "concept.art-bible",
@@ -1889,7 +2869,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "concept",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "concept.map-systems",
@@ -1925,7 +2908,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "concept",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "systems-design.design-system",
@@ -1976,7 +2962,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one system per work item, only after the gate"
   },
   {
    "id": "systems-design.balance",
@@ -2007,7 +2996,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one system per work item, only after the gate"
   },
   {
    "id": "systems-design.audio-direction",
@@ -2040,7 +3032,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "systems-design.review-all-gdds",
@@ -2079,7 +3074,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "systems-design.world-locations",
@@ -2117,7 +3115,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "systems-design.narrative-content",
@@ -2161,7 +3162,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "systems-design.level-design",
@@ -2203,7 +3207,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "technical-setup.create-architecture",
@@ -2244,7 +3251,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "technical-setup.engine-config",
@@ -2282,7 +3292,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "technical-setup.architecture-decision",
@@ -2317,7 +3330,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "technical-setup.architecture-review",
@@ -2356,7 +3372,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "technical-setup.control-manifest",
@@ -2395,7 +3414,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "technical-setup.accessibility-doc",
@@ -2430,7 +3452,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "technical-setup.interaction-patterns",
@@ -2462,7 +3487,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "technical-setup.test-setup",
@@ -2497,7 +3525,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "technical-setup.ci",
@@ -2528,7 +3559,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "pre-production.asset-spec",
@@ -2566,7 +3600,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "pre-production.prototype",
@@ -2598,7 +3635,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one system per work item, only after the gate"
   },
   {
    "id": "pre-production.create-epics",
@@ -2637,7 +3677,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "pre-production.create-stories",
@@ -2676,7 +3719,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "pre-production.sprint-plan",
@@ -2711,7 +3757,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "pre_production",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "production.implement",
@@ -2771,7 +3820,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "vertical_slice",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "production.content",
@@ -2828,7 +3880,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "vertical_slice",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "polish.perf-profile",
@@ -2860,7 +3915,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "alpha",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   },
   {
    "id": "polish.playtest-polish",
@@ -2897,7 +3955,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "beta",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "one scene id per work item, only after the gate"
   },
   {
    "id": "polish.security-audit",
@@ -2933,7 +3994,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "beta",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "not tied to scenario ids"
   },
   {
    "id": "polish.release-checklist",
@@ -2965,7 +4029,10 @@
      "stage_id",
      "artifact_ids"
     ]
-   }
+   },
+   "milestone": "release_candidate",
+   "starts_only_after": "gate.whole-scenario",
+   "work_unit": "the whole scenario"
   }
  ],
  "agent_access": {
@@ -2989,6 +4056,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3067,7 +4135,8 @@
    ],
    "stages": [
     "technical-setup.accessibility-doc"
-   ]
+   ],
+   "department": "qa"
   },
   "ai-programmer": {
    "owns_artifacts": [
@@ -3089,6 +4158,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3164,7 +4234,8 @@
    "proposes_to": [
     "system-gdds"
    ],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "analytics-engineer": {
    "owns_artifacts": [
@@ -3185,6 +4256,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3259,7 +4331,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "art-director": {
    "owns_artifacts": [
@@ -3285,6 +4358,7 @@
     "architecture-review",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3370,7 +4444,8 @@
     "concept.art-bible",
     "pre-production.asset-spec",
     "production.content"
-   ]
+   ],
+   "department": "art"
   },
   "audio-director": {
    "owns_artifacts": [
@@ -3391,6 +4466,7 @@
     "art-bible",
     "asset-specs",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3469,7 +4545,8 @@
    ],
    "stages": [
     "systems-design.audio-direction"
-   ]
+   ],
+   "department": "audio"
   },
   "community-manager": {
    "owns_artifacts": [
@@ -3491,6 +4568,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3564,7 +4642,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "release_liveops"
   },
   "creative-director": {
    "owns_artifacts": [
@@ -3591,6 +4670,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3673,7 +4753,8 @@
    "stages": [
     "concept.game-concept",
     "systems-design.review-all-gdds"
-   ]
+   ],
+   "department": "direction"
   },
   "devops-engineer": {
    "owns_artifacts": [
@@ -3695,6 +4776,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3772,7 +4854,8 @@
    ],
    "stages": [
     "technical-setup.ci"
-   ]
+   ],
+   "department": "engineering"
   },
   "economy-designer": {
    "owns_artifacts": [
@@ -3794,6 +4877,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "characters",
     "checkpoints",
     "ci-tests",
@@ -3871,7 +4955,8 @@
    ],
    "stages": [
     "systems-design.balance"
-   ]
+   ],
+   "department": "game_design"
   },
   "engine-programmer": {
    "owns_artifacts": [
@@ -3895,6 +4980,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -3970,7 +5056,8 @@
     "adrs",
     "engine-config"
    ],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "game-designer": {
    "owns_artifacts": [
@@ -3994,6 +5081,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4079,7 +5167,8 @@
    "stages": [
     "concept.map-systems",
     "systems-design.design-system"
-   ]
+   ],
+   "department": "game_design"
   },
   "gameplay-programmer": {
    "owns_artifacts": [
@@ -4101,6 +5190,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4178,7 +5268,8 @@
     "stories",
     "system-gdds"
    ],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "lead-programmer": {
    "owns_artifacts": [
@@ -4202,6 +5293,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4293,7 +5385,8 @@
    "stages": [
     "technical-setup.control-manifest",
     "production.implement"
-   ]
+   ],
+   "department": "engineering"
   },
   "level-designer": {
    "owns_artifacts": [
@@ -4317,6 +5410,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4397,7 +5491,8 @@
    ],
    "stages": [
     "systems-design.level-design"
-   ]
+   ],
+   "department": "game_design"
   },
   "live-ops-designer": {
    "owns_artifacts": [
@@ -4419,6 +5514,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4492,7 +5588,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "release_liveops"
   },
   "localization-lead": {
    "owns_artifacts": [
@@ -4516,6 +5613,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4588,7 +5686,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "production"
   },
   "narrative-director": {
    "owns_artifacts": [
@@ -4616,6 +5715,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4693,7 +5793,8 @@
    ],
    "stages": [
     "concept.narrative-canon"
-   ]
+   ],
+   "department": "narrative"
   },
   "network-programmer": {
    "owns_artifacts": [
@@ -4715,6 +5816,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4788,7 +5890,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "performance-analyst": {
    "owns_artifacts": [
@@ -4810,6 +5913,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -4885,7 +5989,8 @@
    "proposes_to": [],
    "stages": [
     "polish.perf-profile"
-   ]
+   ],
+   "department": "engineering"
   },
   "producer": {
    "owns_artifacts": [
@@ -4940,6 +6045,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "ci-tests",
@@ -5008,7 +6114,8 @@
     "pre-production.create-epics",
     "pre-production.create-stories",
     "pre-production.sprint-plan"
-   ]
+   ],
+   "department": "production"
   },
   "prototyper": {
    "owns_artifacts": [
@@ -5030,6 +6137,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5105,7 +6213,8 @@
    "proposes_to": [],
    "stages": [
     "pre-production.prototype"
-   ]
+   ],
+   "department": "engineering"
   },
   "qa-lead": {
    "owns_artifacts": [
@@ -5133,6 +6242,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5208,7 +6318,8 @@
    "stages": [
     "technical-setup.test-setup",
     "polish.playtest-polish"
-   ]
+   ],
+   "department": "qa"
   },
   "qa-tester": {
    "owns_artifacts": [],
@@ -5227,6 +6338,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5305,7 +6417,8 @@
     "qa-playtests",
     "tests"
    ],
-   "stages": []
+   "stages": [],
+   "department": "qa"
   },
   "release-manager": {
    "owns_artifacts": [
@@ -5328,6 +6441,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5403,7 +6517,8 @@
    "proposes_to": [],
    "stages": [
     "polish.release-checklist"
-   ]
+   ],
+   "department": "release_liveops"
   },
   "security-engineer": {
    "owns_artifacts": [
@@ -5426,6 +6541,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5501,7 +6617,8 @@
    "proposes_to": [],
    "stages": [
     "polish.security-audit"
-   ]
+   ],
+   "department": "engineering"
   },
   "sound-designer": {
    "owns_artifacts": [
@@ -5523,6 +6640,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5598,7 +6716,8 @@
    "proposes_to": [
     "audio-design"
    ],
-   "stages": []
+   "stages": [],
+   "department": "audio"
   },
   "systems-designer": {
    "owns_artifacts": [],
@@ -5617,6 +6736,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5695,7 +6815,8 @@
     "system-gdds",
     "systems-index"
    ],
-   "stages": []
+   "stages": [],
+   "department": "game_design"
   },
   "technical-artist": {
    "owns_artifacts": [
@@ -5719,6 +6840,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5796,7 +6918,8 @@
     "content-other",
     "source-art"
    ],
-   "stages": []
+   "stages": [],
+   "department": "art"
   },
   "technical-director": {
    "owns_artifacts": [
@@ -5826,6 +6949,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -5906,7 +7030,8 @@
     "technical-setup.create-architecture",
     "technical-setup.architecture-decision",
     "technical-setup.architecture-review"
-   ]
+   ],
+   "department": "direction"
   },
   "tools-programmer": {
    "owns_artifacts": [
@@ -5928,6 +7053,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6001,7 +7127,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "ue-blueprint-specialist": {
    "owns_artifacts": [
@@ -6023,6 +7150,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6096,7 +7224,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "ue-gas-specialist": {
    "owns_artifacts": [
@@ -6120,6 +7249,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6192,7 +7322,8 @@
     "wugiel-reports"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "ue-replication-specialist": {
    "owns_artifacts": [],
@@ -6211,6 +7342,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6287,7 +7419,8 @@
    "proposes_to": [
     "code-net"
    ],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "ue-umg-specialist": {
    "owns_artifacts": [
@@ -6309,6 +7442,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6384,7 +7518,8 @@
    "proposes_to": [
     "ux-specs"
    ],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "ui-programmer": {
    "owns_artifacts": [
@@ -6406,6 +7541,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6482,7 +7618,8 @@
     "content-ui",
     "ux-specs"
    ],
-   "stages": []
+   "stages": [],
+   "department": "engineering"
   },
   "unreal-specialist": {
    "owns_artifacts": [
@@ -6506,6 +7643,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6584,7 +7722,8 @@
    ],
    "stages": [
     "technical-setup.engine-config"
-   ]
+   ],
+   "department": "engineering"
   },
   "ux-designer": {
    "owns_artifacts": [
@@ -6606,6 +7745,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6684,7 +7824,8 @@
    ],
    "stages": [
     "technical-setup.interaction-patterns"
-   ]
+   ],
+   "department": "game_design"
   },
   "world-builder": {
    "owns_artifacts": [
@@ -6706,6 +7847,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6786,7 +7928,8 @@
    ],
    "stages": [
     "systems-design.world-locations"
-   ]
+   ],
+   "department": "narrative"
   },
   "writer": {
    "owns_artifacts": [
@@ -6810,6 +7953,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "checkpoints",
     "ci-tests",
@@ -6890,7 +8034,8 @@
    ],
    "stages": [
     "systems-design.narrative-content"
-   ]
+   ],
+   "department": "narrative"
   },
   "wugiel": {
    "owns_artifacts": [
@@ -6912,6 +8057,7 @@
     "asset-specs",
     "audio-design",
     "author-scenario",
+    "author-signoffs",
     "balance",
     "characters",
     "checkpoints",
@@ -6985,19 +8131,22 @@
     "world-locations"
    ],
    "proposes_to": [],
-   "stages": []
+   "stages": [],
+   "department": "qa"
   },
   "user": {
    "owns_artifacts": [
     "author-scenario",
     "scenario-approval",
-    "project-truth"
+    "project-truth",
+    "author-signoffs"
    ],
    "owns_paths": [
     "design/scenario/scenario.md",
     "production/truth/scenario-approval.json",
     "PROJECT_TRUTH.md",
-    "production/truth/approval.json"
+    "production/truth/approval.json",
+    "production/truth/milestone-*-signoff.json"
    ],
    "reads_artifacts": [
     "accessibility-req",
@@ -7085,7 +8234,8 @@
    "proposes_to": [],
    "stages": [
     "author.scenario"
-   ]
+   ],
+   "department": null
   }
  },
  "handoff_contract": {
@@ -7133,6 +8283,15 @@
    "every stage input is an output of an earlier stage",
    "reconcile hierarchy.json 'owns' with agent_access.owns_paths (this file is the source for game data paths)"
   ],
+  "step_py_scenario_gate": [
+   "refuse begin for every stage whose starts_only_after is gate.whole-scenario unless all scenario_completeness checks SCN-01..SCN-12 pass (one failure = blocked)",
+   "per_scene / per_system stages use scene or system ids only as work units after the gate, never as a reason to start early"
+  ],
+  "step_py_milestone_gate": [
+   "refuse begin for a stage of milestone N+1 until every exit_criteria item of milestone N is met (criterion_types)",
+   "entry_criteria of each milestone are checked the same way"
+  ],
+  "approval_chains": "a department approval follows departments[].approval_chain in order; no chain replaces the author (department_notes.final_authority)",
   "step_py_begin_gate": [
    "refuse begin for a stage when production/truth/scenario-approval.json is missing or its sha256 does not match design/scenario/scenario.md",
    "refuse when any stage input lacks a done handoff stamped with the approved scenario_version",
@@ -7146,6 +8305,9 @@
   "tests": "conflict simulations: two agents on one artifact, an unowned path, a stage before its input, a write to the scenario by an agent"
  },
  "open_decisions_for_author": [
+  "departments: align production/team/departments.json (team.py data) to the nine studio departments here, or keep both views",
+  "wugiel: QA member in the studio view with its independent reporting line - or a tenth department",
+  "author sign-offs at concept and gold (production/truth/milestone-*-signoff.json) - or only at gold",
   "project.yaml: owner technical-director (engine pin); the producer proposes project.stage changes - or a split file",
   "stories: the producer owns story files and implementers report status via handoff - or implementers may edit only the Status line",
   "whether the scenario approval is a separate record (production/truth/scenario-approval.json) or a section of the PROJECT_TRUTH approval"
