@@ -3,7 +3,7 @@
 
 Usage:
   python .claude/skills/ue-headless-tests/scripts/run_tests.py --engine 5.7|5.8|all
-         --mode boot|automation|functional|gauntlet|target [--filter F] [--render] [--timeout SEC]
+         --mode boot|automation|functional|gauntlet|target [--filter F] [--timeout SEC]
          [--uproject PATH] [--no-build] [--config project.yaml]
          [--build PATH --platform P --device D]   (target mode: packaged build)
          [--resume-on-crash [--accept-resumed-crash]] [--gauntlet-test "MyTest(foo,bar='x')"]
@@ -50,6 +50,10 @@ QUEUE_RE = re.compile(r"Automation Test Queue Empty (?P<n>\d+) tests performed")
 # UBT strings from Engine/Source/Programs/UnrealBuildTool/Platform/Windows (5.7.4 and 5.8.4), plus a generic SDK error shape.
 SDK_BLOCK_RE = re.compile(r"No available Windows SDKs found|Cannot get default Windows Sdk directory|"
                           r"Windows SDK[^\n]{0,80}(?:not (?:installed|found)|could not be found|is required)", re.I)
+# UBT rules assembly failure: two ModuleRules classes with one name across Engine/Plugins (seen on 5.7.4 after a
+# plugin port left duplicates). Not an SDK problem: FAIL "UBT RulesError" with the duplicate names.
+RULES_ERROR_RE = re.compile(r"Result: Failed \(RulesError\)|error CS0101: The namespace '<global namespace>' already contains a definition for '(\w+)'")
+RULES_DUP_RE = re.compile(r"error CS0101: The namespace '<global namespace>' already contains a definition for '(\w+)'")
 SDK_FILES = ("Include/{v}/um/Windows.h", "Include/{v}/ucrt/stdio.h", "Include/{v}/shared/sdkddkver.h",
              "Lib/{v}/um/x64/kernel32.lib", "Lib/{v}/ucrt/x64/ucrt.lib")
 PASSED_STATES = {"success", "succeeded", "passed"}
@@ -235,11 +239,13 @@ def association(uproject):
 
 # ---------------------------------------------------------------- commands
 
-def automation_cmd(engine, uproject, flt, out, render, version):
-    rhi = "-RenderOffScreen" if (render or version == "5.7") else "-nullrhi"
+def automation_cmd(engine, uproject, flt, out, render=True, version=None):
+    """Editor automation run. Always -RenderOffScreen -muteaudio: -nullrhi crashes the 5.7.4 editor
+    ("Null assigned to TNotNull") and skips rendering, so the runner never passes it on either pin.
+    `render` and `version` stay in the signature for callers written against the older interface."""
     return [str(Path(engine) / "Engine/Binaries/Win64/UnrealEditor-Cmd.exe"), str(uproject),
             '-ExecCmds=Automation RunTests %s' % flt, '-TestExit=%s' % EXIT_PHRASE,
-            "-unattended", rhi, "-nosplash", "-nopause", "-stdout", "-UTF8Output",
+            "-unattended", "-RenderOffScreen", "-muteaudio", "-nosplash", "-nopause", "-stdout", "-UTF8Output",
             "-ReportExportPath=%s" % (Path(out) / "report"), "-abslog=%s" % (Path(out) / "editor.log")]
 
 
@@ -329,7 +335,13 @@ def one_engine(version, a):
         btext = read(blog)
         if to or code != 0:
             sdk = res["windows_sdk"] or {}
-            if SDK_BLOCK_RE.search(btext) or (sdk and not sdk.get("meets_required")):
+            if RULES_ERROR_RE.search(btext):
+                dups = sorted(set(RULES_DUP_RE.findall(btext)))
+                res.update(verdict="FAIL", exit_code=code, log=str(blog), log_tail=tail(btext),
+                           reason="UBT RulesError: duplicate ModuleRules classes in engine plugins%s; move the duplicate "
+                                  "plugin copies out of Engine/Plugins (outside the project) and rebuild"
+                           % ((" (" + ", ".join(dups[:12]) + ")") if dups else ""))
+            elif SDK_BLOCK_RE.search(btext):
                 res.update(verdict="ENV_BLOCKED", exit_code=code, log=str(blog), log_tail=tail(btext),
                            reason="Windows SDK: editor build failed and no complete SDK >= %s is installed (complete: %s; incomplete: %s)"
                            % (sdk.get("required"), sdk.get("complete"), sdk.get("incomplete")))
@@ -374,7 +386,7 @@ def main(argv=None):
     ap.add_argument("--accept-resumed-crash", action="store_true", help="let tests decide after a resumed crash (default: CRASH)")
     ap.add_argument("--gauntlet-test", help="project Gauntlet test, e.g. \"MyTest(foo,bar='x')\"")
     ap.add_argument("--filter")
-    ap.add_argument("--render", action="store_true", help="use -RenderOffScreen instead of -nullrhi (always on for 5.7)")
+    ap.add_argument("--render", action="store_true", help="kept for compatibility: -RenderOffScreen -muteaudio is always used (never -nullrhi)")
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--uproject")
     ap.add_argument("--no-build", action="store_true")

@@ -1,0 +1,10 @@
+Using bundled DotNet SDK version: 8.0.412
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" ProbeEditor Win64 Development -Project=Probe.uproject -WaitMutex
+Log file: UBT-ProbeEditor-Win64-Development.txt
+Creating makefile for ProbeEditor (no existing makefile)
+<UE_ROOT>\Engine\Plugins\Marketplace\Ported\AIToolKit\Source\Rodin\Rodin.Build.cs(4,14): error CS0101: The namespace '<global namespace>' already contains a definition for 'AIToolKit'
+<UE_ROOT>\Engine\Plugins\Marketplace\Ported\EmergenceCore\Source\HashSHA256\HashSHA256.Build.cs(6,14): error CS0101: The namespace '<global namespace>' already contains a definition for 'EmergenceCore'
+<UE_ROOT>\Engine\Plugins\Marketplace\Ported\EmergenceCore\Source\HashSHA256\HashSHA256.Build.cs(8,12): error CS0111: Type 'EmergenceCore' already defines a member called 'EmergenceCore' with the same parameter types
+Expecting to find a type to be declared in a target rules named 'ProbeEditorTarget'.  This type must derive from the 'TargetRules' type defined by UnrealBuildTool.
+Result: Failed (RulesError)
+Total execution time: 4.21 seconds

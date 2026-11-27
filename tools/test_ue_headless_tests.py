@@ -110,6 +110,47 @@ class Environment(unittest.TestCase):
         self.assertEqual(s["incomplete"], ["10.0.26100.0"])
         self.assertFalse(s["meets_required"])
 
+    def test_rules_error_pattern_names_duplicates(self):
+        text = (FIX / "build_ruleserror_log.txt").read_text(encoding="utf-8")
+        self.assertTrue(rt.RULES_ERROR_RE.search(text))
+        self.assertEqual(sorted(set(rt.RULES_DUP_RE.findall(text))), ["AIToolKit", "EmergenceCore"])
+        self.assertFalse(rt.SDK_BLOCK_RE.search(text))
+
+    def run_failed_build(self, log_text, sdk):
+        """one_engine() with a failing Build.bat whose build.log is log_text; sdk = windows_sdk_status() result."""
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root, proj = Path(d) / "UE", Path(d) / "P"
+            (root / "Engine" / "Build").mkdir(parents=True)
+            (root / "Engine" / "Build" / "Build.version").write_text(
+                '{"MajorVersion": 5, "MinorVersion": 7, "PatchVersion": 4}', encoding="utf-8")
+            proj.mkdir()
+            up = proj / "P.uproject"
+            up.write_text('{"FileVersion": 3, "EngineAssociation": "5.7", "Modules": [{"Name": "P"}]}', encoding="utf-8")
+
+            def fake_run(cmd, log_path, timeout):
+                Path(log_path).write_text(log_text, encoding="utf-8")
+                return 6, False
+            import argparse
+            a = argparse.Namespace(mode="automation", filter=None, uproject=str(up), engine="5.7",
+                                   config=str(Path(d) / "project.yaml"), no_build=False, timeout=60, render=False,
+                                   build=None, platform=None, device=None, resume_on_crash=False,
+                                   accept_resumed_crash=False, gauntlet_test=None)
+            with mock.patch.object(rt, "run", side_effect=fake_run), \
+                    mock.patch.object(rt, "windows_sdk_status", return_value=sdk), \
+                    mock.patch.dict(rt.os.environ, {"UE_ROOT_5_7": str(root)}):
+                return rt.one_engine("5.7", a)
+
+    def test_failed_build_verdicts(self):
+        old_sdk = {"required": "10.0.22621.0", "complete": ["10.0.19041.0"], "incomplete": ["10.0.26100.0"], "meets_required": False}
+        rules = self.run_failed_build((FIX / "build_ruleserror_log.txt").read_text(encoding="utf-8"), old_sdk)
+        self.assertEqual(rules["verdict"], "FAIL")
+        self.assertTrue(rules["reason"].startswith("UBT RulesError"), rules["reason"])
+        compile_err = self.run_failed_build("Foo.cpp(3): error C2065: 'x': undeclared identifier\nResult: Failed (OtherCompilationError)\n", old_sdk)
+        self.assertEqual(compile_err["verdict"], "FAIL")  # an older complete SDK alone never blocks
+        sdk = self.run_failed_build((FIX / "build_sdk_error_log.txt").read_text(encoding="utf-8"), old_sdk)
+        self.assertEqual(sdk["verdict"], "ENV_BLOCKED")
+
     def test_sdk_build_error_pattern(self):
         self.assertTrue(rt.SDK_BLOCK_RE.search((FIX / "build_sdk_error_log.txt").read_text(encoding="utf-8")))
 
@@ -126,7 +167,9 @@ class Commands(unittest.TestCase):
         self.assertIn("-ExecCmds=Automation RunTests Project", cmd)
         self.assertIn("-TestExit=Automation Test Queue Empty", cmd)
         self.assertFalse(any("Quit" in c for c in cmd))
-        self.assertIn("-nullrhi", cmd)
+        self.assertIn("-RenderOffScreen", cmd)
+        self.assertIn("-muteaudio", cmd)
+        self.assertNotIn("-nullrhi", cmd)
 
     def test_57_defaults_to_render_offscreen(self):
         cmd = rt.automation_cmd("E", "P.uproject", "Project", "out", False, "5.7")
