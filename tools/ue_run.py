@@ -272,11 +272,15 @@ def cmd_new(a):
 
 
 def prep(a):
-    """Resolve (version, engine root, uproject). Version: --engine, project.yaml, then the --uproject association."""
-    version = a.engine or common.engine_version(ROOT / "project.yaml")
-    if version is None and a.uproject:
+    """Resolve (version, engine root, uproject). Version: --engine, then the --uproject association, then project.yaml.
+
+    An explicit .uproject wins over the kit's project.yaml: a 5.8 test project must build on 5.8 even when the kit pin is 5.7."""
+    version = a.engine
+    if version is None and getattr(a, "uproject", None) and Path(a.uproject).is_file():
         assoc = common.engine_association(a.uproject)
         version = assoc if assoc in PINS else None
+    if version is None:
+        version = common.engine_version(ROOT / "project.yaml")
     if version is None:
         raise Stop(2, "USAGE", "engine version unknown: pass --engine 5.7|5.8 or set engine.version in project.yaml")
     up = resolve_uproject(a, version)

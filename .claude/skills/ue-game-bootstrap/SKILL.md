@@ -48,8 +48,8 @@ If `project.yaml` `engine_plugins` has no list for the active pin, propose this 
 
 ## New project in one command (pattern proven on 5.7.4 and 5.8.4)
 
-1. `python tools/ue_run.py new --name <Name> --dir <parent dir> --engine 5.7` (or `5.8`) writes `<Name>.uproject` (EngineAssociation = pin), the game module (`Build.cs`, version-aware `Target.cs`), a C++ `A<Name>ScoreActor`, the automation test `<Name>.Score.AddTo`, `Config/DefaultEngine.ini` / `DefaultGame.ini` pointing at `/Game/Maps/L_Start`, and `Scripts/ccgs_make_start_level.py`.
-2. `python tools/ue_run.py build --uproject <dir>/<Name>/<Name>.uproject` (editor target).
+1. `python tools/ue_run.py new --name <Name> --dir <project folder> --engine 5.7` (or `5.8`) writes `<Name>.uproject` (EngineAssociation = pin), the game module (`Build.cs`, version-aware `Target.cs`), a C++ `A<Name>ScoreActor`, the automation test `<Name>.Score.AddTo`, `Config/DefaultEngine.ini` / `DefaultGame.ini` pointing at `/Game/Maps/L_Start`, and `Scripts/ccgs_make_start_level.py`.
+2. `python tools/ue_run.py build --uproject <project folder>/<Name>.uproject` (editor target; the pin comes from the `.uproject` EngineAssociation).
 3. `python tools/ue_run.py python --uproject <...>.uproject --script Scripts/ccgs_make_start_level.py`: the script creates the Blueprint `/Game/Blueprints/BP_<Name>ScoreActor` from the C++ class (BlueprintFactory, compile, save), then `/Game/Maps/L_Start` with floor, PlayerStart, light and one BP instance, saves it and writes `Saved/CCGS/start_level_result.json`. A `LogPython: Error` line is FAIL.
 4. `python tools/ue_run.py test --uproject <...>.uproject --filter <Name>.` then `package --out <archive>` and `launch --archive <archive>` (`ue-build-package`).
 

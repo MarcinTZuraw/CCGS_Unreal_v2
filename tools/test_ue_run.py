@@ -119,6 +119,21 @@ class Commands(unittest.TestCase):
             R.run(A(), ["x", "-nullrhi"], Path(self.t.name) / "l.log")
 
 
+class VersionResolution(unittest.TestCase):
+    def test_uproject_association_wins_over_kit_pin(self):
+        """Kit project.yaml says 5.7; a 5.8 .uproject passed explicitly must resolve to 5.8, not ENV_BLOCKED."""
+        with tempfile.TemporaryDirectory() as t:
+            code, _ = call("new", "--name", "Gra", "--dir", str(Path(t) / "G"), "--engine", "5.8")
+            self.assertEqual(code, 0)
+            root = fake_engine(t, "5.8")
+            import argparse
+            from unittest import mock
+            a = argparse.Namespace(engine=None, uproject=str(Path(t) / "G" / "Gra.uproject"), ue_root=str(root), dry_run=False)
+            with mock.patch.object(R.common, "engine_version", return_value="5.7"):
+                version, got_root, _up = R.prep(a)
+            self.assertEqual((version, Path(got_root)), ("5.8", root))
+
+
 class Diagnosis(unittest.TestCase):
     def test_rules_error_names_duplicates_and_fails(self):
         log = ("X.Build.cs(6,14): error CS0101: The namespace '<global namespace>' already contains a definition for 'Rodin'\n"
