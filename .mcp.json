@@ -20,6 +20,10 @@
       "env": {
         "BLENDER_MCP_PORT": "9876"
       }
+    },
+    "unreal-mcp": {
+      "type": "http",
+      "url": "http://127.0.0.1:${CCGS_UE_MCP_PORT:-8000}/mcp"
     }
   }
 }

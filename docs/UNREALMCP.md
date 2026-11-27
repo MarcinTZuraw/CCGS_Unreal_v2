@@ -12,7 +12,7 @@ Zostaje to, co zestaw już ma.
 - Modelowanie, obraz i concept art: darmowy Blender 5.2. OpenRouter nie wchodzi w skład zestawu.
 - Piny zostają Unreal Engine 5.7.4 i 5.8.4.
 
-Autor tego repozytorium pisze, że na UE 5.8 Epic ma własny, eksperymentalny serwer MCP, tylko na localhost, i że warto go sprawdzić, zanim coś się kupi. To zdanie producenta. Tego serwera tu nie włączano i nie sprawdzano.
+Autor tego repozytorium pisze, że na UE 5.8 Epic ma własny, eksperymentalny serwer MCP, tylko na localhost. Ten serwer sprawdzono 27 listopada 2026 na 5.8.4 i działa. Opis i polecenia: [UNREAL-MCP-58.md](UNREAL-MCP-58.md).
 
 ## Co idzie do kubła
 

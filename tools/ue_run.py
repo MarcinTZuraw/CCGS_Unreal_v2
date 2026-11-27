@@ -1,0 +1,518 @@
+#!/usr/bin/env python3
+"""ue_run.py - one runner for the Unreal technical chain (UE 5.7.4 / 5.8.4), stdlib only.
+
+  new      --name N --dir DIR [--engine 5.7|5.8]   new C++ game project (module, actor, Automation test, map settings)
+  build    [--target editor|game] [--config Development|DebugGame|Shipping]   UBT through Build.bat
+  python   --script FILE                           run an editor Python script headless (-RenderOffScreen -muteaudio)
+  test     [--filter F] [--mode automation|functional|boot]   Automation tests through ue-headless-tests/scripts/run_tests.py
+  package  --out DIR [--config Development|Shipping]  RunUAT BuildCookRun Win64 (build, cook, stage, pak, iostore, archive)
+  launch   --archive DIR [--seconds N]             start the packaged game headless and require a LoadMap line
+  shot     [--map /Game/Maps/X] [--copy-to PNG]    open the map in -game mode off screen, HighResShot, copy the PNG
+  mcp      [--port N] [--write FILE]               .mcp.json entry for the UE 5.8 Model Context Protocol server (5.8.4 only)
+
+Common: --engine 5.7|5.8 (default: project.yaml engine.version, else the .uproject EngineAssociation),
+--uproject PATH (default: engine.project_5_7 / engine.project_5_8 in project.local.yaml), --ue-root DIR
+(default: UE_ROOT_5_7 / UE_ROOT_5_8 / UE_ROOT, then engine.path_5_x in project.local.yaml; never stored in the repo),
+--dry-run (print the command, run nothing), --json (one JSON object on stdout).
+
+Rules: never -nullrhi (the 5.7.4 editor asserts "Null assigned to TNotNull" under it, and nothing renders); editor processes always get -RenderOffScreen
+-muteaudio -unattended -nosplash -nop4. Logs: <project>/Saved/CCGS/<engine>-<command>-<stamp>/.
+Exit: 0 PASS | 1 FAIL | 2 usage | 3 ENV_BLOCKED / NOT READY (engine, project or SDK missing, RulesError in engine plugins).
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+import ue_cmd_common as common  # noqa: E402
+
+PINS = {"5.7": "5.7.4", "5.8": "5.8.4"}
+# Target.cs settings per pin (checked in the installed UnrealBuildTool: BuildSettingsVersion.V7 and
+# EngineIncludeOrderVersion.Unreal5_8 do not exist in 5.7.4 -> CS0117; 5.7 templates emit V6 / Unreal5_7).
+TARGET_SETTINGS = {"5.7": ("V6", "Unreal5_7"), "5.8": ("V7", "Unreal5_8")}
+EDITOR_FLAGS = ["-unattended", "-nosplash", "-RenderOffScreen", "-muteaudio", "-nop4", "-stdout", "-FullStdOutLogOutput"]
+FORBIDDEN = re.compile(r"^-nullrhi$", re.I)
+TIMEOUT = int(os.environ.get("CCGS_UE_TIMEOUT") or 7200)
+NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{1,30}$")
+
+
+class Stop(Exception):
+    def __init__(self, code, verdict, message, **data):
+        super().__init__(message)
+        self.code, self.verdict, self.message, self.data = code, verdict, message, data
+
+
+# ---------------------------------------------------------------- resolution
+def local_value(key):
+    """engine.<key> from project.local.yaml (gitignored); literal scalars only."""
+    p = ROOT / "project.local.yaml"
+    try:
+        text = p.read_text(encoding="utf-8-sig")
+    except OSError:
+        return None
+    blk = re.search(r"(?m)^engine:[ \t]*(?:#.*)?$\n((?:^(?:[ \t]+.*|[ \t]*)$\n?)*)", text)
+    if not blk:
+        return None
+    m = re.search(r"(?m)^  %s:[ ]*(?:'([^']*)'|\"([^\"]*)\"|([^#\s][^#]*?))[ ]*(?:#.*)?$" % re.escape(key), blk.group(1))
+    if not m:
+        return None
+    return next(g for g in m.groups() if g is not None).strip() or None
+
+
+def resolve_root(a, version):
+    if a.ue_root:
+        root = Path(a.ue_root)
+    else:
+        env = os.environ.get("UE_ROOT_" + version.replace(".", "_"))
+        root = Path(env) if env else None
+        if root is None and os.environ.get("UE_ROOT"):
+            root = Path(os.environ["UE_ROOT"])
+        if root is None:
+            v = local_value("path_" + version.replace(".", "_")) or local_value("path")
+            root = Path(v) if v else None
+    if root is None:
+        raise Stop(3, "ENV_BLOCKED", "no engine root for %s: set UE_ROOT_%s or engine.path_%s in project.local.yaml"
+                   % (version, version.replace(".", "_"), version.replace(".", "_")))
+    if a.dry_run:
+        return root
+    build = common.engine_build_version(root)
+    if build is None:
+        raise Stop(3, "ENV_BLOCKED", "no Engine/Build/Build.version under %s" % root)
+    if build != PINS[version]:
+        raise Stop(3, "ENV_BLOCKED", "engine at %s is %s, pin for %s is %s" % (root, build, version, PINS[version]))
+    return root
+
+
+def resolve_uproject(a, version):
+    p = a.uproject or local_value("project_" + version.replace(".", "_"))
+    if not p:
+        raise Stop(2, "USAGE", "no project: pass --uproject or set engine.project_%s in project.local.yaml"
+                   % version.replace(".", "_"))
+    p = Path(p)
+    if not a.dry_run and not p.is_file():
+        raise Stop(3, "NOT_READY", "uproject not found: %s" % p)
+    return p
+
+
+def out_dir(uproject, version, cmd):
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    d = Path(uproject).parent / "Saved" / "CCGS" / ("%s-%s-%s" % (PINS[version], cmd, stamp))
+    return d
+
+
+def bat(root, name):
+    return str(Path(root) / "Engine" / "Build" / "BatchFiles" / name)
+
+
+def editor_cmd(root):
+    return str(Path(root) / "Engine" / "Binaries" / "Win64" / "UnrealEditor-Cmd.exe")
+
+
+# ---------------------------------------------------------------- running
+def run(a, argv, log, cwd=None):
+    for x in argv:
+        if FORBIDDEN.match(str(x)):
+            raise Stop(1, "FAIL", "refused: -nullrhi is never passed by this runner")
+    if a.dry_run:
+        return 0, ""
+    log.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(log, "w", encoding="utf-8", errors="replace") as fh:
+            p = subprocess.run(argv, stdout=fh, stderr=subprocess.STDOUT, cwd=cwd, timeout=TIMEOUT,
+                               stdin=subprocess.DEVNULL)
+        rc = p.returncode
+    except subprocess.TimeoutExpired:
+        raise Stop(1, "TIMEOUT", "timed out after %ss" % TIMEOUT, log=str(log))
+    except OSError as e:
+        raise Stop(3, "ENV_BLOCKED", "could not start %s: %s" % (argv[0], e), log=str(log))
+    return rc, log.read_text(encoding="utf-8", errors="replace")
+
+
+RULES_DUP = re.compile(r"error CS0101: The namespace '<global namespace>' already contains a definition for '(\w+)'")
+
+
+def ubt_diagnosis(text):
+    """Classify a failed UBT run: engine-side RulesError (duplicate ModuleRules in installed plugins),
+    missing Windows SDK, or a normal compile error."""
+    if "Result: Failed (RulesError)" in text or "RulesError" in text:
+        dups = sorted(set(RULES_DUP.findall(text)))
+        return "FAIL", 1, ("UBT RulesError: duplicate ModuleRules classes in installed engine plugins %s; "
+                           "move the duplicate plugin folder out of Engine/Plugins (not a project code error)" % dups)
+    if re.search(r"Windows SDK .*(not found|could not be found)|Unable to find .*Windows SDK|rc\.exe.*not found", text, re.I):
+        return "ENV_BLOCKED", 3, "Windows SDK missing or incomplete (see log)"
+    return "FAIL", 1, "UBT failed (see log)"
+
+
+# ---------------------------------------------------------------- commands
+LEVEL_SCRIPT = """# Generated by tools/ue_run.py new: Blueprint from the C++ actor + start map /Game/Maps/L_Start, headless.
+# Run: python tools/ue_run.py python --script Scripts/ccgs_make_start_level.py
+# Result: <project>/Saved/CCGS/start_level_result.json and the log line CCGS_START_LEVEL {...}
+import json, os
+import unreal
+
+MAP = "/Game/Maps/L_Start"
+BP = "/Game/Blueprints/BP_%(name)sScoreActor"
+res = {"blueprint": None, "compiled": False, "map": None, "actor": None, "errors": []}
+try:
+    eal = unreal.EditorAssetLibrary
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    if eal.does_asset_exist(BP):
+        bp = eal.load_asset(BP)
+    else:
+        f = unreal.BlueprintFactory()
+        f.set_editor_property("parent_class", unreal.%(name)sScoreActor)
+        bp = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+            "BP_%(name)sScoreActor", "/Game/Blueprints", unreal.Blueprint, f)
+    res["blueprint"] = bp.get_path_name() if bp else None
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    res["compiled"] = True
+    eal.save_asset(BP, only_if_is_dirty=False)
+    if eal.does_asset_exist(MAP):
+        les.load_level(MAP)
+    else:
+        les.new_level(MAP)
+        floor = eas.spawn_actor_from_object(eal.load_asset("/Engine/BasicShapes/Plane"), unreal.Vector(0, 0, 0))
+        floor.set_actor_scale3d(unreal.Vector(20, 20, 1))
+        eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(-300, 0, 120))
+        eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 500))
+        a = eas.spawn_actor_from_class(unreal.BlueprintEditorLibrary.generated_class(bp), unreal.Vector(300, 0, 50))
+        res["actor"] = a.get_class().get_name() if a else None
+    res["map"] = MAP if les.save_current_level() else "SAVE_FAILED"
+except Exception as e:  # report, never hide
+    res["errors"].append(repr(e))
+out = os.path.join(unreal.Paths.project_saved_dir(), "CCGS", "start_level_result.json")
+os.makedirs(os.path.dirname(out), exist_ok=True)
+with open(out, "w", encoding="utf-8") as fh:
+    json.dump(res, fh, indent=2)
+unreal.log("CCGS_START_LEVEL " + json.dumps(res))
+if res["errors"] or res["map"] != MAP or not res["compiled"]:
+    unreal.log_error("CCGS_START_LEVEL failed: %%s" %% json.dumps(res))
+unreal.SystemLibrary.quit_editor()
+"""
+
+
+def cmd_new(a):
+    version = a.engine or common.engine_version(ROOT / "project.yaml")
+    if version not in PINS:
+        raise Stop(2, "USAGE", "pass --engine 5.7|5.8")
+    if not NAME_RE.match(a.name or ""):
+        raise Stop(2, "USAGE", "--name must be a C++ identifier (letters, digits, _; 2-31 chars)")
+    d = Path(a.dir)
+    try:
+        if Path(d).resolve().is_relative_to(ROOT.resolve()):
+            raise Stop(2, "USAGE", "the game project must live outside the CCGS kit folder")
+    except (OSError, ValueError):
+        pass
+    if d.exists() and any(d.iterdir()):
+        raise Stop(1, "FAIL", "refused: %s is not empty (nothing is overwritten)" % d)
+    n = a.name
+    bs, io = TARGET_SETTINGS[version]
+    api = n.upper() + "_API"
+    files = {
+        n + ".uproject": json.dumps({
+            "FileVersion": 3, "EngineAssociation": version, "Category": "", "Description": "",
+            "Modules": [{"Name": n, "Type": "Runtime", "LoadingPhase": "Default"}],
+            "Plugins": [{"Name": "PythonScriptPlugin", "Enabled": True},
+                        {"Name": "EditorScriptingUtilities", "Enabled": True}]}, indent=1) + "\n",
+        "Config/DefaultEngine.ini": "[/Script/EngineSettings.GameMapsSettings]\nGameDefaultMap=/Game/Maps/L_Start.L_Start\n"
+                                    "EditorStartupMap=/Game/Maps/L_Start.L_Start\n",
+        "Config/DefaultGame.ini": "[/Script/EngineSettings.GeneralProjectSettings]\nProjectName=%s\n\n"
+                                  "[/Script/UnrealEd.ProjectPackagingSettings]\n+MapsToCook=(FilePath=\"/Game/Maps/L_Start\")\n" % n,
+        "Source/%s/%s.Build.cs" % (n, n): (
+            "using UnrealBuildTool;\n\npublic class %s : ModuleRules\n{\n\tpublic %s(ReadOnlyTargetRules Target) : base(Target)\n"
+            "\t{\n\t\tPCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;\n"
+            "\t\tPublicDependencyModuleNames.AddRange(new string[] { \"Core\", \"CoreUObject\", \"Engine\" });\n\t}\n}\n" % (n, n)),
+        "Source/%s/%s.cpp" % (n, n): '#include "Modules/ModuleManager.h"\n\nIMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, %s, "%s");\n' % (n, n),
+        "Source/%s/Public/%sScoreActor.h" % (n, n): (
+            "#pragma once\n\n#include \"CoreMinimal.h\"\n#include \"GameFramework/Actor.h\"\n#include \"%sScoreActor.generated.h\"\n\n"
+            "UCLASS(Blueprintable)\nclass %s A%sScoreActor : public AActor\n{\n\tGENERATED_BODY()\npublic:\n\tA%sScoreActor();\n\n"
+            "\tUPROPERTY(EditAnywhere, BlueprintReadWrite, Category = \"Score\")\n\tint32 Points = 10;\n\n"
+            "\tUFUNCTION(BlueprintCallable, Category = \"Score\")\n\tint32 AddTo(int32 Current) const { return Current + Points; }\n};\n"
+            % (n, api, n, n)),
+        "Source/%s/Private/%sScoreActor.cpp" % (n, n): (
+            "#include \"%sScoreActor.h\"\n\nA%sScoreActor::A%sScoreActor()\n{\n\tPrimaryActorTick.bCanEverTick = false;\n"
+            "\tRootComponent = CreateDefaultSubobject<USceneComponent>(TEXT(\"Root\"));\n}\n" % (n, n, n)),
+        "Source/%s/Private/Tests/%sScoreTest.cpp" % (n, n): (
+            "#include \"Misc/AutomationTest.h\"\n#include \"%sScoreActor.h\"\n\n#if WITH_DEV_AUTOMATION_TESTS\n\n"
+            "IMPLEMENT_SIMPLE_AUTOMATION_TEST(F%sScoreTest, \"%s.Score.AddTo\",\n"
+            "\tEAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)\n\n"
+            "bool F%sScoreTest::RunTest(const FString& Parameters)\n{\n\tconst A%sScoreActor* Defaults = GetDefault<A%sScoreActor>();\n"
+            "\tTestEqual(TEXT(\"AddTo adds Points\"), Defaults->AddTo(5), 15);\n\treturn true;\n}\n\n#endif\n"
+            % (n, n, n, n, n, n)),
+    }
+    files["Scripts/ccgs_make_start_level.py"] = LEVEL_SCRIPT % {"name": n}
+    for tname, ttype in ((n, "Game"), (n + "Editor", "Editor")):
+        files["Source/%s.Target.cs" % tname] = (
+            "using UnrealBuildTool;\nusing System.Collections.Generic;\n\npublic class %sTarget : TargetRules\n{\n"
+            "\tpublic %sTarget(TargetInfo Target) : base(Target)\n\t{\n\t\tType = TargetType.%s;\n"
+            "\t\tDefaultBuildSettings = BuildSettingsVersion.%s;\n\t\tIncludeOrderVersion = EngineIncludeOrderVersion.%s;\n"
+            "\t\tExtraModuleNames.Add(\"%s\");\n\t}\n}\n" % (tname, tname, ttype, bs, io, n))
+    if not a.dry_run:
+        for rel, txt in files.items():
+            f = d / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            with open(f, "w", encoding="utf-8", newline="\r\n") as fh:
+                fh.write(txt)
+    up = d / (n + ".uproject")
+    msg = ("project %s created for UE %s (Target.cs %s / %s); next: python tools/ue_run.py build, "
+           "then python tools/ue_run.py python --script %s" % (n, PINS[version], bs, io, d / "Scripts/ccgs_make_start_level.py"))
+    return 0, "PASS", msg, {
+        "uproject": str(up), "files": sorted(files), "engine": version,
+        "local_yaml_hint": "engine:\n  project_%s: '%s'" % (version.replace(".", "_"), str(up).replace("\\", "/"))}
+
+
+def prep(a):
+    """Resolve (version, engine root, uproject). Version: --engine, project.yaml, then the --uproject association."""
+    version = a.engine or common.engine_version(ROOT / "project.yaml")
+    if version is None and a.uproject:
+        assoc = common.engine_association(a.uproject)
+        version = assoc if assoc in PINS else None
+    if version is None:
+        raise Stop(2, "USAGE", "engine version unknown: pass --engine 5.7|5.8 or set engine.version in project.yaml")
+    up = resolve_uproject(a, version)
+    root = resolve_root(a, version)
+    if not a.dry_run:
+        assoc = common.engine_association(up)
+        if assoc and assoc != version:
+            raise Stop(3, "NOT_READY", ".uproject EngineAssociation %s does not match engine %s" % (assoc, version))
+    return version, root, up
+
+
+def cmd_build(a):
+    version, root, up = prep(a)
+    target = Path(up).stem + ("Editor" if a.target == "editor" else "")
+    od = out_dir(up, version, "build")
+    argv = [bat(root, "Build.bat"), target, "Win64", a.config, "-Project=%s" % up, "-WaitMutex"]
+    rc, text = run(a, argv, od / "ubt.log")
+    if a.dry_run:
+        return 0, "DRY_RUN", "command prepared", {"command": argv}
+    if rc == 0 and "Result: Succeeded" in text:
+        return 0, "PASS", "UBT %s succeeded on %s" % (target, PINS[version]), {"command": argv, "log": str(od / "ubt.log")}
+    verdict, code, msg = ubt_diagnosis(text)
+    return code, verdict, msg, {"command": argv, "log": str(od / "ubt.log"), "exit": rc}
+
+
+def cmd_python(a):
+    version, root, up = prep(a)
+    script = Path(a.script)
+    if not script.is_absolute() and not script.is_file() and (Path(up).parent / script).is_file():
+        script = Path(up).parent / script  # project-relative, e.g. Scripts/ccgs_make_start_level.py from `new`
+    if not a.dry_run and not script.is_file():
+        raise Stop(2, "USAGE", "script not found: %s" % script)
+    od = out_dir(up, version, "python")
+    log = od / "editor.log"
+    argv = [editor_cmd(root), str(up), "-ExecutePythonScript=%s" % script.resolve()] + EDITOR_FLAGS + ["-abslog=%s" % log]
+    rc, _ = run(a, argv, od / "stdout.log")
+    if a.dry_run:
+        return 0, "DRY_RUN", "command prepared", {"command": argv}
+    text = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
+    errs = [l for l in text.splitlines() if "LogPython: Error" in l or "appError called" in l][:10]
+    ok = rc == 0 and not errs
+    return (0 if ok else 1), ("PASS" if ok else "FAIL"), ("editor Python finished" if ok else "editor Python reported errors"), {
+        "command": argv, "log": str(log), "exit": rc, "errors": errs}
+
+
+def cmd_test(a):
+    version, root, up = prep(a)
+    script = ROOT / ".claude" / "skills" / "ue-headless-tests" / "scripts" / "run_tests.py"
+    argv = [sys.executable, str(script), "--engine", version, "--mode", a.mode, "--uproject", str(up), "--no-build"]
+    if a.filter:
+        argv += ["--filter", a.filter]
+    if a.dry_run:
+        return 0, "DRY_RUN", "command prepared", {"command": argv}
+    env = dict(os.environ)
+    env["UE_ROOT_" + version.replace(".", "_")] = str(root)
+    p = subprocess.run(argv, capture_output=True, text=True, env=env, timeout=TIMEOUT)
+    try:
+        res = json.loads(p.stdout)
+    except ValueError:
+        res = {"raw": p.stdout[-2000:], "stderr": p.stderr[-2000:]}
+    verdict = res[0].get("verdict") if isinstance(res, list) and res else "FAIL"
+    code = 0 if verdict == "PASS" else (3 if verdict == "ENV_BLOCKED" else 1)
+    return code, verdict, "run_tests.py %s" % verdict, {"command": argv, "result": res}
+
+
+def cmd_package(a):
+    version, root, up = prep(a)
+    out = Path(a.out)
+    od = out_dir(up, version, "package")
+    argv = [bat(root, "RunUAT.bat"), "BuildCookRun", "-project=%s" % up, "-platform=Win64",
+            "-clientconfig=%s" % a.config, "-build", "-cook", "-stage", "-pak", "-iostore", "-archive",
+            "-archivedirectory=%s" % out, "-utf8output", "-unattended", "-nop4"]
+    rc, text = run(a, argv, od / "uat.log")
+    if a.dry_run:
+        return 0, "DRY_RUN", "command prepared", {"command": argv}
+    if rc == 0 and "BUILD SUCCESSFUL" in text:
+        exes = [str(p) for p in out.rglob("*.exe")] if out.is_dir() else []
+        return 0, "PASS", "BuildCookRun succeeded on %s" % PINS[version], {"command": argv, "log": str(od / "uat.log"), "executables": exes}
+    if "RulesError" in text:
+        verdict, code, msg = ubt_diagnosis(text)
+        return code, verdict, msg, {"command": argv, "log": str(od / "uat.log"), "exit": rc}
+    return 1, "FAIL", "BuildCookRun failed (exit %s)" % rc, {"command": argv, "log": str(od / "uat.log"), "exit": rc}
+
+
+def find_game_exe(archive):
+    cands = [p for p in Path(archive).rglob("*.exe")
+             if p.parent.name == "Win64" and p.parent.parent.name == "Binaries" and "CrashReport" not in p.name]
+    return cands[0] if cands else None
+
+
+def cmd_launch(a):
+    """Start the packaged game off screen with a timeout; PASS needs 'LoadMap' completion and no 'Error:' lines."""
+    exe = find_game_exe(a.archive) if not a.dry_run else Path(a.archive) / "<Game>/Binaries/Win64/<Game>.exe"
+    if exe is None:
+        raise Stop(3, "NOT_READY", "no packaged <Game>/Binaries/Win64/*.exe under %s" % a.archive)
+    log = Path(a.archive) / "CCGS-launch.log"
+    argv = [str(exe), "-log", "-RenderOffScreen", "-muteaudio", "-unattended", "-nosplash", "-ExecCmds=quit",
+            "-abslog=%s" % log]
+    if a.dry_run:
+        return 0, "DRY_RUN", "command prepared", {"command": argv, "timeout_s": a.seconds}
+    try:
+        p = subprocess.run(argv, timeout=a.seconds, capture_output=True, stdin=subprocess.DEVNULL)
+        rc = p.returncode
+    except subprocess.TimeoutExpired:
+        rc = "timeout"
+    text = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
+    lines = text.splitlines()
+    maps = [l.strip() for l in lines if "LoadMap complete" in l or "Load map complete" in l][:3]
+    errors = [l.strip() for l in lines if "Error:" in l][:10]
+    ok = bool(maps) and not errors and rc == 0
+    why = "packaged game loaded a map, no Error: lines" if ok else (
+        "no 'LoadMap complete' line" if not maps else ("%d Error: line(s)" % len(errors) if errors else "exit %s" % rc))
+    return (0 if ok else 1), ("PASS" if ok else "FAIL"), why, {
+        "command": argv, "log": str(log), "exit": rc, "maps": maps, "errors": errors, "timeout_s": a.seconds}
+
+
+def cmd_shot(a):
+    """Launch the map in -game mode off screen, take HighResShot, copy the PNG, stop the process."""
+    version, root, up = prep(a)
+    shots = Path(up).parent / "Saved" / "Screenshots"
+    log = out_dir(up, version, "shot") / "game.log"
+    res = "%dx%d" % (a.width, a.height)
+    argv = [str(Path(root) / "Engine/Binaries/Win64/UnrealEditor.exe"), str(up)] + ([a.map] if a.map else []) + [
+        "-game", "-RenderOffScreen", "-muteaudio", "-unattended", "-nosplash", "-nop4", "-windowed",
+        "-ResX=%d" % a.width, "-ResY=%d" % a.height, "-ExecCmds=HighResShot %s" % res, "-abslog=%s" % log]
+    if a.dry_run:
+        return 0, "DRY_RUN", "command prepared", {"command": argv}
+    before = {q: q.stat().st_mtime for q in shots.rglob("*.png")} if shots.is_dir() else {}
+    log.parent.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    found, deadline = None, time.time() + a.seconds
+    while time.time() < deadline and proc.poll() is None:
+        time.sleep(2)
+        if shots.is_dir():
+            new = [q for q in shots.rglob("*.png") if before.get(q) != q.stat().st_mtime]
+            if new:
+                time.sleep(2)  # let the writer finish the file
+                found = max(new, key=lambda q: q.stat().st_mtime)
+                break
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(30)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+    if found is None:
+        return 1, "FAIL", "no screenshot written within %ss (see log)" % a.seconds, {"command": argv, "log": str(log)}
+    data = {"command": argv, "log": str(log), "screenshot": str(found)}
+    if a.copy_to:
+        dst = Path(a.copy_to)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(found, dst)
+        data["copied_to"] = str(dst)
+    return 0, "PASS", "screenshot %s" % (data.get("copied_to") or found), data
+
+
+def cmd_mcp(a):
+    port = a.port or int(local_value("mcp_port_5_8") or 8000)
+    if not (1024 <= port <= 65535):
+        raise Stop(2, "USAGE", "--port must be 1024-65535")
+    entry = {"type": "http", "url": "http://127.0.0.1:%d/mcp" % port}
+    data = {"mcpServers": {"unreal-mcp": entry}}
+    if a.write:
+        f = Path(a.write)
+        cur = {}
+        if f.is_file():
+            cur = json.loads(f.read_text(encoding="utf-8-sig") or "{}")
+        cur.setdefault("mcpServers", {})["unreal-mcp"] = entry
+        if not a.dry_run:
+            f.write_text(json.dumps(cur, indent=2) + "\n", encoding="utf-8")
+        data = cur
+    return 0, "PASS", ("start the 5.8.4 editor with -ModelContextProtocolStartServer -ModelContextProtocolPort=%d "
+                       "(plugins ModelContextProtocol + AllToolsets, Experimental, off by default; not on 5.7.4)" % port), {
+        "mcp": data, "editor_flags": ["-ModelContextProtocolStartServer", "-ModelContextProtocolPort=%d" % port]}
+
+
+# ---------------------------------------------------------------- cli
+def parser():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--json", action="store_true")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def common_args(p, project=True):
+        p.add_argument("--engine", choices=sorted(PINS))
+        p.add_argument("--ue-root")
+        if project:
+            p.add_argument("--uproject")
+        p.add_argument("--dry-run", action="store_true")
+        p.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+
+    p = sub.add_parser("new"); common_args(p, project=False)
+    p.add_argument("--name", required=True); p.add_argument("--dir", required=True)
+    p = sub.add_parser("build"); common_args(p)
+    p.add_argument("--target", choices=["editor", "game"], default="editor")
+    p.add_argument("--config", choices=["Development", "DebugGame", "Shipping"], default="Development")
+    p = sub.add_parser("python"); common_args(p); p.add_argument("--script", required=True)
+    p = sub.add_parser("test"); common_args(p)
+    p.add_argument("--filter"); p.add_argument("--mode", choices=["automation", "functional", "boot"], default="automation")
+    p = sub.add_parser("package"); common_args(p)
+    p.add_argument("--out", required=True); p.add_argument("--config", choices=["Development", "Shipping"], default="Development")
+    p = sub.add_parser("launch"); common_args(p, project=False)
+    p.add_argument("--archive", required=True); p.add_argument("--seconds", type=int, default=180)
+    p = sub.add_parser("shot"); common_args(p)
+    p.add_argument("--map", help="map to open, e.g. /Game/Maps/L_Start (default: GameDefaultMap)")
+    p.add_argument("--width", type=int, default=1280); p.add_argument("--height", type=int, default=720)
+    p.add_argument("--seconds", type=int, default=180)
+    p.add_argument("--copy-to", help="e.g. production/qa/evidence/<story>/01-<what>.png (relative to the current folder, the kit root)")
+    p = sub.add_parser("mcp"); common_args(p, project=False)
+    p.add_argument("--port", type=int); p.add_argument("--write")
+    return ap
+
+
+def main(argv=None):
+    ap = parser()
+    try:
+        a = ap.parse_args(argv)
+    except SystemExit as e:
+        return 2 if e.code else 0
+    fn = {"new": cmd_new, "build": cmd_build, "python": cmd_python, "test": cmd_test,
+          "package": cmd_package, "launch": cmd_launch, "shot": cmd_shot, "mcp": cmd_mcp}[a.cmd]
+    try:
+        code, verdict, msg, data = fn(a)
+    except Stop as s:
+        code, verdict, msg, data = s.code, s.verdict, s.message, s.data
+    except ValueError as e:
+        code, verdict, msg, data = 2, "USAGE", str(e), {}
+    if getattr(a, "json", False):
+        print(json.dumps({"ok": code == 0, "code": code, "verdict": verdict, "message": msg, "data": data}, indent=1, default=str))
+    else:
+        print("%s: %s" % (verdict, msg))
+        if data.get("command"):
+            print("command: " + " ".join('"%s"' % x if " " in str(x) else str(x) for x in data["command"]))
+        if data.get("log"):
+            print("log: %s" % data["log"])
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

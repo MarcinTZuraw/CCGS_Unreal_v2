@@ -55,7 +55,19 @@
       "Bash(python tools/test_team_flow.py)",
       "PowerShell(python tools/test_team_flow.py)",
       "Bash(python tools/test_toolchain.py)",
-      "PowerShell(python tools/test_toolchain.py)"
+      "PowerShell(python tools/test_toolchain.py)",
+      "Bash(python tools/ue_run.py *)",
+      "Bash(py tools/ue_run.py *)",
+      "PowerShell(python tools/ue_run.py *)",
+      "PowerShell(py tools/ue_run.py *)",
+      "Bash(python tools/ue_engine_path.py *)",
+      "Bash(py tools/ue_engine_path.py *)",
+      "PowerShell(python tools/ue_engine_path.py *)",
+      "PowerShell(py tools/ue_engine_path.py *)",
+      "Bash(python .claude/skills/ue-headless-tests/scripts/run_tests.py *)",
+      "Bash(py .claude/skills/ue-headless-tests/scripts/run_tests.py *)",
+      "PowerShell(python .claude/skills/ue-headless-tests/scripts/run_tests.py *)",
+      "PowerShell(py .claude/skills/ue-headless-tests/scripts/run_tests.py *)"
     ],
     "deny": [
       "Bash(rm -rf *)",
