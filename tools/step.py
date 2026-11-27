@@ -2,8 +2,13 @@
 """step.py - checkpoints, 2-attempt limit and STOP for agent work (stdlib only).
 Spec: docs/TEAM-SYSTEM-SPEC.md section 21 (v1.3.0 draft). Same file name and interface as the Godot variant.
 
-  begin <id> --agent A --step "title" [--category C] [--paths p1,p2] [--title T]
-                                  start the next step of checkpoint <id> (creates it); precheck: STOP, toolchain, locks
+  begin <id> --agent A --step "title" [--category C] [--paths p1,p2] [--title T] [--stage S]
+                                  start the next step of checkpoint <id> (creates it); precheck: STOP, stage order, toolchain, locks.
+                                  Stage order (tools/data_order.py): --stage S, or the stage whose outputs cover --paths, must be
+                                  open: the agent owns it, the author's scenario is approved for it and unchanged, PROJECT_TRUTH.md
+                                  is approved, every upstream handoff is accepted and stamped with the current scenario version.
+                                  Closed => exit 1, reason stage_<cause> (data.problems); no switch. Scenario first: until the whole
+                                  scenario is approved every begin is refused except kit-only --paths.
   attempt <id> [--agent A]        register attempt 1 or 2 of the current step (a 3rd call = STOP)
   fail <id> --note TEXT           the attempt failed; the 2nd failure => STOP (gap + journal + production/STOP)
   ok <id> [--files f1,f2] [--evidence p1,p2] [--verify "CMD"] [--note T] [--final]
@@ -38,6 +43,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import locks as L  # noqa: E402
 import team as T  # noqa: E402
 import toolchain as TC  # noqa: E402
+try:
+    import data_order as D  # noqa: E402
+except ImportError:  # a kit copied without tools/data_order.py (older init lists): see data_order_missing()
+    D = None
+
+
+def data_order_missing(root):
+    """Refusal text when tools/data_order.py is absent but the scenario pipeline exists (fail closed); None otherwise."""
+    if D is not None:
+        return None
+    f = os.environ.get("CCGS_PIPELINE_FILE") or os.path.join(root, ".claude", "docs", "scenario", "scenario-pipeline.yaml")
+    if os.path.isfile(f):
+        return "REFUSED [OWNERSHIP pipeline-unreadable]: %s exists but tools/data_order.py is missing - restore it (python tools/team-init.py)" % f
+    return None
 
 ENC = "utf-8"
 SPEC = "1.3"
@@ -525,6 +544,9 @@ def cmd_begin(a, root):
     stop = read_stop(root)
     if stop:
         return stop_refusal(stop)
+    r = stage_order_refusal(root, cid, agent, getattr(a, "stage", None), paths)
+    if r:
+        return r
     import gate_precheck as GP
     with T.mutex(cp_file(root, cid)):
         cp = load_cp(root, cid)
@@ -560,6 +582,52 @@ def cmd_begin(a, root):
         save_cp(root, cp)
     return good("OK: %s step %d \"%s\" started (%d attempts allowed)." % (cid, n, title, limit(cp)),
                 {"id": cid, "agent": agent, "step": n, "title": title, "created": created, "attempts_used": 0, "attempts_left": limit(cp), "max_attempts": limit(cp), "checks": checks})
+
+
+def stage_order_refusal(root, cid, agent, stage_id, paths):
+    """None when the step may start; a refusal when its stage is closed (out of order). The stage is --stage or, without
+    it, every stage whose outputs cover one of --paths. No pipeline file => no stage check. With the pipeline file the
+    scenario-first gate and the stage gates cannot be switched off by the caller."""
+    if D is None:
+        miss = data_order_missing(root)
+        if miss:
+            return refuse("stage_pipeline_unreadable", miss, {"stage": stage_id, "problems": []})
+        if stage_id:
+            raise Bad("--stage %s: tools/data_order.py is missing" % stage_id)
+        return None
+    pipe = D.load_pipeline(root)
+    if stage_id and not pipe["stages"]:
+        raise Bad("--stage %s: %s has no stage list" % (stage_id, pipe["source"]))
+    if stage_id and not D.stage_by_id(pipe, stage_id):
+        raise Bad("unknown stage %r (stages: %s)" % (stage_id, ", ".join(s["id"] for s in pipe["stages"])))
+    # Scenario first (hard gate, no flag or environment variable switches it off): until the author's whole scenario is
+    # approved and unchanged, no agent begins any step - except kit maintenance whose --paths are all outside game data.
+    sf = D.scenario_first(root, pipe) if agent not in D.authors(pipe) else None
+    if sf:
+        kit_only = bool(paths) and not stage_id and not any(
+            D.is_enforced(pipe, p) or D.stage_of(pipe, p) for p in paths)
+        if not kit_only:
+            return refuse("stage_" + sf["problem"], "REFUSED: " + D.explain_scenario_first(sf),
+                          {"id": cid, "stage": stage_id, "problems": [{"reason": sf["problem"], "detail": c} for c in
+                                                                       [x["code"] + ": " + x["detail"] for x in sf.get("completeness") or []] or [sf["problem"]]]})
+    if D.stage_mode(pipe) == "off":
+        return None
+    if stage_id:
+        if not D.stage_by_id(pipe, stage_id):
+            raise Bad("unknown stage %r (stages: %s)" % (stage_id, ", ".join(s["id"] for s in pipe["stages"])))
+        ids = [stage_id]
+    else:
+        ids = []
+        for p in paths or []:
+            s = D.stage_of(pipe, p)
+            if s and s["id"] not in ids:
+                ids.append(s["id"])
+    for sid in ids:
+        ok, probs = D.stage_gate(root, sid, agent, pipe)
+        if not ok:
+            return refuse("stage_" + probs[0]["reason"], "REFUSED: " + D.explain_gate(sid, probs),
+                          {"id": cid, "stage": sid, "problems": probs})
+    return None
 
 
 def open_step(cp, a_agent):
@@ -861,7 +929,7 @@ def cmd_validate(a, root):
 def register(add):
     S = {"action": "store_true"}
     add("begin", cmd_begin, ("id", {}), ("--agent", {}), ("--step", {"required": True}), ("--category", {}), ("--paths", {}), ("--title", {}),
-        ("--budget", {}), ("--card", {}))
+        ("--budget", {}), ("--card", {}), ("--stage", {}))
     add("attempt", cmd_attempt, ("id", {}), ("--agent", {}))
     add("fail", cmd_fail, ("id", {}), ("--agent", {}), ("--note", {"required": True}))
     add("ok", cmd_ok, ("id", {}), ("--agent", {}), ("--files", {}), ("--evidence", {}), ("--verify", {}), ("--note", {}), ("--final", S))

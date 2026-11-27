@@ -23,6 +23,16 @@
   boundary request --from A --with B --path P --task T --summary S
   boundary grant|refuse <AG-id> --by B   audio-director decides an NPC audio agreement
   boundary impacts                       project-wide effect board for technical-director
+  owner who <path> | check <agent> <path> | brief <agent> | list | reconcile | hook
+                                         data ownership from .claude/docs/scenario/scenario-pipeline.yaml (tools/data_order.py)
+  stage list | check <id> [--agent A]    stage order of the author's scenario; check exits 1 while the gate is closed
+  stage gaps                             design keys still missing for the gates (milestones, departments, completeness)
+  milestone list | check [id] | approve <criterion> --by <agent> | skip <criterion> --by producer | signoff <milestone> --by <author>
+                                         milestone entry/exit criteria; exit reviews follow the department approval_chain in order
+  scenario status | check | approve --by <author> [--changed-ids ids|whole] [--proposals SP-..] | stamp <file>... [--ids ..] [--version SV-..]
+           | stale [--strict]            only the author approves; stale lists outputs and handoffs made before a change that touches them
+  handoff new ... --stage <id> [--scenario-ids ..] [--artifacts ..]
+                                         a stage handoff: writes Stage, Scenario version, Scenario ids, Artifacts under Context
 """
 import argparse
 import contextlib
@@ -39,6 +49,20 @@ import locks as L  # noqa: E402
 import boundaries as B  # noqa: E402
 import memory_levels as M  # noqa: E402
 import governance as G  # noqa: E402
+try:
+    import data_order as D  # noqa: E402
+except ImportError:  # a kit copied without tools/data_order.py (older init lists): see data_order_missing()
+    D = None
+
+
+def data_order_missing(root):
+    """Refusal text when tools/data_order.py is absent but the scenario pipeline exists (fail closed); None otherwise."""
+    if D is not None:
+        return None
+    f = os.environ.get("CCGS_PIPELINE_FILE") or os.path.join(root, ".claude", "docs", "scenario", "scenario-pipeline.yaml")
+    if os.path.isfile(f):
+        return "REFUSED [OWNERSHIP pipeline-unreadable]: %s exists but tools/data_order.py is missing - restore it (python tools/team-init.py)" % f
+    return None
 
 KINDS = ("done", "decision", "blocker", "next", "note", "handoff", "review", "gap")
 ENC = "utf-8"
@@ -404,7 +428,12 @@ def readme(root, n, v, R):
     tier = {1: "Tier 1 - Director", 2: "Tier 2 - Department lead", 3: "Tier 3 - Specialist"}.get(v["tier"], "Tier ?")
     directs = ", ".join("`%s`" % d for d in v["directs"]) or "none"
     esc = " -> ".join("`%s`" % r for r in v["reports_to"] + v.get("consults", [])[:0]) + (" (unresolved: technical conflicts -> `technical-director`, design conflicts -> `creative-director`)" if v["tier"] > 1 else "")
-    owns = "\n".join("- `%s`" % o for o in v["owns"]) or "- (not defined - add via /gap-fill)"
+    owns_list = v["owns"]
+    with contextlib.suppress(Exception):  # the scenario pipeline is the source for game data paths when it exists
+        pipe = D.load_pipeline(root) if D else {"authoritative": False}
+        if pipe["authoritative"] and not pipe["errors"]:
+            owns_list = D.owned_patterns(pipe, n) or owns_list
+    owns = "\n".join("- `%s`" % o for o in owns_list) or "- (not defined - add via /gap-fill)"
     sk = ", ".join("`/%s`" % s for s in v["skills"])
     bound = B.readme_lines(root, n).rstrip("\n")
     bound = ("\n" + bound) if bound else ""
@@ -860,6 +889,33 @@ def card_errors(root, card):
     return err
 
 
+def stage_context(root, sender, stage_id, ids, artifacts):
+    """(context text, refusal) for a stage handoff: the four pipeline fields of handoff_contract, filled from the approved
+    scenario. The sender owns the stage or the artifacts it hands on; every artifact is an output of that stage."""
+    if D is None:
+        return None, "tools/data_order.py is missing"
+    pipe = D.load_pipeline(root)
+    stage = D.stage_by_id(pipe, stage_id)
+    if not stage:
+        return None, "unknown stage %r in %s" % (stage_id, pipe["source"])
+    st = D.scenario_status(root, pipe)
+    if not st["approved"]:
+        return None, "the author's scenario is not approved in its current form (%s)" % st["problem"]
+    outs = list(stage["outputs"])
+    mine = [x for x in outs if sender in ((D.artifact_by_id(pipe, x) or {}).get("owners") or [])]
+    if sender not in stage["owners"] and not mine:
+        return None, "%s owns neither stage %s nor any of its outputs (%s)" % (sender, stage_id, ", ".join(outs) or "-")
+    arts = [x.strip() for x in (artifacts or "").split(",") if x.strip()] or (outs if sender in stage["owners"] else mine)
+    for x in arts:
+        if x not in outs:
+            return None, "artifact %s is not an output of stage %s (outputs: %s)" % (x, stage_id, ", ".join(outs))
+        if sender not in stage["owners"] and x not in mine:
+            return None, "artifact %s belongs to %s, not %s" % (x, ",".join(D.artifact_by_id(pipe, x)["owners"]), sender)
+    sids = [x.strip() for x in (ids or "").split(",") if x.strip()] or [D.WHOLE]
+    return ("Stage / Etap: %s\nScenario version / Wersja scenariusza: %s\nScenario ids / Id scenariusza: %s\nArtifacts / Artefakty: %s" % (
+        stage_id, st["version"], ", ".join(sids), ", ".join(arts))), None
+
+
 def card_from_doc(body):
     secs = md_sections(body)
     return {h: real_content(secs.get(h, "")) for h in CARD_SECTIONS}
@@ -892,11 +948,17 @@ def cmd_handoff(a):
             print("ERROR: task card incomplete or invalid - nothing written:\n  " + "\n  ".join(errs) +
                   "\nRequired: --goal --inputs --outputs --done-when --out-of-scope --hand-to --budget (--supervisor and --escalate-to default to Who's reports_to)", file=sys.stderr)
             return 2
+        ctx = "(optional)"
+        if getattr(a, "stage", None):
+            ctx, why = stage_context(root, a.sender, a.stage, a.scenario_ids, a.artifacts)
+            if why:
+                print("ERROR: stage handoff refused - nothing written: %s" % why, file=sys.stderr)
+                return 2
         hid = "HO-%s-%s-to-%s-%s" % (now_stamp(), a.sender, a.to, slug(a.slug, 24))
         head = "---\nid: %s\nfrom: %s\nto: %s\ntask: %s\nstatus: open\ncreated: %s\nlocks_held: %s\n---\n\n# Handoff %s\n\n" % (
             hid, a.sender, a.to, a.task or "-", dt.datetime.now().strftime("%Y-%m-%d %H:%M"), a.locks or "-", hid)
         body = "".join("## %s\n%s\n\n" % (h, card[h]) for h in CARD_SECTIONS)
-        body += "## Context / Kontekst\n(optional)\n\n## Locks held / Blokady\n%s\n\n## Open questions / Otwarte pytania\n(optional; required with a reason when rejecting)\n" % (a.locks or "(none)")
+        body += "## Context / Kontekst\n" + ctx + "\n\n## Locks held / Blokady\n%s\n\n## Open questions / Otwarte pytania\n(optional; required with a reason when rejecting)\n" % (a.locks or "(none)")
         used = wr_new(P(d, hid + ".md"), head + body)
         hid = os.path.basename(used)[:-3]
         send(root, a.sender, a.to, "Handoff %s" % hid, "Full task handoff assigned to you: production/handoffs/%s.md\nAccept it with: python tools/team.py handoff set %s accepted --by %s (only after every section is filled)" % (hid, hid, a.to), kind="handoff", ref=hid)
@@ -935,6 +997,15 @@ def cmd_handoff(a):
         if miss:
             print("ERROR: handoff %s cannot become %s: empty or placeholder section(s): %s (write 'none - <why>' if there is nothing to say)" % (f[:-3], a.value, ", ".join(miss)), file=sys.stderr)
             return 2
+        if a.value in ("accepted", "done"):
+            pf = D.card_pipeline_fields(body) if D else {}
+            if pf.get("stage"):
+                st = D.scenario_status(root)
+                if D.freshness(root, pf.get("version"), pf.get("ids") or [], st) not in ("ok",):
+                    print("ERROR: stage handoff %s was made against scenario %s; the approved scenario is %s and changed ids it covers - "
+                          "the sender re-checks and hands off again (team.py handoff new ... --stage %s)" % (
+                              f[:-3], pf.get("version") or "(none)", st["version"] or "(none)", pf["stage"]), file=sys.stderr)
+                    return 2
         task = fm.get("task") or "-"
         if a.value == "done" and G.TASK_RE.match(task) and G.task_exists(root, task):
             rc, msg, _moved = G.task_finish(root, task, fm.get("from") or "")
@@ -1221,6 +1292,9 @@ def validate(root):
     err.extend(be)
     warn.extend(bw)
     err.extend(G.validate_org(root, h))
+    de, dw = D.validate(root, set(h)) if D else ([data_order_missing(root)] if data_order_missing(root) else [], [])
+    err.extend(de)
+    warn.extend(dw)
     return sorted(set(err)), warn
 
 
@@ -1443,7 +1517,258 @@ def cmd_brief(a):
     print("Rules: .claude/rules/team-protocol.md | lock before edit: python tools/locks.py acquire <path> --owner <agent> --task <id>")
     print(guard_identity_line())
     print("Project truth: %s" % G.truth_line(root))
+    dl = data_order_line(root)
+    if dl:
+        print(dl)
     return 0
+
+
+# ---------------------------------------------------------------- data order: ownership, stages, scenario
+def data_order_line(root):
+    """One line for the session banner; never raises. Empty without tools/data_order.py and without a pipeline file."""
+    if D is None:
+        return data_order_missing(root) or ""
+    try:
+        pipe = D.load_pipeline(root)
+        st = D.scenario_status(root, pipe)
+        txt = "Data order: %s (%s). Scenario %s: %s%s." % (
+            pipe["source"], D.ownership_mode(pipe), st["path"], st["version"] or "no approved version",
+            "" if st["approved"] else " - " + st["problem"])
+        if pipe["stages"]:
+            _st, rows = D.stale_artifacts(root, pipe)
+            stale = sum(r["verdict"] == "stale" for r in rows)
+            txt += " Stages: %d. Stale outputs: %d%s." % (len(pipe["stages"]), stale, " (python tools/team.py scenario stale)" if stale else "")
+        return txt
+    except Exception as e:  # noqa: BLE001 - the banner must not break the session start
+        return "Data order: unreadable (%s)" % e
+
+
+def cmd_owner(a):
+    root = L.find_root(a.root)
+    if D is None:
+        if getattr(a, "action", "") == "hook":
+            return 0
+        print("ERROR: tools/data_order.py is missing", file=sys.stderr)
+        return 2
+    pipe = D.load_pipeline(root)
+    if a.action == "hook":
+        # SubagentStart hook: never blocks; prints the agent's data-order brief as additionalContext.
+        try:
+            raw = sys.stdin.read() if sys.stdin is not None and not sys.stdin.isatty() else ""
+            data = json.loads(raw) if raw.strip() else {}
+            agent = str(data.get("agent_type") or data.get("subagent_type") or os.environ.get("CCGS_AGENT") or "").strip()
+            if agent and NAME_RE.match(agent) and agent in agent_names(root):
+                print(json.dumps({"hookSpecificOutput": {"hookEventName": data.get("hook_event_name") or "SubagentStart",
+                                                         "additionalContext": D.brief(root, agent)}}, ensure_ascii=False))
+        except Exception as e:  # noqa: BLE001 - a brief must never stop an agent from starting
+            print("data-order brief skipped: %s" % e, file=sys.stderr)
+        return 0
+    if a.action == "list":
+        print("source: %s (%s)" % (pipe["source"], D.ownership_mode(pipe)))
+        for x in pipe["artifacts"]:
+            print("%-26s %-24s %-32s %s" % (x["id"], ",".join(x["owners"]) or "-", x.get("produced_by") or "-", " ".join(x["patterns"])))
+        return 0
+    if a.action == "reconcile":
+        rows = D.reconcile(root, pipe)
+        for agent, pat, owner in rows:
+            print("hierarchy.json %s owns %s -> the pipeline gives it to %s" % (agent, pat, owner))
+        print("%d hierarchy 'owns' entr%s disagree with %s (the pipeline is the source for game data paths)" % (
+            len(rows), "y" if len(rows) == 1 else "ies", pipe["source"]))
+        return 0
+    if a.action == "who":
+        if not a.id:
+            print("usage: owner who <path>", file=sys.stderr)
+            return 2
+        rel = L.norm_rel(root, a.id)
+        o, art, conflict = D.owner_of(pipe, rel)
+        if conflict:
+            print("%s CONFLICT %s" % (rel, ", ".join("%s:%s" % (c["id"], ",".join(c["owners"])) for c in conflict)))
+            return 1
+        stg = D.stage_of(pipe, rel)
+        print("%s owner=%s artifact=%s stage=%s readers=%s" % (rel, o or "-", art["id"] if art else "-", stg["id"] if stg else "-",
+                                                              ",".join(D.readers_of(pipe, rel)) or "-"))
+        return 0 if o else 1
+    if a.action == "check":
+        if not (a.id and a.target):
+            print("usage: owner check <agent> <path>", file=sys.stderr)
+            return 2
+        check_name(a.id)
+        res = D.decide_write(root, a.id, L.norm_rel(root, a.target), pipe)
+        print(D.explain(res, a.id))
+        return 1 if res["verdict"] == "forbid" else 0
+    if a.action == "brief":
+        if not a.id:
+            print("usage: owner brief <agent>", file=sys.stderr)
+            return 2
+        print(D.brief(root, check_name(a.id)))
+        return 0
+    return 2
+
+
+def cmd_stage(a):
+    root = L.find_root(a.root)
+    if D is None:
+        if getattr(a, "action", "") == "hook":
+            return 0
+        print("ERROR: tools/data_order.py is missing", file=sys.stderr)
+        return 2
+    pipe = D.load_pipeline(root)
+    if not pipe["stages"]:
+        print("no stages in %s (stage gates are off)" % pipe["source"])
+        return 0 if a.action == "list" else 2
+    if a.action == "gaps":
+        gaps = D.design_gaps(root, pipe)
+        for g in gaps:
+            print("GAP (design data, %s): %s" % (pipe["source"], g))
+        if not gaps:
+            print("no design gaps")
+        return 0
+    if a.action == "list":
+        for s in pipe["stages"]:
+            ok, probs = D.stage_gate(root, s["id"], None, pipe)
+            print("%-4s %-40s %-24s %s" % ("%g" % s["order"], s["id"], s["owner"] or ",".join(s["owners"]) or "-",
+                                           "OPEN" if ok else "closed: " + ",".join(sorted({p["reason"] for p in probs}))))
+        return 0
+    if not D.stage_by_id(pipe, a.id or ""):
+        print("ERROR: unknown stage %r" % a.id, file=sys.stderr)
+        return 2
+    ok, probs = D.stage_gate(root, a.id, a.agent, pipe)
+    print(("STAGE %s OPEN" % a.id) if ok else D.explain_gate(a.id, probs), file=sys.stdout if ok else sys.stderr)
+    return 0 if ok else 1
+
+
+def cmd_milestone(a):
+    root = L.find_root(a.root)
+    if D is None:
+        print("ERROR: tools/data_order.py is missing", file=sys.stderr)
+        return 2
+    pipe = D.load_pipeline(root)
+    ms = D.milestones(pipe)
+    if not ms:
+        print("no milestones in %s (milestone gates are inactive; design gap - python tools/team.py stage gaps)" % pipe["source"])
+        return 0 if a.action == "list" else 2
+    if a.action in ("approve", "skip", "signoff"):
+        if not a.id or not a.by:
+            print("usage: milestone approve|skip <criterion> --by <agent> | signoff <milestone> --by <author> [--note ..]", file=sys.stderr)
+            return 2
+        fn = {"approve": lambda: D.approve_criterion(root, a.id, a.by, a.note or ""),
+              "skip": lambda: D.skip_criterion(root, a.id, a.by, a.note or ""),
+              "signoff": lambda: D.signoff_milestone(root, a.id, a.by)}[a.action]
+        rc, msg = fn()
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    ctx = D._ctx(root, pipe)
+    rc = 0
+    for m in ms:
+        if a.id and a.id != m["id"]:
+            continue
+        stages = [s["id"] for s in pipe["stages"] if D.stage_milestone(pipe, s, ms) is m]
+        print("%s %s (order %g, %d stage(s))" % (m["id"], m["name"], m["order"], len(stages)))
+        for kind in ("entry_criteria", "exit_criteria"):
+            for c in m[kind]:
+                ok, why = D.criterion_state(root, pipe, m, c, ctx)
+                if kind == "exit_criteria" and not ok:
+                    rc = 1
+                chain = D.criterion_chain(root, pipe, c, ctx["deps"]) if c.get("type") == "exit_review" else []
+                print("  %-4s %-5s %-28s %-15s%s%s" % ("MET" if ok else "OPEN", kind[:5], c["id"], c.get("type") or "-",
+                                                    (" chain " + " -> ".join(chain)) if chain else "", "" if ok else " | " + why))
+    return rc if a.action == "check" else 0
+
+
+def _csv(v):
+    return [x.strip() for x in (v or "").split(",") if x.strip()]
+
+
+def cmd_scenario(a):
+    root = L.find_root(a.root)
+    if D is None:
+        if getattr(a, "action", "") == "hook":
+            return 0
+        print("ERROR: tools/data_order.py is missing", file=sys.stderr)
+        return 2
+    pipe = D.load_pipeline(root)
+    if a.action == "status":
+        st = D.scenario_status(root, pipe)
+        print("scenario %s: %s, version %s, approved by %s at %s, changed ids %s, previous %s" % (
+            st["path"], "approved" if st["approved"] else st["problem"], st["version"] or "-", st["approved_by"] or "-",
+            st["approved_at"] or "-", ",".join(st["changed_ids"]) or "-", st["previous"] or "-"))
+        print("author: %s | approval record: %s | source: %s" % (", ".join(D.authors(pipe)), pipe["scenario"]["approval"], pipe["source"]))
+        for x in st.get("completeness") or []:
+            print("  INCOMPLETE %s: %s" % (x["code"], x["detail"]))
+        if not st["approved"] and pipe["authoritative"]:
+            print("Scenario first: no agent begins production work until the author approves the whole scenario.")
+        return 0 if st["approved"] else 1
+    if a.action == "check":
+        comp = D.scenario_completeness(root, pipe)
+        print("scenario %s: %s (acts %d, chapters %d, scenes %d)" % (pipe["scenario"]["path"], "complete" if not comp["problems"] else "INCOMPLETE",
+                                                                   comp["counts"]["acts"], comp["counts"]["chapters"], comp["counts"]["scenes"]))
+        for x in comp["problems"]:
+            print("  %s: %s" % (x["code"], x["detail"]))
+        for g in comp["gaps"]:
+            print("  design gap: %s" % g)
+        return 0 if not comp["problems"] else 1
+    if a.action == "approve":
+        if not a.by:
+            print("usage: scenario approve --by <author> [--changed-ids A01.C02,...|whole] [--proposals SP-0001,...]", file=sys.stderr)
+            return 2
+        changed = None if a.changed_ids is None else _csv(a.changed_ids)
+        rc, msg, meta = D.approve_scenario(root, a.by, changed, _csv(a.proposals))
+        print(msg, file=sys.stdout if rc == 0 else sys.stderr)
+        if rc or not meta or not meta.get("changed_ids"):
+            return rc
+        _st, rows = D.stale_artifacts(root, pipe)
+        by_owner = {}
+        for r in rows:
+            if r["verdict"] == "stale":
+                by_owner.setdefault(r["owner"] or "producer", []).append(r["path"])
+        stale_cards = D.stale_cards(root, _st)
+        for c in stale_cards:
+            by_owner.setdefault(c["from"] or "producer", []).append("production/handoffs/%s.md" % c["id"])
+        for owner, paths in sorted(by_owner.items()):
+            print("STALE for %s: %s" % (owner, ", ".join(paths[:10]) + (" ..." if len(paths) > 10 else "")))
+            if owner in agent_names(root):
+                with contextlib.suppress(OSError, ValueError):
+                    send(root, "producer", owner, "scenario %s changed %s" % (meta["scenario_version"], ",".join(meta["changed_ids"])),
+                         "The author approved scenario %s (changed ids: %s). These outputs or handoffs were made against an older "
+                         "version and cover changed ids. Re-check them against the scenario, re-stamp "
+                         "(python tools/team.py scenario stamp <file> --ids <ids>) and hand them off again with --stage:\n%s" % (
+                             meta["scenario_version"], ", ".join(meta["changed_ids"]), "\n".join("- " + p for p in paths)),
+                         kind="scenario-change")
+        return 0
+    if a.action == "stamp":
+        files = ([a.id] if a.id else []) + list(a.files or [])
+        if not files:
+            print("usage: scenario stamp <file>... [--ids A01.C01,...] [--version SV-...]", file=sys.stderr)
+            return 2
+        st = D.scenario_status(root, pipe)
+        ver = a.version or st["version"]
+        if not a.version and not st["approved"]:
+            print("REFUSED: the scenario is not approved in its current form (%s); stamp a draft with --version %s" % (st["problem"], D.DRAFT), file=sys.stderr)
+            return 1
+        rc = 0
+        for f in files:
+            rel = L.norm_rel(root, f)
+            try:
+                where = D.apply_stamp(P(root, rel), ver, _csv(a.ids))
+                print("stamped %s with %s%s" % (rel, ver, "" if where == P(root, rel) else " (sidecar %s)" % os.path.basename(where)))
+            except (OSError, ValueError) as e:
+                print("ERROR: %s: %s" % (rel, e), file=sys.stderr)
+                rc = 2
+        return rc
+    if a.action == "stale":
+        st, rows = D.stale_artifacts(root, pipe)
+        bad = [r for r in rows if r["verdict"] == "stale" or (a.strict and r["verdict"] in ("unstamped", "draft"))]
+        for r in rows:
+            if r["verdict"] != "ok":
+                print("%-10s %-56s artifact=%s owner=%s stamp=%s ids=%s" % (r["verdict"].upper(), r["path"], r["artifact"], r["owner"] or "-",
+                                                                           r["version"] or "-", ",".join(r["ids"]) or "-"))
+        cards = D.stale_cards(root, st)
+        for c in cards:
+            print("STALE      production/handoffs/%s.md stage=%s version=%s" % (c["id"], c["stage"], c["version"] or "-"))
+        print("scenario %s: %d output(s) checked, %d stale, %d unstamped; %d stale handoff(s)" % (
+            st["version"] or "-", len(rows), sum(r["verdict"] == "stale" for r in rows), sum(r["verdict"] == "unstamped" for r in rows), len(cards)))
+        return 1 if bad or cards else 0
+    return 2
 
 
 def main(argv=None):
@@ -1468,6 +1793,7 @@ def main(argv=None):
     s = sub.add_parser("inbox"); s.add_argument("agent"); s.add_argument("--mark-read", action="store_true"); s.set_defaults(fn=cmd_inbox)
     s = sub.add_parser("handoff"); s.add_argument("action", choices=("new", "list", "set", "check")); s.add_argument("id", nargs="?"); s.add_argument("value", nargs="?")
     s.add_argument("--by"); s.add_argument("--from", dest="sender"); s.add_argument("--to"); s.add_argument("--slug", default="task"); s.add_argument("--task"); s.add_argument("--locks"); s.add_argument("--status")
+    s.add_argument("--stage"); s.add_argument("--scenario-ids", dest="scenario_ids"); s.add_argument("--artifacts")
     for o in ("--supervisor", "--goal", "--inputs", "--outputs", "--done-when", "--out-of-scope", "--hand-to", "--escalate-to", "--budget"):
         s.add_argument(o)
     s.set_defaults(fn=cmd_handoff)
@@ -1485,6 +1811,15 @@ def main(argv=None):
     s = sub.add_parser("status"); s.set_defaults(fn=cmd_status)
     s = sub.add_parser("validate"); s.set_defaults(fn=cmd_validate)
     s = sub.add_parser("brief"); s.add_argument("--refresh", action="store_true"); s.set_defaults(fn=cmd_brief)
+    s = sub.add_parser("owner"); s.add_argument("action", choices=("who", "check", "brief", "list", "hook", "reconcile")); s.add_argument("id", nargs="?")
+    s.add_argument("target", nargs="?"); s.set_defaults(fn=cmd_owner)
+    s = sub.add_parser("stage"); s.add_argument("action", choices=("list", "check", "gaps")); s.add_argument("id", nargs="?")
+    s.add_argument("--agent"); s.set_defaults(fn=cmd_stage)
+    s = sub.add_parser("milestone"); s.add_argument("action", choices=("list", "check", "approve", "skip", "signoff")); s.add_argument("id", nargs="?")
+    s.add_argument("--by"); s.add_argument("--note"); s.set_defaults(fn=cmd_milestone)
+    s = sub.add_parser("scenario"); s.add_argument("action", choices=("status", "check", "approve", "stamp", "stale")); s.add_argument("id", nargs="?")
+    s.add_argument("files", nargs="*"); s.add_argument("--by"); s.add_argument("--changed-ids", dest="changed_ids"); s.add_argument("--proposals")
+    s.add_argument("--ids"); s.add_argument("--version"); s.add_argument("--strict", action="store_true"); s.set_defaults(fn=cmd_scenario)
     s = sub.add_parser("boundary")
     s.add_argument("action", choices=("check", "request", "grant", "refuse", "impacts"))
     s.add_argument("id", nargs="?")

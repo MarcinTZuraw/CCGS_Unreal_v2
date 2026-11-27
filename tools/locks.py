@@ -34,6 +34,12 @@ A boundary refusal (docs/TEAM-SYSTEM-SPEC.md section 19) writes no lock. The gua
 rules when the caller is known, including when CCGS_LOCK_MODE=off. CCGS_BOUNDARY_MODE=off skips only that check.
 A governance refusal (section 21) also writes no lock. CCGS_TRUTH_MODE=off skips only that check.
 Missing production/team/departments.json allows the write.
+Data ownership and stage order (tools/data_order.py): an identified caller may write a game-production path only when the
+pipeline file names it as that path's single owner and the stage that path belongs to is open (scenario approved, upstream
+handoff accepted and stamped with the current scenario version). acquire, guard and guard-bash refuse the rest; the refusal
+writes no lock. CCGS_OWNERSHIP_MODE=warn|off relaxes only the ownership rules; the scenario area and scenario-first
+(no game data before the author approves the whole scenario) are never relaxed. Without a pipeline file the
+legacy 'owns' lists of hierarchy.json are advisory only.
 """
 import argparse
 import contextlib
@@ -52,6 +58,20 @@ import uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boundaries as B  # noqa: E402
 import governance as G  # noqa: E402
+try:
+    import data_order as D  # noqa: E402
+except ImportError:  # a kit copied without tools/data_order.py (older init lists): see data_order_missing()
+    D = None
+
+
+def data_order_missing(root):
+    """Refusal text when tools/data_order.py is absent but the scenario pipeline exists (fail closed); None otherwise."""
+    if D is not None:
+        return None
+    f = os.environ.get("CCGS_PIPELINE_FILE") or os.path.join(root, ".claude", "docs", "scenario", "scenario-pipeline.yaml")
+    if os.path.isfile(f):
+        return "REFUSED [OWNERSHIP pipeline-unreadable]: %s exists but tools/data_order.py is missing - restore it (python tools/team-init.py)" % f
+    return None
 
 LOCK_DIR = os.path.join("production", "locks")
 CHANGE_DIR = os.path.join(LOCK_DIR, "changes")
@@ -481,6 +501,16 @@ def enqueue(root, rel, waiter, task):
 
 
 def hierarchy_owner(root, rel):
+    """Owner shown on the board: the scenario pipeline's artifact owner when it exists (source for game data paths),
+    else the longest matching 'owns' prefix of hierarchy.json."""
+    try:
+        pipe = D.load_pipeline(root) if D else {"authoritative": False}
+        if pipe["authoritative"] and not pipe["errors"]:
+            o, _a, _c = D.owner_of(pipe, fix_path(rel))
+            if o:
+                return o
+    except Exception:  # noqa: BLE001 - the board must render even with broken design data
+        pass
     fp = os.path.join(root, "production", "team", "hierarchy.json")
     try:
         with open(fp, encoding="utf-8") as f:
@@ -628,6 +658,18 @@ def cmd_acquire(a):
                 print(G.explain(gdec), file=sys.stderr)
                 rc = 1
                 break
+        miss = data_order_missing(root) if owner not in ("session", "?", "") else None
+        if miss:
+            print(miss, file=sys.stderr)
+            rc = 1
+            break
+        odec = D.decide_write(root, owner, rel) if D and owner not in ("session", "?", "") else None
+        if odec and odec["verdict"] == "forbid":
+            print(D.explain(odec, owner), file=sys.stderr)
+            rc = 1
+            break
+        if odec and odec["verdict"] == "warn":
+            print(D.explain(odec, owner), file=sys.stderr)
         st, d = acquire_one(root, rel, owner, a.task or "-", ttl, a.purpose or "", state)
         if st == "conflict":
             if d.get("owner") not in (None, "", "?", owner):
@@ -972,7 +1014,17 @@ def boundary_and_truth(root, caller, rel):
         gdec = G.decide(root, caller, rel)
         if gdec["verdict"] != "allow":
             return G.explain(gdec)
-    return None
+    return ownership_refusal(root, caller, rel)
+
+
+def ownership_refusal(root, caller, rel):
+    """Data ownership + stage gate (tools/data_order.py) for an identified caller: None (allowed or advisory) or the refusal."""
+    if not caller:
+        return None
+    if D is None:
+        return data_order_missing(root)
+    odec = D.decide_write(root, caller, rel)
+    return D.explain(odec, caller) if odec["verdict"] == "forbid" else None
 
 
 def cmd_guard(a):
@@ -1425,6 +1477,10 @@ def cmd_guard_bash(a):
         if st:
             notes.append(st[1])
         for rel in shell_write_targets(root, cwd, cmd):
+            refusal = ownership_refusal(root, caller, rel)
+            if refusal:
+                print(refusal + " (blocked shell write: %s)" % one_line_cmd(cmd), file=sys.stderr)
+                return 2
             res = evaluate(root, rel, caller, mode)
             if res is None:
                 continue

@@ -27,7 +27,7 @@ KIT_FILES = [
     "tools/locks.py", "tools/team.py", "tools/team-init.py", "tools/test_locks.py", "tools/toolchain.py", "tools/test_toolchain.py",
     "tools/step.py", "tools/gate_precheck.py", "tools/test_step.py", "tools/test_gate_precheck.py", "tools/test_concurrency.py", "tools/ask.py", "tools/test_ask.py",
     "tools/agent_mech.py", "tools/wgl.py",
-    "tools/boundaries.py", "tools/memory_levels.py", "tools/governance.py",
+    "tools/boundaries.py", "tools/memory_levels.py", "tools/governance.py", "tools/data_order.py",
     "tools/test_boundaries.py", "tools/test_memory_levels.py", "tools/test_governance.py",
     ".claude/rules/responsibility-boundaries.md",
     "production/team/boundaries.json", "production/team/departments.json",

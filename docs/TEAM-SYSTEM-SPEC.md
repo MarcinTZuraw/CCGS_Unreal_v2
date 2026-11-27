@@ -525,3 +525,65 @@ Seven packages follow the Agent Skills layout (`SKILL.md`, `references/`, `scrip
 | WU GIEL_TESTING_PROTOCOL | `.claude/skills/wugiel-testing-protocol/` | wugiel |
 
 A package does not add a project fact. The engine pins stay Unreal Engine 5.7.4 and 5.8.4. `scripts/pin.py` prints them and the project line. Sector names, crafting rules, and Proteus text stay out of `PROJECT_TRUTH.md` until a sourced decision is approved. WuGieL still files exactly four proposals to the directorate. NPC audio edits still need an agreement file under `production/agreements/`. Blueprint and C++ script execution keep `bAutoApproveScripts` false.
+
+## 29. Data order: ownership, stage order, scenario version (`tools/data_order.py`)
+
+Design data: `.claude/docs/scenario/scenario-pipeline.yaml` (schema `ccgs.scenario-pipeline/1`, owned by the design side;
+rules for agents: `.claude/rules/author-scenario.md`). `tools/data_order.py` only reads it and enforces it at run time.
+
+| Check | Where | Refusal |
+|---|---|---|
+| A write to a game-data path belongs to its artifact owner (`paths` minus `exclude`, `{agent}` = that agent) | `locks.py acquire`, `guard`, `guard-bash` (hook `lock-guard.sh`) | `OWNERSHIP not-owner`, `unowned-path`, `ownership-conflict` |
+| No agent writes anything under `design/scenario/` or the approval record production/truth/scenario-approval.json (agents propose via `production/team/<agent>/proposals/scenario/SP-*.md`) | same | `OWNERSHIP scenario-author-only` |
+| Scenario first: no game-data write by an agent before the author approves the whole scenario (own workspace and proposals excepted; no mode relaxes it) | same | `OWNERSHIP scenario-first` |
+| A write to an artifact whose producing stage is closed | same | `OWNERSHIP stage-gate` |
+| Any step before the whole scenario is approved (every agent, every stage after `author.scenario`; only kit-only `--paths` pass) | `step.py begin` | exit 1, `stage_scenario_*` |
+| A step of a closed stage (`--stage S`, or the stage of `--paths`) | `step.py begin` | exit 1, `stage_<reason>` |
+| A stage of milestone M before every exit criterion of the earlier milestones is met and signed along its approval path | `step.py begin`, guard | `milestone_exit` |
+| Real path in two artifacts, unowned game-data file, unknown owner, stage without one owner, input from a later stage, author is an agent | `team.py validate` | ERROR |
+| A stage handoff made against an older scenario that changed its ids | `team.py handoff set ... accepted/done` | exit 2 |
+
+A stage opens when the caller owns it (or one of its output artifacts), the whole scenario matches the author's approval record
+(sha256, `scenario_version` `SV-YYYYMMDD-NN`, `approved_by` = the author, never an agent), `PROJECT_TRUTH.md` matches its
+approval, and every input artifact produced by an earlier stage has a `done` handoff card whose four pipeline fields
+(`Stage`, `Scenario version`, `Scenario ids`, `Artifacts`, under Context) name that stage and the approved version, or an
+older version when no approved change since then lists an id the card covers (`changed_ids`; `whole` covers all; `A01`
+covers `A01.C02.S03`). `team.py handoff new ... --stage S [--scenario-ids ..] [--artifacts ..]` writes the fields.
+
+The whole scenario (`team.py scenario check`): the checks SCN-01..SCN-11 of the design file's `scenario_completeness`
+(text normalised to LF; same verdicts as the design-side reference, kept identical by a parity test), SCN-12 = the
+approval (sha256 of the normalised text, version = stamp, approved_by = the author). Without that block a fallback from
+`scenario_spec.section_ids` applies and the gap is reported. `scenario approve`
+refuses an incomplete scenario and writes the new version into the stamp and the `SC-META` line before hashing; the gate
+also checks that the stamp equals the approved version. A later edit (sha256 differs) closes every stage again until the
+author re-approves; the re-approval's `changed_ids` mark stale outputs and handoffs, whose downstream stages stay closed
+until a fresh handoff.
+
+Milestones and departments (from the design file: `milestones`, `departments`, `criterion_types`): a stage of milestone
+N opens only when the entry criteria of N and every exit criterion of the milestone before N are met. Criterion types
+checked: `stage_done` (done, fresh handoffs for every output; an optional one may be skipped by a producer record),
+`scenario_gate`, `exit_review` (the record file exists and the `approval_chain` approved it in order, department lead
+first), `author_signoff` (record written only on the author's command, current scenario version), `file_glob`,
+`glob_none_with`, `milestone_exit`. `story_status`, `coverage` and `command` have no machine-readable form yet: never
+met, listed by `team.py stage gaps`. Commands: `team.py milestone list | check [id] | approve <criterion> --by <agent> |
+skip <criterion> --by producer | signoff <milestone> --by <author>` (log production/milestones/approvals.jsonl, per
+scenario version, so a scenario change re-opens approvals and sign-offs).
+
+Scenario commands (author only for `approve`): `team.py scenario status | check | approve --by <author> [--changed-ids ..|whole]
+[--proposals SP-..] | stamp <file>... [--ids ..] | stale [--strict]`. Approval appends to production/truth/scenario-history.jsonl
+(the chain `changes_since` uses). Stamps follow `scenario_spec.scenario_version.stamp`: Markdown first-line comment, YAML or
+JSON top-level `scenario_version` (+ `scenario_ids`), sidecar `<file>.scenario.json` for anything else. On approval the
+owners of stale outputs and handoffs get an inbox message.
+
+Other commands: `team.py owner who|check|brief|list|reconcile|hook`, `team.py stage list|check <id> [--agent A]|gaps`.
+Hook `data-order-brief.sh` (SubagentStart) gives every starting agent its read-first list, owned paths and stage state.
+Team records (`production/{team,journal,handoffs,reviews,gaps,questions,memory,session-state,session-logs,impacts,checkpoints,locks}/`)
+are written through the kit tools and are not ownership-checked. Unidentified callers and the author are allowed.
+Kit paths (`tools/`, `.claude/`, `docs/` except `docs/architecture/`) are checked only where an artifact maps them.
+
+When the design file and the `owns` lists of `hierarchy.json` disagree, the design file wins; `team.py owner reconcile`
+and `team.py validate` (WARN) list the leftover `owns` entries. Without the design file ownership falls back to the `owns` lists of `hierarchy.json` (overlaps are warnings, writes advisory,
+no stage gates). Modes: `CCGS_OWNERSHIP_MODE=enforce|warn|off` (default enforce with the design file),
+`CCGS_PIPELINE_FILE=<path>`; there is no stage switch, and no mode relaxes scenario-first or the scenario area. `team-init.py` copies `tools/data_order.py`; a kit copied without it keeps working
+when there is no pipeline file and refuses identified writes when there is one (fail closed). Paths are matched case-insensitively (one file on Windows) with the same glob rules as `tools/test_scenario_pipeline.py`
+(`glob_regex`; a parity test keeps them identical). Tests: `tools/test_data_order.py`.
