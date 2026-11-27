@@ -216,7 +216,7 @@ class Hygiene(unittest.TestCase):
     PERSONAL = re.compile(r"(?-i:\bE:[\\/])|\bWGL\b|\bPROTEUSZ\b|\\Desktop\\|\b[A-Za-z]:\\Users\\(?![<%{$]|Public\\|Default\\)[\w.-]+\\|(?<![\w.])/Users/(?![<%{$]|Shared/)[\w.-]+/", re.I)  # any real user profile path
 
     # The local bridge integration (spec 24, approved by the owner) may name local bridge; wgl.py and its test may also name the refused project.
-    WGL_FILES = {"tools/wgl.py", "tools/test_wgl.py", "tools/gate_precheck.py", "tools/team-init.py", "tools/test_gate_precheck.py",
+    WGL_FILES = {"tools/wgl.py", "tools/test_wgl.py", "tools/fx_import.py", "tools/test_fx_import.py", "tools/gate_precheck.py", "tools/team-init.py", "tools/test_gate_precheck.py",
                  ".claude/settings.json", "production/toolchain.json", "docs/TEAM-SYSTEM-SPEC.md", "CHANGELOG.md", ".github/workflows/ci.yml"} | \
         {".claude/agents/%s.md" % a for a in ("qa-lead", "qa-tester", "performance-analyst", "lead-programmer", "gameplay-programmer",
                                               "technical-artist", "narrative-director", "devops-engineer", "release-manager")} | \

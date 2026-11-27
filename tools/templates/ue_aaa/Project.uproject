@@ -1,0 +1,25 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "__ENGINE__",
+	"Category": "Games",
+	"Description": "__N__ - CCGS AAA skeleton (UE __ENGINE__, Windows 10/11)",
+	"Modules": [
+		{
+			"Name": "__N__",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": ["Engine", "GameplayAbilities", "GameFeatures", "ModularGameplay", "EnhancedInput"]
+		}
+	],
+	"Plugins": [
+		{"Name": "PythonScriptPlugin", "Enabled": true},
+		{"Name": "EditorScriptingUtilities", "Enabled": true},
+		{"Name": "EnhancedInput", "Enabled": true},
+		{"Name": "GameplayAbilities", "Enabled": true},
+		{"Name": "ModularGameplay", "Enabled": true},
+		{"Name": "GameFeatures", "Enabled": true},
+		{"Name": "CommonUI", "Enabled": true},
+		{"Name": "Niagara", "Enabled": true}
+	],
+	"TargetPlatforms": ["Windows"]
+}

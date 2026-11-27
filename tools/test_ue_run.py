@@ -6,7 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -117,6 +117,80 @@ class Commands(unittest.TestCase):
             dry_run = True
         with self.assertRaises(R.Stop):
             R.run(A(), ["x", "-nullrhi"], Path(self.t.name) / "l.log")
+
+
+class AaaSkeleton(unittest.TestCase):
+    def test_new_aaa_with_genre(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "G"
+            code, out = call("new", "--template", "aaa", "--name", "Gra", "--dir", str(d), "--engine", "5.8",
+                             "--genre", "racing")
+            self.assertEqual(code, 0, out)
+            self.assertIn("default racing", out["message"])
+            import ue_aaa_template as A
+            spec = A.parse_effects(A.EFFECTS_SPEC.read_text(encoding="utf-8")) if A.EFFECTS_SPEC.is_file() else None
+            if spec is not None:
+                self.assertEqual(out["data"]["matrix"]["events"], len(spec["events"]))
+            self.assertGreater(out["data"]["matrix"]["events"], 0)
+            self.assertEqual(out["data"]["matrix"]["hybrid_problems"], 0)
+            up = json.loads((d / "Gra.uproject").read_text(encoding="utf-8"))
+            self.assertEqual(up["EngineAssociation"], "5.8")
+            plug = json.loads((d / "Plugins" / "GameFeatures" / "GenreRacing" / "GenreRacing.uplugin").read_text(encoding="utf-8"))
+            self.assertEqual(plug["BuiltInInitialFeatureState"], "Active")
+            self.assertIn("BuildSettingsVersion.V7;", (d / "Source" / "Gra.Target.cs").read_text(encoding="utf-8"))
+            self.assertTrue((d / "README_START.md").is_file())
+            self.assertTrue((d / "08_gatunek_genre.bat").is_file())
+            code, out = call("new", "--template", "aaa", "--name", "Gra", "--dir", str(Path(t) / "H"), "--engine", "5.7",
+                             "--genre", "no_such_genre")
+            self.assertEqual(code, 2)
+            self.assertFalse((Path(t) / "H").exists())
+            if "moba_online" in A.PRESETS:
+                code, out = call("new", "--template", "aaa", "--name", "Gra", "--dir", str(Path(t) / "P"),
+                                 "--engine", "5.7", "--preset", "moba_online", "--dry-run")
+                self.assertEqual(code, 0, out)
+                self.assertEqual(out["data"]["preset"], "moba_online")
+                self.assertEqual(out["data"]["active_modifiers"], A.PRESETS["moba_online"]["modifiers"])
+            for extra in (["--mod", "no_such_modifier"], ["--preset", "no_such_preset"]):
+                code, out = call("new", "--template", "aaa", "--name", "Gra", "--dir", str(Path(t) / "I"), "--engine", "5.7",
+                                 *extra)
+                self.assertEqual(code, 2, extra)
+                self.assertFalse((Path(t) / "I").exists())
+
+    def test_genres_lists_the_catalogue_and_scaffolds_outside_the_kit(self):
+        code, out = call("genres")
+        self.assertEqual(code, 0, out)
+        rows = out["data"]["rows"]
+        self.assertEqual([r["id"] for r in rows if r["kind"] == "genre"], out["data"]["genres"])
+        self.assertTrue(all(r["plugin"].startswith("Genre" if r["kind"] == "genre" else "Mod") for r in rows))
+        code, out = call("genres", "--scaffold-into", str(Path(__file__).resolve().parent / "x_scaffold"))
+        self.assertEqual(code, 2)
+        with tempfile.TemporaryDirectory() as t:
+            code, out = call("genres", "--scaffold-into", t)
+            self.assertEqual(code, 0, out)
+            self.assertEqual(len(out["data"]["written"]), len([p for p in Path(t).rglob("*") if p.is_file()]))
+
+    def test_build_dry_run_names_the_genre_sync(self):
+        with tempfile.TemporaryDirectory() as t:
+            up = Path(t) / "P" / "P.uproject"
+            (up.parent / "Scripts").mkdir(parents=True)
+            (up.parent / "Scripts" / "ccgs_genre.py").write_text("", encoding="utf-8")
+            code, out = call("build", "--engine", "5.7", "--ue-root", str(Path(t) / "E"), "--uproject", str(up), "--dry-run")
+            self.assertEqual(code, 0)
+            self.assertTrue(out["data"]["genre_sync"].endswith("ccgs_genre.py"))
+
+    def test_fx_import_needs_a_game_project(self):
+        with tempfile.TemporaryDirectory() as t:
+            m = Path(t) / "m.csv"
+            m.write_text("sciezka\n", encoding="utf-8")
+            code, out = call("fx-import", "--manifest", str(m), "--uproject", os.path.join(R.ROOT, "x.uproject"), "--dry-run")
+            self.assertNotEqual(code, 0)
+            err = io.StringIO()
+            try:
+                with redirect_stdout(io.StringIO()), redirect_stderr(err):
+                    rc = R.main(["fx-import", "--uproject", "x.uproject"])
+            except SystemExit as e:
+                rc = e.code
+            self.assertEqual(rc, 2)  # --manifest is required
 
 
 class VersionResolution(unittest.TestCase):

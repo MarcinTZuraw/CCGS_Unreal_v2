@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """ue_run.py - one runner for the Unreal technical chain (UE 5.7.4 / 5.8.4), stdlib only.
 
-  new      --name N --dir DIR [--engine 5.7|5.8]   new C++ game project (module, actor, Automation test, map settings)
+  new      --name N --dir DIR [--engine 5.7|5.8] [--template basic|aaa] [--genre ID] [--mod ID]... [--preset ID]
+           basic: C++ module, actor, Automation test, start map script
+           aaa:   AAA skeleton (tools/templates/ue_aaa): core module + one GameFeature plugin per genre of the catalogue
+                  (.claude/docs/genres/genres.json) + Mod* plugins per modifier, FX layer, Windows .bat files
+  genres   [--scaffold-into DIR]                   genre catalogue vs AAA plugins (FAIL if an entry has no acceptance
+           criteria); --scaffold-into writes the generated Genre*/Mod* plugins (never overwrites)
   build    [--target editor|game] [--config Development|DebugGame|Shipping]   UBT through Build.bat
   python   --script FILE                           run an editor Python script headless (-RenderOffScreen -muteaudio)
   test     [--filter F] [--mode automation|functional|boot]   Automation tests through ue-headless-tests/scripts/run_tests.py
   package  --out DIR [--config Development|Shipping]  RunUAT BuildCookRun Win64 (build, cook, stage, pak, iostore, archive)
-  launch   --archive DIR [--seconds N]             start the packaged game headless and require a LoadMap line
+  launch   --archive DIR [--seconds N] [--map M] [--selftest]   start the packaged game headless and require a LoadMap line
+           (--selftest: AAA skeleton -CcgsSelfTest, also requires "CCGS_SELFTEST PASS")
   shot     [--map /Game/Maps/X] [--copy-to PNG]    open the map in -game mode off screen, HighResShot, copy the PNG
   mcp      [--port N] [--write FILE]               .mcp.json entry for the UE 5.8 Model Context Protocol server (5.8.4 only)
+  fx-import --manifest FILE [--uproject P]         copy VFX/SFX candidates of the effects asset manifest into a GAME project
+           with provenance records (tools/fx_import.py; never into the kit, never moves the source files)
 
 Common: --engine 5.7|5.8 (default: project.yaml engine.version, else the .uproject EngineAssociation),
 --uproject PATH (default: engine.project_5_7 / engine.project_5_8 in project.local.yaml), --ue-root DIR
@@ -217,6 +225,8 @@ def cmd_new(a):
         raise Stop(1, "FAIL", "refused: %s is not empty (nothing is overwritten)" % d)
     n = a.name
     bs, io = TARGET_SETTINGS[version]
+    if getattr(a, "template", "basic") == "aaa":
+        return new_aaa(a, version, d, n, bs, io)
     api = n.upper() + "_API"
     files = {
         n + ".uproject": json.dumps({
@@ -271,6 +281,74 @@ def cmd_new(a):
         "local_yaml_hint": "engine:\n  project_%s: '%s'" % (version.replace(".", "_"), str(up).replace("\\", "/"))}
 
 
+def new_aaa(a, version, d, n, bs, io):
+    import ue_aaa_template as aaa
+    ue_root = None
+    try:
+        ue_root = str(resolve_root(argparse.Namespace(ue_root=a.ue_root, dry_run=a.dry_run), version))
+    except Stop:
+        pass  # the project still works; _silnik_engine.bat falls back to UE_ROOT / the registry
+    if a.fx_table and not Path(a.fx_table).is_file():
+        raise Stop(2, "USAGE", "--fx-table not found: %s" % a.fx_table)
+    try:
+        preset = getattr(a, "preset", None)
+        genre, mods, others = aaa.resolve_full(getattr(a, "genre", None), getattr(a, "mod", None), preset)
+    except ValueError as e:
+        raise Stop(2, "USAGE", str(e))
+    try:
+        files, stats, notes = aaa.render(n, version, d, bs, io, ue_root=ue_root, fx_table=a.fx_table, write=not a.dry_run,
+                                         genre=genre, mods=mods, preset=preset, others=others)
+    except FileNotFoundError as e:
+        raise Stop(2, "USAGE", str(e))
+    up = d / (n + ".uproject")
+    msg = ("AAA skeleton %s created for UE %s (%d genre plugins, %d modifier plugins, default %s%s%s; effects: %d events x %d "
+           "surfaces, %d slots, %d hybrid sets); next: build, then python tools/ue_run.py python --uproject %s --script "
+           "Scripts/ccgs_aaa_setup.py"
+           % (n, PINS[version], len(aaa.GENRES), len(aaa.MODIFIERS), genre, (" + " + ", ".join(others)) if others else "",
+              (" + " + ", ".join(mods)) if mods else "", stats["events"], stats["surfaces"], stats["slots"], stats.get("hybrid_combinations", 0), up))
+    return 0, "PASS", msg, {"uproject": str(up), "files": files, "engine": version, "matrix": stats, "notes": notes,
+                            "genres": aaa.GENRES, "modifiers": aaa.MODIFIERS, "active_modifiers": mods,
+                            "other_genres": others, "preset": preset,
+                            "catalog_ids": aaa.load_catalog_ids(ROOT)}
+
+
+def cmd_genres(a):
+    """Catalogue vs plugins of the AAA skeleton; --scaffold-into DIR writes the generated plugins for review."""
+    import ue_aaa_template as aaa
+    cat = aaa.use_catalog(ROOT)
+    rows = aaa.catalogue_report()
+    spec = aaa.load_effects()
+    for r in rows:
+        r["in_effects_spec"] = r["id"] in spec["genre_order"] if r["kind"] == "genre" else None
+    missing = [r["id"] for r in rows if r["criteria"] == 0]
+    data = {"genres": aaa.GENRES, "modifiers": aaa.MODIFIERS, "presets": aaa.PRESETS, "rows": rows,
+            "problems": cat["problems"], "missing_criteria": missing}
+    if a.scaffold_into:
+        out = Path(a.scaffold_into)
+        try:
+            out.resolve().relative_to(ROOT.resolve())
+            in_kit = True
+        except ValueError:
+            in_kit = False
+        if in_kit:
+            raise Stop(2, "USAGE", "--scaffold-into must be outside the CCGS kit (review folder or a game project)")
+        written = []
+        for rel, txt in aaa.scaffold_files().items():
+            f = out / rel
+            if f.exists():
+                continue  # never overwrite
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(txt, encoding="utf-8")
+            written.append(rel)
+        data["written"] = written
+    lines = ["%-20s %-9s %-26s %-12s criteria=%-3d effects=%s" % (r["id"], r["kind"], r["plugin"], r["source"], r["criteria"],
+             "-" if r["in_effects_spec"] is None else ("yes" if r["in_effects_spec"] else "NO")) for r in rows]
+    msg = "%d genres, %d modifiers, %d presets; %s\n%s" % (len(aaa.GENRES), len(aaa.MODIFIERS), len(aaa.PRESETS),
+          ("entries without acceptance criteria: " + ", ".join(missing)) if missing else "every entry has acceptance criteria",
+          "\n".join(lines))
+    return (1 if missing else 0), ("FAIL" if missing else "PASS"), msg, data
+
+
 def prep(a):
     """Resolve (version, engine root, uproject). Version: --engine, then the --uproject association, then project.yaml.
 
@@ -297,9 +375,14 @@ def cmd_build(a):
     target = Path(up).stem + ("Editor" if a.target == "editor" else "")
     od = out_dir(up, version, "build")
     argv = [bat(root, "Build.bat"), target, "Win64", a.config, "-Project=%s" % up, "-WaitMutex"]
-    rc, text = run(a, argv, od / "ubt.log")
+    genre_sync = Path(up).parent / "Scripts" / "ccgs_genre.py"
     if a.dry_run:
-        return 0, "DRY_RUN", "command prepared", {"command": argv}
+        return 0, "DRY_RUN", "command prepared", {"command": argv, "genre_sync": str(genre_sync) if genre_sync.is_file() else None}
+    if genre_sync.is_file():  # AAA skeleton: Genre* plugin states follow DefaultGenre (one config value)
+        g = subprocess.run([sys.executable, str(genre_sync), "sync"], capture_output=True, text=True)
+        if g.returncode != 0:
+            return 1, "FAIL", "genre sync failed: %s" % (g.stdout + g.stderr).strip()[-800:], {"genre_sync": str(genre_sync)}
+    rc, text = run(a, argv, od / "ubt.log")
     if rc == 0 and "Result: Succeeded" in text:
         return 0, "PASS", "UBT %s succeeded on %s" % (target, PINS[version]), {"command": argv, "log": str(od / "ubt.log")}
     verdict, code, msg = ubt_diagnosis(text)
@@ -350,6 +433,12 @@ def cmd_package(a):
     version, root, up = prep(a)
     out = Path(a.out)
     od = out_dir(up, version, "package")
+    gate = Path(up).parent / "Scripts" / "ccgs_licence_check.py"
+    if gate.is_file() and not a.dry_run:
+        g = subprocess.run([sys.executable, str(gate), "--config", a.config, "--project", str(Path(up).parent)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if g.returncode != 0:
+            return 1, "FAIL", "licence gate refused %s: %s" % (a.config, g.stdout.strip()[-1500:]), {"gate": str(gate)}
     argv = [bat(root, "RunUAT.bat"), "BuildCookRun", "-project=%s" % up, "-platform=Win64",
             "-clientconfig=%s" % a.config, "-build", "-cook", "-stage", "-pak", "-iostore", "-archive",
             "-archivedirectory=%s" % out, "-utf8output", "-unattended", "-nop4"]
@@ -376,9 +465,9 @@ def cmd_launch(a):
     exe = find_game_exe(a.archive) if not a.dry_run else Path(a.archive) / "<Game>/Binaries/Win64/<Game>.exe"
     if exe is None:
         raise Stop(3, "NOT_READY", "no packaged <Game>/Binaries/Win64/*.exe under %s" % a.archive)
-    log = Path(a.archive) / "CCGS-launch.log"
-    argv = [str(exe), "-log", "-RenderOffScreen", "-muteaudio", "-unattended", "-nosplash", "-ExecCmds=quit",
-            "-abslog=%s" % log]
+    log = Path(a.archive) / ("CCGS-launch%s.log" % (("-" + re.sub(r"[^A-Za-z0-9_]", "_", a.map.split("/")[-1])) if a.map else ""))
+    argv = [str(exe)] + ([a.map] if a.map else []) + ["-log", "-RenderOffScreen", "-muteaudio", "-unattended", "-nosplash"] + (
+        ["-CcgsSelfTest"] if a.selftest else ["-ExecCmds=quit"]) + ["-abslog=%s" % log]
     if a.dry_run:
         return 0, "DRY_RUN", "command prepared", {"command": argv, "timeout_s": a.seconds}
     try:
@@ -390,11 +479,16 @@ def cmd_launch(a):
     lines = text.splitlines()
     maps = [l.strip() for l in lines if "LoadMap complete" in l or "Load map complete" in l][:3]
     errors = [l.strip() for l in lines if "Error:" in l][:10]
-    ok = bool(maps) and not errors and rc == 0
-    why = "packaged game loaded a map, no Error: lines" if ok else (
-        "no 'LoadMap complete' line" if not maps else ("%d Error: line(s)" % len(errors) if errors else "exit %s" % rc))
+    selftest = [l.strip() for l in lines if "CCGS_SELFTEST" in l][:5]
+    fx = sum(1 for l in lines if "CCGS_FX event=" in l)
+    st_ok = (not a.selftest) or any("CCGS_SELFTEST PASS" in l for l in selftest)
+    ok = bool(maps) and not errors and rc == 0 and st_ok
+    why = ("packaged game loaded a map, no Error: lines" + (", self-test PASS (%d FX events)" % fx if a.selftest else "")) if ok else (
+        "no 'LoadMap complete' line" if not maps else ("%d Error: line(s)" % len(errors) if errors else (
+            "no CCGS_SELFTEST PASS line" if not st_ok else "exit %s" % rc)))
     return (0 if ok else 1), ("PASS" if ok else "FAIL"), why, {
-        "command": argv, "log": str(log), "exit": rc, "maps": maps, "errors": errors, "timeout_s": a.seconds}
+        "command": argv, "log": str(log), "exit": rc, "maps": maps, "errors": errors, "timeout_s": a.seconds,
+        "selftest": selftest, "fx_events": fx}
 
 
 def cmd_shot(a):
@@ -457,6 +551,22 @@ def cmd_mcp(a):
         "mcp": data, "editor_flags": ["-ModelContextProtocolStartServer", "-ModelContextProtocolPort=%d" % port]}
 
 
+def cmd_fx_import(a):
+    import fx_import
+    up = a.uproject or local_value("project_" + (a.engine or "5.7").replace(".", "_"))
+    if not up:
+        raise Stop(2, "USAGE", "pass --uproject (the generated GAME project; never the CCGS kit)")
+    roots = {}
+    for v in sorted(PINS):  # <UE_ROOT_5_x> tokens of the manifest resolve from the engine roots this runner knows
+        try:
+            roots[v] = str(resolve_root(argparse.Namespace(ue_root=None, dry_run=False), v))
+        except Stop:
+            pass
+    code, report = fx_import.run(a.inventory, up, kit_root=ROOT, dry_run=a.dry_run, engine=a.engine, roots=roots)
+    verdict = {0: "PASS", 1: "FAIL", 2: "USAGE"}.get(code, "FAIL")
+    return code, verdict, report.get("message", ""), report
+
+
 # ---------------------------------------------------------------- cli
 def parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -473,6 +583,14 @@ def parser():
 
     p = sub.add_parser("new"); common_args(p, project=False)
     p.add_argument("--name", required=True); p.add_argument("--dir", required=True)
+    p.add_argument("--template", choices=["basic", "aaa"], default="basic")
+    p.add_argument("--fx-table", help="aaa: ignored (kept for compatibility); pairing comes from effects-events.yaml")
+    p.add_argument("--genre", help="aaa: default genre id of the genre catalogue (python tools/ue_run.py genres lists them); "
+                                   "its plugin starts Active, the others Registered")
+    p.add_argument("--mod", action="append", help="aaa: modifier id to activate (open_world, multiplayer_online, coop, ...); repeatable")
+    p.add_argument("--preset", help="aaa: preset id of the catalogue (genre + modifiers, e.g. an online shooter)")
+    p = sub.add_parser("genres"); p.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+    p.add_argument("--scaffold-into", help="write the generated genre/modifier plugins into this folder (outside the kit)")
     p = sub.add_parser("build"); common_args(p)
     p.add_argument("--target", choices=["editor", "game"], default="editor")
     p.add_argument("--config", choices=["Development", "DebugGame", "Shipping"], default="Development")
@@ -483,6 +601,8 @@ def parser():
     p.add_argument("--out", required=True); p.add_argument("--config", choices=["Development", "Shipping"], default="Development")
     p = sub.add_parser("launch"); common_args(p, project=False)
     p.add_argument("--archive", required=True); p.add_argument("--seconds", type=int, default=180)
+    p.add_argument("--map", help="map to open, e.g. /GenreFps/Maps/L_GenreFps_Test (default: GameDefaultMap)")
+    p.add_argument("--selftest", action="store_true", help="AAA skeleton: -CcgsSelfTest (fires every FX event, quits itself)")
     p = sub.add_parser("shot"); common_args(p)
     p.add_argument("--map", help="map to open, e.g. /Game/Maps/L_Start (default: GameDefaultMap)")
     p.add_argument("--width", type=int, default=1280); p.add_argument("--height", type=int, default=720)
@@ -490,6 +610,9 @@ def parser():
     p.add_argument("--copy-to", help="e.g. production/qa/evidence/<story>/01-<what>.png (relative to the current folder, the kit root)")
     p = sub.add_parser("mcp"); common_args(p, project=False)
     p.add_argument("--port", type=int); p.add_argument("--write")
+    p = sub.add_parser("fx-import"); common_args(p)
+    p.add_argument("--inventory", "--manifest", dest="inventory", required=True,
+                   help="effects asset manifest (CSV of the genre catalog owner) or an inventory list (JSON/CSV) with licence tags")
     return ap
 
 
@@ -500,7 +623,8 @@ def main(argv=None):
     except SystemExit as e:
         return 2 if e.code else 0
     fn = {"new": cmd_new, "build": cmd_build, "python": cmd_python, "test": cmd_test,
-          "package": cmd_package, "launch": cmd_launch, "shot": cmd_shot, "mcp": cmd_mcp}[a.cmd]
+          "package": cmd_package, "launch": cmd_launch, "shot": cmd_shot, "mcp": cmd_mcp, "fx-import": cmd_fx_import,
+          "genres": cmd_genres}[a.cmd]
     try:
         code, verdict, msg, data = fn(a)
     except Stop as s:
