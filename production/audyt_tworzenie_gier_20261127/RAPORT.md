@@ -30,7 +30,7 @@ Co działa (sprawdzone skryptem statycznym): 40 agentów i 548 skilli nie mają 
 
 ### BLOKUJĄCE
 
-- **B1. Środowisko 5.7.4: zdublowane moduły wtyczek dawały RulesError w każdym projekcie C++.** POPRAWIONE w części technicznej: przeniesiono 4 wtyczki (AIToolKit, EmergenceCore, TSBC_Plugin_Runtime, TSIF_Plugin_Runtime) i pusty projekt C++ buduje się teraz na 5.7.4. Dowód sprzed poprawki: `D:\_SCRATCH_AI\ccgs_test_gry_20261127\logs\01_build_editor_proba2.log`.
+- **B1. Środowisko 5.7.4: zdublowane moduły wtyczek dawały RulesError w każdym projekcie C++.** POPRAWIONE w części technicznej: przeniesiono 4 wtyczki (AIToolKit, EmergenceCore, TSBC_Plugin_Runtime, TSIF_Plugin_Runtime) i pusty projekt C++ buduje się teraz na 5.7.4. Dowód sprzed poprawki: `<SCRATCH>\ccgs_test_gry_20261127\logs\01_build_editor_proba2.log`.
 - **B2. CCGS nie zakłada projektu Unreal** (krok 7.5 w `setup-engine` obsługuje tylko Godota). Technika: w toku w części technicznej.
 - **B3. W `run-and-observe.md` nie ma wiersza Unreal**, więc historie wizualne i UI nie mogą się zamknąć. Technika: w toku w części technicznej.
 - **B4. Narracja była przyspawana do kanonu P.P.** POPRAWIONE (ten commit):
@@ -86,7 +86,7 @@ Co działa (sprawdzone skryptem statycznym): 40 agentów i 548 skilli nie mają 
 | W5 | `README_UNREAL_EDITION.md`, `README.md` | „Nowa gra w 6 krokach” | `tools/test_repo_integrity.py` |
 | D1 | `.claude/agents/devops-engineer.md`, `.claude/docs/hooks-reference/pre-push-test-gate.md` | odwołanie do `tools/ci/` | `tools/test_repo_integrity.py` |
 
-Gotowy wzorzec plików projektu i test: `D:\_SCRATCH_AI\ccgs_test_gry_20261127\SmokeGame` (aktor `ASmokeActor`, test `Project.Smoke.AddScore`, `GameDefaultMap=/Game/Maps/SmokeMap`).
+Gotowy wzorzec plików projektu i test: `<SCRATCH>\ccgs_test_gry_20261127\SmokeGame` (aktor `ASmokeActor`, test `Project.Smoke.AddScore`, `GameDefaultMap=/Game/Maps/SmokeMap`).
 
 ## 4. Test dymny 5.7.4: stan
 
