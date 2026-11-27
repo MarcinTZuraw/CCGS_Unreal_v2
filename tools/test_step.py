@@ -670,5 +670,38 @@ class TestParallel(Base):
         self.assertTrue(json.loads(rf(self.stop_path()))["reason"].startswith("r"))
 
 
+class TestVerifyWithoutShell(unittest.TestCase):
+    """--verify runs as argv (shell=False): quoted Windows paths work, shell operators are not interpreted."""
+
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("ccgs_step_mod", STEP)
+        self.step = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.step)
+
+    def test_quoted_executable_is_unquoted(self):
+        argv = self.step.split_verify_command('"%s" -c pass' % sys.executable)
+        self.assertEqual(argv[0], sys.executable)
+        self.assertEqual(argv[1:], ["-c", "pass"])
+
+    def test_shell_operators_are_plain_arguments(self):
+        with tempfile.TemporaryDirectory() as d:
+            marker = os.path.join(d, "ran.txt")
+            cmd = '"%s" -c "import sys; sys.exit(0)" && "%s" -c "open(r\'%s\', \'w\')"' % (sys.executable, sys.executable, marker)
+            rc, _secs, _tail = self.step.run_verify(d, cmd)
+            self.assertEqual(rc, 0)
+            self.assertFalse(os.path.exists(marker), "the && part must not run as a second command")
+
+    def test_missing_program_is_a_failed_verify(self):
+        with tempfile.TemporaryDirectory() as d:
+            rc, _secs, tail = self.step.run_verify(d, "ccgs-no-such-program-xyz --version")
+            self.assertEqual(rc, 127)
+            self.assertTrue(tail)
+
+    def test_empty_command_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.step.split_verify_command("   ")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

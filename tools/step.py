@@ -632,14 +632,43 @@ def dod_required():
     return (os.environ.get("CCGS_DOD") or "").strip().lower() not in ("off", "0", "no", "false")
 
 
+def split_verify_command(cmd):
+    """Split a --verify command into argv without invoking a shell.
+
+    posix=False keeps Windows backslashes, but it also keeps the surrounding
+    quotes, so CreateProcess looks for a file named `"C:\\...\\python.exe"`.
+    Strip one matching quote pair from each token after that split.
+    """
+    import shlex
+    if os.name != "nt":
+        argv = shlex.split(cmd)
+    else:
+        argv = []
+        for token in shlex.split(cmd, posix=False):
+            if len(token) >= 2 and token[0] == token[-1] and token[0] in "\"'":
+                token = token[1:-1]
+            argv.append(token)
+    if not argv or not argv[0]:
+        raise ValueError("verify command produced empty argv")
+    return argv
+
+
 def run_verify(root, cmd):
-    """Run the --verify command in the project root (shell form, like a hook). Returns (rc, seconds, tail) or raises on timeout."""
+    """Run the --verify command in the project root (argv, not a shell). Returns (rc, seconds, tail) or raises on timeout."""
     try:
         limit = float(os.environ.get("CCGS_VERIFY_TIMEOUT") or 900)
     except ValueError:
         limit = 900.0
     t0 = time.time()
-    p = subprocess.run(cmd, shell=True, cwd=root, capture_output=True, timeout=limit, stdin=subprocess.DEVNULL)
+    if isinstance(cmd, str):
+        run_cmd = split_verify_command(cmd)
+    else:
+        run_cmd = cmd
+    try:
+        p = subprocess.run(run_cmd, shell=False, cwd=root, capture_output=True, timeout=limit, stdin=subprocess.DEVNULL)
+    except OSError as exc:
+        # The command never started. That is a failed verify (exit 1), not a bad argument (exit 2).
+        return 127, round(time.time() - t0, 2), str(exc)
     out = (p.stdout or b"") + (p.stderr or b"")
     return p.returncode, round(time.time() - t0, 2), out[-VERIFY_TAIL:].decode("utf-8", "replace")
 
