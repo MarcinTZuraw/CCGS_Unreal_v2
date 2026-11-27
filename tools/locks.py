@@ -212,6 +212,8 @@ def takeover_guard(fp):
             if young(g, 10):
                 break
             safe_remove(g)
+        except PermissionError:  # Windows: a just-removed guard is still delete-pending
+            time.sleep(0.02)
     try:
         yield held
     finally:
@@ -516,6 +518,8 @@ def overlap_guard(root, wait=8.0):
             if not young(g, 10):
                 safe_remove(g)
                 continue
+            time.sleep(0.01)
+        except PermissionError:  # Windows: the guard of the previous holder is still delete-pending
             time.sleep(0.01)
     try:
         yield held
