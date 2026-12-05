@@ -4,115 +4,115 @@ agent: world-builder
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `world-builder`
+# Prompts for agent `world-builder`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-world-builder-01 — Straż wiedzy dla jednego zapisu geografii albo frakcji
-
-- **Agent:** `world-builder`
-- **Skill:** `lore-guard` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący plik o geografii, ekologii, frakcji albo zasadach świata, wskazany w zadaniu, na przykład zatwierdzony plik kanonu w `design/narrative/`, jeśli to on został wskazany.
-- **Miejsce:** Wskazany w zadaniu istniejący plik wiedzy o świecie.
-- **Kontekst:** Zdanie bez źródła nie jest wiedzą. Prompt nie dopisuje sektorów, tekstu ani zasobów gry, której nie ma w tym repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazany plik: twierdzenia o miejscu, frakcji, historii albo zasadach świata. Poza zakresem: nowa mapa, nowe frakcje, dopisywanie kanonu, teren w edytorze.
-- **Kryterium:** Każde twierdzenie jest ze źródłem albo bez źródła. Żadne nowe zdanie wiedzy nie zostaje dodane.
-- **Duże zadanie:**
-  1. Wypisz twierdzenia o świecie ze wskazanego pliku. **Kryterium punktu:** Lista pochodzi z pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź źródło każdego twierdzenia zgodnie ze skillem. **Kryterium punktu:** Brak źródła jest oznaczeniem, nie poprawką treści.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez edycji kanonu. **Kryterium punktu:** Plik zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-world-builder-02 — Granice niszy terenu względem siatki World Partition
+## P-world-builder-01 — Lore guard for one geography or faction record
 
 - **Agent:** `world-builder`
-- **Skill:** `ue-landscape-and-foliage` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Nazwa istniejącej mapy z World Partition i wskazany fragment krajobrazu na styku dwóch komórek siatki.
-- **Miejsce:** Styk dwóch komórek World Partition na wskazanym krajobrazie.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Zmierz
-- **Zakres:** Tylko proxy krajobrazu i instancje listowia po obu stronach styku: ich przypisanie do komórek, szwy wysokości i przerwy w pokryciu. Poza zakresem: rzeźbienie, nowe warstwy, HLOD, cała mapa i kanon świata.
-- **Kryterium:** Tabela podaje dla każdej strony styku proxy, liczbę instancji listowia i różnicę wysokości na szwie; nic na mapie nie zmienia się w tym przebiegu.
-- **Duże zadanie:**
-  1. Wypisz proxy krajobrazu i komórki, do których należą po obu stronach styku. **Kryterium punktu:** Każdy wpis ma nazwę proxy odczytaną z mapy.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Zmierz różnicę wysokości na szwie i policz instancje listowia po każdej stronie. **Kryterium punktu:** Każda liczba ma źródło w mapie albo w zapisie z edytora.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz tabelę i listę szwów do decyzji, bez poprawek. **Kryterium punktu:** Mapa zostaje nietknięta.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `lore-guard` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing file about geography, ecology, a faction, or world rules, indicated in the task, for example an approved canon file in `design/narrative/`, if that is the one indicated.
+- **Place:** An existing world-lore file indicated in the task.
+- **Context:** A sentence without a source is not lore. The prompt does not add sectors, text, or assets of a game that is not in this repository.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated file: claims about a place, a faction, history, or world rules. Out of scope: a new map, new factions, adding canon, terrain in the editor.
+- **Criterion:** Every claim is with a source or without a source. No new lore sentence is added.
+- **Large task:**
+  1. List the world claims from the indicated file. **Point criterion:** The list comes from the file.
+     A failed point starts over. The next point waits.
+  2. Check the source of each claim according to the skill. **Point criterion:** A missing source is a mark, not a content fix.
+     A failed point starts over. The next point waits.
+  3. Record the report, without editing the canon. **Point criterion:** The file stays untouched.
+     A failed point starts over. The next point waits.
 
-## P-world-builder-03 — Ocena gęstości i filtrów jednego grafu biomu PCG
-
-- **Agent:** `world-builder`
-- **Skill:** `ue-pcg-density-biomes` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący graf PCG albo istniejące użycie oficjalnych próbek biomu (PCGBiomeCore / PCGBiomeSample) wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący graf PCG albo istniejący zapis gęstości.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Nie używa się próbek firm trzecich ani przeniesionych spoza oficjalnych.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Oceń
-- **Zakres:** Tylko wskazany graf: gęstość, filtry, oficjalne próbki biomu wymienione w skillu. Poza zakresem: autorstwo całego grafu od zera, PCG firm trzecich, cała planeta, nowy biom bez źródła.
-- **Kryterium:** Ocena dotyczy istniejących parametrów gęstości i filtrów. Żaden nowy biom nie zostaje dodany. Nieoficjalne próbki są odrzucane, nie używane.
-- **Duże zadanie:**
-  1. Spisz istniejące parametry gęstości, filtry i ewentualne próbki biomu. **Kryterium punktu:** Nazwy pochodzą z grafu. Próbka spoza skilla jest oznaczona jako poza zakresem.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oceń, czy użyte próbki są oficjalnymi PCGBiomeCore albo PCGBiomeSample. **Kryterium punktu:** Nieoficjalna próbka nie jest poprawiana, tylko odrzucana z tego przebiegu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz ocenę, bez generowania świata i bez edycji grafu. **Kryterium punktu:** Graf zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-world-builder-04 — Sprawdzenie natywnego cyklu dnia na istniejącej mapie
+## P-world-builder-02 — Bounds of a terrain niche against the World Partition grid
 
 - **Agent:** `world-builder`
-- **Skill:** `ue-sky-time-of-day` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejąca mapa z niebem albo istniejący zapis cyklu dnia, wskazane w zadaniu.
-- **Miejsce:** Wskazana w zadaniu istniejąca mapa albo istniejący zapis nieba.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazana mapa: Sky Atmosphere, światła kierunkowe słońca i księżyca (Atmosphere Sun Light index 0/1), Sky Light Real Time Capture, sterowanie kątem słońca, niebo nocne, o ile są w wejściu. Poza zakresem: nowy system pogody, całe opady, wymyślanie CVar spoza skilla.
-- **Kryterium:** Raport potwierdza obecność elementów skilla na mapie albo oznacza ich brak. Ustawienia nieba nie są zmieniane w tym przebiegu.
-- **Duże zadanie:**
-  1. Spisz istniejące komponenty nieba i świateł na wskazanej mapie. **Kryterium punktu:** Lista pochodzi z mapy albo z zapisu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź je wobec elementów skilla, bez dodawania świateł. **Kryterium punktu:** Brak elementu jest luką, nie nowym aktorem.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez edycji mapy. **Kryterium punktu:** Mapa zostaje nietknięta.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-landscape-and-foliage` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** The name of an existing map with World Partition and an indicated landscape fragment at the join of two grid cells.
+- **Place:** The join of two World Partition cells on the indicated landscape.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Measure
+- **Scope:** Only the landscape proxy and the foliage instances on both sides of the join: their assignment to cells, height seams, and gaps in coverage. Out of scope: sculpting, new layers, HLOD, the whole map, and world canon.
+- **Criterion:** The table gives, for each side of the join, the proxy, the foliage-instance count, and the height difference on the seam; nothing on the map changes in this run.
+- **Large task:**
+  1. List the landscape proxies and the cells they belong to on both sides of the join. **Point criterion:** Every entry has a proxy name read from the map.
+     A failed point starts over. The next point waits.
+  2. Measure the height difference on the seam and count the foliage instances on each side. **Point criterion:** Every number has a source in the map or in an editor record.
+     A failed point starts over. The next point waits.
+  3. Record the table and the seam list for a decision, without fixes. **Point criterion:** The map stays untouched.
+     A failed point starts over. The next point waits.
 
-## P-world-builder-05 — Ocena, czy wskazany teren może użyć Mesh Terrain
+## P-world-builder-03 — Assessment of the density and filters of one PCG biome graph
 
 - **Agent:** `world-builder`
-- **Skill:** `ue-mesh-terrain` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** TYLKO 5.8.4
-- **Wejście:** Istniejący zapis terenu albo istniejąca mapa, wskazane w zadaniu, oraz potwierdzenie, że pin to 5.8.4.
-- **Miejsce:** Wskazany w zadaniu istniejący zapis terenu albo istniejąca mapa.
-- **Kontekst:** Mesh Terrain jest eksperymentalne i należy do pinu 5.8.4. Pin 5.7.4 zostaje nietknięty.
-- **Zasada:** Ten prompt dotyczy wyłącznie funkcji z pinu 5.8.4 (oznaczenie: TYLKO 5.8.4). Pin 5.7.4 zostaje nietknięty. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Ustal
-- **Zakres:** Tylko ocena, czy wskazany istniejący teren na pinie 5.8.4 może używać Mesh Terrain (modyfikatory nieniszczące, warstwy priorytetu, kanały wag, węzły PCG Query/Write, World Partition/OFPA, wtyczka MeshPartition) według skilla. Poza zakresem: budowa nowego terenu, pin 5.7.4, cały świat, wymyślanie węzłów spoza skilla.
-- **Kryterium:** Werdykt to: możliwe na 5.8.4 / nie dotyczy, bo pin to 5.7.4 / brak danych. Żaden teren Mesh Terrain nie zostaje utworzony w tym przebiegu.
-- **Duże zadanie:**
-  1. Ustal pin silnika z wejścia. Jeśli to nie 5.8.4, zatrzymaj się z werdyktem „nie dotyczy”. **Kryterium punktu:** Pin 5.7.4 nie dostaje instrukcji włączenia Mesh Terrain.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Na 5.8.4 zestaw istniejący teren z wymaganiami skilla (wtyczka MeshPartition, World Partition/OFPA jeśli mapa ich używa). **Kryterium punktu:** Nie pojawiają się funkcje spoza skilla.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz werdykt, bez tworzenia Mesh Terrain i bez zmiany mapy. **Kryterium punktu:** Mapa zostaje nietknięta.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-pcg-density-biomes` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing PCG graph or an existing use of the official biome samples (PCGBiomeCore / PCGBiomeSample) indicated in the task.
+- **Place:** An existing PCG graph indicated in the task, or an existing density record.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Third-party samples, and samples moved in from outside the official ones, are not used.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Assess
+- **Scope:** Only the indicated graph: density, filters, official biome samples named in the skill. Out of scope: authoring the whole graph from scratch, third-party PCG, the whole planet, a new biome without a source.
+- **Criterion:** The assessment concerns the existing density parameters and filters. No new biome is added. Unofficial samples are rejected, not used.
+- **Large task:**
+  1. Record the existing density parameters, filters, and any biome samples. **Point criterion:** Names come from the graph. A sample outside the skill is marked as out of scope.
+     A failed point starts over. The next point waits.
+  2. Assess whether the samples used are the official PCGBiomeCore or PCGBiomeSample. **Point criterion:** An unofficial sample is not fixed; it is only rejected from this run.
+     A failed point starts over. The next point waits.
+  3. Record the assessment, without generating the world and without editing the graph. **Point criterion:** The graph stays untouched.
+     A failed point starts over. The next point waits.
+
+## P-world-builder-04 — Check of the native day cycle on an existing map
+
+- **Agent:** `world-builder`
+- **Skill:** `ue-sky-time-of-day` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing map with a sky, or an existing day-cycle record, indicated in the task.
+- **Place:** An existing map indicated in the task, or an existing sky record.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated map: Sky Atmosphere, directional sun and moon lights (Atmosphere Sun Light index 0/1), Sky Light Real Time Capture, sun-angle control, the night sky, insofar as they are in the input. Out of scope: a new weather system, all precipitation, inventing CVars outside the skill.
+- **Criterion:** The report confirms the presence of the skill elements on the map or marks their absence. Sky settings are not changed in this run.
+- **Large task:**
+  1. Record the existing sky and light components on the indicated map. **Point criterion:** The list comes from the map or from the record.
+     A failed point starts over. The next point waits.
+  2. Check them against the skill elements, without adding lights. **Point criterion:** A missing element is a gap, not a new actor.
+     A failed point starts over. The next point waits.
+  3. Record the report, without editing the map. **Point criterion:** The map stays untouched.
+     A failed point starts over. The next point waits.
+
+## P-world-builder-05 — Assessment of whether the indicated terrain can use Mesh Terrain
+
+- **Agent:** `world-builder`
+- **Skill:** `ue-mesh-terrain` (live)
+- **Licence:** wlasny_PP
+- **Engine:** ONLY 5.8.4
+- **Input:** An existing terrain record or an existing map, indicated in the task, and confirmation that the pin is 5.8.4.
+- **Place:** An existing terrain record indicated in the task, or an existing map.
+- **Context:** Mesh Terrain is experimental and belongs to pin 5.8.4. Pin 5.7.4 stays untouched.
+- **Rule:** This prompt concerns only a feature from pin 5.8.4 (mark: ONLY 5.8.4). Pin 5.7.4 stays untouched. Lack of consent for a script remains lack of consent.
+- **Verb:** Determine
+- **Scope:** Only the assessment of whether the indicated existing terrain on pin 5.8.4 can use Mesh Terrain (non-destructive modifiers, priority layers, weight channels, PCG Query/Write nodes, World Partition/OFPA, the MeshPartition plugin) according to the skill. Out of scope: building new terrain, pin 5.7.4, the whole world, inventing nodes outside the skill.
+- **Criterion:** The verdict is: possible on 5.8.4 / does not apply, because the pin is 5.7.4 / data missing. No Mesh Terrain is created in this run.
+- **Large task:**
+  1. Determine the engine pin from the input. If it is not 5.8.4, stop with the verdict "does not apply". **Point criterion:** Pin 5.7.4 does not receive an instruction to enable Mesh Terrain.
+     A failed point starts over. The next point waits.
+  2. On 5.8.4, collate the existing terrain with the skill requirements (the MeshPartition plugin, World Partition/OFPA if the map uses them). **Point criterion:** No features appear outside the skill.
+     A failed point starts over. The next point waits.
+  3. Record the verdict, without creating Mesh Terrain and without changing the map. **Point criterion:** The map stays untouched.
+     A failed point starts over. The next point waits.

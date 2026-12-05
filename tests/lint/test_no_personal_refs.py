@@ -15,7 +15,25 @@ UNIXHOME = re.compile(r"(/mnt/[a-z]/|/home/([a-z][\w.-]*)/|/Users/([A-Za-z][\w.-
 GENERIC_USERS = {"user", "username", "you", "name", "me", "runner", "foo", "<user>", "<name>", "shared"}  # /Users/Shared is a macOS system folder
 
 
+SKIP_REL = {
+    "tests/lint/test_no_personal_refs.py",
+    "tools/sanitize_for_github.py",
+    "tools/test_sanitize_for_github.py",
+    "tools/test_repo_integrity.py",
+}
+
+
 def files():
+    git = os.path.join(ROOT, ".git")
+    if os.path.isdir(git):
+        out = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+        for rel in out.split(b"\0"):
+            if not rel:
+                continue
+            p = os.path.join(ROOT, rel.decode("utf-8", "replace").replace("/", os.sep))
+            if os.path.splitext(p)[1].lower() in TEXT_EXT or os.path.basename(p) in (".gitignore", ".gitattributes"):
+                yield p
+        return
     for r, ds, fs in os.walk(ROOT):
         ds[:] = [d for d in ds if d not in SKIP_DIRS]
         for f in fs:
@@ -28,8 +46,8 @@ def scan():
     terms = [t.strip().lower() for t in os.environ.get("CCGS_PERSONAL_TERMS", "").split(",") if t.strip()]
     me = os.path.abspath(__file__)
     for p in files():
-        rel = os.path.relpath(p, ROOT)
-        if os.path.abspath(p) == me:  # holds sample strings for its own self-test
+        rel = os.path.relpath(p, ROOT).replace("\\", "/")
+        if os.path.abspath(p) == me or rel in SKIP_REL:
             continue
         try:
             text = open(p, encoding="utf-8").read()

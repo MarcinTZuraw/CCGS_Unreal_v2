@@ -12,8 +12,8 @@ upstream-name: ue-networking-replication
 engine-pin: "Unreal Engine 5.8.4 (upstream target); 5.7.4 differences listed below"
 ---
 
-> **Źródło / Source:** `ue-networking-replication` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-networking-replication`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header, the availability section and the contract block; the upstream body below is unchanged. Upstream targets UE 5.8; CCGS checked identifier presence in both installed trees, not behaviour.
-> **Właściciele / owners:** network-programmer, gameplay-programmer, ue-replication-specialist
+> **Source:** `ue-networking-replication` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-networking-replication`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header, the availability section and the contract block; the upstream body below is unchanged. Upstream targets UE 5.8; CCGS checked identifier presence in both installed trees, not behaviour.
+> **Owners:** network-programmer, gameplay-programmer, ue-replication-specialist
 
 ## CCGS: availability per engine pin (5.7.4 / 5.8.4)
 

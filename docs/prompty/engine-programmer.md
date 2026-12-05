@@ -1,85 +1,85 @@
-# Prompty agenta `engine-programmer`
+# Prompts for agent `engine-programmer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## engine-programmer-01
 
 - **Skill:** `ue-cpp-module-build-system`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `.claude/skills/ue-cpp-module-build-system/SKILL.md`
-- **Kontekst:** Projekt wybiera jedną linię w project.yaml w polu engine.version, wartość 5.7 albo 5.8.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko konwencje modułów, plików Build.cs i faz ładowania zapisane w skillu, sprawdzone osobno dla pinu 5.7.4 i 5.8.4. Poza zakresem jest kompilacja, zmiana Target.cs i dopisywanie modułów do projektu gry.
-- **Wejście:** Skill, project.yaml oraz docs/engine-reference/unreal/VERSION.md. UBT nie startuje.
-- **Kryterium sukcesu:** Lista reguł Build.cs ma źródło w skillu albo NOT SOURCEABLE. Żaden proces budowania nie został uruchomiony. Raport nie zmienia plików modułów.
+- **Verb:** Verify
+- **Place:** `.claude/skills/ue-cpp-module-build-system/SKILL.md`
+- **Context:** The project chooses one line in project.yaml in the field engine.version, the value 5.7 or 5.8.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the module conventions, Build.cs files, and loading phases recorded in the skill, checked separately for pin 5.7.4 and 5.8.4. Out of scope is compilation, changing Target.cs, and adding modules to the game project.
+- **Input:** The skill, project.yaml, and docs/engine-reference/unreal/VERSION.md. UBT does not start.
+- **Success criterion:** The Build.cs rule list has a source in the skill or NOT SOURCEABLE. No build process was started. The report does not change module files.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu wymagane elementy modułu (Build.cs, zależności, typ modułu). Kryterium: każda pozycja ma cytat.
-2. Oznacz elementy, których nie da się potwierdzić bez źródeł silnika albo bez zgody na skrypt. Kryterium: te elementy są NOT ASSESSED albo NOT SOURCEABLE.
+1. List from the skill the required module elements (Build.cs, dependencies, module type). Criterion: every item has a quote.
+2. Mark elements that cannot be confirmed without engine sources or without consent for a script. Criterion: those elements are NOT ASSESSED or NOT SOURCEABLE.
 
 ## engine-programmer-02
 
 - **Skill:** `ue-logging-and-assertions`
-- **Czasownik:** Zestaw
-- **Miejsce:** `.claude/skills/ue-logging-and-assertions/SKILL.md`
-- **Kontekst:** Dwa w pełni wspierane silniki to Unreal Engine 5.7.4 i Unreal Engine 5.8.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko dozwolone makra logowania i asercji opisane w skillu, w tym UE_LOG oraz check i ensure, wraz z miejscami, w których skill ich zabrania. Poza zakresem jest dodawanie kategorii logów do projektu i uruchamianie edytora.
-- **Wejście:** Skill ue-logging-and-assertions i docs/engine-reference/unreal/deprecated-apis.md, jeśli dotyczy makr.
-- **Kryterium sukcesu:** Tabela makr odróżnia log, asercję i zakaz. Wymyślona nazwa nie wchodzi do tabeli albo jest oznaczona jako zakazana. Nic nie zostało skompilowane.
+- **Verb:** Collate
+- **Place:** `.claude/skills/ue-logging-and-assertions/SKILL.md`
+- **Context:** The two fully supported engines are Unreal Engine 5.7.4 and Unreal Engine 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the allowed logging and assertion macros described in the skill, including UE_LOG and check and ensure, together with the places where the skill forbids them. Out of scope is adding log categories to the project and starting the editor.
+- **Input:** The ue-logging-and-assertions skill and docs/engine-reference/unreal/deprecated-apis.md, if it concerns macros.
+- **Success criterion:** The macro table distinguishes a log, an assertion, and a ban. An invented name does not enter the table, or it is marked as banned. Nothing was compiled.
 
-### Punkty
+### Points
 
-1. Wypisz makra i kategorie z skillu. Kryterium: każda nazwa ma cytat.
-2. Oznacz makra przestarzałe albo nieobecne na jednym z pinów. Kryterium: taki wpis ma pin i źródło albo NOT SOURCEABLE.
+1. List the macros and categories from the skill. Criterion: every name has a quote.
+2. Mark macros that are obsolete or absent on one of the pins. Criterion: such an entry has a pin and a source, or NOT SOURCEABLE.
 
 ## engine-programmer-03
 
 - **Skill:** `ue-physics-chaos`
-- **Czasownik:** Porównaj
-- **Miejsce:** `docs/engine-reference/unreal/modules/physics.md`
-- **Kontekst:** W project.yaml pole engine.physics ma wartość Chaos. Pełny system kolizji i zniszczeń budynków i samochodów nie wchodzi do zestawu z notatek o promptach.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko różnice Chaos między dokumentacją pinu 5.7.4 a pinu 5.8.4 w physics.md i w skillu ue-physics-chaos: kanały, ślady, overlaps, substep i fizyka asynchroniczna. Poza zakresem jest włączanie zniszczeń, vehicle i cloth jako mechaniki projektu oraz edycja poziomów.
-- **Wejście:** docs/engine-reference/unreal/modules/physics.md, .claude/skills/ue-physics-chaos/SKILL.md i docs/engine-reference/unreal/breaking-changes.md.
-- **Kryterium sukcesu:** Tabela różnic nie przedstawia zniszczeń ani pojazdów jako mechaniki zatwierdzonej. Każda różnica API ma źródło albo NOT SOURCEABLE. Projekt nie został zmieniony.
+- **Verb:** Compare
+- **Place:** `docs/engine-reference/unreal/modules/physics.md`
+- **Context:** In project.yaml the field engine.physics has the value Chaos. A full collision system and destruction of buildings and cars does not enter the set from the notes about prompts.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the Chaos differences between the documentation of pin 5.7.4 and of pin 5.8.4 in physics.md and in the skill ue-physics-chaos: channels, traces, overlaps, substep, and asynchronous physics. Out of scope is enabling destruction, vehicle, and cloth as project mechanics, and editing levels.
+- **Input:** docs/engine-reference/unreal/modules/physics.md, .claude/skills/ue-physics-chaos/SKILL.md, and docs/engine-reference/unreal/breaking-changes.md.
+- **Success criterion:** The difference table does not present destruction or vehicles as an approved mechanic. Every API difference has a source or NOT SOURCEABLE. The project was not changed.
 
-### Punkty
+### Points
 
-1. Zestaw twierdzenia o Chaos z obu plików. Kryterium: każde twierdzenie ma pin i cytat.
-2. Oddziel fakty silnika od mechaniki gry. Kryterium: żaden wpis nie twierdzi, że zniszczenia albo pojazdy są w projekcie zbudowane.
+1. Collate the claims about Chaos from both files. Criterion: every claim has a pin and a quote.
+2. Separate engine facts from game mechanics. Criterion: no entry claims that destruction or vehicles are built in the project.
 
 ## engine-programmer-04
 
 - **Skill:** `ue-navigating-engine-source`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/ue-navigating-engine-source/SKILL.md`
-- **Kontekst:** Ścieżki instalacji silnika nie są zapisane w repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko procedura odczytu oficjalnej dokumentacji i nagłówków zainstalowanego silnika, gdy nazwy API nie ma w docs/engine-reference. Poza zakresem jest zgadywanie API z pamięci, kopiowanie źródeł silnika do repozytorium i uruchamianie UBT.
-- **Wejście:** Skill, docs/engine-reference/unreal/VERSION.md, docs/engine-reference/unreal/deprecated-apis.md i tools/ue_engine_path.py jako sposób wskazania korzenia silnika bez zapisu ścieżki do repozytorium.
-- **Kryterium sukcesu:** Procedura kończy się POTWIERDZONY, NOT SOURCEABLE albo NOT ASSESSED, gdy korzeń silnika nie jest dostępny. Żadna nazwa nie zostaje wymyślona. Ścieżka instalacji nie trafia do pliku repozytorium.
+- **Verb:** List
+- **Place:** `.claude/skills/ue-navigating-engine-source/SKILL.md`
+- **Context:** Engine install paths are not recorded in the repository.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the procedure for reading the official documentation and the headers of the installed engine, when an API name is not in docs/engine-reference. Out of scope is guessing an API from memory, copying engine sources into the repository, and starting UBT.
+- **Input:** The skill, docs/engine-reference/unreal/VERSION.md, docs/engine-reference/unreal/deprecated-apis.md, and tools/ue_engine_path.py as the way to point at the engine root without writing the path into the repository.
+- **Success criterion:** The procedure ends as CONFIRMED, NOT SOURCEABLE, or NOT ASSESSED, when the engine root is not available. No name is invented. An install path does not land in a repository file.
 
-### Punkty
+### Points
 
-1. Wypisz kolejność: najpierw docs/engine-reference, potem nagłówki silnika po zgodzie, nigdy pamięć. Kryterium: ta kolejność jest w raporcie.
-2. Opisz, jak tools/ue_engine_path.py wskazuje korzeń bez wpisywania go do project.yaml. Kryterium: raport nie zawiera nowej ścieżki zapisanej w repozytorium.
+1. List the order: first docs/engine-reference, then engine headers after consent, never memory. Criterion: that order is in the report.
+2. Describe how tools/ue_engine_path.py points at the root without writing it into project.yaml. Criterion: the report does not contain a new path written in the repository.
 
 ## engine-programmer-05
 
 - **Skill:** `ue-cpp-async-threading`
-- **Czasownik:** Oznacz
-- **Miejsce:** `.claude/skills/ue-cpp-async-threading/SKILL.md`
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko zasady wątku gry wobec zadań asynchronicznych i zakazy zapisane w skillu ue-cpp-async-threading. Poza zakresem jest dodawanie workerów, zmiana kodu projektu i pomiar wydajności bez pliku śladu.
-- **Wejście:** Skill ue-cpp-async-threading i docs/engine-reference/unreal/deprecated-apis.md, jeśli dotyczy API zadań.
-- **Kryterium sukcesu:** Każda reguła skillu jest oznaczona jako obowiązująca na obu pinach, tylko na jednym, albo NOT SOURCEABLE. Raport nie dodaje wątku do projektu.
+- **Verb:** Mark
+- **Place:** `.claude/skills/ue-cpp-async-threading/SKILL.md`
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the game-thread rules versus asynchronous tasks, and the bans recorded in the skill ue-cpp-async-threading. Out of scope is adding workers, changing project code, and measuring performance without a trace file.
+- **Input:** The ue-cpp-async-threading skill and docs/engine-reference/unreal/deprecated-apis.md, if it concerns task APIs.
+- **Success criterion:** Every skill rule is marked as in force on both pins, only on one, or NOT SOURCEABLE. The report does not add a thread to the project.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu reguły dostępu do UObject i wątku gry. Kryterium: każda reguła ma cytat.
-2. Oznacz API, którego nie ma w dokumentacji pinu. Kryterium: taka nazwa nie jest polecana do użycia.
+1. List from the skill the rules for access to UObject and the game thread. Criterion: every rule has a quote.
+2. Mark APIs that are not in the pin documentation. Criterion: such a name is not recommended for use.

@@ -4,7 +4,7 @@
   python tools/brand.py show            current/sale names and where the old name occurs (counts)
   python tools/brand.py apply [--write] replace names listed in branding.json "files" (dry run unless --write)
 
-Only files listed under "files" are touched; the upstream LICENSE and THIRD_PARTY_NOTICES.md are never edited
+Only files listed under "files" are touched; LICENSE, NOTICE, and THIRD_PARTY_NOTICES.md are never edited
 (the MIT copyright notice must stay). Nothing is deleted.
 """
 import io
@@ -13,7 +13,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NEVER = {"LICENSE", "THIRD_PARTY_NOTICES.md"}
+NEVER = {"LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"}
 
 
 def load():

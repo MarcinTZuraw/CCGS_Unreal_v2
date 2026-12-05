@@ -8,7 +8,7 @@ owners: [ai-programmer, gameplay-programmer, level-designer, game-designer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-16) written from Epic's versioned documentation and identifier checks in the installed 5.7.4 and 5.8.4 trees; the topic comes from the CCGS UE 5.7/5.8 feature-coverage gap list; no third-party text or code was used. Facts Epic does not document are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-16) written from Epic's versioned documentation and identifier checks in the installed 5.7.4 and 5.8.4 trees; the topic comes from the CCGS UE 5.7/5.8 feature-coverage gap list; no third-party text or code was used. Facts Epic does not document are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Smart Objects
@@ -76,6 +76,42 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evid
 - `ue-cpp-gameplay-tags-messaging`
 - `ue-subsystems`
 
+## Execution pack: modules, Blueprint, data, Python, engine tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `SmartObjectsModule`, `SmartObjectsEditorModule`, `SmartObjectsTestSuite` | same | `Engine/Plugins/Runtime/SmartObjects/Source/*/*.Build.cs` |
+| Definition data (`USmartObjectDefinition`) | `Slots`, `DefaultBehaviorDefinitions`, `UserTagFilter`, `Preconditions`, `ActivityTags`, `Parameters` (EditDefaultsOnly); `ActivityTagsMergingPolicy`, `UserTagsFilteringPolicy` (EditAnywhere); `ObjectTagFilter`, `PreviewClass_DEPRECATED`, `PropertyBindings_DEPRECATED` deprecated | same | `SmartObjectsModule/Public/SmartObjectDefinition.h` |
+| Component data (`USmartObjectComponent`) | `DefinitionRef` (EditAnywhere); `DefinitionAsset_DEPRECATED` | same | `SmartObjectComponent.h` |
+| Blueprint on `USmartObjectSubsystem` | `FindSmartObject`, `FindSmartObjects_BP`, `GetAllSlots`, `GetSlotState`, `GetSlotLocation`, `GetSlotTransform`, `GetBehaviorDefinition`, `SetSlotEnabled`, `Release`, tag add and remove on instances and slots | same | `SmartObjectSubsystem.h` |
+| Blueprint on `USmartObjectBlueprintFunctionLibrary` | `AddSmartObject`, `RemoveSmartObject`, `SetSmartObjectEnabled`, `MarkSmartObjectSlotAsClaimed`, `MarkSmartObjectSlotAsOccupied`, `MarkSmartObjectSlotAsFree`, `FindSmartObjectsInActor`, `FindSmartObjectsInComponent`, `FindSmartObjectsInList`, `FindSmartObjectsInTargetingRequest`, blackboard claim-handle helpers | same plus `GetNumSlotEntrances`, `GetSlotEntranceTransform`, `GetSlotEntranceOffsetAndRotation`, `GetSlotDefinitionDataByType` | `SmartObjectBlueprintFunctionLibrary.h` |
+| Engine automation tests | 19 `System.AI.SmartObjects.*` (find, claim, use, release, tag filter and merge policies, slot custom data) | same 19 | `SmartObjectsTestSuite` |
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/SmartObjectsModule", "SmartObjectDefinition")):
+    d = a.get_asset()
+    unreal.log("CCGS_SO_AUDIT pin={} def={} slots={} behaviors={} activity_tags={}".format(
+        pin, a.package_name, len(d.get_editor_property("slots")),
+        len(d.get_editor_property("default_behavior_definitions")), d.get_editor_property("activity_tags")))
+```
+
+FAIL when a definition has `slots=0`, or when a slot has no behavior definition and the definition has none either.
+
+Engine tests on the pin: `python tools/ue_run.py test --filter System.AI.SmartObjects` (19 on both pins). The project test is a PIE or Functional Test run where an agent finds, claims, uses and releases a slot of each definition the design names, with the result logged.
+
+Genre profiles (from `.claude/docs/genres/genres.json`, systems that list this skill):
+
+| Genre | System |
+|---|---|
+| `rpg` | NPCs with schedules |
+| `action_adventure` | Puzzles and interactables |
+| `sim_management` | Simulated agents with needs |
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -122,6 +158,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] PIE test log with N agents and fewer slots: every claim is released, no slot stays claimed after agents leave, on the active pin.
 - [ ] The `.uproject` lists the enabled plugins.
 - [ ] `GameplayBehaviorSmartObjects` is flagged experimental in its .uplugin on both pins and `SmartObjects` is not enabled by default: record both in the ...
+- [ ] Engine tests `System.AI.SmartObjects` were run on the active pin (19 expected)
+- [ ] The Python audit or editor shows every Smart Object definition with at least one slot and a behavior definition
 
 ### 6. Availability per engine pin
 
@@ -134,6 +172,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
 - 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- 5.7.4: `GetNumSlotEntrances`, `GetSlotEntranceTransform`, `GetSlotEntranceOffsetAndRotation` and `GetSlotDefinitionDataByType` on the Blueprint library do not exist.
+- Both pins: writing new data into `ObjectTagFilter`, `PreviewClass_DEPRECATED` or `DefinitionAsset_DEPRECATED`; use `Preconditions`, `PreviewData` and `DefinitionRef`.
 
 ### 8. Sources
 
@@ -142,4 +182,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine---overview?application_version=5.7
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine---quick-start?application_version=5.8
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine---quick-start?application_version=5.7
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/SmartObjects/Source/SmartObjectsModule/Public/SmartObjectDefinition.h`, `SmartObjectComponent.h`, `SmartObjectSubsystem.h`, `SmartObjectBlueprintFunctionLibrary.h`, `Source/SmartObjectsTestSuite`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

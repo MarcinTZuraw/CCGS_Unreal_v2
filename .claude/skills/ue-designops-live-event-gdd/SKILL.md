@@ -8,7 +8,7 @@ owners: [live-ops-designer, game-designer, economy-designer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees where this skill names an engine type, and from CCGS design-ops practice where the work is a document, calendar or process. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees where this skill names an engine type, and from CCGS design-ops practice where the work is a document, calendar or process. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** GDD for a single live event (goal, window, rewards, exit rules). Complements `ue-designops-season-cadence` (where the event sits on the calendar), `ue-designops-battle-pass` (season track), `ue-designops-source-sink` (economy rates), and `design-system` (generic GDD authoring).
 

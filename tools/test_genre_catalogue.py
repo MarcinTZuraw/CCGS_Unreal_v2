@@ -285,7 +285,7 @@ class EffectsEvents(unittest.TestCase):
         self.assertIn("never enumerate", h["verification"])
 
 
-class WglManifest(unittest.TestCase):
+class FxManifest(unittest.TestCase):
     def test_manifest_columns_targets_and_slots(self):
         p = os.path.join(GDIR, "effects-asset-manifest.csv")
         with open(p, encoding="utf-8", newline="") as f:

@@ -1,84 +1,84 @@
-# Studio Terenowe — workflow terenu: [Nazwa terenu]
+# Studio Terrain — terrain workflow: [Terrain name]
 
-*Właściciel: level-designer (z technical-artist, art-director, unreal-specialist)*
-*Status: [Szkic / Blockout / Detal / Wdrożone w UE]*
-*Powiązane: `studio-map.md`, `art-bible.md`, `studio-grip.md` (rejestr licencji)*
+*Owner: level-designer (with technical-artist, art-director, unreal-specialist)*
+*Status: [Draft / Blockout / Detail / Implemented in UE]*
+*Related: `studio-map.md`, `art-bible.md`, `studio-grip.md` (licence register)*
 
-> **Zasada wypełniania (obowiązkowa):**
-> - Każde pole startuje PUSTE (`—`). Tekst *kursywą* to tylko instrukcja; zamień `—` na wartość, niczego nie usuwaj.
-> - Puste pole = PYTANIE do autora: `python tools/ask.py find "<słowa>"`; brak odpowiedzi → `python tools/ask.py ask --section <sekcja> --question "..." --by <agent> --why "..."` i pole zostaje puste do odpowiedzi. Zakaz wymyślania fabuły, lore, postaci i danych spoza projektu.
-> - Każde wypełnione pole ma potwierdzenie: `[potwierdzone: <autor|agent> RRRR-MM-DD, Q-<ID>]`. Wartość bez potwierdzenia liczy się jako pusta.
-> - Przed pracą na zasobie: `python tools/toolchain.py require --agent <agent> --category <kategoria>`; kod 3 = nie zaczynaj, zapisz GAP (`python tools/team.py gap add`) i zgłoś producentowi.
-> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.4**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
+> **Fill rule (mandatory):**
+> - Every field starts EMPTY (`—`). *Italic* text is only an instruction; replace `—` with a value, and do not remove anything.
+> - An empty field = a QUESTION to the author: `python tools/ask.py find "<words>"`; if there is no answer → `python tools/ask.py ask --section <section> --question "..." --by <agent> --why "..."` and the field stays empty until an answer. Do not invent plot, lore, characters, or data from outside the project.
+> - Every filled field has a confirmation: `[confirmed: <author|agent> YYYY-MM-DD, Q-<ID>]`. A value without confirmation counts as empty.
+> - Before working on an asset: `python tools/toolchain.py require --agent <agent> --category <category>`; code 3 = do not start, log a GAP (`python tools/team.py gap add`) and report it to the producer.
+> - Engine versions: the document must be valid for **UE 5.7.4 and UE 5.8.4**; write version differences in the "Version notes" field, and do not guess.
 
-**Zasada narzędzi:** tylko programy bez subskrypcji i bez chmury. Wykluczone: World Creator, World Machine (płatne), SpeedTree (zastąpione PCG/Foliage), Substance (zastąpione Material Maker + Krita), Miro (chmura).
+**Tool rule:** programs with no subscription and no cloud only. Excluded: World Creator, World Machine (paid), SpeedTree (replaced by PCG/Foliage), Substance (replaced by Material Maker + Krita), Miro (cloud).
 
-## 1. Zestaw narzędzi
-| Etap | Narzędzie | Licencja / flaga | Kategoria toolchain | Agent |
+## 1. Tool set
+| Stage | Tool | Licence / flag | Toolchain category | Agent |
 |---|---|---|---|---|
-| Moodboard | PureRef | darmowy (wersja „pay what you want”), lokalny — do pobrania przez właściciela | concept-art | art-director |
-| Referencje wysokości | OpenTopography, Terrain.Party | **licencja danych do sprawdzenia per zbiór** — tylko jako referencja | other | level-designer |
-| Generowanie heightmapy | Gaea (edycja darmowa) | **licencja do sprawdzenia przed użyciem komercyjnym**; limity rozdzielczości edycji darmowej | other | level-designer |
-| Teren w silniku | UE Landscape + Landmass + Water | w pakiecie z UE | other | level-designer, unreal-specialist |
-| Roślinność | UE PCG + Foliage Mode | w pakiecie z UE | other | level-designer, technical-artist |
-| Modele (skały, rekwizyty) | Blender | darmowy (GPL) | modeling | technical-artist |
-| Tekstury proceduralne | Material Maker | darmowy (MIT) — do pobrania przez właściciela, jeśli brak | texturing | technical-artist |
-| Malowanie / maski | Krita | darmowy (GPL) — do pobrania przez właściciela, jeśli brak | texturing | technical-artist |
-| Skany | Quixel Megascans przez Fab | **darmowy tylko do użycia w Unrealu, konto Epic właściciela projektu** | texturing | technical-artist |
+| Moodboard | PureRef | free ("pay what you want" version), local — the owner downloads it | concept-art | art-director |
+| Height references | OpenTopography, Terrain.Party | **data licence to be checked per dataset** — reference only | other | level-designer |
+| Heightmap generation | Gaea (free edition) | **licence to be checked before commercial use**; free-edition resolution limits | other | level-designer |
+| Terrain in the engine | UE Landscape + Landmass + Water | bundled with UE | other | level-designer, unreal-specialist |
+| Vegetation | UE PCG + Foliage Mode | bundled with UE | other | level-designer, technical-artist |
+| Models (rocks, props) | Blender | free (GPL) | modeling | technical-artist |
+| Procedural textures | Material Maker | free (MIT) — the owner downloads it if it is missing | texturing | technical-artist |
+| Painting / masks | Krita | free (GPL) — the owner downloads it if it is missing | texturing | technical-artist |
+| Scans | Quixel Megascans through Fab | **free only for use inside Unreal, the project owner's Epic account** | texturing | technical-artist |
 
-## 2. Workflow krok po kroku
-1. **Brief i moodboard** — PureRef, plik w projekcie: — [potwierdzone: ]
-2. **Referencja wysokości** — źródło (OpenTopography/Terrain.Party), zbiór, licencja zbioru: — [potwierdzone: ]. Dane rzeczywiste służą jako odniesienie; przed użyciem w produkcie sprawdź licencję zbioru i wpisz ją do rejestru licencji.
-3. **Heightmapa** — Gaea (darmowa) lub ręcznie w UE Landscape Sculpt; eksport 16-bit PNG/RAW: — [potwierdzone: ]
-4. **Import do UE** — rozmiar zgodny z zalecanymi wymiarami Landscape (np. 1009, 2017, 4033 px), skala Z wyliczona z zakresu wysokości: — [potwierdzone: ]
-5. **Landmass / Water** — rzeki, jeziora, ocean, drogi jako brushe: — [potwierdzone: ]
-6. **Greybox i testy chodzenia** — patrz sekcja 4.
-7. **Materiał terenu** — warstwy (np. trawa, ziemia, skała, nachylenie auto), Runtime Virtual Texture jeśli potrzebne: — [potwierdzone: ]
-8. **Roślinność i skały** — PCG (reguły nachylenia, wysokości, wykluczenia ścieżek) + Foliage do ręcznych poprawek: — [potwierdzone: ]
-9. **Optymalizacja** — Nanite dla skał, HLOD, gęstość PCG, odległości cull: — [potwierdzone: ]
-10. **Sign-off** — sekcja 6.
+## 2. Step-by-step workflow
+1. **Brief and moodboard** — PureRef, file in the project: — [confirmed: ]
+2. **Height reference** — source (OpenTopography/Terrain.Party), dataset, dataset licence: — [confirmed: ]. Real-world data is a reference; before use in the product, check the dataset licence and enter it in the licence register.
+3. **Heightmap** — Gaea (free) or by hand in UE Landscape Sculpt; 16-bit PNG/RAW export: — [confirmed: ]
+4. **Import into UE** — size matching the recommended Landscape dimensions (for example 1009, 2017, 4033 px), Z scale computed from the height range: — [confirmed: ]
+5. **Landmass / Water** — rivers, lakes, ocean, roads as brushes: — [confirmed: ]
+6. **Greybox and walk tests** — see section 4.
+7. **Terrain material** — layers (for example grass, dirt, rock, auto slope), Runtime Virtual Texture if needed: — [confirmed: ]
+8. **Vegetation and rocks** — PCG (slope, height, and route-exclusion rules) + Foliage for hand fixes: — [confirmed: ]
+9. **Optimization** — Nanite for rocks, HLOD, PCG density, cull distances: — [confirmed: ]
+10. **Sign-off** — section 6.
 
-## 3. Parametry terenu
-- **Rozmiar terenu (m)**: — [potwierdzone: ]
-- **Zakres wysokości (min–max m)**: — [potwierdzone: ]
-- **Rozdzielczość Landscape / komponenty**: — [potwierdzone: ]
-- **Biomy i ich udział %**: — [potwierdzone: ]
-- **Uwagi wersji 5.7.4 vs 5.8.4**: — [potwierdzone: ]
+## 3. Terrain parameters
+- **Terrain size (m)**: — [confirmed: ]
+- **Height range (min–max m)**: — [confirmed: ]
+- **Landscape resolution / components**: — [confirmed: ]
+- **Biomes and their share %**: — [confirmed: ]
+- **Version notes 5.7.4 vs 5.8.4**: — [confirmed: ]
 
-## 4. Greybox — assety skali i limity nachylenia
-| Asset skali | Wymiar (do potwierdzenia) | Cel |
+## 4. Greybox — scale assets and slope limits
+| Scale asset | Dimension (to be confirmed) | Purpose |
 |---|---|---|
-| Człowiek | 180 cm | czytelność skali terenu |
-| Drzwi | 100 × 210 cm | skala zabudowy |
-| Samochód | 450 × 180 × 150 cm | skala dróg i przejazdów |
+| Human | 180 cm | terrain scale readability |
+| Door | 100 × 210 cm | building scale |
+| Car | 450 × 180 × 150 cm | road and driveway scale |
 
-| Limit dla gracza | Wartość domyślna | Potwierdzone |
+| Limit for the player | Default value | Confirmed |
 |---|---|---|
-| Nachylenie swobodnego chodzenia | ≤ 30° (komfort) | |
-| Maks. nachylenie wejścia (Walkable Floor Angle) | 44° | |
-| Strefa ślizgu/blokady | > 44° (oznacz kolorem w materiale debug) | |
+| Comfortable walking slope | ≤ 30° (comfort) | |
+| Max step-up slope (Walkable Floor Angle) | 44° | |
+| Slide/block zone | > 44° (mark with a color in the debug material) | |
 | Step Height | 45 cm | |
 
-*Wartości domyślne CharacterMovement UE; projekt potwierdza je w GDD przed sculptem.*
+*Default UE CharacterMovement values; the project confirms them in the GDD before sculpting.*
 
-## 5. Rejestr narzędzi (toolchain)
-Wpisy dodaje wyłącznie producent (`/toolchain-setup`); logowanie potwierdza tylko właściciel. Proponowane polecenia:
+## 5. Tool register (toolchain)
+Only the producer adds entries (`/toolchain-setup`); only the owner confirms login. Proposed commands:
 ```
-python tools/toolchain.py assign --category concept-art --program "PureRef" --license free --add art-director --notes "do pobrania przez właściciela; lokalny, bez chmury"
-python tools/toolchain.py assign --category other --program "Gaea (edycja darmowa)" --license unknown --id gaea --add level-designer --notes "do pobrania przez właściciela; licencja do sprawdzenia przed użyciem komercyjnym"
-python tools/toolchain.py assign --category texturing --program "Material Maker" --license free --id material-maker --add technical-artist --notes "do pobrania przez właściciela"
-python tools/toolchain.py assign --category texturing --program "Krita" --license free --id krita --add technical-artist --notes "do pobrania przez właściciela, jeśli brak"
-python tools/toolchain.py assign --category texturing --program "Quixel Megascans (Fab)" --license free --id megascans --add technical-artist --notes "darmowy tylko do użycia w Unrealu, konto Epic właściciela projektu"
+python tools/toolchain.py assign --category concept-art --program "PureRef" --license free --add art-director --notes "owner downloads it; local, no cloud"
+python tools/toolchain.py assign --category other --program "Gaea (free edition)" --license unknown --id gaea --add level-designer --notes "owner downloads it; licence to be checked before commercial use"
+python tools/toolchain.py assign --category texturing --program "Material Maker" --license free --id material-maker --add technical-artist --notes "owner downloads it"
+python tools/toolchain.py assign --category texturing --program "Krita" --license free --id krita --add technical-artist --notes "owner downloads it if it is missing"
+python tools/toolchain.py assign --category texturing --program "Quixel Megascans (Fab)" --license free --id megascans --add technical-artist --notes "free only for use inside Unreal, the project owner's Epic account"
 python tools/toolchain.py validate
 ```
 
 ## 6. Sign-off
-- [ ] Każde źródło danych i asset ma licencję w rejestrze (`studio-grip.md`)
-- [ ] Teren przechodzi testy nachylenia z sekcji 4 (debug slope)
-- [ ] PCG deterministyczny (zapisany seed), wykluczenia ścieżek i stref działają
-- [ ] Wydajność w budżecie technical-director
-- [ ] Sprawdzone w UE 5.7.4 i 5.8.4
-- [ ] Recenzja: level-designer, technical-artist, art-director
+- [ ] Every data source and asset has a licence in the register (`studio-grip.md`)
+- [ ] Terrain passes the slope tests from section 4 (debug slope)
+- [ ] PCG deterministic (saved seed), route and zone exclusions work
+- [ ] Performance inside the technical-director budget
+- [ ] Checked in UE 5.7.4 and 5.8.4
+- [ ] Review: level-designer, technical-artist, art-director
 
-## Otwarte pytania
+## Open questions
 - —

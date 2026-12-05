@@ -8,8 +8,8 @@ owners: [ui-programmer, audio-director, sound-designer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** ui-programmer, audio-director, sound-designer
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** ui-programmer, audio-director, sound-designer
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Audio subtitles and closed captions

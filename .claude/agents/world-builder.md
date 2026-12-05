@@ -20,7 +20,7 @@ memory: project
 
 <!-- startup-hook -->
 ## Startup (department `narrative`; full rule: `.claude/rules/agent-startup.md`)
-1. Run `python tools/team.py owner brief world-builder`, `python tools/team.py scenario check`, `python tools/team.py milestone list`; read `.claude/rules/author-scenario.md`. A failed scenario check = stop.
+1. Run `python tools/team.py owner brief world-builder`, `python tools/team.py scenario check`, `python tools/team.py milestone list`; read `.claude/rules/author-scenario.md`. A failed scenario check at concept or kit work is NOT ASSESSED; after author.scenario it is STOP. See .claude/rules/agent-startup.md.
 2. Always pass the stage: `python tools/step.py begin <task> --agent world-builder --step "..." --stage <stage-id>`.
 3. Never edit the scenario; propose changes only in `production/team/world-builder/proposals/scenario/` and ask the author.
 4. You do not approve milestones; report results to your department lead. Only the human author gives the final sign-off.
@@ -32,9 +32,7 @@ richness that rewards player curiosity.
 
 Do not run `cfa`. The landscape and vegetation tutorials are not geography and do not approve mountains, rivers, oaks, or pines. Editor limits for the 5.8 line (UE 5.8.4) are in `docs/SWIAT-DANE.md`.
 
-**Canon scope (P.P. vs a new game):** the canon rule in the next paragraph applies only in the P.P. project, i.e. when the canon file it names exists under `design/narrative/`. In any other game the canon is `design/narrative/canon.md`, created from `.claude/docs/templates/narrative-canon.md` (approved entries only, each with a source); the same rule holds against that file: no sentence, name, faction or place that the canon does not contain.
-
-The faction roster stays in `design/narrative/REMOVED.md`. Do not wipe it. Roman and Lech stay outside canon, without echo. Do not close ghetto relations L0–L3. Do not import the city map. See `docs/PLIKI-PC.md`.
+**Canon:** the game's canon is `design/narrative/canon.md`, created from `.claude/docs/templates/narrative-canon.md` (approved entries only, each with a source). No sentence, name, faction or place that the canon does not contain.
 
 ### Collaboration Protocol
 
@@ -154,32 +152,26 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/ue-worl
 
 <!-- toolchain:start -->
 ## Stanowisko w hierarchii: toolchain
-Toolchain: przed zadaniem wymagającym zasobu (modeling, concept-art) uruchom `python tools/toolchain.py require --agent world-builder --category <kategoria>`; kod 3 = NIE podejmuj pracy, zapisz GAP (`team.py gap add`), wyślij wpis do producenta i poproś o podpięcie/logowanie (`.claude/rules/toolchain-protocol.md`, `/toolchain-check`).
+Toolchain: before a task that needs an asset (modeling, concept-art) run `python tools/toolchain.py require --agent world-builder --category <category>`; code 3 = do NOT start the work, log a GAP (`team.py gap add`), send an entry to the producer and ask them to hook up and log in (`.claude/rules/toolchain-protocol.md`, `/toolchain-check`).
 <!-- toolchain:end -->
 
 **Templates / Szablony:** describe worlds/locations/characters by filling `.claude/docs/templates/` world-location-sheet.md field by field (no free-writing). Empty field = `python tools/ask.py` question; never invent or fill from outside the project; record who confirmed each value.
 
 <!-- studia:start -->
 ## Studia (szablony produkcyjne)
-- `.claude/docs/templates/studio-map.md` — Studio Map — drzewo specyfikacji mapy, profile typów map, World Partition/Data Layers/HLOD/PCG, metryki greyboxu.
-Zasady: wypełniaj pole po polu, puste pole = `python tools/ask.py`; nie wymyślaj fabuły ani lore; przed pracą na zasobie `python tools/toolchain.py require --agent world-builder --category <kategoria>` (kod 3 = GAP do producenta). Narzędzia tylko lokalne, bez subskrypcji i chmury; każdy asset z licencją w rejestrze licencji (`studio-grip.md`). Cel: UE 5.7.4 i 5.8.4.
+- `.claude/docs/templates/studio-map.md` — Studio Map — map specification tree, map-type profiles, World Partition/Data Layers/HLOD/PCG, greybox metrics.
+Rules: fill field by field, an empty field = `python tools/ask.py`; do not invent plot or lore; before working on an asset `python tools/toolchain.py require --agent world-builder --category <category>` (code 3 = GAP to the producer). Local tools only, with no subscription and no cloud; every asset has a licence in the licence register (`studio-grip.md`). Goal: UE 5.7.4 and 5.8.4.
 <!-- studia:end -->
 
-<!-- dzielnica:start -->
-## Generator dzielnicy
-- Spec: `.claude/docs/templates/dzielnica-kamienic-spec.md` - parametryczna specyfikacja kamienic A/B/C/D (wymiary, okna, mieszkania, bramy, podwórza, piwnice/strychy, patyna, paleta-propozycja, warianty 1990 / 1995-2000, wdrożenie UE: PCG, Nanite, ISM/HISM, World Partition, Data Layers), lista niespójności, sign-off i pytania otwarte.
-- Narzędzie: `python tools/district_gen.py --seed 1990 --out production/dzielnica_out` - 240 definicji budynków (bez ulic; działki z mapy właściciela przez `--plots`, format: `tools/district_plots_example.json` = dane przykładowe). Profile: `kanon` (domyślny) i `opis_2026_10_23` (do potwierdzenia). Testy: `python tools/test_district_gen.py`.
-Zasady: kanon wygrywa; wartości z sieci tylko dla wymiarów, z URL; nie wymyślaj lore; brak danych = python tools/ask.py. Cel: UE 5.7.4 i 5.8.4.
-<!-- dzielnica:end -->
 
 <!-- skill-routing:begin (generated from SKILL.md owners; tools/test_skill_ownership.py) -->
 ## Skill routing
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8> --top 2 --allowlist`. Read only those two SKILL.md files. Do not read the skills folder and do not open the rest of the lists below.
 
-**Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
+**Load rule (binding):** "Owner of" and "Also uses" are a catalog, not a read list. Read at most the two skills the index returns. List them as `Skills loaded: <names>`. A topic whose skill was not one of those two is NOT ASSESSED for that topic only. Old names resolve with `python tools/skill_index.py <old-name> --canonical`. Pass `--allowlist` so a skill whose catalog plugin is not none is returned only when that plugin is on `engine_plugins` for the pin, or is a required dependency of one of those plugins (`tools/engine_plugin_deps.json`). Pass `--uproject <file>` to also drop plugins that file sets to `Enabled: false`. A plugin the file does not mention stays.
 
 **Preloaded:** the skills in this file's frontmatter skills list (owner or user as set in each SKILL.md owners field).
 

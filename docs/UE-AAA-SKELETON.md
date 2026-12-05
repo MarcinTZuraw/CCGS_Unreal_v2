@@ -1,12 +1,12 @@
-# Szkielet gry AAA dla UE 5.7.4 i 5.8.4
+# AAA game skeleton for UE 5.7.4 and 5.8.4
 
-Szablon C++ w `tools/templates/ue_aaa`, renderowany przez `tools/ue_aaa_template.py`. Jedno polecenie tworzy kompletny projekt gry z gatunkami z katalogu (`.claude/docs/genres/genres.json`) jako wtyczkami GameFeature, modyfikatorami (`Mod*`), plikami startowymi dla Windows 10/11, tekstami pl/en i warstwą efektów sterowaną danymi. Skill: `.claude/skills/ue-aaa-skeleton/SKILL.md`.
+A C++ template in `tools/templates/ue_aaa`, rendered by `tools/ue_aaa_template.py`. One command creates a complete game project with genres from the catalog (`.claude/docs/genres/genres.json`) as GameFeature plugins, modifiers (`Mod*`), startup files for Windows 10/11, pl/en texts, and a data-driven effects layer. Skill: `.claude/skills/ue-aaa-skeleton/SKILL.md`.
 
-## Szybki start
+## Quick start
 
 ```
 python tools/ue_run.py genres
-python tools/ue_run.py new --template aaa --name MojaGra --engine 5.7 --dir <folder poza zestawem> --genre fps [--mod coop]... [--preset <id>]
+python tools/ue_run.py new --template aaa --name MojaGra --engine 5.7 --dir <folder outside the kit> --genre fps [--mod coop]... [--preset <id>]
 python tools/ue_run.py build  --uproject <folder>/MojaGra.uproject
 python tools/ue_run.py python --uproject <folder>/MojaGra.uproject --script Scripts/ccgs_aaa_setup.py
 python tools/ue_run.py python --uproject <folder>/MojaGra.uproject --script Scripts/ccgs_verify_content.py
@@ -15,11 +15,11 @@ python tools/ue_run.py package --uproject <folder>/MojaGra.uproject --out <folde
 python tools/ue_run.py launch --archive <folder>/Archive --map /GenreFps/Maps/L_GenreFps_Test --selftest
 ```
 
-`--engine 5.8` daje projekt dla UE 5.8.4 (Target V7/Unreal5_8). W samym projekcie te same kroki wykonują pliki `00_...bat` do `08_gatunek_genre.bat` (opis w `README.md` i `README_START.md` projektu).
+`--engine 5.8` gives a project for UE 5.8.4 (Target V7/Unreal5_8). Inside the project the same steps are run by the files `00_...bat` through `08_gatunek_genre.bat` (described in the project's `README.md` and `README_START.md`).
 
-## Gatunki
+## Genres
 
-| genre_id | Wtyczka | Mapa testowa | Testy |
+| genre_id | Plugin | Test map | Tests |
 |---|---|---|---|
 | fps | GenreFps | /GenreFps/Maps/L_GenreFps_Test | Genre.fps.* |
 | tpp_action | GenreTppAction | /GenreTppAction/Maps/L_GenreTppAction_Test | Genre.tpp_action.* |
@@ -30,50 +30,50 @@ python tools/ue_run.py launch --archive <folder>/Archive --map /GenreFps/Maps/L_
 | survival_horror | GenreSurvivalHorror | /GenreSurvivalHorror/Maps/L_GenreSurvivalHorror_Test | Genre.survival_horror.* |
 | action_adventure | GenreActionAdventure | /GenreActionAdventure/Maps/L_GenreActionAdventure_Test | Genre.action_adventure.* |
 
-Tabela pokazuje osiem gatunków napisanych ręcznie w szablonie. Wtyczki są generowane z danych: każdy wpis katalogu (`genres.json` + `genre-acceptance.json`, `"kind": "genre"` albo brak `kind`) dostaje wtyczkę `Genre<PascalId>`. Gatunek bez ręcznej wtyczki dostaje szkielet techniczny z `tools/ue_aaa_scaffold.py`: akcje wejścia z kryteriów (klawiatura/mysz + pad), klucze HUD, pionek na postaci rdzenia, testy `Genre.<id>.Smoke` i `Genre.<id>.Input`, README z linią `readme_line` z katalogu (`genre_id: <id>`) i listą otwartych kryteriów; prefiks testów z `automation_test_prefix`. Mechanik gatunku generator nie wymyśla - to kolejne zadania według kryteriów odbioru.
+The table shows eight genres written by hand in the template. Plugins are generated from data: every catalog entry (`genres.json` + `genre-acceptance.json`, `"kind": "genre"` or no `kind`) gets a `Genre<PascalId>` plugin. A genre without a hand-written plugin gets a technical skeleton from `tools/ue_aaa_scaffold.py`: input actions from the criteria (keyboard/mouse + gamepad), HUD keys, a pawn on the core character, tests `Genre.<id>.Smoke` and `Genre.<id>.Input`, a README with the `readme_line` from the catalog (`genre_id: <id>`) and a list of open criteria; the test prefix comes from `automation_test_prefix`. The generator invents no genre mechanics; those are later tasks according to the acceptance criteria.
 
-`python tools/ue_run.py genres` wypisuje katalog i wtyczki (ręczna/generowana, liczba kryteriów, czy gatunek jest w `effects-events.yaml`) i kończy się FAIL, gdy wpis nie ma kryteriów odbioru. `--scaffold-into <folder>` zapisuje wygenerowane wtyczki do przejrzenia (nigdy nie nadpisuje). Test `tools/test_ue_aaa_template.py` (Catalogue) nie przechodzi, gdy gatunek lub modyfikator katalogu nie ma wtyczki albo kryteriów.
+`python tools/ue_run.py genres` prints the catalog and the plugins (hand-written/generated, criterion count, whether the genre is in `effects-events.yaml`) and ends FAIL when an entry has no acceptance criteria. `--scaffold-into <folder>` writes the generated plugins for review (it never overwrites). The test `tools/test_ue_aaa_template.py` (Catalogue) fails when a catalog genre or modifier has no plugin or no criteria.
 
-## Modyfikatory i presety
+## Modifiers and presets
 
-- Modyfikator (np. otwarty świat, gra sieciowa, kooperacja) to wpis z `"kind": "modifier"` albo pod kluczem modyfikatorów katalogu. Każdy dostaje wtyczkę `Mod<PascalId>` z linią `modifier_id: <id>`, komponentem dodawanym do kontrolera gracza rdzenia i testami `Mod.<id>.Smoke`, `Mod.<id>.Combine` (łączy się z każdym gatunkiem).
-- Aktywne modyfikatory: linie `+ActiveModifiers=<id>` w `Config/DefaultGame.ini`; zmiana: `python Scripts/ccgs_genre.py mod add|remove <id>`, potem build. GameMode włącza je obok wtyczki gatunku każdego doświadczenia.
-- Preset katalogu (`presets` w `genres.json`, np. `online_shooter`, `battle_royale`, `moba_online`, `coop_shooter`, `coop_survival`, `open_world_rpg`, `open_world_action_adventure`, `roguelite_coop`, `mmo_lite`) ustawia przy generowaniu: gatunek główny (`main_genre`, albo przez `--genre` jedną z `main_genre_alternatives` - inny gatunek jest odrzucany), gatunki dodatkowe (`other_genres` → `+OtherGenres=`, wtyczki `Active`) i modyfikatory (`+ActiveModifiers=`). Lista: `python tools/ue_run.py genres`.
+- A modifier (for example open world, online play, cooperation) is an entry with `"kind": "modifier"` or under the catalog's modifier key. Each gets a `Mod<PascalId>` plugin with the line `modifier_id: <id>`, a component added to the core player controller, and tests `Mod.<id>.Smoke`, `Mod.<id>.Combine` (it combines with every genre).
+- Active modifiers: lines `+ActiveModifiers=<id>` in `Config/DefaultGame.ini`; change: `python Scripts/ccgs_genre.py mod add|remove <id>`, then build. GameMode enables them beside the genre plugin of each experience.
+- A catalog preset (`presets` in `genres.json`, for example `online_shooter`, `battle_royale`, `moba_online`, `coop_shooter`, `coop_survival`, `open_world_rpg`, `open_world_action_adventure`, `roguelite_coop`, `mmo_lite`) sets at generation: the main genre (`main_genre`, or through `--genre` one of `main_genre_alternatives` — another genre is rejected), extra genres (`other_genres` → `+OtherGenres=`, plugins `Active`), and modifiers (`+ActiveModifiers=`). List: `python tools/ue_run.py genres`.
 
-Gatunek domyślny to jedna wartość: `DefaultGenre` w `Config/DefaultGame.ini`. `Scripts/ccgs_genre.py sync` (uruchamiany przez build) ustawia jego wtyczkę na `Active`, pozostałe na `Registered`. Zmiana: `08_gatunek_genre.bat <id>` albo `python Scripts/ccgs_genre.py set <id>`, potem build. Kryteria odbioru każdego gatunku: `.claude/docs/genres/genre-acceptance.json`.
+The default genre is one value: `DefaultGenre` in `Config/DefaultGame.ini`. `Scripts/ccgs_genre.py sync` (run by the build) sets its plugin to `Active` and the rest to `Registered`. Change: `08_gatunek_genre.bat <id>` or `python Scripts/ccgs_genre.py set <id>`, then build. Acceptance criteria for every genre: `.claude/docs/genres/genre-acceptance.json`.
 
-## Efekty (VFX/SFX)
+## Effects (VFX/SFX)
 
-- Źródło: `.claude/docs/genres/effects-events.yaml` (liczba zdarzeń i powierzchni wynika z pliku; kolejność z `genre_order`/`modifier_order`; reguły hybryd). Przepisy dźwięku i VFX są przypisane do kategorii zdarzenia, więc każde zdarzenie ma domyślny efekt `wlasny_PP`. Szablon kopiuje plik do `Scripts/` projektu i buduje z niego `DT_FxEvents` i `DT_FxSlots`.
-- `U<Nazwa>FxSubsystem` rozstrzyga zdarzenie dla aktywnego zestawu gatunków (pierwszeństwo: gatunek główny, potem kolejność z katalogu); muzyka bierze tylko gatunek główny. Przy generowaniu sprawdzane są zestawy według `hybrid_rules.verification`: wszystkie zestawy 1-3 identyfikatorów (gatunki + modyfikatory, co najmniej jeden gatunek, każdy gatunek jako główny) oraz losowa próbka większych zestawów ze stałym ziarnem; wariant dostarcza tylko aktywny gatunek, który zna zdarzenie.
-- Domyślne zasoby są własne (`wlasny_PP`): proceduralne dźwięki WAV i proceduralne efekty cząsteczkowe; zapis w `Provenance/fx_provenance.csv`.
+- Source: `.claude/docs/genres/effects-events.yaml` (the event and surface counts come from the file; order from `genre_order`/`modifier_order`; hybrid rules). Sound and VFX recipes are assigned to the event category, so every event has a default `wlasny_PP` effect. The template copies the file into the project's `Scripts/` and builds `DT_FxEvents` and `DT_FxSlots` from it.
+- `U<Name>FxSubsystem` resolves the event for the active genre set (priority: main genre, then catalog order); music takes only the main genre. At generation, sets are checked per `hybrid_rules.verification`: every set of 1-3 identifiers (genres + modifiers, at least one genre, every genre as main) and a random sample of larger sets with a fixed seed; a variant is supplied only by the active genre that knows the event.
+- Default assets are our own (`wlasny_PP`): procedural WAV sounds and procedural particle effects; the record is in `Provenance/fx_provenance.csv`.
 
-## Import zasobów z manifestu
+## Asset import from a manifest
 
 ```
 python tools/ue_run.py fx-import --manifest .claude/docs/genres/effects-asset-manifest.csv --uproject <folder>/MojaGra.uproject --dry-run
 python tools/ue_run.py fx-import --manifest .claude/docs/genres/effects-asset-manifest.csv --uproject <folder>/MojaGra.uproject
 ```
 
-- Tylko kopiowanie, tylko do projektu gry (projekt wewnątrz zestawu jest odrzucany); pliki źródłowe zostają nietknięte.
-- Wiersze `licencja_nieznana` są pomijane; `.uasset` nowszy niż silnik projektu jest pomijany.
-- Wiersze `do_oceny` są pomijane, chyba że kolumny `zdarzenie` (i `powierzchnia` dla zdarzeń zależnych od powierzchni) jawnie wskazują slot; lista pominiętych jest w `Saved/CCGS/fx_import_report.json`.
-- Wynik: `Scripts/fx_overrides.json` (nadpisania slotów) i dopisane wiersze w `Provenance/fx_provenance.csv`. Potem ponownie `Scripts/ccgs_aaa_setup.py`.
+- Copy only, and only into the game project (a project inside the kit is rejected); source files stay untouched.
+- Rows `licencja_nieznana` are skipped; a `.uasset` newer than the project engine is skipped.
+- Rows `do_oceny` are skipped unless the columns `zdarzenie` (and `powierzchnia` for surface-dependent events) explicitly name a slot; the skipped list is in `Saved/CCGS/fx_import_report.json`.
+- Result: `Scripts/fx_overrides.json` (slot overrides) and appended rows in `Provenance/fx_provenance.csv`. Then run `Scripts/ccgs_aaa_setup.py` again.
 
-## Zasada licencji zestawu
+## Kit license rule
 
-Do szablonu CCGS trafia tylko `wlasny_PP` i jawnie redystrybuowalne licencje CC0/MIT (przez LFS). Wszystko inne z biblioteki zasobów jest kopiowane wyłącznie do wygenerowanych projektów gier, przez skrypt importu, z zapisem pochodzenia. Bramka `Scripts/ccgs_licence_check.py --config Shipping` blokuje paczkę Shipping z zasobem o niedozwolonej licencji.
+Only `wlasny_PP` and explicitly redistributable CC0/MIT licenses enter the CCGS template (through LFS). Everything else from the asset library is copied only into generated game projects, through the import script, with a record of origin. The gate `Scripts/ccgs_licence_check.py --config Shipping` blocks a Shipping package that contains an asset with a disallowed license.
 
-## Testy
+## Tests
 
-- `python tools/test_ue_aaa_template.py` - kompletność katalogu (wtyczka i kryteria dla każdego wpisu), katalog syntetyczny (nowy gatunek, modyfikatory, preset), kryteria AC-C01..C14 sprawdzalne bez silnika, wejścia, HUD, nazwy testów, mapy, tabele efektów, przepis dźwięku i VFX dla każdego zdarzenia, weryfikacja hybryd, presety, przełącznik gatunku, tłumaczenia, higiena.
-- `python tools/test_fx_import.py` - reguły importu na danych testowych.
-- `python tools/test_ue_run.py` - polecenia runnera (klasa AaaSkeleton).
-- W silniku: testy automatyczne `Genre.<id>.*` i `Mod.<id>.*`, `Scripts/ccgs_verify_content.py`, `launch --selftest`.
+- `python tools/test_ue_aaa_template.py` — catalog completeness (a plugin and criteria for every entry), a synthetic catalog (new genre, modifiers, preset), criteria AC-C01..C14 checkable without the engine, input, HUD, test names, maps, effect tables, a sound and VFX recipe for every event, hybrid verification, presets, the genre switch, translations, hygiene.
+- `python tools/test_fx_import.py` — import rules on test data.
+- `python tools/test_ue_run.py` — runner commands (class AaaSkeleton).
+- In the engine: automated tests `Genre.<id>.*` and `Mod.<id>.*`, `Scripts/ccgs_verify_content.py`, `launch --selftest`.
 
-## Znane luki
+## Known gaps
 
-- Efekty cząsteczkowe to proceduralny zamiennik w C++ (bez assetów Niagara); prawdziwe systemy Niagara przychodzą z importu.
-- Samochód wyścigowy jest proceduralnym modelem glTF importowanym w `ccgs_aaa_setup.py`.
-- Gatunki generowane mają tylko szkielet techniczny; testy projektowe wymienione w kryteriach są w README wtyczki jako otwarte.
-- Gatunki spoza `effects-events.yaml` używają tylko zdarzeń bazowych, dopóki właściciel katalogu nie dopisze ich zdarzeń.
+- Particle effects are a procedural stand-in in C++ (no Niagara assets); real Niagara systems come from import.
+- The racing car is a procedural glTF model imported in `ccgs_aaa_setup.py`.
+- Generated genres have only a technical skeleton; the project tests named in the criteria are in the plugin README as open.
+- Genres outside `effects-events.yaml` use only the base events until the catalog owner adds their events.

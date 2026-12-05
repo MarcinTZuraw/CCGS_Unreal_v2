@@ -22,20 +22,20 @@ source: CCGS_Unreal_v2
 
 # NPC_AI_ENGINEER
 
-Pakiet procedury dla AI NPC. Nie dodaje postaci ani kwestii, których nie ma w zatwierdzonym stanie.
+Procedure package for NPC AI. It does not add characters or lines that are not in the approved state.
 
-## Procedura
+## Procedure
 
-1. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`. W tym pliku nie ma zatwierdzonego zachowania NPC.
-2. Przeczytaj istniejący dokument zachowania. Brak to luka, nie nowy NPC.
-3. Zanim ruszysz ścieżkę audio, uruchom `scripts/audio_path.py --path <ścieżka>`. Bez pliku uzgodnienia od `audio-director` zapis stoi. Ścieżki i powód: [references/audio.md](references/audio.md).
-4. Nie edytuj audio po to, żeby NPC „zaczął mówić”.
-5. Zablokuj `src/ai/` przed edycją własnego kodu.
-6. Skille `ue-behavior-trees` i `disc-game-ai` opisują technikę. Nie są zgodą na nową postać.
+1. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check`. This file has no approved NPC behavior.
+2. Read the existing behavior document. Absence is a gap, not a new NPC.
+3. Before you touch an audio path, run `scripts/audio_path.py --path <path>`. Without an agreement file from `audio-director` the write stops. Paths and the reason: [references/audio.md](references/audio.md).
+4. Do not edit audio so that an NPC "starts talking".
+5. Lock `src/ai/` before editing your own code.
+6. Skills `ue-behavior-trees` and `disc-game-ai` describe technique. They are not consent for a new character.
 
-## Czego ten pakiet nie robi
+## What this package does not do
 
-Nie wymyśla drzewa zachowań, kwestii ani pinu silnika. Nie zamyka luki bez `--source`.
+It does not invent a behavior tree, lines, or an engine pin. It does not close a gap without `--source`.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -49,12 +49,12 @@ You MUST use this skill when NPC behaviour, perception, navigation or behavior t
 ### 2. Mandatory steps (in order)
 
 1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
-2. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`. W tym pliku nie ma zatwierdzonego zachowania NPC.
-3. Przeczytaj istniejący dokument zachowania. Brak to luka, nie nowy NPC.
-4. Zanim ruszysz ścieżkę audio, uruchom `scripts/audio_path.py --path <ścieżka>`. Bez pliku uzgodnienia od `audio-director` zapis stoi. Ścieżki i powód: ...
-5. Nie edytuj audio po to, żeby NPC „zaczął mówić”.
-6. Zablokuj `src/ai/` przed edycją własnego kodu.
-7. Skille `ue-behavior-trees` i `disc-game-ai` opisują technikę. Nie są zgodą na nową postać.
+2. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check`. This file has no approved NPC behavior.
+3. Read the existing behavior document. Absence is a gap, not a new NPC.
+4. Before you touch an audio path, run `scripts/audio_path.py --path <path>`. Without an agreement file from `audio-director` the write stops. Paths and the reason: ...
+5. Do not edit audio so that an NPC "starts talking".
+6. Lock `src/ai/` before editing your own code.
+7. Skills `ue-behavior-trees` and `disc-game-ai` describe technique. They are not consent for a new character.
 8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
 
 You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.

@@ -1,43 +1,47 @@
-# Blender 5.2 i MCP
+# Blender 5.2 and MCP
 
-Blender 5.2 jest programem modelowania w CCGS. Najpierw jest podpięty pod oficjalny MCP Blender Lab, a potem ten most jest wpisany do rejestru programów. Pin Unreal Engine zostaje 5.8. Geopogo nadal nie jest zainstalowane.
+Blender 5.2 is the modeling program in CCGS. It is hooked up to the official Blender Lab MCP first, and then that bridge is entered in the program registry. The project chooses Unreal Engine 5.7.4 or 5.8.4 (`engine.version` in `project.yaml`); both lines are supported. Geopogo is still not installed.
 
-## Zgodność
+## Compatibility
 
-Dodatek w `third_party/blender_mcp/addon/blender_mcp_addon/blender_manifest.toml` ma `blender_version_min` równe `5.1.0`. Blender 5.2 jest w tym zakresie. Wersja dodatku i serwera w tym pinie to 1.0.0. Licencja źródeł: GPL-3.0-or-later.
+The add-on in `third_party/blender_mcp/addon/blender_mcp_addon/blender_manifest.toml` has `blender_version_min` equal to `5.1.0`. Blender 5.2 is in that range. The add-on and server version in this pin is 1.0.0. Source license: GPL-3.0-or-later.
 
-Pin: `third_party/blender-mcp-pin.json` (brak w repozytorium przy scaleniu 2026-11-16). Upstream: https://projects.blender.org/lab/blender_mcp. Dokumentacja: https://www.blender.org/lab/mcp-server/. Z tej maszyny `projects.blender.org` zwrócił HTTP 403, więc drzewo pochodzi z lustra `https://github.com/Wenri/blender_mcp`, commit `4309a39646e644261624bfcd2bca669b343b7621`. Zakres `mcp[cli]>=1.2.0` w tym commicie rozwiązał się 15 listopada 2026 do mcp 2, które usunęło `mcp.server.fastmcp`. W `pyproject.toml` dopisano sufit `<2`. Kodu serwera nie przepisano.
+Pin: `third_party/blender-mcp-pin.json` (absent from the repository at the merge on 2026-11-16). Upstream: https://projects.blender.org/lab/blender_mcp. Documentation: https://www.blender.org/lab/mcp-server/. From this machine `projects.blender.org` returned HTTP 403, so the tree comes from the mirror `https://github.com/Wenri/blender_mcp`, commit `4309a39646e644261624bfcd2bca669b343b7621`. The range `mcp[cli]>=1.2.0` in that commit resolved on 15 November 2026 to mcp 2, which removed `mcp.server.fastmcp`. A ceiling `<2` was added in `pyproject.toml`. The server code was not rewritten.
 
-## Jak płynie połączenie
+## How the connection flows
 
-Klient MCP (Claude Code czyta [.mcp.json](../.mcp.json)) uruchamia `uv --directory third_party/blender_mcp/mcp run blender-mcp`. Serwer mówi z dodatkiem wewnątrz Blendera przez TCP `localhost:9876`.
+The MCP client (Claude Code reads [.mcp.json](../.mcp.json)) runs `uv --directory third_party/blender_mcp/mcp run blender-mcp`. The server talks to the add-on inside Blender over TCP `localhost:9876`.
 
-Na komputerze z Blenderem 4.10, 5.1 i 5.2 dodatek wchodzi tylko do 5.2. Polecenie, z katalogu zestawu:
+On a computer with Blender 4.10, 5.1, and 5.2 the add-on goes into 5.2 only. The command, from the kit directory:
 
 ```bash
 python tools/configure_blender_52.py
 ```
 
-Skrypt czyta `blender --version`. Zostawia 4.10 i 5.1. W 5.2 instaluje dodatek z `third_party/blender_mcp/addon/blender_mcp_addon`, ustawia host `localhost`, port `9876`, autostart i preferencję „Allow Online Access”, której dodatek wymaga, zanim otworzy lokalne gniazdo. Nie potwierdza logowania CCGS. Sprawdzenie bez uruchamiania Blendera: `python tools/configure_blender_52.py --dry-run`.
+The script reads `blender --version`. It leaves 4.10 and 5.1. In 5.2 it installs the add-on from `third_party/blender_mcp/addon/blender_mcp_addon`, sets host `localhost`, port `9876`, autostart, and the "Allow Online Access" preference the add-on requires before it opens a local socket. It does not confirm a CCGS login. A check without starting Blender: `python tools/configure_blender_52.py --dry-run`.
 
-W tym środowisku nie ma binarki Blendera 4.10, 5.1 ani 5.2, więc to polecenie kończy się tu kodem 1 i niczego nie włącza. Wpis w rejestrze zostaje `assigned`, a `login_confirmed` zostaje fałszem. Potwierdzenie logowania jest krokiem producenta, gdy Blender 5.2 jest otwarty. Sprawdzenie pinu: `python3 tools/install_blender_mcp.py --check`.
+The script selects only the 5.2.x binary and leaves other installed versions (for example 5.3) untouched. Without a 5.2 binary the command ends with code 1 and enables nothing. The registry entry stays `assigned`, and `login_confirmed` stays false. Login confirmation is a producer step, when Blender 5.2 is open. Pin check: `python3 tools/install_blender_mcp.py --check`.
 
 ```bash
 python tools/toolchain.py login-confirm --id modeling --by producer
 ```
 
-Do tego czasu `python tools/toolchain.py require --agent technical-artist --category modeling` kończy się kodem 3. Agent nie tworzy meshu.
+Until then `python tools/toolchain.py require --agent technical-artist --category modeling` ends with code 3. The agent does not create a mesh.
 
-## Ostrzeżenie producenta
+## Producer warning
 
-Fundacja Blendera pisze, że ten serwer wykonuje kod wygenerowany przez model wewnątrz Blendera i nie ma osłony przed usunięciem danych ani wysłaniem ich dalej. Nie włączono tu żadnego trybu, który pomijałby to ostrzeżenie.
+The Blender Foundation writes that this server runs model-generated code inside Blender and has no guard against deleting data or sending it onward. No mode that would skip that warning was enabled here.
 
 ## CCGS
 
-Kategoria `modeling` w `production/toolchain.json`: program `Blender 5.2`, licencja pola rejestru `free` (program nie jest płatny; tekst licencji źródeł to GPL-3.0-or-later), właściciele `art-director`, `level-designer`, `technical-artist`.
+Category `modeling` in `production/toolchain.json`: program `Blender 5.2`, registry-field license `free` (the program is not paid; the source license text is GPL-3.0-or-later), owners `art-director`, `level-designer`, `technical-artist`.
 
-Pakiet `blender-city-builder` czyta ten rejestr. Osiem sektorów nadal nie jest zatwierdzoną listą.
+The location list comes only from the game project's documents.
 
-## Zamiast OpenRouter
+## Blender -> Unreal Engine prompt package
 
-OpenRouter nie wchodzi w skład zestawu. Katalog, który generuje tekstury, ikony i concept art przez model w chmurze, nie dostaje tu klucza ani serwera. Te obrazy powstają w darmowym Blenderze 5.2. Blender nie jest usługą obrazów: render i materiał zostają w lokalnym pliku blend. Wpis `concept-art` ma ten sam program, licencję `free` i właściciela `art-director`. `world-builder` zostaje przy narracji i nie jest właścicielem tego wpisu. Logowanie zostaje niepotwierdzone.
+Export prompts from Blender 5.2 to Unreal Engine 5.7.4 and 5.8.4 (static meshes, skeletons, IK Rig, animations, Contextual Animation scenes, Geometry Collection sources, terrain patches, grooms through Alembic, cloth, vehicles): [`docs/prompty/blender.md`](prompty/blender.md). Each prompt starts with a `toolchain.py require` gate and ends with a check in UE by a skill that accepts the asset.
+
+## Instead of OpenRouter
+
+OpenRouter is not part of the kit. A catalog that generates textures, icons, and concept art through a cloud model gets no key and no server here. Those images are made in free Blender 5.2. Blender is not an image service: the render and the material stay in the local blend file. The `concept-art` entry has the same program, license `free`, and owner `art-director`. `world-builder` stays with narrative and is not the owner of that entry. Login stays unconfirmed.

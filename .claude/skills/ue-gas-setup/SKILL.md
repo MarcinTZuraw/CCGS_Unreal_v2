@@ -54,7 +54,7 @@ model: sonnet
 
 ## GAS API names checked on both pins (2026-11-17)
 Checked in `Engine/Plugins/Runtime/GameplayAbilities` and `Runtime/GameplayTags` of the installed 5.7.4 and 5.8.4 engines; the same on both pins unless marked.
-- Granting (server only): `UAbilitySystemComponent::GiveAbility(FGameplayAbilitySpec)`, `GiveAbilityAndActivateOnce`, Blueprint `K2_GiveAbility` (node "Give Ability", `BlueprintAuthorityOnly`, takes class, level and `InputID`); removal `ClearAbility(Handle)`. Abilities can also be granted by an effect (`GrantedAbilities`). `GiveGameplayAbility` / `RemoveGameplayAbility` do not exist.
+- Granting (server only): `UAbilitySystemComponent::GiveAbility(FGameplayAbilitySpec)`, `GiveAbilityAndActivateOnce`, Blueprint `K2_GiveAbility` (node "Give Ability", `BlueprintAuthorityOnly`, takes class, level and `InputID`); removal `ClearAbility(Handle)`. Abilities can also be granted by an effect through the effect component `UAbilitiesGameplayEffectComponent` (display name "Grant Gameplay Abilities", list `GrantAbilityConfigs`); the old effect field `GrantedAbilities` is `UE_DEPRECATED(5.3)` on both pins. `GiveGameplayAbility` / `RemoveGameplayAbility` do not exist.
 - Tag checks on an actor's ASC: `HasMatchingGameplayTag` and `GetOwnedGameplayTags`. `HasTag` belongs to `FGameplayTagContainer`, not to the ASC. The Blueprint tag library is `UBlueprintGameplayTagLibrary`; there is no `UGameplayTagsLibrary`.
 - Attribute sets derive from `UAttributeSet` (there is no `UGameplayAttributeSet`); `InitAbilityActorInfo(Owner, Avatar)` is the init call, not `InitComponent`.
 - Cost and cooldown are effects: `CommitAbility` runs `CheckCost`/`CheckCooldown` and `ApplyCost`/`ApplyCooldown`; the remaining time comes from `UGameplayAbility::GetCooldownTimeRemaining`. Never model a cooldown as a timer that removes the ability.
@@ -69,10 +69,45 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-replication-audit`.
 
-## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
+## UE 5.7.4 vs 5.8.4 (Epic release notes; the handle change is confirmed in the installed 5.8.4 header)
 
 - 5.8 deprecates the `FActiveGameplayEffectHandle(int32)` constructor; use `FActiveGameplayEffectHandle::GetInstantExecutedHandle`. Both forms compile on 5.7. Confirmed in the installed 5.8.4 header on 2026-11-17; see "GAS API names checked on both pins".
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+## Execution pack: effect components, Python, engine tests, genres (checked 2026-11-28)
+
+Effect components (both pins, `GameplayAbilities/Public/GameplayEffectComponents/`): since 5.3 an effect's optional behaviour lives in `UGameplayEffect::GEComponents` (display name "Components"), not in the old effect fields. Components present on 5.7.4 and 5.8.4: `UAbilitiesGameplayEffectComponent`, `UAdditionalEffectsGameplayEffectComponent`, `UAssetTagsGameplayEffectComponent`, `UBlockAbilityTagsGameplayEffectComponent`, `UCancelAbilityTagsGameplayEffectComponent`, `UChanceToApplyGameplayEffectComponent`, `UCustomCanApplyGameplayEffectComponent`, `UImmunityGameplayEffectComponent`, `URemoveOtherGameplayEffectComponent`, `UTargetTagRequirementsGameplayEffectComponent`, `UTargetTagsGameplayEffectComponent`. C++ reads one with `FindComponent<T>()`; an effect built in code adds one with `FindOrAddComponent<T>()`. Fields marked `UE_DEPRECATED(5.3)` that a review flags include `GrantedAbilities`, `ConditionalGameplayEffects`, `PrematureExpirationEffectClasses`, `RoutineExpirationEffectClasses`, `UIData`, `InheritableGameplayEffectTags`, `InheritableOwnedTagsContainer`, `InheritableBlockedAbilityTagsContainer`, `OngoingTagRequirements`, `ApplicationTagRequirements`, `RemovalTagRequirements`, `RemoveGameplayEffectsWithTags`, `GrantedApplicationImmunityTags`, `GrantedApplicationImmunityQuery` and `RemoveGameplayEffectQuery`; the chance field is already renamed `ChanceToApplyToTarget_DEPRECATED`. The `bFactorInStackCount` overloads are deprecated since 5.6.
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same fields are read in the Blueprint class defaults. Run through `python tools/ue_run.py python --script <file>`, never through a remote console; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+for path in ["<ability Blueprint path>", "<effect Blueprint path>"]:
+    cdo = unreal.get_default_object(unreal.load_object(None, path + "_C"))
+    if isinstance(cdo, unreal.GameplayAbility):
+        unreal.log("CCGS_GAS_AUDIT pin={} ability={} instancing={} net={} cost={} cooldown={}".format(
+            pin, path, cdo.get_editor_property("instancing_policy"), cdo.get_editor_property("net_execution_policy"),
+            cdo.get_editor_property("cost_gameplay_effect_class"), cdo.get_editor_property("cooldown_gameplay_effect_class")))
+    elif isinstance(cdo, unreal.GameplayEffect):
+        unreal.log("CCGS_GAS_AUDIT pin={} effect={} duration={} components={}".format(
+            pin, path, cdo.get_editor_property("duration_policy"), len(cdo.get_editor_property("ge_components"))))
+```
+
+Engine tests on the pin (same set on 5.7.4 and 5.8.4): `python tools/ue_run.py test --filter System.AbilitySystem` runs four simple tests (`System.AbilitySystem.PredictionKey.UnitTest`, `.PredictionKey.ScopedPredictions`, `.GameplayTagRequirements.ConvertTagFieldsToTagQuery`, `.GameplayTagCountContainer`), the complex `System.AbilitySystem.GameplayEffects` test with eight cases (among them instant damage, damage remap, mana buff, attribute aggregators and periodic damage) and `System.AbilitySystem.AbilitySystemComponent`. They prove the engine module on this machine; the project proof stays the project's own `<Project>.GAS` tests in section 4.
+
+Genre profiles (systems in `.claude/docs/genres/genres.json` that list this skill):
+
+| Genre | System | Emphasis for this skill |
+|---|---|---|
+| `fps` | Weapons: hitscan/projectile, fire rate, recoil, ammo | ammo and fire rate as attributes and cost effects; `LocalPredicted` fire |
+| `tpp_action` | Melee combo, dodge, block/parry | state tags block and cancel abilities; i-frames as a timed effect |
+| `rpg` | Abilities and combat | ability levels from `FGameplayAbilitySpec`; attribute sets per theme |
+| `action_adventure` | Combat (lighter than tpp_action) | few abilities, same ASC rules |
+| `stealth` | Takedowns | takedown ability gated by tags; animation side in `ue-motion-contextual-anim` |
+| `roguelike` | Items and relics with synergies | relics as infinite effects with stacking rules |
+| `metroidvania` | Ability gating by tags | unlocks as granted abilities or owned tags; save the grant, not the tag |
+| `moba` | Hero kit: 4 abilities with cooldowns, mana and levels | cooldown and cost effects only; server-side granting |
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -116,6 +151,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Attributes are clamped
 - [ ] Abilities are tested with network latency
 - [ ] Tags block and cancel correctly
+- [ ] Effects use effect components (`GEComponents`), not the fields deprecated since 5.3
+- [ ] Engine tests `System.AbilitySystem` were run on the active pin before the project GAS tests
 
 ### 6. Availability per engine pin
 
@@ -128,6 +165,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - 5.8.4: `GameplayAbilities` present, off by default; `FActiveGameplayEffectHandle(int32)` is deprecated on 5.8 (see body).
 - 5.7.4: no 5.7.4-only pitfall was found in the pin check; anything described only for 5.8 is NOT available on 5.7.4.
+- Both pins: granting abilities through the effect field `GrantedAbilities`, or setting tag, immunity, conditional-effect or chance fields directly on the effect; these are deprecated since 5.3, use the matching effect components (`UAbilitiesGameplayEffectComponent`, `UTargetTagsGameplayEffectComponent`, `UImmunityGameplayEffectComponent`, `UAdditionalEffectsGameplayEffectComponent`, `UChanceToApplyGameplayEffectComponent`).
 
 ### 8. Sources
 
@@ -137,4 +175,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `docs/engine-reference/unreal/plugins/gameplay-ability-system.md`
 - Repository: `tools/team.py`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/GameplayAbilities/Source/GameplayAbilities/Public/GameplayEffect.h`, `Public/GameplayEffectComponents/`, `Public/Abilities/GameplayAbility.h`, `Private/Tests/`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

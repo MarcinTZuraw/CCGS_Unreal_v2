@@ -482,32 +482,6 @@ def c_unassessable(cid, text):
     return (cid, lambda root, ctx: item(cid, NOT_ASSESSED, text))
 
 
-def c_wgl_report(root, ctx):
-    """Advisory: the newest local bridge reports (tools/wgl.py, production/qa/wgl/). Only a top-severity pulapki report blocks polish."""
-    files = gl(root, "production/qa/wgl/wgl-*.json")
-    if not files:
-        return item("wgl-report", INFO, "no local bridge reports in production/qa/wgl/ (advisory; python tools/wgl.py)")
-    newest = {}
-    for rel in files:
-        cmd = re.sub(r"-\d{8}-\d{6}(-\d+)?\.json$", "", rel.rsplit("/", 1)[-1])[4:]
-        key = (os.path.getmtime(rel_fp(root, rel)), rel)
-        if cmd not in newest or key > newest[cmd][0]:
-            newest[cmd] = (key, rel)
-    newest = {k: v[1] for k, v in newest.items()}
-    import json as _json
-    info, block = [], None
-    for cmd in sorted(newest):
-        try:
-            d = _json.loads(read_text(root, newest[cmd]) or "{}")
-        except ValueError:
-            d = {}
-        info.append("%s: %s (%s)" % (cmd, newest[cmd], d.get("gate_policy") or "?"))
-        if cmd == "pulapki" and d.get("blocks_polish"):
-            block = newest[cmd]
-    if block and ctx["phase"] == "polish":
-        return item("wgl-report", FAIL, "top-severity local bridge pulapki block polish: %s" % block, detail="\n".join(info))
-    return item("wgl-report", INFO, "%d local bridge report kind(s); advisory (5.7.x playtests feed the gates via smoke/playtest records)" % len(newest), detail="\n".join(info))
-
 
 PHASE_CHECKS = {
     "systems-design": [
@@ -550,7 +524,7 @@ PHASE_CHECKS = {
         need_glob("hud-design", "design/ux/hud.md", 1, "rec"),
         need_glob("vertical-slice-report", "prototypes/*-vertical-slice/REPORT.md", 1, "rec"),
         need_glob("slice-playtest", "production/qa/playtests/*.md", 1, "rec"),
-        ("ue-uproject", c_uproject), ("wgl-report", c_wgl_report),
+        ("ue-uproject", c_uproject),
     ],
     "polish": [
         ("ue-code-root", c_ue_code), ("ue-test-root", c_ue_tests), ("ue-uproject", c_uproject),
@@ -560,7 +534,6 @@ PHASE_CHECKS = {
         need_glob("playtests", "production/qa/playtests/*.md", 3),
         c_open_bugs({"S1"}),
         c_unassessable("tests-passing", "test results are produced by running the suite (/smoke-check), not by this script"),
-        ("wgl-report", c_wgl_report),
     ],
     "release": [
         need_glob("qa-plan", "production/qa/qa-plan-*.md"),
@@ -572,7 +545,6 @@ PHASE_CHECKS = {
         c_open_bugs({"S1", "S2", "S3"}),
         ("security-audit", c_security), ("localization-qa", c_loc),
         c_unassessable("build-packages", "build and packaging are verified by running the UE build, not by this script"),
-        ("wgl-report", c_wgl_report),
     ],
 }
 COMMON_CHECKS = [("toolchain-registry", c_toolchain_registry), ("open-gaps", c_gaps), ("stop", c_stop)]

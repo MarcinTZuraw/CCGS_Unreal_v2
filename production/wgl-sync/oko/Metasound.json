@@ -1,0 +1,680 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "Metasound",
+  "function_count": 112,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UMetaSoundEditorBuilderListener",
+      "function": "RemoveAllDelegates",
+      "header": "MetasoundEditorBuilderListener.h"
+    },
+    {
+      "n": 2,
+      "class": "UMetaSoundEditorSubsystem",
+      "function": "SetNodeLocation",
+      "header": "MetasoundEditorSubsystem.h"
+    },
+    {
+      "n": 3,
+      "class": "UMetaSoundEditorSubsystem",
+      "function": "SetFocusedPage",
+      "header": "MetasoundEditorSubsystem.h"
+    },
+    {
+      "n": 4,
+      "class": "IMetaSoundPresetWidgetInterface",
+      "function": "OnAuditionStateChanged",
+      "header": "MetasoundPresetWidgetInterface.h"
+    },
+    {
+      "n": 5,
+      "class": "UMetaSoundAssetSubsystem",
+      "function": "RegisterAssetClassesInDirectories",
+      "header": "MetasoundAssetSubsystem.h"
+    },
+    {
+      "n": 6,
+      "class": "UMetaSoundBuilderBase",
+      "function": "AddGraphVariable",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 7,
+      "class": "UMetaSoundBuilderBase",
+      "function": "AddInterface",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 8,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConnectNodes",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 9,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConnectNodesByInterfaceBindings",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 10,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConnectNodeOutputToGraphOutput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 11,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConnectNamedNodeOutputToNamedGraphOutput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 12,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConnectNamedNodeOutputToGraphOutput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 13,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConnectNodeInputToGraphInput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 14,
+      "class": "UMetaSoundBuilderBase",
+      "function": "DisconnectNodes",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 15,
+      "class": "UMetaSoundBuilderBase",
+      "function": "DisconnectNodeInput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 16,
+      "class": "UMetaSoundBuilderBase",
+      "function": "DisconnectNodeOutput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 17,
+      "class": "UMetaSoundBuilderBase",
+      "function": "DisconnectNodesByInterfaceBindings",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 18,
+      "class": "UMetaSoundBuilderBase",
+      "function": "GetNodeInputData",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 19,
+      "class": "UMetaSoundBuilderBase",
+      "function": "GetNodeOutputData",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 20,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConvertFromPreset",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 21,
+      "class": "UMetaSoundBuilderBase",
+      "function": "ConvertToPreset",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 22,
+      "class": "UMetaSoundBuilderBase",
+      "function": "RemoveGraphInput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 23,
+      "class": "UMetaSoundBuilderBase",
+      "function": "RemoveGraphOutput",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 24,
+      "class": "UMetaSoundBuilderBase",
+      "function": "RemoveGraphVariable",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 25,
+      "class": "UMetaSoundBuilderBase",
+      "function": "RemoveInterface",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 26,
+      "class": "UMetaSoundBuilderBase",
+      "function": "RemoveNode",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 27,
+      "class": "UMetaSoundBuilderBase",
+      "function": "RemoveNodeInputDefault",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 28,
+      "class": "UMetaSoundBuilderBase",
+      "function": "RemoveUnusedDependencies",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 29,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetNodeInputDefault",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 30,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetGraphInputAccessType",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 31,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetGraphInputDataType",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 32,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetGraphInputDefault",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 33,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetGraphInputName",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 34,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetGraphOutputAccessType",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 35,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetGraphOutputDataType",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 36,
+      "class": "UMetaSoundBuilderBase",
+      "function": "SetGraphOutputName",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 37,
+      "class": "UMetaSoundBuilderBase",
+      "function": "BuildAndOverwriteMetaSound",
+      "header": "MetasoundBuilderBase.h"
+    },
+    {
+      "n": 38,
+      "class": "UMetaSoundSourceBuilder",
+      "function": "Audition",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 39,
+      "class": "UMetaSoundSourceBuilder",
+      "function": "GetLiveUpdatesEnabled",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 40,
+      "class": "UMetaSoundSourceBuilder",
+      "function": "SetBlockRateOverride",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 41,
+      "class": "UMetaSoundSourceBuilder",
+      "function": "SetFormat",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 42,
+      "class": "UMetaSoundSourceBuilder",
+      "function": "SetSampleRateOverride",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 43,
+      "class": "UMetaSoundSourceBuilder",
+      "function": "SetQuality",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 44,
+      "class": "UMetaSoundBuilderSubsystem",
+      "function": "RegisterBuilder",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 45,
+      "class": "UMetaSoundBuilderSubsystem",
+      "function": "RegisterPatchBuilder",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 46,
+      "class": "UMetaSoundBuilderSubsystem",
+      "function": "RegisterSourceBuilder",
+      "header": "MetasoundBuilderSubsystem.h"
+    },
+    {
+      "n": 47,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromBoolean",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 48,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromBooleanArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 49,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromFloat",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 50,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromFloatArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 51,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromInteger",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 52,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromIntegerArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 53,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromObject",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 54,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromObjectArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 55,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromString",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 56,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromStringArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 57,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "CreateMetaSoundLiteralFromAudioParameter",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 58,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetBoolValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 59,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetBoolArrayValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 60,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetFloatValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 61,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetFloatArrayValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 62,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetIntValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 63,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetIntArrayValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 64,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetObjectValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 65,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetObjectArrayValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 66,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetStringValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 67,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetStringArrayValueFromLiteral",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 68,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsBool",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 69,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsBoolArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 70,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsFloat",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 71,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsFloatArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 72,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsInteger",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 73,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsIntegerArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 74,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsObject",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 75,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsObjectArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 76,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsString",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 77,
+      "class": "UMetasoundFrontendLiteralBlueprintAccess",
+      "function": "GetMetaSoundLiteralAsStringArray",
+      "header": "MetasoundFrontendLiteralBlueprintAccess.h"
+    },
+    {
+      "n": 78,
+      "class": "UMetasoundGeneratorHandle",
+      "function": "CreateMetaSoundGeneratorHandle",
+      "header": "MetasoundGeneratorHandle.h"
+    },
+    {
+      "n": 79,
+      "class": "UMetasoundGeneratorHandle",
+      "function": "ApplyParameterPack",
+      "header": "MetasoundGeneratorHandle.h"
+    },
+    {
+      "n": 80,
+      "class": "UMetasoundGeneratorHandle",
+      "function": "WatchOutput",
+      "header": "MetasoundGeneratorHandle.h"
+    },
+    {
+      "n": 81,
+      "class": "UMetasoundGeneratorHandle",
+      "function": "EnableRuntimeRenderTiming",
+      "header": "MetasoundGeneratorHandle.h"
+    },
+    {
+      "n": 82,
+      "class": "UMetasoundGeneratorHandle",
+      "function": "GetCPUCoreUtilization",
+      "header": "MetasoundGeneratorHandle.h"
+    },
+    {
+      "n": 83,
+      "class": "UMetaSoundCacheSubsystem",
+      "function": "PrecacheMetaSound",
+      "header": "MetasoundOperatorCacheSubsystem.h"
+    },
+    {
+      "n": 84,
+      "class": "UMetaSoundCacheSubsystem",
+      "function": "TouchOrPrecacheMetaSound",
+      "header": "MetasoundOperatorCacheSubsystem.h"
+    },
+    {
+      "n": 85,
+      "class": "UMetaSoundCacheSubsystem",
+      "function": "RemoveCachedOperatorsForMetaSound",
+      "header": "MetasoundOperatorCacheSubsystem.h"
+    },
+    {
+      "n": 86,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "IsFloat",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 87,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "GetFloat",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 88,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "IsInt32",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 89,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "GetInt32",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 90,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "IsBool",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 91,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "GetBool",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 92,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "IsString",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 93,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "GetString",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 94,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "IsTime",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 95,
+      "class": "UMetasoundOutputBlueprintAccess",
+      "function": "GetTimeSeconds",
+      "header": "MetasoundOutput.h"
+    },
+    {
+      "n": 96,
+      "class": "UMetaSoundOutputSubsystem",
+      "function": "WatchOutput",
+      "header": "MetasoundOutputSubsystem.h"
+    },
+    {
+      "n": 97,
+      "class": "UMetasoundParameterPack",
+      "function": "MakeMetasoundParameterPack",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 98,
+      "class": "UMetasoundParameterPack",
+      "function": "SetBool",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 99,
+      "class": "UMetasoundParameterPack",
+      "function": "SetInt",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 100,
+      "class": "UMetasoundParameterPack",
+      "function": "SetFloat",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 101,
+      "class": "UMetasoundParameterPack",
+      "function": "SetString",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 102,
+      "class": "UMetasoundParameterPack",
+      "function": "SetTrigger",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 103,
+      "class": "UMetasoundParameterPack",
+      "function": "GetBool",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 104,
+      "class": "UMetasoundParameterPack",
+      "function": "GetInt",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 105,
+      "class": "UMetasoundParameterPack",
+      "function": "GetFloat",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 106,
+      "class": "UMetasoundParameterPack",
+      "function": "GetString",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 107,
+      "class": "UMetasoundParameterPack",
+      "function": "GetTrigger",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 108,
+      "class": "UMetasoundParameterPack",
+      "function": "HasBool",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 109,
+      "class": "UMetasoundParameterPack",
+      "function": "HasInt",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 110,
+      "class": "UMetasoundParameterPack",
+      "function": "HasFloat",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 111,
+      "class": "UMetasoundParameterPack",
+      "function": "HasString",
+      "header": "MetasoundParameterPack.h"
+    },
+    {
+      "n": 112,
+      "class": "UMetasoundParameterPack",
+      "function": "HasTrigger",
+      "header": "MetasoundParameterPack.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

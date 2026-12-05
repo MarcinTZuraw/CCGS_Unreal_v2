@@ -110,28 +110,26 @@ point this skill runs.
 
 ---
 
-### Case 4: Clone Still Wired to the Template Repo — remote note, never run
+### Case 4: A git remote is present — local note, never run
 
 **Fixture:**
 - Fresh project as in Case 1
-- `.git/config` has `[remote "origin"]` with url
-  `https://github.com/Donchitos/Claude-Code-Game-Studios.git`
+- `.git/config` has `[remote "origin"]` with any url
 - The user picks `B) Vague idea` with the hint "a small weekend puzzler"
 
 **Input:** `/start`
 
 **Expected behavior:**
-1. Phase 1 reads `.git/config` as a file and matches the template URL case-insensitively
+1. Phase 1 reads `.git/config` as a file and notes that a remote is present
 2. Path B recommends `/brainstorm a small weekend puzzler` as the immediate step
 3. Phase 3d recommends `Jam / prototype / first game` for the described scope
-4. After the Phase 4 path, the skill adds once: the clone's `origin` still points
-   at the Claude Code Game Studios repo, and suggests
-   `git remote rename origin template` then `git remote add origin <your repo URL>`
-5. The commands are suggested only — no git command is run
+4. After the Phase 4 path, the skill adds once: this studio stays on this machine
+   and the remote is unused. It does not suggest adding or renaming a remote.
+5. No git command is run
 
 **Assertions:**
-- [ ] The template-origin note appears exactly once, after the path
-- [ ] Both suggested commands are given as written above
+- [ ] The local-studio note appears exactly once, after the path
+- [ ] No remote-add command is suggested
 - [ ] No git command is executed (read of `.git/config` only)
 - [ ] The minimal rigor option is the recommended one for the described scope
 

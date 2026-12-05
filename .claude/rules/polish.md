@@ -3,9 +3,10 @@ paths:
   - "**/*"
 ---
 
-# Język i kodowanie (PL)
+# Language and encoding
 
-- **Rozmowa z użytkownikiem:** po polsku (chyba że użytkownik poprosi inaczej). Dokumenty projektu — w języku ustawionym w `project.yaml` (`language`), domyślnie angielski dla dokumentów upstream, polski dla dokumentów nakładki (`docs/`, README_GODOT_EDITION.md, dziennik).
-- **Kod:** identyfikatory, nazwy plików i komentarze techniczne po angielsku. Nazwy plików i katalogów w ASCII, bez spacji w ścieżkach, które trafiają do Godota (`res://`).
-- **Kodowanie:** UTF-8 (bez BOM) dla `.md`, `.gd`, `.json`, `.yaml`, `.tscn`, `.tres`. Skrypty PowerShell 5.1 zapisuj jako UTF-8 **z** BOM; w sesjach PowerShell ustaw `[Console]::OutputEncoding=[Text.UTF8Encoding]::new()`.
-- **Teksty gry (PL/EN):** przez system lokalizacji Godota (`tr()`, pliki `.po`/`.csv`), nigdy na sztywno w skryptach; `/localize` obsługuje oba języki.
+- **Conversation with the owner:** Polish.
+- **CCGS content:** English only. Documents, prompts, skills, agent text, and skill-index keywords are English. Do not add a Polish copy of the same text. A second language spends tokens, and the models match English terms more reliably.
+- **Code:** identifiers, file names, and technical comments in English. File and directory names are ASCII, with no spaces in paths that enter an engine (`res://` or `/Game/`).
+- **Encoding:** UTF-8 (no BOM) for `.md`, `.gd`, `.json`, `.yaml`, `.tscn`, `.tres`. Save PowerShell 5.1 scripts as UTF-8 **with** BOM; in PowerShell sessions set `[Console]::OutputEncoding=[Text.UTF8Encoding]::new()`.
+- **Shipped game text:** through the engine localization system, never hardcoded in scripts. The kit itself stays English.

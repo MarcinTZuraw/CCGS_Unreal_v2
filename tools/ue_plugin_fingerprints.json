@@ -1,0 +1,481 @@
+{
+  "note": "Digest of each allowlisted .uplugin plus its source files. Version and VersionName match across the 5.7.4 and 5.8.4 installs and do not track the source. A changed digest means the catalog skills for that plugin are stale until reviewed. This file does not rewrite skills. Rechecked 2026-12-05: python tools/ue_plugin_fingerprint.py matched this stamp.",
+  "pins": {
+    "5.7.4": {
+      "plugins": {
+        "AudioModulation": {
+          "digest": "d0ed382e590b66053f6bb4e44e910357964325014d2e1649556a7367eab0fc7a",
+          "source_files": 97,
+          "version": 1,
+          "version_name": "2.0"
+        },
+        "ChaosCloth": {
+          "digest": "d3fc29d4b4ff0f0edbb598b95338001c6fdae1a3962d9fadfde28c2700a71458",
+          "source_files": 56,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ChaosVehiclesPlugin": {
+          "digest": "a838715b8110c4d031b5d9b5baec7141c0337e795d5c7351e32a00561f3fc9c2",
+          "source_files": 38,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "CommonUI": {
+          "digest": "5a1bcc9601e8ef3d6b7f858877d4917791b845f5b29bac474ad46bd6bf0c13fe",
+          "source_files": 157,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ContextualAnimation": {
+          "digest": "93bf128a13b65886db41dc79094817f6074bad44cd8cd66d6e21d6b59b778a0b",
+          "source_files": 68,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "ControlRig": {
+          "digest": "da06fba0e3b9a30813ffd2fc280fa936981e23e05b4c11fdab906f31d34632e9",
+          "source_files": 774,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "DataValidation": {
+          "digest": "41ef8b6883fea46f3bd96a846fb47a65165280782deffdcea8d4160e87e1b967",
+          "source_files": 30,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "EditorScriptingUtilities": {
+          "digest": "ac4575737832a6e5a6b943771646df6386811bfd3651de07aaedd0d0a07bd22f",
+          "source_files": 16,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "EnhancedInput": {
+          "digest": "4d9be321f39a2934d07a459becf3244254d1ab9104ac559bedb25b344edc1ca8",
+          "source_files": 82,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "GameFeatures": {
+          "digest": "31bc9efc5a7daef645c45e3c3fdc24b05e1fb0ecac48bad88133b184efdc0d2a",
+          "source_files": 65,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "GameplayAbilities": {
+          "digest": "3771ee5edfff48a6ce2715ecb71aff60f26e63c8b8be64d5b107845d7dce6412",
+          "source_files": 334,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "GameplayCameras": {
+          "digest": "d6502ae869c4df0469181576e394550d823d16c119788e2253b63e3bce595dd1",
+          "source_files": 698,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "Gauntlet": {
+          "digest": "a24bf6d01b3493001a9aea585017d6a7a7c1d81f71cc4d4faace4ed48fbbcd88",
+          "source_files": 9,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "GeometryCollectionPlugin": {
+          "digest": "599b14d32fec17030de270bc4bdf0408573aeb4dd67ae01070ccd03df5b90bc4",
+          "source_files": 133,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "HairStrands": {
+          "digest": "89e759adb841557f69ca4966ff818ef60fb6ce0fe98136418ff40aa73cb251ce",
+          "source_files": 259,
+          "version": 2,
+          "version_name": "1.0"
+        },
+        "Harmonix": {
+          "digest": "9eef09e40d96876511e030092fcc3731515376c8b26e66f981f3b5ca05013392",
+          "source_files": 502,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "IKRig": {
+          "digest": "f90f0c992f66a054c8bfd40b281a9ad3caa5af52dda6dd8613f8bf3ea2ebf87e",
+          "source_files": 217,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Interchange": {
+          "digest": "f89a86a654e39f5b7c091e15a5ec24a2faa6181ef15ba00d1add038bd6fb240d",
+          "source_files": 735,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Iris": {
+          "digest": "0f3ad61d2ee64661181a6fd25f432a389943f087dffa9bd1569de6d647897c66",
+          "source_files": 2,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "LandscapePatch": {
+          "digest": "4dc6d192565187a70612759dcfc776a98c2c010209b29ac088b7f86d3eefd701",
+          "source_files": 32,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "MassGameplay": {
+          "digest": "d3295614badbf8853d73934e88fa481db73eeed4a108a15ae4489a7db60c99d7",
+          "source_files": 277,
+          "version": 1,
+          "version_name": "0.4"
+        },
+        "MetaHumanCharacter": {
+          "digest": "ea5b21b2dc10917373443981e44e9fc8f168459e7029c217de048620a6b5821e",
+          "source_files": 356,
+          "version": 1,
+          "version_name": "1.0.0"
+        },
+        "Metasound": {
+          "digest": "f987d0678c385bf86d70cad10362b5ecc7ab756b525d3951b1cbee925ca74f75",
+          "source_files": 534,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ModelViewViewModel": {
+          "digest": "b28238a2c9fb1ea92bac1a820dfe92d04a2600e5d27b6af02e8f2aa887cef4a2",
+          "source_files": 265,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ModularGameplay": {
+          "digest": "8e350bb89b97a20a42ab3f6258a301cd5748ba8e44911212346eb9aaa976bbed",
+          "source_files": 19,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "MotionWarping": {
+          "digest": "4425afc8c25c391a111fd23a6697147910f14d5d712a10a0463123557e37dd72",
+          "source_files": 24,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "Mover": {
+          "digest": "93e3133abbb609f10fd8dd447fec3b79eab6e651a3becf5492e3f6c4a9c920b3",
+          "source_files": 215,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Mutable": {
+          "digest": "c453b08370be4d5104c0342c597146fe23efce7ac64c5940f1b31e4db75c6f82",
+          "source_files": 1070,
+          "version": 1,
+          "version_name": "1.8.0"
+        },
+        "NetworkPrediction": {
+          "digest": "9b8fc8525bda571110bd31cc908ea148d28551c7ee343a0dc5f1c29cf0c36511",
+          "source_files": 59,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "Niagara": {
+          "digest": "eb1a06996c02cb0050aa7d77c0d64ba05bb884c1aae9307e4ebbbc002c3e6799",
+          "source_files": 1691,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "OnlineServicesEOS": {
+          "digest": "245f2d7fb9891e10178248d23cfa3896270ccec8877a916a4593def72610232d",
+          "source_files": 26,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "PCG": {
+          "digest": "f67d5cd0dd43d9c6a5a9097778f21f03a3539651529ee80329e758fbee8861cd",
+          "source_files": 1201,
+          "version": 8,
+          "version_name": "1.0"
+        },
+        "PoseSearch": {
+          "digest": "eb924092c017fbebfd42048beab6997ea02b5659f0b8f8fe53e4d08a27e64302",
+          "source_files": 196,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "PythonScriptPlugin": {
+          "digest": "860a32bb93f8410a477eef72f317e8918f5dcb1b0d763690054442130ec51ae8",
+          "source_files": 111,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "SmartObjects": {
+          "digest": "0d29e85e6908fe8a1882a1e3294fbf9d80940b77ae0b59fa83144744a362ea5e",
+          "source_files": 115,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "StateTree": {
+          "digest": "a435a2fc7c4d73ec855ca3315c2705117d643bde939629f6f94b1e78a016f16f",
+          "source_files": 309,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "TargetingSystem": {
+          "digest": "9936cf1ac6e0d8ccd5f6dd5235db838f5687d943785664bea60efe7dc8de1cd3",
+          "source_files": 40,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Water": {
+          "digest": "63d7c27b7f3cbc181aaa7482f530973517b30f29f1690b2d82e1a05c299ed57b",
+          "source_files": 174,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "ZoneGraph": {
+          "digest": "27927c2336a52721254dfef518993b5ef5d57191961586242e488ab78bd25ef5",
+          "source_files": 70,
+          "version": 1,
+          "version_name": "0.5"
+        }
+      }
+    },
+    "5.8.4": {
+      "plugins": {
+        "AudioModulation": {
+          "digest": "f8d1c43bd4aa3ace84cf46c594ba2261c7d08e6e264425e6c261cf52e562dc9f",
+          "source_files": 108,
+          "version": 1,
+          "version_name": "2.0"
+        },
+        "ChaosCloth": {
+          "digest": "f00bc4d6e6b392da04d734ee4eb0628a67a730b09eeaca0218801717effc5424",
+          "source_files": 56,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ChaosVehiclesPlugin": {
+          "digest": "2cacabdc0bddc54bdfaa94c1bac31d3d7608bcd7ab6c8e3fdcd88d91fb9bef49",
+          "source_files": 38,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "CommonUI": {
+          "digest": "b3f011106b70bcf94b74827f37637009e7e71e9408f83d6053e7506055210934",
+          "source_files": 157,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ContextualAnimation": {
+          "digest": "9fbb8037b3a3f7cdc8905dc31818d88cfcbc6be059ef7756761002b1d550bc37",
+          "source_files": 69,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "ControlRig": {
+          "digest": "e6ec6ae4b3dec337ea4dec1ada3d93d91e96aed45645f913316451c1ec020b6e",
+          "source_files": 883,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "DataValidation": {
+          "digest": "110082580870fe6d533e5c32974431a0ff3186076862ab621a0964b8c071602d",
+          "source_files": 34,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "EditorScriptingUtilities": {
+          "digest": "1e8f5d23b7b56d1d3e2e0dfd7d531d0df0c280ed48c4c15fcd6e575d1c2d6e1d",
+          "source_files": 16,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "EnhancedInput": {
+          "digest": "7e6af781cbed3f5929c378ed02eaef1455fe9e586f4b6796d228680912a96173",
+          "source_files": 88,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "GameFeatures": {
+          "digest": "5fe6ba46ed3fb365eb47354697cb311b2acd3f23ce51e017bfff5cedcf22206a",
+          "source_files": 73,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "GameplayAbilities": {
+          "digest": "02876905321e45a4c71815931ea9da316a1a3d95841a924b58214ae924fb8849",
+          "source_files": 336,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "GameplayCameras": {
+          "digest": "4bf2aa5197aa55b89c8e34923fce2908e40464519d0151d455c4968215724e02",
+          "source_files": 732,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "Gauntlet": {
+          "digest": "3e1e081f4da0e017e09ec27474fecaec15cbbc08eda7ea4cf952705c5c7f7df6",
+          "source_files": 9,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "GeometryCollectionPlugin": {
+          "digest": "1320fa96561567bef53818212c9a5bb71fd80e197437995638c4b39615292ada",
+          "source_files": 143,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "HairStrands": {
+          "digest": "09579e9aad8a9cc4efb0fedc1f6b89408e919035272bdb0e37a8f7469570a960",
+          "source_files": 267,
+          "version": 2,
+          "version_name": "1.0"
+        },
+        "Harmonix": {
+          "digest": "f588cf02b8e9ebcf01778f5c9f6d367e4de3099bea847d4591305b90edb790ec",
+          "source_files": 533,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "IKRig": {
+          "digest": "841976272a214cdbc487852522e5c8b4295cdb3148c8a820f719fe3a82c9fe0e",
+          "source_files": 250,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Interchange": {
+          "digest": "0d987fd556698fae9074c67078ec290abf40ce9ff76ac7da9195979f3da32f8d",
+          "source_files": 768,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Iris": {
+          "digest": "0f3ad61d2ee64661181a6fd25f432a389943f087dffa9bd1569de6d647897c66",
+          "source_files": 2,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "LandscapePatch": {
+          "digest": "4513c1019377abb81c3ac90667e164bb0f34e23aef86fcd27dbc8b6006a51d9b",
+          "source_files": 32,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "MassGameplay": {
+          "digest": "f9c6b69e2dad7251b0426fadac5c31ccabf33d2fd1020c1102a3b50cb10153f1",
+          "source_files": 300,
+          "version": 1,
+          "version_name": "0.4"
+        },
+        "MetaHumanCharacter": {
+          "digest": "9f9994ff09a1eec1fcbc172a2773ab995d40ef1e3e87ff8767bf9bfc60197826",
+          "source_files": 439,
+          "version": 1,
+          "version_name": "1.0.0"
+        },
+        "Metasound": {
+          "digest": "b38410dc0df6a838bf6f1129bdcf7236285aa0a06ef6a2661ef1f196aee508f2",
+          "source_files": 580,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ModelViewViewModel": {
+          "digest": "bfb27f7d8870c6099aa9cc0248185cd2d6a77b5ac4b8475031b942f8379aa13d",
+          "source_files": 272,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "ModularGameplay": {
+          "digest": "3aba24ebdfe99fa0d6f0d9d66e175336fa90a80b89d5cc374461b5d1df4262a0",
+          "source_files": 19,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "MotionWarping": {
+          "digest": "094ae23df66de5372e6954be286032bc817a4cac1ebe97df24ac5a7d9fa881ec",
+          "source_files": 26,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "Mover": {
+          "digest": "68ef784780a0fe603b9c9f644a71623383e11256de5171d600ffc1560309838e",
+          "source_files": 180,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Mutable": {
+          "digest": "8fa8db19e5b24ef8af940e1f35e97736b4b46ff8928778e694f5bc0a744564d9",
+          "source_files": 1214,
+          "version": 1,
+          "version_name": "1.8.0"
+        },
+        "NetworkPrediction": {
+          "digest": "07885f67bdc3695fce77d1c8d36668b529eee60ea4b17a32a7965d2eb7499882",
+          "source_files": 56,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "Niagara": {
+          "digest": "a6230269ae235be09234923748469b459adc8027bb4282e3e9f1a253d29b8464",
+          "source_files": 1769,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "OnlineServicesEOS": {
+          "digest": "5bd266e2f13997946aea49c453c5ec4d1cba916f27a7e19a6aaf74b679e3e4ac",
+          "source_files": 26,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "PCG": {
+          "digest": "d72cf8be99129a2f3e32fa1494e24ead880b562c3cfebc3232b0289b342763ef",
+          "source_files": 1465,
+          "version": 8,
+          "version_name": "1.0"
+        },
+        "PoseSearch": {
+          "digest": "097b24c168cd272cb069df70ad06c80570c5b38263f72726a89b0bda2a2baca0",
+          "source_files": 200,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "PythonScriptPlugin": {
+          "digest": "50c44694941b4ac70bcfa0be8207d7f60b1551807ee4614565b6d659c6f4f67c",
+          "source_files": 111,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "SmartObjects": {
+          "digest": "4203ba83dd4776a5ddb0ed697e1f33d65c6e330fb45676ff7c73432bd95eb2a7",
+          "source_files": 115,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "StateTree": {
+          "digest": "aa7a5da45fd71f5509611afd66071fc9ef351d5cd75eae7778232d603f81953f",
+          "source_files": 354,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "TargetingSystem": {
+          "digest": "ad0108ee5ecb45fae9a882cc7c60528626f8fcfd51a2613450ea8bcaab16fc9a",
+          "source_files": 40,
+          "version": 1,
+          "version_name": "1.0"
+        },
+        "Water": {
+          "digest": "bd9b16fc9b03241bbca1dec60d38d7072b60cd203bb813c63aba1a9533750bcc",
+          "source_files": 176,
+          "version": 1,
+          "version_name": "0.1"
+        },
+        "ZoneGraph": {
+          "digest": "e73e0ad70e5467fb67f0f42bffd00264775285e983b7e10dc29663181c8102f0",
+          "source_files": 70,
+          "version": 1,
+          "version_name": "0.5"
+        }
+      }
+    }
+  }
+}

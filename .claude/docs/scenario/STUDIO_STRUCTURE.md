@@ -18,10 +18,10 @@ No department, director or approval chain approves on the author's behalf; agent
 | art | Art | art-director | art-director, technical-artist | art-director > creative-director |
 | audio | Audio | audio-director | audio-director, sound-designer | audio-director > creative-director |
 | engineering | Engineering | lead-programmer | 17 engineers and UE specialists (see YAML) | lead-programmer > technical-director |
-| qa | QA | qa-lead | qa-lead, qa-tester, accessibility-specialist, wugiel | qa-lead > producer |
+| qa | QA | qa-lead | qa-lead, qa-tester, accessibility-specialist | qa-lead > producer |
 | release_liveops | Release / LiveOps | release-manager | release-manager, live-ops-designer, community-manager | release-manager > producer |
 
-Every one of the 40 agents is in exactly one department. wugiel keeps its independent reporting line.
+Every one of the 39 agents is in exactly one department.
 
 ## Milestones
 | # | Milestone | Stages | Exit (summary) |

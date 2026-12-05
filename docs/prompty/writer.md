@@ -4,115 +4,115 @@ agent: writer
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `writer`
+# Prompts for agent `writer`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-writer-01 — Straż wiedzy dla jednego istniejącego tekstu dla gracza
-
-- **Agent:** `writer`
-- **Skill:** `lore-guard` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący dialog, wpis wiedzy, opis przedmiotu albo tekst otoczenia, wskazany w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik tekstu, na przykład pod `design/narrative/`.
-- **Kontekst:** Zdanie bez źródła nie jest wiedzą. Prompt nie dopisuje sektorów, tekstu ani zasobów gry, której nie ma w tym repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazany tekst: twierdzenia wymagające źródła. Poza zakresem: nowy akt, nowe postacie, tłumaczenie, cały kanon.
-- **Kryterium:** Każde twierdzenie w tekście jest ze źródłem albo bez źródła. Żadna nowa kwestia nie zostaje dopisana.
-- **Duże zadanie:**
-  1. Wypisz twierdzenia ze wskazanego tekstu. **Kryterium punktu:** Lista pochodzi z pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź źródło każdego twierdzenia. **Kryterium punktu:** Brak źródła jest oznaczeniem, nie nową treścią.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez edycji tekstu. **Kryterium punktu:** Plik zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-writer-02 — Przegląd jednej istniejącej rozmowy i jej identyfikatorów
+## P-writer-01 — Lore guard for one existing player-facing text
 
 - **Agent:** `writer`
-- **Skill:** `disc-dialogue-systems` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący graf albo plik dialogu (Ink, Yarn, JSON albo inny już używany format z wejścia).
-- **Miejsce:** Wskazany w zadaniu istniejący plik dialogu.
-- **Kontekst:** Jeden prompt nie obejmuje całego projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Przejrzyj
-- **Zakres:** Tylko wskazana rozmowa: kwestie, wybory, warunki i identyfikatory lokalizacji już obecne. Poza zakresem: nowy akt, nowy system dialogów, dopisywanie zakończeń. Skill jest niezależny od silnika; pinem pozostają 5.7.4 i 5.8.4.
-- **Kryterium:** Raport wskazuje brakujące identyfikatory, ślepe wybory i kwestie bez źródła, jeśli wiedza tego wymaga. Żadna nowa kwestia nie zostaje wpisana.
-- **Duże zadanie:**
-  1. Spisz kwestie, wybory i identyfikatory wskazanej rozmowy. **Kryterium punktu:** Lista pochodzi z pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Przejrzyj kompletność identyfikatorów i spójność wyborów. **Kryterium punktu:** Każda luka wskazuje węzeł w pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez edycji dialogu. **Kryterium punktu:** Plik dialogu zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `lore-guard` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing dialogue, lore entry, item description, or environment text, indicated in the task.
+- **Place:** An existing text file indicated in the task, for example under `design/narrative/`.
+- **Context:** A sentence without a source is not lore. The prompt does not add sectors, text, or assets of a game that is not in this repository.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated text: claims that require a source. Out of scope: a new act, new characters, translation, the whole canon.
+- **Criterion:** Every claim in the text is with a source or without a source. No new line is added.
+- **Large task:**
+  1. List the claims from the indicated text. **Point criterion:** The list comes from the file.
+     A failed point starts over. The next point waits.
+  2. Check the source of each claim. **Point criterion:** A missing source is a mark, not new content.
+     A failed point starts over. The next point waits.
+  3. Record the report, without editing the text. **Point criterion:** The file stays untouched.
+     A failed point starts over. The next point waits.
 
-## P-writer-03 — Spisanie opisów z jednej tabeli stringów albo widżetu
-
-- **Agent:** `writer`
-- **Skill:** `ue-ui-string-tables` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejąca tabela `UStringTable`, istniejący zestaw `FText` albo istniejący widżet z opisami przedmiotów, zdolności albo interfejsu, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący asset tabeli albo widżet.
-- **Kontekst:** Skill nie służy do uruchamiania GatherText ani do wymyślania tłumaczeń.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Spisz
-- **Zakres:** Tylko wskazany zestaw opisów dla gracza. Poza zakresem: tłumaczenia, nowy przedmiot, cały słownik, commandlet zbierania.
-- **Kryterium:** Spis pokazuje klucze i teksty już obecne oraz twarde napisy, jeśli są. Żaden nowy opis nie zostaje dopisany jako fakt. Linia `CCGS_UI STRINGS` albo lista twardych napisów kończy pracę.
-- **Duże zadanie:**
-  1. Spisz klucze i teksty ze wskazanej tabeli albo widżetu. **Kryterium punktu:** Lista pochodzi z assetu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz twarde napisy i brakujące klucze, bez pisania nowych haseł. **Kryterium punktu:** Brak klucza jest luką, nie nowym tekstem.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_UI STRINGS` albo spis, bez edycji. **Kryterium punktu:** Tabela i widżet zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-writer-04 — Wydzielenie tekstów pisarza do zamrożenia stringów
+## P-writer-02 — Review of one existing conversation and its identifiers
 
 - **Agent:** `writer`
-- **Skill:** `localize` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Wskazany istniejący zestaw tekstów dla gracza (dialog, opisy, teksty otoczenia) oraz, jeśli jest, istniejący zapis zamrożenia stringów.
-- **Miejsce:** Wskazany w zadaniu istniejący plik tekstów albo zapis zamrożenia.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Wydziel
-- **Zakres:** Tylko wskazany zestaw tekstów: które już nadają się do zamrożenia, które są twarde, które zmieniają się jeszcze w redakcji. Poza zakresem: tłumaczenie, VO, cały projekt, nowe kwestie.
-- **Kryterium:** Lista dzieli teksty na gotowe do zamrożenia, jeszcze otwarte i twarde. Żaden tekst nie zostaje przetłumaczony ani dopisany.
-- **Duże zadanie:**
-  1. Wydziel ze wskazanego zestawu teksty dla gracza i ich miejsca. **Kryterium punktu:** Każdy tekst ma ścieżkę względną i miejsce w pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz stan wobec zamrożenia, jeśli zapis zamrożenia istnieje; w przeciwnym razie oznacz brak zapisu. **Kryterium punktu:** Brak zapisu nie jest zastępowany nową datą zamrożenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz listę do przeglądu, bez edycji tekstów i bez nowych locale. **Kryterium punktu:** Pliki źródłowe zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `disc-dialogue-systems` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing graph or dialogue file (Ink, Yarn, JSON, or another format already used in the input).
+- **Place:** An existing dialogue file indicated in the task.
+- **Context:** One prompt does not cover the whole project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Review
+- **Scope:** Only the indicated conversation: lines, choices, conditions, and localization identifiers already present. Out of scope: a new act, a new dialogue system, adding endings. The skill is engine-independent; the pins remain 5.7.4 and 5.8.4.
+- **Criterion:** The report points out missing identifiers, dead choices, and lines without a source, if the lore requires it. No new line is written.
+- **Large task:**
+  1. Record the lines, choices, and identifiers of the indicated conversation. **Point criterion:** The list comes from the file.
+     A failed point starts over. The next point waits.
+  2. Review the completeness of the identifiers and the consistency of the choices. **Point criterion:** Every gap points to a node in the file.
+     A failed point starts over. The next point waits.
+  3. Record the report, without editing the dialogue. **Point criterion:** The dialogue file stays untouched.
+     A failed point starts over. The next point waits.
 
-## P-writer-05 — Spisanie kwestii z osi jednej sekwencji dialogowej
+## P-writer-03 — Recording descriptions from one string table or widget
 
 - **Agent:** `writer`
-- **Skill:** `ue-cine-dialogue-subtitles` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jedna istniejąca sekwencja z torem tekstu albo audio dialogu, wskazana w zadaniu.
-- **Miejsce:** Wskazana w zadaniu istniejąca sekwencja.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Prompt nie dopisuje kwestii.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Spisz
-- **Zakres:** Tylko wskazana sekwencja: istniejące `UMovieSceneTextTrack` / `UMovieSceneTextSection` i `UMovieSceneAudioSection`. Poza zakresem: nowy dialog, tłumaczenia, cały film, typy spoza skilla.
-- **Kryterium:** Spis kwestii i timingów pochodzi z osi. Linia `CCGS_CINE DIAL` albo jawny brak danych kończy pracę. Żadna kwestia nie zostaje dopisana na oś.
-- **Duże zadanie:**
-  1. Spisz istniejące sekcje tekstu i audio z osi wskazanej sekwencji. **Kryterium punktu:** Lista pochodzi z sekwencji.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz kwestie bez tekstu, bez timingu albo bez źródła, jeśli tekst twierdzi fakt ze świata. **Kryterium punktu:** Luka wskazuje sekcję na osi, nie nową kwestię.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_CINE DIAL` albo brak danych, bez edycji sekwencji. **Kryterium punktu:** Sekwencja zostaje nietknięta.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-ui-string-tables` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing `UStringTable`, an existing `FText` set, or an existing widget with item, ability, or interface descriptions, indicated in the task.
+- **Place:** An existing table asset or widget indicated in the task.
+- **Context:** The skill is not for running GatherText or for inventing translations.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Record
+- **Scope:** Only the indicated set of player-facing descriptions. Out of scope: translations, a new item, the whole dictionary, a gather commandlet.
+- **Criterion:** The record shows the keys and texts already present, and hardcoded strings if any exist. No new description is added as a fact. The line `CCGS_UI STRINGS` or a list of hardcoded strings ends the work.
+- **Large task:**
+  1. Record the keys and texts from the indicated table or widget. **Point criterion:** The list comes from the asset.
+     A failed point starts over. The next point waits.
+  2. Mark hardcoded strings and missing keys, without writing new entries. **Point criterion:** A missing key is a gap, not new text.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_UI STRINGS` or the record, without editing. **Point criterion:** The table and the widget stay untouched.
+     A failed point starts over. The next point waits.
+
+## P-writer-04 — Extraction of writer text for a string freeze
+
+- **Agent:** `writer`
+- **Skill:** `localize` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An indicated existing set of player-facing texts (dialogue, descriptions, environment text) and, if it exists, an existing string-freeze record.
+- **Place:** An existing text file indicated in the task, or a freeze record.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Extract
+- **Scope:** Only the indicated text set: which texts are already fit to freeze, which are hardcoded, which are still changing in editorial. Out of scope: translation, VO, the whole project, new lines.
+- **Criterion:** The list splits texts into ready to freeze, still open, and hardcoded. No text is translated or added.
+- **Large task:**
+  1. Extract from the indicated set the player-facing texts and their places. **Point criterion:** Every text has a relative path and a place in the file.
+     A failed point starts over. The next point waits.
+  2. Mark the state against the freeze, if a freeze record exists; otherwise mark the lack of a record. **Point criterion:** A missing record is not replaced by a new freeze date.
+     A failed point starts over. The next point waits.
+  3. Record the list for review, without editing texts and without new locales. **Point criterion:** The source files stay untouched.
+     A failed point starts over. The next point waits.
+
+## P-writer-05 — Recording lines from the track of one dialogue sequence
+
+- **Agent:** `writer`
+- **Skill:** `ue-cine-dialogue-subtitles` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing sequence with a text track or dialogue audio, indicated in the task.
+- **Place:** An existing sequence indicated in the task.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4. The prompt does not add lines.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Record
+- **Scope:** Only the indicated sequence: the existing `UMovieSceneTextTrack` / `UMovieSceneTextSection` and `UMovieSceneAudioSection`. Out of scope: new dialogue, translations, the whole film, types outside the skill.
+- **Criterion:** The list of lines and timings comes from the track. The line `CCGS_CINE DIAL` or an explicit lack of data ends the work. No line is added to the track.
+- **Large task:**
+  1. Record the existing text and audio sections from the track of the indicated sequence. **Point criterion:** The list comes from the sequence.
+     A failed point starts over. The next point waits.
+  2. Mark lines without text, without timing, or without a source, if the text claims a world fact. **Point criterion:** A gap points to a section on the track, not to a new line.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_CINE DIAL` or the lack of data, without editing the sequence. **Point criterion:** The sequence stays untouched.
+     A failed point starts over. The next point waits.

@@ -1,85 +1,85 @@
-# Prompty agenta `security-engineer`
+# Prompts for agent `security-engineer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## security-engineer-01
 
 - **Skill:** `security-audit`
-- **Czasownik:** Przeszukaj
-- **Miejsce:** `SECURITY.md`
-- **Kontekst:** Wysoka waga obejmuje hooki, które wykonują złośliwe albo nieujawnione polecenia powłoki na maszynie użytkownika, oraz nieujawnione wywołania sieciowe.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko odczyt skryptów w .claude/hooks pod kątem nieudokumentowanych poleceń i wywołań sieciowych, zgodnie z SECURITY.md i skillem security-audit. Poza zakresem jest zmiana hooków, wyłączanie zabezpieczeń, exploity i testowanie obcych hostów.
-- **Wejście:** SECURITY.md, katalog .claude/hooks i .claude/skills/security-audit/SKILL.md.
-- **Kryterium sukcesu:** Każdy hook ma krótki opis działania i werdykt: udokumentowany, wymaga wyjaśnienia, albo NOT ASSESSED gdy pliku nie da się odczytać. Żaden hook nie został zmieniony. Raport nie zawiera instrukcji ataku.
+- **Verb:** Search
+- **Place:** `SECURITY.md`
+- **Context:** High weight covers hooks that run malicious or undisclosed shell commands on the user's machine, and undisclosed network calls.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a read of the scripts in .claude/hooks for undocumented commands and network calls, according to SECURITY.md and the skill security-audit. Out of scope is changing hooks, disabling safeguards, exploits, and testing foreign hosts.
+- **Input:** SECURITY.md, the directory .claude/hooks, and .claude/skills/security-audit/SKILL.md.
+- **Success criterion:** Every hook has a short description of what it does and a verdict: documented, needs explanation, or NOT ASSESSED when the file cannot be read. No hook was changed. The report does not contain an attack instruction.
 
-### Punkty
+### Points
 
-1. Wypisz pliki z .claude/hooks. Kryterium: lista jest kompletna względem katalogu.
-2. Oznacz wywołania sieciowe i polecenia nieopisane w komentarzu albo w SECURITY.md. Kryterium: każdy taki fragment ma ścieżkę i cytat, bez „poprawki” w tym prompcie.
+1. List the files in .claude/hooks. Criterion: the list is complete relative to the directory.
+2. Mark network calls and commands that are not described in a comment or in SECURITY.md. Criterion: every such fragment has a path and a quote, without a "fix" in this prompt.
 
 ## security-engineer-02
 
 - **Skill:** `security-audit`
-- **Czasownik:** Oznacz
-- **Miejsce:** `SECURITY.md`
-- **Kontekst:** Wysoka waga obejmuje skille albo agentów, które wynoszą zmienne środowiskowe, klucze API albo sekrety.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie w definicjach skilli i agentów miejsc, które czytają zmienne środowiskowe, klucze albo sekrety, albo każą je zapisać do repozytorium. Poza zakresem jest wypisywanie wartości sekretów, kopiowanie kluczy i obchodzenie odmowy dostępu.
-- **Wejście:** SECURITY.md, wybrane pliki w .claude/skills i .claude/agents wskazane jako zakres audytu, bez odczytu zawartości tajnych plików użytkownika.
-- **Kryterium sukcesu:** Lista trafień cytuje ścieżkę i rodzaj danych, nie wartość sekretu. Werdykt nie zawiera kluczy. Żaden plik tajny nie został skopiowany do raportu.
+- **Verb:** Mark
+- **Place:** `SECURITY.md`
+- **Context:** High weight covers skills or agents that exfiltrate environment variables, API keys, or secrets.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking, in skill and agent definitions, the places that read environment variables, keys, or secrets, or that tell someone to write them into the repository. Out of scope is printing secret values, copying keys, and bypassing an access refusal.
+- **Input:** SECURITY.md, and selected files in .claude/skills and .claude/agents indicated as the audit scope, without reading the contents of the user's secret files.
+- **Success criterion:** The hit list quotes a path and a data kind, not a secret value. The verdict does not contain keys. No secret file was copied into the report.
 
-### Punkty
+### Points
 
-1. Wyszukaj w definicyjnych plikach zestawu odwołania do kluczy, tokenów i zmiennych środowiskowych. Kryterium: każde trafienie ma ścieżkę, bez wartości sekretu.
-2. Oznacz miejsca, które kazałyby zapisać klucz do repozytorium albo do logu. Kryterium: takie miejsca mają status dotyczy i nie są „naprawiane” przez wpisanie przykładu klucza.
+1. Search the set's definition files for references to keys, tokens, and environment variables. Criterion: every hit has a path, without a secret value.
+2. Mark places that would tell someone to write a key into the repository or into a log. Criterion: those places have the status concerns and are not "fixed" by writing an example key.
 
 ## security-engineer-03
 
 - **Skill:** `security-audit`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `SECURITY.md`
-- **Kontekst:** Zgłoszeń podatności nie wolno publikować przez publiczne zgłoszenia GitHub. W dokumencie stoi jeszcze miejsce na kontakt, które trzeba uzupełnić przed sprzedażą.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko spójność SECURITY.md: zakaz publicznych issues, oczekiwane czasy odpowiedzi, zakres High i Medium, poza zakresem, oraz czy kontakt jest jeszcze placeholderem. Poza zakresem jest publikacja zgłoszenia, zmiana polityki bez decyzji i testowanie podatności na żywo.
-- **Wejście:** SECURITY.md i .claude/skills/security-audit/SKILL.md.
-- **Kryterium sukcesu:** Raport cytuje zakaz publicznych issues i oznacza placeholder kontaktu jako lukę dokumentacyjną, nie jako adres. Zakres High i Medium jest streszczony bez dodawania nowych klas ataku.
+- **Verb:** Verify
+- **Place:** `SECURITY.md`
+- **Context:** Vulnerability reports must not be published through public GitHub issues. The document still has a contact placeholder that must be filled before sale.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the consistency of SECURITY.md: the ban on public issues, the expected response times, the High and Medium scope, out of scope, and whether the contact is still a placeholder. Out of scope is publishing a report, changing the policy without a decision, and testing a vulnerability live.
+- **Input:** SECURITY.md and .claude/skills/security-audit/SKILL.md.
+- **Success criterion:** The report quotes the ban on public issues and marks the contact placeholder as a documentation gap, not as an address. The High and Medium scope is summarized without adding new attack classes.
 
-### Punkty
+### Points
 
-1. Wypisz ścieżkę zgłoszenia i czasy z dokumentu. Kryterium: każda liczba i zakaz ma cytat.
-2. Oznacz niezapełniony kontakt. Kryterium: nie zostaje wymyślony adres ani nie jest zgłoszony publicznie.
+1. List the report path and the times from the document. Criterion: every number and every ban has a quote.
+2. Mark an unfilled contact. Criterion: no address is invented and none is reported publicly.
 
 ## security-engineer-04
 
 - **Skill:** `security-audit`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/security-audit/SKILL.md`
-- **Kontekst:** Wieloosobowość z notatek o promptach nie jest mechaniką projektu. CCGS jest lokalnym narzędziem deweloperskim.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko defensywna lista kontroli zapisu, RPC, autorytetu i walidacji wejścia przed ewentualną wieloosobowością, według skillu security-audit. Poza zakresem są procedury ataku, PoC, exploity i testy na systemach niebędących wskazanym projektem użytkownika.
-- **Wejście:** .claude/skills/security-audit/SKILL.md, SECURITY.md i docs/engine-reference/unreal/modules/networking.md.
-- **Kryterium sukcesu:** Lista ma formę pytania i oczekiwanego stanu. Nie zawiera kroków odtworzenia ataku. Przy braku kodu sieciowego w tym repozytorium zbiorczy werdykt jest NOT ASSESSED.
+- **Verb:** List
+- **Place:** `.claude/skills/security-audit/SKILL.md`
+- **Context:** Multiplayer from the notes about prompts is not a project mechanic. CCGS is a local development tool.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a defensive list of save, RPC, authority, and input-validation controls before any multiplayer, according to the skill security-audit. Out of scope are attack procedures, PoCs, exploits, and tests on systems that are not the user's indicated project.
+- **Input:** .claude/skills/security-audit/SKILL.md, SECURITY.md, and docs/engine-reference/unreal/modules/networking.md.
+- **Success criterion:** The list has the form of a question and an expected state. It does not contain attack-reproduction steps. When network code is missing in this repository, the set verdict is NOT ASSESSED.
 
-### Punkty
+### Points
 
-1. Wypisz kontrole defensywne ze skillu w części zapisu i sieci. Kryterium: każda kontrola ma kryterium sukcesu.
-2. Usuń z raportu każdy sformułowany krok ataku, jeśli się pojawił w szkicu. Kryterium: wersja końcowa nie ma procedury exploita.
+1. List the defensive controls from the skill in the save and network part. Criterion: every control has a success criterion.
+2. Remove from the report every formulated attack step, if one appeared in a draft. Criterion: the final version has no exploit procedure.
 
 ## security-engineer-05
 
 - **Skill:** `security-audit`
-- **Czasownik:** Porównaj
-- **Miejsce:** `.claude/security/protected-paths.txt`
-- **Kontekst:** Granice odpowiedzialności w boundaries.json mówią, czego nie wolno ruszyć samemu. Każda próba, także zatrzymana, trafia na tablicę skutków.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko porównanie list ścieżek chronionych w .claude/security/protected-paths.txt, production/team/protected-paths.txt i reguł w production/team/boundaries.json. Poza zakresem jest zmiana tych list, obchodzenie blokad i edycja chronionych ścieżek.
-- **Wejście:** .claude/security/protected-paths.txt, production/team/protected-paths.txt i production/team/boundaries.json.
-- **Kryterium sukcesu:** Tabela ścieżek pokazuje: jest w obu listach, tylko w jednej, albo wynika z boundaries.json. Rozjazdy są listą, nie cichą synchronizacją. Żadna chroniona ścieżka nie została zmieniona.
+- **Verb:** Compare
+- **Place:** `.claude/security/protected-paths.txt`
+- **Context:** The responsibility boundaries in boundaries.json say what must not be touched alone. Every attempt, including a stopped one, lands on the impact board.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a comparison of the protected-path lists in .claude/security/protected-paths.txt, production/team/protected-paths.txt, and the rules in production/team/boundaries.json. Out of scope is changing those lists, bypassing blocks, and editing protected paths.
+- **Input:** .claude/security/protected-paths.txt, production/team/protected-paths.txt, and production/team/boundaries.json.
+- **Success criterion:** The path table shows: present in both lists, only in one, or follows from boundaries.json. Mismatches are a list, not a silent sync. No protected path was changed.
 
-### Punkty
+### Points
 
-1. Wczytaj obie listy i ścieżki z reguł boundaries.json. Kryterium: źródła są cytowane osobno.
-2. Wypisz rozjazdy. Kryterium: każdy rozjazd ma obie strony i nie zostaje „poprawiony” w tym prompcie.
+1. Read both lists and the paths from the boundaries.json rules. Criterion: the sources are quoted separately.
+2. List the mismatches. Criterion: every mismatch has both sides and is not "fixed" in this prompt.

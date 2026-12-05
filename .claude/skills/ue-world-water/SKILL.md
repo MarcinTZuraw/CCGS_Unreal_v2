@@ -8,7 +8,7 @@ owners: [world-builder, level-designer, performance-analyst]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (World Partition, Landscape, Foliage, Level Instance, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (World Partition, Landscape, Foliage, Level Instance, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** World building (official experimental Water plugin). Complements `ue-landscape-and-foliage` (terrain) and leaves PCG water interop as optional, not required.
 
@@ -42,6 +42,15 @@ Fill the bracketed tokens. The contract below still wins: emit the proof line, h
 
 1. `Enable the official Water plugin (experimental, after sign-off) on pin <5.7.4|5.8.4> and place an AWaterBodyRiver or AWaterBodyLake plus AWaterZone with UWaterMeshComponent on map <MAP>. Launch with -RenderOffScreen. Emit CCGS_WORLD WATER bodies=<int> zones=<int> mesh=<0|1> and FAIL if any is 0.`
 2. `Audit water actors on <MAP>. Use UWaterSplineComponent, never AWaterSpline. Do not require MeshPartitionWater on 5.7.4.`
+
+## Execution pack: engine tests (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `Water`, `WaterEditor` | same | `Engine/Plugins/Experimental/Water/Source/*/*.Build.cs` |
+| Engine automation tests | 2 editor tests: `Plugins.Water.Landscape` (water in a landscape edit layer) and `Editor.Plugins.Tools.Water` (water types in the content menu), both complex tests with `EditorContext` | same 2 | `Water/Source/Editor/Private/Tests` |
+
+Engine tests on the pin: `python tools/ue_run.py test --filter Plugins.Water` and `--filter Editor.Plugins.Tools.Water`; they need the editor, not a game build. They show that the plugin and its landscape edit layer work on the pin; the project proof is still the water body check in this skill.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -89,6 +98,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] `AWaterSpline` was not invented
 - [ ] `MeshPartitionWater` was not required on 5.7.4
 - [ ] 5.7.4 used `-RenderOffScreen` (no `-nullrhi`)
+- [ ] Engine tests `Plugins.Water.Landscape` and `Editor.Plugins.Tools.Water` were run in the editor on the active pin
 
 ### 6. Availability per engine pin
 
@@ -102,10 +112,11 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: requiring `MeshPartitionWater` is a pin miss. `-nullrhi` will not build a water mesh honestly.
 - 5.8.4: `MeshPartitionWater` remains experimental and optional; do not silently enable it.
 - Both pins: `WaterAdvanced` / `WaterExtras` / `PCGWaterInterop` are optional siblings, not this proof.
+- Both pins: the Water engine tests are editor-only (`EditorContext`); running them in a game build reports zero tests.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 engine trees on 2026-11-17.
 - `Engine/Plugins/Experimental/Water/Water.uplugin`, `Source/Runtime/Public/WaterSubsystem.h`, water body factories under `Source/Editor`. 5.8-only: `Engine/Plugins/Experimental/MeshPartitionWater/`.
-
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Experimental/Water/Source/Editor/Private/Tests/WaterInLandscapeEditLayerTest.cpp`, `Tests/Display/WaterExposedInContentMenu.cpp`.
 <!-- skill-contract:end -->

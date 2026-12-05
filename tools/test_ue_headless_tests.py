@@ -61,6 +61,13 @@ class Verdicts(unittest.TestCase):
     def test_nonzero_exit_blocks_pass(self):
         self.assertEqual(case("pass", exit_code=3)[0], "FAIL")
 
+    def test_report_not_process_exit_alone(self):
+        """A green index.json is required; exit 0 without tests is not PASS (ue_run.py test uses this JSON)."""
+        v, total, passed, failed, _ = case("pass", exit_code=0)
+        self.assertEqual(v, "PASS")
+        self.assertEqual(passed, 2)
+        self.assertEqual(case("no_tests", exit_code=0)[0], "NO_TESTS")
+
 
 class GauntletModes(unittest.TestCase):
     def test_boot_pass_and_fail(self):

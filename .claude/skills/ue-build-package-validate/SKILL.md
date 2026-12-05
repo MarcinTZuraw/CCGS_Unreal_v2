@@ -8,7 +8,7 @@ owners: [qa-lead, devops-engineer, release-manager]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (UAT BuildCookRun, BuildGraph, cook/Zen/DDC, pak/IoStore/chunking, release versions and DLC, UnrealBuildAccelerator, CrashReportClient, shipping packaging settings, and the official UAT/UBT flags named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (UAT BuildCookRun, BuildGraph, cook/Zen/DDC, pak/IoStore/chunking, release versions and DLC, UnrealBuildAccelerator, CrashReportClient, shipping packaging settings, and the official UAT/UBT flags named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** QA / release (post-UAT artifact checks with official UnrealPak and logs). Complements `ue-build-package` (launch the packaged exe and read logs at a high level) and `ue-build-ci-headless` (the CI job that produced the archive).
 

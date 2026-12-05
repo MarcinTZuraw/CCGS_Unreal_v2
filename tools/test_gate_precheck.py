@@ -171,8 +171,8 @@ class TestGddSections(Base):
         self.assertEqual(c["present"], ["Overview", "Player Fantasy", "Detailed Rules", "Formulas", "Edge Cases", "Tuning Knobs", "Acceptance Criteria"])
         self.assertEqual(c["absent"], ["Dependencies"])
 
-    def test_crlf_and_polish_headings(self):
-        self.w("design/gdd/crlf.md", "## Overview\r\ntekst zażółć\r\n## Detailed Rules\r\n", binary=False)
+    def test_crlf_and_unicode_headings(self):
+        self.w("design/gdd/crlf.md", "## Overview\r\ntext café\r\n## Detailed Rules\r\n", binary=False)
         rc, d = self.js("gdd", "design/gdd/crlf.md", "--profile", "minimal")
         self.assertEqual(self.checks(d)["gdd:design/gdd/crlf.md"]["present"], ["Overview", "Detailed Rules"])
 
@@ -228,7 +228,7 @@ class TestStepPrechecks(Base):
         rc, d = self.js("step", "--agent", "technical-artist", "--category", "modeling")
         c = self.checks(d)["toolchain"]
         self.assertEqual((rc, c["status"], c["reason"]), (3, "NOT_READY", "unassigned"))
-        self.assertIn("BRAK PODPI", c["detail"])
+        self.assertIn("NOT HOOKED UP", c["detail"])
         self.assertEqual(d["data"]["questions"][0]["section"], "team")      # v1.3.0 draft: questions instead of guessing
         rc, out, err = self.gp("step", "--agent", "technical-artist", "--category", "modeling")
         self.assertEqual(rc, 3); self.assertIn("QUESTION for producer", out + err)
@@ -494,15 +494,15 @@ class TestPhaseEvidence(Base):
         self.w("production/toolchain.json", json.dumps(d))
         self.assertEqual(self.checks(self.js("phase", "production")[1])["toolchain-registry"]["status"], "FAIL")
 
-    def test_paths_with_spaces_and_polish_letters(self):
+    def test_paths_with_spaces_and_unicode_letters(self):
         base = tempfile.mkdtemp(prefix="gate test ")
         try:
-            r = os.path.join(base, "gra Zażółć")
+            r = os.path.join(base, "game Café")
             shutil.copytree(self.root, r)
             os.makedirs(os.path.join(r, "design", "gdd"), exist_ok=True)
-            with open(os.path.join(r, "design", "gdd", "walka ąę.md"), "w", encoding="utf-8") as f:
+            with open(os.path.join(r, "design", "gdd", "duel àé.md"), "w", encoding="utf-8") as f:
                 f.write("## Overview\n## Detailed Rules\n")
-            rc, out, err = run(GP, "--root", r, "gdd", "design/gdd/walka ąę.md", "--profile", "minimal", "--json")
+            rc, out, err = run(GP, "--root", r, "gdd", "design/gdd/duel àé.md", "--profile", "minimal", "--json")
             self.assertEqual(rc, 0, err)
             self.assertEqual(json.loads(out)["data"]["checks"][0]["present"], ["Overview", "Detailed Rules"])
         finally:

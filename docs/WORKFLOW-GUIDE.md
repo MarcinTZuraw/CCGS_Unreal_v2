@@ -1,6 +1,6 @@
 # Claude Code Game Studios -- Complete Workflow Guide
 
-> **Owner decision - local only:** no GitHub, no cloud, no remote. Use local Git only (`git init`, `git add`, `git commit`, branches, tags); never `git remote add`, `git push`, `gh`, pull requests, the GitHub API or GitHub Actions. Run tests locally: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
+> **Owner decision (2026-12-05):** the kit may be published to GitHub. Agents still must not `git remote add`, `git push`, or `gh` unless the owner asks in that session. Tests stay local: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
 
 > **How to go from zero to a shipped game using the Agent Architecture.**
 >
@@ -1725,11 +1725,9 @@ conflicts go to `producer`.
 |---------|---------|-------|
 | `/ue5-cpp-programmer` | Repeatable Unreal C++ procedure. Does not change the engine pin | Any |
 | `/ue5-blueprint-specialist` | Repeatable Blueprint procedure. Script auto-approve stays off | Any |
-| `/blender-city-builder` | Blender city and map procedure. Does not invent a sector list | Any |
 | `/npc-ai-engineer` | NPC AI procedure. Audio paths need an agreement file | Any |
 | `/world-optimization` | World optimization. A number needs a measurement file | Any |
 | `/lore-guard` | Lore guard. A sentence without a source is not lore | Any |
-| `/wugiel-testing-protocol` | WuGieL report: exactly four proposals to the directorate | Any |
 
 ---
 

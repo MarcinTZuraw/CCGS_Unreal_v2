@@ -15,7 +15,7 @@ def env():
 
 class Ask(unittest.TestCase):
     def setUp(self):
-        self.root = tempfile.mkdtemp(prefix="ask zażółć ")
+        self.root = tempfile.mkdtemp(prefix="ask naive ")
 
     def tearDown(self):
         shutil.rmtree(self.root, ignore_errors=True)
@@ -42,14 +42,14 @@ class Ask(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(self.root, "production", "questions", "audio.md")))
 
     def test_dedupe_by_normalised_text_returns_answer(self):
-        self.ask("Ile żyć ma gracz?")
-        d = self.ask("  ile ZYC ma gracz ", sec="qa", by="qa-lead")
+        self.ask("How many lives does the player have?")
+        d = self.ask("  how many LIVES does the player have ", sec="qa", by="qa-lead")
         self.assertTrue(d["data"]["duplicate"])
         self.assertEqual(d["data"]["entry"]["id"], "Q-DESIGN-001")
-        self.assertEqual(self.run_ask("answer", "Q-DESIGN-001", "--answer", "3 życia")["code"], 0)
-        d = self.ask("Ile żyć ma gracz!?")
+        self.assertEqual(self.run_ask("answer", "Q-DESIGN-001", "--answer", "3 lives")["code"], 0)
+        d = self.ask("How many lives does the player have!?")
         self.assertTrue(d["data"]["duplicate"])
-        self.assertEqual(d["data"]["entry"]["answer"], "3 życia")
+        self.assertEqual(d["data"]["entry"]["answer"], "3 lives")
         self.assertEqual(len(self.run_ask("list")["data"]["entries"]), 1)
 
     def test_answer_list_find(self):

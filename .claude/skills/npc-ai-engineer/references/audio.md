@@ -1,8 +1,8 @@
 # Audio przy NPC
 
-Reguła `npc-audio-agreement` w `production/team/boundaries.json` dotyczy agenta `ai-programmer`.
+Rule `npc-audio-agreement` in `production/team/boundaries.json` applies to the agent `ai-programmer`.
 
-Ścieżki, które wymagają uzgodnienia `audio-director`:
+Paths that require an `audio-director` agreement:
 
 - `design/audio/`
 - `assets/audio/`
@@ -10,4 +10,4 @@ Reguła `npc-audio-agreement` w `production/team/boundaries.json` dotyczy agenta
 - `Source/Audio/`
 - `src/audio/`
 
-Uzgodnienie jest plikiem, który już istnieje. Samo zdanie w czacie nie jest zgodą. Odmowa trafia do `technical-director` i `audio-director`.
+An agreement is a file that already exists. A sentence in chat alone is not consent. A refusal goes to `technical-director` and `audio-director`.

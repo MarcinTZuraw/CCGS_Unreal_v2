@@ -1,36 +1,36 @@
 # UnrealMCP
 
-Sprawdzenie z 15 listopada 2026. UnrealMCP nie jest zainstalowane.
+Checked on 15 November 2026. UnrealMCP is not installed.
 
-Źródło: https://github.com/aadeshrao123/Unreal-MCP. To edycja społecznościowa CodeFizz Editor Agent. Licencja w tym repozytorium: MPL-2.0. Wtyczki nie skopiowano, więc licencja nie wchodzi do `docs/third-party-licenses/`.
+Source: https://github.com/aadeshrao123/Unreal-MCP. This is a community edition of CodeFizz Editor Agent. License in that repository: MPL-2.0. The plugin was not copied, so the license does not enter `docs/third-party-licenses/`.
 
-## Co zostaje w CCGS
+## What stays in CCGS
 
-Zostaje to, co zestaw już ma.
+What the kit already has stays.
 
-- Edytor Unreal: [UnrealClaude](UNREALCLAUDE.md). Zgoda na skrypty wyłączona. `execute_script` i `run_console_command` zostają ukryte. Port mostu to 3000 i otwiera go edytor.
-- Modelowanie, obraz i concept art: darmowy Blender 5.2. OpenRouter nie wchodzi w skład zestawu.
-- Piny zostają Unreal Engine 5.7.4 i 5.8.4.
+- Unreal editor: [UnrealClaude](UNREALCLAUDE.md). Script consent off. `execute_script` and `run_console_command` stay hidden. The bridge port is 3000 and the editor opens it.
+- Modeling, image, and concept art: free Blender 5.2. OpenRouter is not part of the kit.
+- The pins stay Unreal Engine 5.7.4 and 5.8.4.
 
-Autor tego repozytorium pisze, że na UE 5.8 Epic ma własny, eksperymentalny serwer MCP, tylko na localhost. Ten serwer sprawdzono 27 listopada 2026 na 5.8.4 i działa. Opis i polecenia: [UNREAL-MCP-58.md](UNREAL-MCP-58.md).
+The author of that repository writes that on UE 5.8 Epic has its own experimental MCP server, localhost only. That server was checked on 27 November 2026 on 5.8.4 and it works. Description and commands: [UNREAL-MCP-58.md](UNREAL-MCP-58.md).
 
-## Co idzie do kubła
+## What is left out
 
-Reszta dokumentu nie wchodzi do zestawu.
+The rest of the document does not enter the kit.
 
-- Pakiet Pythona `unrealmcp` (`pip install unrealmcp`). To osobny Python MCP. Zestaw go nie potrzebuje.
-- Polecenie `execute_python`. Uruchamia dowolny Python w edytorze.
-- CLI `ue-cli` i `npm install -g unrealcli`. Klient jest bez Pythona, ale stawia tę samą wtyczkę `UnrealMCPBridge` i ten sam zestaw poleceń, łącznie z `execute_python`.
-- Drugi most TCP na `localhost:55557`.
-- Katalog 288 poleceń jako treść gry: materiały, Blueprinty, Niagara, StateTree, Mass, tabele danych, przykłady `CopperOre`, `IronIngot`, `BP_HealthPickup`. Tych nazw w projekcie nie ma.
-- Konfiguracje Windsurf, Zed, Amazon Q, Gemini, JetBrains i VS Code.
-- Instrukcja dopisywania własnych poleceń i oferta wdrożenia dla studia.
-- CodeFizz Pro. Tam są między innymi audio i MetaSounds. Dźwięk zostaje u działu audio i nadal wymaga uzgodnienia.
+- The Python package `unrealmcp` (`pip install unrealmcp`). That is a separate Python MCP. The kit does not need it.
+- The `execute_python` command. It runs arbitrary Python in the editor.
+- The `ue-cli` CLI and `npm install -g unrealcli`. The client has no Python, but it stands up the same `UnrealMCPBridge` plugin and the same command set, including `execute_python`.
+- A second TCP bridge on `localhost:55557`.
+- A catalog of 288 commands as game content: materials, Blueprints, Niagara, StateTree, Mass, data tables, examples `CopperOre`, `IronIngot`, `BP_HealthPickup`. Those names are not in the project.
+- Windsurf, Zed, Amazon Q, Gemini, JetBrains, and VS Code configurations.
+- Instructions for adding custom commands, and a studio deployment offer.
+- CodeFizz Pro. Audio and MetaSounds are among what is there. Sound stays with the audio department and still requires agreement.
 
-## Wersja silnika
+## Engine version
 
-Sekcja wymagań tego repozytorium podaje Unreal Engine 5.7, sprawdzone na 5.7, z dopiskiem, że wcześniejsze 5.x mogą działać. Tabela edycji społecznościowej mówi „zbuduj sam”. Binarne 5.6, 5.7 i 5.8 autor przypisuje wersji Pro. Zestaw nie ma `.uproject`. Wtyczki nie ma w `Plugins/UnrealMCP`. To nie zmienia pinu.
+The requirements section of that repository states Unreal Engine 5.7, checked on 5.7, with a note that earlier 5.x may work. The community-edition table says "build it yourself". The author assigns binary 5.6, 5.7, and 5.8 to the Pro version. The kit has no `.uproject`. The plugin is not in `Plugins/UnrealMCP`. This does not change the pin.
 
-Pomiar wydajności z tej listy nie staje się budżetem. Pakiet `world-optimization` nadal bierze liczby tylko z istniejącego pliku.
+A performance measurement from that list does not become a budget. The `world-optimization` package still takes numbers only from an existing file.
 
-Luka: [production/gaps/GAP-005-unrealmcp.md](../production/gaps/GAP-005-unrealmcp.md).
+Gap: [production/gaps/GAP-005-unrealmcp.md](../production/gaps/GAP-005-unrealmcp.md).

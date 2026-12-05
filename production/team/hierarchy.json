@@ -1,7 +1,7 @@
 {
   "version": 1,
   "engine": "unreal",
-  "note": "Edit freely. team.py/team-init read this file. Agents absent from it are inferred and logged in production/gaps/. Unreal_v2: engines UE 5.7.4 and UE 5.8.4 (project.yaml engine.version). Godot agents live in _wylaczone_agenci/agents_godot/. Boundaries: production/team/boundaries.json. Departments: production/team/departments.json. Project truth: PROJECT_TRUTH.md. WuGieL reports to the directorate.",
+  "note": "Edit freely. team.py/team-init read this file. Agents absent from it are inferred and logged in production/gaps/. Unreal_v2: engines UE 5.7.4 and UE 5.8.4 (project.yaml engine.version). Boundaries: production/team/boundaries.json. Departments: production/team/departments.json. Project truth: PROJECT_TRUTH.md.",
   "agents": {
     "creative-director": {
       "tier": 1,
@@ -162,8 +162,7 @@
         "ue-asset-pipeline",
         "toolchain-check",
         "team-status",
-        "disc-create-game-assets",
-        "blender-city-builder"
+        "disc-create-game-assets"
       ],
       "tools": [
         "concept-art",
@@ -359,8 +358,7 @@
         "gap-fill",
         "team-status",
         "disc-level-design",
-        "disc-procedural-gen",
-        "blender-city-builder"
+        "disc-procedural-gen"
       ],
       "tools": [
         "modeling"
@@ -624,7 +622,6 @@
         "disc-camera-systems",
         "disc-create-game-assets",
         "disc-shader-programming",
-        "blender-city-builder",
         "world-optimization"
       ],
       "tools": [
@@ -1099,28 +1096,6 @@
       "engine": "unreal",
       "tools": [
         "ui-art"
-      ]
-    },
-    "wugiel": {
-      "tier": 2,
-      "reports_to": [
-        "producer"
-      ],
-      "reviewer": "producer",
-      "peer_reviewer": "creative-director",
-      "domain": "Niezależny zespół testowy. Wirtualny gracz logiczny, kontrola scenariuszy, cztery propozycje naprawy. Wynik idzie do dyrekcji, nie do programistów.",
-      "owns": [
-        "production/wugiel/"
-      ],
-      "skills": [
-        "day-start",
-        "day-end",
-        "handoff",
-        "peer-review",
-        "gap-fill",
-        "lock-status",
-        "team-status",
-        "wugiel-testing-protocol"
       ]
     }
   }

@@ -15,7 +15,6 @@
   task    new|list|accept|finish         owner, reviewer, acceptance, depends_on
   truth   check|approve                  PROJECT_TRUTH.md against production/truth/approval.json
   comply  <agent> <path>                 exit 1 when department rules forbid the write
-  wugiel  report                         scenario, defect, exactly four proposals, to the directorate
   status                                 one-screen team dashboard
   validate                               check hierarchy.json (one reports-to, no cycles, valid reviewers/skills, optional 'tools') and, when present, departments.json
   brief [--refresh]                      short banner for session start (used by the SessionStart hook)
@@ -743,34 +742,34 @@ def fill(t, **kw):
     return t
 
 
-# Task card (v1.3.0 draft; same fields as the Godot kit's proposal). Heading = "English / Polski". Every field is required.
+# Task card (v1.3.0 draft; same fields as the Godot kit's proposal). Headings are English. Every field is required.
 CARD = (  # (heading, cli option, rule)
-    ("Who / Kto", "to", "exactly one agent"),
-    ("Supervisor / Nadzorca", "supervisor", "the agent (or user) above Who in hierarchy.json; default: Who's reports_to"),
-    ("Level / Poziom", None, "filled from hierarchy.json tier: director / lead / specialist"),
-    ("Goal / Cel", "goal", "one sentence: what must exist when the task is finished"),
-    ("Inputs / Wejście", "inputs", "repo-relative file paths that exist (comma separated); no folders, no wildcards"),
-    ("Outputs / Wyjście", "outputs", "repo-relative file paths the task creates or changes; no folders, no wildcards"),
-    ("Done when / Gotowe, gdy", "done_when", "a checkable condition: a command in backticks, 'exit 0', or an output path"),
-    ("Out of scope / Poza zakresem", "out_of_scope", "what the receiver must NOT do"),
-    ("Hand result to / Przekaż wynik do", "hand_to", "one agent or user"),
-    ("Escalate to / Eskaluj do", "escalate_to", "one agent or user (blockers, STOP, missing data)"),
-    ("Attempt budget / Budżet prób", "budget", "1 or 2 (tools/step.py allows at most 2 attempts per step)"),
+    ("Who", "to", "exactly one agent"),
+    ("Supervisor", "supervisor", "the agent (or user) above Who in hierarchy.json; default: Who's reports_to"),
+    ("Level", None, "filled from hierarchy.json tier: director / lead / specialist"),
+    ("Goal", "goal", "one sentence: what must exist when the task is finished"),
+    ("Inputs", "inputs", "repo-relative file paths that exist (comma separated); no folders, no wildcards"),
+    ("Outputs", "outputs", "repo-relative file paths the task creates or changes; no folders, no wildcards"),
+    ("Done when", "done_when", "a checkable condition: a command in backticks, 'exit 0', or an output path"),
+    ("Out of scope", "out_of_scope", "what the receiver must NOT do"),
+    ("Hand result to", "hand_to", "one agent or user"),
+    ("Escalate to", "escalate_to", "one agent or user (blockers, STOP, missing data)"),
+    ("Attempt budget", "budget", "1 or 2 (tools/step.py allows at most 2 attempts per step)"),
 )
 CARD_SECTIONS = tuple(h for h, _, _ in CARD)
 HANDOFF_SECTIONS = CARD_SECTIONS
-HANDOFF_OPTIONAL = ("Context / Kontekst", "Locks held / Blokady", "Open questions / Otwarte pytania")
+HANDOFF_OPTIONAL = ("Context", "Locks held", "Open questions")
 MAX_BUDGET = 2
 TIER_NAMES = {1: "director", 2: "lead", 3: "specialist"}
 REVIEW_SECTIONS = ("Checklist", "Findings", "Verdict")
 
 
 def md_sections(body):
-    """{heading: text} for '## ' headings (text between this heading and the next one)."""
+    """{heading: text} for '## ' headings. A legacy 'English / other' heading is stored under the English side."""
     out, cur = {}, None
     for ln in body.splitlines():
         if ln.startswith("## "):
-            cur = ln[3:].strip()
+            cur = ln[3:].strip().split(" / ", 1)[0].strip()
             out[cur] = []
         elif cur is not None:
             out[cur].append(ln)
@@ -846,15 +845,15 @@ def card_errors(root, card):
     for h in CARD_SECTIONS:
         if not val[h]:
             err.append("%s: missing" % h)
-    who = val["Who / Kto"]
+    who = val["Who"]
     if who and (who not in known or not NAME_RE.match(who)):
-        err.append("Who / Kto: %r is not exactly one known agent (.claude/agents/<name>.md)" % who)
-    sup = val["Supervisor / Nadzorca"]
+        err.append("Who: %r is not exactly one known agent (.claude/agents/<name>.md)" % who)
+    sup = val["Supervisor"]
     if sup and sup != "user" and sup not in known:
-        err.append("Supervisor / Nadzorca: unknown agent %r" % sup)
+        err.append("Supervisor: unknown agent %r" % sup)
     elif sup and who in R and sup != "user" and sup not in chain(R, who):
-        err.append("Supervisor / Nadzorca: %s is not above %s in hierarchy.json (%s)" % (sup, who, " -> ".join(chain(R, who)) or "none"))
-    for h, must_exist in (("Inputs / Wejście", True), ("Outputs / Wyjście", False)):
+        err.append("Supervisor: %s is not above %s in hierarchy.json (%s)" % (sup, who, " -> ".join(chain(R, who)) or "none"))
+    for h, must_exist in (("Inputs", True), ("Outputs", False)):
         if not val[h]:
             continue
         paths = card_paths(val[h])
@@ -874,18 +873,18 @@ def card_errors(root, card):
                 err.append("%s: %s is a folder, name the files" % (h, rel))
             elif must_exist and not os.path.isfile(fp):
                 err.append("%s: %s does not exist" % (h, rel))
-    dw = val["Done when / Gotowe, gdy"]
+    dw = val["Done when"]
     if dw:
-        outs = [x.replace("\\", "/") for x in card_paths(val["Outputs / Wyjście"])]
+        outs = [x.replace("\\", "/") for x in card_paths(val["Outputs"])]
         if not (re.search(r"`[^`]{2,}`", dw) or re.search(r"(?i)\bexit\s*(code\s*)?0\b", dw) or any(o and o in dw.replace("\\", "/") for o in outs)):
-            err.append("Done when / Gotowe, gdy: not checkable - name a command in backticks, 'exit 0', or one of the output paths")
-    for h in ("Hand result to / Przekaż wynik do", "Escalate to / Eskaluj do"):
+            err.append("Done when: not checkable - name a command in backticks, 'exit 0', or one of the output paths")
+    for h in ("Hand result to", "Escalate to"):
         v = val[h]
         if v and v != "user" and (v not in known or not NAME_RE.match(v)):
             err.append("%s: %r is not one known agent or user" % (h, v))
-    b = val["Attempt budget / Budżet prób"]
+    b = val["Attempt budget"]
     if b and not (b.isdigit() and 1 <= int(b) <= MAX_BUDGET):
-        err.append("Attempt budget / Budżet prób: %r is not 1..%d" % (b, MAX_BUDGET))
+        err.append("Attempt budget: %r is not 1..%d" % (b, MAX_BUDGET))
     return err
 
 
@@ -937,12 +936,12 @@ def cmd_handoff(a):
         R = resolved(root)
         rt = (R.get(a.to) or {}).get("reports_to") or ["user"]
         tier = (R.get(a.to) or {}).get("tier")
-        card = {"Who / Kto": a.to, "Supervisor / Nadzorca": a.supervisor or rt[0],
-                "Level / Poziom": ("tier %s - %s" % (tier, TIER_NAMES.get(tier, "?"))) if tier else "not in hierarchy.json",
-                "Goal / Cel": T1(a.goal), "Inputs / Wejście": T1(a.inputs), "Outputs / Wyjście": T1(a.outputs),
-                "Done when / Gotowe, gdy": T1(a.done_when), "Out of scope / Poza zakresem": T1(a.out_of_scope),
-                "Hand result to / Przekaż wynik do": T1(a.hand_to), "Escalate to / Eskaluj do": T1(a.escalate_to or a.supervisor or rt[0]),
-                "Attempt budget / Budżet prób": T1(a.budget)}
+        card = {"Who": a.to, "Supervisor": a.supervisor or rt[0],
+                "Level": ("tier %s - %s" % (tier, TIER_NAMES.get(tier, "?"))) if tier else "not in hierarchy.json",
+                "Goal": T1(a.goal), "Inputs": T1(a.inputs), "Outputs": T1(a.outputs),
+                "Done when": T1(a.done_when), "Out of scope": T1(a.out_of_scope),
+                "Hand result to": T1(a.hand_to), "Escalate to": T1(a.escalate_to or a.supervisor or rt[0]),
+                "Attempt budget": T1(a.budget)}
         errs = card_errors(root, card)
         if errs:
             print("ERROR: task card incomplete or invalid - nothing written:\n  " + "\n  ".join(errs) +
@@ -958,7 +957,7 @@ def cmd_handoff(a):
         head = "---\nid: %s\nfrom: %s\nto: %s\ntask: %s\nstatus: open\ncreated: %s\nlocks_held: %s\n---\n\n# Handoff %s\n\n" % (
             hid, a.sender, a.to, a.task or "-", dt.datetime.now().strftime("%Y-%m-%d %H:%M"), a.locks or "-", hid)
         body = "".join("## %s\n%s\n\n" % (h, card[h]) for h in CARD_SECTIONS)
-        body += "## Context / Kontekst\n" + ctx + "\n\n## Locks held / Blokady\n%s\n\n## Open questions / Otwarte pytania\n(optional; required with a reason when rejecting)\n" % (a.locks or "(none)")
+        body += "## Context\n" + ctx + "\n\n## Locks held\n%s\n\n## Open questions\n(optional; required with a reason when rejecting)\n" % (a.locks or "(none)")
         used = wr_new(P(d, hid + ".md"), head + body)
         hid = os.path.basename(used)[:-3]
         send(root, a.sender, a.to, "Handoff %s" % hid, "Full task handoff assigned to you: production/handoffs/%s.md\nAccept it with: python tools/team.py handoff set %s accepted --by %s (only after every section is filled)" % (hid, hid, a.to), kind="handoff", ref=hid)
@@ -993,7 +992,7 @@ def cmd_handoff(a):
             print("ERROR: %s may not set a handoff to %s: only %s can (handoff from %s to %s)" % (who, a.value, " or ".join(sorted(x for x in allowed if x)), fm.get("from"), fm.get("to")), file=sys.stderr)
             return 2
         miss = card_errors(root, card_from_doc(body)) if a.value in ("accepted", "done") else (
-            missing_sections(body, ("Open questions / Otwarte pytania",)) if a.value == "rejected" else [])
+            missing_sections(body, ("Open questions",)) if a.value == "rejected" else [])
         if miss:
             print("ERROR: handoff %s cannot become %s: empty or placeholder section(s): %s (write 'none - <why>' if there is nothing to say)" % (f[:-3], a.value, ", ".join(miss)), file=sys.stderr)
             return 2
@@ -1328,9 +1327,9 @@ def toolchain_line(root):
                 st[c] = "declined"
             else:
                 st[c] = "pending"
-        return "gotowe %d, czeka na logowanie %d, niepodpięte %d (/toolchain-setup)" % tuple(sum(1 for v in st.values() if v == k) for k in ("ready", "login", "pending"))
+        return "ready %d, waiting for login %d, not hooked up %d (/toolchain-setup)" % tuple(sum(1 for v in st.values() if v == k) for k in ("ready", "login", "pending"))
     except (ValueError, OSError, AttributeError) as e:
-        return "rejestr nieczytelny (%s)" % e
+        return "registry unreadable (%s)" % e
 
 
 def cmd_status(a):
@@ -1352,7 +1351,7 @@ def cmd_status(a):
     print("Lock-guard hook last ran: %s" % (rd(hb).strip() + " UTC" if os.path.exists(hb) else "never (hook not wired, or the harness does not fire PreToolUse hooks - locks are then cooperative only)"))
     print(guard_identity_line())
     print("Open handoffs: %d | open gaps: %d | pending reviews: %d" % (len(ho), len(gp), len(rv)))
-    print("Podpięcia programów: %s" % toolchain_line(root))
+    print("Program hooks: %s" % toolchain_line(root))
     print("Boundaries: %s" % B.summary_line(root))
     print("Project truth: %s" % G.truth_line(root))
     unr = {n: len(unread(root, n)) for n in R}
@@ -1474,27 +1473,6 @@ def cmd_comply(a):
         return 2
     print(G.explain(dec))
     return 0 if dec["verdict"] == "allow" else 1
-
-
-def cmd_wugiel(a):
-    root = L.find_root(a.root)
-    if a.action != "report":
-        print("usage: wugiel report --scenario S --defect D --proposal P --proposal P --proposal P --proposal P", file=sys.stderr)
-        return 2
-    rc, msg, doc = G.write_report(root, a.scenario, a.defect, a.proposal)
-    if rc:
-        print(msg, file=sys.stderr)
-        return rc
-    body = "WuGieL %s\nScenariusz: %s\nDefekt: %s\nPropozycje:\n%s\nPlik: production/wugiel/%s.json" % (
-        doc["id"], doc["scenario"], doc["defect"],
-        "\n".join("%d. %s" % (i, p) for i, p in enumerate(doc["proposals"], 1)), doc["id"])
-    for who in doc["to"]:
-        try:
-            send(root, "wugiel", who, "WuGieL %s" % doc["id"], body, kind="review", ref=doc["id"])
-        except (OSError, ValueError) as e:
-            print("WARN: inbox %s: %s" % (who, e), file=sys.stderr)
-    print("%s to %s" % (doc["id"], ", ".join(doc["to"])))
-    return 0
 
 
 def cmd_brief(a):
@@ -1821,8 +1799,6 @@ def main(argv=None):
     s.add_argument("--depends", default=""); s.add_argument("--by"); s.set_defaults(fn=cmd_task)
     s = sub.add_parser("truth"); s.add_argument("action", choices=("check", "approve")); s.add_argument("--by"); s.set_defaults(fn=cmd_truth)
     s = sub.add_parser("comply"); s.add_argument("agent"); s.add_argument("target"); s.set_defaults(fn=cmd_comply)
-    s = sub.add_parser("wugiel"); s.add_argument("action", choices=("report",)); s.add_argument("--scenario"); s.add_argument("--defect")
-    s.add_argument("--proposal", action="append"); s.set_defaults(fn=cmd_wugiel)
     s = sub.add_parser("status"); s.set_defaults(fn=cmd_status)
     s = sub.add_parser("validate"); s.set_defaults(fn=cmd_validate)
     s = sub.add_parser("brief"); s.add_argument("--refresh", action="store_true"); s.set_defaults(fn=cmd_brief)

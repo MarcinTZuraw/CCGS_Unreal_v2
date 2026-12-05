@@ -1,0 +1,56 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "ModularGameplay",
+  "function_count": 8,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UGameFrameworkComponentManager",
+      "function": "AddReceiver",
+      "header": "GameFrameworkComponentManager.h"
+    },
+    {
+      "n": 2,
+      "class": "UGameFrameworkComponentManager",
+      "function": "RemoveReceiver",
+      "header": "GameFrameworkComponentManager.h"
+    },
+    {
+      "n": 3,
+      "class": "UGameFrameworkComponentManager",
+      "function": "SendExtensionEvent",
+      "header": "GameFrameworkComponentManager.h"
+    },
+    {
+      "n": 4,
+      "class": "UGameFrameworkComponentManager",
+      "function": "RegisterAndCallForActorInitState",
+      "header": "GameFrameworkComponentManager.h"
+    },
+    {
+      "n": 5,
+      "class": "UGameFrameworkComponentManager",
+      "function": "RegisterAndCallForClassInitState",
+      "header": "GameFrameworkComponentManager.h"
+    },
+    {
+      "n": 6,
+      "class": "IGameFrameworkInitStateInterface",
+      "function": "GetInitState",
+      "header": "GameFrameworkInitStateInterface.h"
+    },
+    {
+      "n": 7,
+      "class": "IGameFrameworkInitStateInterface",
+      "function": "HasReachedInitState",
+      "header": "GameFrameworkInitStateInterface.h"
+    },
+    {
+      "n": 8,
+      "class": "IGameFrameworkInitStateInterface",
+      "function": "RegisterAndCallForInitStateChange",
+      "header": "GameFrameworkInitStateInterface.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

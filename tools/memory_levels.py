@@ -227,15 +227,15 @@ def engine_line(root):
         with open(fp, encoding="utf-8") as f:
             text = f.read()
     except OSError:
-        return "Brak pliku project.yaml."
+        return "No project.yaml file."
     block = re.search(r"(?m)^engine:\n((?:[ \t].*\n)*)", text)
     if not block:
-        return "project.yaml nie zawiera bloku engine."
+        return "project.yaml has no engine block."
     name = re.search(r'(?m)^[ \t]+name:\s*"?([^"\n#]+?)"?\s*$', block.group(1))
     ver = re.search(r'(?m)^[ \t]+version:\s*"?([^"\n#]+?)"?\s*$', block.group(1))
     if not name and not ver:
-        return "project.yaml nie podaje nazwy ani wersji silnika."
-    return "Silnik: %s %s (project.yaml)." % (
+        return "project.yaml does not name the engine or its version."
+    return "Engine: %s %s (project.yaml)." % (
         (name.group(1).strip() if name else "?"),
         (ver.group(1).strip() if ver else "?"),
     )
@@ -262,60 +262,60 @@ def render(root, agent):
     project_fp = note_path(root, "project", "project")
 
     out = [
-        "# Raport startu — %s — %s" % (agent, today),
+        "# Start report — %s — %s" % (agent, today),
         "",
-        "Trzy poziomy pamięci na kolejną sesję. To nie jest historia czatu.",
-        "Sprawdź nazwane pliki i stany, zanim na nich polegasz. Brak wpisu oznacza brak zapisu, nie fakt o projekcie.",
+        "Three memory levels for the next session. This is not the chat history.",
+        "Check the named files and states before relying on them. A missing entry means nothing was saved, not a fact about the project.",
         "",
-        "## Poziom 1 — pamięć osobista",
-        "### Kompetencje",
+        "## Level 1 — personal memory",
+        "### Competence",
     ]
     comp = _texts(read_notes(personal, "competence"))
     if me and me.get("domain"):
         comp.append(me["domain"])
     if me and me.get("skills"):
-        comp.append("skille: " + ", ".join(me["skills"][:8]))
+        comp.append("skills: " + ", ".join(me["skills"][:8]))
     if me and me.get("discipline"):
-        comp.append("dyscyplina: " + str(me["discipline"]))
+        comp.append("discipline: " + str(me["discipline"]))
     if not me:
-        comp.append("brak wpisu w production/team/hierarchy.json")
-    out += bullets(comp, "brak kompetencji")
+        comp.append("no entry in production/team/hierarchy.json")
+    out += bullets(comp, "no competence")
     tasks = _texts(read_notes(personal, "task"))
     for day, _ag, _k, text in recent_entries(root, {agent}, {"next"}):
         tasks.append("%s: %s" % (day, text))
     for fm in load_docs(root, "handoffs", "HO-"):
         if fm.get("to") == agent and fm.get("status") in ("open", "accepted"):
-            tasks.append("handoff %s od %s (%s)" % (fm.get("id") or fm.get("_file"), fm.get("from") or "?", fm.get("status")))
-    out += ["### Zadania"] + bullets(tasks, "brak zadań")
+            tasks.append("handoff %s from %s (%s)" % (fm.get("id") or fm.get("_file"), fm.get("from") or "?", fm.get("status")))
+    out += ["### Tasks"] + bullets(tasks, "no tasks")
     decisions = _texts(read_notes(personal, "decision"))
     for day, _ag, _k, text in recent_entries(root, {agent}, {"decision"}):
         decisions.append("%s: %s" % (day, text))
-    out += ["### Decyzje"] + bullets(decisions, "brak decyzji")
+    out += ["### Decisions"] + bullets(decisions, "no decisions")
     mistakes = _texts(read_notes(personal, "mistake"))
     for day, _ag, _k, text in recent_entries(root, {agent}, {"blocker"}):
-        mistakes.append("bloker %s: %s" % (day, text))
-    out += ["### Błędy i blokery"] + bullets(mistakes, "brak zapisanych błędów")
+        mistakes.append("blocker %s: %s" % (day, text))
+    out += ["### Mistakes and blockers"] + bullets(mistakes, "no saved mistakes")
     exp = _texts(read_notes(personal, "experience"))
     for day, _ag, _k, text in recent_entries(root, {agent}, {"done"}):
-        exp.append("z dziennika %s: %s" % (day, text))
-    out += ["### Doświadczenie"] + bullets(exp, "brak zapisanych doświadczeń")
+        exp.append("from the journal %s: %s" % (day, text))
+    out += ["### Experience"] + bullets(exp, "no saved experience")
 
-    out += ["", "## Poziom 2 — pamięć zespołu (%s)" % (dept or "brak działu")]
+    out += ["", "## Level 2 — team memory (%s)" % (dept or "no department")]
     if members:
-        out.append("Członkowie: " + ", ".join(members) + ".")
+        out.append("Members: " + ", ".join(members) + ".")
     else:
-        out.append("Brak działu: agent nie występuje w hierarchy.json, więc nie ma współdzielonej pamięci zespołu.")
-    out += ["### Wiedza działu"] + bullets(_texts(read_notes(team_fp, "knowledge")) if team_fp else [], "brak wiedzy działu")
+        out.append("No department: the agent is not in hierarchy.json, so there is no shared team memory.")
+    out += ["### Department knowledge"] + bullets(_texts(read_notes(team_fp, "knowledge")) if team_fp else [], "no department knowledge")
     agreements = _texts(read_notes(team_fp, "agreement")) if team_fp else []
-    out += ["### Ustalenia"] + bullets(agreements, "brak ustaleń")
+    out += ["### Agreements"] + bullets(agreements, "no agreements")
     deps = _texts(read_notes(team_fp, "dependency")) if team_fp else []
     if me:
-        deps.append("raportuje do: " + ", ".join(me.get("reports_to") or ["—"]))
+        deps.append("reports to: " + ", ".join(me.get("reports_to") or ["—"]))
         if me.get("consults"):
-            deps.append("konsultuje: " + ", ".join(me["consults"]))
+            deps.append("consults: " + ", ".join(me["consults"]))
         if me.get("reviewer"):
-            deps.append("recenzent: " + str(me["reviewer"]))
-    out += ["### Zależności"] + bullets(deps, "brak zależności")
+            deps.append("reviewer: " + str(me["reviewer"]))
+    out += ["### Dependencies"] + bullets(deps, "no dependencies")
     hands = _texts(read_notes(team_fp, "handoff")) if team_fp else []
     member_set = set(members)
     for fm in load_docs(root, "handoffs", "HO-"):
@@ -323,44 +323,44 @@ def render(root, agent):
             continue
         if fm.get("from") in member_set or fm.get("to") in member_set:
             hands.append("%s: %s -> %s (%s)" % (fm.get("id") or fm.get("_file"), fm.get("from"), fm.get("to"), fm.get("status")))
-    out += ["### Przekazane zadania"] + bullets(hands, "brak przekazanych zadań")
+    out += ["### Handed-off tasks"] + bullets(hands, "no handed-off tasks")
 
-    out += ["", "## Poziom 3 — pamięć centralna projektu", "### Stan"]
-    state = [engine_line(root), "Żywe blokady: %d." % len(live_locks(root))]
+    out += ["", "## Level 3 — project memory", "### State"]
+    state = [engine_line(root), "Live locks: %d." % len(live_locks(root))]
     if os.path.isfile(os.path.join(root, "PROJECT_TRUTH.md")):
-        state.append("Zatwierdzony stan: PROJECT_TRUTH.md")
+        state.append("Approved state: PROJECT_TRUTH.md")
     state += _texts(read_notes(project_fp, "state"))
     present = [rel for rel in ("project.yaml", "design", "docs") if os.path.exists(os.path.join(root, rel))]
     if present:
-        state.append("Jest w repozytorium: " + ", ".join(present) + ".")
-    out += bullets(state, "brak stanu")
+        state.append("Present in the repository: " + ", ".join(present) + ".")
+    out += bullets(state, "no state")
     arch_notes = _texts(read_notes(project_fp, "architecture"))
     arch_dir = os.path.join(root, "docs", "architecture")
     if os.path.isdir(arch_dir):
         names = sorted(n for n in os.listdir(arch_dir) if not n.startswith("."))[:LIMIT]
         if names:
-            arch_notes.append("pliki w docs/architecture: " + ", ".join(names))
+            arch_notes.append("files in docs/architecture: " + ", ".join(names))
         else:
-            arch_notes.append("katalog docs/architecture jest pusty")
+            arch_notes.append("the docs/architecture directory is empty")
     else:
-        arch_notes.append("brak katalogu docs/architecture")
-    out += ["### Architektura"] + bullets(arch_notes, "brak architektury")
+        arch_notes.append("no docs/architecture directory")
+    out += ["### Architecture"] + bullets(arch_notes, "no architecture")
     docs_notes = _texts(read_notes(project_fp, "documentation"))
-    out += ["### Dokumentacja"] + bullets(docs_notes, "brak dopisanej dokumentacji")
+    out += ["### Documentation"] + bullets(docs_notes, "no added documentation")
     proj_dec = _texts(read_notes(project_fp, "decision"))
     directors = {n for n, v in agents.items() if isinstance(v, dict) and v.get("tier") == 1}
     for day, who, _k, text in recent_entries(root, directors, {"decision"}):
         proj_dec.append("%s (%s): %s" % (day, who, text))
-    out += ["### Decyzje"] + bullets(proj_dec, "brak decyzji projektu")
+    out += ["### Decisions"] + bullets(proj_dec, "no project decisions")
     problems = _texts(read_notes(project_fp, "problem"))
     for fm in load_docs(root, "gaps", "GAP-"):
         if fm.get("status") in ("open", "assigned"):
-            problems.append("luka %s: %s" % (fm.get("id") or fm.get("_file"), fm.get("title") or "bez tytułu"))
-    out += ["### Problemy"] + bullets(problems, "brak otwartych problemów")
+            problems.append("gap %s: %s" % (fm.get("id") or fm.get("_file"), fm.get("title") or "untitled"))
+    out += ["### Problems"] + bullets(problems, "no open problems")
     out += [
         "",
-        "Wczorajszy skrót zespołu (osobny plik, po angielsku): production/memory/previous-day.md.",
-        "Blokady to rejestr w production/locks (właściciel, kolejka, rejestr zmian), nie git worktree.",
+        "Yesterday's team digest is a separate file: production/memory/previous-day.md.",
+        "Locks are the register in production/locks (owner, queue, change log), not a git worktree.",
         "Tablica: `python tools/locks.py board`.",
         "",
     ]

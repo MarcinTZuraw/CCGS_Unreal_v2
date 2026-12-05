@@ -1,15 +1,15 @@
-# Pamięć zespołu
+# Team memory
 
-Trzy poziomy na kolejną sesję. Generuje je `python tools/team.py briefing <agent>` do `production/memory/briefing/<agent>.md` (katalog jest w `.gitignore`, plik powstaje od nowa).
+Three levels for the next session. `python tools/team.py briefing <agent>` generates them into `production/memory/briefing/<agent>.md` (the directory is in `.gitignore`, the file is created anew).
 
-| Poziom | Trwałe notatki | Co jeszcze czyta raport |
+| Level | Durable notes | What else the report reads |
 |---|---|---|
-| 1. Osobista | `notes/personal/<agent>.jsonl` | rola i skille z `production/team/hierarchy.json`, dziennik tego agenta |
-| 2. Zespołowa | `notes/team/<dział>.jsonl` | członkowie działu, otwarte handoffy wewnątrz działu |
-| 3. Centralna | `notes/project.jsonl` | `project.yaml`, `docs/architecture` (jeśli jest), otwarte luki, decyzje dyrektorów |
+| 1. Personal | `notes/personal/<agent>.jsonl` | role and skills from `production/team/hierarchy.json`, this agent's journal |
+| 2. Team | `notes/team/<department>.jsonl` | department members, open handoffs inside the department |
+| 3. Central | `notes/project.jsonl` | `project.yaml`, `docs/architecture` (if present), open gaps, director decisions |
 
-Notatka: `python tools/team.py note personal|team|project --agent <agent> --kind <rodzaj> --text "..."`.
+Note: `python tools/team.py note personal|team|project --agent <agent> --kind <kind> --text "..."`.
 
-`previous-day.md` to osobny, angielski skrót dziennika. Zostaje.
+`previous-day.md` is a separate English digest of the journal. It stays.
 
-Raport nie wymyśla architektury ani plików. Brak wpisu oznacza brak zapisu.
+The report does not invent architecture or files. No entry means no record.

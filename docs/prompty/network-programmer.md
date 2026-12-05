@@ -1,85 +1,85 @@
-# Prompty agenta `network-programmer`
+# Prompts for agent `network-programmer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## network-programmer-01
 
 - **Skill:** `ue-iris-replication`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `.claude/skills/ue-iris-replication/SKILL.md`
-- **Kontekst:** Listy wtyczek dla każdego silnika w project.yaml w polu engine_plugins są puste do decyzji użytkownika.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko opis włączania Iris ze skillu, w tym SetupIrisSupport, bUseIris i net.Iris.UseIrisReplication, oraz wniosek, że Iris nie jest włączony, bo listy engine_plugins są puste. Poza zakresem jest włączanie wtyczki, zmiana .uproject i test ruchu sieciowego.
-- **Wejście:** .claude/skills/ue-iris-replication/SKILL.md, project.yaml, docs/engine-reference/unreal/modules/networking.md i docs/engine-reference/unreal/PLUGINS.md.
-- **Kryterium sukcesu:** Każdy identyfikator ma źródło albo NOT SOURCEABLE na obu pinach. Raport stwierdza, że Iris nie stoi na liście dozwolonych wtyczek. Żadna wtyczka nie została włączona.
+- **Verb:** Verify
+- **Place:** `.claude/skills/ue-iris-replication/SKILL.md`
+- **Context:** The engine_plugins list in project.yaml has, for each engine line, 39 plugins approved by the owner (37 engine plugins and 2 editor tools: PythonScriptPlugin, EditorScriptingUtilities); a plugin outside the list waits for a user decision.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the description of enabling Iris from the skill, including SetupIrisSupport, bUseIris, and net.Iris.UseIrisReplication, and the conclusion that Iris is on the engine_plugins list, and that enabling it in the game project is a change of .uproject and of configuration with a lock and consent. Out of scope is enabling the plugin, changing .uproject, and a network-movement test.
+- **Input:** .claude/skills/ue-iris-replication/SKILL.md, project.yaml, docs/engine-reference/unreal/modules/networking.md, and docs/engine-reference/unreal/PLUGINS.md.
+- **Success criterion:** Every identifier has a source or NOT SOURCEABLE on both pins. The report states that Iris does not stand on the allowed-plugin list. No plugin was enabled.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu kroki aktywacji Iris i nazwy API oraz konsoli. Kryterium: każda nazwa ma cytat.
-2. Porównaj je z pustymi listami engine_plugins. Kryterium: kroki aktywacji są oznaczone jako zablokowane do decyzji użytkownika.
+1. List from the skill the Iris activation steps and the API and console names. Criterion: every name has a quote.
+2. Compare them with the engine_plugins list. Criterion: every activation step has an entry that Iris is on the list, and a change of .uproject and of the configuration files waits for a lock and consent.
 
 ## network-programmer-02
 
 - **Skill:** `ue-replication-audit`
-- **Czasownik:** Ułóż
-- **Miejsce:** `.claude/skills/ue-replication-audit/SKILL.md`
-- **Kontekst:** Wieloosobowość z notatek o promptach nie jest mechaniką projektu. Test na żywo gry P.P. odbywa się poza tym repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko lista kontroli audytu po stronie sieci: własność aktora, autorytet, reguły RPC, relevancy i dormancy, bez karty właściwości OnRep i bez uznawania braku kodu gry w tym repozytorium za PASS. Poza zakresem jest pisanie exploitów, test penetracyjny i audyt kodu spoza repozytorium jako sukces.
-- **Wejście:** .claude/skills/ue-replication-audit/SKILL.md, docs/engine-reference/unreal/modules/networking.md i stwierdzenie z prawdy projektu, że tej gry nie ma w tym repozytorium.
-- **Kryterium sukcesu:** Lista kontroli jest mierzalna. Przy braku Source/ gry werdykt zestawu jest NOT ASSESSED, nie PASS. Raport nie zawiera procedury ataku.
+- **Verb:** Arrange
+- **Place:** `.claude/skills/ue-replication-audit/SKILL.md`
+- **Context:** Multiplayer from the notes about prompts is not a project mechanic. A live test of the P.P. game takes place outside this repository.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the network-side audit checklist: actor ownership, authority, RPC rules, relevancy, and dormancy, without an OnRep property card and without treating the lack of game code in this repository as PASS. Out of scope is writing exploits, a penetration test, and an audit of code outside the repository as a success.
+- **Input:** .claude/skills/ue-replication-audit/SKILL.md, docs/engine-reference/unreal/modules/networking.md, and the statement from the project truth that this game is not in this repository.
+- **Success criterion:** The checklist is measurable. When the game Source/ is missing, the set verdict is NOT ASSESSED, not PASS. The report does not contain an attack procedure.
 
-### Punkty
+### Points
 
-1. Wypisz osie audytu ze skillu. Kryterium: każda oś ma pytanie i kryterium.
-2. Zapisz regułę braku kodu: brak drzewa Source/ gry daje NOT ASSESSED. Kryterium: ta reguła jest w liście i nie zostaje pominięta.
+1. List the audit axes from the skill. Criterion: every axis has a question and a criterion.
+2. Record the missing-code rule: a missing game Source/ tree gives NOT ASSESSED. Criterion: that rule is in the list and is not skipped.
 
 ## network-programmer-03
 
 - **Skill:** `ue-mover`
-- **Czasownik:** Oznacz
-- **Miejsce:** `.claude/skills/ue-mover/SKILL.md`
-- **Kontekst:** Listy wtyczek dla każdego silnika w project.yaml w polu engine_plugins są puste do decyzji użytkownika.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie statusu wtyczki albo systemu Mover opisanego w skillu (w tym charakter eksperymentalny, jeśli skill albo dokumentacja pinu tak podaje) i wniosek, że Mover nie jest włączony ani nie jest mechaniką zatwierdzoną. Poza zakresem jest włączanie wtyczki i integracja ruchu postaci.
-- **Wejście:** .claude/skills/ue-mover/SKILL.md, project.yaml, docs/engine-reference/unreal/PLUGINS.md i docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md.
-- **Kryterium sukcesu:** Raport cytuje status z istniejącego źródła albo daje NOT SOURCEABLE. Mover nie zostaje przedstawiony jako mechanika projektu. Lista wtyczek nie została zmieniona.
+- **Verb:** Mark
+- **Place:** `.claude/skills/ue-mover/SKILL.md`
+- **Context:** The engine_plugins list in project.yaml has, for each engine line, 39 plugins approved by the owner (37 engine plugins and 2 editor tools: PythonScriptPlugin, EditorScriptingUtilities); a plugin outside the list waits for a user decision.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking the status of the Mover plugin or system described in the skill (including experimental character, if the skill or the pin documentation says so) and the conclusion that Mover is not enabled and is not an approved mechanic. Out of scope is enabling the plugin and integrating character movement.
+- **Input:** .claude/skills/ue-mover/SKILL.md, project.yaml, docs/engine-reference/unreal/PLUGINS.md, and docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md.
+- **Success criterion:** The report quotes the status from an existing source or gives NOT SOURCEABLE. Mover is not presented as a project mechanic. The plugin list was not changed.
 
-### Punkty
+### Points
 
-1. Odczytaj status Mover w skillu i w dokumentacji pinów. Kryterium: status ma cytat albo NOT SOURCEABLE osobno dla 5.7.4 i 5.8.4.
-2. Oznacz kroki skillu, które wymagają włączonej wtyczki. Kryterium: są zablokowane pustą listą engine_plugins.
+1. Read the Mover status in the skill and in the pin documentation. Criterion: the status has a quote or NOT SOURCEABLE separately for 5.7.4 and 5.8.4.
+2. Mark the skill steps that require an enabled plugin. Criterion: every such step has a plugin name and a status: on the engine_plugins list (Mover is on the list) or blocked pending a user decision.
 
 ## network-programmer-04
 
 - **Skill:** `ue-debugging-techniques`
-- **Czasownik:** Wypisz
-- **Miejsce:** `docs/engine-reference/unreal/modules/networking.md`
-- **Kontekst:** Serwer HTTP wtyczki UnrealClaude to http://localhost:3000 i działa, gdy edytor jest otwarty. To nie jest mechanika wieloosobowości projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko narzędzia diagnozy sieci i replikacji dostępne w skillu ue-debugging-techniques oraz w modules/networking.md, bez startu edytora bez zgody i bez testów na maszynach spoza zgodzonego środowiska lokalnego. Poza zakresem jest skanowanie obcych hostów i procedury ataku.
-- **Wejście:** docs/engine-reference/unreal/modules/networking.md i .claude/skills/ue-debugging-techniques/SKILL.md.
-- **Kryterium sukcesu:** Lista poleceń i logów pochodzi ze źródeł. Każde uruchomienie edytora czeka na zgodę i używa `-RenderOffScreen`. Raport nie zawiera kroków exploita.
+- **Verb:** List
+- **Place:** `docs/engine-reference/unreal/modules/networking.md`
+- **Context:** The HTTP server of the UnrealClaude plugin is http://localhost:3000 and works with the editor open, when the plugin is in the project; its sources are not in the set now. This is not a multiplayer mechanic of the project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only the network and replication diagnosis tools available in the skill ue-debugging-techniques and in modules/networking.md, without starting the editor without consent and without tests on machines outside the agreed local environment. Out of scope is scanning foreign hosts and attack procedures.
+- **Input:** docs/engine-reference/unreal/modules/networking.md and .claude/skills/ue-debugging-techniques/SKILL.md.
+- **Success criterion:** The list of commands and logs comes from the sources. Every editor start waits for consent and uses `-RenderOffScreen`. The report does not contain exploit steps.
 
-### Punkty
+### Points
 
-1. Wypisz z obu plików środki diagnozy replikacji i sieci. Kryterium: każda nazwa ma cytat albo NOT SOURCEABLE.
-2. Oddziel odczyt od uruchomienia. Kryterium: uruchomienie zostaje niewykonane bez zgody.
+1. List from both files the means of diagnosing replication and the network. Criterion: every name has a quote or NOT SOURCEABLE.
+2. Separate a read from a run. Criterion: a run stays unexecuted without consent.
 
 ## network-programmer-05
 
 - **Skill:** `security-audit`
-- **Czasownik:** Zestaw
-- **Miejsce:** `.claude/skills/security-audit/SKILL.md`
-- **Kontekst:** CCGS jest lokalnym narzędziem deweloperskim. Wieloosobowość z notatek o promptach nie jest mechaniką projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko defensywna lista kontroli z skillu security-audit w części sieciowej: autorytet RPC, walidacja wejścia, ekspozycja danych. Poza zakresem są procedury ataku, PoC, exploity i testowanie systemów, których użytkownik nie wskazał jako własnych.
-- **Wejście:** .claude/skills/security-audit/SKILL.md i SECURITY.md (zakres i poza zakresem).
-- **Kryterium sukcesu:** Lista jest defensywna: pytanie, oczekiwany stan, kryterium. Nie ma kroków odtworzenia ataku. Przy braku kodu sieciowego werdykt jest NOT ASSESSED.
+- **Verb:** Collate
+- **Place:** `.claude/skills/security-audit/SKILL.md`
+- **Context:** CCGS is a local development tool. Multiplayer from the notes about prompts is not a project mechanic.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the defensive checklist from the skill security-audit in the network part: RPC authority, input validation, data exposure. Out of scope are attack procedures, PoCs, exploits, and testing systems that the user did not indicate as their own.
+- **Input:** .claude/skills/security-audit/SKILL.md and SECURITY.md (in scope and out of scope).
+- **Success criterion:** The list is defensive: a question, an expected state, a criterion. There are no attack-reproduction steps. When network code is missing, the verdict is NOT ASSESSED.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu wektory związane z siecią, zapisem i wejściem. Kryterium: każdy wektor ma formę kontroli, nie formę ataku.
-2. Odrzuć wszystko, co wygląda na instrukcję exploita. Kryterium: takich kroków nie ma w raporcie.
+1. List from the skill the vectors related to the network, the save, and input. Criterion: every vector has the form of a check, not the form of an attack.
+2. Reject anything that looks like an exploit instruction. Criterion: such steps are not in the report.

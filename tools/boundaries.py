@@ -265,15 +265,15 @@ def explain(dec, agent):
     rule = dec.get("rule") or {}
     if dec.get("verdict") == "forbid":
         owners = ", ".join(rule.get("counterparty") or []) or "narrative-director"
-        return ("FORBIDDEN %s — %s Właściciel: %s. Skutek dla projektu (widzi technical-director): %s "
-                "Tablica: production/impacts/_BOARD.md") % (rel, rule.get("reason") or "", owners, rule.get("project_effect") or "")
+        return ("FORBIDDEN %s — %s Owner: %s. Effect on the project (technical-director sees it): %s "
+                "Board: production/impacts/_BOARD.md") % (rel, rule.get("reason") or "", owners, rule.get("project_effect") or "")
     if dec.get("verdict") == "needs-agreement":
         who = (rule.get("counterparty") or ["audio-director"])[0]
-        return ("AGREEMENT %s — %s Polecenie: python tools/team.py boundary request --from %s --with %s "
-                "--path %s --task <id> --summary \"...\". Skutek dla projektu: %s") % (
+        return ("AGREEMENT %s — %s Command: python tools/team.py boundary request --from %s --with %s "
+                "--path %s --task <id> --summary \"...\". Effect on the project: %s") % (
                     rel, rule.get("reason") or "", agent, who, rel, rule.get("project_effect") or "")
     if dec.get("via") == "agreement":
-        return "ALLOWED %s — uzgodnienie %s obejmuje tę ścieżkę." % (rel, dec.get("agreement"))
+        return "ALLOWED %s — agreement %s covers this path." % (rel, dec.get("agreement"))
     return "ALLOWED %s" % rel
 
 
@@ -339,20 +339,20 @@ def drop_notice(root, sender, recipients, subject, body, ref):
 def render_board(root):
     rows = sorted(load_impacts(root), key=lambda r: r.get("at") or "", reverse=True)
     lines = [
-        "# Skutki zmian przekraczających granice",
+        "# Effects of changes that cross a boundary",
         "",
-        "Czyta to Kierownik techniczny (`technical-director`). Tablica nie jest zgodą na edycję.",
+        "The technical director (`technical-director`) reads this. The board is not permission to edit.",
         "",
-        "- Agent od C++ (dyscyplina `cpp`) nie zapisuje `design/narrative/`. Próba zostaje w tej tablicy, dokument fabuły nie.",
-        "- Agent AI NPC nie zapisuje ścieżek audio, dopóki `audio-director` nie uzgodni (`python tools/team.py boundary grant`).",
-        "- Skutek jest opisany dla całego projektu także wtedy, gdy zapis został zatrzymany.",
+        "- A C++ agent (discipline `cpp`) does not write `design/narrative/`. The attempt stays on this board; the story document does not.",
+        "- An NPC AI agent does not write audio paths until `audio-director` agrees (`python tools/team.py boundary grant`).",
+        "- The effect is described for the whole project even when the write was stopped.",
         "",
     ]
     if not rows:
-        lines.append("Brak zdarzeń.")
+        lines.append("No events.")
         lines.append("")
         return "\n".join(lines)
-    lines.append("| Czas (UTC) | Werdykt | Agent | Ścieżka | Skutek dla całego projektu |")
+    lines.append("| Time (UTC) | Verdict | Agent | Path | Effect on the whole project |")
     lines.append("|---|---|---|---|---|")
     for row in rows:
         effect = one_line(row.get("project_effect") or "")
@@ -365,7 +365,7 @@ def render_board(root):
     lines.append("")
     open_req = [a for a in load_agreements(root) if a.get("status") == "requested"]
     if open_req:
-        lines.append("## Czeka na uzgodnienie")
+        lines.append("## Waiting for an agreement")
         lines.append("")
         for ag in open_req:
             lines.append("- `%s` — `%s` prosi `%s` o `%s` (zadanie %s). %s" % (
@@ -423,19 +423,19 @@ def record(root, agent, rel, verdict, rule, task="-", summary="", agreement="", 
         if "technical-director" not in targets:
             targets.append("technical-director")
         body = "\n".join([
-            "Werdykt: %s" % verdict,
-            "Ścieżka: %s" % rel,
-            "Zadanie: %s" % task,
-            "Reguła: %s" % (rule.get("id") or "-"),
+            "Verdict: %s" % verdict,
+            "Path: %s" % rel,
+            "Task: %s" % task,
+            "Rule: %s" % (rule.get("id") or "-"),
             "",
             doc["reason"],
             "",
-            "Skutek dla całego projektu:",
+            "Effect on the whole project:",
             doc["project_effect"],
             "",
-            "Tablica: production/impacts/_BOARD.md",
+            "Board: production/impacts/_BOARD.md",
         ])
-        drop_notice(root, agent, targets, "Granica %s %s" % (verdict, rel), body, ident)
+        drop_notice(root, agent, targets, "Boundary %s %s" % (verdict, rel), body, ident)
     return doc
 
 
@@ -534,20 +534,20 @@ def decide_agreement(root, ident, by, status, reason=""):
     for name in (doc.get("from"), "technical-director"):
         if name and name not in targets and name != by:
             targets.append(name)
-    verb = "uzgodnił" if status == "granted" else "odmówił"
+    verb = "granted" if status == "granted" else "refused"
     body = "\n".join([
-        "%s %s %s dla ścieżki %s." % (by, verb, ident, doc.get("path")),
-        "Zadanie: %s" % (doc.get("task") or "-"),
-        "Ważne do: %s" % (doc.get("expires") or "-"),
+        "%s %s %s for path %s." % (by, verb, ident, doc.get("path")),
+        "Task: %s" % (doc.get("task") or "-"),
+        "Valid until: %s" % (doc.get("expires") or "-"),
         "",
         one_line(reason) or one_line(doc.get("summary") or ""),
         "",
-        "Skutek dla całego projektu:",
+        "Effect on the whole project:",
         one_line((rule or {}).get("project_effect") or "", 600),
         "",
-        "Tablica: production/impacts/_BOARD.md",
+        "Board: production/impacts/_BOARD.md",
     ])
-    drop_notice(root, by, targets, "Uzgodnienie %s %s" % (ident, status), body, ident)
+    drop_notice(root, by, targets, "Agreement %s %s" % (ident, status), body, ident)
     return doc
 
 
@@ -555,13 +555,13 @@ def summary_line(root):
     try:
         rows = load_impacts(root)
         if not rows:
-            return "brak zdarzeń (python tools/team.py boundary impacts)"
+            return "no events (python tools/team.py boundary impacts)"
         n_forbid = sum(1 for r in rows if r.get("verdict") == "forbid")
         n_open = sum(1 for a in load_agreements(root) if a.get("status") == "requested")
-        return "%d zdarzeń, %d zakazów, %d czeka na uzgodnienie (production/impacts/_BOARD.md)" % (
+        return "%d events, %d refusals, %d waiting for an agreement (production/impacts/_BOARD.md)" % (
             len(rows), n_forbid, n_open)
     except OSError as e:
-        return "nieczytelne (%s)" % e
+        return "unreadable (%s)" % e
 
 
 def readme_lines(root, agent):

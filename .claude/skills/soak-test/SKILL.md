@@ -321,13 +321,6 @@ If the verdict is FAIL, run `/smoke-check` again after fixing the issues."
 - **First soak should be `all` focus** — narrow focus (memory-only) is for
   regression soaks after a specific fix, not the first pass
 - **Ask before writing** — always confirm before creating the protocol file
-
-<!-- wgl:start -->
-## local bridge (optional)
-If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
-Use: `load` (local bridge load budgets, advisory) and `playtest` for long bot runs.
-<!-- wgl:end -->
-
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -386,7 +379,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Adapted from Claude Code Game Studios (MIT, Copyright (c) 2026 CCGS), Claude Code Game Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 - Repository: `docs/TEAM-SYSTEM-SPEC.md`
 - Repository: `tools/ask.py`
 <!-- skill-contract:end -->

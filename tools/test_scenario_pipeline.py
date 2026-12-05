@@ -163,7 +163,7 @@ class Pipeline(unittest.TestCase):
         return hits
 
     def test_agents_known(self):
-        self.assertEqual(len(self.agents), 40)
+        self.assertEqual(len(self.agents), 39)
         self.assertEqual(set(self.d["agent_access"]) - {"user"}, self.agents)
 
     def test_ids_unique_and_wellformed(self):

@@ -1,28 +1,28 @@
-# Etap 3 — Konfiguracja i pomiary budżetów wydajności
-> Część planu `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (katalog główny CCGS). Obowiązują reguły R1–R8 i izolacja z pkt 1 planu: pracuj w `<SCRATCH>\CCGS_AAA_20261107\work\`, synchronizuj na pulpit tylko przy zgodnym SHA z `BASELINE_MANIFEST.json`, bez git add/commit/reset/stash, bez narzędzia integracji ze specyfikacji 24, bez dysków i projektów osobistych właściciela. Werdykty i kody wyjścia: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED. Każdy brak danych = BLOKADA konkretnego testu, nigdy PASS.
+# Stage 3 — Performance-budget configuration and measurements
+> Part of the plan `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (CCGS root). Rules R1–R8 and the isolation from point 1 of the plan apply: work in `<SCRATCH>\CCGS_AAA_20261107\work\`, sync to the desktop only when the SHA matches `BASELINE_MANIFEST.json`, no git add/commit/reset/stash, no integration tool from specification 24, no disks or personal projects of the owner. Verdicts and exit codes: 0 PASS, 1 FAIL, 2 usage error, 3 NOT ASSESSED. Every missing piece of data blocks that specific test; it is never PASS.
 
-## Fakty
-`tools/agent_mech.py:125` już czyta `performance.target_framerate|frame_budget_ms|draw_call_limit|memory_ceiling_mb`. Brakuje wartości w `project.yaml` (który ma status `M`, czyli zmiany użytkownika: edytuj tylko przy zgodnym SHA) oraz pomiaru CSV.
+## Facts
+`tools/agent_mech.py:125` already reads `performance.target_framerate|frame_budget_ms|draw_call_limit|memory_ceiling_mb`. The values are missing in `project.yaml` (which has status `M`, meaning user changes: edit only when the SHA matches) and a CSV measurement is missing.
 
-## Pliki
-- Zmień: `project.yaml`. Dodaj NIEAKTYWNY, skomentowany blok przykładu `# performance_profile_example (opt-in, NIEZATWIERDZONE): ...` dla RTX 3060 12 GB / i7-7700K / 32 GB RAM, z adnotacją „wartości do zatwierdzenia przez użytkownika”. NIE dodawaj aktywnej sekcji `performance:`. Sprawdź najpierw w `.claude/docs/effects-map.md` (w. 137, 1550–1600, 2408), czy komentarz albo nowy klucz nie łamie kontraktu (`yaml-helper.sh`, `agent_mech.py`).
-- Utwórz: `tools/perf_csv_check.py`, `tools/test_perf_csv_check.py`, `tools/fixtures/aaa_ue574/perf_*.csv`.
-- Zmień: `.claude/skills/ue-insights-profile/SKILL.md` (krok CSV), `.claude/skills/perf-profile/SKILL.md` (status M: tylko przy zgodnym SHA).
+## Files
+- Change: `project.yaml`. Add an INACTIVE, commented example block `# performance_profile_example (opt-in, NOT APPROVED): ...` for RTX 3060 12 GB / i7-7700K / 32 GB RAM, with the note "values for the user to approve". Do NOT add an active `performance:` section. Check first in `.claude/docs/effects-map.md` (lines 137, 1550–1600, 2408) whether a comment or a new key breaks the contract (`yaml-helper.sh`, `agent_mech.py`).
+- Create: `tools/perf_csv_check.py`, `tools/test_perf_csv_check.py`, `tools/fixtures/aaa_ue574/perf_*.csv`.
+- Change: `.claude/skills/ue-insights-profile/SKILL.md` (CSV step), `.claude/skills/perf-profile/SKILL.md` (status M: only when the SHA matches).
 
-## Interfejs
-`python tools/perf_csv_check.py --csv <plik> [--project-yaml project.yaml] [--map <kolumna_csv>=<klucz_budżetu>]...`
-- Budżety bierze z aktywnej sekcji `performance:` (te same 4 klucze, ten sam kierunek min/max co `agent_mech.BUDGETS`; zaimportuj stałą, nie kopiuj).
-- Brak sekcji albo klucza daje `NOT ASSESSED - no budget` dla tego wskaźnika (kod 3, gdy żadnego nie oceniono).
-- Brak kolumny w CSV daje NOT ASSESSED dla wskaźnika. Mapowanie kolumna→budżet wynika z realnego CSV (krok 2); nazw kolumn nie zgadujemy.
-- Statystyka: raportuj średnią, p95 i max per wskaźnik. Werdykt liczy się z p95 (to propozycja do zatwierdzenia; zapisz to w skillu).
+## Interface
+`python tools/perf_csv_check.py --csv <file> [--project-yaml project.yaml] [--map <csv_column>=<budget_key>]...`
+- Budgets come from the active `performance:` section (the same 4 keys, the same min/max direction as `agent_mech.BUDGETS`; import the constant, do not copy it).
+- A missing section or key gives `NOT ASSESSED - no budget` for that indicator (code 3 when none were assessed).
+- A missing CSV column gives NOT ASSESSED for the indicator. The column-to-budget mapping comes from a real CSV (step 2); column names are not guessed.
+- Statistics: report mean, p95, and max per indicator. The verdict is counted from p95 (this is a proposal to approve; record it in the skill).
 
-## Kroki
-1. RED/GREEN na syntetycznym CSV z jawnie nazwanymi kolumnami testowymi i `--map`: brak budżetu daje 3; przekroczenie daje 1; mieszczenie się daje 0; brak kolumny daje NOT ASSESSED.
-2. Kalibracja (wymaga UE): build Development fixture'u z etapu 1, uruchomiony z CSV Profiler (`CsvProfile Start/Stop` albo flaga startowa; flagi sprawdź w instalacji). Realne nazwy kolumn wpisz do skilla i domyślnego mapowania. Bez UE: BLOKADA.
-3. Skille: procedura pomiaru, gdzie leży CSV (`Saved/Profiling/CSV`, sprawdzić w instalacji) i PerfReportTool (ścieżkę sprawdzić w instalacji).
+## Steps
+1. RED/GREEN on a synthetic CSV with explicitly named test columns and `--map`: no budget gives 3; an overrun gives 1; staying inside gives 0; a missing column gives NOT ASSESSED.
+2. Calibration (requires UE): a Development build of the stage 1 fixture, run with the CSV Profiler (`CsvProfile Start/Stop` or a startup flag; check the flags in the install). Put the real column names into the skill and the default mapping. Without UE: blocked.
+3. Skills: the measurement procedure, where the CSV lives (`Saved/Profiling/CSV`, check in the install), and PerfReportTool (check the path in the install).
 
-## Źródła
-CSV: główna oficjalna strona EN nie została znaleziona (404). Użyj snippetu Epic https://dev.epicgames.com/community/snippets/9gGE/unreal-engine-add-a-custom-csv-stat oraz weryfikacji w instalacji. Insights: istniejący skill `ue-insights-profile`.
+## Sources
+CSV: the main official EN page was not found (404). Use the Epic snippet https://dev.epicgames.com/community/snippets/9gGE/unreal-engine-add-a-custom-csv-stat and verification in the install. Insights: the existing skill `ue-insights-profile`.
 
-## Akceptacja
-Testy zielone. Bez aktywnych progów w `project.yaml`, dopóki użytkownik ich nie wpisze. Wynik na sprzęcie użytkownika = NOT ASSESSED, dopóki nie ma realnego CSV z buildu Development lub Test (PIE się nie liczy).
+## Acceptance
+Tests green. No active thresholds in `project.yaml` until the user writes them. A result on the user's hardware = NOT ASSESSED until there is a real CSV from a Development or Test build (PIE does not count).

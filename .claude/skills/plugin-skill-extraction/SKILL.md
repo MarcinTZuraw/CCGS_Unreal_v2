@@ -20,7 +20,7 @@ metadata:
   stream: skille-wtyczek-20261117
 ---
 
-> **Źródło / Source:** own CCGS method skill (`wlasny_PP`), stream "skille z wtyczek 5.7" (2026-11-17). This is a method skill: it is not derived from any plugin. It adapts a recipe written by the project owner (own text, used with permission) and generalises it; no third-party text is included.
+> **Source:** own CCGS method skill (`wlasny_PP`), stream "skills from plugins 5.7" (2026-11-17). This is a method skill: it is not derived from any plugin. It adapts a recipe written by the project owner (own text, used with permission) and generalises it; no third-party text is included.
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4 (per-pin status below)
 
 # Plugin skill extraction: turning one Unreal plugin into many role-specific skills

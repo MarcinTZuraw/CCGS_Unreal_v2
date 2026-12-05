@@ -12,8 +12,8 @@ upstream-name: unreal-behavior-trees
 engine-pin: "Unreal Engine 5.8"
 ---
 
-> **Źródło / Source:** adapted from `unreal-behavior-trees` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-behavior-trees`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** ai-programmer, ue-gas-specialist
+> **Source:** adapted from `unreal-behavior-trees` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. License text and NOTICE: `docs/third-party-licenses/`. Changes: name `ue-behavior-trees`, frontmatter CCGS (`owners`, `source`, `license`), references. Knowledge pinned to **UE 5.8** — if this conflicts with `docs/engine-reference/unreal/` the project reference wins.
+> **Owners:** ai-programmer, ue-gas-specialist
 
 # Unreal Behavior Trees, EQS and StateTree
 

@@ -8,7 +8,7 @@ owners: [gameplay-programmer, unreal-specialist, systems-designer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (the official animation and movement plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (the official animation and movement plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** Gameplay animation (official Motion Warping component and notifies). Complements `ue-cpp-animation-system` (mentions only) and `ue-motion-anim-warping` (stride/orientation nodes).
 
@@ -40,6 +40,49 @@ FAIL if the line is missing, if the plugin was not enabled, or if `applied` is 0
 ## Verdict
 
 Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the proof line.
+
+## Execution pack: module, Blueprint, notify data, Python, tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Module (`Build.cs`) | `MotionWarping` | same | `Engine/Plugins/Animation/MotionWarping/Source/MotionWarping/MotionWarping.Build.cs` |
+| Blueprint on `UMotionWarpingComponent` | `AddOrUpdateWarpTarget`, `AddOrUpdateWarpTargetFromTransform`, `AddOrUpdateWarpTargetFromComponent`, `AddOrUpdateWarpTargetFromLocation`, `AddOrUpdateWarpTargetFromLocationAndRotation`, `RemoveWarpTarget`, `RemoveWarpTargets`, `RemoveAllWarpTargets`, `DisableAllRootMotionModifiers`, `AddSwitchOffCondition` | same plus `FindWarpTarget` | `MotionWarping/Public/MotionWarpingComponent.h` |
+| Notify data | `UAnimNotifyState_MotionWarping::RootMotionModifier` (EditAnywhere, BlueprintReadWrite) | same | `AnimNotifyState_MotionWarping.h` |
+| Warp modifier data | `URootMotionModifier_Warp`: `WarpTargetName`, `WarpPointAnimProvider`, `bWarpTranslation`, `bIgnoreZAxis`, `bWarpRotation`, `RotationType`, `WarpMaxRotationRate` | same plus `AdditionalRotationOffset` | `RootMotionModifier.h` |
+| Engine automation tests | none | none | plugin sources |
+
+The name passed to `AddOrUpdateWarpTarget*` must equal `WarpTargetName` in the montage window; that pair is what the audit below lists. Gameplay code that sets targets lives in C++ or the character Blueprint; the windows live in the montage data.
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin. Notifies are read with `unreal.AnimationLibrary.get_animation_notify_events` (editor module `AnimationBlueprintLibrary`, both pins).
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/Engine", "AnimMontage")):
+    anim = a.get_asset()
+    targets = []
+    for ev in unreal.AnimationLibrary.get_animation_notify_events(anim):
+        st = ev.get_editor_property("notify_state_class")
+        if isinstance(st, unreal.AnimNotifyState_MotionWarping):
+            mod = st.get_editor_property("root_motion_modifier")
+            if isinstance(mod, unreal.RootMotionModifier_Warp):
+                targets.append(str(mod.get_editor_property("warp_target_name")))
+    if targets:
+        unreal.log("CCGS_WARP_AUDIT pin={} anim={} windows={} targets={}".format(pin, a.package_name, len(targets), ",".join(sorted(set(targets)))))
+```
+
+Compare `targets=` with the names the gameplay code sets; a window whose target is never set does not warp.
+
+Tests: no engine automation tests on either pin. The project test is a Functional Test or PIE run that sets the target, plays the montage and logs the end position against the target within the tolerance from the design.
+
+Genre profiles (from `.claude/docs/genres/genres.json`, systems that list this skill):
+
+| Genre | System | Warp use |
+|---|---|---|
+| `tpp_action` | Third-person locomotion | attack and finisher alignment to the target |
+| `action_adventure` | Traversal: mantle, climb, ledge | ledge and mantle target from a trace |
+| `stealth` | Stealth movement: crouch, cover, lean | cover entry and takedown alignment |
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -87,6 +130,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] `a.MotionWarping.UseMeshScale` was not required on 5.7.4
 - [ ] 5.7.4 used `-RenderOffScreen`
 - [ ] `CCGS_MOTION MWARP` shows `applied=1` when required
+- [ ] Every warp window target name in the audit is set by gameplay code before the montage plays
+- [ ] The project test logs the end position against the warp target for each warped move
 
 ### 6. Availability per engine pin
 
@@ -100,9 +145,12 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: a script that scales the warp with `a.MotionWarping.UseMeshScale` will not find that CVar.
 - 5.8.4: that CVar is optional and is not a substitute for a named `FMotionWarpingTarget`.
 - Both pins: the plugin is beta. Shipping it needs an explicit project decision.
+- 5.7.4: `UMotionWarpingComponent::FindWarpTarget` and `URootMotionModifier_Warp::AdditionalRotationOffset` do not exist; they are 5.8.4 additions.
+- Both pins: a mismatch between `WarpTargetName` and the name used in `AddOrUpdateWarpTarget*` fails silently; the montage plays without warping.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 engine trees on 2026-11-17.
 - `Engine/Plugins/Animation/MotionWarping/MotionWarping.uplugin`, `MotionWarpingComponent` sources, `AnimNotifyState_MotionWarping`, root-motion modifier headers.
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Animation/MotionWarping/Source/MotionWarping/Public/MotionWarpingComponent.h`, `AnimNotifyState_MotionWarping.h`, `RootMotionModifier.h`; `Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

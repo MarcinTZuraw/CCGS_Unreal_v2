@@ -68,19 +68,19 @@ class Base(unittest.TestCase):
 
 
 class TestRequire(Base):
-    def test_unassigned_exit3_polish(self):
+    def test_unassigned_exit3(self):
         rc, out, _ = self.tc("require", "--agent", "technical-artist", "--category", "modeling")
         self.assertEqual(rc, 3)
-        self.assertIn("BRAK PODPIĘCIA", out)
-        self.assertIn("producent", out)
-        self.assertIn("NIE podejmuj pracy", out)
+        self.assertIn("NOT HOOKED UP", out)
+        self.assertIn("producer", out)
+        self.assertIn("do NOT start the work", out)
 
     def test_assigned_but_login_missing_exit3(self):
         self.tc("assign", "--category", "modeling", "--program", "Blender", "--license", "free", "--agents", "technical-artist")
         rc, out, _ = self.tc("require", "--agent", "technical-artist", "--category", "modeling")
         self.assertEqual(rc, 3)
         self.assertIn("login-confirm", out)
-        self.assertIn("zaloguj", out)
+        self.assertIn("log in", out)
 
     def test_login_required_exit3(self):
         self.setup_ready()
@@ -108,11 +108,11 @@ class TestRequire(Base):
         self.assertEqual(self.tc("require", "--agent", "art-director", "--category", "modeling")[0], 0)
 
     def test_declined_exit3(self):
-        self.tc("decline", "--category", "music", "--reason", "muzyka z zewnątrz")
+        self.tc("decline", "--category", "music", "--reason", "music from outside")
         rc, out, _ = self.tc("require", "--agent", "sound-designer", "--category", "music")
         self.assertEqual(rc, 3)
-        self.assertIn("odrzucił", out)
-        self.assertEqual(self.entry("music")["notes"], "muzyka z zewnątrz")
+        self.assertIn("declined", out)
+        self.assertEqual(self.entry("music")["notes"], "music from outside")
 
     def test_missing_file_exit3(self):
         os.remove(self.fp)
@@ -123,11 +123,11 @@ class TestRequire(Base):
     def test_paid_is_only_a_reminder(self):
         rc, out, _ = self.tc("assign", "--category", "texturing", "--program", "Substance Painter", "--license", "subscription", "--agents", "technical-artist")
         self.assertEqual(rc, 0)
-        self.assertIn("Przypomnienie", out)
+        self.assertIn("Reminder", out)
         self.tc("login-confirm", "--category", "texturing")
         rc, out, _ = self.tc("require", "--agent", "technical-artist", "--category", "texturing")
         self.assertEqual(rc, 0)
-        self.assertIn("Przypomnienie", out)
+        self.assertIn("Reminder", out)
 
     def test_status_ready_but_login_false_is_not_ready(self):
         self.setup_ready()
@@ -171,7 +171,7 @@ class TestAgentNamesAndRoles(Base):
     def test_only_producer_may_assign_or_confirm(self):
         rc, _, err = self.tc("assign", "--category", "audio", "--program", "Audacity", "--agents", "sound-designer", env={"CCGS_AGENT": "sound-designer"})
         self.assertEqual(rc, 2)
-        self.assertIn("producent", err)
+        self.assertIn("producer", err)
         self.assertEqual(self.tc("assign", "--category", "audio", "--program", "Audacity", "--agents", "sound-designer", env={"CCGS_AGENT": "producer"})[0], 0)
         self.assertEqual(self.tc("login-confirm", "--category", "audio", env={"CCGS_AGENT": "sound-designer"})[0], 2)
         self.assertEqual(self.entry("audio")["login_confirmed"], False)
@@ -337,14 +337,14 @@ class TestParallelAndUtf8(Base):
 
     def test_utf8_roundtrip(self):
         rc, _, _ = self.tc("assign", "--category", "music", "--program", "FL Studio", "--license", "paid", "--agents", "sound-designer",
-                           "--notes", "Zażółć gęślą jaźń - ścieżka dźwiękowa", "--path", "C:\\Programy\\Łódź\\FL.exe")
+                           "--notes", "naive cafe - soundtrack", "--path", "C:\\Programs\\Cafe\\FL.exe")
         self.assertEqual(rc, 0)
         with open(self.fp, "rb") as f:
             raw = f.read()
-        self.assertIn("Zażółć gęślą jaźń".encode("utf-8"), raw)  # not \u escaped, not cp1250
+        self.assertIn("naive cafe".encode("utf-8"), raw)  # utf-8, not a BOM, not cp1250
         self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", raw)
-        self.assertEqual(self.entry("music")["notes"], "Zażółć gęślą jaźń - ścieżka dźwiękowa")
+        self.assertEqual(self.entry("music")["notes"], "naive cafe - soundtrack")
         rc, out, _ = self.tc("list", "--category", "music")
         self.assertIn("FL Studio", out)
 
@@ -360,14 +360,14 @@ class TestReportAndBrief(Base):
     def test_brief_counts(self):
         rc, out, _ = self.tc("brief")
         self.assertEqual(rc, 0)
-        self.assertIn("niepodpięte kategorie: 11", out)
+        self.assertIn("categories not hooked up: 11", out)
         self.setup_ready()
-        self.assertIn("niepodpięte kategorie: 10", self.tc("brief")[1])
+        self.assertIn("categories not hooked up: 10", self.tc("brief")[1])
 
     def test_report_lists_missing_and_strict_exit(self):
         rc, out, _ = self.tc("report")
         self.assertEqual(rc, 0)
-        self.assertIn("Niepodpięte kategorie (11)", out)
+        self.assertIn("Categories not hooked up (11)", out)
         self.assertEqual(self.tc("report", "--strict")[0], 3)
         j = json.loads(self.tc("report", "--json")[1])
         self.assertEqual(len(j["unassigned_categories"]), 11)
@@ -375,7 +375,7 @@ class TestReportAndBrief(Base):
 
     def test_team_status_mentions_toolchain(self):
         rc, out, _ = run(TEAM, "--root", self.root, "status")
-        self.assertIn("Podpięcia programów", out)
+        self.assertIn("Program hooks", out)
 
     def test_hook_prints_line_and_is_silent_without_registry(self):
         bash = shutil.which("bash")
@@ -389,10 +389,10 @@ class TestReportAndBrief(Base):
         hook = os.path.join(KIT, ".claude", "hooks", "team-start.sh")
         env = dict(os.environ, CLAUDE_PROJECT_DIR=self.root)
         p = subprocess.run([bash, hook], capture_output=True, env=env)
-        self.assertIn("Podpięcia programów".encode("utf-8"), p.stdout)
+        self.assertIn(b"Program hooks", p.stdout)
         os.remove(self.fp)
         p = subprocess.run([bash, hook], capture_output=True, env=env)
-        self.assertNotIn("Podpięcia".encode("utf-8"), p.stdout)
+        self.assertNotIn(b"Program hooks", p.stdout)
 
 
 class TestReviewFixes(Base):
@@ -406,7 +406,7 @@ class TestReviewFixes(Base):
         d = self.data(); d["entries"][0]["id"] = ["x"]
         self.write_raw(json.dumps(d).encode())
         rc, out, err = self.tc("validate")
-        self.assertEqual(rc, 1); self.assertNotIn("Traceback", err); self.assertIn("niepoprawne", out)
+        self.assertEqual(rc, 1); self.assertNotIn("Traceback", err); self.assertIn("is invalid", out)
 
     def test_login_reset_by_category_picks_the_hooked_entry(self):
         self.setup_ready()
@@ -423,10 +423,10 @@ class TestReviewFixes(Base):
     def test_corrupt_registry_is_reported_not_called_missing(self):
         self.write_raw(b"{not json")
         rc, out, _ = self.tc("status")
-        self.assertEqual(rc, 2); self.assertIn("USZKODZONY", out)
+        self.assertEqual(rc, 2); self.assertIn("DAMAGED", out)
         rc, out, _ = self.tc("report", "--strict")
-        self.assertEqual(rc, 3); self.assertIn("USZKODZONY", out)
-        self.assertIn("USZKODZONY", self.tc("brief")[1])
+        self.assertEqual(rc, 3); self.assertIn("DAMAGED", out)
+        self.assertIn("DAMAGED", self.tc("brief")[1])
         self.assertEqual(json.loads(self.tc("report", "--json")[1])["file_present"], True)
 
     def test_non_utf8_registry_is_refused_and_never_rewritten(self):

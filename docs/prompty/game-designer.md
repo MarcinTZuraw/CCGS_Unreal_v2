@@ -4,115 +4,115 @@ agent: game-designer
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `game-designer`
+# Prompts for agent `game-designer`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-game-designer-01 — Doprecyzowanie jednego systemu w GDD sekcja po sekcji
-
-- **Agent:** `game-designer`
-- **Skill:** `design-system` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący GDD albo jedna istniejąca sekcja systemu, wskazana w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik GDD.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Doprecyzuj
-- **Zakres:** Tylko jeden wskazany system w tym dokumencie. Poza zakresem: mapa wszystkich systemów, kod, ekonomia poza tym systemem, cały tytuł.
-- **Kryterium:** Sekcje wymagane przez skill są albo wypełnione cytatem z dokumentu, albo oznaczone jako brak. Dokument nie jest nadpisywany bez potwierdzenia.
-- **Duże zadanie:**
-  1. Wypisz istniejące sekcje wskazanego systemu. **Kryterium punktu:** Wypis pochodzi z pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Doprecyzuj brakujące sekcje jako pytania i zależności już nazwane w dokumencie. **Kryterium punktu:** Nie powstaje nowa mechanika bez źródła.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż uzupełnienie do przeglądu przed zapisem. **Kryterium punktu:** Plik GDD zostaje nietknięty do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-game-designer-02 — Porównanie dokumentów z rejestrem encji
+## P-game-designer-01 — Specification of one system in a GDD, section by section
 
 - **Agent:** `game-designer`
-- **Skill:** `consistency-check` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden albo dwa istniejące GDD oraz istniejący rejestr encji, wskazane w zadaniu. Jeśli rejestr to `design/registry/entities.yaml`, użyj tego pliku.
-- **Miejsce:** Wskazane istniejące GDD oraz istniejący rejestr encji.
-- **Kontekst:** Efekt ma zgadzać się z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Porównaj
-- **Zakres:** Tylko wskazane dokumenty wobec rejestru: sprzeczne statystyki, różne nazwy tej samej encji, brak encji w rejestrze. Poza zakresem: nowa encja, cały zestaw dokumentów, fabuła poza danymi.
-- **Kryterium:** Raport jest listą konfliktów z cytatami z GDD i z rejestru. Brak konfliktu też jest wynikiem. Rejestr nie jest zmieniany.
-- **Duże zadanie:**
-  1. Wypisz z wskazanych GDD nazwy encji i liczby, które powinny być w rejestrze. **Kryterium punktu:** Każda pozycja ma miejsce w GDD.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Porównaj je z rejestrem encji. **Kryterium punktu:** Konflikt wymaga obu stron. Brak w rejestrze jest oznaczony jako luka, nie jako nowy wpis.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez edycji rejestru i GDD. **Kryterium punktu:** Pliki źródłowe zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `design-system` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing GDD or one existing system section, indicated in the task.
+- **Place:** An existing GDD file indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Specify
+- **Scope:** Only one indicated system in this document. Out of scope: a map of every system, code, economy outside this system, the whole title.
+- **Criterion:** The sections required by the skill are either filled with a quote from the document or marked as missing. The document is not overwritten without confirmation.
+- **Large task:**
+  1. List the existing sections of the indicated system. **Point criterion:** The list comes from the file.
+     A failed point starts over. The next point waits.
+  2. Specify the missing sections as questions and as dependencies already named in the document. **Point criterion:** No new mechanic appears without a source.
+     A failed point starts over. The next point waits.
+  3. Hand the supplement to review before writing. **Point criterion:** The GDD file stays untouched until confirmation.
+     A failed point starts over. The next point waits.
 
-## P-game-designer-03 — Sporządzenie raportu z jednego playtestu
-
-- **Agent:** `game-designer`
-- **Skill:** `playtest-report` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejące notatki z jednego playtestu, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik notatek z playtestu.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Spisz
-- **Zakres:** Tylko wskazany playtest i szablon skilla `playtest-report`. Poza zakresem: zmiana GDD, nowy playtest, publiczna komunikacja.
-- **Kryterium:** Raport wypełnia pola szablonu wyłącznie danymi z notatek. Puste pole jest puste, nie domyślne.
-- **Duże zadanie:**
-  1. Odczytaj notatki i rozmieść fakty w polach szablonu raportu. **Kryterium punktu:** Każdy fakt ma źródło w notatkach.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz obserwacje, które są opinią, oddzielnie od faktów. **Kryterium punktu:** Opinia nie staje się zmianą projektu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż raport do przeglądu, bez edycji GDD. **Kryterium punktu:** Żaden dokument projektowy nie zostaje zmieniony.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-game-designer-04 — Rozbicie jednego koncepcu na systemy i zależności
+## P-game-designer-02 — Comparison of documents with the entity registry
 
 - **Agent:** `game-designer`
-- **Skill:** `map-systems` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący koncepcy, brief albo zapis filarów, wskazany w zadaniu. Nie cały projekt, jeśli wejście tego nie ogranicza — wtedy tylko wskazany wycinek.
-- **Miejsce:** Wskazany w zadaniu istniejący plik koncepcu albo briefu.
-- **Kontekst:** Jeden prompt nie obejmuje całego projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Zmapuj
-- **Zakres:** Tylko systemy i zależności już wynikające ze wskazanego koncepcu. Poza zakresem: pisanie pełnych GDD, architektura kodu, dodawanie systemów, których koncepcy nie nazywa.
-- **Kryterium:** Mapa systemów cytuje źródła w koncepcie. System, którego nie ma w koncepcie, nie zostaje dopisany.
-- **Duże zadanie:**
-  1. Wypisz nazwy systemów i pojęć obecne w koncepcie. **Kryterium punktu:** Lista pochodzi z pliku koncepcu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Zmapuj zależności wyłącznie między tymi nazwami i zaproponuj kolejność projektowania. **Kryterium punktu:** Każda zależność łączy dwie nazwy z listy.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz mapę do przeglądu, bez tworzenia nowych GDD. **Kryterium punktu:** Nie powstaje nowy dokument systemu jako prawda projektu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `consistency-check` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One or two existing GDDs and an existing entity registry, indicated in the task. If the registry is `design/registry/entities.yaml`, use that file.
+- **Place:** The indicated existing GDDs and the existing entity registry.
+- **Context:** The result must agree with `PROJECT_TRUTH.md`. An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Compare
+- **Scope:** Only the indicated documents against the registry: contradictory statistics, different names for the same entity, an entity missing from the registry. Out of scope: a new entity, the whole document set, story outside the data.
+- **Criterion:** The report is a list of conflicts with quotes from the GDD and from the registry. A lack of conflict is a result too. The registry is not changed.
+- **Large task:**
+  1. List from the indicated GDDs the entity names and numbers that should be in the registry. **Point criterion:** Every item has a place in the GDD.
+     A failed point starts over. The next point waits.
+  2. Compare them with the entity registry. **Point criterion:** A conflict requires both sides. Absence from the registry is marked as a gap, not as a new entry.
+     A failed point starts over. The next point waits.
+  3. Record the report, without editing the registry and the GDD. **Point criterion:** The source files stay untouched.
+     A failed point starts over. The next point waits.
 
-## P-game-designer-05 — Lekka specyfikacja jednej małej zmiany mechaniki
+## P-game-designer-03 — Drafting a report from one playtest
 
 - **Agent:** `game-designer`
-- **Skill:** `quick-design` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący opis jednej małej zmiany albo jednej istniejącej mechaniki do dostrojenia, wskazany w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący zapis mechaniki albo istniejąca historia / karta.
-- **Kontekst:** Efekt ma zgadzać się z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Opisz
-- **Zakres:** Tylko wskazana mała zmiana. Skill pomija pełny GDD. Poza zakresem: nowy system, zmiana wielu mechanik, implementacja.
-- **Kryterium:** Lekka specyfikacja mieści się w zakresie jednej zmiany, ma wejście, oczekiwany efekt i kryterium, oraz daje się wstawić do istniejącej historii. Nie zastępuje GDD całego systemu.
-- **Duże zadanie:**
-  1. Odczytaj istniejący opis zmiany i ogranicz go do jednego czasownika i jednego zakresu. **Kryterium punktu:** Zakres nie rozszerza się poza wskazaną zmianę.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Opisz efekt i kryterium sprawdzalne, bez nowych mechanik. **Kryterium punktu:** Kryterium da się potwierdzić albo obalić.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż specyfikację do przeglądu, bez edycji GDD systemu. **Kryterium punktu:** Pełny GDD zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `playtest-report` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** Existing notes from one playtest, indicated in the task.
+- **Place:** An existing playtest-notes file indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Record
+- **Scope:** Only the indicated playtest and the `playtest-report` skill template. Out of scope: changing the GDD, a new playtest, public communication.
+- **Criterion:** The report fills the template fields only with data from the notes. An empty field stays empty, not a default.
+- **Large task:**
+  1. Read the notes and place the facts into the report template fields. **Point criterion:** Every fact has a source in the notes.
+     A failed point starts over. The next point waits.
+  2. Mark observations that are opinion, separately from facts. **Point criterion:** An opinion does not become a design change.
+     A failed point starts over. The next point waits.
+  3. Hand the report to review, without editing the GDD. **Point criterion:** No design document is changed.
+     A failed point starts over. The next point waits.
+
+## P-game-designer-04 — Breakdown of one concept into systems and dependencies
+
+- **Agent:** `game-designer`
+- **Skill:** `map-systems` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing concept, brief, or pillar record, indicated in the task. Not the whole project, if the input does not limit it — then only the indicated slice.
+- **Place:** An existing concept or brief file indicated in the task.
+- **Context:** One prompt does not cover the whole project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Map
+- **Scope:** Only the systems and dependencies that already follow from the indicated concept. Out of scope: writing full GDDs, code architecture, adding systems that the concept does not name.
+- **Criterion:** The system map quotes sources in the concept. A system that is not in the concept is not added.
+- **Large task:**
+  1. List the system names and concepts present in the concept. **Point criterion:** The list comes from the concept file.
+     A failed point starts over. The next point waits.
+  2. Map dependencies only among those names and propose a design order. **Point criterion:** Every dependency joins two names from the list.
+     A failed point starts over. The next point waits.
+  3. Record the map for review, without creating new GDDs. **Point criterion:** No new system document is created as project truth.
+     A failed point starts over. The next point waits.
+
+## P-game-designer-05 — Light specification of one small mechanic change
+
+- **Agent:** `game-designer`
+- **Skill:** `quick-design` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing description of one small change, or of one existing mechanic to tune, indicated in the task.
+- **Place:** An existing mechanic record indicated in the task, or an existing story / card.
+- **Context:** The result must agree with `PROJECT_TRUTH.md`. An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Describe
+- **Scope:** Only the indicated small change. The skill skips a full GDD. Out of scope: a new system, changing many mechanics, implementation.
+- **Criterion:** The light specification stays inside the scope of one change, has an input, an expected effect, and a criterion, and can be inserted into an existing story. It does not replace the GDD of the whole system.
+- **Large task:**
+  1. Read the existing change description and limit it to one verb and one scope. **Point criterion:** The scope does not expand beyond the indicated change.
+     A failed point starts over. The next point waits.
+  2. Describe a checkable effect and criterion, without new mechanics. **Point criterion:** The criterion can be confirmed or refuted.
+     A failed point starts over. The next point waits.
+  3. Hand the specification to review, without editing the system GDD. **Point criterion:** The full GDD stays untouched.
+     A failed point starts over. The next point waits.

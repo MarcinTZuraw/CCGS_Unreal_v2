@@ -1,6 +1,9 @@
 # === IDE and Editor ===
 .vs/
 .vscode/settings.json
+.vscode/launch.json
+.vscode/c_cpp_properties.json
+CCGS.local.code-workspace
 .idea/
 *.swp
 *.swo
@@ -17,6 +20,12 @@ production/session-logs/
 # Ephemeral per-session checkpoint. directory-structure.md documents this as
 # gitignored; the rule was missing, so active.md would have been committed.
 production/session-state/
+# Local engine API probes and script pins (docs/UE-API-TRUTH.md); not PROJECT_TRUTH.md
+production/qa/truth/*.json
+production/qa/truth/*.tmp
+production/qa/baselines/
+production/finance/
+backups/
 .scratch/
 # Per-agent working memory written at runtime — not release material
 .claude/agent-memory/

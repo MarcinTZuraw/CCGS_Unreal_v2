@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testy zgodności modułu z TEAM-SYSTEM-SPEC (v1) + współbieżność. Uruchamiane wyłącznie w katalogu tymczasowym.
+"""TEAM-SYSTEM-SPEC (v1) conformance and concurrency. Runs only in a temporary directory.
    python tools/test_team_flow.py"""
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, unittest, time
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,10 +59,10 @@ class Flow(unittest.TestCase):
         self.assertRegex(d["started"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
         self.assertEqual(run(self.t, "locks.py", "acquire", "src/Hero.gd", "--owner", "ui-programmer", "--task", "S-2").returncode, 1)
         self.assertEqual(run(self.t, "locks.py", "acquire", "../x", "--owner", "ui-programmer", "--task", "S").returncode, 2)
-        # v1.1: wielkość liter i NFC nie tworzą dwóch blokad tej samej ścieżki
+        # v1.1: letter case and NFC do not create two locks for the same path
         self.assertEqual(run(self.t, "locks.py", "acquire", "SRC/hero.GD", "--owner", "ui-programmer", "--task", "S-3").returncode, 1)
         import unicodedata
-        nfd, nfc = unicodedata.normalize("NFD", "src/zażółć.gd"), unicodedata.normalize("NFC", "src/zażółć.gd")
+        nfd, nfc = unicodedata.normalize("NFD", "src/café.gd"), unicodedata.normalize("NFC", "src/café.gd")
         self.assertEqual(run(self.t, "locks.py", "acquire", nfd, "--owner", "a", "--task", "T").returncode, 0)
         self.assertEqual(run(self.t, "locks.py", "acquire", nfc, "--owner", "b", "--task", "T").returncode, 1)
         run(self.t, "locks.py", "release", "--all", "--owner", "a")  # passes the queued waiter
@@ -103,29 +103,29 @@ class Flow(unittest.TestCase):
 
     def test_08_journal_memory_flow(self):
         T = self.t
-        run(T, "team.py", "journal", "gameplay-programmer", "zrobiłem moduł zdrowia", "--kind", "done")
-        run(T, "team.py", "journal", "gameplay-programmer", "sygnały zamiast pętli", "--kind", "decision")
-        run(T, "team.py", "journal", "producer", "dopisać testy", "--kind", "next")
+        run(T, "team.py", "journal", "gameplay-programmer", "wrote the health module", "--kind", "done")
+        run(T, "team.py", "journal", "gameplay-programmer", "signals instead of a loop", "--kind", "decision")
+        run(T, "team.py", "journal", "producer", "add the tests", "--kind", "next")
         today = time.strftime("%Y-%m-%d"); j = open(os.path.join(T, "production/journal", today + ".md"), encoding="utf-8").read()
-        self.assertIn("## gameplay-programmer", j); self.assertRegex(j, r"- \[done\] \d\d:\d\d zrobiłem")
-        # wczorajszy dziennik → pamięć
-        open(os.path.join(T, "production/journal/2026-01-01.md"), "w", encoding="utf-8").write("# Work journal - 2026-01-01\n\n## producer\n- [done] 10:00 skończony sprint\n- [next] 17:00 przegląd HUD\n")
+        self.assertIn("## gameplay-programmer", j); self.assertRegex(j, r"- \[done\] \d\d:\d\d wrote the")
+        # yesterday's journal becomes memory
+        open(os.path.join(T, "production/journal/2026-01-01.md"), "w", encoding="utf-8").write("# Work journal - 2026-01-01\n\n## producer\n- [done] 10:00 finished sprint\n- [next] 17:00 HUD review\n")
         r = run(T, "team.py", "memory", "--date", "2026-01-02"); self.assertEqual(r.returncode, 0, r.stderr)
         m = open(os.path.join(T, "production/memory/previous-day.md"), encoding="utf-8").read()
-        self.assertIn("generated_for: 2026-01-02", m); self.assertIn("source_journal: 2026-01-01", m); self.assertIn("skończony sprint", m); self.assertIn("przegląd HUD", m)
+        self.assertIn("generated_for: 2026-01-02", m); self.assertIn("source_journal: 2026-01-01", m); self.assertIn("finished sprint", m); self.assertIn("HUD review", m)
         run(T, "team.py", "memory")  # przywróć na dziś
         # concurrent journal appends
-        gp = [subprocess.Popen([PY, os.path.join(T, "tools/team.py"), "--root", T, "gap", "add", "--level", "team", "--owner", "producer", "--by", "qa-tester", "--title", "brak %d" % i], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for i in range(12)]
+        gp = [subprocess.Popen([PY, os.path.join(T, "tools/team.py"), "--root", T, "gap", "add", "--level", "team", "--owner", "producer", "--by", "qa-tester", "--title", "gap %d" % i], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for i in range(12)]
         [p.wait() for p in gp]; ids = [f[:7] for f in os.listdir(os.path.join(T, "production/gaps")) if re.match(r"GAP-\d+", f)]
-        self.assertEqual(len(ids), len(set(ids)), "duplikaty numerów GAP")
-        ps = [subprocess.Popen([PY, os.path.join(T, "tools/team.py"), "--root", T, "journal", "qa-tester", "wpis %d" % i, "--kind", "note"], stdout=subprocess.DEVNULL) for i in range(25)]
+        self.assertEqual(len(ids), len(set(ids)), "duplicate GAP numbers")
+        ps = [subprocess.Popen([PY, os.path.join(T, "tools/team.py"), "--root", T, "journal", "qa-tester", "entry %d" % i, "--kind", "note"], stdout=subprocess.DEVNULL) for i in range(25)]
         [p.wait() for p in ps]; j = open(os.path.join(T, "production/journal", today + ".md"), encoding="utf-8").read()
-        self.assertEqual(len(re.findall(r"\[note\] \d\d:\d\d wpis \d+", j)), 25)
+        self.assertEqual(len(re.findall(r"\[note\] \d\d:\d\d entry \d+", j)), 25)
 
     def test_09_messages_handoff_review_gap(self):
         T = self.t
-        r = run(T, "team.py", "msg", "--from", "producer", "--to", "@leads,gameplay-programmer", "--subject", "Test wiadomości", "--body", "treść"); self.assertEqual(r.returncode, 0, r.stderr)
-        ib = os.listdir(os.path.join(T, "production/team/gameplay-programmer/inbox")); self.assertTrue(any(re.match(r"\d{8}-\d{6}-producer-test-wiadomo", f) for f in ib), ib)
+        r = run(T, "team.py", "msg", "--from", "producer", "--to", "@leads,gameplay-programmer", "--subject", "Test message", "--body", "body"); self.assertEqual(r.returncode, 0, r.stderr)
+        ib = os.listdir(os.path.join(T, "production/team/gameplay-programmer/inbox")); self.assertTrue(any(re.match(r"\d{8}-\d{6}-producer-test-message", f) for f in ib), ib)
         self.assertTrue(os.listdir(os.path.join(T, "production/team/producer/outbox")))
         h = run(T, "team.py", "handoff", "new", "--help"); self.assertEqual(h.returncode, 0)
         r = run(T, "team.py", "review", "who", "gameplay-programmer"); self.assertEqual(r.returncode, 0, r.stderr)
@@ -150,13 +150,13 @@ class Flow(unittest.TestCase):
         m = open(os.path.join(T, "production/memory/previous-day.md"), encoding="utf-8").read()
         self.assertIn("days_since_source: 4", m); self.assertIn("NOTE", m)
         run(T, "team.py", "memory")
-        # kolizja nazwy pliku => sufiks -N (dwie wiadomości w tej samej sekundzie, ten sam temat)
-        for _ in range(4): run(T, "team.py", "msg", "--from", "producer", "--to", "qa-tester", "--subject", "kolizja", "--body", "b")
-        ib = [f for f in os.listdir(os.path.join(T, "production/team/qa-tester/inbox")) if "kolizja" in f]
+        # file-name collision => suffix -N (two messages in the same second, same subject)
+        for _ in range(4): run(T, "team.py", "msg", "--from", "producer", "--to", "qa-tester", "--subject", "collision", "--body", "b")
+        ib = [f for f in os.listdir(os.path.join(T, "production/team/qa-tester/inbox")) if "collision" in f]
         self.assertEqual(len(ib), len(set(ib))); self.assertEqual(len(ib), 4)
-        # polsko-znakowy tekst w dzienniku (UTF-8)
-        run(T, "team.py", "journal", "producer", "zażółć gęślą jaźń", "--kind", "note")
-        self.assertIn("zażółć gęślą jaźń", open(os.path.join(T, "production/journal", time.strftime("%Y-%m-%d") + ".md"), encoding="utf-8").read())
+        # non-ASCII text in the journal (UTF-8)
+        run(T, "team.py", "journal", "producer", "café naïve", "--kind", "note")
+        self.assertIn("café naïve", open(os.path.join(T, "production/journal", time.strftime("%Y-%m-%d") + ".md"), encoding="utf-8").read())
 
     def test_09c_half_written_lock(self):
         T = self.t; d = os.path.join(T, "production/locks")

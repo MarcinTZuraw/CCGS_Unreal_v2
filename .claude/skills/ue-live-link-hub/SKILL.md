@@ -8,8 +8,8 @@ owners: [technical-artist, unreal-specialist, devops-engineer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** technical-artist, unreal-specialist, devops-engineer
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** technical-artist, unreal-specialist, devops-engineer
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Live Link Hub and Mocap Manager

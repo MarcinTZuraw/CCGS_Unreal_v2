@@ -8,8 +8,8 @@ owners: [world-builder, level-designer, technical-artist, tools-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** world-builder, level-designer, technical-artist, tools-programmer
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** world-builder, level-designer, technical-artist, tools-programmer
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # PCG Framework (5.7 Production Ready, 5.8 additions)
@@ -104,6 +104,22 @@ The former `ue-cpp-procedural-generation` skill (quodsoler/unreal-engine-skills 
 - [references/pcg-node-reference.md](references/pcg-node-reference.md)
 - [references/procedural-mesh-patterns.md](references/procedural-mesh-patterns.md)
 
+## Execution pack: engine tests and genre profiles (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `PCG`, `PCGCompute`, `PCGEditor` | same | `Engine/Plugins/PCG/Source/*/*.Build.cs` |
+| Engine automation tests | 453 unique `Plugins.PCG.*` (largest groups: `AttributePropertySelector`, `Metadata`, `Accessor`, `CopyAttribute`, `AttributeReduce`) | 472 unique; adds the `Plugins.PCG.Compute.*` group | `PCG/Private/Tests`, `PCGEditor` |
+
+Engine tests on the pin: `python tools/ue_run.py test --filter Plugins.PCG`; a narrower filter such as `Plugins.PCG.Metadata` is allowed when the task touches only that area. The count is a check that the plugin loaded, not proof of the project graph. The project test is the headless generation in `ue-pcg-python-headless`, with the seed and point counts logged.
+
+Genre profiles (from `.claude/docs/genres/genres.json`, systems that list this skill):
+
+| Genre | System |
+|---|---|
+| `roguelike` | Procedural layout from a seed |
+| `sandbox_building` | World and terrain generation |
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -149,6 +165,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Generate in a test level and inspect with the data viewport; time graph execution; deterministic seeds for reproducible output.
 - [ ] Runtime generation: profile on lowest target platform.
 - [ ] If PCG Editor Mode shows an error after the 5.7 preview, Epic's note says to reset its settings via the Plugins - PCG Editor Mode entry.
+- [ ] Engine tests `Plugins.PCG` (or the narrower group for the task) were run on the active pin before the project generation proof
 
 ### 6. Availability per engine pin
 
@@ -165,6 +182,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - Plugin `PCGPythonInterop` (Procedural Content Generation Framework (PCG) Python Interop): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `PCGGeometryScriptInterop` (Procedural Content Generation Framework (PCG) Geometry Script Interop): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `PCGFastGeoInterop` (Procedural Content Generation Framework (PCG) FastGeo Interop): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- 5.7.4: the `Plugins.PCG.Compute.*` test group does not exist; a filter that expects it reports zero tests.
 
 ### 8. Sources
 
@@ -173,4 +191,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#proceduralcontentgeneration(pcg)
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview?application_version=5.7
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview?application_version=5.8
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/PCG/Source/PCG/Private/Tests`, `Engine/Plugins/PCG/Source/PCGEditor`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

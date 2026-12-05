@@ -24,7 +24,6 @@ Source of truth: `production/team/hierarchy.json`.
   - `qa-lead` (tier 2) - reviewer `producer`, peer `lead-programmer`
     - `qa-tester` (tier 3) - reviewer `qa-lead`, peer `gameplay-programmer`
   - `release-manager` (tier 2) - reviewer `producer`, peer `qa-lead`
-  - `wugiel` (tier 2) - reviewer `producer`, peer `creative-director`
 - `technical-director` (tier 1) - reviewer `user`, peer `creative-director`
   - `analytics-engineer` (tier 3) - reviewer `technical-director`, peer `live-ops-designer`
   - `devops-engineer` (tier 3) - reviewer `technical-director`, peer `release-manager`

@@ -1,6 +1,6 @@
 ---
 name: disc-physics-tuning
-description: "Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations and collision layer matrices. Use when bodies jitter, fast objects pass through walls or physics feels floaty or wrong. Not for engine physics APIs (`godot-physics`, `unity-physics`, `roblox-physics`, `phaser-arcade-physics`) or jump feel"
+description: "Engine-neutral physics tuning with Unreal checks: fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations and collision layer matrices. Use when bodies jitter, fast objects pass through walls or physics feels floaty or wrong. Not for the engine physics skill (`ue-physics-chaos`) or jump feel"
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -12,8 +12,8 @@ upstream-name: physics-tuning
 engine-pin: "Unreal Engine 5.8"
 ---
 
-> **Źródło / Source:** adapted from `physics-tuning` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `disc-physics-tuning`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** gameplay-programmer, engine-programmer
+> **Source:** adapted from `physics-tuning` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. License text and NOTICE: `docs/third-party-licenses/`. Changes: name `disc-physics-tuning`, frontmatter CCGS (`owners`, `source`, `license`), references. Knowledge pinned to **UE 5.8** — if this conflicts with `docs/engine-reference/unreal/` the project reference wins.
+> **Owners:** gameplay-programmer, engine-programmer
 
 # Physics tuning
 

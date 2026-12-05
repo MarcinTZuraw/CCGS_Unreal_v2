@@ -1,0 +1,16 @@
+{
+  "name": "UnrealClaude",
+  "upstream": "https://github.com/Natfii/UnrealClaude",
+  "commit": "1f978379f0ff9d3af2b3e4032131cc003fa04dcb",
+  "plugin_version": "1.5.1",
+  "engine_version_declared": "5.7.0",
+  "license": "MIT",
+  "bridge": {
+    "name": "ue5-mcp-bridge",
+    "upstream": "https://github.com/Natfii/ue5-mcp-bridge",
+    "commit": "e7c96c617143f43070d47e41d3783a449d2519a4",
+    "package": "ue5-mcp-server",
+    "package_version": "1.5.0"
+  },
+  "notes": "Declared EngineVersion 5.7.0 does not change project pins UE 5.7.4 / 5.8.4. Script auto-approve stays false."
+}

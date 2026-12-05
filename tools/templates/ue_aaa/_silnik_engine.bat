@@ -13,6 +13,6 @@ set "UE_EDITOR=%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor.exe"
 set "UE_EDITOR_CMD=%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 exit /b 0
 :missing
-echo [BLAD/ERROR] Nie znaleziono Unreal Engine __ENGINE__. Ustaw UE_ROOT, np.: set "UE_ROOT=D:\Epic Games\UE___ENGINE__"
-echo              Unreal Engine __ENGINE__ not found. Set UE_ROOT, e.g.: set "UE_ROOT=D:\Epic Games\UE___ENGINE__"
+echo [BLAD/ERROR] Nie znaleziono Unreal Engine __ENGINE__. Ustaw UE_ROOT, np.: set "UE_ROOT=C:\Epic Games\UE___ENGINE__"
+echo              Unreal Engine __ENGINE__ not found. Set UE_ROOT, e.g.: set "UE_ROOT=C:\Epic Games\UE___ENGINE__"
 exit /b 3

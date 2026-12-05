@@ -38,7 +38,7 @@
     {
       "id": "fps",
       "kind": "genre",
-      "label_pl": "FPS (strzelanka pierwszoosobowa)",
+      "label_pl": "FPS (first-person shooter)",
       "label_en": "First-person shooter",
       "genre_skill": "genre-fps-shooter",
       "core_loop": "move -> spot -> aim -> shoot -> take cover / reload -> reward (ammo, score, progress) -> next encounter",
@@ -379,18 +379,19 @@
     {
       "id": "tpp_action",
       "kind": "genre",
-      "label_pl": "Akcja TPP (trzecioosobowa)",
+      "label_pl": "TPP action (third-person)",
       "label_en": "Third-person action",
       "genre_skill": null,
       "core_loop": "explore -> encounter -> fight (combo, dodge, block) -> reward -> upgrade -> harder encounter",
       "systems": [
         {
           "system": "Third-person locomotion",
-          "ue_features": "Character, Motion Matching, Motion Warping",
+          "ue_features": "Character, Motion Matching, Motion Warping, IK Rig retarget chains",
           "skills": [
             "ue-character-locomotion",
             "ue-motion-matching",
-            "ue-motion-warping"
+            "ue-motion-warping",
+            "ue-ik-rig-setup"
           ]
         },
         {
@@ -404,11 +405,12 @@
         },
         {
           "system": "Melee combo, dodge, block/parry",
-          "ue_features": "GAS abilities, ability tasks, anim montages",
+          "ue_features": "GAS abilities, ability tasks, anim montages, Contextual Animation scenes",
           "skills": [
             "ue-gas-setup",
             "ue-gas-ability-tasks",
-            "ue-cpp-animation-system"
+            "ue-cpp-animation-system",
+            "ue-motion-contextual-anim"
           ]
         },
         {
@@ -1070,7 +1072,7 @@
     {
       "id": "strategy",
       "kind": "genre",
-      "label_pl": "Strategia (RTS)",
+      "label_pl": "Strategy (RTS)",
       "label_en": "Strategy / RTS",
       "genre_skill": null,
       "core_loop": "gather resources -> build -> produce units -> scout -> command / fight -> expand -> win condition",
@@ -1400,7 +1402,7 @@
     {
       "id": "racing",
       "kind": "genre",
-      "label_pl": "Wyścigi",
+      "label_pl": "Racing",
       "label_en": "Racing",
       "genre_skill": null,
       "core_loop": "pick vehicle -> race (checkpoints, laps) -> place -> earn -> upgrade / unlock -> next event",
@@ -1712,7 +1714,7 @@
     {
       "id": "platformer",
       "kind": "genre",
-      "label_pl": "Platformówka",
+      "label_pl": "Platformer",
       "label_en": "Platformer",
       "genre_skill": "genre-platformer",
       "core_loop": "run -> jump -> overcome obstacle -> collect -> reach checkpoint -> finish level -> next level",
@@ -2299,7 +2301,7 @@
     {
       "id": "action_adventure",
       "kind": "genre",
-      "label_pl": "Przygodowa gra akcji",
+      "label_pl": "Action-adventure",
       "label_en": "Action-adventure",
       "genre_skill": null,
       "core_loop": "explore -> traverse (climb, mantle) -> solve puzzle -> fight -> unlock ability -> reach a new area (ability-gated)",
@@ -2628,7 +2630,7 @@
     {
       "id": "fighting",
       "kind": "genre",
-      "label_pl": "Bijatyka",
+      "label_pl": "Fighting",
       "label_en": "Fighting",
       "genre_skill": null,
       "core_loop": "pick fighter -> read the opponent -> footsies / pressure -> combo on hit -> win the round -> best of three -> rematch / unlock",
@@ -2644,10 +2646,11 @@
         },
         {
           "system": "Hitboxes / hurtboxes, hit, block and throw resolution",
-          "ue_features": "per-frame collision shapes on actor components",
+          "ue_features": "per-frame collision shapes on actor components, Contextual Animation scenes",
           "skills": [
             "ue-cpp-actor-components",
-            "ue-physics-chaos"
+            "ue-physics-chaos",
+            "ue-motion-contextual-anim"
           ]
         },
         {
@@ -2941,7 +2944,7 @@
     {
       "id": "sports",
       "kind": "genre",
-      "label_pl": "Gra sportowa",
+      "label_pl": "Sports",
       "label_en": "Sports (team ball sports)",
       "genre_skill": null,
       "core_loop": "possess -> pass / move -> create a chance -> shoot / score -> restart -> match result -> season progression",
@@ -2989,10 +2992,11 @@
         },
         {
           "system": "Athlete animation",
-          "ue_features": "Motion Matching",
+          "ue_features": "Motion Matching, IK Rig retarget chains",
           "skills": [
             "ue-motion-matching",
-            "ue-character-locomotion"
+            "ue-character-locomotion",
+            "ue-ik-rig-setup"
           ]
         },
         {
@@ -3257,7 +3261,7 @@
     {
       "id": "puzzle",
       "kind": "genre",
-      "label_pl": "Gra logiczna",
+      "label_pl": "Puzzle",
       "label_en": "Puzzle",
       "genre_skill": "genre-puzzle",
       "core_loop": "observe the puzzle -> form a hypothesis -> manipulate pieces -> feedback -> solve -> next puzzle with one new rule",
@@ -3540,7 +3544,7 @@
     {
       "id": "sim_management",
       "kind": "genre",
-      "label_pl": "Symulacja / zarządzanie",
+      "label_pl": "Simulation / management",
       "label_en": "Simulation / management (tycoon, city, colony)",
       "genre_skill": null,
       "core_loop": "plan -> build / place -> simulate (agents, economy) -> read the metrics -> adjust -> expand",
@@ -3840,7 +3844,7 @@
     {
       "id": "stealth",
       "kind": "genre",
-      "label_pl": "Skradanka",
+      "label_pl": "Stealth",
       "label_en": "Stealth",
       "genre_skill": null,
       "core_loop": "observe patrols -> plan a route -> move unseen / distract -> reach the objective or take down -> escape -> rating",
@@ -3881,10 +3885,11 @@
         },
         {
           "system": "Takedowns",
-          "ue_features": "GAS abilities, anim warping",
+          "ue_features": "GAS abilities, anim warping, Contextual Animation scenes",
           "skills": [
             "ue-gas-setup",
-            "ue-motion-anim-warping"
+            "ue-motion-anim-warping",
+            "ue-motion-contextual-anim"
           ]
         },
         {
@@ -4771,7 +4776,7 @@
     {
       "id": "narrative_adventure",
       "kind": "genre",
-      "label_pl": "Przygodówka fabularna",
+      "label_pl": "Narrative adventure",
       "label_en": "Narrative adventure (story-driven, choices)",
       "genre_skill": "genre-visual-novel",
       "core_loop": "explore a scene -> talk / find clues -> choose -> the consequence is remembered -> next chapter",
@@ -5064,17 +5069,18 @@
     {
       "id": "rhythm",
       "kind": "genre",
-      "label_pl": "Gra rytmiczna",
+      "label_pl": "Rhythm",
       "label_en": "Rhythm",
       "genre_skill": null,
       "core_loop": "pick a song -> read the note chart -> hit inputs on the beat -> combo / score -> grade -> unlock songs",
       "systems": [
         {
           "system": "Audio clock and quantisation",
-          "ue_features": "Quartz, MetaSounds",
+          "ue_features": "Quartz, MetaSounds, Harmonix music clock",
           "skills": [
             "ue-audio-quartz",
-            "ue-metasounds"
+            "ue-metasounds",
+            "ue-harmonix-music-clock"
           ]
         },
         {
@@ -5341,7 +5347,7 @@
     {
       "id": "sandbox_building",
       "kind": "genre",
-      "label_pl": "Sandbox / budowanie",
+      "label_pl": "Sandbox / building",
       "label_en": "Sandbox / building (crafting, piece or voxel building)",
       "genre_skill": "genre-survival-crafting",
       "core_loop": "gather -> craft -> build -> explore -> new materials -> bigger builds",
@@ -5647,7 +5653,7 @@
     {
       "id": "card_deckbuilder",
       "kind": "genre",
-      "label_pl": "Karcianka / deckbuilder",
+      "label_pl": "Card game / deckbuilder",
       "label_en": "Card game / deckbuilder",
       "genre_skill": "genre-card-game",
       "core_loop": "draw a hand -> spend energy to play cards -> resolve effects -> enemy turn -> reward card -> refine the deck",
@@ -5923,7 +5929,7 @@
     {
       "id": "moba",
       "kind": "genre",
-      "label_pl": "MOBA (arena bitewna)",
+      "label_pl": "MOBA (battle arena)",
       "label_en": "MOBA (multiplayer online battle arena)",
       "genre_skill": null,
       "core_loop": "pick a hero -> lane phase: last-hit minions for gold and XP -> level abilities -> skirmish and gank -> take towers and objectives -> buy items -> team fight -> destroy the enemy core",
@@ -6268,7 +6274,7 @@
     {
       "id": "open_world",
       "kind": "modifier",
-      "label_pl": "Otwarty świat",
+      "label_pl": "Open world",
       "label_en": "Open world",
       "genre_skill": null,
       "core_loop": "outer loop added to the genre: see a landmark -> travel -> discover a point of interest -> activity of the genre -> reward -> more of the map opens",
@@ -6737,7 +6743,7 @@
     {
       "id": "coop",
       "kind": "modifier",
-      "label_pl": "Kooperacja",
+      "label_pl": "Co-op",
       "label_en": "Co-op (2-4 players, local or online)",
       "genre_skill": null,
       "core_loop": "outer loop added to the genre: join -> share the objective -> split roles -> revive and support -> shared reward",
@@ -6963,7 +6969,7 @@
   "presets": [
     {
       "id": "online_shooter",
-      "label_pl": "Strzelanka sieciowa",
+      "label_pl": "Online shooter",
       "main_genre": "fps",
       "main_genre_alternatives": [
         "tpp_action"
@@ -6998,7 +7004,7 @@
     },
     {
       "id": "moba_online",
-      "label_pl": "MOBA sieciowa",
+      "label_pl": "Online MOBA",
       "main_genre": "moba",
       "main_genre_alternatives": [],
       "other_genres": [],
@@ -7012,7 +7018,7 @@
     },
     {
       "id": "coop_shooter",
-      "label_pl": "Strzelanka kooperacyjna",
+      "label_pl": "Co-op shooter",
       "main_genre": "fps",
       "main_genre_alternatives": [
         "tpp_action"
@@ -7029,7 +7035,7 @@
     },
     {
       "id": "coop_survival",
-      "label_pl": "Przetrwanie w kooperacji",
+      "label_pl": "Co-op survival",
       "main_genre": "sandbox_building",
       "main_genre_alternatives": [
         "survival_horror"
@@ -7049,7 +7055,7 @@
     },
     {
       "id": "open_world_rpg",
-      "label_pl": "RPG z otwartym światem",
+      "label_pl": "Open-world RPG",
       "main_genre": "rpg",
       "main_genre_alternatives": [],
       "other_genres": [],
@@ -7064,7 +7070,7 @@
     },
     {
       "id": "open_world_action_adventure",
-      "label_pl": "Przygodowa gra akcji w otwartym świecie",
+      "label_pl": "Open-world action-adventure",
       "main_genre": "action_adventure",
       "main_genre_alternatives": [
         "tpp_action"
@@ -7081,7 +7087,7 @@
     },
     {
       "id": "roguelite_coop",
-      "label_pl": "Roguelite w kooperacji",
+      "label_pl": "Co-op roguelite",
       "main_genre": "roguelike",
       "main_genre_alternatives": [],
       "other_genres": [],
@@ -7096,7 +7102,7 @@
     },
     {
       "id": "mmo_lite",
-      "label_pl": "Wspólny świat sesyjny (nie MMO)",
+      "label_pl": "Session shared world (not an MMO)",
       "main_genre": "rpg",
       "main_genre_alternatives": [],
       "other_genres": [],

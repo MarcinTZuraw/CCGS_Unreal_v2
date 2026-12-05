@@ -2,7 +2,8 @@
 
 **This is a template, not legal advice. Have a lawyer in your jurisdiction review it before use.**
 
-The upstream project is MIT-licensed; its copyright notice and licence text (`LICENSE`) and `THIRD_PARTY_NOTICES.md` MUST stay in every copy.
+The upstream project is MIT-licensed; its copyright notice and licence text (`LICENSE`), `NOTICE`, and `THIRD_PARTY_NOTICES.md` MUST stay in every copy.
+Current MIT copyright lines: Copyright (c) 2026 CCGS (Claude Code Game Studios framework); Copyright (c) 2026 DCSTUDIOGAM3 (this edition).
 You may add your own terms for your original work and for support/updates, but you cannot remove MIT rights from upstream-derived files.
 
 Choose one (delete the others):

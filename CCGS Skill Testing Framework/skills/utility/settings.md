@@ -1,20 +1,20 @@
-# Spec: /settings (konfiguracja projektu)
+# Spec: /settings (project configuration)
 
-**Kontrakt:** Odczyt efektywnej (scalonej) konfiguracji lub zmiana wartości: `project.yaml` (zespołowa, commitowana) albo `project.local.yaml` (lokalna, w `.gitignore`). Zapis do `project.yaml` jest decyzją `schema_changes` i wymaga potwierdzenia nawet w trybie `autonomous`.
+**Contract:** Read the effective (merged) configuration or change a value: `project.yaml` (team, committed) or `project.local.yaml` (local, in `.gitignore`). A write to `project.yaml` is a `schema_changes` decision and needs confirmation even in `autonomous` mode.
 
-## Przypadki
-1. **`/settings` (bez argumentów):** widok całości (Phase 2), bez zapisu.
-2. **`/settings <klucz>`:** wartość jednego klucza (Phase 3), bez zapisu.
-3. **`/settings <klucz>=<wartość>`:** zapis do `project.yaml` po zgodzie (Phase 4).
-4. **`/settings --local <klucz>=<wartość>`:** zapis do `project.local.yaml` (Phase 5).
-5. **Pusty klucz lub wartość (`=foo`, `key=`, także z `--local`):** nie zapisuje; pokazuje użycie (Phase 6).
-6. **Nieznana forma argumentów:** użycie (Phase 6).
-7. **Odmowa potwierdzenia:** plik bez zmian.
-8. **Klucz `performance.*`:** zapis tylko po jawnej zgodzie; wartości budżetów pochodzą od użytkownika (`docs/standards/performance-budgets.md`).
+## Cases
+1. **`/settings` (no arguments):** view of the whole (Phase 2), no write.
+2. **`/settings <key>`:** value of one key (Phase 3), no write.
+3. **`/settings <key>=<value>`:** write to `project.yaml` after consent (Phase 4).
+4. **`/settings --local <key>=<value>`:** write to `project.local.yaml` (Phase 5).
+5. **Empty key or value (`=foo`, `key=`, including with `--local`):** does not write; shows usage (Phase 6).
+6. **Unknown argument form:** usage (Phase 6).
+7. **Confirmation refused:** file unchanged.
+8. **Key `performance.*`:** write only after explicit consent; budget values come from the user (`docs/standards/performance-budgets.md`).
 
-## Kryteria statyczne
-- frontmatter: `name: settings`, `user-invocable: true`, `allowed-tools` zawiera `AskUserQuestion`.
-- Opisuje wszystkie cztery formy wywołania i walidację pustych operandów.
+## Static criteria
+- frontmatter: `name: settings`, `user-invocable: true`, `allowed-tools` contains `AskUserQuestion`.
+- Describes all four call forms and validation of empty operands.
 
-## Testy automatyczne
-Brak (skill korzysta z `yaml-helper.sh`). Zachowanie w sesji **nie było testowane**.
+## Automatic tests
+None (the skill uses `yaml-helper.sh`). Behavior in a session **was not tested**.

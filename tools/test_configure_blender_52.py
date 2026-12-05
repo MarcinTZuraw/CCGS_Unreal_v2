@@ -70,10 +70,10 @@ class ConfigureBlender52Tests(unittest.TestCase):
                 cwd=str(ROOT), env=env, capture_output=True, encoding="utf-8", errors="replace",
             )
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-            self.assertIn("zostawiam Blender 4.10.0", proc.stdout)
-            self.assertIn("zostawiam Blender 5.1.0", proc.stdout)
+            self.assertIn("leaving Blender 4.10.0", proc.stdout)
+            self.assertIn("leaving Blender 5.1.0", proc.stdout)
             self.assertIn("5.2.1", proc.stdout)
-            self.assertIn("konfigurowałbym tylko tę binarkę", proc.stdout)
+            self.assertIn("would configure only this binary", proc.stdout)
             self.assertNotIn("INSTALLED", proc.stdout + proc.stderr)
 
     def test_missing_52_exits_without_install(self):

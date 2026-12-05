@@ -1,0 +1,63 @@
+{
+  "schema": "ccgs.load-sim/1",
+  "started": "2026-12-05T14:31Z",
+  "seconds_per_phase": 120,
+  "phases": [
+    {
+      "name": "50%",
+      "target_percent": 50,
+      "cpu_workers": 4,
+      "requests": 1535,
+      "overloads": 0,
+      "samples": 307,
+      "last": {
+        "verdict": "OK",
+        "cpu": 50,
+        "ram": 50,
+        "s": 0.007
+      },
+      "verdicts": [
+        "OK"
+      ]
+    },
+    {
+      "name": "70%",
+      "target_percent": 70,
+      "cpu_workers": 6,
+      "requests": 1500,
+      "overloads": 0,
+      "samples": 300,
+      "last": {
+        "verdict": "OK",
+        "cpu": 70,
+        "ram": 70,
+        "s": 0.007
+      },
+      "verdicts": [
+        "OK"
+      ]
+    },
+    {
+      "name": "90%",
+      "target_percent": 90,
+      "cpu_workers": 7,
+      "requests": 1450,
+      "overloads": 0,
+      "samples": 290,
+      "last": {
+        "verdict": "DEGRADED",
+        "cpu": 90,
+        "ram": 90,
+        "s": 0.041
+      },
+      "verdicts": [
+        "DEGRADED"
+      ]
+    }
+  ],
+  "stalls": [],
+  "errors": [],
+  "ok": true,
+  "message": "Three phases complete. Desk stayed under 8s. 90% is DEGRADED/OVERLOAD as designed.",
+  "finished": "2026-12-05T14:37Z"
+}

@@ -7,7 +7,24 @@ This kit supports two engine lines. Pick one per project (`project.yaml` `engine
 | 5.7  | **5.7.4** | 5.7: November 2025; 5.7.4: 10 March 2026 |
 | 5.8  | **5.8.4** | 5.8: June 2026; 5.8.3: 22 September 2026; 5.8.4: 20 October 2026 |
 
-Status: compiled from Epic's release notes (sources below), **not** checked against a 5.8 install. Earlier "verified against the UE 5.7.4 install" notes in skills still hold for 5.7.4 only. 5.8.4 was released on 20 October 2026. It is the pinned 5.8 hotfix by owner decision (2026-11-16), but its hotfix notes have not been reviewed here: the 5.8 column below comes from the 5.8 release notes and the 5.8.3 headline notes (NOT ASSESSED for 5.8.4-specific changes).
+Status: compiled from Epic's release notes (sources below). The 5.8 notes page returned 403 on 2026-11-29, so the 5.8 SDK column below is still the previously compiled column (5.8 release notes and 5.8.3 headlines), NOT ASSESSED for 5.8.4-specific hotfix text. On 2026-12-05 the installed 5.7.4 and 5.8.4 trees were present, `python tools/ue_plugin_fingerprint.py` matched the stamp, and `python tools/ccgs_currency.py` recorded allowlisted `.uplugin` flags. That does not replace Epic's 5.8.4 notes. The desktop command inventory in [current-best-practices.md](current-best-practices.md) was checked against those trees (`python tools/ue_desktop_hosts.py`). That check reads UnrealBuildTool and the batch files. It does not launch a Linux or macOS editor.
+
+## Development machines
+
+One project uses one pin. The rows below are the machine that runs the editor. A packaged game sets its own minimum. Graphics RAM is the card's memory, separate from the 32 GB of system RAM. Lumen, Nanite and MegaLights sit above the base card row: on Windows they want a DirectX 12 card in the AMD RX 6000, Intel Arc A or NVIDIA RTX 2000 class, with Shader Model 6. On Mac, the current requirements page marks hardware Lumen and MegaLights experimental on Apple Silicon M2 or newer, and Nanite beta on M2 or newer. The 5.7 notes say Shader Model 6 on Mac needs macOS 15 and is beta.
+
+| | Windows | Linux | macOS |
+|------|---------|-------|-------|
+| Applies to | both pins, except the compiler row | both pins | split by pin below |
+| Recommended OS | Windows 11 | Ubuntu 22.04 | 5.7.4: latest Sonoma 14. 5.8.4: latest Sequoia 15 |
+| Minimum OS to run the editor | Windows 10 22H2 64-bit, or Windows 10 Enterprise 21H2 64-bit | Rocky Linux 8 or Red Hat Linux 8 or newer, kernel 4.18 or newer, glibc 2.28 or newer. glibc 2.35 or newer avoids a slow `dlopen` | 5.7.4: Sonoma 14.0. 5.8.4: Sonoma 14.5 |
+| Processor | Quad-core Intel or AMD, 2.5 GHz or faster | Quad-core Intel or AMD, 2.5 GHz or faster | 5.7 notes do not name a chip. The current Mac page recommends Apple Silicon (M3 recommended, M1 or M2 minimum depending on the renderer) |
+| System RAM | 32 GB | 32 GB | 16 GB minimum, 32 GB recommended, on the current Mac page |
+| Graphics RAM | 8 GB or more | 8 GB or more. The Linux page says Vulkan deals badly with a low amount | not given as its own number; the card must support Metal 1.2 |
+| Graphics API | DirectX 12 and current drivers. DirectX 11 remains the floor for some features | Vulkan. AMD RADV minimum 24.2.8, recommended 25.0.0 or newer. NVIDIA 570 or newer. Recommended card on that page: GeForce 2080 | Metal 1.2 |
+| Compiler for this kit | 5.7.4: Visual Studio 2022 17.14 or newer, Windows SDK 10.0.22621.0 or newer, .NET 8.0. MSVC 14.50 is not supported. 5.8.4: Visual Studio 2026 / MSVC 14.50 recommended, Visual Studio 2022 17.14 minimum | clang 20.1.8, native and cross-compile toolchain v26. The 5.7 notes require the SDL3 OS update. An unversioned Linux quickstart still prints clang 18.1.0; this kit follows the 5.7 notes and the 5.7–5.8 row of the Linux version history | 5.7.4: Xcode 15.2 minimum, 15.4 or newer recommended. 5.8.4: Xcode 26.0 minimum, 26.1.1 recommended. That page marks Xcode 26.4 incompatible |
+
+The unversioned Windows hardware page tells programmers to use Visual Studio 2026. That sentence is the current docs line. It does not replace the 5.7.4 compiler row. The current Mac page header writes "Sequoia 14" where its own version-history row writes "Sequoia 15"; the history row is the one used above. Windows on ARM64 can package a 5.8 game target. The editor is not supported on ARM64.
 
 ## Differences that affect a project built with this kit
 
@@ -33,6 +50,10 @@ Status: compiled from Epic's release notes (sources below), **not** checked agai
 | Linux | SDL2 → SDL3 starting with 5.7 | same | [5.7.4 hotfix] |
 | ARM64 Windows | — | Game targets only (`RunUAT BuildCookRun` can package them); the editor is not supported on ARM64 | [5.8 notes] |
 
+## Plugin updates and the skills that cite them
+
+Epic replaces plugin code inside a pinned hotfix without using `.uplugin` `Version` and `VersionName` as a hotfix counter. On the installed 5.7.4 and 5.8.4 trees those two fields are identical for all 39 allowlisted plugins, and they are not all 1 / 1.0 (PCG is Version 8, HairStrands is Version 2, Mutable's VersionName is 1.8.0, and several others use 0.1). The source digest differs for 38 of the 39 plugins. Iris is the one match. A skill that stores only VersionName cannot tell the two pins apart. `python tools/ue_plugin_fingerprint.py` hashes each allowlisted `.uplugin` plus its source files (C, C++, C#, shader and Python sources, skipping `Intermediate` and `Binaries`) and compares the digest to `tools/ue_plugin_fingerprints.json`. A mismatch names the catalog skills whose `plugin` field is that plugin. Those skills are stale until a person reviews them against the new plugin and restamps. The tool does not rewrite skill text, and a driver or RAM change does not change the digest.
+
 ## Unchanged for this kit
 
 Nothing in either set of notes changes the `RunUAT BuildCookRun` flags (`-build -cook -stage -pak -iostore -archive -utf8output -unattended`) or the `UnrealEditor-Cmd ... -ExecCmds="Automation RunTests ...; Quit" -unattended -nullrhi` call used by `.github/workflows/ci.yml` and the `ue-*` skills, so they are kept for both lines. No `.uplugin` field change was found in either set of notes. No Python interpreter version change for editor scripting was found in either set of notes - check `Engine/Binaries/ThirdParty/Python3` in the install.
@@ -41,7 +62,7 @@ Nothing in either set of notes changes the `RunUAT BuildCookRun` flags (`-build 
 
 - Epic does not state `BuildSettingsVersion.V7` / `EngineIncludeOrderVersion.Unreal5_8` in the 5.8 release notes; the values come from community posts (below).
 - The hotfix lists 5.7.1-5.7.3 and 5.8.1-5.8.2 were not reviewed item by item; 5.7.4 and 5.8.3 were read only for their headline notes.
-- Nothing here was compiled or run: no engine was launched.
+- No engine was launched and nothing was compiled. The desktop command file inventory was read from the installed trees; see [current-best-practices.md](current-best-practices.md).
 
 ## Sources
 
@@ -52,3 +73,7 @@ Nothing in either set of notes changes the `RunUAT BuildCookRun` flags (`-build 
 - 5.8.1 hotfix: https://forums.unrealengine.com/t/5-8-1-hotfix-released/2738864
 - 5.8.3 hotfix: https://forums.unrealengine.com/t/5-8-3-hotfix-released/2833315
 - [community-5.8] https://jakubpradeniak.com/posts/dev-notes/migrating-unreal-engine-5-8-cpp-project/ (not Epic)
+- Hardware, Windows (current docs; the Visual Studio 2026 sentence is not the 5.7.4 compiler): https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.7
+- Linux requirements, including the 5.7–5.8 version-history row (clang 20.1.8, toolchain v26): https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-requirements-for-unreal-engine?application_version=5.7
+- macOS requirements version history (5.6–5.7 and 5.8 rows). The 5.8 notes URL returned 403 on 2026-11-29, so the 5.8.4 Mac OS and Xcode cells follow this table, not a fresh read of the 5.8 notes: https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine?application_version=5.8
+- iOS quickstart labeled current UE 5.8 (Sequoia 15.x, Xcode 26.1.1) agrees with that 5.8 Mac row: https://dev.epicgames.com/documentation/en-us/unreal-engine/ios-ipados-tvos-quick-start-guide-for-unreal-engine?application_version=5.8

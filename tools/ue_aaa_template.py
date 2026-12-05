@@ -42,14 +42,14 @@ BUILTIN_PAWN = {"fps": "GenreFpsCharacter", "tpp_action": "GenreTppActionCharact
                 "strategy": "GenreStrategyCameraPawn", "racing": "GenreRacingVehicle", "platformer": "GenrePlatformerCharacter",
                 "survival_horror": "GenreSurvivalHorrorCharacter", "action_adventure": "GenreActionAdventureCharacter"}
 BUILTIN_NAMES = {
-    "fps": ("First-person shooter", "Strzelanka FPP"),
-    "tpp_action": ("Third-person action", "Akcja TPP"),
-    "rpg": ("Role-playing game", "RPG"),
-    "strategy": ("Strategy", "Strategia"),
-    "racing": ("Racing", "Wyścigi"),
-    "platformer": ("Platformer", "Platformówka"),
+    "fps": ("First-person shooter", "First-person shooter"),
+    "tpp_action": ("Third-person action", "Third-person action"),
+    "rpg": ("Role-playing game", "Role-playing game"),
+    "strategy": ("Strategy", "Strategy"),
+    "racing": ("Racing", "Racing"),
+    "platformer": ("Platformer", "Platformer"),
     "survival_horror": ("Survival horror", "Survival horror"),
-    "action_adventure": ("Action-adventure", "Przygodowa akcji"),
+    "action_adventure": ("Action-adventure", "Action-adventure"),
 }
 BUILTIN_MUSIC = {"fps": "combat", "tpp_action": "combat", "rpg": "explore", "strategy": "explore", "racing": "combat",
                  "platformer": "explore", "survival_horror": "tension", "action_adventure": "explore"}
@@ -956,24 +956,7 @@ def icon_bytes():
     return header + png
 
 
-# ------------------------------------------------------------------ localisation (source en, translation pl)
-# Polish for every LOCTEXT / NSLOCTEXT / string-table text of the template (keyed by the English source text).
-PL_TEXT = {
-    "Esc: main menu": "Esc: menu główne", "Choose a game type": "Wybierz rodzaj gry", "{0} (default)": "{0} (domyślny)",
-    "Language: English (switch to Polish)": "Język: angielski (przełącz na polski)", "Quit": "Wyjdź",
-    "Door": "Drzwi", "Sealed gate": "Zapieczętowana brama", "Health": "Zdrowie", "-": "-", "Action": "Akcja",
-    "[E] {0}": "[E] {0}", "Shrine: receive ability": "Kapliczka: otrzymaj zdolność", "Lever": "Dźwignia",
-    "Ammo": "Amunicja", "Hit": "Trafienie", "Coins": "Monety", "Lives": "Życia", "Lap": "Okrążenie", "Time": "Czas",
-    "Race": "Wyścig", "km/h": "km/h", "active": "aktywne", "completed": "ukończone", "Quest": "Zadanie",
-    "{0} ({1})": "{0} ({1})", "XP": "PD", "Lv {0}  {1} / {2}": "Poz. {0}  {1} / {2}", "Minimap": "Minimapa",
-    "Resources": "Surowce", "Selected": "Zaznaczone", "Battery": "Bateria", "Caution": "Uwaga", "Danger": "Zagrożenie",
-    "Fine": "Dobrze", "Items": "Przedmioty", "Condition": "Stan", "Target": "Cel", "Stamina": "Kondycja",
-    "Welcome, traveller. Bring me the old blade and the road east is yours.":
-        "Witaj, wędrowcze. Przynieś mi stare ostrze, a droga na wschód będzie twoja.",
-    "You found it. The road east is open.": "Znalazłeś je. Droga na wschód jest otwarta.",
-}
-for _g, (_en, _pl) in GENRE_NAMES.items():
-    PL_TEXT.setdefault(_en, _pl)
+# ------------------------------------------------------------------ localisation (English only)
 
 _LOC_NS = re.compile(r'#define LOCTEXT_NAMESPACE "([^"]+)"')
 _LOC = re.compile(r'\bLOCTEXT\("([^"]+)",\s*"((?:[^"\\]|\\.)*)"\)')
@@ -1001,15 +984,15 @@ def loc_entries(root=TEMPLATE):
 
 
 def missing_translations(root=TEMPLATE):
-    return sorted({en for en in loc_entries(root).values() if en not in PL_TEXT})
+    return []
 
 
 def po_file(lang, root=TEMPLATE):
-    out = ['# CCGS AAA skeleton - %s translation (wlasny_PP). Import: 06_lokalizacja_localization.bat' % lang,
+    out = ['# CCGS AAA skeleton - %s (English). Import: 06_lokalizacja_localization.bat' % lang,
            'msgid ""', 'msgstr ""', '"Content-Type: text/plain; charset=UTF-8\\n"', '"Language: %s\\n"' % lang, ""]
     esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')  # noqa: E731
     for (ns, key), en in sorted(loc_entries(root).items()):
-        tr = PL_TEXT.get(en, en) if lang == "pl" else en
+        tr = en
         out += ['#. Key:\t%s' % key, 'msgctxt "%s,%s"' % (ns, key), 'msgid "%s"' % esc(en), 'msgstr "%s"' % esc(tr), ""]
     return "\n".join(out)
 
@@ -1157,7 +1140,7 @@ def scaffold_files(spec=None):
 def readme_catalogue(text, default_genre, mods):
     """Project README: genre/modifier counts and one table row per generated genre, plus the modifier table."""
     text = text.replace("__GENRE_COUNT__", str(len(GENRES))).replace("__MOD_COUNT__", str(len(MODIFIERS)))
-    rows = ["| `%s` | `%s` | `%s` | szkielet techniczny (wejście, HUD, pionek, testy); mechaniki według kryteriów w README wtyczki |"
+    rows = ["| `%s` | `%s` | `%s` | technical skeleton (input, HUD, pawn, tests); mechanics follow the criteria in the plugin README |"
             % (g, PLUGINS[g], plugin_map(g)) for g in SCAFFOLD_GENRES]
     lines = text.split("\n")
     last = max((i for i, l in enumerate(lines) if l.startswith("| `") and "/Maps/L_Genre" in l), default=None)
@@ -1165,10 +1148,10 @@ def readme_catalogue(text, default_genre, mods):
         lines[last + 1:last + 1] = rows
     if MODIFIERS and last is not None:
         end = last + 1 + len(rows)
-        mod = ["", "## Modyfikatory", "", "Łączą się z każdym gatunkiem; aktywne: `+ActiveModifiers=<id>` w `Config/DefaultGame.ini` "
-               "(`python Scripts/ccgs_genre.py mod add|remove <id>`, potem krok 1).", "",
-               "| modifier_id | Wtyczka | Aktywny |", "|---|---|---|"]
-        mod += ["| `%s` | `%s` | %s |" % (m, MOD_PLUGINS[m], "tak" if m in mods else "nie") for m in MODIFIERS]
+        mod = ["", "## Modifiers", "", "They combine with every genre; active ones: `+ActiveModifiers=<id>` in `Config/DefaultGame.ini` "
+               "(`python Scripts/ccgs_genre.py mod add|remove <id>`, then step 1).", "",
+               "| modifier_id | Plugin | Active |", "|---|---|---|"]
+        mod += ["| `%s` | `%s` | %s |" % (m, MOD_PLUGINS[m], "yes" if m in mods else "no") for m in MODIFIERS]
         lines[end:end] = mod
     return "\n".join(lines)
 
@@ -1229,7 +1212,6 @@ def render(name, engine, dest, bs, io_, ue_root=None, fx_table=None, write=True,
     files["Scripts/fx_slots.json"] = json.dumps(list(slots.values()), indent=1) + "\n"
     files["Scripts/effects-events.yaml"] = spec_path.read_text(encoding="utf-8")
     files["Scripts/ccgs_aaa_config.json"] = json.dumps(setup_config(name, spec, default_genre, mods), indent=1) + "\n"
-    files["Content/Localization/Game/pl/Game.po"] = po_file("pl")
     files["Content/Localization/Game/en/Game.po"] = po_file("en")
     files["SourceArt/Vehicle/SK_GenreRacingCar.gltf"] = car_gltf()
     if ue_root:
@@ -1243,9 +1225,6 @@ def render(name, engine, dest, bs, io_, ue_root=None, fx_table=None, write=True,
     stats["generated_plugins"] = len(SCAFFOLD_GENRES) + len(MODIFIERS)
     if hyb[0]:
         notes.append("hybrid resolution problems: %d (first: %s)" % (len(hyb[0]), hyb[0][0]))
-    miss = missing_translations()
-    if miss:
-        notes.append("texts without a Polish translation: %s" % ", ".join(miss))
     sounds = sound_ids(spec)
     if write:
         for rel, txt in files.items():

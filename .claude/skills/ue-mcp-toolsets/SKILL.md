@@ -8,8 +8,8 @@ owners: [tools-programmer, engine-programmer]
 engine-pin: "Unreal Engine 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. The files in `references/` are copied unchanged (MIT, Copyright (c) 2026 Epic Games, Inc.) from EpicGames/unreal-engine-skills-for-claude-code-plugin; licence: `docs/third-party-licenses/LICENSE-unreal-engine-skills-for-claude-code-plugin-MIT.txt`, notice: `THIRD_PARTY_NOTICES.md`. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** tools-programmer, engine-programmer
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. The files in `references/` are copied unchanged (MIT, Copyright (c) 2026 Epic Games, Inc.) from EpicGames/unreal-engine-skills-for-claude-code-plugin; licence: `docs/third-party-licenses/LICENSE-unreal-engine-skills-for-claude-code-plugin-MIT.txt`, notice: `THIRD_PARTY_NOTICES.md`. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** tools-programmer, engine-programmer
 > **Pin:** Unreal Engine 5.8.4 only (not available on 5.7.4)
 
 # Authoring Unreal MCP toolsets (Toolset Registry)

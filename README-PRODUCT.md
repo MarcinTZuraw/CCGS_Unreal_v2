@@ -7,7 +7,7 @@ Product name: **CCGS for UE** (see `branding.json` and `docs/RELEASE-READINESS.m
 
 ## English
 
-A ready-to-use AI game studio for Claude Code, tuned for Unreal Engine 5.7.4 and 5.8.4: a hierarchy of 40 agents, 556 skills
+A ready-to-use AI game studio for Claude Code, tuned for Unreal Engine 5.7.4 and 5.8.4: a hierarchy of 39 agents, 557 skills
 (including `ue-*` Unreal skills), a daily journal with file locks so several agents never overwrite each other,
 a toolchain gate (agents are blocked until required programs are installed and logged in), and CI templates.
 
@@ -26,7 +26,7 @@ release builder), tests (`python tools/test_team.py` etc.), docs, spec (`docs/TE
 
 ## Polski
 
-Gotowe studio gier AI dla Claude Code, dostrojone do Unreal Engine 5.7.4 i 5.8.4: hierarchia 40 agentow, 556 skilli (w tym `ue-*`),
+Gotowe studio gier AI dla Claude Code, dostrojone do Unreal Engine 5.7.4 i 5.8.4: hierarchia 39 agentow, 557 skilli (w tym `ue-*`),
 dziennik pracy z blokadami plikow (agenci sie nie nadpisuja), bramka toolchain (agent czeka, az wymagane programy sa zainstalowane
 i zalogowane) oraz szablony CI.
 
@@ -40,4 +40,4 @@ i zalogowane) oraz szablony CI.
 Istniejacy projekt: `python tools/team-init.py --target <projekt>` (idempotentne, `--dry-run` dostepny).
 
 ## Licence / Licencja
-Based on [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) by Donchitos (MIT). Copyright holder of this edition: <set before sale>. Upstream MIT is preserved in `LICENSE` and `THIRD_PARTY_NOTICES.md`. Commercial end-user terms: see `LICENSE-COMMERCIAL-TEMPLATE.md` (template, not legal advice).
+Based on Claude Code Game Studios (MIT). Copyright (c) 2026 CCGS and Copyright (c) 2026 DCSTUDIOGAM3. The MIT text stays in `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`. Commercial end-user terms: see `LICENSE-COMMERCIAL-TEMPLATE.md` (template, not legal advice).

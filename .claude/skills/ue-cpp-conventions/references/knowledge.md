@@ -10,8 +10,8 @@ license: MIT
 engine-pin: "Unreal Engine 5.8"
 ---
 
-> **Właściciele / owners:** lead-programmer, unreal-specialist, gameplay-programmer
-> Pin: **UE 5.8**. Pełny gameplay framework → `ue5-cpp-programmer`.
+> **Owners:** lead-programmer, unreal-specialist, gameplay-programmer
+> Pin: **UE 5.8**. Full gameplay framework → `ue5-cpp-programmer`.
 
 # UE C++ conventions (studio)
 

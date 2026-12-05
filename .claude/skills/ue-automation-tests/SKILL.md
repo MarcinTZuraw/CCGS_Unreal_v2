@@ -57,6 +57,26 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/story-done`.
 
+## Execution pack: Gauntlet controller data (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Plugin module | `Gauntlet` (one module); public headers `GauntletModule.h`, `GauntletTestController.h`, `GauntletTestControllerBootTest.h`, `GauntletTestControllerErrorTest.h` | same | `Engine/Plugins/Experimental/Gauntlet/Source/Gauntlet/Public` |
+| Controller selection | `-gauntlet=<Name>[,<Name>]`: loads every `UGauntletTestController` subclass whose class name equals `<Name>` or ends with `<Name>Controller` or `Controller<Name>` (so `-gauntlet=BootTest` finds `UGauntletTestControllerBootTest`) | same | `Private/GauntletModule.cpp` `LoadControllers` |
+| Timing parameters | `-gauntlet.heartbeatperiod=`, `-gauntlet.screenshotperiod=`, `-gauntlet.tickrate=` (tick default 1.0 s) | same | `GauntletModule.cpp` `PerformInitialization` |
+| Controller hooks (`UGauntletTestController`) | `OnInit`, `OnPreMapChange`, `OnPostMapChange`, `OnTick`, `OnStateChange`; helpers `GetFirstPlayerController`, `GetCurrentState`, `GetTimeInCurrentState`, `GetCurrentMap`, `MarkHeartbeatActive`, static `EndTest(ExitCode)` | same | `GauntletTestController.h` |
+| Engine automation tests in the plugin | none | none | plugin sources |
+
+A project Gauntlet test has two halves: a C++ controller in a project module (a `UGauntletTestController` subclass that calls `EndTest(0)` on success and a non-zero code on failure) and a C# test on the UAT side. Run it with `python .claude/skills/ue-headless-tests/scripts/run_tests.py --mode gauntlet --gauntlet-test "<Test>"`; the controller name reaches the game through `-gauntlet=<Name>`.
+
+Proof line written by the controller before `EndTest`:
+
+`CCGS_GAUNTLET pin=<5.7.4|5.8.4> controller=<class> map=<map> exit=<code> heartbeats=<int>`
+
+FAIL when `exit` is not 0, when the line is missing, or when the runner reports a crash. `heartbeats` counts the `MarkHeartbeatActive` calls, so a run with `heartbeats=0` shows the controller never reached a meaningful state.
+
+Genre profiles (from `.claude/docs/genres/genres.json`): every genre lists `ue-automation-tests` in its common skills; `puzzle` also uses it for the system "Solvability checks". Each genre defines its own `automation_test_prefix` (for example `Mod.open_world.` for that modifier).
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -98,6 +118,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Tests run headless from the command line
 - [ ] Each test has a clear assertion
 - [ ] Failures include logs
+- [ ] The Gauntlet controller class name matches the `-gauntlet=` value by the rule in `LoadControllers`, and `CCGS_GAUNTLET` reports `exit=0`
+- [ ] Test names use the genre's `automation_test_prefix` from `genres.json`
 
 ### 6. Availability per engine pin
 
@@ -110,6 +132,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
 - 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- Both pins: a `-gauntlet=` value that matches no `UGauntletTestController` subclass loads no controller, so the run proves nothing; check that the controller started in the log.
+- Both pins: the Gauntlet plugin has no automation tests of its own; its proof is always a project controller and its `CCGS_GAUNTLET` line.
 
 ### 8. Sources
 
@@ -118,4 +142,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `tools/team.py`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Experimental/Gauntlet/Source/Gauntlet/Public/GauntletTestController.h`, `Private/GauntletModule.cpp`; repository `.claude/skills/ue-headless-tests/scripts/run_tests.py`, `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

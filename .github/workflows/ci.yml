@@ -42,7 +42,6 @@ jobs:
           python tools/test_concurrency.py
           python tools/test_ask.py
           python tools/test_agent_mech.py
-          python tools/test_wgl.py
           python tools/test_boundaries.py
           python tools/test_memory_levels.py
           python tools/test_governance.py

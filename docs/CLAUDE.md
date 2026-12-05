@@ -30,4 +30,4 @@ ADR Dependencies, Engine Compatibility, GDD Requirements Addressed
 Version-pinned engine API snapshots. **Always check here before using any
 engine API** — the LLM's training data predates the pinned engine version.
 
-Current engine: see `docs/engine-reference/<engine>/VERSION.md` (`godot`)
+Current engine: see `docs/engine-reference/unreal/VERSION.md` (UE 5.7.4 / 5.8.4)

@@ -226,7 +226,7 @@ None. `/setup-engine` is a technical configuration skill. No director gates appl
 ## Coverage Notes
 
 - Godot C# and Both follow Case 1 with the A1/A2/A3 variants from
-  `references/godot-language-config.md`; not separately tested.
+  This edition configures Unreal Engine 5.7.4 and 5.8.4 only.
 - The `refresh` and `upgrade` subcommands (Sections 10–11) are not tested here.
 - Section 6 is a lookup against the skill's own coverage table, asserted in
   Case 1. The Section 7 reference docs for a version with no reference set yet

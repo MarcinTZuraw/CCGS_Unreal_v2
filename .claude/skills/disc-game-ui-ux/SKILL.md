@@ -1,6 +1,6 @@
 ---
 name: disc-game-ui-ux
-description: "Engine-neutral design rules for game HUDs and menus: anchors and containers, scaling, safe areas, gamepad focus, HUDs driven by events instead of polling, and accessibility minimums. Use for menus, health bars or inventory screens that break on ultrawide or phones. Pair with `godot-ui-control` or `roblox-ui`. Not for button juice (`game-feel`) or rebinding"
+description: "Engine-neutral design rules for game HUDs and menus: anchors and containers, scaling, safe areas, gamepad focus, HUDs driven by events instead of polling, and accessibility minimums. Use for menus, health bars or inventory screens that break on ultrawide or phones. Pair with the Unreal UI skill the index returns. Not for button juice (`game-feel`) or rebinding"
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -12,8 +12,8 @@ upstream-name: game-ui-ux
 engine-pin: "Unreal Engine 5.8"
 ---
 
-> **Źródło / Source:** adapted from `game-ui-ux` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `disc-game-ui-ux`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** ux-designer, ui-programmer, ue-umg-specialist
+> **Source:** adapted from `game-ui-ux` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. License text and NOTICE: `docs/third-party-licenses/`. Changes: name `disc-game-ui-ux`, frontmatter CCGS (`owners`, `source`, `license`), references. Knowledge pinned to **UE 5.8** — if this conflicts with `docs/engine-reference/unreal/` the project reference wins.
+> **Owners:** ux-designer, ui-programmer, ue-umg-specialist
 
 # Game UI/UX
 

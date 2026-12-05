@@ -1,53 +1,53 @@
-# Katalog świata i danych
+# World and data catalog
 
-Sprawdzenie z 15 listopada 2026. Katalog poleceń `cfa` nie jest zainstalowany.
+Checked on 15 November 2026. The `cfa` command catalog is not installed.
 
-To jeden zrzut CodeFizz Editor Agent: Mutable, roślinność proceduralna, krajobraz, partycja świata, Enhanced Input, zarządzanie zasobami, zasoby danych, właściwości, widżety UMG, tabele danych i krzywe. CodeFizz zostaje poza zestawem. Opis tamtej odmowy: [UNREALMCP.md](UNREALMCP.md). Reguły planu i grafów zostają w [EDYTOR-POLECENIA.md](EDYTOR-POLECENIA.md). Żaden samouczek stąd nie tworzy postaci, drzewa, rzeki, akcji wejścia ani tabeli.
+This is one dump of CodeFizz Editor Agent: Mutable, procedural vegetation, landscape, world partition, Enhanced Input, asset management, data assets, properties, UMG widgets, data tables, and curves. CodeFizz stays outside the kit. The description of that refusal: [UNREALMCP.md](UNREALMCP.md). Blueprint and graph rules stay in [EDYTOR-POLECENIA.md](EDYTOR-POLECENIA.md). No tutorial from here creates a character, a tree, a river, an input action, or a table.
 
-## Co zostaje
+## What stays
 
-Zostają reguły silnika na linii 5.8 (UE 5.8.4). Nie powstaje z nich żaden zasób.
+Engine rules on the 5.8 line (UE 5.8.4) stay. No asset is created from them.
 
-Mutable, właściciel `technical-artist`:
+Mutable, owner `technical-artist`:
 
-- Obiekt konfigurowalny jest przepisem. Instancja trzyma jedną wartość na parametr i buduje z niej siatkę szkieletową.
-- Siatka szkieletowa dochodzi do komponentu łańcuchem czterech węzłów. Piny wyjściowe węzła siatki pojawiają się po ustawieniu siatki. Błędne łącze kończy się błędem.
-- Kompilacja idzie od obiektu bazowego na zewnątrz i zamienia graf na parametry. Węzeł parametru bez połączenia z bazą kompiluje się i nie daje parametru.
-- Opcje grupy obiektów rozstrzyga kompilacja rodzica. Dwa komponenty o tej samej nazwie kompilują się, a przy budowie postaci kończą się błędem aktualizacji. Ta sama nazwa ich nie scala.
-- Polecenia Mutable z tego katalogu wymagają 5.8. Na 5.6 i 5.7 zwracają nazwę wersji i niczego nie zmieniają. Pin jest 5.8, więc bramka wersji się zgadza. Katalog wtyczki nie włącza.
+- A customizable object is a recipe. An instance holds one value per parameter and builds a skeletal mesh from it.
+- A skeletal mesh reaches the component through a chain of four nodes. The mesh node's output pins appear after the mesh is set. A bad link ends in an error.
+- Compilation goes from the base object outward and turns the graph into parameters. A parameter node with no link to the base compiles and does not yield a parameter.
+- Object-group options are resolved by the parent compilation. Two components with the same name compile, and building the character ends in an update error. The same name does not merge them.
+- Mutable commands from this catalog require 5.8. On 5.6 and 5.7 they return the version name and change nothing. The pin is 5.8, so the version gate agrees. The plugin catalog does not enable it.
 
-Roślinność proceduralna, właściciel `technical-artist`:
+Procedural vegetation, owner `technical-artist`:
 
-- Zasób roślinności proceduralnej jest grafem PCG. Węzeł roślinności jest węzłem ustawień PCG. Osobnego polecenia dodawania węzła dla roślinności nie ma.
-- Właściwości growera bywają warunkowe. Ustawienie właściwości spoza warunku kompiluje się i nic nie robi. Odczyt węzła poprzedza zapis.
-- `GrowthCycles` startuje od 1, a 1 daje goły kolec. Długość segmentu zmienia wysokość względem rozgałęzienia.
-- Własna tablica profili ładowarki jest lustrem. Pin wyjściowy pojawia się po przypisaniu zasobu i nosi nazwę profilu.
-- Eksport liści Nanite jest domyślnie włączony i zapisuje liście jako złożenia, a nie geometrię. Sukces eksportu sprawdza się po liście utworzonych zasobów. Polecenia roślinności z tego katalogu wymagają 5.8 i na 5.6 oraz 5.7 niczego nie zmieniają.
+- A procedural vegetation asset is a PCG graph. A vegetation node is a PCG settings node. There is no separate command for adding a vegetation node.
+- Grower properties are sometimes conditional. Setting a property outside the condition compiles and does nothing. A node read comes before a write.
+- `GrowthCycles` starts at 1, and 1 gives a bare spike. Segment length changes height relative to the branch.
+- A custom loader profile array is a mirror. The output pin appears after the asset is assigned and carries the profile name.
+- Nanite foliage export is on by default and saves foliage as assemblies, not as geometry. Export success is checked against the list of created assets. Vegetation commands from this catalog require 5.8 and change nothing on 5.6 and 5.7.
 
-Krajobraz i partycja świata, właściciel `level-designer`:
+Landscape and world partition, owner `level-designer`:
 
-- Rozmiar krajobrazu jest iloczynem liczby komponentów i kwadratów na komponent. Rozmiar, którego projekt nie udźwignie, jest odrzucany.
-- W 5.6 krajobraz powstaje bez warstw edycji, dopóki flaga nie jest ustawiona przed importem. Bez nich pędzel rzeźbienia i krzywe nic nie robią. W 5.7 i 5.8 warstwy edycji są zawsze. Pin jest 5.8.
-- Większość poziomu z partycją świata jest niezaładowana. Zwykłe szukanie aktorów nie widzi aktorów strumieniowanych na zewnątrz. Zniknięty aktor bywa tylko zwolniony. Opis aktora, z klasą, granicami i warstwami danych, jest dostępny także wtedy, gdy aktora nie ma w pamięci.
-- Aktor ładowany przestrzennie wypływa z pamięci. Aktor zawsze załadowany zostaje. Tryb zawsze załadowany pasuje do małego aktora, który ma zostać. Do licznego zestawu nie pasuje.
-- Niezaładowana warstwa danych czasu wykonania w edytorze sprawia, że edycja pomija wszystkich jej aktorów. Przynależność liczy się z opisów, więc niezaładowani aktorzy nadal się liczą.
-- HLOD jest tym, co widać tam, gdzie prawdziwi aktorzy nie są załadowani. Łańcuch rodziców między warstwami HLOD daje więcej niż jeden poziom szczegółowości. Typy na linii 5.8 to Instancing, MeshMerge, MeshSimplify, MeshApproximate, Custom i CustomHLODActor. Nieznany typ odpada względem listy, którą ma ten silnik.
-- Nazwana siatka środowiska wykonawczego wymaga hasza partycji, który takie siatki ma.
-- Konstruktory partycji na 5.7 i 5.8 to HLOD, minimapa, nawigacja, roślinność, siatki spline, oświetlenie statyczne, wirtualna tekstura czasu wykonania i krajobraz. Trwają od minut do godzin i blokują edytor. Przed uruchomieniem jest raport, co konstruktor zrobi.
+- Landscape size is the product of the component count and the quads per component. A size the project cannot carry is rejected.
+- In 5.6 a landscape is created without edit layers until the flag is set before import. Without them the sculpt brush and curves do nothing. In 5.7 and 5.8 edit layers are always present. The pin is 5.8.
+- Most of a level with world partition is unloaded. An ordinary actor search does not see actors streamed out. A vanished actor may only have been released. An actor description, with class, bounds, and data layers, is available even when the actor is not in memory.
+- A spatially loaded actor leaves memory. An always-loaded actor stays. Always-loaded fits a small actor that should stay. It does not fit a large set.
+- An unloaded runtime data layer in the editor makes an edit skip all of its actors. Membership is counted from descriptions, so unloaded actors still count.
+- HLOD is what is visible where the real actors are not loaded. A parent chain between HLOD layers gives more than one level of detail. Types on the 5.8 line are Instancing, MeshMerge, MeshSimplify, MeshApproximate, Custom, and CustomHLODActor. An unknown type drops out against the list this engine has.
+- A named runtime environment mesh requires a partition hash that has such meshes.
+- Partition builders on 5.7 and 5.8 are HLOD, minimap, navigation, vegetation, spline meshes, static lighting, runtime virtual texture, and landscape. They run from minutes to hours and block the editor. Before a run there is a report of what the builder will do.
 
-Wejście, widżety i dane:
+Input, widgets, and data:
 
-- Akcja Enhanced Input ma typ wartości Boolean, Axis1D, Axis2D albo Axis3D. Kontekst mapowania jest osobnym zasobem. Właściciel wzorca zostaje `gameplay-programmer`.
-- Komponent UI `UUIComponent` na widżecie jest w tym katalogu tylko dla 5.8. Na 5.6 i 5.7 polecenie zwraca błąd. Właściciel wzorca zostaje `ue-umg-specialist`. Widżet nadal musi być zmienną, zanim zdarzenie powiązane może się do niego odwołać.
-- Wiersz tabeli danych jest strukturą z `FTableRowBase` albo strukturą Blueprint. Pusta krzywa typu float, vector albo linear color nie ma kluczy. `EaseCurveLibrary` od 5.7 jest zwykłym zasobem danych, więc linia 5.8 ją obejmuje.
-- Przeniesienie albo usunięcie wielu zasobów najpierw sprawdza każdą ścieżkę. Jeden błąd zatrzymuje całą partię i nic nie przenosi. Zasób, do którego coś się odwołuje, zostaje do osobnej zgody.
+- An Enhanced Input action has a value type of Boolean, Axis1D, Axis2D, or Axis3D. A mapping context is a separate asset. The pattern owner is `gameplay-programmer`.
+- The UI component `UUIComponent` on a widget is in this catalog for 5.8 only. On 5.6 and 5.7 the command returns an error. The pattern owner is `ue-umg-specialist`. The widget must still be a variable before a bound event can refer to it.
+- A data-table row is a struct with `FTableRowBase` or a Blueprint struct. An empty curve of type float, vector, or linear color has no keys. `EaseCurveLibrary` from 5.7 is an ordinary data asset, so the 5.8 line includes it.
+- Moving or deleting many assets checks each path first. One error stops the whole batch and moves nothing. An asset that something refers to stays until separate consent.
 
-## Co idzie do kubła
+## What is left out
 
-Reszta katalogu nie wchodzi do zestawu i nie jest treścią projektu.
+The rest of the catalog does not enter the kit and is not project content.
 
-- Wszystkie polecenia `cfa`, w tym generowanie terenu, rzek, liści, światła, nawigacji i konstruktorów partycji.
-- Umiejętności AI, które same składają postać, drzewo albo krajobraz.
-- Nazwy z przykładów: `CO_Hero`, `SK_Body`, `CO_Jacket`, `CO_Pullover`, `PV_Oak`, `PPD_Oak`, `River_Main`, `FT_Pine`, `SM_Pine`, `WaterZone_Main`, `IA_Jump`, `IA_Move`, `IMC_Default`, `IMC_Vehicle`, `WBP_Menu`, `WBP_HUD`, `DT_Items`, `IronOre`, `CT_Damage`, `C_Speed`, `HLOD_Far`, `DL_Vegetation`.
+- All `cfa` commands, including generating terrain, rivers, foliage, light, navigation, and partition builders.
+- AI skills that assemble a character, a tree, or a landscape on their own.
+- Names from the examples: `CO_Hero`, `SK_Body`, `CO_Jacket`, `CO_Pullover`, `PV_Oak`, `PPD_Oak`, `River_Main`, `FT_Pine`, `SM_Pine`, `WaterZone_Main`, `IA_Jump`, `IA_Move`, `IMC_Default`, `IMC_Vehicle`, `WBP_Menu`, `WBP_HUD`, `DT_Items`, `IronOre`, `CT_Damage`, `C_Speed`, `HLOD_Far`, `DL_Vegetation`.
 
-To nie zmienia pinu. Nie dopisuje sektorów, geografii ani tekstu świata.
+This does not change the pin. It does not add sectors, geography, or world text.

@@ -1,88 +1,88 @@
-# Prompty agenta `devops-engineer`
+# Prompts for agent `devops-engineer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## devops-engineer-01
 
 - **Skill:** `ue-headless-tests`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `.claude/skills/ue-headless-tests/scripts/run_tests.py`
-- **Kontekst:** Zapis skillu headless mówi, że -nullrhi wywala edytor 5.7.4 komunikatem Null assigned to TNotNull, nawet na pustym projekcie.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko flagi w skrypcie run_tests.py i w skillu ue-headless-tests: czy obie linie 5.7.4 i 5.8.4 dostają `-RenderOffScreen`, czy gdziekolwiek zostaje `-nullrhi`, oraz czy przy teście dźwięku pojawia się `-nosound` zamiast `-muteaudio`. Poza zakresem jest uruchomienie edytora, zmiana skryptu w repozytorium Desktop i używanie `-nullrhi` „dla próby”.
-- **Wejście:** Plik run_tests.py, .claude/skills/ue-headless-tests/SKILL.md i tools/test_ue_headless_tests.py. Silnik nie startuje.
-- **Kryterium sukcesu:** Raport cytuje każdą linię z `-nullrhi`, `-RenderOffScreen`, `-nosound` i `-muteaudio`. Dla 5.7.4 i 5.8.4 podaje, czy flaga jest zgodna z zasadą. Rozjazd jest oznaczony jako dotyczy, nie jest cicho poprawiany w tym prompcie w kopii Desktop.
+- **Verb:** Verify
+- **Place:** `.claude/skills/ue-headless-tests/scripts/run_tests.py`
+- **Context:** The headless skill record says that -nullrhi crashes the 5.7.4 editor with the message Null assigned to TNotNull, even on an empty project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only the flags in the script run_tests.py and in the skill ue-headless-tests: whether both lines 5.7.4 and 5.8.4 get `-RenderOffScreen`, whether `-nullrhi` remains anywhere, and whether a sound test gets `-nosound` instead of `-muteaudio`. Out of scope is starting the editor, changing the script in the Desktop repository, and using `-nullrhi` "just to try".
+- **Input:** The file run_tests.py, .claude/skills/ue-headless-tests/SKILL.md, and tools/test_ue_headless_tests.py. The engine does not start.
+- **Success criterion:** The report quotes every line with `-nullrhi`, `-RenderOffScreen`, `-nosound`, and `-muteaudio`. For 5.7.4 and 5.8.4 it states whether the flag agrees with the rule. A mismatch is marked as a concern; it is not quietly fixed in this prompt in the Desktop copy.
 
-### Punkty
+### Points
 
-1. Wyszukaj w skrypcie i w skillu flagi `-nullrhi` oraz `-RenderOffScreen`. Kryterium: każda obecność ma ścieżkę i numer linii albo cytat.
-2. Sprawdź gałąź 5.8 bez `--render`. Kryterium: jeśli skrypt nadal wybiera `-nullrhi`, werdykt jest CONCERNS albo FAIL względem zasady, nie PASS.
-3. Sprawdź `-nosound` i `-muteaudio`. Kryterium: przy teście dźwięku brak `-muteaudio` albo obecność `-nosound` jest oznaczona.
+1. Search the script and the skill for the flags `-nullrhi` and `-RenderOffScreen`. Criterion: every presence has a path and a line number, or a quote.
+2. Check the 5.8 branch without `--render`. Criterion: if the script still chooses `-nullrhi`, the verdict is CONCERNS or FAIL against the rule, not PASS.
+3. Check `-nosound` and `-muteaudio`. Criterion: on a sound test, a missing `-muteaudio` or the presence of `-nosound` is marked.
 
 ## devops-engineer-02
 
 - **Skill:** `toolchain-check`
-- **Czasownik:** Sporządź
-- **Miejsce:** `production/toolchain.json`
-- **Kontekst:** Ścieżki instalacji silnika nie są zapisane w repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko odczyt konfiguracji toolchainu i raport braków: nieprzypisane kategorie, niepotwierdzone logowania, agenci bez programu. Poza zakresem jest instalacja programów, potwierdzanie logowania za użytkownika i wpisywanie ścieżek silnika do repozytorium.
-- **Wejście:** production/toolchain.json, docs/TOOLCHAIN.md, tools/toolchain.py i skill toolchain-check. Wpisy z poza repozytorium nie są zgadywane.
-- **Kryterium sukcesu:** Raport ma listę kategorii z werdyktem komplet / brak / NOT ASSESSED. Żaden instalator nie został uruchomiony. Ścieżka silnika nie trafia do pliku w repozytorium.
+- **Verb:** Draft
+- **Place:** `production/toolchain.json`
+- **Context:** Engine install paths are not recorded in the repository.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a read of the toolchain configuration and a report of gaps: unassigned categories, unconfirmed logins, agents without a program. Out of scope is installing programs, confirming a login for the user, and writing engine paths into the repository.
+- **Input:** production/toolchain.json, docs/TOOLCHAIN.md, tools/toolchain.py, and the toolchain-check skill. Entries from outside the repository are not guessed.
+- **Success criterion:** The report has a category list with a verdict complete / missing / NOT ASSESSED. No installer was started. An engine path does not land in a file in the repository.
 
-### Punkty
+### Points
 
-1. Odczytaj production/toolchain.json i porównaj z kategoriami opisanymi w docs/TOOLCHAIN.md. Kryterium: każda kategoria ma werdykt i źródło.
-2. Oznacz wpisy, których nie da się potwierdzić bez logowania albo bez maszyny użytkownika. Kryterium: taki wpis jest NOT ASSESSED, nie FAIL z domysłu.
+1. Read production/toolchain.json and compare it with the categories described in docs/TOOLCHAIN.md. Criterion: every category has a verdict and a source.
+2. Mark entries that cannot be confirmed without a login or without the user's machine. Criterion: such an entry is NOT ASSESSED, not FAIL from a guess.
 
 ## devops-engineer-03
 
 - **Skill:** `ue-build-package`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/ue-build-package/SKILL.md`
-- **Kontekst:** Skrypty i kompilacja Live Coding pytają użytkownika. Auto-approve zostaje wyłączone.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko spis komend UBT, UAT BuildCookRun, pakowania pak/IoStore i incremental cook z skillu, z punktami w których start czeka na zgodę na skrypt, osobno dla pinu 5.7.4 i 5.8.4. Poza zakresem jest uruchomienie budowania, cooka, pakowania i Live Coding.
-- **Wejście:** Skill ue-build-package, tools/ue_engine_path.py i project.yaml (linia silnika, bez ścieżki instalacji).
-- **Kryterium sukcesu:** Lista komend jest przypisana do pinu. Przy każdej komendzie jest jasne: czeka na zgodę albo jest tylko odczytem. Żadna komenda budująca nie została wykonana.
+- **Verb:** List
+- **Place:** `.claude/skills/ue-build-package/SKILL.md`
+- **Context:** Scripts and Live Coding compilation ask the user. Auto-approve stays off.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only the list of UBT commands, UAT BuildCookRun, pak/IoStore packaging, and incremental cook from the skill, with the points where a start waits for consent for a script, separately for pin 5.7.4 and 5.8.4. Out of scope is starting a build, a cook, packaging, and Live Coding.
+- **Input:** The ue-build-package skill, tools/ue_engine_path.py, and project.yaml (the engine line, without an install path).
+- **Success criterion:** The command list is assigned to a pin. For each command it is clear: it waits for consent, or it is only a read. No build command was executed.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu kroki build, cook i package. Kryterium: każdy krok ma nazwę narzędzia (UBT albo UAT) i pin.
-2. Oznacz kroki, które uruchamiają proces silnika albo Live Coding. Kryterium: te kroki mają warunek zgody i w tym prompcie pozostają niewykonane.
-3. Dodaj flagi bezokienkowe, jeśli skill opisuje start edytora albo commandletu. Kryterium: w opisie jest `-RenderOffScreen`, a nie `-nullrhi`.
+1. List from the skill the build, cook, and package steps. Criterion: every step has a tool name (UBT or UAT) and a pin.
+2. Mark the steps that start an engine process or Live Coding. Criterion: those steps have a consent condition and stay unexecuted in this prompt.
+3. Add the windowless flags if the skill describes starting the editor or a commandlet. Criterion: the description has `-RenderOffScreen`, and not `-nullrhi`.
 
 ## devops-engineer-04
 
 - **Skill:** `safe-delete`
-- **Czasownik:** Potwierdź
-- **Miejsce:** `.claude/skills/safe-delete/SKILL.md`
-- **Kontekst:** Alarm kasowania nie jest wykonywany.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko procedura skillu safe-delete: przeniesienie do _DO_USUNIECIA/ z manifestem, bez trwałego usunięcia i bez kosza. Poza zakresem jest kasowanie plików, opróżnianie katalogu i wykonywanie kroku, na który nie ma zgody.
-- **Wejście:** Skill safe-delete oraz informacja, czy katalog _DO_USUNIECIA/ w ogóle istnieje w kopii roboczej. Ten prompt nic z niego nie usuwa.
-- **Kryterium sukcesu:** Werdykt potwierdza, że skill przenosi zamiast kasować, a trwałe usunięcie zostaje wyłącznie po stronie użytkownika. W tym przebiegu nie usunięto żadnego pliku.
+- **Verb:** Confirm
+- **Place:** `.claude/skills/safe-delete/SKILL.md`
+- **Context:** A delete alarm is not executed.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the safe-delete skill procedure: a move to _DO_USUNIECIA/ with a manifest, without permanent deletion and without the recycle bin. Out of scope is deleting files, emptying a directory, and executing a step for which there is no consent.
+- **Input:** The safe-delete skill and whether the directory _DO_USUNIECIA/ exists at all in the working copy. This prompt deletes nothing from it.
+- **Success criterion:** The verdict confirms that the skill moves instead of deleting, and that permanent deletion stays only on the user's side. No file was deleted in this run.
 
-### Punkty
+### Points
 
-1. Odczytaj z skillu ścieżkę docelową i wymóg manifestu. Kryterium: cytat zawiera _DO_USUNIECIA/ i manifest.
-2. Wypisz, co skill zostawia użytkownikowi (kosz, trwałe usunięcie). Kryterium: te kroki są oznaczone jako zakazane dla agenta.
-3. Zatrzymaj się przed każdym przeniesieniem, jeśli nie było zgody. Kryterium: brak zgody zostaje brakiem zmiany na dysku.
+1. Read from the skill the destination path and the manifest requirement. Criterion: the quote contains _DO_USUNIECIA/ and a manifest.
+2. List what the skill leaves to the user (the recycle bin, permanent deletion). Criterion: those steps are marked as forbidden for the agent.
+3. Stop before every move if there was no consent. Criterion: lack of consent remains no change on disk.
 
 ## devops-engineer-05
 
 - **Skill:** `ue-source-control`
-- **Czasownik:** Sprawdź
-- **Miejsce:** `.gitignore`
-- **Kontekst:** Binariów nie ma w tym repozytorium zestawu, a kopia 1:1 nie leży w tym repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko odczyt .gitignore i .gitattributes pod kątem reguł Git LFS, ignorowania binariów Unreal i typowych katalogów silnika opisanych w skillu ue-source-control. Poza zakresem jest zmiana hooków, push, commit i konfiguracja Perforce.
-- **Wejście:** .gitignore, .gitattributes i .claude/skills/ue-source-control/SKILL.md.
-- **Kryterium sukcesu:** Raport zestawia reguły oczekiwane przez skill z liniami, które już są w obu plikach. Braki są listą, nie cichą edycją. Żaden commit ani push nie powstał.
+- **Verb:** Check
+- **Place:** `.gitignore`
+- **Context:** There are no binaries in this set repository, and a 1:1 copy does not lie in this repository.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a read of .gitignore and .gitattributes for Git LFS rules, ignoring Unreal binaries, and the typical engine directories described in the skill ue-source-control. Out of scope is changing hooks, a push, a commit, and Perforce configuration.
+- **Input:** .gitignore, .gitattributes, and .claude/skills/ue-source-control/SKILL.md.
+- **Success criterion:** The report collates the rules expected by the skill with the lines that are already in both files. Gaps are a list, not a silent edit. No commit and no push was created.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu wymagane wzorce ignore i LFS. Kryterium: lista pochodzi ze skillu.
-2. Porównaj je z .gitignore i .gitattributes. Kryterium: każdy wzorzec ma status jest / brak / nie dotyczy.
+1. List from the skill the required ignore and LFS patterns. Criterion: the list comes from the skill.
+2. Compare them with .gitignore and .gitattributes. Criterion: every pattern has a status present / missing / does not apply.

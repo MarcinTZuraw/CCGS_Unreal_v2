@@ -10,8 +10,8 @@ license: MIT
 engine-pin: "Unreal Engine 5.8"
 ---
 
-> **Właściciele / owners:** ue-blueprint-specialist, unreal-specialist, lead-programmer
-> Pin: **UE 5.8**. Szczegóły API C++ → `ue5-cpp-programmer`; grafy BP → `ue5-blueprint-specialist`.
+> **Owners:** ue-blueprint-specialist, unreal-specialist, lead-programmer
+> Pin: **UE 5.8**. C++ API detail → `ue5-cpp-programmer`; BP graphs → `ue5-blueprint-specialist`.
 
 # Blueprint ↔ C++ boundary (UE 5.8)
 
@@ -37,6 +37,6 @@ engine-pin: "Unreal Engine 5.8"
 
 If server-critical or hot → C++ (see `ue5-cpp-programmer`). If designer-facing and cosmetic → BP (see `ue5-blueprint-specialist`).
 
-## kanon note
+## Reuse note
 
-Nie twórz od nowa meshy/Blueprintów/uassetów, gdy istnieją w `SourceArt` / KEEP — spasuj `ItemId` i istniejące hooki. Cooked paków nie montuj jako rdzenia projektu.
+Do not create meshes/Blueprints/uassets from scratch when they already exist in `SourceArt` / KEEP — fit the `ItemId` and the existing hooks. Do not mount cooked packs as the project core.

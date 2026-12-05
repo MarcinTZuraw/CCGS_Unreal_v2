@@ -1,123 +1,107 @@
-# PROJECT_TRUTH
-
-Jedyna zatwierdzona wersja stanu projektu. Dziennik, raport trzech poziomów, czat i propozycja w luce nie są prawdą, dopóki dyrekcja nie wpisze ich tutaj i nie zatwierdzi skrótu w `production/truth/approval.json`.
-
-Sprawdzenie: `python tools/team.py truth check`. Po zmianie tego pliku skrót przestaje się zgadzać, aż dyrekcja albo `user` wykona `python tools/team.py truth approve --by <kto>`.
-
-## Silnik
-
-Dwa w pełni wspierane silniki: Unreal Engine **5.7.4** i Unreal Engine **5.8.4**. Decyzja użytkownika z 16 listopada 2026: „CCGS MA W PEŁNI OBSŁUGIWAĆ OBA SILNIKI”; druga linia to dokładnie 5.8.4. Projekt wybiera jedną linię w [project.yaml](project.yaml) (`engine.version` "5.7" albo "5.8"). Źródła: [docs/engine-reference/unreal/VERSION.md](docs/engine-reference/unreal/VERSION.md) i [ENGINE-COMPATIBILITY.md](docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md). Ścieżki instalacji silnika nie są zapisane w repozytorium.
-
-Luka [production/gaps/GAP-001-pin-silnika.md](production/gaps/GAP-001-pin-silnika.md) jest zamknięta tą decyzją. Zapisy niżej mówiące o linii 5.8 sprawdzono dla 5.8. Dla 5.7.4 nie są faktem, dopóki ktoś ich nie sprawdzi. Listy wtyczek dla każdego silnika (`project.yaml` `engine_plugins`) są puste do decyzji użytkownika.
-
-## Dyrekcja projektu
-
-Nadzór nad całością, priorytety, decyzje i zgodność z wizją gry.
-
-Członkowie: `creative-director`, `technical-director`, `producer`. Przewodniczący zapisów operacyjnych: `producer`. Wszyscy trzej dostają wyniki WuGieL.
-
-Tylko dyrekcja edytuje ten plik i `production/truth/`.
-
-## Działy
-
-Mapa: [production/team/departments.json](production/team/departments.json). Pole `reports_to` w hierarchii zostaje. Dział mówi, kto za co odpowiada. Nie każdy dział jest czyimś nowym szefem.
-
-| Dział | Zakres | Prowadzi |
-|---|---|---|
-| Techniczny | C++, architektura, wydajność, piny UE 5.7.4 i UE 5.8.4 | lead-programmer |
-| Świata | Blender, mapa, lokacje. Osiem sektorów jest zakresem, nie listą zatwierdzonych sektorów | art-director |
-| Rozgrywki | Crafting, NPC, AI, ekonomia. Żadna z tych mechanik nie jest tu opisana jako zbudowana | game-designer |
-| Narracji | Fabuła, dialogi, lore, kanon. Brak zatwierdzonego tekstu lore w tym pliku | narrative-director |
-| Audio | Dźwięk i muzyka. Zostaje obok narracji, nie przejmuje kanon | audio-director |
-| Produkcji | Zadania, harmonogram, dokumentacja operacyjna | release-manager |
-| Jakości | Testy, błędy, regresja, stabilność | qa-lead |
-
-`world-builder` zostaje w narracji, bo tak raportuje dzisiaj (`narrative-director`). Mapa i sektory należą do działu świata.
-
-## WuGieL
-
-Niezależny zespół testowy. Nie raportuje do programistów, do działu rozgrywki ani do działu jakości.
-
-Raportuje do dyrekcji (`producer` w polu `reports_to`, a każde sprawozdanie dostają wszyscy trzej członkowie dyrekcji).
-
-Wirtualny gracz logiczny sprawdza scenariusze, opisuje defekt i podaje dokładnie cztery propozycje naprawy. Propozycja nie jest łatą i nie jest faktem. WuGieL nie edytuje `Source/`, `src/`, `Content/`, `design/`, `Config/` ani `docs/architecture/`.
-
-## Granice, które już obowiązują
-
-[production/team/boundaries.json](production/team/boundaries.json): agent C++ nie edytuje `design/narrative/`. `ai-programmer` nie edytuje ścieżek audio bez zgody `audio-director`. Kierownik techniczny czyta skutki, także odmowy.
-
-## UnrealClaude
-
-Źródła wtyczki mają leżeć w [Plugins/UnrealClaude](Plugins/UnrealClaude). Stan przy scaleniu 16 listopada 2026: katalogu `Plugins/` nie ma w tym repozytorium ani w kopii zagnieżdżonej. Pin instalacji: [Plugins/unrealclaude-pin.json](Plugins/unrealclaude-pin.json). Upstream: Natfii/UnrealClaude, commit `1f978379f0ff9d3af2b3e4032131cc003fa04dcb`, wersja 1.5.1, licencja MIT. Most MCP: Natfii/ue5-mcp-bridge, commit `e7c96c617143f43070d47e41d3783a449d2519a4`. Opis instalacji: [docs/UNREALCLAUDE.md](docs/UNREALCLAUDE.md). Most stawia `tools/install_unrealclaude.py`.
-
-`Plugins/UnrealClaude/UnrealClaude.uplugin` deklaruje `EngineVersion` 5.7.0. Ta deklaracja nie zmienia pinu: piny zostają Unreal Engine 5.7.4 i 5.8.4. Luka: [production/gaps/GAP-002-unrealclaude-silnik.md](production/gaps/GAP-002-unrealclaude-silnik.md).
-
-Binariów nie ma. Kompilacja wymaga edytora UE 5.7. Skrypty i kompilacja Live Coding pytają użytkownika. Auto-approve zostaje wyłączone. Serwer HTTP wtyczki to `http://localhost:3000` i działa, gdy edytor jest otwarty.
-
-## Skille procedur
-
-Siedem pakietów Agent Skills jest w zestawie. Opis: [docs/AGENT-SKILLS.md](docs/AGENT-SKILLS.md). Bramki: `tools/test_agent_skills.py`.
-
-UE5_CPP_PROGRAMMER, UE5_BLUEPRINT_SPECIALIST, BLENDER_CITY_BUILDER, NPC_AI_ENGINEER, WORLD_OPTIMIZATION, LORE_GUARD, WU GIEL_TESTING_PROTOCOL.
-
-Pakiet ładuje procedurę, gdy zadanie jej dotyczy. Nie dopisuje faktu. Piny zostają Unreal Engine 5.7.4 i 5.8.4. Lista sektorów i tekst kanonu nadal tu nie stoją.
-
-## Geopogo
-
-Geopogo OSM City Data Loader nie jest zainstalowane. Dokumentacja producenta deklaruje Unreal Engine 5.3 albo 5.7, Windows 64-bit. To nie zmienia pinu. Piny zostają Unreal Engine 5.7.4 i 5.8.4. Zapis sprawdzenia: [docs/GEOPOGO.md](docs/GEOPOGO.md). Luka: [production/gaps/GAP-003-geopogo-kompatybilnosc.md](production/gaps/GAP-003-geopogo-kompatybilnosc.md).
-
-## Blender 5.2
-
-Program modelowania to Blender 5.2, podpięty pod oficjalny MCP Blender Lab, a ten most pod rejestr CCGS. Opis: [docs/BLENDER-MCP.md](docs/BLENDER-MCP.md). Pin mostu: [third_party/blender-mcp-pin.json](third_party/blender-mcp-pin.json). Dodatek wymaga Blendera 5.1.0 lub nowszego, więc 5.2 jest w zakresie. Blender 4.10 i Blender 5.1 nie są programem modelowania. Dodatek wchodzi tylko do 5.2, poleceniem `python3 tools/configure_blender_52.py` na komputerze, na którym ta wersja stoi. Wpis `modeling` jest przypisany, a logowanie nie jest potwierdzone, dopóki producent nie otworzy Blendera 5.2 z włączonym dodatkiem. Luka: [production/gaps/GAP-004-blender-login.md](production/gaps/GAP-004-blender-login.md). To nie zmienia pinu silnika.
-
-OpenRouter nie wchodzi w skład zestawu. Nie ma jego klucza, serwera ani programu w rejestrze. Darmowy Blender 5.2 stoi w tym miejscu: obraz, ikona i concept art powstają w Blenderze, nie w chmurze. Wpis `concept-art` ma program Blender 5.2, licencję `free` i właściciela `art-director`. Logowanie tego wpisu też nie jest potwierdzone.
-
-## UnrealMCP
-
-UnrealMCP (edycja społecznościowa CodeFizz, https://github.com/aadeshrao123/Unreal-MCP) nie jest zainstalowane. Python MCP `unrealmcp` i `execute_python` idą do kubła. Zostają UnrealClaude i Blender 5.2. Zapis: [docs/UNREALMCP.md](docs/UNREALMCP.md). Luka: [production/gaps/GAP-005-unrealmcp.md](production/gaps/GAP-005-unrealmcp.md). To nie zmienia pinu.
-
-Mapa tych zapisów: [docs/KATALOGI.md](docs/KATALOGI.md).
-
-## Katalog umiejętności
-
-Katalog 25 poleceń `cfa` dla Gameplay Ability System nie jest zainstalowany. Nie tworzy systemu zdrowia, wytrzymałości, wzmocnień ani umiejętności. Nazwy z jego przykładów nie są treścią projektu. `GameplayTags` jest modułem silnika na linii 5.8 i nie wymaga wtyczki. Wtyczka `GameplayAbilities` zostaje wyłączona. Zapis: [docs/GAS-POLECENIA.md](docs/GAS-POLECENIA.md). To nie zmienia pinu.
-
-## Katalog planu Blueprint
-
-Katalog planu Blueprint i 10 poleceń struktur nie jest zainstalowany. Nie tworzy planu, spawnera, menu, wyliczenia ruchu ani struktury łupu. Nazwy z jego przykładów nie są treścią projektu. Zostają reguły edytora na linii 5.8: odczyt klasy nadrzędnej, widżet jako zmienna przed zdarzeniem powiązanym, kompilacja i odczyt grafu, nazwa wewnętrzna wyliczenia, jeden początkowy członek struktury. Zapis: [docs/BLUEPRINT-POLECENIA.md](docs/BLUEPRINT-POLECENIA.md). To nie zmienia pinu.
-
-## Katalog edytora
-
-Katalog edytora dla planów, materiałów, Niagara, rigów, animacji i dźwięku nie jest zainstalowany. Nie tworzy materiałów, efektów, postaci, animacji ani dźwięków. Nazwy z jego przykładów nie są treścią projektu. Zostają reguły edytora na linii 5.8. Dźwięk zostaje u `audio-director`. Zapis: [docs/EDYTOR-POLECENIA.md](docs/EDYTOR-POLECENIA.md). To nie zmienia pinu.
-
-## Katalog świata i danych
-
-Katalog świata i danych nie jest zainstalowany. Nie tworzy postaci, drzew, rzek, akcji wejścia ani tabel. Nazwy z jego przykładów nie są treścią projektu. Zostają reguły silnika na linii 5.8: Mutable od 5.8, warstwy edycji krajobrazu w 5.7 i 5.8, partycja świata, komponent UI widżetu oraz wiersz tabeli danych. Zapis: [docs/SWIAT-DANE.md](docs/SWIAT-DANE.md). To nie zmienia pinu. Nie dopisuje sektorów ani geografii.
-
-## Pakiet Character Skills
-
-Pakiet Character Skills (podręcznik UE4, wersja 1.0) nie jest zainstalowany. Nie migruje treści, nie podmienia szkieletu manekina i nie dodaje komponentu umiejętności. Sprint, pływanie, latanie, skok, unik, teleport, magia i telekineza z tego podręcznika nie są mechaniką projektu. Konstruktor umiejętności zostaje. Po dostosowaniu do linii 5.8 zasila drzewko umiejętności: umiejętność ma nazwę, da się ją włączyć albo wyłączyć, a konstruktor to kolejne kroki z opóźnieniem. Woda dla Character Movement to Physics Volume z włączonym Water Volume. To nie włącza pływania w projekcie. Zapis: [docs/CHARACTER-SKILLS.md](docs/CHARACTER-SKILLS.md). Luka: [production/gaps/GAP-006-character-skills.md](production/gaps/GAP-006-character-skills.md). To nie zmienia pinu.
-
-## Katalog narzędzi edytora
-
-Katalog narzędzi edytora nie jest zainstalowany. Nie ustawia zmiennych konsoli, nie pakuje gry i nie generuje obrazów. OpenRouter zostaje poza zestawem. Python w edytorze zostaje wyłączony. Zostają reguły na linii 5.8: rejestr konsoli nie obejmuje poleceń FExec, `help` na Windowsie otwiera przeglądarkę, `Quit` zamyka edytor, po zapisie zmiennej jest odczyt, a budżet klatek pochodzi ze śladu. Zapis: [docs/NARZEDZIA-EDYTORA.md](docs/NARZEDZIA-EDYTORA.md). To nie zmienia pinu.
-
-## Notatki o promptach
-
-Notatki z 16 listopada 2026 nie instalują produktu do sterowania edytorem. Zostają krótkie prompty: jedno polecenie, iteracja, miejsce, kontekst, zasada, czasownik, zakres i podział dużego zadania. Błąd jest odczytany, naprawiony i zapisany w notatce zespołu. Blueprint przy próbie przeniesienia do C++ zostaje, a to, czego nie da się przenieść, jest oznaczone. Zdjęcie nie domalowuje fragmentów, których nie pokazało. Zapis: [docs/PROMPTY.md](docs/PROMPTY.md). To nie zmienia pinu.
-
-## the private game
-
-P.P. to the private game. Gra leży tylko na komputerze użytkownika. Tego projektu nie ma w tym repozytorium. Test na żywo odbywa się na tamtym komputerze. Ten plik nie dostaje z tej gry sektorów ani assetów.
-
-## Pliki z komputera
-
-Pliki sprawdzone 16 listopada 2026 zostają na tamtym komputerze, poza tekstem zatwierdzonym niżej. Z notatki tytułu zostaje nazwa modułu kanon i zakaz jej zmiany przy rename. Podtytuł tej notatki to LOCKDOWN. the editor product nie jest zainstalowany. Kopia 1:1 nie jest edytowana ręcznie i nie leży w tym repozytorium. Alarm kasowania nie jest wykonywany. Gold i patch z tamtych notatek nie są wydaniem tego zestawu. Skrypty buildu, mapy i zamknięcia edytora nie są uruchamiane. Notatki opisują edytor 5.7. Zapis: [docs/PLIKI-PC.md](docs/PLIKI-PC.md). To nie zmienia pinu.
-
-## tekst kanonu
-
-Użytkownik 16 listopada 2026 zatwierdził fabułę, dialogi, imiona i rejestr frakcji z przekazu i z notatki alarmu. Zostają. Ghost i Dziekan to jedna osoba. Ghost nie mówi. Dialogi głównych bohaterów są tylko wlasciciela. Marta zostaje z rolą w bazie. Roman i Lech zostają poza kanonem, bez echa. Rejestr frakcji sojuszników numer 6 zostaje. Relacje getta L0–L3 nie są zamknięte. Pełnych linii dialogowych w tych plikach nie było. Zapis: [design/narrative/REMOVED.md](design/narrative/REMOVED.md).
-
-## Czego ten dokument nie stwierdza
-
-Nie ma zatwierdzonej listy ośmiu sektorów i nie ma zatwierdzonego przepisu craftingu. Tekst z [design/narrative/REMOVED.md](design/narrative/REMOVED.md) jest zatwierdzony. Poza tym plikiem agenci zgłaszają lukę i propozycję. Nie dopisują faktu.
+# PROJECT_TRUTH
+
+The only approved statement of project state. The journal, the three-level report, chat, and a proposal inside a gap are not truth until the directorate writes them here and approves the hash in `production/truth/approval.json`.
+
+Check: `python tools/team.py truth check`. After this file changes, the hash no longer matches until the directorate or `user` runs `python tools/team.py truth approve --by <who>`.
+
+## Engine
+
+Two fully supported engines: Unreal Engine **5.7.4** and Unreal Engine **5.8.4**. Owner decision of 16 November 2026: CCGS fully supports both engines. The second line is exactly 5.8.4. The project picks one line in [project.yaml](project.yaml) (`engine.version` "5.7" or "5.8"). Sources: [docs/engine-reference/unreal/VERSION.md](docs/engine-reference/unreal/VERSION.md) and [ENGINE-COMPATIBILITY.md](docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md). Engine install paths are not stored in the repository.
+
+Gap [production/gaps/GAP-001-pin-silnika.md](production/gaps/GAP-001-pin-silnika.md) is closed by that decision. Statements below that mention the 5.8 line were checked for 5.8. They are not facts for 5.7.4 until someone checks them. Plugin lists for each engine (`project.yaml` `engine_plugins`): 39 engine plugins approved by the owner on 28 November 2026 (37 in `Q-ARCHITECTURE-001`, PythonScriptPlugin and EditorScriptingUtilities in `Q-ARCHITECTURE-002`, [docs/WYMAGANIA-CCGS-UE-AAA.md](docs/WYMAGANIA-CCGS-UE-AAA.md)).
+
+## Project directorate
+
+Oversight of the whole, priorities, decisions, and fit with the game vision.
+
+Members: `creative-director`, `technical-director`, `producer`. Chair of operational records: `producer`.
+
+Only the directorate edits this file and `production/truth/`.
+
+## Departments
+
+Map: [production/team/departments.json](production/team/departments.json). The `reports_to` field in the hierarchy stays. A department says who is responsible for what. Not every department is someone's new boss.
+
+| Department | Scope | Lead |
+|---|---|---|
+| Technical | C++, architecture, performance, UE 5.7.4 and UE 5.8.4 pins | lead-programmer |
+| World | Blender, map, locations. The location list is a scope, not an approved list | art-director |
+| Gameplay | Crafting, NPC, AI, economy. None of these mechanics is described here as built | game-designer |
+| Narrative | Story, dialogue, lore. Game canon: `design/narrative/canon.md`. No approved lore text in this file | narrative-director |
+| Audio | Sound and music. Stays beside narrative and does not take it over | audio-director |
+| Production | Tasks, schedule, operational documentation | release-manager |
+| Quality | Tests, bugs, regression, stability | qa-lead |
+
+`world-builder` stays in narrative because that is who they report to today (`narrative-director`). The map and locations belong to the world department.
+
+## Boundaries already in force
+
+[production/team/boundaries.json](production/team/boundaries.json): a C++ agent does not edit `design/narrative/`. `ai-programmer` does not edit audio paths without a grant from `audio-director`. The technical director reads the effects, including refusals.
+
+## UnrealClaude
+
+Plugin sources are in [Plugins/UnrealClaude](Plugins/UnrealClaude) (on disk since 17 November 2026, not yet in git). Install pin: [Plugins/unrealclaude-pin.json](Plugins/unrealclaude-pin.json). Upstream: Natfii/UnrealClaude, commit `1f978379f0ff9d3af2b3e4032131cc003fa04dcb`, version 1.5.1, MIT license. MCP bridge: Natfii/ue5-mcp-bridge, commit `e7c96c617143f43070d47e41d3783a449d2519a4`. Install notes: [docs/UNREALCLAUDE.md](docs/UNREALCLAUDE.md). The bridge is installed by `tools/install_unrealclaude.py`.
+
+`Plugins/UnrealClaude/UnrealClaude.uplugin` declares `EngineVersion` 5.7.0. That declaration does not change the pin: the pins stay Unreal Engine 5.7.4 and 5.8.4. Gap: [production/gaps/GAP-002-unrealclaude-silnik.md](production/gaps/GAP-002-unrealclaude-silnik.md).
+
+There are no binaries. A build requires the UE 5.7 editor. Scripts and Live Coding compilation ask the user. Auto-approve stays off. The plugin HTTP server is `http://localhost:3000` and runs when the editor is open.
+
+## Procedure skills
+
+Five Agent Skill packs are in the kit. Description: [docs/AGENT-SKILLS.md](docs/AGENT-SKILLS.md). Gates: `tools/test_agent_skills.py`.
+
+UE5_CPP_PROGRAMMER, UE5_BLUEPRINT_SPECIALIST, NPC_AI_ENGINEER, WORLD_OPTIMIZATION, LORE_GUARD.
+
+A pack loads a procedure when the task needs it. It does not add a fact. The pins stay Unreal Engine 5.7.4 and 5.8.4. The location list and the game's lore text are not in this file.
+
+## Geopogo
+
+Geopogo OSM City Data Loader is not installed. The vendor documentation declares Unreal Engine 5.3 or 5.7, Windows 64-bit. This does not change the pin. The pins stay Unreal Engine 5.7.4 and 5.8.4. Check record: [docs/GEOPOGO.md](docs/GEOPOGO.md). Gap: [production/gaps/GAP-003-geopogo-kompatybilnosc.md](production/gaps/GAP-003-geopogo-kompatybilnosc.md).
+
+## Blender 5.2
+
+The modeling program is Blender 5.2, hooked to the official Blender Lab MCP, and that bridge is hooked to the CCGS registry. Description: [docs/BLENDER-MCP.md](docs/BLENDER-MCP.md). Bridge pin: [third_party/blender-mcp-pin.json](third_party/blender-mcp-pin.json). The add-on requires Blender 5.1.0 or newer, so 5.2 is in range. Blender 4.10 and Blender 5.1 are not the modeling program. The add-on is installed only into 5.2, with `python3 tools/configure_blender_52.py`, on the computer where that version is installed. The `modeling` entry is assigned, and login is not confirmed until the producer opens Blender 5.2 with the add-on enabled. Gap: [production/gaps/GAP-004-blender-login.md](production/gaps/GAP-004-blender-login.md). This does not change the engine pin.
+
+OpenRouter is not part of the kit. It has no key, server, or program in the registry. Free Blender 5.2 stands in that place: image, icon, and concept art are made in Blender, not in the cloud. The `concept-art` entry has the program Blender 5.2, license `free`, and owner `art-director`. Login for that entry is not confirmed either.
+
+## UnrealMCP
+
+UnrealMCP (community edition CodeFizz, https://github.com/aadeshrao123/Unreal-MCP) is not installed. The Python MCP names `unrealmcp` and `execute_python` go in the bin. UnrealClaude and Blender 5.2 stay. Record: [docs/UNREALMCP.md](docs/UNREALMCP.md). Gap: [production/gaps/GAP-005-unrealmcp.md](production/gaps/GAP-005-unrealmcp.md). This does not change the pin.
+
+Map of these records: [docs/KATALOGI.md](docs/KATALOGI.md).
+
+## Ability catalog
+
+The catalog of 25 `cfa` commands for the Gameplay Ability System is not installed. It does not create a health, stamina, buff, or ability system. Names from its examples are not project content. `GameplayTags` is an engine module on the 5.8 line and does not need a plugin. The `GameplayAbilities` plugin is on the allowlist (`engine_plugins`) and the AAA template enables it; abilities, attributes, and effects are created only from the game project's own document. Record: [docs/GAS-POLECENIA.md](docs/GAS-POLECENIA.md). This does not change the pin.
+
+## Blueprint plan catalog
+
+The Blueprint plan catalog and the 10 structure commands are not installed. They do not create a plan, a spawner, a menu, a movement enum, or a loot structure. Names from their examples are not project content. Editor rules on the 5.8 line stay: read the parent class, a widget is a variable before the bound event, compile and read the graph, the enum's internal name, one initial structure member. Record: [docs/BLUEPRINT-POLECENIA.md](docs/BLUEPRINT-POLECENIA.md). This does not change the pin.
+
+## Editor catalog
+
+The editor catalog for plans, materials, Niagara, rigs, animation, and sound is not installed. It does not create materials, effects, characters, animations, or sounds. Names from its examples are not project content. Editor rules on the 5.8 line stay. Sound stays with `audio-director`. Record: [docs/EDYTOR-POLECENIA.md](docs/EDYTOR-POLECENIA.md). This does not change the pin.
+
+## World and data catalog
+
+The world and data catalog is not installed. It does not create characters, trees, rivers, input actions, or tables. Names from its examples are not project content. Engine rules on the 5.8 line stay: Mutable from 5.8, landscape edit layers in 5.7 and 5.8, world partition, the widget UI component, and a data-table row. Record: [docs/SWIAT-DANE.md](docs/SWIAT-DANE.md). This does not change the pin. It does not add sectors or geography.
+
+## Character Skills pack
+
+The Character Skills pack (a UE4 handbook, version 1.0) is not installed. It does not migrate content, replace the mannequin skeleton, or add an ability component. Sprint, swimming, flying, jump, dodge, teleport, magic, and telekinesis from that handbook are not project mechanics. The ability constructor stays. After it is adapted to the 5.8 line it feeds the ability tree: an ability has a name, it can be turned on or off, and the constructor is a sequence of steps with a delay. Water for Character Movement is a Physics Volume with Water Volume enabled. That does not turn swimming on in the project. Record: [docs/CHARACTER-SKILLS.md](docs/CHARACTER-SKILLS.md). Gap: [production/gaps/GAP-006-character-skills.md](production/gaps/GAP-006-character-skills.md). This does not change the pin.
+
+## Editor tools catalog
+
+The editor tools catalog is not installed. It does not set console variables, package the game, or generate images. OpenRouter stays outside the kit. Remote Python in the editor (`execute_python`, a console through MCP) stays off; Python scripts from the repository are run only by `tools/ue_run.py python` (the AAA template). Rules on the 5.8 line stay: the console registry does not cover FExec commands, `help` on Windows opens a browser, `Quit` closes the editor, a variable write is followed by a read, and the frame budget comes from a trace. Record: [docs/NARZEDZIA-EDYTORA.md](docs/NARZEDZIA-EDYTORA.md). This does not change the pin.
+
+## Prompt notes
+
+The notes from 16 November 2026 do not install a product that drives the editor. Short prompts stay: one command, an iteration, a place, context, a rule, a verb, a scope, and a split of a large task. An error is read, fixed, and written in the team note. A Blueprint stays when a move to C++ is attempted, and whatever cannot be moved is marked. A picture does not paint in parts it did not show. Record: [docs/PROMPTY.md](docs/PROMPTY.md). This does not change the pin.
+
+## Game projects
+
+The kit is neutral. A specific game's content (story, canon, locations, assets) lives in that game's project, not in the kit. Owner decision of 28 November 2026: the owner's private game project is not part of the kit; its records were moved out of the kit. Notes on the owner's computer described the 5.7 editor. This does not change the pin.
+
+## What this document does not state
+
+There is no approved location list, crafting recipe, or lore text. Agents log a gap and a proposal. They do not add a fact.

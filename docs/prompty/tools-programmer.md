@@ -1,85 +1,85 @@
-# Prompty agenta `tools-programmer`
+# Prompts for agent `tools-programmer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## tools-programmer-01
 
 - **Skill:** `ue-editor-bridge-574`
-- **Czasownik:** Potwierdź
-- **Miejsce:** `docs/NARZEDZIA-EDYTORA.md`
-- **Kontekst:** Python w edytorze zostaje wyłączony. UnrealMCP edycji społecznościowej CodeFizz nie jest zainstalowane. Python MCP unrealmcp i execute_python idą do kubła.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko potwierdzenie, że most opisu 5.7.4 w skillu ue-editor-bridge-574 nie uruchamia -run=pythonscript ani Remote Control bez zgody, oraz że stan projektu zostawia Python w edytorze wyłączony. Poza zakresem jest start mostu, instalacja UnrealMCP i obchodzenie wyłączenia Pythona.
-- **Wejście:** docs/NARZEDZIA-EDYTORA.md, docs/UNREALMCP.md, production/gaps/GAP-005-unrealmcp.md i .claude/skills/ue-editor-bridge-574/SKILL.md.
-- **Kryterium sukcesu:** Werdykt cytuje wyłączony Python i odmowę CodeFizz. Kroki skillu, które startują skrypt edytora, są oznaczone jako zablokowane bez zgody i sprzeczne ze stanem „Python wyłączony”, dopóki dyrekcja tego nie zmieni. Żaden most nie został uruchomiony.
+- **Verb:** Confirm
+- **Place:** `docs/NARZEDZIA-EDYTORA.md`
+- **Context:** Remote Python in the editor (execute_python, a console through MCP) stays off; scripts from the repository are started only by tools/ue_run.py python. The community CodeFizz UnrealMCP is not installed. The Python MCP unrealmcp and execute_python go to the bucket.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only confirmation that the 5.7.4 bridge description in the skill ue-editor-bridge-574 does not start -run=pythonscript or Remote Control without consent, and that the project state leaves Python in the editor off. Out of scope is starting the bridge, installing UnrealMCP, and bypassing the Python off state.
+- **Input:** docs/NARZEDZIA-EDYTORA.md, docs/UNREALMCP.md, production/gaps/GAP-005-unrealmcp.md, and .claude/skills/ue-editor-bridge-574/SKILL.md.
+- **Success criterion:** The verdict quotes Python being off and the CodeFizz refusal. Skill steps that start an editor script are marked as blocked without consent and as conflicting with the state "Python off", until the directorate changes that. No bridge was started.
 
-### Punkty
+### Points
 
-1. Zestaw zdania z NARZEDZIA-EDYTORA.md, UNREALMCP.md i prawdy projektu. Kryterium: wszystkie trzy źródła są cytowane albo wskazane przez lukę GAP-005.
-2. Oznacz w skillu komendy -run=pythonscript i Remote Control. Kryterium: zostają niewykonane.
+1. Collate the sentences from NARZEDZIA-EDYTORA.md, UNREALMCP.md, and the project truth. Criterion: all three sources are quoted or indicated through the gap GAP-005.
+2. Mark in the skill the commands -run=pythonscript and Remote Control. Criterion: they stay unexecuted.
 
 ## tools-programmer-02
 
 - **Skill:** `ue-unreal-mcp`
-- **Czasownik:** Oznacz
-- **Miejsce:** `docs/UNREALMCP.md`
-- **Kontekst:** UnrealMCP edycji społecznościowej CodeFizz nie jest zainstalowane. Zostają UnrealClaude i Blender 5.2. Listy engine_plugins są puste.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie różnicy między skillem ue-unreal-mcp (opis oficjalnego MCP 5.8) a odmową UnrealMCP CodeFizz w docs/UNREALMCP.md, oraz wniosek, że żadna z tych wtyczek nie jest na liście dozwolonych. Poza zakresem jest instalacja, generowanie .mcp.json i start serwera MCP edytora.
-- **Wejście:** docs/UNREALMCP.md, .claude/skills/ue-unreal-mcp/SKILL.md, project.yaml i docs/UNREALCLAUDE.md jako osobny most.
-- **Kryterium sukcesu:** Raport nie myli CodeFizz z opisem oficjalnego MCP 5.8. Obie ścieżki są oznaczone jako niewłączone. Żaden serwer MCP edytora nie startuje, a .mcp.json zestawu nie zostaje nadpisane tym promptem.
+- **Verb:** Mark
+- **Place:** `docs/UNREALMCP.md`
+- **Context:** The community CodeFizz UnrealMCP is not installed. UnrealClaude sources are not in the set (a re-download waits for the owner's decision). The official plugin `ModelContextProtocol` (Unreal MCP) is only on the 5.8.4 line and is not on the engine_plugins list.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking the difference between the skill ue-unreal-mcp (the official 5.8 MCP description) and the CodeFizz UnrealMCP refusal in docs/UNREALMCP.md, and the conclusion that neither of these plugins is on the allowed list. Out of scope is installation, generating .mcp.json, and starting an editor MCP server.
+- **Input:** docs/UNREALMCP.md, .claude/skills/ue-unreal-mcp/SKILL.md, project.yaml, and docs/UNREALCLAUDE.md as a separate bridge.
+- **Success criterion:** The report does not confuse CodeFizz with the official 5.8 MCP description. Both paths are marked as not enabled. No editor MCP server starts, and the set's .mcp.json is not overwritten by this prompt.
 
-### Punkty
+### Points
 
-1. Wypisz twierdzenia skillu i twierdzenia docs/UNREALMCP.md. Kryterium: każde ma źródło i etykietę, o którym produkcie mówi.
-2. Porównaj je z pustymi listami engine_plugins. Kryterium: kroki włączania wtyczki są zablokowane.
+1. List the claims of the skill and the claims of docs/UNREALMCP.md. Criterion: each has a source and a label of which product it talks about.
+2. Compare them with the engine_plugins list. Criterion: steps that enable a plugin outside the list are blocked pending a user decision.
 
 ## tools-programmer-03
 
 - **Skill:** `ue-pie-python`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/ue-pie-python/SKILL.md`
-- **Kontekst:** Python w edytorze zostaje wyłączony. Auto-approve zostaje wyłączone.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko spis API PIE opisany w skillu ue-pie-python, w tym LevelEditorSubsystem i UnrealEditorSubsystem, jako dokumentacja, bez uruchamiania PIE i bez -run=pythonscript. Poza zakresem jest start edytora i obchodzenie wyłączenia Pythona.
-- **Wejście:** .claude/skills/ue-pie-python/SKILL.md, docs/NARZEDZIA-EDYTORA.md i PROJECT_TRUTH.md.
-- **Kryterium sukcesu:** Lista API ma źródło albo NOT SOURCEABLE. Każdy krok startu jest oznaczony jako zablokowany stanem „Python wyłączony” i brakiem zgody. PIE nie startuje.
+- **Verb:** List
+- **Place:** `.claude/skills/ue-pie-python/SKILL.md`
+- **Context:** Remote Python in the editor (execute_python, a console through MCP) stays off; scripts from the repository are started only by tools/ue_run.py python. Auto-approve stays off.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only the PIE API record described in the skill ue-pie-python, including LevelEditorSubsystem and UnrealEditorSubsystem, as documentation, without starting PIE and without -run=pythonscript. Out of scope is starting the editor and bypassing the Python off state.
+- **Input:** .claude/skills/ue-pie-python/SKILL.md, docs/NARZEDZIA-EDYTORA.md, and PROJECT_TRUTH.md.
+- **Success criterion:** The API list has a source or NOT SOURCEABLE. Every start step is marked as blocked by the state "Python off" and by lack of consent. PIE does not start.
 
-### Punkty
+### Points
 
-1. Wypisz identyfikatory z skillu. Kryterium: każda nazwa ma cytat albo NOT SOURCEABLE na obu pinach.
-2. Oznacz sekwencję begin/end play jako niewykonaną. Kryterium: w raporcie jest zatrzymanie przed skryptem edytora.
+1. List the identifiers from the skill. Criterion: every name has a quote or NOT SOURCEABLE on both pins.
+2. Mark the begin/end play sequence as unexecuted. Criterion: the report has a stop before an editor script.
 
 ## tools-programmer-04
 
 - **Skill:** `ue-plugin-dev`
-- **Czasownik:** Zestaw
-- **Miejsce:** `.claude/skills/ue-plugin-dev/SKILL.md`
-- **Kontekst:** Listy wtyczek w project.yaml w polu engine_plugins są puste do decyzji użytkownika. Żadnego wpisu nie wymyśla się w tym pliku.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko elementy deskryptora .uplugin, Build.cs, rozdziału modułu runtime i editor oraz zasady allowlist z skillu ue-plugin-dev. Poza zakresem jest tworzenie wtyczki, wpis do engine_plugins i pakowanie BuildPlugin bez zgody.
-- **Wejście:** .claude/skills/ue-plugin-dev/SKILL.md, project.yaml i docs/engine-reference/unreal/PLUGINS.md.
-- **Kryterium sukcesu:** Lista elementów deskryptora jest kompletna względem skillu. Wniosek nie dodaje wtyczki do projektu. Pola allowlist odwołują się do pustych list jako stanu obecnego, nie do propozycji wpisu.
+- **Verb:** Collate
+- **Place:** `.claude/skills/ue-plugin-dev/SKILL.md`
+- **Context:** The engine_plugins list in project.yaml has, for each engine line, 39 plugins approved by the owner (37 engine plugins and 2 editor tools: PythonScriptPlugin, EditorScriptingUtilities); a plugin outside the list waits for a user decision. No entry is appended to that list without a user decision.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the .uplugin descriptor elements, Build.cs, the runtime and editor module chapter, and the allowlist rules from the skill ue-plugin-dev. Out of scope is creating a plugin, an entry in engine_plugins, and packaging with BuildPlugin without consent.
+- **Input:** .claude/skills/ue-plugin-dev/SKILL.md, project.yaml, and docs/engine-reference/unreal/PLUGINS.md.
+- **Success criterion:** The descriptor-element list is complete relative to the skill. The conclusion does not add a plugin to the project. The allowlist fields refer to the empty lists as the current state, not to a proposed entry.
 
-### Punkty
+### Points
 
-1. Wypisz wymagane pola .uplugin i Build.cs ze skillu. Kryterium: każde pole ma cytat.
-2. Oznacz kroki tworzenia albo pakowania. Kryterium: czekają na zgodę i na decyzję o liście wtyczek, więc zostają niewykonane.
+1. List the required .uplugin and Build.cs fields from the skill. Criterion: every field has a quote.
+2. Mark the creation or packaging steps. Criterion: they wait for consent and for a plugin-list decision, so they stay unexecuted.
 
 ## tools-programmer-05
 
 - **Skill:** `skill-improve`
-- **Czasownik:** Ułóż
-- **Miejsce:** `.claude/skills/skill-improve/SKILL.md`
-- **Kontekst:** API albo zmienna konsoli, której nie ma w dokumentacji pinu i której nie da się potwierdzić w nagłówkach silnika, jest zgłaszana jako NOT SOURCEABLE i nie pochodzi z pamięci.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko procedura poprawy skillu z skill-improve: kontrakt, kotwice API na 5.7.4 i 5.8.4, test i zakaz wymyślonych nazw. Poza zakresem jest edycja skilli w kopii Desktop w tym przebiegu i obchodzenie pinu.
-- **Wejście:** .claude/skills/skill-improve/SKILL.md, tools/test_skill_contract.py jeśli plik jest, oraz docs/engine-reference/unreal/VERSION.md.
-- **Kryterium sukcesu:** Procedura ma kroki i kryteria, w tym kotwicę API i zakaz nazw wymyślonych (między innymi zakaz GiveGameplayAbility i HasTag tam, gdzie dotyczy GAS). Ten przebieg nie edytuje drzewa Desktop.
+- **Verb:** Arrange
+- **Place:** `.claude/skills/skill-improve/SKILL.md`
+- **Context:** An API or a console variable that is absent from the pin documentation and that cannot be confirmed in the engine headers is reported as NOT SOURCEABLE and does not come from memory.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the skill-improvement procedure from skill-improve: the contract, API anchors on 5.7.4 and 5.8.4, a test, and the ban on invented names. Out of scope is editing skills in the Desktop copy in this run and bypassing the pin.
+- **Input:** .claude/skills/skill-improve/SKILL.md, tools/test_skill_contract.py if the file exists, and docs/engine-reference/unreal/VERSION.md.
+- **Success criterion:** The procedure has steps and criteria, including an API anchor and the ban on invented names (among them the ban on GiveGameplayAbility and HasTag where GAS applies). This run does not edit the Desktop tree.
 
-### Punkty
+### Points
 
-1. Wypisz kroki skillu skill-improve. Kryterium: każdy krok ma kryterium zakończenia.
-2. Dodaj punkt o pinach i NOT SOURCEABLE. Kryterium: ten punkt jest obowiązkowy przed zapisem zmian, a sam zapis zostaje poza tym promptem.
+1. List the steps of the skill skill-improve. Criterion: every step has a completion criterion.
+2. Add a point about the pins and NOT SOURCEABLE. Criterion: that point is mandatory before writing changes, and the write itself stays outside this prompt.

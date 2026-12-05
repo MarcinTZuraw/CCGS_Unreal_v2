@@ -1,0 +1,144 @@
+{
+  "schema": "ccgs.wgl-aaa-fields/1",
+  "rule": "Empty names stay empty. Do not invent assets.",
+  "fields": [
+    {
+      "field": "name",
+      "wgl_field": "nazwa",
+      "file": "NAZWA.uproject",
+      "prefix": ""
+    },
+    {
+      "field": "engine",
+      "wgl_field": "silnik",
+      "file": "NAZWA.uproject",
+      "prefix": ""
+    },
+    {
+      "field": "description",
+      "wgl_field": "opis",
+      "file": "Config/DefaultGame.ini",
+      "prefix": ""
+    },
+    {
+      "field": "game_default_map",
+      "wgl_field": "mapa_startowa",
+      "file": "Config/DefaultEngine.ini",
+      "prefix": ""
+    },
+    {
+      "field": "editor_startup_map",
+      "wgl_field": "mapa_edytora",
+      "file": "Config/DefaultEngine.ini",
+      "prefix": ""
+    },
+    {
+      "field": "game_mode",
+      "wgl_field": "tryb_gry",
+      "file": "Config/DefaultEngine.ini",
+      "prefix": ""
+    },
+    {
+      "field": "game_instance",
+      "wgl_field": "instancja_gry",
+      "file": "Config/DefaultEngine.ini",
+      "prefix": ""
+    },
+    {
+      "field": "legacy_input_actions",
+      "wgl_field": "akcje_wejscia",
+      "file": "Config/DefaultInput.ini",
+      "prefix": ""
+    },
+    {
+      "field": "legacy_input_axes",
+      "wgl_field": "osie_wejscia",
+      "file": "Config/DefaultInput.ini",
+      "prefix": ""
+    },
+    {
+      "field": "enhanced_input_actions",
+      "wgl_field": "akcje_enhanced",
+      "file": "Content/Input/IA_.txt",
+      "prefix": "IA_"
+    },
+    {
+      "field": "enhanced_input_contexts",
+      "wgl_field": "konteksty_wejscia",
+      "file": "Content/Input/IMC_.txt",
+      "prefix": "IMC_"
+    },
+    {
+      "field": "ui",
+      "wgl_field": "interfejs",
+      "file": "Content/UI/WBP_.txt",
+      "prefix": "WBP_"
+    },
+    {
+      "field": "blueprints",
+      "wgl_field": "blueprinty",
+      "file": "Content/Blueprints/BP_.txt",
+      "prefix": "BP_"
+    },
+    {
+      "field": "character",
+      "wgl_field": "postac",
+      "file": "Content/Characters/SK_.txt",
+      "prefix": "SK_"
+    },
+    {
+      "field": "animation",
+      "wgl_field": "animacja",
+      "file": "Content/Animations/A_.txt",
+      "prefix": "A_"
+    },
+    {
+      "field": "static_mesh",
+      "wgl_field": "mesh",
+      "file": "Content/Meshes/SM_.txt",
+      "prefix": "SM_"
+    },
+    {
+      "field": "material",
+      "wgl_field": "material",
+      "file": "Content/Materials/M_.txt",
+      "prefix": "M_"
+    },
+    {
+      "field": "audio",
+      "wgl_field": "dzwiek",
+      "file": "Content/Audio/S_.txt",
+      "prefix": "S_"
+    },
+    {
+      "field": "vfx",
+      "wgl_field": "efekt",
+      "file": "Content/VFX/NS_.txt",
+      "prefix": "NS_"
+    },
+    {
+      "field": "texture",
+      "wgl_field": "tekstura",
+      "file": "Content/Textures/T_.txt",
+      "prefix": "T_"
+    },
+    {
+      "field": "data_tables",
+      "wgl_field": "tabele",
+      "file": "Content/Data/DT_.txt",
+      "prefix": "DT_"
+    },
+    {
+      "field": "maps",
+      "wgl_field": "mapy",
+      "file": "Content/Maps/umap.txt",
+      "prefix": ""
+    },
+    {
+      "field": "plugins",
+      "wgl_field": "pluginy",
+      "file": "Plugins/LISTA.txt",
+      "prefix": ""
+    }
+  ]
+}

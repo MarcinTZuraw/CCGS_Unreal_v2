@@ -1,0 +1,279 @@
+{
+  "schema": "ccgs.wgl-licenses/1",
+  "note": "Allowlisted CCGS plugins only. ai_learn TAK is not permission to copy Engine source.",
+  "plugins": {
+    "AudioModulation": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "ChaosCloth": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "ChaosVehiclesPlugin": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "CommonUI": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "ContextualAnimation": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "ControlRig": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "DataValidation": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "EditorScriptingUtilities": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "EnhancedInput": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "GameFeatures": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "GameplayAbilities": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "GameplayCameras": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Gauntlet": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "GeometryCollectionPlugin": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "HairStrands": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Harmonix": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "IKRig": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Interchange": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Iris": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "LandscapePatch": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "MassGameplay": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "MetaHumanCharacter": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (MetaHuman)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.6,5.7,5.8"
+    },
+    "Metasound": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "ModelViewViewModel": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "ModularGameplay": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "MotionWarping": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Mover": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Mutable": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "NetworkPrediction": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Niagara": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "OnlineServicesEOS": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "PCG": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "PoseSearch": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "PythonScriptPlugin": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "SmartObjects": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "StateTree": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "TargetingSystem": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "Water": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    },
+    "ZoneGraph": {
+      "source": "silnik",
+      "licence": "Epic – wbudowana w silnik (UE EULA)",
+      "ai_learn": "NIE (EULA UE 6e)",
+      "checked": "2026-10-26",
+      "notes": "UE: 5.5,5.6,5.7,5.8"
+    }
+  }
+}

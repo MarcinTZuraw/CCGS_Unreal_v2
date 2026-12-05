@@ -123,23 +123,13 @@ If invoked as `/setup-engine refresh`:
 - If reference docs already exist for a different engine, ask before replacing
 - Always show the user what you're about to change before making CLAUDE.md edits
 - If WebSearch returns ambiguous results, show the user and let them decide
-- When the user chose **GDScript**: copy the GDScript CLAUDE.md template from **A1** in `references/godot-language-config.md` exactly. NEVER add "C++ via GDExtension" to the Language field. GDScript projects may use GDExtension, but it is not a primary project language. The `godot-gdextension-specialist` in the routing table is available for when native extensions are needed — it does not make C++ a project language.
+- This edition configures Unreal Engine 5.7.4 and 5.8.4 only.
 
 ---
 
-## Appendix A — Godot Language Configuration
+## Appendix A — Engine language
 
-Moved out of this file so it costs nothing on non-Godot runs.
-
-**When the chosen engine is Godot, read**
-`references/godot-language-config.md`
-and use the subsection for the chosen language:
-
-- **A1** — CLAUDE.md Technology Stack templates (GDScript / C# / Both)
-- **A2** — naming conventions
-- **A3** — engine specialist routing and file-extension tables
-
-**Load discipline.** On any engine other than Godot, **never load it** — nothing in Sections 4, 5 or 5.5 needs it, and reading it anyway spends the tokens the split exists to save. On Godot, read it once when you first reach Section 4 and keep using it for Sections 5 and 5.5; do not re-read it at each reference.
+This edition does not configure another engine. The pin is Unreal Engine 5.7.4 or 5.8.4 from `project.yaml`.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -199,5 +189,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Adapted from Claude Code Game Studios (MIT, Copyright (c) 2026 CCGS), Claude Code Game Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 <!-- skill-contract:end -->

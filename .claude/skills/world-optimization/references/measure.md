@@ -1,7 +1,7 @@
-# Pomiar przed zmianą
+# Measure before the change
 
-Liczba w rekomendacji ma ścieżkę do pliku, który już jest w zestawie albo który użytkownik właśnie zapisał z profilera.
+A number in a recommendation has a path to a file that is already in the kit or that the user just saved from the profiler.
 
-Bez tego pliku agent pisze, że pomiaru nie ma. Nie wstawia przykładowego FPS.
+Without that file the agent writes that there is no measurement. It does not insert an example FPS.
 
-Optymalizacja świata nie jest zgodą na nową geometrię. Geometria zostaje u działu świata (`blender-city-builder`).
+World optimization is not consent for new geometry. Geometry stays with the world department.

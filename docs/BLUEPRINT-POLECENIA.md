@@ -1,30 +1,30 @@
-# Katalog planu i struktur Blueprint
+# Blueprint graph and structure catalog
 
-Sprawdzenie z 15 listopada 2026. Katalog poleceń `cfa` nie jest zainstalowany.
+Checked on 15 November 2026. The `cfa` command catalog is not installed.
 
-To dwa fragmenty CodeFizz Editor Agent: samouczek planu od zera oraz 10 poleceń dla `UserDefinedStruct` i `UserDefinedEnum`. CodeFizz zostaje poza zestawem. Opis tamtej odmowy: [UNREALMCP.md](UNREALMCP.md). Edycja Blueprintów, gdy dyrekcja ją zleci, idzie przez UnrealClaude. Zgoda na skrypty zostaje wyłączona.
+These are two fragments of CodeFizz Editor Agent: a Blueprint tutorial from scratch, and 10 commands for `UserDefinedStruct` and `UserDefinedEnum`. CodeFizz stays outside the kit. The description of that refusal: [UNREALMCP.md](UNREALMCP.md). Blueprint edits, when direction assigns them, go through UnrealClaude. Script consent stays off.
 
-## Co zostaje
+## What stays
 
-Zostają reguły edytora na linii 5.8 (UE 5.8.4). Nie powstaje z nich żaden zasób.
+Editor rules on the 5.8 line (UE 5.8.4) stay. No asset is created from them.
 
-- Nieznana klasa nadrzędna nie powstaje przez zgadywanie. Najpierw odczyt klasy, która jest w silniku albo w projekcie. Wywołanie tworzenia przy złym rodzicu kończy się błędem.
-- Widżet UMG musi być oznaczony jako zmienna, zanim zdarzenie powiązane może się do niego odwołać. Potem Blueprint trzeba skompilować.
-- Wywołanie dyspozytora zdarzeń wymaga, żeby dyspozytor już istniał.
-- Po złożeniu grafu kolejność jest taka: kompilacja, potem odczyt grafu, zmiennych i komponentów. Sukces zgłasza się z tego odczytu.
-- Wyliczenie Blueprint trzyma w odwołaniach nazwę wewnętrzną. Zmiana nazwy wyświetlanej zostawia te odwołania w mocy.
-- Nowa struktura Blueprint startuje z jednym członkiem typu bool. Ostatniego członka nie usuwa się. Przed zmianą odczytaj listę członków.
+- An unknown parent class is not created by guessing. Read the class that is in the engine or in the project first. A create call with the wrong parent ends in an error.
+- A UMG widget must be marked as a variable before a bound event can refer to it. Then the Blueprint must be compiled.
+- Calling an event dispatcher requires the dispatcher to exist already.
+- After the graph is assembled the order is: compile, then read the graph, the variables, and the components. Success is reported from that read.
+- A Blueprint enum keeps the internal name in references. Changing the display name leaves those references valid.
+- A new Blueprint struct starts with one bool member. The last member is not deleted. Read the member list before a change.
 
-Właścicielem wzorca zostaje `ue-blueprint-specialist`. Dalsze reguły planu, materiałów, Niagara, animacji i dźwięku są w [EDYTOR-POLECENIA.md](EDYTOR-POLECENIA.md).
+The pattern owner is `ue-blueprint-specialist`. Further rules for Blueprints, materials, Niagara, animation, and sound are in [EDYTOR-POLECENIA.md](EDYTOR-POLECENIA.md).
 
-## Co idzie do kubła
+## What is left out
 
-Reszta katalogu nie wchodzi do zestawu i nie jest treścią projektu.
+The rest of the catalog does not enter the kit and is not project content.
 
-- Wszystkie polecenia `cfa` z samouczka i z listy struktur, w tym `build_blueprint_graph`, `create_blueprint`, `create_enum` i `create_blueprint_struct`.
-- Umiejętność AI, która po instalacji sama wydaje te polecenia.
-- Zachowanie narzędzia: automatyczne układanie węzłów, `rollback_on_error`, `arrange_blueprint_graph`, `health_check` i wybór jednego z wielu edytorów.
-- Wzmianka o wtyczce 2.18.0.
-- Nazwy z przykładów: `BP_Spawner`, `SpawnCount`, `Target`, `Points`, `Health`, `BillboardComponent`, `GetSpawnBudget`, `WBP_Menu`, `PlayButton`, `OnSpawned`, `E_MoveMode`, `Walk`, `Run`, `Crouch`, `Sprint`, `Sneak`, `S_Loot`, `ItemId`, `DropChance`.
+- All `cfa` commands from the tutorial and from the struct list, including `build_blueprint_graph`, `create_blueprint`, `create_enum`, and `create_blueprint_struct`.
+- An AI skill that issues those commands on its own after install.
+- Tool behavior: automatic node layout, `rollback_on_error`, `arrange_blueprint_graph`, `health_check`, and picking one of many editors.
+- The mention of plugin 2.18.0.
+- Names from the examples: `BP_Spawner`, `SpawnCount`, `Target`, `Points`, `Health`, `BillboardComponent`, `GetSpawnBudget`, `WBP_Menu`, `PlayButton`, `OnSpawned`, `E_MoveMode`, `Walk`, `Run`, `Crouch`, `Sprint`, `Sneak`, `S_Loot`, `ItemId`, `DropChance`.
 
-To nie zmienia pinu.
+This does not change the pin.

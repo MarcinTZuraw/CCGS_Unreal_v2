@@ -1,85 +1,85 @@
-# Prompty agenta `ue-blueprint-specialist`
+# Prompts for agent `ue-blueprint-specialist`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## ue-blueprint-specialist-01
 
 - **Skill:** `ue5-blueprint-specialist`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `docs/BLUEPRINT-POLECENIA.md`
-- **Kontekst:** Katalog planu Blueprint i 10 poleceń struktur nie jest zainstalowany. Zostają reguły edytora na linii 5.8: odczyt klasy nadrzędnej, widżet jako zmienna przed zdarzeniem powiązanym, kompilacja i odczyt grafu, nazwa wewnętrzna wyliczenia, jeden początkowy członek struktury.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko te pięć reguł z docs/BLUEPRINT-POLECENIA.md porównane z procedurą w skillu ue5-blueprint-specialist, na pinach 5.7.4 i 5.8.4. Poza zakresem jest tworzenie planu, spawnera, menu i struktury łupu oraz instalacja katalogu poleceń.
-- **Wejście:** docs/BLUEPRINT-POLECENIA.md, .claude/skills/ue5-blueprint-specialist/SKILL.md i tools/UE_BP_COMPILE_REPORT.md.
-- **Kryterium sukcesu:** Każda z pięciu reguł ma cytat z dokumentu i adnotację, czy skill ją powtarza. Żaden Blueprint nie został utworzony ani zmieniony.
+- **Verb:** Verify
+- **Place:** `docs/BLUEPRINT-POLECENIA.md`
+- **Context:** The Blueprint-plan catalog and the 10 structure commands are not installed. The editor rules on the 5.8 line stay: read the parent class, a widget as a variable before the bound event, compile and read the graph, the internal enum name, one initial struct member.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only those five rules from docs/BLUEPRINT-POLECENIA.md compared with the procedure in the skill ue5-blueprint-specialist, on pins 5.7.4 and 5.8.4. Out of scope is creating a plan, a spawner, a menu, and a loot struct, and installing the command catalog.
+- **Input:** docs/BLUEPRINT-POLECENIA.md, .claude/skills/ue5-blueprint-specialist/SKILL.md, and tools/UE_BP_COMPILE_REPORT.md.
+- **Success criterion:** Each of the five rules has a quote from the document and a note on whether the skill repeats it. No Blueprint was created or changed.
 
-### Punkty
+### Points
 
-1. Wypisz pięć reguł z BLUEPRINT-POLECENIA.md. Kryterium: lista jest kompletna i cytowana.
-2. Porównaj je ze skillem. Kryterium: brakująca reguła jest luką skillu, nie nową mechaniką projektu.
+1. List the five rules from BLUEPRINT-POLECENIA.md. Criterion: the list is complete and quoted.
+2. Compare them with the skill. Criterion: a missing rule is a skill gap, not a new project mechanic.
 
 ## ue-blueprint-specialist-02
 
 - **Skill:** `ue5-blueprint-specialist`
-- **Czasownik:** Oznacz
-- **Miejsce:** `docs/BLUEPRINT-POLECENIA.md`
-- **Kontekst:** Nazwy z przykładów katalogu planu Blueprint nie są treścią projektu. Katalog nie tworzy planu, spawnera, menu, wyliczenia ruchu ani struktury łupu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie nazw przykładowych z docs/BLUEPRINT-POLECENIA.md i ze skillu ue5-blueprint-specialist, które nie są treścią projektu. Poza zakresem jest tworzenie tych assetów i przenoszenie nazw do designu gry.
-- **Wejście:** docs/BLUEPRINT-POLECENIA.md i .claude/skills/ue5-blueprint-specialist/SKILL.md.
-- **Kryterium sukcesu:** Lista nazw przykładowych jest skończona i każda ma etykietę „nie jest treścią projektu”. Żaden asset o takiej nazwie nie powstał.
+- **Verb:** Mark
+- **Place:** `docs/BLUEPRINT-POLECENIA.md`
+- **Context:** Names from the Blueprint-plan catalog examples are not project content. The catalog does not create a plan, a spawner, a menu, a movement enum, or a loot struct.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking the example names from docs/BLUEPRINT-POLECENIA.md and from the skill ue5-blueprint-specialist that are not project content. Out of scope is creating those assets and moving the names into the game design.
+- **Input:** docs/BLUEPRINT-POLECENIA.md and .claude/skills/ue5-blueprint-specialist/SKILL.md.
+- **Success criterion:** The example-name list is finite and each name has the label "is not project content". No asset of such a name was created.
 
-### Punkty
+### Points
 
-1. Wypisz nazwy przykładów z dokumentu i ze skillu. Kryterium: każda nazwa ma cytat.
-2. Oznacz je jako poza treścią projektu. Kryterium: żadna nie zostaje użyta jako fakt o grze.
+1. List the example names from the document and from the skill. Criterion: every name has a quote.
+2. Mark them as outside project content. Criterion: none is used as a fact about the game.
 
 ## ue-blueprint-specialist-03
 
 - **Skill:** `ue-bp-cpp-boundary`
-- **Czasownik:** Rozdziel
-- **Miejsce:** `docs/PROMPTY.md`
-- **Kontekst:** Przy przeniesieniu planu do C++ Blueprint zostaje nietknięty. To, czego nie da się przenieść, jest oznaczone. Kompilacja czeka na wybór linii silnika i na zgodę na skrypt.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko podział z skillu ue-bp-cpp-boundary i z docs/PROMPTY.md: co zostaje w Blueprincie, co może iść do C++, a czego nie da się przenieść i trzeba oznaczyć. Poza zakresem jest edycja grafu, kompilacja i usuwanie Blueprintu po przeniesieniu.
-- **Wejście:** docs/PROMPTY.md i .claude/skills/ue-bp-cpp-boundary/SKILL.md.
-- **Kryterium sukcesu:** Tabela ma trzy kolumny: zostaje w BP, kandydat do C++, nieprzenoszalne. Blueprint nie jest ruszany. Kompilacja nie startuje.
+- **Verb:** Split
+- **Place:** `docs/PROMPTY.md`
+- **Context:** When a plan moves to C++, the Blueprint stays untouched. What cannot be moved is marked. Compilation waits for the choice of engine line and for consent for a script.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the split from the skill ue-bp-cpp-boundary and from docs/PROMPTY.md: what stays in the Blueprint, what may go to C++, and what cannot be moved and must be marked. Out of scope is editing the graph, compilation, and deleting the Blueprint after the move.
+- **Input:** docs/PROMPTY.md and .claude/skills/ue-bp-cpp-boundary/SKILL.md.
+- **Success criterion:** The table has three columns: stays in BP, candidate for C++, not transferable. The Blueprint is not touched. Compilation does not start.
 
-### Punkty
+### Points
 
-1. Wypisz kryteria granicy ze skillu. Kryterium: każde kryterium ma cytat.
-2. Dodaj regułę z PROMPTY.md o nietkniętym Blueprincie i o oznaczaniu reszty. Kryterium: obie reguły są w tabeli.
+1. List the boundary criteria from the skill. Criterion: every criterion has a quote.
+2. Add the rule from PROMPTY.md about the untouched Blueprint and about marking the rest. Criterion: both rules are in the table.
 
 ## ue-blueprint-specialist-04
 
 - **Skill:** `ue-bp-cpp-boundary`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/ue-bp-cpp-boundary/SKILL.md`
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Kompilacja czeka na zgodę na skrypt. Zgoda zostaje wyłączona, dopóki jej nie ma.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko specyfikatory UFUNCTION i UPROPERTY potrzebne do ekspozycji C++ według skillu ue-bp-cpp-boundary, bez przenoszenia grafu i bez kompilacji. Poza zakresem jest zmiana nagłówków projektu i usuwanie węzłów Blueprint.
-- **Wejście:** .claude/skills/ue-bp-cpp-boundary/SKILL.md i .claude/skills/ue-cpp-conventions/SKILL.md jako odczyt konwencji, bez edycji.
-- **Kryterium sukcesu:** Lista specyfikatorów ma źródło albo NOT SOURCEABLE na obu pinach. Graf Blueprint nie został zmieniony. UBT nie startuje.
+- **Verb:** List
+- **Place:** `.claude/skills/ue-bp-cpp-boundary/SKILL.md`
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Compilation waits for consent for a script. Consent stays off until it is given.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the UFUNCTION and UPROPERTY specifiers needed for C++ exposure according to the skill ue-bp-cpp-boundary, without moving the graph and without compilation. Out of scope is changing project headers and deleting Blueprint nodes.
+- **Input:** .claude/skills/ue-bp-cpp-boundary/SKILL.md and .claude/skills/ue-cpp-conventions/SKILL.md as a read of the conventions, without an edit.
+- **Success criterion:** The specifier list has a source or NOT SOURCEABLE on both pins. The Blueprint graph was not changed. UBT does not start.
 
-### Punkty
+### Points
 
-1. Wypisz specyfikatory i typowe pułapki ze skillu. Kryterium: każda nazwa ma cytat albo NOT SOURCEABLE.
-2. Oznacz te, które skill wiąże z natywnym zdarzeniem albo z data-only Blueprint. Kryterium: podział jest w tabeli.
+1. List the specifiers and the typical traps from the skill. Criterion: every name has a quote or NOT SOURCEABLE.
+2. Mark the ones the skill ties to a native event or to a data-only Blueprint. Criterion: the split is in the table.
 
 ## ue-blueprint-specialist-05
 
 - **Skill:** `ue5-blueprint-specialist`
-- **Czasownik:** Potwierdź
-- **Miejsce:** `docs/BLUEPRINT-POLECENIA.md`
-- **Kontekst:** Katalog planu Blueprint i 10 poleceń struktur nie jest zainstalowany. To nie zmienia pinu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko potwierdzenie, że katalog poleceń nie jest zainstalowany i że skill ue5-blueprint-specialist nie ma prawa traktować go jako dostępnego narzędzia ani tworzyć z niego spawnera, menu albo struktury łupu. Poza zakresem jest instalacja katalogu i budowa tych zasobów.
-- **Wejście:** docs/BLUEPRINT-POLECENIA.md, PROJECT_TRUTH.md i .claude/skills/ue5-blueprint-specialist/SKILL.md.
-- **Kryterium sukcesu:** Werdykt cytuje, że katalog nie jest zainstalowany. W skillu oznaczone są miejsca, które zakładałyby jego obecność. Nic nie zostało zainstalowane ani utworzone.
+- **Verb:** Confirm
+- **Place:** `docs/BLUEPRINT-POLECENIA.md`
+- **Context:** The Blueprint-plan catalog and the 10 structure commands are not installed. That does not change the pin.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only confirmation that the command catalog is not installed and that the skill ue5-blueprint-specialist must not treat it as an available tool or create a spawner, a menu, or a loot struct from it. Out of scope is installing the catalog and building those assets.
+- **Input:** docs/BLUEPRINT-POLECENIA.md, PROJECT_TRUTH.md, and .claude/skills/ue5-blueprint-specialist/SKILL.md.
+- **Success criterion:** The verdict quotes that the catalog is not installed. In the skill, the places that would assume its presence are marked. Nothing was installed or created.
 
-### Punkty
+### Points
 
-1. Zacytuj zdanie o braku instalacji z dokumentu i z prawdy projektu. Kryterium: oba źródła są zgodne albo rozjazd jest nazwany.
-2. Oznacz w skillu kroki, które wołałyby nieistniejący katalog. Kryterium: te kroki są zablokowane.
+1. Quote the sentence about the lack of installation from the document and from the project truth. Criterion: both sources agree or the mismatch is named.
+2. Mark in the skill the steps that would call the missing catalog. Criterion: those steps are blocked.

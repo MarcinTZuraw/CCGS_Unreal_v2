@@ -1,21 +1,21 @@
 ---
 from: engine-programmer
 to: technical-director,narrative-director
-subject: Granica forbid design/narrative/x.md
+subject: Boundary forbid design/narrative/x.md
 kind: boundary
 ref: IM-0001
 created: 2026-11-16 19:37
 status: unread
 ---
 
-Werdykt: forbid
-Ścieżka: design/narrative/x.md
-Zadanie: -
-Reguła: cpp-no-story-docs
+Verdict: forbid
+Path: design/narrative/x.md
+Task: -
+Rule: cpp-no-story-docs
 
-Agent od C++ nie zmienia samodzielnie dokumentacji fabuły. Sens fabuły zostaje u narrative-director. Zmiana w kodzie, która rusza ten sens, idzie jako luka, nie jako edycja dokumentu.
+A C++ agent does not change story documentation on their own. The meaning of the story stays with narrative-director. A code change that moves that meaning goes in as a gap, not as a document edit.
 
-Skutek dla całego projektu:
-Dokument fabuły pozostaje nietknięty, więc dialog, lore i systemy, które go czytają, nie zmieniają się tym zapisem. Kod C++ może mimo to zmienić zachowanie, którego fabuła nie opisuje — rozjazd widzi kierownik techniczny, a lukę uzupełnia narrative-director, nie agent C++.
+Effect on the whole project:
+The story document stays untouched, so dialogue, lore, and the systems that read it do not change with this write. C++ code can still change behavior that the story does not describe — the technical director sees the divergence, and narrative-director fills the gap, not the C++ agent.
 
-Tablica: production/impacts/_BOARD.md
+Board: production/impacts/_BOARD.md

@@ -102,7 +102,7 @@ void A__N__HUD::BuildMenu()
 		.OnClicked(FOnClicked::CreateUObject(this, &ThisClass::OnLanguageClicked))
 		.OnHovered(FSimpleDelegate::CreateUObject(this, &ThisClass::OnButtonHovered))
 		[
-			SNew(STextBlock).Text(LOCTEXT("Language", "Language: English (switch to Polish)")).Font(ButtonFont)
+			SNew(STextBlock).Text(LOCTEXT("Language", "Language: English")).Font(ButtonFont)
 		]
 	];
 	Column->AddSlot().AutoHeight().Padding(0.f, 4.f)
@@ -148,14 +148,13 @@ FReply A__N__HUD::OnGenreClicked(int32 Index)
 FReply A__N__HUD::OnLanguageClicked()
 {
 	UiFx(TEXT("ui_click"));
-	const bool bPolish = FInternationalization::Get().GetCurrentCulture()->GetTwoLetterISOLanguageName() == TEXT("pl");
 	if (U__N__GameUserSettings* S = U__N__GameUserSettings::Get())
 	{
-		S->ApplyCulture(bPolish ? TEXT("en") : TEXT("pl"));
+		S->ApplyCulture(TEXT("en"));
 	}
 	else
 	{
-		FInternationalization::Get().SetCurrentCulture(bPolish ? TEXT("en") : TEXT("pl"));
+		FInternationalization::Get().SetCurrentCulture(TEXT("en"));
 	}
 	BuildMenu();
 	return FReply::Handled();

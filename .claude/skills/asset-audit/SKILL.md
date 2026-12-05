@@ -174,13 +174,6 @@ This skill is read-only — it produces a report but does not write files.
 - If standards were missing, run `/art-bible` to write its Asset Standards section.
 - Delete confirmed orphaned assets after manual review.
 - Run `/content-audit` to cross-check asset counts against GDD-specified requirements.
-
-<!-- wgl:start -->
-## local bridge (optional)
-If local bridge is installed: `python tools/wgl.py <command> --json`. It never starts the game or Unreal; exit 3 = local bridge missing, bridge not running or data missing (ask via `tools/ask.py`, do not guess). Reports: `production/qa/wgl/`. Spec: `docs/TEAM-SYSTEM-SPEC.md` 24.
-Use: `keep` (KEEP invent scan: assets without a KEEP sidecar).
-<!-- wgl:end -->
-
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -235,7 +228,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Adapted from Claude Code Game Studios (MIT, Copyright (c) 2026 CCGS), Claude Code Game Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 - Repository: `docs/TEAM-SYSTEM-SPEC.md`
 - Repository: `tools/ask.py`
 <!-- skill-contract:end -->

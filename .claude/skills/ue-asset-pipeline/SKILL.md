@@ -71,7 +71,7 @@ Recommended next: `/ue-source-control`.
 <!-- comfy:start -->
 ## Generowanie zasobow w ComfyUI (lokalnie)
 
-Przed generacja agent wlasciciel uruchamia `python tools/toolchain.py require --agent <agent> --category <kategoria>` (kod 3 = GAP). Runner: `python tools/comfy.py list|check|run <workflow>`; tylko lokalny host, ComfyUI uruchamia wlasciciel.
+Before generation the owner agent runs `python tools/toolchain.py require --agent <agent> --category <category>` (code 3 = GAP). Runner: `python tools/comfy.py list|check|run <workflow>`; local host only, the owner starts ComfyUI.
 
 | Workflow | Zastosowanie | Wlasciciel | Licencja |
 |---|---|---|---|
@@ -87,6 +87,38 @@ Niedostepne: Flux 2 Klein 4B (brak `qwen_3_4b.safetensors`), transkrypcja Whispe
 ## MetaSounds (UE built-in audio)
 
 MetaSounds is the Epic MetaSound plugin built into UE 5.7/5.8 (Engine/Plugins/Runtime/Metasound, free, no download). Use it for procedural/interactive sound: author MetaSound Source assets in the editor, keep raw WAVs in Content/Audio and expose parameters to gameplay. Check readiness with `python tools/toolchain.py require --agent <agent> --category audio` (entry id audio-metasounds).
+
+## Execution pack: Data Validation from Python (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Blueprint on `UEditorValidatorSubsystem` | `ValidateAssetsWithSettings`, `ValidateChangelist`, `ValidateChangelists`, `AddValidator`, `RemoveValidator`, `IsObjectValid`, `IsAssetValid` | same | `Engine/Plugins/Editor/DataValidation/Source/DataValidation/Public/EditorValidatorSubsystem.h` |
+| Blueprint on `UEditorValidatorBase` | `AssetFails`, `AssetPasses`, `AssetWarning`, `GetValidationResult` | same | `EditorValidatorBase.h` |
+| Settings (`FValidateAssetsSettings`) | `bSkipExcludedDirectories`, `bShowIfNoFailures`, `bCollectPerAssetDetails`, `ValidationUsecase`, `bLoadAssetsForValidation`, `bCaptureWarningsDuringValidationAsErrors` (default true), `MaxAssetsToValidate` | same fields; `bCaptureWarningsDuringValidationAsErrors` default false | `EditorValidatorSubsystem.h` |
+| Results (`FValidateAssetsResults`) | `NumRequested`, `NumChecked`, `NumValid`, `NumInvalid`, `NumSkipped`, `NumWarnings`, `NumUnableToValidate`, `bAssetLimitReached` | same | `EditorValidatorSubsystem.h` |
+| Use case enum | `EDataValidationUsecase`: `None`, `Manual`, `Commandlet`, `Save`, `PreSubmit`, `Script` | same | `Engine/Source/Runtime/CoreUObject/Public/Misc/DataValidation.h` |
+| Commandlet | `UDataValidationCommandlet` (`-run=DataValidation`) | same | `DataValidationCommandlet.h` |
+| Engine automation tests | none in the plugin | none | plugin sources |
+
+Python validation of one folder (the folder comes from the task card). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+assets = reg.get_assets_by_path("/Game/<Folder>", recursive=True)
+sub = unreal.get_editor_subsystem(unreal.EditorValidatorSubsystem)
+settings = unreal.ValidateAssetsSettings()
+settings.set_editor_property("validation_usecase", unreal.DataValidationUsecase.SCRIPT)
+settings.set_editor_property("show_if_no_failures", False)
+settings.set_editor_property("capture_warnings_during_validation_as_errors", False)
+flagged, results = sub.validate_assets_with_settings(assets, settings)
+unreal.log("CCGS_DATAVALID pin={} requested={} checked={} invalid={} warnings={} unable={} limit_reached={}".format(
+    pin, results.num_requested, results.num_checked, results.num_invalid, results.num_warnings,
+    results.num_unable_to_validate, results.asset_limit_reached))
+```
+
+`validate_assets_with_settings` returns the number of assets with failures or warnings plus the results struct (an `int32` return with an out parameter becomes a tuple in UE Python). The script sets the warnings flag explicitly because its default differs between pins. FAIL when `invalid` is above 0; `unable` above 0 is NOT ASSESSED for those assets, never PASS. The commandlet run in section 4 stays the release gate; the Python run is the quick check for one folder.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -127,6 +159,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Every asset follows the prefix and folder rules
 - [ ] Soft references are used for large or optional content
 - [ ] Redirectors are fixed up
+- [ ] `CCGS_DATAVALID` was logged for each folder the task touched, with `invalid=0`
+- [ ] The Python run set `capture_warnings_during_validation_as_errors` explicitly, so the result means the same on both pins
 
 ### 6. Availability per engine pin
 
@@ -139,6 +173,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
 - 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- 5.7.4: `bCaptureWarningsDuringValidationAsErrors` defaults to true, on 5.8.4 to false; the same assets can fail on one pin and pass on the other unless the flag is set.
+- Both pins: the DataValidation plugin has no engine automation tests; validator behaviour is proven by running the validator, not by an automation filter.
 
 ### 8. Sources
 
@@ -149,4 +185,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `tools/fixtures/aaa_ue574/metadata/project-profile.example.json`
 - Repository: `tools/team.py`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Editor/DataValidation/Source/DataValidation/Public/EditorValidatorSubsystem.h`, `EditorValidatorBase.h`, `DataValidationCommandlet.h`; `Engine/Source/Runtime/CoreUObject/Public/Misc/DataValidation.h`.
 <!-- skill-contract:end -->

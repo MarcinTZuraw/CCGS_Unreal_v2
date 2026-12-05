@@ -1,0 +1,260 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "PoseSearch",
+  "function_count": 42,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "ConvertToMotionMatchingNode",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 2,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "GetMotionMatchingSearchResult",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 3,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "GetMotionMatchingBlendSettings",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 4,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "OverrideMotionMatchingBlendSettings",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 5,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "SetDatabaseToSearch",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 6,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "SetDatabasesToSearch",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 7,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "ResetDatabasesToSearch",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 8,
+      "class": "UMotionMatchingAnimNodeLibrary",
+      "function": "SetInterruptMode",
+      "header": "MotionMatchingAnimNodeLibrary.h"
+    },
+    {
+      "n": 9,
+      "class": "UMotionMatchingInteractionAnimNodeLibrary",
+      "function": "ConvertToMotionMatchingInteractionNode",
+      "header": "MotionMatchingInteractionAnimNodeLibrary.h"
+    },
+    {
+      "n": 10,
+      "class": "UMotionMatchingInteractionAnimNodeLibrary",
+      "function": "SetAvailabilities",
+      "header": "MotionMatchingInteractionAnimNodeLibrary.h"
+    },
+    {
+      "n": 11,
+      "class": "UMotionMatchingInteractionAnimNodeLibrary",
+      "function": "IsInteracting",
+      "header": "MotionMatchingInteractionAnimNodeLibrary.h"
+    },
+    {
+      "n": 12,
+      "class": "UMultiAnimAsset",
+      "function": "BP_GetAnimationAsset",
+      "header": "MultiAnimAsset.h"
+    },
+    {
+      "n": 13,
+      "class": "UMultiAnimAsset",
+      "function": "BP_GetOrigin",
+      "header": "MultiAnimAsset.h"
+    },
+    {
+      "n": 14,
+      "class": "UPoseSearchAssetSamplerLibrary",
+      "function": "SamplePose",
+      "header": "PoseSearchAssetSamplerLibrary.h"
+    },
+    {
+      "n": 15,
+      "class": "UPoseSearchAssetSamplerLibrary",
+      "function": "GetTransformByName",
+      "header": "PoseSearchAssetSamplerLibrary.h"
+    },
+    {
+      "n": 16,
+      "class": "UPoseSearchAssetSamplerLibrary",
+      "function": "Draw",
+      "header": "PoseSearchAssetSamplerLibrary.h"
+    },
+    {
+      "n": 17,
+      "class": "UPoseSearchDatabase",
+      "function": "GetNumAnimationAssets",
+      "header": "PoseSearchDatabase.h"
+    },
+    {
+      "n": 18,
+      "class": "UPoseSearchDatabase",
+      "function": "GetAnimationAsset",
+      "header": "PoseSearchDatabase.h"
+    },
+    {
+      "n": 19,
+      "class": "UPoseSearchFeatureChannel_Curve",
+      "function": "BP_GetCurveValue",
+      "header": "PoseSearchFeatureChannel_Curve.h"
+    },
+    {
+      "n": 20,
+      "class": "UPoseSearchFeatureChannel_Distance",
+      "function": "BP_GetDistance",
+      "header": "PoseSearchFeatureChannel_Distance.h"
+    },
+    {
+      "n": 21,
+      "class": "UPoseSearchFeatureChannel_Heading",
+      "function": "BP_GetWorldRotation",
+      "header": "PoseSearchFeatureChannel_Heading.h"
+    },
+    {
+      "n": 22,
+      "class": "UPoseSearchFeatureChannel_Position",
+      "function": "BP_GetWorldPosition",
+      "header": "PoseSearchFeatureChannel_Position.h"
+    },
+    {
+      "n": 23,
+      "class": "UPoseSearchFeatureChannel_TimeToEvent",
+      "function": "BP_GetTimeToEvent",
+      "header": "PoseSearchFeatureChannel_TimeToEvent.h"
+    },
+    {
+      "n": 24,
+      "class": "UPoseSearchFeatureChannel_Velocity",
+      "function": "BP_GetWorldVelocity",
+      "header": "PoseSearchFeatureChannel_Velocity.h"
+    },
+    {
+      "n": 25,
+      "class": "UPoseSearchHistoryCollectorAnimNodeLibrary",
+      "function": "ConvertToPoseHistoryNode",
+      "header": "PoseSearchHistoryCollectorAnimNodeLibrary.h"
+    },
+    {
+      "n": 26,
+      "class": "UPoseSearchHistoryCollectorAnimNodeLibrary",
+      "function": "ConvertToPoseHistoryNodePure",
+      "header": "PoseSearchHistoryCollectorAnimNodeLibrary.h"
+    },
+    {
+      "n": 27,
+      "class": "UPoseSearchHistoryCollectorAnimNodeLibrary",
+      "function": "GetPoseHistoryNodeTransformTrajectory",
+      "header": "PoseSearchHistoryCollectorAnimNodeLibrary.h"
+    },
+    {
+      "n": 28,
+      "class": "UPoseSearchHistoryCollectorAnimNodeLibrary",
+      "function": "SetPoseHistoryNodeTransformTrajectory",
+      "header": "PoseSearchHistoryCollectorAnimNodeLibrary.h"
+    },
+    {
+      "n": 29,
+      "class": "UPoseSearchHistoryCollectorAnimNodeLibrary",
+      "function": "GetPoseHistoryReference",
+      "header": "PoseSearchHistoryCollectorAnimNodeLibrary.h"
+    },
+    {
+      "n": 30,
+      "class": "UPoseSearchInteractionLibrary",
+      "function": "MotionMatchInteraction_Pure",
+      "header": "PoseSearchInteractionLibrary.h"
+    },
+    {
+      "n": 31,
+      "class": "UPoseSearchInteractionLibrary",
+      "function": "MotionMatchInteraction",
+      "header": "PoseSearchInteractionLibrary.h"
+    },
+    {
+      "n": 32,
+      "class": "UPoseSearchInteractionLibrary",
+      "function": "GetMontageContinuingProperties",
+      "header": "PoseSearchInteractionLibrary.h"
+    },
+    {
+      "n": 33,
+      "class": "UPoseSearchLibrary",
+      "function": "MotionMatch",
+      "header": "PoseSearchLibrary.h"
+    },
+    {
+      "n": 34,
+      "class": "UPoseSearchLibrary",
+      "function": "IsAnimationAssetLooping",
+      "header": "PoseSearchLibrary.h"
+    },
+    {
+      "n": 35,
+      "class": "UPoseSearchLibrary",
+      "function": "GetDatabaseTags",
+      "header": "PoseSearchLibrary.h"
+    },
+    {
+      "n": 36,
+      "class": "UPoseSearchTrajectoryLibrary",
+      "function": "HandleTransformTrajectoryWorldCollisions",
+      "header": "PoseSearchTrajectoryLibrary.h"
+    },
+    {
+      "n": 37,
+      "class": "UPoseSearchTrajectoryLibrary",
+      "function": "HandleTransformTrajectoryWorldCollisionsWithGravity",
+      "header": "PoseSearchTrajectoryLibrary.h"
+    },
+    {
+      "n": 38,
+      "class": "UPoseSearchTrajectoryLibrary",
+      "function": "GetTransformTrajectorySampleAtTime",
+      "header": "PoseSearchTrajectoryLibrary.h"
+    },
+    {
+      "n": 39,
+      "class": "UPoseSearchTrajectoryLibrary",
+      "function": "GetTransformTrajectoryVelocity",
+      "header": "PoseSearchTrajectoryLibrary.h"
+    },
+    {
+      "n": 40,
+      "class": "UPoseSearchTrajectoryLibrary",
+      "function": "GetTransformTrajectoryAngularVelocity",
+      "header": "PoseSearchTrajectoryLibrary.h"
+    },
+    {
+      "n": 41,
+      "class": "UPoseSearchTrajectoryLibrary",
+      "function": "GetTransformTrajectorySampleTransform",
+      "header": "PoseSearchTrajectoryLibrary.h"
+    },
+    {
+      "n": 42,
+      "class": "UPoseSearchTrajectoryLibrary",
+      "function": "DrawTransformTrajectory",
+      "header": "PoseSearchTrajectoryLibrary.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

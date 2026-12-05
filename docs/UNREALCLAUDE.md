@@ -1,42 +1,42 @@
 # UnrealClaude
 
-Wtyczka edytora, która łączy Claude Code z Unrealem przez MCP. Źródło jest w tym zestawie. Binariów tu nie ma: ta maszyna nie ma edytora Unreal, a wtyczka kompiluje się ze źródeł.
+An editor plugin that connects Claude Code to Unreal through MCP. The source is in this kit. There are no binaries here: the plugin compiles from source in the UE 5.7.4 editor (engine path: `python tools/ue_engine_path.py`).
 
-## Co jest zainstalowane
+## What is installed
 
 | | |
 |---|---|
-| Katalog | `Plugins/UnrealClaude` (brak w repozytorium przy scaleniu 2026-11-16) |
-| Pin | `Plugins/unrealclaude-pin.json` (brak w repozytorium przy scaleniu 2026-11-16) |
+| Directory | `Plugins/UnrealClaude` (on disk since 2026-11-17, not in git yet) |
+| Pin | `Plugins/unrealclaude-pin.json` (on disk since 2026-11-17, not in git yet) |
 | Upstream | https://github.com/Natfii/UnrealClaude `1f978379f0ff9d3af2b3e4032131cc003fa04dcb` |
-| Wersja wtyczki | 1.5.1 |
-| Licencja | MIT, `Plugins/UnrealClaude/LICENSE` (brak w repozytorium przy scaleniu 2026-11-16) |
-| Most MCP | https://github.com/Natfii/ue5-mcp-bridge `e7c96c617143f43070d47e41d3783a449d2519a4`, pakiet `ue5-mcp-server` 1.5.0 |
-| Konfiguracja Claude Code | [.mcp.json](../.mcp.json) |
+| Plugin version | 1.5.1 |
+| License | MIT, `Plugins/UnrealClaude/LICENSE` |
+| MCP bridge | https://github.com/Natfii/ue5-mcp-bridge `e7c96c617143f43070d47e41d3783a449d2519a4`, package `ue5-mcp-server` 1.5.0 |
+| Claude Code configuration | [.mcp.json](../.mcp.json) |
 
-`UnrealClaude.uplugin` deklaruje `EngineVersion` **5.7.0**. Zatwierdzone piny projektu to **Unreal Engine 5.7.4** i **Unreal Engine 5.8.4** (decyzja właściciela 2026-11-16). Deklaracja wtyczki nie jest zmianą pinów. Luka: [production/gaps/GAP-002-unrealclaude-silnik.md](../production/gaps/GAP-002-unrealclaude-silnik.md). Osobna luka o UE 5.7.4 zostaje otwarta: [production/gaps/GAP-001-pin-silnika.md](../production/gaps/GAP-001-pin-silnika.md).
+`UnrealClaude.uplugin` declares `EngineVersion` **5.7.0**. The approved project pins are **Unreal Engine 5.7.4** and **Unreal Engine 5.8.4** (owner decision 2026-11-16). The plugin declaration is not a change of the pins. Gap: [production/gaps/GAP-002-unrealclaude-silnik.md](../production/gaps/GAP-002-unrealclaude-silnik.md). A separate gap about UE 5.7.4 stays open: [production/gaps/GAP-001-pin-silnika.md](../production/gaps/GAP-001-pin-silnika.md).
 
-Most zna aktorów, Blueprinty, poziomy, materiały, zasoby i kontekst dokumentacji UE 5.7. Ten kontekst opisuje 5.7. Nie przepisuje pinów.
+The bridge knows actors, Blueprints, levels, materials, assets, and the UE 5.7 documentation context. That context describes 5.7. It does not rewrite the pins.
 
-## Most MCP
+## MCP bridge
 
-Z katalogu zestawu:
+From the kit directory:
 
 ```bash
 python tools/install_unrealclaude.py
 ```
 
-`python tools/install_unrealclaude.py --check` tylko sprawdza pin i pliki. Node 18+ jest wymagany (tu: Node 22). `node_modules` nie wchodzi do gita.
+`python tools/install_unrealclaude.py --check` only checks the pin and the files. Node 18+ is required (here: Node 22). `node_modules` does not enter git.
 
-Claude Code czyta `.mcp.json`, gdy katalogiem projektu jest ten zestaw. Serwer `unrealclaude` uruchamia `node` na `Plugins/UnrealClaude/Resources/mcp-bridge/index.js` i łączy się z `http://localhost:3000`. Ten adres otwiera wtyczka w edytorze. Bez otwartego edytora most wstaje, ale narzędzia nie dochodzą do Unreala.
+Claude Code reads `.mcp.json` when the project directory is this kit. The `unrealclaude` server runs `node` on `Plugins/UnrealClaude/Resources/mcp-bridge/index.js` and connects to `http://localhost:3000`. The plugin in the editor opens that address. Without an open editor the bridge comes up, but the tools do not reach Unreal.
 
-Claude Code CLI (`npm install -g @anthropic-ai/claude-code` i `claude auth login`) zostaje na maszynie użytkownika. Tu nie logujemy się na konto Anthropic.
+The Claude Code CLI (`npm install -g @anthropic-ai/claude-code` and `claude auth login`) stays on the user's machine. We do not log in to an Anthropic account here.
 
-## Kompilacja w edytorze 5.7
+## Compilation in the 5.7 editor
 
-Upstream nie dołącza gotowych binariów do źródeł. Na Linuxie i macOS buduje się wtyczkę przez RunUAT, potem kopiuje wynik do `Plugins/UnrealClaude` projektu gry albo do `Engine/Plugins/Marketplace/UnrealClaude`. Na Windowsie upstream publikuje też paczkę Win64 1.5.1. Tego archiwum tu nie ma.
+Upstream does not ship ready binaries with the sources. On Linux and macOS the plugin is built with RunUAT, then the result is copied to the game project's `Plugins/UnrealClaude` or to `Engine/Plugins/Marketplace/UnrealClaude`. On Windows upstream also publishes a Win64 1.5.1 package. That archive is not here.
 
-Przykład Linux, gdy silnik 5.7 jest zainstalowany:
+Linux example, when engine 5.7 is installed:
 
 ```bash
 "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildPlugin \
@@ -45,10 +45,10 @@ Przykład Linux, gdy silnik 5.7 jest zainstalowany:
   -TargetPlatforms=Linux
 ```
 
-W edytorze panel jest pod Tools → Claude Assistant. Sesje zapisują się w `Saved/UnrealClaude/` projektu gry.
+In the editor the panel is under Tools → Claude Assistant. Sessions are saved in the game project's `Saved/UnrealClaude/`.
 
-## Zgoda na skrypty i kompilację
+## Script and compile consent
 
-`bAutoApproveScripts` w `UnrealClaudeSettings.h` zostaje `false`. Wykonanie skryptu, komenda konsoli i kompilacja C++ przez Live Coding przechodzą przez okno zgody w edytorze. Odmowa zwraca „Script execution denied by user”.
+`bAutoApproveScripts` in `UnrealClaudeSettings.h` stays `false`. Script execution, a console command, and C++ compilation through Live Coding go through a consent window in the editor. A refusal returns "Script execution denied by user".
 
-`execute_script` i `run_console_command` zostają na liście ukrytej w `tool-router.js`. Da się je wywołać po nazwie, nadal za zgodą. Nie włączamy auto-approve i nie odkrywamy `run_console_command`: ta komenda może uruchomić Pythona w edytorze. Granica rejestru konsoli i polecenia, które zamykają edytor albo zmieniają mapę: [NARZEDZIA-EDYTORA.md](NARZEDZIA-EDYTORA.md).
+`execute_script` and `run_console_command` stay on the hidden list in `tool-router.js`. They can be called by name, still with consent. We do not enable auto-approve and we do not uncover `run_console_command`: that command can start Python in the editor. The console-registry boundary and the commands that close the editor or change the map: [NARZEDZIA-EDYTORA.md](NARZEDZIA-EDYTORA.md).

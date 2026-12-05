@@ -1,14 +1,14 @@
 # Spec: /npc-ai-engineer (NPC_AI_ENGINEER)
 
-**Kontrakt:** Procedura AI NPC. Ścieżka audio bez pliku uzgodnienia w `production/agreements/` jest odmową.
+**Contract:** NPC AI procedure. An audio path without an agreement file in `production/agreements/` is a refusal.
 
-**Źródło skilla:** `.claude/skills/npc-ai-engineer/SKILL.md`
+**Skill source:** `.claude/skills/npc-ai-engineer/SKILL.md`
 
-## Przypadki
-1. Ścieżka poza prefiksami audio kończy się kodem 0.
-2. `design/audio/` bez `--agreement` kończy się kodem 1.
-3. Uzgodnienie jest istniejącym plikiem pod `production/agreements/`.
-4. Pakiet nie dodaje postaci, której nie ma w zatwierdzonym stanie.
+## Cases
+1. A path outside the audio prefixes exits 0.
+2. `design/audio/` without `--agreement` exits 1.
+3. An agreement is an existing file under `production/agreements/`.
+4. The package does not add a character that is not in the approved state.
 
-## Testy automatyczne (bez LLM)
+## Automatic tests (no LLM)
 `python tools/test_agent_skills.py`

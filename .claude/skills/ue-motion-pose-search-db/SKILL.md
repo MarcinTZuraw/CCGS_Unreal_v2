@@ -8,7 +8,7 @@ owners: [unreal-specialist, gameplay-programmer, qa-lead]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (the official animation and movement plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (the official animation and movement plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** Animation assets (official Pose Search schema, channels and indexed database). Complements `ue-motion-matching` (overview only).
 
@@ -41,6 +41,47 @@ FAIL if the line is missing, if `channels` is 0, or if `index` is 0 when the dat
 ## Verdict
 
 Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the proof line.
+
+## Execution pack: modules, Blueprint, data, Python, tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `PoseSearch` (runtime), `PoseSearchEditor` | same | `Engine/Plugins/Animation/PoseSearch/Source/*/*.Build.cs` |
+| Blueprint on `UPoseSearchLibrary` | `MotionMatch`, `IsAnimationAssetLooping`, `GetDatabaseTags` | same plus `GetActor`, `GetActorForRole`, `OverridePoseHistoryFromOwningMesh`, `ClearPoseSearchDatabasesManagement` | `PoseSearch/PoseSearchLibrary.h` |
+| Blueprint on `UPoseSearchDatabase` | `GetNumAnimationAssets`, `GetAnimationAsset` | same | `PoseSearch/PoseSearchDatabase.h` |
+| Schema data | `SampleRate`, `Skeletons`, `Channels`, `DataPreprocessor`, `NumberOfPermutations` (EditAnywhere) | same | `PoseSearch/PoseSearchSchema.h` |
+| Database data | `Schema`, `Tags`, `NormalizationSet` (EditAnywhere, BlueprintReadOnly), `PoseSearchMode`, cost biases; `AnimationAssets_DEPRECATED` replaced by `DatabaseAnimationAssets` | same plus `ContinuingContextInteractionCostBias` | `PoseSearch/PoseSearchDatabase.h` |
+| Engine automation tests | none in the plugin | none in the plugin | plugin sources |
+
+C++ uses the `PoseSearch` module in `PublicDependencyModuleNames` only when project code calls the library; an Animation Blueprint with the Motion Matching node needs no project module. `DatabaseAnimationAssets` has no editor or Blueprint flag, so scripts count assets with `GetNumAnimationAssets`, never by reading the array.
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/PoseSearch", "PoseSearchDatabase")):
+    db = a.get_asset()
+    schema = db.get_editor_property("schema")
+    channels = len(schema.get_editor_property("channels")) if schema else 0
+    rate = schema.get_editor_property("sample_rate") if schema else 0
+    unreal.log("CCGS_POSEDB_AUDIT pin={} db={} schema={} channels={} assets={} sample_rate={}".format(
+        pin, a.package_name, schema.get_name() if schema else "NONE", channels, db.get_num_animation_assets(), rate))
+```
+
+FAIL when a database has `schema=NONE`, `channels=0` or `assets=0`. The runtime proof stays the `CCGS_MOTION POSEDB` line above.
+
+Tests: the plugin has no engine automation tests on either pin, so a filter such as `PoseSearch` returns zero tests and proves nothing. The project test is a Functional Test or PIE run that plays the Motion Matching node and logs the `CCGS_MOTION POSEDB` line with `index=1`.
+
+Genre profiles (from `.claude/docs/genres/genres.json`, systems that list `ue-motion-matching`):
+
+| Genre | System | What the database must cover |
+|---|---|---|
+| `tpp_action` | Third-person locomotion | idle, starts, stops, pivots and loops for every gait the design names |
+| `sports` | Athlete animation | the athlete moves named in the design, with tags per move set |
+
+Other genres use a database only when their design document asks for motion matching.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -89,6 +130,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Pin-foreign MotionMatch CVars were not required
 - [ ] 5.7.4 used `-RenderOffScreen`
 - [ ] `CCGS_MOTION POSEDB` is in the log
+- [ ] The Python audit (or the editor) shows every database with a schema, at least one channel and at least one animation asset
+- [ ] No code or script reads `AnimationAssets_DEPRECATED`; asset counts come from `GetNumAnimationAssets`
 
 ### 6. Availability per engine pin
 
@@ -102,9 +145,12 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: `-nullrhi` can exit before the node runs. Requiring `a.MotionMatch.UseRawAnimationData` fails this pin.
 - 5.8.4: `a.MotionMatch.PartialKeyHashesMode` was not found on this pin. Do not keep it in a shared script.
 - Both pins: an empty schema (zero channels) or a database that never finished indexing is FAIL, not a tool bug.
+- 5.7.4: `UPoseSearchLibrary::GetActor`, `GetActorForRole`, `OverridePoseHistoryFromOwningMesh` and `ClearPoseSearchDatabasesManagement` do not exist; they are 5.8.4 additions.
+- Both pins: the plugin ships no engine automation tests; a test filter that returns zero tests is NOT ASSESSED, not PASS.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 engine trees on 2026-11-17.
 - `Engine/Plugins/Animation/PoseSearch/PoseSearch.uplugin` and the Pose Search Runtime sources for schema, database and `FAnimNode_MotionMatching`.
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Animation/PoseSearch/Source/Runtime/Public/PoseSearch/PoseSearchDatabase.h`, `PoseSearchSchema.h`, `PoseSearchLibrary.h`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

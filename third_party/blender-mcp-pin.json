@@ -1,0 +1,11 @@
+{
+  "name": "blender-mcp",
+  "upstream": "https://projects.blender.org/lab/blender_mcp",
+  "mirror": "https://github.com/Wenri/blender_mcp",
+  "commit": "4309a39646e644261624bfcd2bca669b343b7621",
+  "license": "GPL-3.0-or-later",
+  "blender_version_requested": "5.2",
+  "blender_version_min": "5.1.0",
+  "addon_version": "1.0.0",
+  "notes": "mcp[cli] must stay >=1.2.0,<2 so FastMCP still imports. CCGS modeling stays unconfirmed until Blender 5.2 is open."
+}

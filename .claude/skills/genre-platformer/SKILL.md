@@ -1,6 +1,6 @@
 ---
 name: genre-platformer
-description: "Designs 2D platformers in any engine: jump feel (coyote time, jump buffering, variable height, fall gravity, corner correction), wall jumps, hazards, checkpoints and one-way platforms. Use for a Mario- or Celeste-like, or a jump that feels floaty or laggy. Pair with the engine skill (`godot-2d-movement`, `phaser-arcade-physics`). Not for generic input buffering"
+description: "Designs 2D platformers in any engine: jump feel (coyote time, jump buffering, variable height, fall gravity, corner correction), wall jumps, hazards, checkpoints and one-way platforms. Use for a Mario- or Celeste-like, or a jump that feels floaty or laggy. Pair with the Unreal movement skill the index returns. Not for generic input buffering"
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -12,8 +12,8 @@ upstream-name: platformer
 engine-pin: "Unreal Engine 5.8"
 ---
 
-> **Źródło / Source:** adapted from `platformer` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `genre-platformer`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** gameplay-programmer, game-designer
+> **Source:** adapted from `platformer` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. License text and NOTICE: `docs/third-party-licenses/`. Changes: name `genre-platformer`, frontmatter CCGS (`owners`, `source`, `license`), references. Knowledge pinned to **UE 5.8** — if this conflicts with `docs/engine-reference/unreal/` the project reference wins.
+> **Owners:** gameplay-programmer, game-designer
 
 # Platformer
 

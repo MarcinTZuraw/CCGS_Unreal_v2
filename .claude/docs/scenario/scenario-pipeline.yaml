@@ -375,16 +375,14 @@
    "members": [
     "qa-lead",
     "qa-tester",
-    "accessibility-specialist",
-    "wugiel"
+    "accessibility-specialist"
    ],
    "approval_chain": [
     "qa-lead",
     "producer"
    ],
    "aligned_from_departments_json": [
-    "quality",
-    "wugiel"
+    "quality"
    ]
   },
   {
@@ -408,7 +406,6 @@
  "department_notes": {
   "source": "production/team/departments.json (team.py data, unchanged here); this block is the AAA studio view aligned to it",
   "final_authority": "user: the human author approves the scenario, scenario changes and the author sign-offs; no department or chain approves on the author's behalf",
-  "wugiel": "member of QA for the studio view; keeps its independent reporting line to the producer and directorate (departments.json independent_of)",
   "approval_chain_rule": "ordered agent ids: the department lead reviews first, the last id gives the studio approval; a chain never replaces the author"
  },
  "milestones": [
@@ -2489,22 +2486,6 @@
    "note": ""
   },
   {
-   "id": "wugiel-reports",
-   "kind": "design",
-   "paths": [
-    "production/wugiel/**"
-   ],
-   "exclude": [],
-   "owner": "wugiel",
-   "readers": "all",
-   "proposers": [],
-   "produced_by": null,
-   "samples": [
-    "production/wugiel/report.md"
-   ],
-   "note": ""
-  },
-  {
    "id": "engine-reference-unreal",
    "kind": "technical",
    "paths": [
@@ -2784,7 +2765,6 @@
     "production/security/**",
     "production/releases/**",
     "production/community/**",
-    "production/wugiel/**",
     "production/journal/**",
     "production/locks/**",
     "production/handoffs/**",
@@ -4306,8 +4286,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "ux-specs"
@@ -4407,8 +4386,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "system-gdds"
@@ -4506,8 +4484,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -4605,8 +4582,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "content-audio",
@@ -4716,8 +4692,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "asset-specs"
@@ -4817,8 +4792,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -4917,8 +4891,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "art-bible",
@@ -5025,8 +4998,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "releases"
@@ -5126,8 +5098,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "system-gdds"
@@ -5228,8 +5199,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "adrs",
@@ -5329,8 +5299,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "author-scenario",
@@ -5439,8 +5408,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "code-tests",
@@ -5540,8 +5508,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "adrs",
@@ -5658,8 +5625,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "asset-specs",
@@ -5763,8 +5729,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -5861,8 +5826,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -5961,8 +5925,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "author-scenario",
@@ -6065,8 +6028,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -6162,8 +6124,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [
@@ -6278,8 +6239,7 @@
     "systems-index",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "author-scenario",
@@ -6386,8 +6346,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [
@@ -6487,8 +6446,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "stories",
@@ -6590,8 +6548,7 @@
     "tasks",
     "team-registry",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "qa-other",
@@ -6691,8 +6648,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [
@@ -6791,8 +6747,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [
@@ -6890,8 +6845,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "audio-design"
@@ -6987,8 +6941,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "balance",
@@ -7090,8 +7043,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "art-bible",
@@ -7197,8 +7149,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "control-manifest",
@@ -7303,8 +7254,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -7400,8 +7350,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -7498,8 +7447,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [],
@@ -7593,8 +7541,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "code-net"
@@ -7692,8 +7639,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "ux-specs"
@@ -7791,8 +7737,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "content-ui",
@@ -7893,8 +7838,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "adrs",
@@ -7995,8 +7939,7 @@
     "tasks",
     "team-registry",
     "tests",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "accessibility-req",
@@ -8097,8 +8040,7 @@
     "tasks",
     "team-registry",
     "tests",
-    "ux-specs",
-    "wugiel-reports"
+    "ux-specs"
    ],
    "proposes_to": [
     "author-scenario",
@@ -8202,8 +8144,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [
     "author-scenario",
@@ -8216,103 +8157,6 @@
     "systems-design.narrative-content"
    ],
    "department": "narrative"
-  },
-  "wugiel": {
-   "owns_artifacts": [
-    "wugiel-reports"
-   ],
-   "owns_paths": [
-    "production/team/wugiel/proposals/scenario/SP-*.md",
-    "production/team/wugiel/**",
-    "production/wugiel/**"
-   ],
-   "reads_artifacts": [
-    "accessibility-req",
-    "adrs",
-    "analytics-design",
-    "architecture",
-    "architecture-other",
-    "architecture-review",
-    "art-bible",
-    "asset-specs",
-    "audio-design",
-    "author-scenario",
-    "author-signoffs",
-    "balance",
-    "characters",
-    "checkpoints",
-    "ci-tests",
-    "code-ai",
-    "code-core",
-    "code-editor",
-    "code-gameplay",
-    "code-gas",
-    "code-net",
-    "code-other",
-    "code-rendering",
-    "code-tests",
-    "code-ui",
-    "community",
-    "content-audio",
-    "content-blueprints",
-    "content-gas",
-    "content-localization",
-    "content-maps",
-    "content-materials",
-    "content-other",
-    "content-ui",
-    "content-vfx",
-    "control-manifest",
-    "engine-config",
-    "engine-reference-other",
-    "engine-reference-unreal",
-    "entity-registry",
-    "epics",
-    "game-brief",
-    "game-concept",
-    "gaps",
-    "gdd-cross-review",
-    "handoffs",
-    "journal",
-    "level-designs",
-    "live-ops-design",
-    "localization-design",
-    "locks",
-    "memory",
-    "narrative-canon",
-    "narrative-other",
-    "narrative-scenes",
-    "production-other",
-    "project-config",
-    "project-truth",
-    "prototypes",
-    "qa-other",
-    "qa-perf",
-    "qa-playtests",
-    "questions",
-    "releases",
-    "reviews",
-    "scenario-approval",
-    "scene-breakdown",
-    "security",
-    "session-logs",
-    "session-state",
-    "source-art",
-    "sprints",
-    "standards",
-    "stop-file",
-    "stories",
-    "system-gdds",
-    "systems-index",
-    "tasks",
-    "team-registry",
-    "tests",
-    "ux-specs",
-    "world-locations"
-   ],
-   "proposes_to": [],
-   "stages": [],
-   "department": "qa"
   },
   "user": {
    "owns_artifacts": [
@@ -8408,8 +8252,7 @@
     "team-registry",
     "tests",
     "ux-specs",
-    "world-locations",
-    "wugiel-reports"
+    "world-locations"
    ],
    "proposes_to": [],
    "stages": [
@@ -8419,27 +8262,27 @@
   }
  },
  "handoff_contract": {
-  "format": "the existing team.py CARD (11 required sections) - one format for all 40 agents",
+  "format": "the existing team.py CARD (11 required sections) - one format for all 39 agents",
   "card_sections": [
-   "Who/Kto",
-   "Supervisor/Nadzorca",
-   "Level/Poziom",
-   "Goal/Cel",
-   "Inputs/Wejście",
-   "Outputs/Wyjście",
-   "Done when/Gotowe gdy",
-   "Out of scope/Poza zakresem",
-   "Hand result to/Przekaż wynik do",
-   "Escalate to/Eskaluj do",
-   "Attempt budget/Budżet prób"
+   "Who",
+   "Supervisor",
+   "Level",
+   "Goal",
+   "Inputs",
+   "Outputs",
+   "Done when",
+   "Out of scope",
+   "Hand result to",
+   "Escalate to",
+   "Attempt budget"
   ],
   "pipeline_fields": {
-   "Stage/Etap": "stage id from this file, e.g. concept.map-systems",
-   "Scenario version/Wersja scenariusza": "SV-... approved version the work was done against",
-   "Scenario ids/Id scenariusza": "act/chapter/scene ids covered, or 'whole'",
-   "Artifacts/Artefakty": "artifact ids delivered (each output path must belong to one of them and to the sender)"
+   "Stage": "stage id from this file, e.g. concept.map-systems",
+   "Scenario version": "SV-... approved version the work was done against",
+   "Scenario ids": "act/chapter/scene ids covered, or 'whole'",
+   "Artifacts": "artifact ids delivered (each output path must belong to one of them and to the sender)"
   },
-  "until_team_py_supports_fields": "write the four pipeline fields as lines under the optional 'Context/Kontekst' section",
+  "until_team_py_supports_fields": "write the four pipeline fields as lines under the optional 'Context' section",
   "status_flow": [
    "open",
    "accepted",
@@ -8486,7 +8329,6 @@
  },
  "open_decisions_for_author": [
   "departments: align production/team/departments.json (team.py data) to the nine studio departments here, or keep both views",
-  "wugiel: QA member in the studio view with its independent reporting line - or a tenth department",
   "author sign-offs at concept and gold (production/truth/milestone-*-signoff.json) - or only at gold",
   "project.yaml: owner technical-director (engine pin); the producer proposes project.stage changes - or a split file",
   "stories: the producer owns story files and implementers report status via handoff - or implementers may edit only the Status line",

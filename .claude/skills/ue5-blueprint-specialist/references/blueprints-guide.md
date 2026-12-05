@@ -5,8 +5,8 @@
 <!-- upstream-name: unreal-blueprints -->
 <!-- engine-pin: "Unreal Engine 5.8" -->
 
-> **Źródło / Source:** adapted from `unreal-blueprints` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-blueprints`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** ue-blueprint-specialist, gameplay-programmer
+> **Source:** adapted from `unreal-blueprints` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. License text and NOTICE: `docs/third-party-licenses/`. Changes: name `ue-blueprints`, frontmatter CCGS (`owners`, `source`, `license`), references. Knowledge pinned to **UE 5.8** — if this conflicts with `docs/engine-reference/unreal/` the project reference wins.
+> **Owners:** ue-blueprint-specialist, gameplay-programmer
 
 # Unreal Blueprints
 

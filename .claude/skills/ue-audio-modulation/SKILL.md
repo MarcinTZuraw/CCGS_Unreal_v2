@@ -8,7 +8,7 @@ owners: [audio-director, sound-designer, gameplay-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (Engine audio runtime, AudioMixer, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (Engine audio runtime, AudioMixer, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** Audio direction (official control buses and bus mixes). Complements `ue-metasounds` and `disc-audio-design` (engine-neutral mix language).
 
@@ -40,6 +40,36 @@ FAIL if the line is missing, if the plugin was not enabled, or if `active` is 0 
 ## Verdict
 
 Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the proof line.
+
+## Execution pack: Blueprint, data, Python, tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `AudioModulation`, `AudioModulationEditor` | same | `Engine/Plugins/Runtime/AudioModulation/Source/*/*.Build.cs` |
+| Bus data (`USoundControlBus`) | `Parameter` (EditAnywhere, BlueprintReadOnly), `Address`, `bOverrideAddress`, `bBypass`, `Generators` | same plus `Description` | `AudioModulation/Public/SoundControlBus.h` |
+| Mix data (`USoundControlBusMix`) | `MixStages` (EditAnywhere, BlueprintReadOnly), `ProfileIndex`, `Duration`, `bRetriggerOnActivation` | same | `SoundControlBusMix.h` |
+| Blueprint on `UAudioModulationStatics` | `ActivateBus`, `DeactivateBus`, `ActivateBusMix`, `DeactivateBusMix`, `DeactivateAllBusMixes`, `IsControlBusMixActive`, `ActivateGenerator`, `DeactivateGenerator`, `CreateBus`, `CreateBusMix`, `CreateBusMixStage`, `CreateBusMixFromValue`, `CreateLFOGenerator`, `CreateEnvelopeFollowerGenerator`, `CreateADEnvelopeGenerator`, `UpdateMix`, `UpdateMixByFilter`, `UpdateMixFromObject`, `UpdateModulator`, `SetGlobalBusMixValue`, `ClearGlobalBusMixValue`, `ClearAllGlobalBusMixValues`, `SaveMixToProfile`, `LoadMixFromProfile`, `GetModulatorValue`, `GetModulatorsFromDestination` | same | `AudioModulationStatics.h` |
+| Engine automation tests | none | 1: `System.Engine.AudioModulation.ControlBusTrack.SimpleParameterUpdate` | plugin sources |
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/AudioModulation", "SoundControlBus")):
+    b = a.get_asset()
+    p = b.get_editor_property("parameter")
+    unreal.log("CCGS_MOD_BUS pin={} bus={} parameter={} bypass={}".format(pin, a.package_name, p.get_name() if p else "NONE", b.get_editor_property("bypass")))
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/AudioModulation", "SoundControlBusMix")):
+    unreal.log("CCGS_MOD_MIX pin={} mix={} stages={}".format(pin, a.package_name, len(a.get_asset().get_editor_property("mix_stages"))))
+```
+
+FAIL when a bus has `parameter=NONE` or a mix used by the game has `stages=0`.
+
+Tests: on 5.8.4 run `python tools/ue_run.py test --filter System.Engine.AudioModulation` (1 test). On 5.7.4 there is no engine test. On both pins the project test is a PIE run that activates the mix the design names and logs `GetModulatorValue` for the bus before and after.
+
+Genre profile (from `.claude/docs/genres/genres.json`): `racing`, system "Engine audio and modulation". Other genres use modulation buses only when their audio design names them.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -87,6 +117,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] 5.8-only clamp CVars were not required on 5.7.4
 - [ ] 5.7.4 used `-RenderOffScreen`
 - [ ] `CCGS_AUDIO MOD` matches the written `active` value
+- [ ] Every control bus in the audio design has a parameter, and every mix used by the game has at least one stage
+- [ ] The project test logs the bus value before and after the mix the design names is activated
 
 ### 6. Availability per engine pin
 
@@ -100,9 +132,12 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: requiring `AudioModulationInsights` or `au.Modulation.SetParameterClampOverride` fails the pin. Enabling the plugin may also pull beta `WaveTable` — record that dependency; do not pretend WaveTable is default-on.
 - 5.8.4: Insights is a separate plugin, not a substitute for `ActivateBusMix`. The 5.7 `.uplugin` listed an `AudioInsights` dependency that is not listed the same way on 5.8 — do not require Audio Insights here (that workflow is `ue-audio-insights`).
 - Both pins: leaving the plugin disabled and then calling statics is not a PASS.
+- 5.7.4: the engine test `System.Engine.AudioModulation.ControlBusTrack.SimpleParameterUpdate` and `USoundControlBus::Description` do not exist.
+- Both pins: a bus with `bBypass` set ignores every mix; check the flag before debugging the mix values.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 engine trees on 2026-11-17.
 - `Engine/Plugins/Runtime/AudioModulation/AudioModulation.uplugin`, `Public/AudioModulationStatics.h`, `SoundControlBus.h`, `SoundControlBusMix.h`.
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/AudioModulation/Source/AudioModulation/Public/SoundControlBus.h`, `SoundControlBusMix.h`, `AudioModulationStatics.h`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

@@ -75,8 +75,8 @@ def one_line(s):
 
 
 def norm(s):
-    """Text used for duplicate detection: lower case, no diacritics, no punctuation, single spaces."""
-    s = one_line(s).lower().replace("ł", "l")
+    """Text used for duplicate detection: lower case, punctuation removed, single spaces."""
+    s = one_line(s).lower()
     s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
     return " ".join(re.sub(r"[^\w\s]", " ", s).split())
 
@@ -102,7 +102,7 @@ def qfile(root, sec):
 
 def header(sec):
     return ("# Questions: %s\n\n"
-            "Pytania i odpowiedzi tej sekcji. Zapis wyłącznie przez `python tools/ask.py` (format: tools/ask.py --help).\n" % sec)
+            "Questions and answers for this section. Write only through `python tools/ask.py` (format: tools/ask.py --help).\n" % sec)
 
 
 def parse(root, sec):

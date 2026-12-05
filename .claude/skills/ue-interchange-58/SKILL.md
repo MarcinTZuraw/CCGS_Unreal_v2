@@ -8,7 +8,7 @@ owners: [tools-programmer, technical-artist, world-builder, devops-engineer, unr
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-16) written from Epic's versioned documentation and identifier checks in the installed 5.7.4 and 5.8.4 trees; the topic comes from the CCGS UE 5.7/5.8 feature-coverage gap list; no third-party text or code was used. Facts Epic does not document are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-16) written from Epic's versioned documentation and identifier checks in the installed 5.7.4 and 5.8.4 trees; the topic comes from the CCGS UE 5.7/5.8 feature-coverage gap list; no third-party text or code was used. Facts Epic does not document are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Interchange import framework (5.7 vs 5.8)
@@ -32,7 +32,7 @@ This is the knowledge skill. Running the CCGS planner/executor importer is `ue-i
 
 ## When not to use
 
-Executing CCGS import plans (`ue-import-interchange`); DCC export rules (`blender-city-builder` or the asset pipeline docs); asset naming and licensing (`ue-asset-pipeline`).
+Executing CCGS import plans (`ue-import-interchange`); DCC export rules (the asset pipeline docs); asset naming and licensing (`ue-asset-pipeline`).
 
 ## Workflow
 
@@ -86,7 +86,7 @@ This block is binding. Where it is stricter than the text above, this block wins
 
 ### 1. Trigger
 
-You MUST use this skill when Interchange pipelines, stacks, scripted or runtime imports change, or a 5.7 to 5.8 upgrade touches import. Do NOT use it for: Executing CCGS import plans (`ue-import-interchange`); DCC export rules (`blender-city-builder` or the asset pipeline docs); asset naming and ...
+You MUST use this skill when Interchange pipelines, stacks, scripted or runtime imports change, or a 5.7 to 5.8 upgrade touches import. Do NOT use it for: Executing CCGS import plans (`ue-import-interchange`); DCC export rules (the asset pipeline docs); asset naming and ...
 
 ### 2. Mandatory steps (in order)
 

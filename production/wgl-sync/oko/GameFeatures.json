@@ -1,0 +1,722 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "GameFeatures",
+  "function_count": 119,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UGameFeaturesSubsystem",
+      "function": "SetRequiredWorldContextHandle",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 2,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ShouldApplyToWorldContext",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 3,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ShouldApplyUsingOtherContext",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 4,
+      "class": "UGameFeaturesSubsystem",
+      "function": "PauseDeactivationUntilComplete",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 5,
+      "class": "UGameFeaturesSubsystem",
+      "function": "PauseUntilComplete",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 6,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FromPluginURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 7,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ExactMatchesURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 8,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginName",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 9,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FGameFeatureProtocolOptions",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 10,
+      "class": "UGameFeaturesSubsystem",
+      "function": "Initialize",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 11,
+      "class": "UGameFeaturesSubsystem",
+      "function": "Deinitialize",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 12,
+      "class": "UGameFeaturesSubsystem",
+      "function": "LoadGameFeatureData",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 13,
+      "class": "UGameFeaturesSubsystem",
+      "function": "UnloadGameFeatureData",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 14,
+      "class": "UGameFeaturesSubsystem",
+      "function": "AddObserver",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 15,
+      "class": "UGameFeaturesSubsystem",
+      "function": "RemoveObserver",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 16,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ForEachGameFeature",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 17,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginURL_FileProtocol",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 18,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginFilename_FileProtocol",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 19,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginURL_InstallBundleProtocol",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 20,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginURLProtocol",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 21,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsPluginURLProtocol",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 22,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ParsePluginURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 23,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ParsePluginURLOptions",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 24,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetGameFeatureDataForActivePlugins",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 25,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetGameFeatureDataForActivePluginByURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 26,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetGameFeatureDataForRegisteredPluginByURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 27,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsGameFeaturePluginInstalled",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 28,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsGameFeaturePluginMounted",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 29,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsGameFeaturePluginRegistered",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 30,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsGameFeaturePluginLoaded",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 31,
+      "class": "UGameFeaturesSubsystem",
+      "function": "WasGameFeaturePluginLoadedAsBuiltIn",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 32,
+      "class": "UGameFeaturesSubsystem",
+      "function": "LoadGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 33,
+      "class": "UGameFeaturesSubsystem",
+      "function": "RegisterGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 34,
+      "class": "UGameFeaturesSubsystem",
+      "function": "LoadAndActivateGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 35,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ChangeGameFeatureTargetState",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 36,
+      "class": "UGameFeaturesSubsystem",
+      "function": "UpdateGameFeatureProtocolOptions",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 37,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetGameFeaturePluginInstallPercent",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 38,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsGameFeaturePluginActive",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 39,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsGameFeaturePluginActiveByName",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 40,
+      "class": "UGameFeaturesSubsystem",
+      "function": "DoesGameFeaturePluginNeedUpdate",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 41,
+      "class": "UGameFeaturesSubsystem",
+      "function": "DeactivateGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 42,
+      "class": "UGameFeaturesSubsystem",
+      "function": "UnloadGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 43,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ReleaseGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 44,
+      "class": "UGameFeaturesSubsystem",
+      "function": "UninstallGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 45,
+      "class": "UGameFeaturesSubsystem",
+      "function": "TerminateGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 46,
+      "class": "UGameFeaturesSubsystem",
+      "function": "CancelGameFeatureStateChange",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 47,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginURLByName",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 48,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginURLForBuiltInPluginByName",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 49,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginFilenameFromPluginURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 50,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginNameFromPluginURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 51,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FixPluginPackagePath",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 52,
+      "class": "UGameFeaturesSubsystem",
+      "function": "LoadBuiltInGameFeaturePlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 53,
+      "class": "UGameFeaturesSubsystem",
+      "function": "LoadBuiltInGameFeaturePlugins",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 54,
+      "class": "UGameFeaturesSubsystem",
+      "function": "LoadBuiltInGameFeaturePlugins_Amortized",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 55,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetLoadedGameFeaturePluginFilenamesForCooking",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 56,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FilterInactivePluginAssets",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 57,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginState",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 58,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetGameFeaturePluginDetails",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 59,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetBuiltInGameFeaturePluginDetails",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 60,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetBuiltInGameFeaturePluginURL",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 61,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetGameFeatureControlsUPlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 62,
+      "class": "UGameFeaturesSubsystem",
+      "function": "IsPluginAllowed",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 63,
+      "class": "UGameFeaturesSubsystem",
+      "function": "PredownloadGameFeaturePlugins",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 64,
+      "class": "UGameFeaturesSubsystem",
+      "function": "DetermineBuiltInInitialFeatureState",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 65,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ConvertInitialFeatureStateToTargetState",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 66,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginsToCook",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 67,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetPluginDebugStateEnabled",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 68,
+      "class": "UGameFeaturesSubsystem",
+      "function": "SetPluginDebugStateEnabled",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 69,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetInstallBundleName",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 70,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetOptionalInstallBundleName",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 71,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetActivePluginNames",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 72,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureTerminating",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 73,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureCheckingStatus",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 74,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureStatusKnown",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 75,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeaturePredownloading",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 76,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeaturePostPredownloading",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 77,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureDownloading",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 78,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureReleasing",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 79,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeaturePreMounting",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 80,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeaturePostMounting",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 81,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureRegistering",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 82,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureUnregistering",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 83,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureActivating",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 84,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureActivated",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 85,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureDeactivating",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 86,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureLoading",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 87,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeatureUnloading",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 88,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnGameFeaturePauseChange",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 89,
+      "class": "UGameFeaturesSubsystem",
+      "function": "OnAssetManagerCreated",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 90,
+      "class": "UGameFeaturesSubsystem",
+      "function": "AddGameFeatureToAssetManager",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 91,
+      "class": "UGameFeaturesSubsystem",
+      "function": "RemoveGameFeatureFromAssetManager",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 92,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetExplanationForUnavailablePackage",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 93,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ShouldUpdatePluginProtocolOptions",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 94,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetDataForStateMachine",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 95,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetRegisteredDataForStateMachine",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 96,
+      "class": "UGameFeaturesSubsystem",
+      "function": "GetGameFeaturePluginDetailsInternal",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 97,
+      "class": "UGameFeaturesSubsystem",
+      "function": "PruneCachedGameFeaturePluginDetails",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 98,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FindGameFeaturePluginStateMachine",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 99,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FindOrCreateGameFeaturePluginStateMachine",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 100,
+      "class": "UGameFeaturesSubsystem",
+      "function": "LoadBuiltInGameFeaturePluginComplete",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 101,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ChangeGameFeatureDestination",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 102,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ChangeGameFeatureTargetStateComplete",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 103,
+      "class": "UGameFeaturesSubsystem",
+      "function": "BeginTermination",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 104,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FinishTermination",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 105,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FindOrCreatePluginDependencyStateMachines",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 106,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FindPluginDependencyStateMachinesToActivate",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 107,
+      "class": "UGameFeaturesSubsystem",
+      "function": "FindPluginDependencyStateMachinesToDeactivate",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 108,
+      "class": "UGameFeaturesSubsystem",
+      "function": "ListGameFeaturePlugins",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 109,
+      "class": "UGameFeaturesSubsystem",
+      "function": "SetExplanationForNotMountingPlugin",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 110,
+      "class": "UGameFeaturesSubsystem",
+      "function": "CallbackObservers",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 111,
+      "class": "UGameFeaturesSubsystem",
+      "function": "RegisterRunningStateMachine",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 112,
+      "class": "UGameFeaturesSubsystem",
+      "function": "UnregisterRunningStateMachine",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 113,
+      "class": "UGameFeaturesSubsystem",
+      "function": "AddBatchingRequest",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 114,
+      "class": "UGameFeaturesSubsystem",
+      "function": "CancelBatchingRequest",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 115,
+      "class": "UGameFeaturesSubsystem",
+      "function": "EnableTick",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 116,
+      "class": "UGameFeaturesSubsystem",
+      "function": "DisableTick",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 117,
+      "class": "UGameFeaturesSubsystem",
+      "function": "Tick",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 118,
+      "class": "UGameFeaturesSubsystem",
+      "function": "TickBatchProcessing",
+      "header": "GameFeaturesSubsystem.h"
+    },
+    {
+      "n": 119,
+      "class": "UGameFeatureData",
+      "function": "GetPluginName",
+      "header": "GameFeatureData.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

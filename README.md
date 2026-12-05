@@ -1,35 +1,54 @@
-<p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
-  <p align="center">
-    Turn a single Claude Code session into a full game development studio.
-    <br />
-    40 agents. 557 skills (111 slash commands + 446 knowledge skills). One coordinated AI team.
-  </p>
-</p>
+# CCGS_Unreal_v2
+
+**DCSTUDIOGAM3** edition of **CCGS** for Unreal Engine **5.7.4** and **5.8.4**.
+
+A local AI game studio you run next to your `.uproject`: 39 agents, 557 skills, file locks, toolchain gates, and an allowlisted plugin/WGL snapshot. You still make every decision.
+
+> Not affiliated with, endorsed by, or sponsored by Anthropic or Epic Games. Unreal and Unreal Engine are trademarks of Epic Games, Inc. Works with Claude Code and Unreal Engine, which you install and license separately.
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-40-blueviolet" alt="40 Agents"></a>
+  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-39-blueviolet" alt="39 Agents"></a>
   <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-557-green" alt="557 Skills"></a>
-  <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-16-orange" alt="16 Hooks"></a>
-  <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-13-red" alt="13 Rules"></a>
-  <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/signed-DCSTUDIOGAM3-black.svg" alt="Signed DCSTUDIOGAM3"></a>
+  <a href="docs/engine-reference/unreal/VERSION.md"><img src="https://img.shields.io/badge/UE-5.7.4%20%2F%205.8.4-313131.svg" alt="Unreal Engine 5.7.4 and 5.8.4"></a>
 </p>
+
+---
+
+## One Slide
+
+**CCGS** is the studio operating system. **DCS (DCSTUDIOGAM3)** is the signed Unreal edition that makes that studio shippable on a real engine pin. Together they are not a prompt dump and not a cooked game.
+
+| | What it is | What it is not |
+|---|---|---|
+| **CCGS** | 39 named roles (directors → leads → specialists), 557 skills, path-scoped rules, hooks, and **Question → Options → Decision → Draft → Approval**. Agents do not overwrite each other: locks, handoffs, journals, `PROJECT_TRUTH.md`. | A single chat persona. A game you unzip and play. A copy of Unreal Engine or Claude Code. |
+| **DCS** | This public tree: **CCGS_Unreal_v2**, copyright **DCSTUDIOGAM3**, dual MIT with upstream CCGS. Two engine lines in one kit (`engine.version` 5.7 or 5.8). 39 Epic plugins on an owner allowlist. Provenance tags (`wlasny_PP` vs adopted MIT copies). Gitignored `project.local.yaml` so machine paths never ship. | A Fab pack. Engine source. A full WGL dump. Invented C++/Blueprints/assets when KEEP already exists. A repo named after “Claude”. |
+
+**Why this pair is unique**
+
+1. **Studio, not autocomplete.** CCGS splits creative, technical, and production authority so one session cannot silently skip design, QA, or licence tags.
+2. **Two Unreal pins, one kit.** DCS keeps UE 5.7.4 and 5.8.4 as first-class lines with an explicit compatibility map — not “whatever Unreal you have”.
+3. **Signed edition.** Upstream CCGS stays MIT (`Copyright (c) 2026 CCGS`). Original work in this tree is MIT under **DCSTUDIOGAM3**. Adopted third-party skills keep their own notices.
+4. **Provenance over invention.** Owner-original text is `wlasny_PP`. Epic/plugin copies stay attributed. PROTEUSZ KEEP: bind existing ItemIds and hooks; do not redraw ready assets.
+5. **Host-safe local run.** Desk UI and load guard (CPU/RAM/GPU) throttle extra agent work; they do not kill Unreal Editor. WGL syncs only the allowlisted English overlap into `production/wgl-sync/`.
+6. **Public-tree hygiene.** Engine installs, WGL bind, and secrets stay in gitignored local config. GitHub name: **CCGS_Unreal_v2**.
+
+You clone the kit. You install Unreal and Claude Code yourself. You pick 5.7 or 5.8 in `project.yaml`. Then `/start`.
 
 ---
 
 ## Why This Exists
 
-Building a game solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There's no QA pass, no design review, no one asking "does this actually fit the game's vision?"
+Building a game solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There is no QA pass, no design review, no one asking whether a change fits the game.
 
-**Claude Code Game Studios** solves this by giving your AI session the structure of a real studio. Instead of one general-purpose assistant, you get 40 specialized agents organized into a studio hierarchy — directors who guard the vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
-
-The result: you still make every decision, but now you have a team that asks the right questions, catches mistakes early, and keeps your project organized from first brainstorm to launch.
+**CCGS** gives that session a studio hierarchy. **DCS** is the Unreal-pinned, owner-signed kit that runs that hierarchy on 5.7.4 / 5.8.4 without putting Engine source or personal paths in the public repository.
 
 ---
 
 ## Table of Contents
 
+- [One Slide](#one-slide)
 - [What's Included](#whats-included)
 - [Studio Hierarchy](#studio-hierarchy)
 - [Slash Commands](#slash-commands)
@@ -52,8 +71,8 @@ The result: you still make every decision, but now you have a team that asks the
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| **Agents** | 40 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 557 | 111 slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) plus 446 knowledge skills |
+| **Agents** | 39 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
+| **Skills** | 557 | 109 slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) plus 448 knowledge skills |
 | **Hooks** | 14 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit trail, and gap detection |
 | **Rules** | 13 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
 | **Templates** | 39 | Document templates for GDDs, UX specs, ADRs, sprint plans, HUD design, accessibility, and more |
@@ -89,15 +108,11 @@ a billing plan — most of the studio runs on whatever model you are already usi
 
 ### Engine Specialists
 
-The template includes agent sets for all three major engines. Use the set that matches your project:
-
-| Engine | Lead Agent | Sub-Specialists |
-|--------|-----------|-----------------|
-| **Unreal Engine 5** | `unreal-specialist` | GAS, Blueprints, Replication, UMG/CommonUI |
+This public repository is the **Unreal-only** DCS edition. Lead agent `unreal-specialist`; sub-specialists: GAS, Blueprints, Replication, UMG/CommonUI. Engine line: `project.yaml` `engine.version` `"5.7"` or `"5.8"`.
 
 ## Slash Commands
 
-Type `/` in Claude Code to access the 111 slash commands (the 34 knowledge skills load automatically):
+Type `/` in Claude Code to access the 109 slash commands (the 34 knowledge skills load automatically):
 
 **Onboarding & Navigation**
 `/start` `/help` `/project-stage-detect` `/setup-engine` `/adopt` `/settings`
@@ -180,7 +195,7 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 
 1. **Clone or use as template**:
    ```bash
-   git clone <set before sale: repository URL> my-game
+   git clone https://github.com/MarcinTZuraw/CCGS_Unreal_v2.git my-studio
    cd my-game
    ```
 
@@ -272,8 +287,8 @@ versions, and which files are safe to overwrite vs. which need a manual merge.
 CLAUDE.md                           # Master configuration
 .claude/
   settings.json                     # Hooks, permissions, safety rules
-  agents/                           # 40 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 557 skills (111 slash commands + 446 knowledge skills; subdirectory per skill)
+  agents/                           # 39 agent definitions (markdown + YAML frontmatter)
+  skills/                           # 557 skills (109 slash commands + 448 knowledge skills; subdirectory per skill)
   hooks/                            # 18 scripts (bash) + guard-paths.py — 16 event hooks, yaml-helper.sh,
                                     #   and one opt-in diagnostic you wire yourself
   rules/                            # 13 path-scoped coding standards
@@ -298,7 +313,7 @@ CCGS Skill Testing Framework/       # QA for the skills and agents themselves �
 
 CCGS is a template you are meant to edit. `CCGS Skill Testing Framework/` is how
 you check that an edited or newly written skill still holds up — a catalog of all
-557 skills and 40 agents (all catalogued with a spec since the 2026-11-16 merge), per-category quality rubrics, behavioral specs, and
+557 skills and 39 agents (all catalogued with a spec since the 2026-11-16 merge), per-category quality rubrics, behavioral specs, and
 templates for writing specs of your own.
 
 ```
@@ -406,7 +421,7 @@ This is a **template**, not a locked framework. Everything is meant to be custom
 - **Modify skills** — adjust workflows to match your team's process
 - **Add rules** — create new path-scoped rules for your project's directory structure
 - **Tune hooks** — adjust validation strictness, add new checks
-- **Pick your engine** — use the Godot, Unity, or Unreal agent set (or none)
+- **Pick the Unreal line** — `engine.version` `"5.7"` or `"5.8"` in `project.yaml`
 - **Tune process weight** — `modes.rigor` and its underlying knobs in `project.yaml` (see [Configuration](#configuration)). Override per-run with `--review solo` on any skill.
 
 ## Platform Support
@@ -426,7 +441,7 @@ Support and funding: <set before sale>.
 
 ---
 
-*Built for Claude Code. Maintained and extended — contact: <set before sale>. Based on [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) by Donchitos (MIT).*
+*CCGS_Unreal_v2 — DCSTUDIOGAM3 edition. Based on Claude Code Game Studios (MIT). Works with Claude Code; not an Anthropic or Epic product.*
 
 
 ## Team System and Unreal skills (CCGS_Unreal_v2)
@@ -435,9 +450,16 @@ Support and funding: <set before sale>.
   Skills `/day-start`, `/day-end`, `/handoff`, `/peer-review`, `/gap-fill`, `/lock-status`, `/team-status`. Docs: `docs/TEAM-SYSTEM.md` (PL), `docs/TEAM-SYSTEM-SPEC.md` (EN). Add it to any project: `python tools/team-init.py --target <dir> --patch-agents`.
   v1.3.0 draft: checkpoints with a 2-attempt limit and STOP (`tools/step.py`) and scripted gate evidence (`tools/gate_precheck.py`), both with `--json`; see spec section 21.
 - **18 Unreal procedure skills for both engine lines, UE 5.7.4 and UE 5.8.4** (`/ue-cpp-conventions`, `/ue-gas-setup`, `/ue-automation-tests`, `/ue-build-package`, ...) mapped to agents in `docs/UNREAL-SKILLS.md`. Sources and licences: `THIRD_PARTY_NOTICES.md`. The project picks its line in `project.yaml` (`engine.version` "5.7" or "5.8"); differences: `docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md`.
-- **Merged from the nested line (2026-11-16):** knowledge skills (`ue-*`, `disc-*`, `genre-*`, `wf-*`; map in `docs/UE_SKILLS_IMPORTED.md`), seven Agent Skill packages (`docs/AGENT-SKILLS.md`), responsibility boundaries and the impact board (`python tools/team.py boundary`), three memory levels (`python tools/team.py briefing <agent>`), departments, the WuGieL test team and the approved project state `PROJECT_TRUTH.md` (`python tools/team.py truth check`), and the lock queue, board, pre-merge and rollback (`python tools/locks.py board`). Spec sections 5.7 and 25-28.
-- **Per-engine plugin lists**: `project.yaml` `engine_plugins` (`ue_5_7_4`, `ue_5_8_4`) and the same block in `production/toolchain.json`. Empty until the owner decides; nothing is pre-filled.
+- **Merged from the nested line (2026-11-16):** knowledge skills (`ue-*`, `disc-*`, `genre-*`, `wf-*`; map in `docs/UE_SKILLS_IMPORTED.md`), Agent Skill packages (`docs/AGENT-SKILLS.md`), responsibility boundaries and the impact board (`python tools/team.py boundary`), three memory levels (`python tools/team.py briefing <agent>`), departments, and the approved project state `PROJECT_TRUTH.md` (`python tools/team.py truth check`), and the lock queue, board, pre-merge and rollback (`python tools/locks.py board`). Spec sections 5.7 and 25-28.
+- **Per-engine plugin lists**: `project.yaml` `engine_plugins` (`ue_5_7_4`, `ue_5_8_4`) and the same block in `production/toolchain.json`. 39 Epic engine plugins approved by the owner on 2026-11-28 (37 in `Q-ARCHITECTURE-001`, plus `PythonScriptPlugin` and `EditorScriptingUtilities` in `Q-ARCHITECTURE-002`); list, status and genre mapping in `docs/WYMAGANIA-CCGS-UE-AAA.md`.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+Copyright (c) 2026 CCGS (Claude Code Game Studios framework).
+Copyright (c) 2026 DCSTUDIOGAM3 (this edition; original work including files tagged `wlasny_PP`).
+
+GitHub repository name: **CCGS_Unreal_v2** (do not use a name that contains "Claude"). See [docs/GITHUB-PUBLISH.md](docs/GITHUB-PUBLISH.md) and trademark notes in [docs/RELEASE-READINESS.md](docs/RELEASE-READINESS.md).
+
+Third-party copies keep their own notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Unreal Engine and Claude Code are licensed separately.

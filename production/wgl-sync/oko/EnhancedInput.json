@@ -1,0 +1,494 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "EnhancedInput",
+  "function_count": 81,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UEnhancedInputComponent",
+      "function": "GetBoundActionValue",
+      "header": "EnhancedInputComponent.h"
+    },
+    {
+      "n": 2,
+      "class": "UEnhancedInputLibrary",
+      "function": "RequestRebuildControlMappingsUsingContext",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 3,
+      "class": "UEnhancedInputLibrary",
+      "function": "BreakInputActionValue",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 4,
+      "class": "UEnhancedInputLibrary",
+      "function": "MakeInputActionValueOfType",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 5,
+      "class": "UEnhancedInputLibrary",
+      "function": "GetPlayerMappableKeySettings",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 6,
+      "class": "UEnhancedInputLibrary",
+      "function": "GetMappingName",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 7,
+      "class": "UEnhancedInputLibrary",
+      "function": "IsActionKeyMappingPlayerMappable",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 8,
+      "class": "UEnhancedInputLibrary",
+      "function": "GetBoundActionValue",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 9,
+      "class": "UEnhancedInputLibrary",
+      "function": "Conv_InputActionValueToBool",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 10,
+      "class": "UEnhancedInputLibrary",
+      "function": "Conv_InputActionValueToAxis1D",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 11,
+      "class": "UEnhancedInputLibrary",
+      "function": "Conv_InputActionValueToAxis2D",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 12,
+      "class": "UEnhancedInputLibrary",
+      "function": "Conv_InputActionValueToAxis3D",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 13,
+      "class": "UEnhancedInputLibrary",
+      "function": "FlushPlayerInput",
+      "header": "EnhancedInputLibrary.h"
+    },
+    {
+      "n": 14,
+      "class": "UEnhancedInputPlatformData",
+      "function": "GetContextRedirect",
+      "header": "EnhancedInputPlatformSettings.h"
+    },
+    {
+      "n": 15,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "GetUserSettings",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 16,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "InjectInputForAction",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 17,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "InjectInputVectorForAction",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 18,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "InjectInputForPlayerMapping",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 19,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "InjectInputVectorForPlayerMapping",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 20,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "StartContinuousInputInjectionForAction",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 21,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "StartContinuousInputInjectionForPlayerMapping",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 22,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "StopContinuousInputInjectionForAction",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 23,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "StopContinuousInputInjectionForPlayerMapping",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 24,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "ClearAllMappings",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 25,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "AddMappingContext",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 26,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "RemoveMappingContext",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 27,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "GetInputMode",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 28,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "SetInputMode",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 29,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "AppendTagsToInputMode",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 30,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "AddTagToInputMode",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 31,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "RemoveTagsFromInputMode",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 32,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "RemoveTagFromInputMode",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 33,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "RequestRebuildControlMappings",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 34,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "QueryMapKeyInActiveContextSet",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 35,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "QueryMapKeyInContextSet",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 36,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "HasMappingContext",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 37,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "QueryKeysMappedToAction",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 38,
+      "class": "IEnhancedInputSubsystemInterface",
+      "function": "GetAllPlayerMappableActionKeyMappings",
+      "header": "EnhancedInputSubsystemInterface.h"
+    },
+    {
+      "n": 39,
+      "class": "UEnhancedInputWorldSubsystem",
+      "function": "AddActorInputComponent",
+      "header": "EnhancedInputSubsystems.h"
+    },
+    {
+      "n": 40,
+      "class": "UEnhancedInputWorldSubsystem",
+      "function": "RemoveActorInputComponent",
+      "header": "EnhancedInputSubsystems.h"
+    },
+    {
+      "n": 41,
+      "class": "UInputMappingContext",
+      "function": "MapKey",
+      "header": "InputMappingContext.h"
+    },
+    {
+      "n": 42,
+      "class": "UInputModifier",
+      "function": "ModifyRaw",
+      "header": "InputModifiers.h"
+    },
+    {
+      "n": 43,
+      "class": "UInputModifier",
+      "function": "GetVisualizationColor",
+      "header": "InputModifiers.h"
+    },
+    {
+      "n": 44,
+      "class": "UInputTrigger",
+      "function": "GetTriggerType",
+      "header": "InputTriggers.h"
+    },
+    {
+      "n": 45,
+      "class": "UPlayerMappableInputConfig",
+      "function": "GetPlayerMappableKeys",
+      "header": "PlayerMappableInputConfig.h"
+    },
+    {
+      "n": 46,
+      "class": "UPlayerMappableInputConfig",
+      "function": "GetMappingByName",
+      "header": "PlayerMappableInputConfig.h"
+    },
+    {
+      "n": 47,
+      "class": "UPlayerMappableInputConfig",
+      "function": "GetKeysBoundToAction",
+      "header": "PlayerMappableInputConfig.h"
+    },
+    {
+      "n": 48,
+      "class": "UPlayerMappableInputConfig",
+      "function": "ResetToDefault",
+      "header": "PlayerMappableInputConfig.h"
+    },
+    {
+      "n": 49,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "SetDisplayName",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 50,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "GetProfileIdString",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 51,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "GetProfileDisplayName",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 52,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "GetPlayerMappingRows",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 53,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "ResetMappingToDefault",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 54,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "DumpProfileToLog",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 55,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "ToString",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 56,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "GetMappedKeysInRow",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 57,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "QueryPlayerMappedKeys",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 58,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "GetMappingNamesForKey",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 59,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "K2_FindKeyMapping",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 60,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "ResetToDefault",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 61,
+      "class": "UEnhancedPlayerMappableKeyProfile",
+      "function": "DoesMappingPassQueryOptions",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 62,
+      "class": "UEnhancedInputUserSettings",
+      "function": "ApplySettings",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 63,
+      "class": "UEnhancedInputUserSettings",
+      "function": "SaveSettings",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 64,
+      "class": "UEnhancedInputUserSettings",
+      "function": "AsyncSaveSettings",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 65,
+      "class": "UEnhancedInputUserSettings",
+      "function": "MapPlayerKey",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 66,
+      "class": "UEnhancedInputUserSettings",
+      "function": "ResetAllPlayerKeysInRow",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 67,
+      "class": "UEnhancedInputUserSettings",
+      "function": "ResetKeyProfileToDefault",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 68,
+      "class": "UEnhancedInputUserSettings",
+      "function": "ResetKeyProfileIdToDefault",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 69,
+      "class": "UEnhancedInputUserSettings",
+      "function": "FindMappingsInRow",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 70,
+      "class": "UEnhancedInputUserSettings",
+      "function": "SetActiveKeyProfile",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 71,
+      "class": "UEnhancedInputUserSettings",
+      "function": "GetActiveKeyProfileId",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 72,
+      "class": "UEnhancedInputUserSettings",
+      "function": "GetActiveKeyProfile",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 73,
+      "class": "UEnhancedInputUserSettings",
+      "function": "CreateNewKeyProfile",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 74,
+      "class": "UEnhancedInputUserSettings",
+      "function": "GetKeyProfileWithId",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 75,
+      "class": "UEnhancedInputUserSettings",
+      "function": "RegisterInputMappingContext",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 76,
+      "class": "UEnhancedInputUserSettings",
+      "function": "RegisterInputMappingContexts",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 77,
+      "class": "UEnhancedInputUserSettings",
+      "function": "IsMappingContextRegistered",
+      "header": "EnhancedInputUserSettings.h"
+    },
+    {
+      "n": 78,
+      "class": "UEnhancedInputEditorSubsystem",
+      "function": "PushInputComponent",
+      "header": "EnhancedInputEditorSubsystem.h"
+    },
+    {
+      "n": 79,
+      "class": "UEnhancedInputEditorSubsystem",
+      "function": "PopInputComponent",
+      "header": "EnhancedInputEditorSubsystem.h"
+    },
+    {
+      "n": 80,
+      "class": "UEnhancedInputEditorSubsystem",
+      "function": "StartConsumingInput",
+      "header": "EnhancedInputEditorSubsystem.h"
+    },
+    {
+      "n": 81,
+      "class": "UEnhancedInputEditorSubsystem",
+      "function": "StopConsumingInput",
+      "header": "EnhancedInputEditorSubsystem.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

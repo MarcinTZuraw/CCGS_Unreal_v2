@@ -1,0 +1,354 @@
+{
+ "note": "Required Plugins entries (Enabled is not false, Optional is not true) of the 39 names in project.yaml engine_plugins. Read from the installed Engine/Plugins trees on 2026-11-29. One hop: a child is not expanded through its own .uplugin. Marketplace plugins are not included.",
+ "5.7": {
+  "AudioModulation": [
+   "MetaSound",
+   "WaveTable",
+   "AudioInsights"
+  ],
+  "ChaosCloth": [
+   "ChaosCaching"
+  ],
+  "CommonUI": [
+   "GameplayTagsEditor",
+   "EnhancedInput"
+  ],
+  "ContextualAnimation": [
+   "MotionWarping",
+   "IKRig"
+  ],
+  "ControlRig": [
+   "RigVM",
+   "PythonScriptPlugin",
+   "LevelSequenceEditor",
+   "PropertyAccessEditor",
+   "SequencerScripting",
+   "TweeningUtils"
+  ],
+  "EnhancedInput": [
+   "DataValidation"
+  ],
+  "GameFeatures": [
+   "ModularGameplay",
+   "DataRegistry",
+   "AssetReferenceRestrictions",
+   "PluginUtils",
+   "DataValidation"
+  ],
+  "GameplayAbilities": [
+   "GameplayTagsEditor",
+   "Niagara",
+   "DataRegistry"
+  ],
+  "GameplayCameras": [
+   "EnhancedInput",
+   "StateTree",
+   "TemplateSequence"
+  ],
+  "GeometryCollectionPlugin": [
+   "ProceduralMeshComponent",
+   "ChaosSolverPlugin",
+   "Dataflow",
+   "PlanarCut",
+   "GeometryProcessing",
+   "GeometryDataflow",
+   "Fracture",
+   "EditorScriptingUtilities"
+  ],
+  "HairStrands": [
+   "Niagara",
+   "GeometryCache",
+   "DeformerGraph",
+   "Dataflow",
+   "ComputeFramework"
+  ],
+  "Harmonix": [
+   "Metasound",
+   "MusicEnvironment",
+   "EditorScriptingUtilities"
+  ],
+  "IKRig": [
+   "ControlRig",
+   "FullBodyIK"
+  ],
+  "Interchange": [
+   "HairStrands",
+   "GeometryCache",
+   "GeometryProcessing",
+   "VariantManagerContent",
+   "VariantManager",
+   "InterchangeAssets"
+  ],
+  "MassGameplay": [
+   "ZoneGraph",
+   "ZoneGraphAnnotations",
+   "SmartObjects",
+   "StateTree",
+   "DataValidation"
+  ],
+  "MetaHumanCharacter": [
+   "MeshModelingToolset",
+   "EditorScriptingUtilities",
+   "AppleARKit",
+   "AppleARKitFaceSupport",
+   "LiveLink",
+   "LiveLinkControlRig",
+   "RigLogic",
+   "MetaHumanSDK",
+   "HairStrands",
+   "Dataflow",
+   "MetaHuman",
+   "TextureGraph",
+   "ChaosClothAsset",
+   "ChaosClothAssetEditor",
+   "ChaosOutfitAsset",
+   "PerformanceCaptureCore",
+   "IKRig",
+   "PluginUtils",
+   "GeometryScripting"
+  ],
+  "Metasound": [
+   "AudioWidgets",
+   "AudioSynesthesia",
+   "ContentBrowserAssetDataSource",
+   "WaveTable"
+  ],
+  "ModelViewViewModel": [
+   "EnhancedInput"
+  ],
+  "Mover": [
+   "NetworkPrediction",
+   "MotionWarping",
+   "PoseSearch",
+   "Water",
+   "ChaosVD"
+  ],
+  "Mutable": [
+   "SkeletalMerging",
+   "DataValidation"
+  ],
+  "Niagara": [
+   "PythonScriptPlugin"
+  ],
+  "OnlineServicesEOS": [
+   "OnlineServices",
+   "OnlineServicesEOSGS",
+   "EOSShared"
+  ],
+  "PCG": [
+   "EditorScriptingUtilities",
+   "ComputeFramework",
+   "GeometryProcessing",
+   "MeshModelingToolset"
+  ],
+  "PoseSearch": [
+   "AnimationWarping",
+   "BlendStack",
+   "Chooser",
+   "GameplayInsights"
+  ],
+  "PythonScriptPlugin": [
+   "ContentBrowserFileDataSource"
+  ],
+  "SmartObjects": [
+   "GameplayAbilities",
+   "TargetingSystem",
+   "WorldConditions",
+   "PropertyAccessEditor",
+   "PropertyBindingUtils"
+  ],
+  "StateTree": [
+   "GameplayInsights",
+   "PropertyAccessEditor",
+   "PropertyBindingUtils"
+  ],
+  "TargetingSystem": [
+   "GameplayAbilities"
+  ],
+  "Water": [
+   "Landmass",
+   "Niagara",
+   "GeometryProcessing",
+   "BlueprintMaterialTextureNodes"
+  ]
+ },
+ "5.8": {
+  "AudioModulation": [
+   "MetaSound",
+   "WaveTable"
+  ],
+  "ChaosCloth": [
+   "ChaosCaching",
+   "Buoyancy",
+   "Water"
+  ],
+  "CommonUI": [
+   "EngineAssetDefinitions",
+   "GameplayTagsEditor",
+   "EnhancedInput"
+  ],
+  "ContextualAnimation": [
+   "MotionWarping",
+   "IKRig"
+  ],
+  "ControlRig": [
+   "RigVM",
+   "LevelSequenceEditor",
+   "PropertyAccessEditor",
+   "SequencerScripting",
+   "TweeningUtils"
+  ],
+  "EnhancedInput": [
+   "DataValidation"
+  ],
+  "GameFeatures": [
+   "ModularGameplay",
+   "DataRegistry",
+   "AssetReferenceRestrictions",
+   "PluginUtils",
+   "DataValidation"
+  ],
+  "GameplayAbilities": [
+   "EngineAssetDefinitions",
+   "GameplayTagsEditor",
+   "Niagara",
+   "DataRegistry"
+  ],
+  "GameplayCameras": [
+   "EnhancedInput",
+   "StateTree",
+   "TemplateSequence"
+  ],
+  "GeometryCollectionPlugin": [
+   "ProceduralMeshComponent",
+   "ChaosSolverPlugin",
+   "Dataflow",
+   "PlanarCut",
+   "GeometryProcessing",
+   "GeometryDataflow",
+   "Fracture",
+   "EditorScriptingUtilities"
+  ],
+  "HairStrands": [
+   "Niagara",
+   "GeometryCache",
+   "DeformerGraph",
+   "Dataflow",
+   "ComputeFramework"
+  ],
+  "Harmonix": [
+   "Metasound",
+   "MusicEnvironment",
+   "EditorScriptingUtilities"
+  ],
+  "IKRig": [
+   "ControlRig",
+   "FullBodyIK"
+  ],
+  "Interchange": [
+   "HairStrands",
+   "GeometryCache",
+   "GeometryProcessing",
+   "VariantManagerContent",
+   "VariantManager",
+   "InterchangeAssets"
+  ],
+  "MassGameplay": [
+   "ZoneGraph",
+   "PoseSearch",
+   "ZoneGraphAnnotations",
+   "SmartObjects",
+   "StateTree",
+   "DataValidation"
+  ],
+  "MetaHumanCharacter": [
+   "MeshModelingToolset",
+   "EditorScriptingUtilities",
+   "AppleARKit",
+   "AppleARKitFaceSupport",
+   "LiveLink",
+   "LiveLinkControlRig",
+   "RigLogic",
+   "MetaHumanSDK",
+   "HairStrands",
+   "Dataflow",
+   "MetaHuman",
+   "TextureGraph",
+   "ChaosClothAsset",
+   "ChaosClothAssetEditorCore",
+   "ChaosOutfitAsset",
+   "PerformanceCaptureCore",
+   "IKRig",
+   "PluginUtils",
+   "ScriptableToolsFramework",
+   "GeometryScripting"
+  ],
+  "Metasound": [
+   "AudioWidgets",
+   "AudioSynesthesia",
+   "ContentBrowserAssetDataSource",
+   "WaveTable",
+   "ModelViewViewModel"
+  ],
+  "ModelViewViewModel": [
+   "EnhancedInput"
+  ],
+  "Mover": [
+   "NetworkPrediction",
+   "MotionWarping",
+   "PoseSearch",
+   "Water",
+   "ChaosVD"
+  ],
+  "Mutable": [
+   "SkeletalMerging",
+   "DataValidation"
+  ],
+  "Niagara": [
+   "PythonScriptPlugin"
+  ],
+  "OnlineServicesEOS": [
+   "OnlineServices",
+   "OnlineServicesEOSGS",
+   "EOSShared"
+  ],
+  "PCG": [
+   "EditorScriptingUtilities",
+   "ComputeFramework",
+   "GeometryProcessing",
+   "MeshModelingToolset"
+  ],
+  "PoseSearch": [
+   "AnimationWarping",
+   "BlendStack",
+   "Chooser",
+   "GameplayInsights",
+   "MotionWarping",
+   "RigVM"
+  ],
+  "PythonScriptPlugin": [
+   "ContentBrowserFileDataSource"
+  ],
+  "SmartObjects": [
+   "GameplayAbilities",
+   "TargetingSystem",
+   "WorldConditions",
+   "PropertyAccessEditor",
+   "PropertyBindingUtils"
+  ],
+  "StateTree": [
+   "GameplayInsights",
+   "PropertyAccessEditor",
+   "PropertyBindingUtils"
+  ],
+  "TargetingSystem": [
+   "GameplayAbilities"
+  ],
+  "Water": [
+   "Landmass",
+   "Niagara",
+   "GeometryProcessing",
+   "BlueprintMaterialTextureNodes"
+  ]
+ }
+}

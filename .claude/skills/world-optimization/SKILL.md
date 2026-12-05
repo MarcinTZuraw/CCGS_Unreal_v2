@@ -20,19 +20,19 @@ source: CCGS_Unreal_v2
 
 # WORLD_OPTIMIZATION
 
-Pakiet procedury pomiaru. Liczba bez pliku pomiaru nie wchodzi do rekomendacji.
+Measurement procedure package. A number without a measurement file does not enter a recommendation.
 
-## Procedura
+## Procedure
 
-1. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`.
-2. Budżet albo czas klatki podaj tylko z istniejącego pliku pomiaru. Uruchom `scripts/budget.py --source <plik>`. Brak źródła: przerwij i poproś o zrzut. Nie wymyślaj FPS, draw calli ani pamięci. Zasada: [references/measure.md](references/measure.md).
-3. Rekomendację oddaj właścicielowi kodu albo świata. Nie edytuj cudzego `Source/`, `Content/` ani mapy.
-4. Metodę pomiaru bierz z skilli `disc-performance-optimization` i `perf-profile`, gdy naprawdę profilujesz.
-5. Komendy statystyk w edytorze idą przez UnrealClaude i nadal pytają użytkownika o zgodę.
+1. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check`.
+2. Give a budget or a frame time only from an existing measurement file. Run `scripts/budget.py --source <file>`. No source: stop and ask for a capture. Do not invent FPS, draw calls, or memory. Rule: [references/measure.md](references/measure.md).
+3. Hand the recommendation to the owner of the code or the world. Do not edit someone else's `Source/`, `Content/`, or map.
+4. Take the measurement method from the skills `disc-performance-optimization` and `perf-profile` when you actually profile.
+5. Stat commands in the editor go through UnrealClaude and still ask the user for consent.
 
-## Czego ten pakiet nie robi
+## What this package does not do
 
-Nie ustala budżetu „z głowy”. Nie przepisuje pinu silnika. Nie tworzy sektorów.
+It does not set a budget "from the head". It does not rewrite the engine pin. It does not create sectors.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -46,11 +46,11 @@ You MUST use this skill when a level, city, world or frame must be profiled and 
 ### 2. Mandatory steps (in order)
 
 1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
-2. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`.
-3. Budżet albo czas klatki podaj tylko z istniejącego pliku pomiaru. Uruchom `scripts/budget.py --source <plik>`. Brak źródła: przerwij i poproś o ...
-4. Rekomendację oddaj właścicielowi kodu albo świata. Nie edytuj cudzego `Source/`, `Content/` ani mapy.
-5. Metodę pomiaru bierz z skilli `disc-performance-optimization` i `perf-profile`, gdy naprawdę profilujesz.
-6. Komendy statystyk w edytorze idą przez UnrealClaude i nadal pytają użytkownika o zgodę.
+2. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check`.
+3. Give a budget or a frame time only from an existing measurement file. Run `scripts/budget.py --source <file>`. No source: stop and ask for ...
+4. Hand the recommendation to the owner of the code or the world. Do not edit someone else's `Source/`, `Content/`, or map.
+5. Take the measurement method from the skills `disc-performance-optimization` and `perf-profile` when you actually profile.
+6. Stat commands in the editor go through UnrealClaude and still ask the user for consent.
 7. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
 
 You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.

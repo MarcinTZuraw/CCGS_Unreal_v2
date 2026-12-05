@@ -1,5 +1,5 @@
-# Prawda projektu
+# Project truth
 
-`PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu. `approval.json` trzyma skrót SHA-256 tego pliku.
+`PROJECT_TRUTH.md` in the kit directory is the only approved version of the state. `approval.json` holds the SHA-256 digest of that file.
 
-`python tools/team.py truth check` kończy się kodem 1, gdy plik i skrót się rozjeżdżają. Zatwierdza członek dyrekcji albo `user`: `python tools/team.py truth approve --by producer`.
+`python tools/team.py truth check` exits with code 1 when the file and the digest diverge. A directorate member or `user` approves: `python tools/team.py truth approve --by producer`.

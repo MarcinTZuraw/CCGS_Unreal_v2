@@ -1,15 +1,15 @@
-# LOCAL_CHANGES — lokalne zmiany względem upstream 1.1.3 (Godot)
+# LOCAL_CHANGES — local changes relative to upstream 1.1.3 (Godot)
 
-Cel: po aktualizacji upstream (`UPGRADING.md`) odtworzyć nakładkę. Wszystko poniżej jest dodatkiem lub jawnie opisaną modyfikacją.
+Goal: after an upstream update (`UPGRADING.md`), recreate the overlay. Everything below is an addition or an explicitly described modification.
 
-| Warstwa | Pliki | Jak odtworzyć |
+| Layer | Files | How to recreate |
 |---|---|---|
-| Godot-only | `_wylaczone_agenci/`, czyszczenie Unity/Unreal (lista w `README_GODOT_EDITION.md`) | po merge przenieś nowe pliki Unity/Unreal do `_wylaczone_agenci/` |
-| Skille wiedzy | `.claude/skills/gd-*`, `docs/THIRD_PARTY_SKILLS.md`, `docs/third-party-licenses/` | skopiuj katalogi (nie kolidują z upstream) |
-| Zespół | moduł `dziennik-prac` (`DZIENNIK_PRAC_modul.zip`): `tools/`, 7 skilli, 2 hooki, reguła; `production/team/hierarchy.json` (własna) | `bash install.sh <projekt>`; potem `python tools/team-init.py` ; scal wpisy hooków w `settings.json` |
-| Sekcja stanowiska w agentach | blok `<!-- DZIENNIK-PRACY:BEGIN/END -->` w 44 plikach agentów | generowany z hierarchy.json — po merge odtwórz |
-| Bezpieczeństwo | `.claude/hooks/guard-paths.*`, `.claude/security/protected-paths.txt`, skill `safe-delete`, `deny`/`allow` w `settings.json`, `tests/security/` | skopiuj + scal `settings.json` (wpis PreToolUse guard-paths jako pierwszy) |
-| Język | `.claude/rules/polish.md`, sekcje w `CLAUDE.md` | skopiuj |
-| Testy skilli | wpisy w `catalog.yaml` (gd-*, team, safe-delete), specyfikacje w `skills/utility/` i `skills/reference/` | scal katalog |
+| Unity disabled | `_wylaczone_agenci/` | stays outside the directory; this edition has no Godot tree |
+| Knowledge skills | `docs/UE_SKILLS_IMPORTED.md`, `docs/third-party-licenses/` | copy the directories (they do not collide with upstream) |
+| Team | module `dziennik-prac` (`DZIENNIK_PRAC_modul.zip`): `tools/`, 7 skills, 2 hooks, a rule; `production/team/hierarchy.json` (our own) | `bash install.sh <project>`; then `python tools/team-init.py`; merge hook entries in `settings.json` |
+| Position section in agents | block `<!-- DZIENNIK-PRACY:BEGIN/END -->` in 44 agent files | generated from hierarchy.json — recreate after a merge |
+| Security | `.claude/hooks/guard-paths.*`, `.claude/security/protected-paths.txt`, skill `safe-delete`, `deny`/`allow` in `settings.json`, `tests/security/` | copy + merge `settings.json` (PreToolUse guard-paths entry first) |
+| Language | `.claude/rules/polish.md`, sections in `CLAUDE.md` | copy |
+| Skill tests | entries in `catalog.yaml` (gd-*, team, safe-delete), specifications in `skills/utility/` and `skills/reference/` | merge the catalog |
 
-Testy nakładki: `python tools/test_locks.py && python tools/test_team_flow.py && python tests/security/test_guard_paths.py`.
+Overlay tests: `python tools/test_locks.py && python tools/test_team_flow.py && python tests/security/test_guard_paths.py`.

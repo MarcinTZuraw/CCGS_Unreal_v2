@@ -20,7 +20,7 @@ metadata:
   stream: skille-wtyczek-20261117
 ---
 
-> **Źródło / Source:** own CCGS skill (`wlasny_PP`), stream "skille z wtyczek 5.7" (2026-11-17). Source plugin(s): `LingotionThespeon`, read-only analysis of `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/Lingotio00b9a0f02b34V1`. The source plugin is tagged `licencja_nieznana`: it may be used only for learning and tests, never in P.P. or anything sold. This skill is our own text (`wlasny_PP`), written from scratch after reading how the plugin works; no plugin code, documentation text or asset was copied or translated line by line.
+> **Source:** own CCGS skill (`wlasny_PP`), stream "skills from plugins 5.7" (2026-11-17). Source plugin(s): `LingotionThespeon`, read-only analysis of `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/Lingotio00b9a0f02b34V1`. The source plugin is tagged `licencja_nieznana`: it may be used only for learning and tests, never in P.P. or anything sold. This skill is our own text (`wlasny_PP`), written from scratch after reading how the plugin works; no plugin code, documentation text or asset was copied or translated line by line.
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4 (per-pin status below)
 
 # Lingotion Thespeon: streaming synthesized lines at runtime with subtitles and budgets

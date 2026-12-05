@@ -1,39 +1,39 @@
-# Etap 1 — Walidacja zasobów UE (Data Validation)
-> Część planu `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (katalog główny CCGS). Obowiązują reguły R1–R8 i izolacja z pkt 1 planu: pracuj w `<SCRATCH>\CCGS_AAA_20261107\work\`, synchronizuj na pulpit tylko przy zgodnym SHA z `BASELINE_MANIFEST.json`, bez git add/commit/reset/stash, bez narzędzia integracji ze specyfikacji 24, bez dysków i projektów osobistych właściciela. Werdykty i kody wyjścia: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED. Każdy brak danych = BLOKADA konkretnego testu, nigdy PASS.
+# Stage 1 — UE asset validation (Data Validation)
+> Part of the plan `PLAN_ROZWOJU_AAA_UE_5_7_4.md` (CCGS root). Rules R1–R8 and the isolation from point 1 of the plan apply: work in `<SCRATCH>\CCGS_AAA_20261107\work\`, sync to the desktop only when the SHA matches `BASELINE_MANIFEST.json`, no git add/commit/reset/stash, no integration tool from specification 24, no disks or personal projects of the owner. Verdicts and exit codes: 0 PASS, 1 FAIL, 2 usage error, 3 NOT ASSESSED. Every missing piece of data blocks that specific test; it is never PASS.
 
-## Cel
-Lokalna bramka, która uruchamia oficjalny commandlet Data Validation na wskazanym `.uproject` i zamienia jego log na werdykt PASS/FAIL/NOT ASSESSED. Dzisiaj takiej bramki nie ma w żadnym narzędziu, skrypcie ani w CI (luka G1).
+## Goal
+A local gate that runs the official Data Validation commandlet on a given `.uproject` and turns its log into a PASS/FAIL/NOT ASSESSED verdict. No such gate exists today in any tool, script, or CI (gap G1).
 
-## Źródła
-- Data Validation (UE 5.7, oficjalna; EN zwraca 404, wersja zh-cn działa): https://dev.epicgames.com/documentation/zh-cn/unreal-engine/data-validation-in-unreal-engine. Commandlet: `UnrealEditor-Cmd.exe <PROJECT>.uproject -run=DataValidation`. Domyślnie działają tylko reguły C++. Validatory C++/BP są wykrywane przy starcie edytora, a Python wymaga `AddValidator`.
+## Sources
+- Data Validation (UE 5.7, official; EN returns 404, the zh-cn version works): https://dev.epicgames.com/documentation/zh-cn/unreal-engine/data-validation-in-unreal-engine. Commandlet: `UnrealEditor-Cmd.exe <PROJECT>.uproject -run=DataValidation`. By default only C++ rules run. C++/BP validators are detected when the editor starts, and Python requires `AddValidator`.
 - API: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/DataValidation/UEditorValidatorBase?application_version=5.7
 
-## Pliki
-- Utwórz: `tools/ue_data_validation.py`, `tools/test_ue_data_validation.py`, `tools/fixtures/aaa_ue574/dv_*.log` (z realnego logu, patrz krok 3).
-- Zmień: `.claude/skills/ue-asset-pipeline/SKILL.md` (krok 4 „Validation” odsyła do narzędzia; w. 29 i 37), `.claude/skills/smoke-check/SKILL.md` (opcjonalny krok DataValidation, jeśli `UE_ROOT` się rozwiązuje).
-- Nie zmieniaj: `ci.yml` (chmura), `validate-assets.sh` (hook PostToolUse nie blokuje; zostaje bez zmian, ewentualnie tylko komentarz z odsyłaczem, po review).
+## Files
+- Create: `tools/ue_data_validation.py`, `tools/test_ue_data_validation.py`, `tools/fixtures/aaa_ue574/dv_*.log` (from a real log, see step 3).
+- Change: `.claude/skills/ue-asset-pipeline/SKILL.md` (step 4 "Validation" points at the tool; lines 29 and 37), `.claude/skills/smoke-check/SKILL.md` (optional DataValidation step, if `UE_ROOT` resolves).
+- Do not change: `ci.yml` (cloud), `validate-assets.sh` (the PostToolUse hook does not block; it stays unchanged, at most a comment with a pointer, after review).
 
-## Interfejs
-`python tools/ue_data_validation.py run --uproject <ścieżka> [--ue-root <dir>] [--log-dir <dir>] [--dry-run]`
-`python tools/ue_data_validation.py parse --log <plik>`
-- `--dry-run` wypisuje dokładną linię poleceń i niczego nie uruchamia (kod 0).
-- Silnik: `--ue-root`, potem `UE_ROOT`, potem `engine.path` z project.yaml. Bez silnika: kod 3 i `NOT ASSESSED - no engine`. Ścieżki silnika nie zgadujemy.
-- `run` nie startuje, jeśli ścieżka `--uproject` nie leży pod `<SCRATCH>` i nie podano `--allow-project <ścieżka>`. To chroni żywe projekty.
-- `parse`: FAIL, gdy log zawiera wzorce błędów walidacji ustalone w kroku 3. NOT ASSESSED, gdy log nie ma znacznika zakończenia commandletu (też z kroku 3). Inaczej PASS.
+## Interface
+`python tools/ue_data_validation.py run --uproject <path> [--ue-root <dir>] [--log-dir <dir>] [--dry-run]`
+`python tools/ue_data_validation.py parse --log <file>`
+- `--dry-run` prints the exact command line and runs nothing (code 0).
+- Engine: `--ue-root`, then `UE_ROOT`, then `engine.path` from project.yaml. No engine: code 3 and `NOT ASSESSED - no engine`. Engine paths are not guessed.
+- `run` does not start if the `--uproject` path is not under `<SCRATCH>` and `--allow-project <path>` was not given. This protects live projects.
+- `parse`: FAIL when the log contains the validation-error patterns settled in step 3. NOT ASSESSED when the log has no commandlet-completion marker (also from step 3). Otherwise PASS.
 
-## Kroki
-0. Linia bazowa: w kopii w <SCRATCH> uruchom istniejące testy `tools/test_*.py` (bez `test_wgl.py`) tak, jak każdy plik uruchamia się sam (sprawdź jego stopkę `__main__`). Zapisz wynik w rejestrze.
-1. RED: testy CLI bez UE: `--dry-run` buduje poprawną komendę z `-run=DataValidation`; brak silnika daje kod 3; projekt poza <SCRATCH> bez `--allow-project` daje kod 2. Uruchom, potwierdź FAIL (brak modułu).
-2. GREEN: zaimplementuj tylko powyższe (stdlib, UTF-8, styl jak `third_party_check.py`).
-3. Kalibracja (wymaga UE 5.7.4): w `<SCRATCH>\CCGS_AAA_20261107\fixture_uproject` utwórz pusty projekt (C++ lub BP) z włączonym pluginem Data Validation. Uruchom commandlet w tle, log zapisz do `...\logs`. Ze wzorca realnego logu skopiuj fragmenty do `dv_pass.log`. Następnie dodaj do fixture JEDEN celowo wadliwy zasób testowy (np. validator BP/C++ z `AssetFails` dla klasy testowej) i zapisz `dv_fail.log`. Bez UE: BLOKADA testów parse.
-4. RED/GREEN parse: `dv_pass.log` daje 0, `dv_fail.log` daje 1, ucięty log daje 3.
-5. Skille: dopisz polecenia narzędzia. Wartości „verified” tylko z kroku 3.
-6. Review niezależne, potem synchronizacja zgodnie z planem pkt 1.
+## Steps
+0. Baseline: in the copy under <SCRATCH> run the existing tests `tools/test_*.py` the way each file runs itself (check its `__main__` footer). Record the result in the register.
+1. RED: CLI tests without UE: `--dry-run` builds a correct command with `-run=DataValidation`; no engine gives code 3; a project outside <SCRATCH> without `--allow-project` gives code 2. Run, confirm FAIL (module missing).
+2. GREEN: implement only the above (stdlib, UTF-8, style like `third_party_check.py`).
+3. Calibration (requires UE 5.7.4): in `<SCRATCH>\CCGS_AAA_20261107\fixture_uproject` create an empty project (C++ or BP) with the Data Validation plugin enabled. Run the commandlet in the background, save the log to `...\logs`. From the real-log pattern copy fragments into `dv_pass.log`. Then add ONE deliberately faulty test asset to the fixture (for example a BP/C++ validator with `AssetFails` for a test class) and save `dv_fail.log`. Without UE: the parse tests are blocked.
+4. RED/GREEN parse: `dv_pass.log` gives 0, `dv_fail.log` gives 1, a truncated log gives 3.
+5. Skills: add the tool commands. "verified" values only from step 3.
+6. Independent review, then sync per plan point 1.
 
-## Akceptacja
-- Testy jednostkowe zielone w kopii w <SCRATCH>. Istniejące testy nie gorsze niż w linii bazowej.
-- Na fixture: czysty projekt = PASS, projekt z wadliwym zasobem = FAIL. Logi w <SCRATCH>\...\logs.
-- Validatory projektowe (nazwy, brakujący materiał, szkielet) to OSOBNE zadanie C++ po tym etapie. Nagłówki w instalacji 5.7.4 (`Engine/Plugins/Editor/DataValidation/.../EditorValidatorBase.h`) trzeba najpierw zweryfikować.
+## Acceptance
+- Unit tests green in the copy under <SCRATCH>. Existing tests no worse than the baseline.
+- On the fixture: a clean project = PASS, a project with a faulty asset = FAIL. Logs in <SCRATCH>\...\logs.
+- Project validators (names, missing material, skeleton) are a SEPARATE C++ task after this stage. Headers in the 5.7.4 install (`Engine/Plugins/Editor/DataValidation/.../EditorValidatorBase.h`) must be verified first.
 
-## Checklista recenzenta
-Komenda zgodna ze źródłem; brak PASS przy braku danych; ochrona żywych projektów działa; żadnego wymyślonego formatu logu; zmiany tylko w wymienionych plikach.
+## Reviewer checklist
+Command matches the source; no PASS when data is missing; live-project protection works; no invented log format; changes only in the listed files.

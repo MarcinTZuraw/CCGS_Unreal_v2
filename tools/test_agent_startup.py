@@ -26,7 +26,8 @@ class AgentStartup(unittest.TestCase):
     def test_rule_file(self):
         t = RULE.read_text(encoding="utf-8")
         for s in ("team.py owner brief", "team.py scenario check", "team.py milestone list", "author-scenario.md", "--stage",
-                  "proposals/scenario/", "milestone approve", "human author"):
+                  "proposals/scenario/", "milestone approve", "human author", "NOT ASSESSED",
+                  "td_launch.py allow-start", "technical-director", "ccgs_load.py"):
             self.assertIn(s, t)
 
     def test_every_agent_has_the_hook(self):
@@ -34,7 +35,7 @@ class AgentStartup(unittest.TestCase):
         dept = {m: x["id"] for x in d["departments"] for m in x["members"]}
         leads = {x["lead"]: x["id"] for x in d["departments"]}
         files = sorted(AGENTS.glob("*.md"))
-        self.assertEqual(len(files), 40)
+        self.assertEqual(len(files), 39)
         for p in files:
             aid = p.stem
             h = hook(p.read_text(encoding="utf-8"))

@@ -5,7 +5,7 @@ Method: GitHub README skims via web search; counts are what each project states 
 ## Landscape (stated inventories)
 | Project | Stated contents | Notes |
 |---|---|---|
-| Donchitos/Claude-Code-Game-Studios (our upstream) | 49 agents / 72+ skills (our UE variant: 39 / 98) | MIT, Claude Code only |
+| Claude Code Game Studios (our upstream) | 49 agents / 72+ skills (this edition: 39 agents / 557 skills) | MIT, Claude Code only |
 | Euraika-Labs/Codex-Code-Game-Studios | 84 skills, 50 agents, 5 hook events, 35+ templates, Godot/Unity/Unreal refs, global installer | Codex-native, Steam publishing roles |
 | onemanking/codex-game-studio | 131 skills, 54 agents, browser-game support (Phaser/Three.js), skill testing framework | Codex-native |
 | YvesAlbuquerque/YJackGameStudio | 50 roles, 77 workflows, adapters for Codex/Copilot/Gemini/Antigravity/Claude | provider-neutral; says counts are inventory, not proof of quality |

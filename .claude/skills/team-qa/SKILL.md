@@ -4,7 +4,7 @@ description: "Orchestrate the QA team through a full testing cycle — qa-lead s
 owners: [qa-lead, qa-tester]
 argument-hint: "[sprint | feature: system-name] [--review full|lean|solo]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/team-qa/../../hooks/yaml-helper.sh" resolve_config *)
+allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/team-qa/../../hooks/yaml-helper.sh" resolve_config *)
 model: sonnet
 ---
 
@@ -68,6 +68,8 @@ The pipeline below reads as a multi-agent fan-out and at the shipped default it
 is one or two agents — `team-release` names ten and runs one, `team-narrative`
 names six across five phases and runs `writer` alone. **The collapse is correct**:
 `team.size` is rigor-fronted and the narrow default is the token lever.
+
+**Spawn cap (binding):** only `team.size: studio` may issue more than one `Agent` call in a phase. At individual and small, one call covers the phase: the agent named by `python tools/skill_index.py "<task>" --pin <5.7|5.8> --top 1 --allowlist`, or, when that returns nothing, the first core agent this file lists for that size. Every line below that says "in parallel" or "issue every Agent call" applies only at studio.
 Without saying so, a reader cannot
 distinguish a correctly-collapsed run from a broken pipeline, and the per-agent
 "routes through the nearest core agent with an informational note" rule above
@@ -443,5 +445,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Adapted from Claude Code Game Studios (MIT, Copyright (c) 2026 CCGS), Claude Code Game Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 <!-- skill-contract:end -->

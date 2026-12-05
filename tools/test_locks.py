@@ -155,7 +155,7 @@ class LockTests(unittest.TestCase):
         hb = os.path.join(self.root, "production", "locks", ".guard-heartbeat")
         self.assertFalse(os.path.exists(hb))
         rc, out, _ = run(self.root, "guard", stdin=free)
-        self.assertEqual((rc, out.strip()), (0, ""))          # no lock held: silent (Donchitos#133: hook noise floods context)
+        self.assertEqual((rc, out.strip()), (0, ""))          # no lock held: silent
         self.assertTrue(os.path.exists(hb))                    # but the run is recorded
         rc, out, _ = run(self.root, "guard", stdin=free, env={"CCGS_LOCK_MODE": "warn"})
         self.assertEqual(rc, 0); self.assertIn("No lock held", out)
@@ -200,12 +200,12 @@ class AdversarialLockTests(unittest.TestCase):
         self.assertEqual(run(self.root, "release", "source/game/hero.cpp", "--owner", "b")[0], 0)
         self.assertEqual(len(self.lockfiles()), 0)
 
-    def test_polish_characters_and_spaces(self):
-        p = "Source/Źródło gry/Plik z spacją żółw.cpp"
-        os.makedirs(os.path.join(self.root, "Source", "Źródło gry"))
-        self.assertEqual(run(self.root, "acquire", p, "--owner", "a", "--task", "T", "--purpose", "zażółć gęślą jaźń")[0], 0)
+    def test_unicode_characters_and_spaces(self):
+        p = "Source/Café menu/File naïve.cpp"
+        os.makedirs(os.path.join(self.root, "Source", "Café menu"))
+        self.assertEqual(run(self.root, "acquire", p, "--owner", "a", "--task", "T", "--purpose", "naïve café")[0], 0)
         rc, out, _ = run(self.root, "list", "--json")
-        self.assertIn("żółw", json.loads(out)["locks"][0]["path"])
+        self.assertIn("naïve", json.loads(out)["locks"][0]["path"])
         ev = json.dumps({"tool_input": {"file_path": os.path.join(self.root, *p.split("/"))}, "agent_type": "b"}, ensure_ascii=False)
         self.assertEqual(run(self.root, "guard", stdin=ev)[0], 2)  # utf-8 stdin decoded correctly
         self.assertEqual(run(self.root, "status", p)[0], 1)
@@ -421,12 +421,12 @@ class GuardBashWriteTests(unittest.TestCase):
     def test_bulk_delete_block_unchanged(self):
         self.assertEqual(self.bash("find . -name '*.tmp' -delete")[0], 2)
 
-    def test_polish_path_in_shell_write(self):
-        os.makedirs(os.path.join(self.root, "Source", "Źródło gry"))
-        p = "Source/Źródło gry/Plik żółw.cpp"
+    def test_unicode_path_in_shell_write(self):
+        os.makedirs(os.path.join(self.root, "Source", "Cafe menu"))
+        p = "Source/Cafe menu/File naive.cpp"
         run(self.root, "acquire", p, "--owner", "x-agent", "--task", "T")
         self.assertEqual(self.bash('echo x > "%s"' % p)[0], 2)
-        self.assertEqual(self.bash('echo x > "Source/Źródło gry/Inny.cpp"')[0], 0)
+        self.assertEqual(self.bash('echo x > "Source/Cafe menu/Other.cpp"')[0], 0)
 
 
 class GuardGapsV130(unittest.TestCase):
@@ -764,19 +764,19 @@ class ConcurrencyTests(unittest.TestCase):
                     return line
             self.fail(name + " missing from\n" + out)
 
-        self.assertIn("Plik", out)
-        self.assertIn("Właściciel", out)
-        self.assertIn("Stan", out)
+        self.assertIn("File", out)
+        self.assertIn("Owner", out)
+        self.assertIn("State", out)
         self.assertIn("AI Programmer", row("NPC_Controller.cpp"))
-        self.assertIn("Edycja", row("NPC_Controller.cpp"))
-        self.assertNotIn("Zablokowany", row("NPC_Controller.cpp"))
+        self.assertIn("Editing", row("NPC_Controller.cpp"))
+        self.assertNotIn("Locked", row("NPC_Controller.cpp"))
         self.assertIn("Lead Programmer", row("WorldManager.cpp"))
-        self.assertIn("Zablokowany", row("WorldManager.cpp"))
+        self.assertIn("Locked", row("WorldManager.cpp"))
         self.assertIn("Level Designer", row("Sector_01.json"))
-        self.assertIn("Edycja", row("Sector_01.json"))
+        self.assertIn("Editing", row("Sector_01.json"))
         lore = row("Proteus_Lore.md")
         self.assertIn("Narrative Director", lore)
-        self.assertIn("Wolny", lore)
+        self.assertIn("Free", lore)
         self.assertFalse(os.path.exists(os.path.join(self.root, "NPC_Controller.cpp")))
 
 

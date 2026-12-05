@@ -8,7 +8,7 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git status *), Bash(git diff 
 model: sonnet
 ---
 
-!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,workflow,system_overrides`
+!`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,workflow,system_overrides,team.size`
 
 Resolved above — use as-is; `--review` overrides `review_mode`. `--depth` is
 the pre-1.1 name for the same flag: treat `--depth <mode>` exactly as
@@ -203,11 +203,13 @@ Using the GDD **already loaded in Phase 1** — do not re-read it — identify e
 | Engine-specific patterns or APIs | Primary engine specialist (`<engine>-specialist` from `engine.name` — Unreal→`unreal-specialist`; fall back to the Primary line of `## Engine Specialists` in `technical-preferences.md`) |
 | Acceptance criteria, test coverage | `qa-lead` |
 | Data schema, resource structure | `systems-designer` |
-| Any gameplay system | `game-designer` (always) |
+| Any gameplay system | `game-designer` (at `team.size: studio`; otherwise the one index hit) |
 
 Spawn `game-designer` for all GDDs that describe gameplay mechanics or player-facing rules.
 Spawn `systems-designer` for all GDDs that contain formulas or system interaction rules.
 These are the most common baselines — but not required for pure UI specs, audio specs, or lore documents. Use the domain table above to determine which specialists are truly relevant.
+
+**Spawn cap (binding):** only `team.size: studio` spawns more than one specialist. At `individual` and `small` (the sizes `modes.rigor: minimal` and `standard` resolve to), issue one `Agent` call: the agent `python tools/skill_index.py "<the GDD's topic>" --pin <5.7|5.8> --top 1 --allowlist` names. Do not paste the whole GDD. Pass the section headings and the lines that specialist owns. The parallel instructions below apply only at `studio`.
 
 ### Step 2 — Spawn all relevant specialists in parallel
 
@@ -485,5 +487,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Adapted from Claude Code Game Studios (MIT, Copyright (c) 2026 CCGS), Claude Code Game Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 <!-- skill-contract:end -->

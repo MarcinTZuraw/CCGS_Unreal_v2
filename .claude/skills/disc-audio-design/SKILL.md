@@ -1,6 +1,6 @@
 ---
 name: disc-audio-design
-description: "Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking music under dialogue, adaptive music and SFX variation, with Godot, Unity and FMOD/Wwise mappings. Use when mixing a game, making music react to combat, fixing repetitive footsteps or"
+description: "Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking music under dialogue, adaptive music and SFX variation, with Unreal, FMOD and Wwise mappings. Use when mixing a game, making music react to combat, fixing repetitive footsteps or"
 user-invocable: false
 allowed-tools: Read, Glob, Grep
 model: inherit
@@ -12,8 +12,8 @@ upstream-name: audio-design
 engine-pin: "Unreal Engine 5.8"
 ---
 
-> **Źródło / Source:** adapted from `audio-design` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `disc-audio-design`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** audio-director, sound-designer
+> **Source:** adapted from `audio-design` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. License text and NOTICE: `docs/third-party-licenses/`. Changes: name `disc-audio-design`, frontmatter CCGS (`owners`, `source`, `license`), references. Knowledge pinned to **UE 5.8** — if this conflicts with `docs/engine-reference/unreal/` the project reference wins.
+> **Owners:** audio-director, sound-designer
 
 # Audio design
 

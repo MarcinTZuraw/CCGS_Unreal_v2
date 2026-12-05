@@ -1,0 +1,410 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "Water",
+  "function_count": 67,
+  "functions": [
+    {
+      "n": 1,
+      "class": "ACausticsGeneratorActor",
+      "function": "EditorTick",
+      "header": "CausticsGeneratorActor.h"
+    },
+    {
+      "n": 2,
+      "class": "ACausticsGeneratorActor",
+      "function": "SpawnWaterPreviewGrid",
+      "header": "CausticsGeneratorActor.h"
+    },
+    {
+      "n": 3,
+      "class": "ACausticsGeneratorActor",
+      "function": "SpawnCausticParticleGrid",
+      "header": "CausticsGeneratorActor.h"
+    },
+    {
+      "n": 4,
+      "class": "UBuoyancyComponent",
+      "function": "OnPontoonEnteredWater",
+      "header": "BuoyancyComponent.h"
+    },
+    {
+      "n": 5,
+      "class": "UBuoyancyComponent",
+      "function": "OnPontoonExitedWater",
+      "header": "BuoyancyComponent.h"
+    },
+    {
+      "n": 6,
+      "class": "UBuoyancyComponent",
+      "function": "GetLastWaterSurfaceInfo",
+      "header": "BuoyancyComponent.h"
+    },
+    {
+      "n": 7,
+      "class": "UGerstnerWaterWaveGeneratorBase",
+      "function": "GenerateGerstnerWaves",
+      "header": "GerstnerWaterWaves.h"
+    },
+    {
+      "n": 8,
+      "class": "UNiagaraWaterFunctionLibrary",
+      "function": "SetWaterBody",
+      "header": "NiagaraWaterFunctionLibrary.h"
+    },
+    {
+      "n": 9,
+      "class": "AWaterBody",
+      "function": "SetWaterWaves",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 10,
+      "class": "AWaterBody",
+      "function": "GetRiverToLakeTransitionMaterialInstance",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 11,
+      "class": "AWaterBody",
+      "function": "GetRiverToOceanTransitionMaterialInstance",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 12,
+      "class": "AWaterBody",
+      "function": "SetWaterMaterial",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 13,
+      "class": "AWaterBody",
+      "function": "GetWaterMaterialInstance",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 14,
+      "class": "AWaterBody",
+      "function": "GetWaterVelocityAtSplineInputKey",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 15,
+      "class": "AWaterBody",
+      "function": "GetWaterVelocityVectorAtSplineInputKey",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 16,
+      "class": "AWaterBody",
+      "function": "GetAudioIntensityAtSplineInputKey",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 17,
+      "class": "AWaterBody",
+      "function": "GetIslands",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 18,
+      "class": "AWaterBody",
+      "function": "GetExclusionVolumes",
+      "header": "WaterBodyActor.h"
+    },
+    {
+      "n": 19,
+      "class": "UWaterBodyComponent",
+      "function": "SetWaterBodyStaticMeshEnabled",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 20,
+      "class": "UWaterBodyComponent",
+      "function": "GetCollisionComponents",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 21,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterBodyActor",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 22,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterSpline",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 23,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterWaves",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 24,
+      "class": "UWaterBodyComponent",
+      "function": "SetWaterMaterial",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 25,
+      "class": "UWaterBodyComponent",
+      "function": "SetWaterInfoMaterial",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 26,
+      "class": "UWaterBodyComponent",
+      "function": "SetWaterStaticMeshMaterial",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 27,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterMaterialInstance",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 28,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterStaticMeshMaterialInstance",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 29,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterLODMaterialInstance",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 30,
+      "class": "UWaterBodyComponent",
+      "function": "GetUnderwaterPostProcessMaterialInstance",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 31,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterInfoMaterialInstance",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 32,
+      "class": "UWaterBodyComponent",
+      "function": "SetUnderwaterPostProcessMaterial",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 33,
+      "class": "UWaterBodyComponent",
+      "function": "SetWaterAndUnderWaterPostProcessMaterial",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 34,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterSurfaceInfoAtLocation",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 35,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterVelocityAtSplineInputKey",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 36,
+      "class": "UWaterBodyComponent",
+      "function": "GetWaterVelocityVectorAtSplineInputKey",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 37,
+      "class": "UWaterBodyComponent",
+      "function": "GetAudioIntensityAtSplineInputKey",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 38,
+      "class": "UWaterBodyComponent",
+      "function": "SetWaterVelocityAtSplineInputKey",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 39,
+      "class": "UWaterBodyComponent",
+      "function": "SetAudioIntensityAtSplineInputKey",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 40,
+      "class": "UWaterBodyComponent",
+      "function": "GetIslands",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 41,
+      "class": "UWaterBodyComponent",
+      "function": "GetExclusionVolumes",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 42,
+      "class": "UWaterBodyComponent",
+      "function": "GetMaxWaveHeight",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 43,
+      "class": "UWaterBodyComponent",
+      "function": "SetWaterZoneOverride",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 44,
+      "class": "UWaterBodyComponent",
+      "function": "OnWaterBodyChanged",
+      "header": "WaterBodyComponent.h"
+    },
+    {
+      "n": 45,
+      "class": "UWaterBodyRiverComponent",
+      "function": "SetLakeTransitionMaterial",
+      "header": "WaterBodyRiverComponent.h"
+    },
+    {
+      "n": 46,
+      "class": "UWaterBodyRiverComponent",
+      "function": "SetOceanTransitionMaterial",
+      "header": "WaterBodyRiverComponent.h"
+    },
+    {
+      "n": 47,
+      "class": "UWaterBodyRiverComponent",
+      "function": "SetLakeAndOceanTransitionMaterials",
+      "header": "WaterBodyRiverComponent.h"
+    },
+    {
+      "n": 48,
+      "class": "UWaterBodyRiverComponent",
+      "function": "GetRiverWidthAtSplineInputKey",
+      "header": "WaterBodyRiverComponent.h"
+    },
+    {
+      "n": 49,
+      "class": "UWaterBodyRiverComponent",
+      "function": "GetRiverDepthAtSplineInputKey",
+      "header": "WaterBodyRiverComponent.h"
+    },
+    {
+      "n": 50,
+      "class": "UWaterBodyRiverComponent",
+      "function": "SetRiverWidthAtSplineInputKey",
+      "header": "WaterBodyRiverComponent.h"
+    },
+    {
+      "n": 51,
+      "class": "UWaterBodyRiverComponent",
+      "function": "SetRiverDepthAtSplineInputKey",
+      "header": "WaterBodyRiverComponent.h"
+    },
+    {
+      "n": 52,
+      "class": "UWaterSplineComponent",
+      "function": "K2_SynchronizeAndBroadcastDataChange",
+      "header": "WaterSplineComponent.h"
+    },
+    {
+      "n": 53,
+      "class": "UWaterSubsystem",
+      "function": "IsShallowWaterSimulationEnabled",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 54,
+      "class": "UWaterSubsystem",
+      "function": "IsUnderwaterPostProcessEnabled",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 55,
+      "class": "UWaterSubsystem",
+      "function": "GetUnderwaterCollisionTraceDistance",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 56,
+      "class": "UWaterSubsystem",
+      "function": "GetUnderwaterPreciseTraceDistance",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 57,
+      "class": "UWaterSubsystem",
+      "function": "GetShallowWaterMaxDynamicForces",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 58,
+      "class": "UWaterSubsystem",
+      "function": "GetShallowWaterMaxImpulseForces",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 59,
+      "class": "UWaterSubsystem",
+      "function": "GetShallowWaterSimulationRenderTargetSize",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 60,
+      "class": "UWaterSubsystem",
+      "function": "IsWaterRenderingEnabled",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 61,
+      "class": "UWaterSubsystem",
+      "function": "GetWaterTimeSeconds",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 62,
+      "class": "UWaterSubsystem",
+      "function": "GetSmoothedWorldTimeSeconds",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 63,
+      "class": "UWaterSubsystem",
+      "function": "PrintToWaterLog",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 64,
+      "class": "UWaterSubsystem",
+      "function": "GetOceanBaseHeight",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 65,
+      "class": "UWaterSubsystem",
+      "function": "GetOceanTotalHeight",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 66,
+      "class": "UWaterSubsystem",
+      "function": "SetOceanFloodHeight",
+      "header": "WaterSubsystem.h"
+    },
+    {
+      "n": 67,
+      "class": "AWaterZone",
+      "function": "SetFarMeshMaterial",
+      "header": "WaterZoneActor.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

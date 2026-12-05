@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCGS — studio desk</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="menu-open">
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <p class="gate-kicker">Claude Code Game Studios</p>
+      <h1 id="gate-title">CCGS</h1>
+      <p class="gate-lead">Local Unreal studio. Double-click CCGS.bat, then pick a command.</p>
+      <nav class="gate-menu" aria-label="Main menu">
+        <button class="btn primary gate-start" id="menu-start" type="button">START</button>
+        <button class="btn" id="menu-import" type="button">Get GDD and Scenario from folder</button>
+        <button class="btn" id="menu-day" type="button">Day start</button>
+        <button class="btn" id="menu-desk" type="button">Studio desk</button>
+        <button class="btn" id="menu-chain" type="button">Unreal chain (dry-run)</button>
+      </nav>
+      <section class="vscode-consent" id="vscode-consent" aria-label="VS Code use in this project">
+        <h2>Use VS Code in this project?</h2>
+        <p id="vscode-state">Not decided. Only you approve. YES uses VS Code. NO keeps the kit on Cursor or Claude Code.</p>
+        <div class="gate-menu">
+          <button class="btn primary" id="vscode-yes" type="button">YES — use VS Code</button>
+          <button class="btn warn" id="vscode-no" type="button">NO — do not use VS Code</button>
+          <button class="btn hidden" id="menu-vscode" type="button">Open in VS Code</button>
+          <button class="btn hidden" id="menu-vscode-ue" type="button">VS Code + Unreal project files</button>
+        </div>
+      </section>
+      <section class="studio-health" id="studio-health" aria-label="Studio readiness">
+        <h2>Studio readiness</h2>
+        <ul class="health-list">
+          <li><span>Technical Director</span> <b id="td-state">…</b></li>
+          <li><span>WGL snapshot</span> <b id="wgl-state">…</b></li>
+          <li><span>Host load</span> <b id="load-state">…</b></li>
+          <li><span>Live agent steps</span> <b id="live-state">…</b></li>
+        </ul>
+        <p class="gate-hint" id="health-hint">Unreal may use the whole machine. CCGS will not start a fourth agent step or a second heavy desk job on top of that.</p>
+        <div class="gate-menu">
+          <button class="btn" id="wgl-sync" type="button">Sync WGL overlap into CCGS</button>
+        </div>
+      </section>
+      <p class="gate-hint" id="gate-hint">START waits for the Technical Director: web research, then optional CCGS UPDATE. Introduced documents must be approved first. Host OVERLOAD blocks extra agents, not the editor.</p>
+      <section class="intake hidden" id="intake" aria-label="Document intake">
+        <h2>Documents from your PC</h2>
+        <p id="intake-status">Pick a folder. GDD goes to game-designer (sign-off: creative-director). Scenario stays yours; narrative-director and game-designer read it and complement each other.</p>
+        <p class="cost-note" id="cost-note"></p>
+        <ul class="consequences" id="consequences"></ul>
+        <label class="ack hidden" id="extra-ack-row">
+          <input type="checkbox" id="extra-ack">
+          I understand this lengthens work and raises token use. There is no measured dollar cost here.
+        </label>
+        <div class="intake-table-wrap">
+          <table class="intake-table">
+            <thead>
+              <tr><th></th><th>File</th><th>Goes to</th><th>Agent</th></tr>
+            </thead>
+            <tbody id="intake-body"></tbody>
+          </table>
+        </div>
+        <div class="gate-menu">
+          <button class="btn primary" id="intake-approve" type="button">Approve selected</button>
+          <button class="btn" id="intake-commit" type="button">Copy approved into the kit</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <header class="top">
+    <div class="brand">
+      <strong>CCGS</strong>
+      <span>Local desk · Unreal 5.7.4 / 5.8.4</span>
+      <button class="btn" id="open-menu" type="button">Menu</button>
+    </div>
+    <div class="meters" aria-live="polite">
+      <div class="meter"><b id="ai-count">27/39</b><em>AI agents</em></div>
+      <div class="meter"><b id="algo-count">12</b><em>Stand-in algorithms</em></div>
+      <div class="meter load"><b id="load-count">12/39</b><em>Posts at work</em></div>
+      <div class="meter"><b id="doc-count">0</b><em>Design files</em></div>
+      <div class="meter"><b id="progress-pct">0%</b><em>Progress (files/gates)</em></div>
+      <div class="meter" id="meter-host"><b id="host-load">—</b><em>Host load</em></div>
+      <div class="meter" id="meter-wgl"><b id="wgl-meter">—</b><em>WGL snapshot</em></div>
+    </div>
+    <div class="actions">
+      <label class="search">Search
+        <input id="search" type="search" placeholder="agent, role, supervisor" autocomplete="off">
+      </label>
+      <label>Pin
+        <select id="pin" aria-label="Engine line in the preview">
+          <option value="5.7">5.7.4</option>
+          <option value="5.8">5.8.4</option>
+        </select>
+      </label>
+      <button class="btn primary" id="restore-picked" type="button">All 12: CCGS directorate (AI)</button>
+      <button class="btn warn" id="replace-picked" type="button">All 12: multi-task algorithm</button>
+    </div>
+  </header>
+  <div class="pool hidden" id="pool" aria-label="Twelve posts with a per-seat algorithm switch"></div>
+  <section class="schema" id="schema" aria-label="Production schema"></section>
+  <div class="shell">
+    <nav class="tree" id="tree" aria-label="Studio hierarchy"></nav>
+    <section class="stage">
+      <h2 id="stage-title">Grid of 39 UE posts</h2>
+      <div class="grid" id="grid"></div>
+    </section>
+    <aside class="desk">
+      <h2>Command center</h2>
+      <label for="order">Order for the studio</label>
+      <textarea id="order" placeholder="One order. A post name sends it straight there."></textarea>
+      <button class="btn primary" id="send-order" type="button">Issue the order</button>
+      <h2>Directorate directives</h2>
+      <ul class="log" id="directives" aria-live="polite"></ul>
+      <h2>Flow</h2>
+      <div class="flow" id="flow" aria-live="polite"></div>
+      <h2>Status journal</h2>
+      <ul class="log" id="log" aria-live="polite"></ul>
+    </aside>
+  </div>
+  <button class="scrim hidden" id="scrim" type="button" aria-label="Close the panel"></button>
+  <aside class="drawer" id="drawer" aria-label="Post inspector">
+    <button class="btn" id="close-drawer" type="button">Close</button>
+    <div id="drawer-body"></div>
+  </aside>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="roster.js"></script>
+  <script src="algorithms.js"></script>
+  <script src="pipeline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

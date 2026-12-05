@@ -20,7 +20,7 @@ metadata:
   stream: skille-wtyczek-20261117
 ---
 
-> **Źródło / Source:** own CCGS skill (`wlasny_PP`), stream "skille z wtyczek 5.7" (2026-11-17). Source plugin(s): `CesiumForUnreal`, read-only analysis of `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/Cesiumfo9eaf76ca58f3V10`. The source plugin is Apache-2.0 (its LICENSE file is in the plugin folder). Any snippet derived from it keeps the Apache-2.0 notice and attribution; the rest of this skill is our own text.
+> **Source:** own CCGS skill (`wlasny_PP`), stream "skills from plugins 5.7" (2026-11-17). Source plugin(s): `CesiumForUnreal`, read-only analysis of `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/Cesiumfo9eaf76ca58f3V10`. The source plugin is Apache-2.0 (its LICENSE file is in the plugin folder). Any snippet derived from it keeps the Apache-2.0 notice and attribution; the rest of this skill is our own text.
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4 (per-pin status below)
 
 # Cesium for Unreal: raster overlays, polygon clipping, GeoJSON and feature metadata

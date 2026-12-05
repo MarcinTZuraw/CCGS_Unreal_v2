@@ -44,36 +44,36 @@ class MemoryLevelTests(unittest.TestCase):
 
     def test_three_levels_from_notes_journal_and_hierarchy(self):
         self.assertEqual(run(self.root, "note", "personal", "--agent", "ai-programmer", "--kind", "mistake",
-                             "--text", "Zły próg słyszalności przy barku NPC.")[0], 0)
+                             "--text", "The hearing threshold on the NPC bark is wrong.")[0], 0)
         self.assertEqual(run(self.root, "note", "personal", "--agent", "ai-programmer", "--kind", "experience",
-                             "--text", "Drzewo zachowań czyta tylko własne blackboard keys.")[0], 0)
+                             "--text", "The behavior tree reads only its own blackboard keys.")[0], 0)
         self.assertEqual(run(self.root, "note", "team", "--agent", "gameplay-programmer", "--kind", "knowledge",
-                             "--text", "Dział kodu trzyma kontrakt blackboardu w src/ai.")[0], 0)
+                             "--text", "The code department keeps the blackboard contract in src/ai.")[0], 0)
         self.assertEqual(run(self.root, "note", "team", "--agent", "ai-programmer", "--kind", "agreement",
-                             "--text", "Audio NPC tylko po grant od audio-director.")[0], 0)
+                             "--text", "NPC audio only after a grant from audio-director.")[0], 0)
         self.assertEqual(run(self.root, "note", "project", "--agent", "technical-director", "--kind", "problem",
-                             "--text", "Brak wpisu o stanie sektora w dzienniku.")[0], 0)
-        self.assertEqual(run(self.root, "journal", "ai-programmer", "Bark NPC bez cue.", "--kind", "blocker")[0], 0)
-        self.assertEqual(run(self.root, "journal", "ai-programmer", "Wrócić do blackboardu.", "--kind", "next")[0], 0)
-        self.assertEqual(run(self.root, "journal", "technical-director", "Silnik zostaje na 5.8.", "--kind", "decision")[0], 0)
+                             "--text", "No sector-state entry in the journal.")[0], 0)
+        self.assertEqual(run(self.root, "journal", "ai-programmer", "NPC bark has no cue.", "--kind", "blocker")[0], 0)
+        self.assertEqual(run(self.root, "journal", "ai-programmer", "Return to the blackboard.", "--kind", "next")[0], 0)
+        self.assertEqual(run(self.root, "journal", "technical-director", "The engine stays on 5.8.", "--kind", "decision")[0], 0)
         text = self.briefing()
-        self.assertIn("## Poziom 1 — pamięć osobista", text)
-        self.assertIn("## Poziom 2 — pamięć zespołu (lead-programmer)", text)
-        self.assertIn("## Poziom 3 — pamięć centralna projektu", text)
+        self.assertIn("## Level 1 — personal memory", text)
+        self.assertIn("## Level 2 — team memory (lead-programmer)", text)
+        self.assertIn("## Level 3 — project memory", text)
         # the agent's domain comes from production/team/hierarchy.json (English in the merged kit)
         with open(os.path.join(KIT, "production", "team", "hierarchy.json"), encoding="utf-8") as f:
             domain = json.load(f)["agents"]["ai-programmer"]["domain"]
         self.assertIn(domain, text)
-        self.assertIn("Zły próg słyszalności przy barku NPC.", text)
-        self.assertIn("Bark NPC bez cue.", text)
-        self.assertIn("Wrócić do blackboardu.", text)
-        self.assertIn("Drzewo zachowań czyta tylko własne blackboard keys.", text)
-        self.assertIn("Dział kodu trzyma kontrakt blackboardu w src/ai.", text)
-        self.assertIn("Audio NPC tylko po grant od audio-director.", text)
-        self.assertIn("Brak wpisu o stanie sektora w dzienniku.", text)
-        self.assertIn("Silnik zostaje na 5.8.", text)
-        self.assertIn("Silnik: Unreal 5.8 (project.yaml).", text)
-        self.assertIn("brak katalogu docs/architecture", text)
+        self.assertIn("The hearing threshold on the NPC bark is wrong.", text)
+        self.assertIn("NPC bark has no cue.", text)
+        self.assertIn("Return to the blackboard.", text)
+        self.assertIn("The behavior tree reads only its own blackboard keys.", text)
+        self.assertIn("The code department keeps the blackboard contract in src/ai.", text)
+        self.assertIn("NPC audio only after a grant from audio-director.", text)
+        self.assertIn("No sector-state entry in the journal.", text)
+        self.assertIn("The engine stays on 5.8.", text)
+        self.assertIn("Engine: Unreal 5.8 (project.yaml).", text)
+        self.assertIn("no docs/architecture directory", text)
         self.assertNotIn("NPC_Controller", text)
         self.assertIn("git worktree", text)
         rc, out, err = run(self.root, "memory")
@@ -88,7 +88,7 @@ class MemoryLevelTests(unittest.TestCase):
             f.write("# overview\n")
         text = self.briefing()
         self.assertIn("overview.md", text)
-        self.assertNotIn("brak katalogu docs/architecture", text)
+        self.assertNotIn("no docs/architecture directory", text)
 
     def test_bad_kind_and_unknown_team_agent_exit_2(self):
         rc, _, err = run(self.root, "note", "personal", "--agent", "ai-programmer", "--kind", "nope", "--text", "x")

@@ -1,5 +1,6 @@
-# Contributing to Claude Code Game Studios
+# Contributing to CCGS_Unreal_v2
 
+This edition is the Unreal 5.7.4 / 5.8.4 kit derived from Claude Code Game Studios (MIT).
 CCGS is a coordination framework for indie game development using Claude Code.
 Contributions are welcome — bug fixes, new skills that fill a real gap, agent
 improvements, and hook fixes. PRs that don't fit the framework's direction will

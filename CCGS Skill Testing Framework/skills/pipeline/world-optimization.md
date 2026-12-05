@@ -1,14 +1,14 @@
 # Spec: /world-optimization (WORLD_OPTIMIZATION)
 
-**Kontrakt:** Liczba wydajności pochodzi z istniejącego pliku pomiaru. Bez pliku skrypt kończy się kodem 2.
+**Contract:** A performance number comes from an existing measurement file. Without the file the script exits 2.
 
-**Źródło skilla:** `.claude/skills/world-optimization/SKILL.md`
+**Skill source:** `.claude/skills/world-optimization/SKILL.md`
 
-## Przypadki
-1. Brak `--source` kończy się kodem 2.
-2. Brakujący plik kończy się kodem 1.
-3. Istniejący plik kończy się kodem 0 i każe cytować liczby tylko z niego.
+## Cases
+1. A missing `--source` exits 2.
+2. A missing file exits 1.
+3. An existing file exits 0 and requires numbers to be quoted only from it.
 4. Pakiet nie edytuje cudzej mapy ani kodu.
 
-## Testy automatyczne (bez LLM)
+## Automatic tests (no LLM)
 `python tools/test_agent_skills.py`

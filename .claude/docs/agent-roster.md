@@ -72,4 +72,4 @@ session's model.
 | `ue-replication-specialist` | Networking/Replication | Property replication, RPCs, prediction, relevancy, bandwidth | (network-programmer + `ue5-cpp-programmer`) |
 | `ue-umg-specialist` | UMG/CommonUI | Widget hierarchy, data binding, CommonUI input, UI performance | `disc-game-ui-ux`, `ue-niagara-vfx` (VFX hooks) |
 
-Godot specialists are disabled under `_wylaczone_agenci/agents_godot/`. Full imported skill map: `docs/UE_SKILLS_IMPORTED.md`.
+Full imported skill map: `docs/UE_SKILLS_IMPORTED.md`.

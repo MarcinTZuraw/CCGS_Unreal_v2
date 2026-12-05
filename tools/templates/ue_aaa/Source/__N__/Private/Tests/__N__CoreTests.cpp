@@ -65,8 +65,8 @@ bool F__N__SaveGameTest::RunTest(const FString& Parameters)
 	U__N__SaveGame* Back = NewObject<U__N__SaveGame>();
 	U__N__SaveSubsystem::ReadObject(Back, Bytes);
 	TestEqual(TEXT("SaveGame fields round-trip"), Back->Sessions, 7);
-	TestTrue(TEXT("pl supported"), U__N__GameUserSettings::IsSupportedCulture(TEXT("pl")));
 	TestTrue(TEXT("en supported"), U__N__GameUserSettings::IsSupportedCulture(TEXT("en")));
+	TestFalse(TEXT("pl not shipped"), U__N__GameUserSettings::IsSupportedCulture(TEXT("pl")));
 	TestFalse(TEXT("de not shipped"), U__N__GameUserSettings::IsSupportedCulture(TEXT("de")));
 	return true;
 }

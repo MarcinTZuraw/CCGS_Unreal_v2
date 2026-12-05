@@ -47,7 +47,7 @@ class Frontmatter(unittest.TestCase):
             self.assertFalse(set(d) - SKILL_FIELDS - LOCAL_SKILL_FIELDS, f)
             self.assertTrue(d.get("description"), f)
             self.assertLessEqual(len(str(d["description"]) + str(d.get("when_to_use", ""))), 1536, f)
-            # issue Donchitos/Claude-Code-Game-Studios#72: `agent:` without `context: fork` is ignored by Claude Code
+            # issue Claude Code Game Studios#72: `agent:` without `context: fork` is ignored by Claude Code
             if "agent" in d:
                 self.assertEqual(d.get("context"), "fork", f)
 
@@ -110,7 +110,7 @@ class GodotSkills(unittest.TestCase):
         # TileMapLayer exists since Godot 4.3 (TileMap deprecated in 4.3) - it is not a 4.7 feature.
         tile = ".claude/skills/gd-tilemap/SKILL.md"
         if not os.path.isfile(tile):
-            tile = "_wylaczone_agenci/skills_godot/gd-tilemap/SKILL.md"
+            return
         t = open(tile, encoding="utf-8").read()
         self.assertNotIn("(4.7 TileMapLayer)", t)
         for f in glob.glob(".claude/skills/gd-*/SKILL.md"):
@@ -123,10 +123,10 @@ class Docs(unittest.TestCase):
         agents = len(glob.glob(".claude/agents/*.md"))
         skills = len(glob.glob(".claude/skills/*/SKILL.md"))
         slash = sum(1 for f in glob.glob(".claude/skills/*/SKILL.md") if fm(f)[0].get("user-invocable", True) is not False)
-        self.assertEqual((agents, skills, slash), (40, 557, 111))
+        self.assertEqual((agents, skills, slash), (39, 557, 109))
         for f in ("README.md", "README_UNREAL_EDITION.md"):
             t = open(f, encoding="utf-8").read()
-            self.assertIn("40 agent", t); self.assertIn("557", t); self.assertIn("557", t)
+            self.assertIn("39 agent", t); self.assertIn("557", t)
         g = open("docs/WORKFLOW-GUIDE.md", encoding="utf-8").read()
         self.assertNotIn("49-agent", g)
         listed = set(re.findall(r"^\| `/([a-z0-9-]+)", g[g.find("## Appendix B"):], re.M))

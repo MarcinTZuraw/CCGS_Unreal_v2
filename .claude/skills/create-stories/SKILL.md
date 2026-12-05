@@ -470,19 +470,24 @@ Find the row in the index table matching this epic (by epic name or slug). Set i
 
 ## 7. After Writing
 
-Use `AskUserQuestion` to close with context-aware next steps:
+Say "[N] stories written to `production/epics/[epic-slug]/`." and print the next command as a line to type:
+
+- at `workflow: minimal`: Type `/dev-story [first-story-path]` to build the first one.
+- otherwise: Run `/story-readiness [first-story-path]` first.
+
+`/dev-story` and `/story-readiness` start only when the person types them. Never offer either as an option.
 
 Check:
 - Are there other epics in `production/epics/` without stories yet? List them.
-- Is this the last epic? If so, include `/sprint-plan` as an option — except at `workflow: minimal`, which has no sprints: the brief's build order is the plan.
+- Is this the last epic? `/sprint-plan` is an option only then, and never at `workflow: minimal`: the brief's build order is the plan.
 
-Widget:
+When an option below other than stopping applies, use `AskUserQuestion`:
+
 - Prompt: "[N] stories written to `production/epics/[epic-slug]/`. What next?"
 - Options (include all that apply):
-  - `[A] Start implementing — run /dev-story [first-story-path]` at `minimal`, `/story-readiness [first-story-path]` otherwise (Recommended)
-  - `[B] Create stories for [next-epic-slug] — run /create-stories [slug]` (only if other epics have no stories yet)
-  - `[C] Plan the sprint — run /sprint-plan new` (only if all epics have stories, and never at `minimal`)
-  - `[D] Stop here for this session`
+  - `[A] Create stories for [next-epic-slug] — run /create-stories [slug]` (only if other epics have no stories yet)
+  - `[B] Plan the sprint — run /sprint-plan new` (only if all epics have stories, and never at `minimal`)
+  - `[C] Stop here for this session`
 
 Note in output: "Work through stories in order — each story's `Depends on:` field tells you what must be DONE before you can start it."
 
@@ -567,6 +572,6 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Adapted from Claude Code Game Studios (MIT, Copyright (c) 2026 CCGS), Claude Code Game Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 - Repository: `docs/architecture/tr-registry.yaml`
 <!-- skill-contract:end -->

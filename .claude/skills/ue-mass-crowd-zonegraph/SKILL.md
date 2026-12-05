@@ -8,7 +8,7 @@ owners: [world-builder, level-designer, systems-designer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official Mass / ZoneGraph / Smart Objects / StateTree plugin and engine-module trees of the installed 5.7.4 and 5.8.4 engines. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official Mass / ZoneGraph / Smart Objects / StateTree plugin and engine-module trees of the installed 5.7.4 and 5.8.4 engines. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** Technical Designer / world (crowds and ZoneGraph lanes). Complements `ue-mass-ai`.
 
@@ -38,6 +38,37 @@ Place a ZoneGraph, spawn crowd entities onto lanes, and run headless. Log `CCGS_
 ## Verdict
 
 Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evidence.
+
+## Execution pack: modules, Blueprint, data, Python, tests (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `ZoneGraph`, `ZoneGraphDebug`, `ZoneGraphEditor`, `ZoneGraphTestSuite` | same | `Engine/Plugins/Runtime/ZoneGraph/Source/*/*.Build.cs` |
+| Shape data (`UZoneShapeComponent` on `AZoneShape`) | `Points`, `ShapeType`, `LaneProfile`, `bReverseLaneProfile`, `PolygonRoutingType`, `Tags` (EditAnywhere, BlueprintReadWrite) | same | `ZoneGraph/Public/ZoneShapeComponent.h`, `ZoneShapeActor.h` |
+| Blueprint on `UZoneShapeComponent` | `GetShapeType`, `SetShapeType`, `GetTags`, `SetTags`, `IsLaneProfileReversed`, `SetReverseLaneProfile`, `SetPolygonRoutingType` | same | `ZoneShapeComponent.h` |
+| Built data | `AZoneGraphData` per level (built lanes in `ZoneStorage`, not editable) | same | `ZoneGraphData.h` |
+| Engine automation tests | none: `ZoneGraphTestSuite/Private/ZoneGraphTest.cpp` registers no test | none | plugin sources |
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+shapes = [x for x in actors if isinstance(x, unreal.ZoneShape)]
+data = [x for x in actors if isinstance(x, unreal.ZoneGraphData)]
+for s in shapes:
+    c = s.get_component_by_class(unreal.ZoneShapeComponent)
+    unreal.log("CCGS_ZONE_SHAPE pin={} shape={} type={} points={} tags={}".format(
+        pin, s.get_name(), c.get_editor_property("shape_type"), len(c.get_editor_property("points")), c.get_editor_property("tags")))
+unreal.log("CCGS_ZONE_AUDIT pin={} shapes={} zonegraph_data={}".format(pin, len(shapes), len(data)))
+```
+
+FAIL when the level has shapes but `zonegraph_data=0` (the zone graph was not built), or when a shape has fewer than 2 points.
+
+Tests: ZoneGraph has no engine automation tests on either pin. The project test is a PIE run where Mass agents follow lanes and the log shows lane counts and agents on lanes, as defined in this skill's proof.
+
+Genre profiles: `.claude/docs/genres/genres.json` lists no system for this skill; ZoneGraph lanes serve crowd and traffic systems that a design names (for example `ue-mass-ai` in `strategy` and `sim_management`).
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -83,6 +114,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Experimental plugins had sign-off
 - [ ] Lane association was counted from official data
 - [ ] 5.7.4 used `-RenderOffScreen`
+- [ ] The Python audit or editor shows built zone graph data in every level that has zone shapes
+- [ ] Proof of lane use comes from a project PIE run, because the engine has no ZoneGraph tests
 
 ### 6. Availability per engine pin
 
@@ -96,9 +129,12 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: `-nullrhi` can abort before ZoneGraph data is ready, so lane counts look like zero. That is a host failure, not empty lanes.
 - 5.8.4: do not import a 5.9 or sample-only traffic plugin as if it were shipped MassTraffic. 5.9 features are not available on the pinned engines.
 - Both pins: `FZoneGraphLaneHandle` is not a world transform. Agents still need `FTransformFragment`. Rebuilding lane data (`ai.mass.CrowdRebuildLaneData`) mid-proof without saying so makes `NumEntitiesOnLane` incomparable.
+- Both pins: `ZoneGraphTestSuite` exists as a module but registers no automation tests; a `ZoneGraph` test filter returns zero tests.
+- Both pins: editing shapes without rebuilding the zone graph leaves `AZoneGraphData` stale; agents follow the old lanes.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 MassCrowd, ZoneGraph, and ZoneGraphAnnotations trees on 2026-11-17.
 - `AZoneGraphData`, `UZoneGraphSubsystem`, `FMassZoneGraphLaneLocationFragment`, `UMassCrowdSubsystem` headers under those official plugins
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/ZoneGraph/Source/ZoneGraph/Public/ZoneShapeComponent.h`, `ZoneShapeActor.h`, `ZoneGraphData.h`, `Source/ZoneGraphTestSuite/Private/ZoneGraphTest.cpp`.
 <!-- skill-contract:end -->

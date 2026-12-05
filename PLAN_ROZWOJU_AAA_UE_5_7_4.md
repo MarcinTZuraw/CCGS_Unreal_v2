@@ -1,135 +1,135 @@
-# PLAN ROZWOJU CCGS for UE → UE 5.7.4 (kierunek AAA)
+# CCGS development plan for UE → UE 5.7.4 (AAA direction)
 
-> Zlecenie użytkownika (właściciel projektu, 2026-11-07): „zapisz sobie to wszystko w pliku w CCGS i wykonuj wszystkie czynności po kolei”.
-> Dla implementera: każdy etap ma własny brief w `docs/plans/aaa-ue574/task-N-brief.md`. Nie trzeba czytać historii czatu.
-> Status planu (aktualizacja 2026-11-07 08:31 UTC+1, zegar PC): wszystkie 5 obszarów ma dostarczone programy i instrukcje. Etapy 1/2: diagnostyka i sprawdzanie metadanych, bez quality/compilation PASS. Etap 3: ocena dostarczonego CSV w jawnym zakresie, bez aktywnych budżetów. Etap 4: `--assets` zweryfikowane CLI na fixtures (PASS/FAIL/NOT ASSESSED), werdykt prawny NOT ASSESSED. Etap 5: eksperymentalna biblioteka importu statycznego fixture, ręczny opt-in, runtime UE 5.7.4/Windows NIEZWERYFIKOWANY. Pełny etap 5 OTWARTY. Luki UE/PerfReportTool/progów/quality PASS w etapach 1–3 pozostają OTWARTE. Całość AAA NIE jest ukończona. Podsumowanie dla użytkownika: `docs/plans/aaa-ue574/WYNIK_WDROZENIA.md`.
+> User order (project owner, 2026-11-07): "save all of this in a file in CCGS and carry out every step in order".
+> For the implementer: each stage has its own brief in `docs/plans/aaa-ue574/task-N-brief.md`. There is no need to read the chat history.
+> Plan status (update 2026-11-07 08:31 UTC+1, PC clock): all 5 areas have delivered programs and instructions. Stages 1/2: diagnostics and metadata checking, without quality/compilation PASS. Stage 3: assessment of the delivered CSV in the stated scope, without active budgets. Stage 4: `--assets` verified by CLI on fixtures (PASS/FAIL/NOT ASSESSED), legal verdict NOT ASSESSED. Stage 5: experimental static-fixture import library, manual opt-in, UE 5.7.4/Windows runtime NOT VERIFIED. Full stage 5 OPEN. Gaps for UE/PerfReportTool/thresholds/quality PASS in stages 1–3 remain OPEN. The AAA whole is NOT finished. Summary for the user: `docs/plans/aaa-ue574/WYNIK_WDROZENIA.md`.
 
-## 0. Stan bazowy (2026-11-07, ~04:55 GMT)
-- Repo: `<REPO>`, gałąź `main`, HEAD `be8993bbc5a1f016bc770b2846ce06272d284526`.
-- Working tree jest BARDZO brudny: 574 wpisy w `git status`. Prawie cały `tools/`, skille `ue-*`, `ci.yml` i `docs/THIRD_PARTY_INVENTORY.md` są NIEŚLEDZONE (`??`). `project.yaml`, `.gitignore`, `validate-assets.sh`, `perf-profile`, `smoke-check` i `setup-engine/.../5.5-project-yaml.md` są zmodyfikowane (`M`). To praca użytkownika, nie wolno jej ruszać.
-- Migawki: `<SCRATCH>\CCGS_AAA_20261107\BASELINE_HEAD.txt`, `BASELINE_GIT_STATUS.txt`, `BASELINE_MANIFEST.json` (SHA256 + rozmiar + mtime 16 plików, które etapy mogą dotknąć).
-- Python na PC: 3.14.6 (`python`; launchera `py` brak).
-- Locki: `production/locks/` zawiera tylko `.gitkeep` (brak aktywnych blokad w chwili zapisu).
+## 0. Baseline (2026-11-07, ~04:55 GMT)
+- Repo: `<REPO>`, branch `main`, HEAD `be8993bbc5a1f016bc770b2846ce06272d284526`.
+- The working tree is VERY dirty: 574 entries in `git status`. Almost all of `tools/`, the `ue-*` skills, `ci.yml`, and `docs/THIRD_PARTY_INVENTORY.md` are UNTRACKED (`??`). `project.yaml`, `.gitignore`, `validate-assets.sh`, `perf-profile`, `smoke-check`, and `setup-engine/.../5.5-project-yaml.md` are modified (`M`). This is the user's work; it must not be touched.
+- Snapshots: `<SCRATCH>\CCGS_AAA_20261107\BASELINE_HEAD.txt`, `BASELINE_GIT_STATUS.txt`, `BASELINE_MANIFEST.json` (SHA256 + size + mtime of the 16 files the stages may touch).
+- Python on the PC: 3.14.6 (`python`; the `py` launcher is absent).
+- Locks: `production/locks/` contains only `.gitkeep` (no active locks at the time of writing).
 
-## 1. Izolacja — decyzja (ZAKTUALIZOWANA 2026-11-07 06:15 UTC+1; zastępuje wersję z ~04:55 GMT)
-**Historia:** pierwotnie planowano kopię roboczą na `<SCRATCH>\CCGS_AAA_20261107\work\`. Ten wariant jest WYCOFANY. Zapis do `<SCRATCH>\...\work\tools\` oraz odczyt kopii na <SCRATCH> i nagłówków UE w `C:\Program Files` zostały odrzucone przez kontrolę dostępu. Tych operacji nie ponawiamy żadną inną drogą. Żadnych nowych operacji na <SCRATCH> i żadnych testów na PC w katalogach tymczasowych C:. Migawki `BASELINE_*` zapisane wcześniej na <SCRATCH> zostają jako zapis historyczny i nie są już częścią przepływu.
-**Uwaga dla briefów:** wszystkie wzmianki o pracy w `<SCRATCH>\...\work\`, fixtures i logach na <SCRATCH> w `task-1…5-brief.md` są NIEAKTUALNE. Obowiązuje ta sekcja.
+## 1. Isolation — decision (UPDATED 2026-11-07 06:15 UTC+1; replaces the version from ~04:55 GMT)
+**History:** a working copy on `<SCRATCH>\CCGS_AAA_20261107\work\` was planned at first. That variant is WITHDRAWN. Writes to `<SCRATCH>\...\work\tools\` and reads of the copy on <SCRATCH> and of UE headers in `C:\Program Files` were rejected by access control. Those operations are not retried by any other route. No new operations on <SCRATCH> and no tests on the PC in temporary C: directories. The `BASELINE_*` snapshots written earlier on <SCRATCH> stay as a historical record and are no longer part of the flow.
+**Note for the briefs:** every mention of work in `<SCRATCH>\...\work\`, and of fixtures and logs on <SCRATCH>, in `task-1…5-brief.md` is OUT OF DATE. This section applies.
 
-**Obecny model:**
-1. Nowe skrypty i testy powstają i są testowane wyłącznie w odizolowanym środowisku wykonania (Linux), bez kopiowania repo użytkownika. Etap 1: katalog roboczy wykonania `/workspace/ccgs-aaa-stage1`. Udostępniamy tylko nasz nowy kod, nie wysyłamy plików użytkownika.
-2. Po niezależnym przeglądzie ukończone pliki trafiają wyłącznie do tego folderu: `<REPO>`. To nie jest przeniesienie na <SCRATCH> i nie poszerza zatwierdzonych lokalizacji.
-3. Domyślnie publikujemy tylko NOWE pliki (np. `tools/ue_data_validation.py` i jego test). Istniejące pliki i skille użytkownika (status `M`/`??`) zostają NIEZMIENIONE, dopóki nie ma potwierdzonej ochrony oryginału z pkt 1a.
-4. Zakazy bez zmian: żadnego `git add -A`, reset, stash, clean ani checkout plików. Żadnych commitów bez osobnej prośby. Bez GitHub/chmury i bez uruchamiania CI. Pliki `.bak`, `VERSION` i `framework.version` zostają nietknięte.
-5. Locki: przed zapisem `python tools/locks.py acquire <path> --owner tools-programmer --task aaa-ue574-<etap> --ttl 30`, po zapisie `release`. Uwaga z `--help`: bez tożsamości wywołującego (`CCGS_AGENT`) guard działa tylko doradczo.
+**Current model:**
+1. New scripts and tests are created and tested only in an isolated execution environment (Linux), without copying the user's repo. Stage 1: execution working directory `/workspace/ccgs-aaa-stage1`. We share only our new code; we do not send the user's files.
+2. After an independent review, finished files go only into this folder: `<REPO>`. This is not a move onto <SCRATCH> and it does not widen the approved locations.
+3. By default we publish only NEW files (for example `tools/ue_data_validation.py` and its test). The user's existing files and skills (status `M`/`??`) stay UNCHANGED until the original-protection from item 1a is confirmed.
+4. Prohibitions unchanged: no `git add -A`, reset, stash, clean, or checkout of files. No commits without a separate request. No GitHub/cloud and no running CI. Files `.bak`, `VERSION`, and `framework.version` stay untouched.
+5. Locks: before a write `python tools/locks.py acquire <path> --owner tools-programmer --task aaa-ue574-<stage> --ttl 30`, after the write `release`. Note from `--help`: without a caller identity (`CCGS_AGENT`) the guard is advisory only.
 
-### 1a. Ochrona oryginałów lokalnym Gitem (PROPOZYCJA — nic jeszcze nie wykonano)
-Stan repo przy aktualizacji: gałąź `main`, HEAD `be8993bbc5a1f016bc770b2846ce06272d284526`, 574 wpisy w `git status` (stan z ~04:55 GMT; przed publikacją zmierzyć ponownie).
-Przed pierwszą zmianą ISTNIEJĄCEGO pliku (nie dotyczy nowych plików):
-1. Zapisz do rejestru (pkt 5): `git branch --show-current`, `git rev-parse HEAD`, `git status --porcelain=v1 --untracked-files=all | Measure-Object` oraz status konkretnego pliku.
-2. Migawka oryginału bez commitu: `git hash-object -w --no-filters -- <plik>`. Zapisuje dokładne bajty jako blob w lokalnej bazie obiektów repo w CCGS. Nie zmienia indeksu ani HEAD. Wypisany SHA-1 bloba wpisz do rejestru razem z SHA256 pliku.
-3. Przywrócenie konkretnego pliku: `git cat-file blob <sha> > <plik>`. Uruchamiać z Git Bash lub `cmd /c`, NIE przez przekierowanie PowerShell (zmienia kodowanie bajtów). Kontrola: SHA256 po przywróceniu = SHA256 z rejestru.
-4. Ograniczenie: blob niepodpięty pod commit to obiekt nieosiągalny i może zostać usunięty przez `git gc`/`git prune` (domyślne okno `gc.pruneExpire` to ok. 2 tygodnie). Dlatego migawka jest ochroną krótkoterminową: przywrócenie trzeba zweryfikować zaraz po publikacji, a przed `git gc` sprawdzić rejestr.
-5. Opcjonalna izolacja gałęzią (NIE tworzymy teraz): `git switch -c aaa-ue574` zachowuje drzewo robocze, indeks i pliki nieśledzone, nie przesuwa `main` i nie wymaga commitu cudzej pracy. Ryzyko: zmienia aktywną gałąź dla każdego, kto pracuje w tym folderze (np. inny agent lub edytor), a każdy commit musi mieć jawną listę plików. Powrót: `git switch main` (przy tym samym drzewie roboczym). Utworzenie gałęzi tylko na osobne zlecenie.
-6. Jeśli migawki z kroku 2 nie da się wykonać zatwierdzonymi narzędziami w tej ścieżce, istniejące pliki użytkownika pozostają niezmienione, a publikujemy wyłącznie nowe pliki po przeglądzie. Zmiany w istniejących skillach (`ue-asset-pipeline`, `smoke-check` itd.) czekają wtedy jako opis proponowanego diffu.
+### 1a. Protecting originals with local Git (PROPOSAL — nothing has been done yet)
+Repo state at the update: branch `main`, HEAD `be8993bbc5a1f016bc770b2846ce06272d284526`, 574 entries in `git status` (state from ~04:55 GMT; measure again before publication).
+Before the first change to an EXISTING file (does not apply to new files):
+1. Write to the register (item 5): `git branch --show-current`, `git rev-parse HEAD`, `git status --porcelain=v1 --untracked-files=all | Measure-Object`, and the status of the specific file.
+2. Snapshot of the original without a commit: `git hash-object -w --no-filters -- <file>`. It stores the exact bytes as a blob in the repo's local object database in CCGS. It does not change the index or HEAD. Write the printed blob SHA-1 into the register together with the file's SHA256.
+3. Restoring a specific file: `git cat-file blob <sha> > <file>`. Run it from Git Bash or `cmd /c`, NOT through PowerShell redirection (it changes the byte encoding). Check: SHA256 after restore = SHA256 from the register.
+4. Limit: a blob not attached to a commit is an unreachable object and may be removed by `git gc`/`git prune` (the default `gc.pruneExpire` window is about 2 weeks). The snapshot is therefore short-term protection: the restore must be verified right after publication, and the register must be checked before `git gc`.
+5. Optional branch isolation (we do NOT create it now): `git switch -c aaa-ue574` keeps the working tree, the index, and untracked files, does not move `main`, and does not require a commit of someone else's work. Risk: it changes the active branch for everyone working in this folder (for example another agent or an editor), and every commit must have an explicit file list. Return: `git switch main` (with the same working tree). Create the branch only on a separate order.
+6. If the snapshot from step 2 cannot be made with the approved tools on this path, the user's existing files stay unchanged, and we publish only new files after review. Changes to existing skills (`ue-asset-pipeline`, `smoke-check`, and so on) then wait as a description of the proposed diff.
 
-**Ocena bezpieczeństwa względem starego planu:** publikacja nowych plików do folderu CCGS nie nadpisuje pracy użytkownika i nie wymaga <SCRATCH>. Zmiana istniejących plików jest bezpieczna tylko z migawką z 1a i kontrolą SHA256 tuż przed zapisem (jeśli plik zmienił się od odczytu: STOP).
+**Safety assessment against the old plan:** publishing new files into the CCGS folder does not overwrite the user's work and does not require <SCRATCH>. Changing existing files is safe only with the snapshot from 1a and a SHA256 check immediately before the write (if the file changed since it was read: STOP).
 
-## 2. Wynik audytu (poprawiony — tylko te fakty są podstawą)
-Istnieje:
-- `.github/workflows/ci.yml` w. 55–84: `RunUAT BuildCookRun` oraz `Automation RunTests Project -nullrhi` z wyjściem przy kodzie ≠0. Tego CI NIE uruchamiamy (chmura); lokalne odpowiedniki są w `scripts/test-run.sh:250` i `setup-engine/references/5.5-project-yaml.md:381–413`.
-- `tools/agent_mech.py:125` `BUDGETS` czyta `performance.target_framerate|frame_budget_ms|draw_call_limit|memory_ceiling_mb`. Te klucze używają też `perf-profile`, `gate-check`, `team-polish` i `scripts/migrate-v1-config.sh`. W `project.yaml` brak sekcji `performance:`.
-- `tools/third_party_check.py`: licencje i inwentarz tylko dla `Plugins/*` i `Source/ThirdParty/*`; kod 0/1/2.
-- `step.py:178–182` i `team.py:459` wczytują agentów dokładnie jako `.claude/agents/<nazwa>.md`, więc te narzędzia nie biorą `.bak`. Loader hosta Claude Code: niezweryfikowany.
-Luki (w przeszukanym zakresie `tools`, `.claude`, `.github`, `CCGS Skill Testing Framework`, `scripts`):
-- G1 (globalna): brak `-run=DataValidation` i jakiejkolwiek bramki walidacji `.uasset`.
-- G2 (globalna): brak osobnego raportu kompilacji Blueprintów/ABP (BuildCookRun kompiluje przy cooku, ale nie daje czytelnego raportu BP).
-- L3 (lokalna): `validate-assets.sh` w. 84–109 sprawdza dla `Content/` tylko JSON w `Data/`. To hook PostToolUse, który z natury nie blokuje.
-- L4 (lokalna): proweniencja nie obejmuje `Content/` ani `SourceArt/`.
-- L5 (częściowa): budżety są w kodzie, ale brak wartości i brak pomiaru CSV (`csvprofile` = 0 trafień).
-- L6: Interchange nie występuje w żadnym skillu.
-Niespójność do wyjaśnienia (nie błąd): `VERSION`=1.2.0, a `project.yaml framework.version`=1.1.3.
+## 2. Audit result (corrected — only these facts are the basis)
+Exists:
+- `.github/workflows/ci.yml` lines 55–84: `RunUAT BuildCookRun` and `Automation RunTests Project -nullrhi` with exit on a code ≠0. We do NOT run this CI (cloud); local equivalents are in `scripts/test-run.sh:250` and `setup-engine/references/5.5-project-yaml.md:381–413`.
+- `tools/agent_mech.py:125` `BUDGETS` reads `performance.target_framerate|frame_budget_ms|draw_call_limit|memory_ceiling_mb`. Those keys are also used by `perf-profile`, `gate-check`, `team-polish`, and `scripts/migrate-v1-config.sh`. `project.yaml` has no `performance:` section.
+- `tools/third_party_check.py`: licenses and inventory only for `Plugins/*` and `Source/ThirdParty/*`; codes 0/1/2.
+- `step.py:178–182` and `team.py:459` load agents exactly as `.claude/agents/<name>.md`, so those tools do not take `.bak`. Claude Code host loader: not verified.
+Gaps (in the searched scope `tools`, `.claude`, `.github`, `CCGS Skill Testing Framework`, `scripts`):
+- G1 (global): no `-run=DataValidation` and no `.uasset` validation gate of any kind.
+- G2 (global): no separate Blueprint/ABP compilation report (BuildCookRun compiles during cook, but it does not give a readable BP report).
+- L3 (local): `validate-assets.sh` lines 84–109 checks only JSON in `Data/` for `Content/`. This is a PostToolUse hook, which by nature does not block.
+- L4 (local): provenance does not cover `Content/` or `SourceArt/`.
+- L5 (partial): budgets are in the code, but there are no values and no CSV measurement (`csvprofile` = 0 hits).
+- L6: Interchange does not appear in any skill.
+Inconsistency to explain (not a bug): `VERSION`=1.2.0, while `project.yaml framework.version`=1.1.3.
 
-## 3. Reguły wspólne (obowiązują każdy etap)
-- R1 TDD: najpierw test, który się wywala z oczekiwanego powodu, potem minimalna implementacja, potem zielony. Wynik RED i GREEN (polecenie, kod wyjścia, ostatnie linie) zapisz w rejestrze (pkt 5).
-- R2 Werdykty: `PASS` / `FAIL` / `NOT ASSESSED - <powód>`. Brak danych, brak UE i brak kolumny to NIGDY PASS. Kody wyjścia nowych narzędzi: 0 PASS, 1 FAIL, 2 błąd użycia, 3 NOT ASSESSED.
-- R3 Bez wymyślonego API UE: każda nazwa commandletu, flagi, klasy Pythona `unreal.*`, kolumny CSV i formatu logu musi pochodzić z instalacji 5.7.4 (grep w `Engine/Source`, `-help`, realny log z fixture) albo z oficjalnej dokumentacji. Inaczej: `BLOKADA: <test>` w rejestrze.
-- R4 Fixtures: tylko syntetyczne pliki tekstowe w `tools/fixtures/aaa_ue574/` oraz izolowany projekt `<SCRATCH>\CCGS_AAA_20261107\fixture_uproject\`. Testy negatywne NIGDY na `ABP_ExampleHero` ani na zasobach P.P.
-- R5 Uruchomienie UE: tylko na fixture, w tle, z logiem pod `<SCRATCH>\...\logs\`. `-NullRHI` i tryb bez okna NIE gwarantują braku zapisów (DDC, `Saved/`, `Intermediate/`, możliwe resave), więc fixture traktujemy jako jednorazowy.
-- R6 Wydajność: żadnych progów ogłaszanych jako zatwierdzone AAA. Wartości przykładowe tylko w nieaktywnym profilu opt-in. Aktywne wartości wpisuje wyłącznie użytkownik.
-- R7 `VERSION` i `framework.version`: bez zmian. Ewentualny etap porządkowy po ustaleniu kontraktu w `.claude/docs/effects-map.md`.
-- R8 Przegląd: po każdym etapie niezależny przegląd (inny wykonawca niż autor kodu) ma checklistę z briefu. Na końcu przegląd końcowy wszystkich etapów i publikacji.
+## 3. Shared rules (they apply to every stage)
+- R1 TDD: first a test that fails for the expected reason, then the minimal implementation, then green. Record the RED and GREEN result (command, exit code, last lines) in the register (item 5).
+- R2 Verdicts: `PASS` / `FAIL` / `NOT ASSESSED - <reason>`. Missing data, missing UE, and a missing column are NEVER PASS. Exit codes of the new tools: 0 PASS, 1 FAIL, 2 usage error, 3 NOT ASSESSED.
+- R3 No invented UE API: every commandlet name, flag, `unreal.*` Python class, CSV column, and log format must come from the 5.7.4 install (grep in `Engine/Source`, `-help`, a real log from the fixture) or from the official documentation. Otherwise: `BLOCK: <test>` in the register.
+- R4 Fixtures: only synthetic text files in `tools/fixtures/aaa_ue574/` and the isolated project `<SCRATCH>\CCGS_AAA_20261107\fixture_uproject\`. Negative tests NEVER on `ABP_ExampleHero` or on private-project assets
+- R5 Running UE: only on the fixture, in the background, with the log under `<SCRATCH>\...\logs\`. `-NullRHI` and windowless mode do NOT guarantee that nothing is written (DDC, `Saved/`, `Intermediate/`, a possible resave), so we treat the fixture as single-use.
+- R6 Performance: no thresholds announced as approved AAA. Example values only in an inactive opt-in profile. Active values are entered only by the user.
+- R7 `VERSION` and `framework.version`: no changes. A possible cleanup stage after the contract in `.claude/docs/effects-map.md` is settled.
+- R8 Review: after each stage an independent review (a different person than the code author) has the checklist from the brief. At the end, a final review of all stages and of the publication.
 
-## 4. Etapy (kolejność obowiązkowa: 1 → 2 → 3 → 4 → 5 → przegląd końcowy)
-| # | Etap | Brief | Główne pliki | Wymaga UE 5.7.4 | Status |
+## 4. Stages (mandatory order: 1 → 2 → 3 → 4 → 5 → final review)
+| # | Stage | Brief | Main files | Requires UE 5.7.4 | Status |
 |---|------|-------|--------------|-----------------|--------|
-| 1 | Walidacja zasobów UE (DataValidation) — narzędzie CLI/parser | `docs/plans/aaa-ue574/task-1-brief.md` | `tools/ue_data_validation.py` + test — DOSTARCZONE 06:35 UTC+1 (zmiany w skillach dopiero po 1a, nie wykonane) | tak (log z fixture) | OTWARTY |
-| 1b | Reguły walidacji projektu: nazewnictwo, brakujący materiał, przypisanie szkieletu (validatory C++/BP, `UEditorValidatorBase`) | ta sama sekcja briefu 1 („Akceptacja”) | dostarczone: `tools/mesh_metadata.py`, `tools/ue_metadata_export.py` + testy, `docs/mesh-metadata-v1.md` (checker metadanych dostarczonych z zewnątrz, to nie atest UE); validatory C++/BP w UE: niezrobione | tak (nagłówki UE 5.7.4 + kompilacja) | rdzeń jednostkowy ZATWIERDZONY; integracja BLOKADA |
-| 2 | Osobny raport kompilacji BP/ABP | `task-2-brief.md` | nowy `tools/ue_bp_compile_report.py` + test; `ue-build-package/SKILL.md` | tak (nazwa commandletu + log) | DOSTARCZONA diagnostyka (UE runtime niezweryfikowany); integracja OTWARTA/BLOKADA; patch skilla niewdrożony |
-| 3 | Konfiguracja i pomiary budżetów | `task-3-brief.md` | `project.yaml` (opt-in, nieaktywny), nowy `tools/perf_csv_check.py` + test; `ue-insights-profile`, `perf-profile` | tak (realny CSV) | DOSTARCZONY checker CSV w ograniczonym zakresie (UE niezweryfikowany, brak aktywnych limitów); UE/PerfReportTool/budżety OTWARTE; 3 patche niewdrożone |
-| 4 | Proweniencja Content/SourceArt | `task-4-brief.md` | `tools/third_party_check.py` (+ tryb `--assets`), `tools/test_third_party_check.py`, nowy `docs/ASSET_PROVENANCE.csv` | nie | DOSTARCZONY (checker + dispatch `--assets` + akapit skilla zweryfikowane CLI na PC; legacy testy jednostkowe na PC nieuruchomione) |
-| 5 | Powtarzalny import z walidacją | `task-5-brief.md` | nowy `tools/ue_import_manifest.py` + test; nowy skill `.claude/skills/ue-import-interchange/SKILL.md` | tak (API Interchange w Pythonie) | DOSTARCZONY jako eksperymentalna biblioteka statycznego fixture + planner/adapter read-only (ręczny opt-in); planner CLI zweryfikowany na PC; import w UE NIEWYKONANY; pełny etap OTWARTY (skeletal/wagi/LOD/materiały/rzeczywista idempotencja) |
+| 1 | UE asset validation (DataValidation) — CLI tool/parser | `docs/plans/aaa-ue574/task-1-brief.md` | `tools/ue_data_validation.py` + test — DELIVERED 06:35 UTC+1 (skill changes only after 1a, not done) | yes (log from the fixture) | OPEN |
+| 1b | Project validation rules: naming, missing material, skeleton assignment (C++/BP validators, `UEditorValidatorBase`) | the same section of brief 1 ("Acceptance") | delivered: `tools/mesh_metadata.py`, `tools/ue_metadata_export.py` + tests, `docs/mesh-metadata-v1.md` (a checker of metadata supplied from outside, this is not a UE attestation); C++/BP validators in UE: not done | yes (UE 5.7.4 headers + compilation) | unit core APPROVED; integration BLOCK |
+| 2 | Separate BP/ABP compilation report | `task-2-brief.md` | new `tools/ue_bp_compile_report.py` + test; `ue-build-package/SKILL.md` | yes (commandlet name + log) | DELIVERED diagnostics (UE runtime not verified); integration OPEN/BLOCK; skill patch not applied |
+| 3 | Budget configuration and measurements | `task-3-brief.md` | `project.yaml` (opt-in, inactive), new `tools/perf_csv_check.py` + test; `ue-insights-profile`, `perf-profile` | yes (a real CSV) | DELIVERED CSV checker in a limited scope (UE not verified, no active limits); UE/PerfReportTool/budgets OPEN; 3 patches not applied |
+| 4 | Content/SourceArt provenance | `task-4-brief.md` | `tools/third_party_check.py` (+ `--assets` mode), `tools/test_third_party_check.py`, new `docs/ASSET_PROVENANCE.csv` | no | DELIVERED (checker + `--assets` dispatch + skill paragraph verified by CLI on the PC; legacy unit tests on the PC not run) |
+| 5 | Repeatable import with validation | `task-5-brief.md` | new `tools/ue_import_manifest.py` + test; new skill `.claude/skills/ue-import-interchange/SKILL.md` | yes (Interchange API in Python) | DELIVERED as an experimental static-fixture library + read-only planner/adapter (manual opt-in); planner CLI verified on the PC; import in UE NOT RUN; full stage OPEN (skeletal/weights/LOD/materials/actual idempotence) |
 
-Uwaga: etap 4 da się zrobić w całości bez UE. Etapy 1, 2, 3 i 5 mają część czysto Pythonową (parsery, kody wyjścia, kontrakty), którą testujemy na syntetycznych danych. Ich parsery logu i CSV trzeba jednak skalibrować na realnym wyjściu z fixture. Do tego czasu odpowiednie testy integracyjne mają status BLOKADA.
+Note: stage 4 can be done entirely without UE. Stages 1, 2, 3, and 5 have a pure-Python part (parsers, exit codes, contracts) that we test on synthetic data. Their log and CSV parsers still have to be calibrated on real output from the fixture. Until then the matching integration tests have status BLOCK.
 
-## 5. Rejestr wyników (uzupełnia implementer i recenzent)
-| Czas ze strefą | Etap | Krok | Polecenie | Kod | Wynik (PASS/FAIL/NOT ASSESSED/BLOKADA) | Dowód (ścieżka logu) | Kto |
+## 5. Results register (filled in by the implementer and the reviewer)
+| Time with zone | Stage | Step | Command | Code | Result (PASS/FAIL/NOT ASSESSED/BLOCK) | Evidence (log path) | Who |
 |---|---|---|---|---|---|---|---|
-| 2026-11-07 ~04:55 GMT | 0 | baza | git rev-parse/status, manifest SHA256 | 0 | PASS (migawka zapisana) | <SCRATCH>\CCGS_AAA_20261107\BASELINE_* | wykonanie |
-| 2026-11-07 (UTC+1) | 1 | testy jednostkowe | zestaw testów etapu 1 w środowisku wykonania Linux (`/workspace/ccgs-aaa-stage1`) | 0 | 33 testy zaliczone. To NIE oznacza ukończenia etapu | środowisko wykonania | wykonanie |
-| 2026-11-07 (UTC+1) | 1 | przegląd | niezależny przegląd kodu etapu 1 | — | FAIL: wykryto 2 błędy, poprawki w toku; etap OTWARTY, kod niedostarczony do CCGS | raport przeglądu | przegląd |
-| 2026-11-07 (UTC+1) | 1 | smoke silnika | `-run=DataValidation` na osobnym projekcie testowym na <SCRATCH> | 0 | Kod wyjścia 0. To NIE jest werdykt jakości PASS (brak własnych validatorów projektu i przypadku negatywnego) | log na <SCRATCH> (historyczny) | wykonanie |
-| 2026-11-07 (UTC+1) | 1 | Windows/runtime | testy narzędzia na Windows i kalibracja parsera na prawdziwym logu | — | BLOKADA: zapis do `<SCRATCH>\...\work\tools\` odrzucony; brak testów na PC | — | wykonanie |
-| 2026-11-07 (UTC+1) | 1b | validatory projektu | odczyt nagłówka `EditorValidatorBase.h` w `C:\Program Files\...` | — | BLOKADA: odczyt odrzucony; reguły naming/material/skeleton nie zaimplementowane | — | wykonanie |
-| 2026-11-07 06:15 (UTC+1) | — | plan | aktualizacja planu: izolacja wykonania, 1a, 1b, rejestr | 0 | zapisano (SHA przed zapisem zgodny z wersją autorską) | ten plik | wykonanie |
-| 2026-11-07 ~06:30 UTC+1 | 1/1b | przegląd końcowy kodu | niezależne przeglądy etapu 1 i 1b | — | Critical 0, Important 0 (otwarte); zatwierdzone jako prototyp diagnostyczny z jawnymi ograniczeniami, nie gotowa bramka | raporty przeglądów w środowisku wykonania | przegląd |
-| 2026-11-07 ~06:30 UTC+1 | 1/1b | testy jednostkowe | `python3 -m unittest discover -s tools -p 'test_*.py'` (Linux, symulowany UE) | 0 | 80 testów zaliczonych (0,229 s). Nie uruchamiane na PC | środowisko wykonania | wykonanie |
-| 2026-11-07 ~06:33 UTC+1 | — | izolacja | `git switch -c ccgs-aaa-ue574-20261107` z `main` @ `be8993bb…` | 0 | nowa lokalna gałąź; HEAD bez zmian; liczba wpisów `git status` i jego skrót SHA256 identyczne przed i po; bez commitów | git CLI | wykonanie |
-| 2026-11-07 ~06:35 UTC+1 | 1/1b | publikacja | kopiowanie 14 NOWYCH plików (6 .py, 1 doc, 7 fixtures) do CCGS; wcześniej brak kolizji, locki założone i zwolnione | 0 | SHA256 14/14 zgodne z manifestem; żaden istniejący plik ani skill nie zmieniony; patche i wewnętrzne raporty nieopublikowane | Get-FileHash | wykonanie |
-| 2026-11-07 ~06:36 UTC+1 | 1 | PC --help | `python -B tools/ue_data_validation.py --help` (PYTHONDONTWRITEBYTECODE=1), wyjście ucięte przez `Select -First` | -1 | pomoc wyświetlona, brak `__pycache__`; przyczyna kodu -1 wtedy niepotwierdzona. To NIE są testy jednostkowe ani zatwierdzenie UE | konsola | wykonanie |
-| 2026-11-07 ~06:36 UTC+1 | 1/1b | runtime | integracja UE/Windows, własne validatory pozytywne/negatywne | — | BLOKADA (bez zmian) | — | wykonanie |
-| 2026-11-07 ~06:40 UTC+1 | 1 | PC --help (powtórka) | to samo polecenie bez potoku i bez cięcia wyjścia | 0 | `$LASTEXITCODE`=0, pełna pomoc. To NIE są testy jednostkowe ani zatwierdzenie UE | konsola | wykonanie |
-| 2026-11-07 ~06:40 UTC+1 | 1 | git check-ignore | `git check-ignore -v -- tools/fixtures/aaa_ue574/dv_smoke_excerpt.log` | 0 | ignorowany przez `.gitignore:121:*.log`; wyjaśnia różnicę 14 plików / 13 wpisów; `.gitignore` bez zmian, bez force-add | git CLI | wykonanie |
-| 2026-11-07 ~06:40 UTC+1 | 2 | start | kod raportu BP/ABP i testy w środowisku wykonania | — | W TOKU; do CCGS nic nie dostarczono | — | wykonanie |
-| 2026-11-07 ~06:35 UTC+1 | 2 | przegląd | niezależny przegląd etapu 2 | — | APPROVED WITH LIMITATIONS; Critical 0, Important 0; diagnostyka, nie bramka jakości; patch skilla tylko jako propozycja | raport przeglądu w środowisku wykonania | przegląd |
-| 2026-11-07 ~06:35 UTC+1 | 2 | testy jednostkowe | pełny zestaw w środowisku wykonania (Linux, symulowany UE) | 0 | 105 testów zaliczonych; nie uruchamiane na PC | środowisko wykonania | wykonanie |
-| 2026-11-07 06:37:45 UTC+1 | 2 | migawka | `git hash-object -w --no-filters` dla `tools/ue_data_validation.py` (SHA256 zgodny z manifestem etapu 1); kontrola bajtów przez `git cat-file blob`; `git update-ref` tylko do tworzenia | 0 | blob `53278b69…3597` (12733 B, SHA256 `7ec5113b…350f`) przypięty pod `refs/ccgs-backups/aaa-ue574-stage2/ue_data_validation.py`; HEAD, indeks i gałąź bez zmian | git CLI | wykonanie |
-| 2026-11-07 ~06:38 UTC+1 | 2 | publikacja | 9 nowych plików + 1 refaktor naszego pliku z etapu 1 (`ue_data_validation.py`); przed zapisem brak kolizji; locki założone i zwolnione | 0 | SHA256 10/10 zgodne z manifestem etapu 2. Patch `ue-build-package` NIEWDROŻONY (przegląd: tylko propozycja). Inne skille bez zmian | Get-FileHash | wykonanie |
-| 2026-11-07 ~06:38 UTC+1 | 2 | PC --help | `python -B` z `--help` dla `ue_bp_compile_report.py` i `ue_data_validation.py` (PYTHONDONTWRITEBYTECODE=1, bez potoku) | 0/0 | pełna pomoc; brak nowych plików w `__pycache__` (istniejący katalog użytkownika bez zmian). To NIE są testy na PC ani w UE | konsola | wykonanie |
-| 2026-11-07 ~06:38 UTC+1 | 3 | start | kod i testy pomiarów w środowisku wykonania | — | W TOKU; budżety do kalibracji; nic nie dostarczono | — | wykonanie |
-| 2026-11-07 ~06:50 UTC+1 | 3 | przegląd | niezależny przegląd etapu 3 | — | APPROVED WITH LIMITATIONS; Critical 0, Important 0; Minor M1 (brak pliku profilu daje kod 2 zamiast udokumentowanego 3, nadal fail-closed); 3 patche tylko jako propozycje | raport przeglądu w środowisku wykonania | przegląd |
-| 2026-11-07 ~06:50 UTC+1 | 3 | testy jednostkowe | pełny zestaw w środowisku wykonania (Linux) | 0 | 137 testów zaliczonych; nie uruchamiane na PC | środowisko wykonania | wykonanie |
-| 2026-11-07 06:53:24–06:53:56 UTC+1 | 3 | publikacja | 9 NOWYCH plików (`perf_csv_check.py`, test, `tools/PERF_CSV_CHECK.md`, 6 fixtures); przed zapisem brak kolizji; locki założone i zwolnione; istniejące moduły bez zmian | 0 | SHA256 9/9 zgodne z manifestem; patche `perf-profile`, `project.yaml` i `ue-insights-profile` NIEWDROŻONE | Get-FileHash | wykonanie |
-| 2026-11-07 06:53:56 UTC+1 | 3 | PC --help | `python -B tools/perf_csv_check.py --help` (PYTHONDONTWRITEBYTECODE=1, bez potoku) | 0 | pełna pomoc; liczba plików w `tools/__pycache__` bez zmian (24). To NIE są testy na PC ani w UE | konsola | wykonanie |
-| 2026-11-07 ~06:54 UTC+1 | 4 | start | checker proweniencji zasobów w środowisku wykonania | — | W TOKU; nic nie dostarczono | — | wykonanie |
-| 2026-11-07 ~07:28 UTC+1 | 4 | przegląd | niezależny przegląd etapu 4 | — | rdzeń i dokumentacja zatwierdzone; Critical/Important/Minor 0; 195 testów zaliczonych (Linux) | raport przeglądu w środowisku wykonania | przegląd |
-| 2026-11-07 07:32:29 UTC+1 | 4 | publikacja | 15 NOWYCH plików (`asset_provenance.py`, 2 testy, `tools/ASSET_PROVENANCE.md`, nagłówkowy `docs/ASSET_PROVENANCE.csv`, `PROVENANCE_FIXTURES.md`, 9 syntetycznych fixtures); przed zapisem brak kolizji; locki | 0 | SHA256 15/15 zgodne z manifestem; 31 plików z etapów 1–3 bez zmian | Get-FileHash | wykonanie |
-| 2026-11-07 07:33 UTC+1 | 4 | linia bazowa legacy | `third_party_check.py` bez `--assets`: 3 fixtures, `--root` bez wartości, `--help`, `--assets-other` | 0/0/0/2/0/0 | zapisane przed zmianą (tylko odczyt) | konsola | wykonanie |
-| 2026-11-07 07:34:07 UTC+1 | 4 | migawki | `git hash-object -w --no-filters`, odczyt kontrolny `cat-file`, `update-ref` tylko do tworzenia | 0 | `third_party_check.py` blob `33c9e7fd…` → `refs/ccgs-backups/aaa-ue574-stage4/third_party_check.py`; `ue-asset-pipeline/SKILL.md` blob `bfe70c11…` → `refs/ccgs-backups/aaa-ue574-stage4/ue-asset-pipeline.SKILL.md`; SHA256 zgodne | git CLI | wykonanie |
-| 2026-11-07 07:34 UTC+1 | 4 | patch dispatch | `git apply --check` + `git apply` (bez indeksu) dla `tools/third_party_check.py` | 0 | SHA `EB8BBA6E…` → `F3933685…`; HEAD i indeks bez zmian | git CLI | wykonanie |
-| 2026-11-07 07:34:32 UTC+1 | 4 | CLI po zmianie | te same 6 poleceń legacy; `--assets` na good/unregistered/empty; `--assets` bez `--root`; `asset_provenance.py` dla porównania; `--help` | legacy 0/0/0/2/0/0 (identyczne); `--assets` 0/1/3/2 = standalone 0/1/3 | PASS integracji CLI na stałych fixtures; brak nowego `__pycache__`; legacy testy jednostkowe na PC NIEuruchomione (wymagałyby zapisów do temp) | konsola | wykonanie |
-| 2026-11-07 07:34:55 UTC+1 | 4 | patch skilla | `git apply --check` + `git apply` dla `.claude/skills/ue-asset-pipeline/SKILL.md` (akapit Provenance) | 0 | SHA `09A37489…` → `CEF13D63…`; sekcja `## Provenance` przed `## Output` | git CLI | wykonanie |
-| 2026-11-07 ~07:35 UTC+1 | 5 | start | kod i testy w środowisku wykonania | — | W TOKU; nic nie dostarczono | — | wykonanie |
-| 2026-11-07 08:00:21 UTC+1 | 1–3 | integracja dokumentacji | guardy: 6 modułów etapów 1–3 na PC SHA256 = hashe review z boxa; cele SKILL/project.yaml/README odczytane bajtowo; locki | 0 | zgodne 6/6; HEAD/indeks bez zmian | Get-FileHash | wykonanie |
-| 2026-11-07 08:00:56–58 UTC+1 | 1–3 | migawki + apply | create-only `refs/ccgs-backups/aaa-ue574-integration/*` (7 blobów, odczyt kontrolny OK); `git apply --check`/`apply` patchy 01–05 (5 SKILL.md), 06 (`project.yaml`), 07 (README M1) | 0 | 01–05 tylko wstawki, frontmatter/provenance/enforce bez zmian; 06/07 zamieniły LF na CRLF przez systemowe `core.autocrlf=true`, więc wycofano je z blobów | git CLI | wykonanie |
-| 2026-11-07 08:01:33 UTC+1 | 1–3 | ponowne apply 06/07 | `git -c core.autocrlf=false apply` | 0 | `project.yaml`: tylko komentarze (po usunięciu wstawki = oryginał), LF zachowane; README: korekta sekcji 1b wg M1; nowe patche w `docs/plans/aaa-ue574/integration-patches/` | git CLI | wykonanie |
-| 2026-11-07 08:27:46 UTC+1 | 5/5b | publikacja | locki; 33 NOWE pliki (5 narzędzi, 6 testów, 2 kontrakty `tools/UE_*.md`, 2 rejestry źródeł publicznych w `docs/`, skill `ue-import-interchange`, 17 syntetycznych fixtures `import.synthetic`); przed zapisem kolizje 0/33 | 0 | SHA256 33/33 zgodne z manifestem; README i pliki etapów 1–4 nienadpisane | Get-FileHash | wykonanie |
-| 2026-11-07 08:29:17 UTC+1 | 5/5b | CLI tylko do odczytu | `ue_import_manifest.py --help`/`diff` same/changed/`validate`/`plan`; `asset_provenance.py` na `import.synthetic` | 0/0/1/0/3/0 | `plan` = NOT ASSESSED („stale/foreign ledger context”: fixture zawiera ścieżkę z boxa); nie zmieniano źródeł ani hashy; brak nowego `__pycache__`; UE niewywołane | konsola | wykonanie |
-| 2026-11-07 08:31 UTC+1 | wszystkie | podsumowanie | dodano `docs/plans/aaa-ue574/WYNIK_WDROZENIA.md` | — | dokument dla użytkownika | — | wykonanie |
+| 2026-11-07 ~04:55 GMT | 0 | baseline | git rev-parse/status, SHA256 manifest | 0 | PASS (snapshot saved) | <SCRATCH>\CCGS_AAA_20261107\BASELINE_* | execution |
+| 2026-11-07 (UTC+1) | 1 | unit tests | stage 1 test set in the Linux execution environment (`/workspace/ccgs-aaa-stage1`) | 0 | 33 tests passed. This does NOT mean the stage is finished | execution environment | execution |
+| 2026-11-07 (UTC+1) | 1 | review | independent review of stage 1 code | — | FAIL: 2 bugs found, fixes in progress; stage OPEN, code not delivered to CCGS | review report | review |
+| 2026-11-07 (UTC+1) | 1 | engine smoke | `-run=DataValidation` on a separate test project on <SCRATCH> | 0 | Exit code 0. This is NOT a quality PASS verdict (no project validators of our own and no negative case) | log on <SCRATCH> (historical) | execution |
+| 2026-11-07 (UTC+1) | 1 | Windows/runtime | tool tests on Windows and parser calibration on a real log | — | BLOCK: write to `<SCRATCH>\...\work\tools\` rejected; no tests on the PC | — | execution |
+| 2026-11-07 (UTC+1) | 1b | project validators | read of the `EditorValidatorBase.h` header in `C:\Program Files\...` | — | BLOCK: read rejected; naming/material/skeleton rules not implemented | — | execution |
+| 2026-11-07 06:15 (UTC+1) | — | plan | plan update: execution isolation, 1a, 1b, register | 0 | saved (SHA before the write matched the author version) | this file | execution |
+| 2026-11-07 ~06:30 UTC+1 | 1/1b | final code review | independent reviews of stages 1 and 1b | — | Critical 0, Important 0 (open); approved as a diagnostic prototype with explicit limits, not a ready gate | review reports in the execution environment | review |
+| 2026-11-07 ~06:30 UTC+1 | 1/1b | unit tests | `python3 -m unittest discover -s tools -p 'test_*.py'` (Linux, simulated UE) | 0 | 80 tests passed (0.229 s). Not run on the PC | execution environment | execution |
+| 2026-11-07 ~06:33 UTC+1 | — | isolation | `git switch -c ccgs-aaa-ue574-20261107` from `main` @ `be8993bb…` | 0 | new local branch; HEAD unchanged; `git status` entry count and its SHA256 digest identical before and after; no commits | git CLI | execution |
+| 2026-11-07 ~06:35 UTC+1 | 1/1b | publication | copy of 14 NEW files (6 .py, 1 doc, 7 fixtures) into CCGS; no collisions beforehand, locks acquired and released | 0 | SHA256 14/14 matched the manifest; no existing file or skill changed; patches and internal reports unpublished | Get-FileHash | execution |
+| 2026-11-07 ~06:36 UTC+1 | 1 | PC --help | `python -B tools/ue_data_validation.py --help` (PYTHONDONTWRITEBYTECODE=1), output cut by `Select -First` | -1 | help displayed, no `__pycache__`; the cause of code -1 was unconfirmed then. These are NOT unit tests or a UE approval | console | execution |
+| 2026-11-07 ~06:36 UTC+1 | 1/1b | runtime | UE/Windows integration, own positive/negative validators | — | BLOCK (unchanged) | — | execution |
+| 2026-11-07 ~06:40 UTC+1 | 1 | PC --help (repeat) | the same command without a pipe and without cutting the output | 0 | `$LASTEXITCODE`=0, full help. These are NOT unit tests or a UE approval | console | execution |
+| 2026-11-07 ~06:40 UTC+1 | 1 | git check-ignore | `git check-ignore -v -- tools/fixtures/aaa_ue574/dv_smoke_excerpt.log` | 0 | ignored by `.gitignore:121:*.log`; explains the difference of 14 files / 13 entries; `.gitignore` unchanged, no force-add | git CLI | execution |
+| 2026-11-07 ~06:40 UTC+1 | 2 | start | BP/ABP report code and tests in the execution environment | — | IN PROGRESS; nothing delivered to CCGS | — | execution |
+| 2026-11-07 ~06:35 UTC+1 | 2 | review | independent review of stage 2 | — | APPROVED WITH LIMITATIONS; Critical 0, Important 0; diagnostics, not a quality gate; skill patch only as a proposal | review report in the execution environment | review |
+| 2026-11-07 ~06:35 UTC+1 | 2 | unit tests | full set in the execution environment (Linux, simulated UE) | 0 | 105 tests passed; not run on the PC | execution environment | execution |
+| 2026-11-07 06:37:45 UTC+1 | 2 | snapshot | `git hash-object -w --no-filters` for `tools/ue_data_validation.py` (SHA256 matched the stage 1 manifest); byte check through `git cat-file blob`; `git update-ref` only for creation | 0 | blob `53278b69…3597` (12733 B, SHA256 `7ec5113b…350f`) pinned under `refs/ccgs-backups/aaa-ue574-stage2/ue_data_validation.py`; HEAD, index, and branch unchanged | git CLI | execution |
+| 2026-11-07 ~06:38 UTC+1 | 2 | publication | 9 new files + 1 refactor of our stage 1 file (`ue_data_validation.py`); no collisions before the write; locks acquired and released | 0 | SHA256 10/10 matched the stage 2 manifest. `ue-build-package` patch NOT APPLIED (review: proposal only). Other skills unchanged | Get-FileHash | execution |
+| 2026-11-07 ~06:38 UTC+1 | 2 | PC --help | `python -B` with `--help` for `ue_bp_compile_report.py` and `ue_data_validation.py` (PYTHONDONTWRITEBYTECODE=1, no pipe) | 0/0 | full help; no new files in `__pycache__` (the user's existing directory unchanged). These are NOT tests on the PC or in UE | console | execution |
+| 2026-11-07 ~06:38 UTC+1 | 3 | start | measurement code and tests in the execution environment | — | IN PROGRESS; budgets to calibrate; nothing delivered | — | execution |
+| 2026-11-07 ~06:50 UTC+1 | 3 | review | independent review of stage 3 | — | APPROVED WITH LIMITATIONS; Critical 0, Important 0; Minor M1 (a missing profile file returns code 2 instead of the documented 3, still fail-closed); 3 patches only as proposals | review report in the execution environment | review |
+| 2026-11-07 ~06:50 UTC+1 | 3 | unit tests | full set in the execution environment (Linux) | 0 | 137 tests passed; not run on the PC | execution environment | execution |
+| 2026-11-07 06:53:24–06:53:56 UTC+1 | 3 | publication | 9 NEW files (`perf_csv_check.py`, test, `tools/PERF_CSV_CHECK.md`, 6 fixtures); no collisions before the write; locks acquired and released; existing modules unchanged | 0 | SHA256 9/9 matched the manifest; patches `perf-profile`, `project.yaml`, and `ue-insights-profile` NOT APPLIED | Get-FileHash | execution |
+| 2026-11-07 06:53:56 UTC+1 | 3 | PC --help | `python -B tools/perf_csv_check.py --help` (PYTHONDONTWRITEBYTECODE=1, no pipe) | 0 | full help; file count in `tools/__pycache__` unchanged (24). These are NOT tests on the PC or in UE | console | execution |
+| 2026-11-07 ~06:54 UTC+1 | 4 | start | asset provenance checker in the execution environment | — | IN PROGRESS; nothing delivered | — | execution |
+| 2026-11-07 ~07:28 UTC+1 | 4 | review | independent review of stage 4 | — | core and documentation approved; Critical/Important/Minor 0; 195 tests passed (Linux) | review report in the execution environment | review |
+| 2026-11-07 07:32:29 UTC+1 | 4 | publication | 15 NEW files (`asset_provenance.py`, 2 tests, `tools/ASSET_PROVENANCE.md`, header `docs/ASSET_PROVENANCE.csv`, `PROVENANCE_FIXTURES.md`, 9 synthetic fixtures); no collisions before the write; locks | 0 | SHA256 15/15 matched the manifest; 31 files from stages 1–3 unchanged | Get-FileHash | execution |
+| 2026-11-07 07:33 UTC+1 | 4 | legacy baseline | `third_party_check.py` without `--assets`: 3 fixtures, `--root` with no value, `--help`, `--assets-other` | 0/0/0/2/0/0 | recorded before the change (read only) | console | execution |
+| 2026-11-07 07:34:07 UTC+1 | 4 | snapshots | `git hash-object -w --no-filters`, control read `cat-file`, `update-ref` only for creation | 0 | `third_party_check.py` blob `33c9e7fd…` → `refs/ccgs-backups/aaa-ue574-stage4/third_party_check.py`; `ue-asset-pipeline/SKILL.md` blob `bfe70c11…` → `refs/ccgs-backups/aaa-ue574-stage4/ue-asset-pipeline.SKILL.md`; SHA256 matched | git CLI | execution |
+| 2026-11-07 07:34 UTC+1 | 4 | dispatch patch | `git apply --check` + `git apply` (no index) for `tools/third_party_check.py` | 0 | SHA `EB8BBA6E…` → `F3933685…`; HEAD and index unchanged | git CLI | execution |
+| 2026-11-07 07:34:32 UTC+1 | 4 | CLI after the change | the same 6 legacy commands; `--assets` on good/unregistered/empty; `--assets` without `--root`; `asset_provenance.py` for comparison; `--help` | legacy 0/0/0/2/0/0 (identical); `--assets` 0/1/3/2 = standalone 0/1/3 | PASS for CLI integration on fixed fixtures; no new `__pycache__`; legacy unit tests on the PC NOT run (they would have required writes to temp) | console | execution |
+| 2026-11-07 07:34:55 UTC+1 | 4 | skill patch | `git apply --check` + `git apply` for `.claude/skills/ue-asset-pipeline/SKILL.md` (Provenance paragraph) | 0 | SHA `09A37489…` → `CEF13D63…`; section `## Provenance` before `## Output` | git CLI | execution |
+| 2026-11-07 ~07:35 UTC+1 | 5 | start | code and tests in the execution environment | — | IN PROGRESS; nothing delivered | — | execution |
+| 2026-11-07 08:00:21 UTC+1 | 1–3 | documentation integration | guards: 6 modules of stages 1–3 on the PC SHA256 = review hashes from the box; SKILL/project.yaml/README targets read as bytes; locks | 0 | matched 6/6; HEAD/index unchanged | Get-FileHash | execution |
+| 2026-11-07 08:00:56–58 UTC+1 | 1–3 | snapshots + apply | create-only `refs/ccgs-backups/aaa-ue574-integration/*` (7 blobs, control read OK); `git apply --check`/`apply` of patches 01–05 (5 SKILL.md), 06 (`project.yaml`), 07 (README M1) | 0 | 01–05 inserts only, frontmatter/provenance/enforce unchanged; 06/07 turned LF into CRLF because of system `core.autocrlf=true`, so they were restored from the blobs | git CLI | execution |
+| 2026-11-07 08:01:33 UTC+1 | 1–3 | re-apply 06/07 | `git -c core.autocrlf=false apply` | 0 | `project.yaml`: comments only (after removing the insert = the original), LF kept; README: section 1b correction per M1; new patches in `docs/plans/aaa-ue574/integration-patches/` | git CLI | execution |
+| 2026-11-07 08:27:46 UTC+1 | 5/5b | publication | locks; 33 NEW files (5 tools, 6 tests, 2 contracts `tools/UE_*.md`, 2 public-source registers in `docs/`, skill `ue-import-interchange`, 17 synthetic fixtures `import.synthetic`); collisions 0/33 before the write | 0 | SHA256 33/33 matched the manifest; README and stage 1–4 files not overwritten | Get-FileHash | execution |
+| 2026-11-07 08:29:17 UTC+1 | 5/5b | read-only CLI | `ue_import_manifest.py --help`/`diff` same/changed/`validate`/`plan`; `asset_provenance.py` on `import.synthetic` | 0/0/1/0/3/0 | `plan` = NOT ASSESSED ("stale/foreign ledger context": the fixture contains a path from the box); sources and hashes were not changed; no new `__pycache__`; UE not invoked | console | execution |
+| 2026-11-07 08:31 UTC+1 | all | summary | added `docs/plans/aaa-ue574/WYNIK_WDROZENIA.md` | — | document for the user | — | execution |
 
-## 5a. Bilans końcowy: funkcje sprawdzone vs blokady (2026-11-07 08:31 UTC+1)
+## 5a. Final balance: functions checked vs blocks (2026-11-07 08:31 UTC+1)
 
-| Obszar | Sprawdzone (dowód) | Blokada / OTWARTE |
+| Area | Checked (evidence) | Block / OPEN |
 |---|---|---|
-| 1 DataValidation | `run --dry-run`/`parse` przygotowanie i parser; testy Linux | brak rejestracji validatora i przebiegu UE; brak kalibracji; nigdy quality PASS |
-| 1b metadane | `check-metadata` na danych syntetycznych (supplied-metadata-only) | brak prawdziwego eksportu z UE |
-| 2 BP/ABP | parser diagnostyczny, testy Linux | brak CompileAllBlueprints w UE; brak listy skompilowanych assetów; brak compilation PASS |
-| 3 Perf CSV | checker próbki z jawnym profilem; testy Linux | brak zatwierdzonych budżetów, realnego CSV i PerfReportTool; przykład wyłączony |
-| 4 Proweniencja | CLI na PC: `--assets` 0/1/3 na fixtures; dotychczasowe działanie bez zmian | rejestr projektu pusty; werdykt prawny NOT ASSESSED; testy jednostkowe na PC nieuruchomione |
-| 5 Import | planner CLI na PC (`diff` 0/1, `validate` 0, `plan` 3 NOT ASSESSED); 313 testów Linux z atrapą UE | brak importu w UE 5.7.4/Windows; skeletal/wagi/LOD/materiały/idempotencja niezweryfikowane |
-| Integracja skilli | 5 skilli + komentarze w `project.yaml`, tylko dodane akapity; akapit Provenance zachowany | brak nowych bramek; dokumentacja ≠ działająca integracja runtime |
+| 1 DataValidation | `run --dry-run`/`parse` preparation and parser; Linux tests | no validator registration and no UE run; no calibration; never quality PASS |
+| 1b metadata | `check-metadata` on synthetic data (supplied-metadata-only) | no real export from UE |
+| 2 BP/ABP | diagnostic parser, Linux tests | no CompileAllBlueprints in UE; no list of compiled assets; no compilation PASS |
+| 3 Perf CSV | sample checker with an explicit profile; Linux tests | no approved budgets, no real CSV, and no PerfReportTool; the example is disabled |
+| 4 Provenance | CLI on the PC: `--assets` 0/1/3 on fixtures; previous behavior unchanged | the project register is empty; legal verdict NOT ASSESSED; unit tests on the PC not run |
+| 5 Import | planner CLI on the PC (`diff` 0/1, `validate` 0, `plan` 3 NOT ASSESSED); 313 Linux tests with a UE stand-in | no import in UE 5.7.4/Windows; skeletal/weights/LOD/materials/idempotence not verified |
+| Skill integration | 5 skills + comments in `project.yaml`, added paragraphs only; the Provenance paragraph kept | no new gates; documentation ≠ a working runtime integration |
 
-## 6. Przegląd końcowy (po etapie 5)
-- Wszystkie testy nowych narzędzi zielone w środowisku wykonania, a istniejące testy `tools/test_*.py` (bez testu integracji ze specyfikacji 24) nie gorsze niż przed etapem 1. Linia bazowa istniejących testów: zmierzyć w etapie 1, krok 0.
-- Każdy opublikowany plik ma wpis: SHA256 przed i po. Dla zmienionych istniejących plików także SHA-1 migawki z 1a i test przywrócenia.
-- Brak zmian poza listą z manifestu i nowymi plikami etapów. Brak zmian w `VERSION`, `.bak`, D:, E:, I:, P.P.
-- Lista BLOKAD z konkretnym testem, który ich wymaga.
+## 6. Final review (after stage 5)
+- All tests of the new tools green in the execution environment, and the existing tests `tools/test_*.py` (excluding the integration test from specification 24) no worse than before stage 1. Baseline of the existing tests: measure in stage 1, step 0.
+- Every published file has an entry: SHA256 before and after. For changed existing files, also the SHA-1 snapshot from 1a and a restore test.
+- No changes outside the manifest list and the new files of the stages. No changes in `VERSION`, `.bak`, D:, E:, I:, P.P.
+- A list of BLOCKS with the specific test that requires them.

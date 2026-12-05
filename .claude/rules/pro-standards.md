@@ -10,16 +10,16 @@ paths:
   - ".github/**"
 ---
 
-> **Owner decision - local only:** no GitHub, no cloud, no remote. Use local Git only (`git init`, `git add`, `git commit`, branches, tags); never `git remote add`, `git push`, `gh`, pull requests, the GitHub API or GitHub Actions. Run tests locally: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
+> **Owner decision (2026-12-05):** the kit may be published to GitHub. Agents still must not `git remote add`, `git push`, or `gh` unless the owner asks in that session. Tests stay local: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
 
-# Standardy PRO (skrót obowiązujący agentów)
+# PRO standards (summary binding on agents)
 
-Pełne dokumenty: `docs/standards/`. Te same standardy obowiązują wariant Godot.
+Full documents: `docs/standards/`. The same standards apply to the Godot variant.
 
-- **Done** = dowód, nie deklaracja (`docs/standards/definition-of-done.md`). Brak danych do oceny = NOT ASSESSED + luka (`/gap-fill`), nigdy domyślne OK.
-- **Wydajność:** budżety (FPS/ms, draw calls, RAM, VRAM, rozmiar buildu, ładowanie) ustawione przed bramką Pre-Production i mierzone na spakowanym buildzie (`docs/standards/performance-budgets.md`, `/ue-insights-profile`).
-- **Testy i CI:** testy Automation/CQTest (`/ue-automation-tests`), workflow `.github/workflows/ci.yml`; czerwone CI = brak merge (`docs/standards/ci-cd.md`).
-- **Zależności i zasoby zewnętrzne:** każdy plugin/biblioteka trzecia ma plik licencji i wiersz w `docs/THIRD_PARTY_INVENTORY.md`; `python tools/third_party_check.py` musi przejść; nieznana licencja = nie dodawać (`docs/standards/third-party-and-licenses.md`).
-- **Zasoby i programy:** przed pracą nad zasobem `python tools/toolchain.py require` (kod 3 = nie zaczynaj; `.claude/rules/toolchain-protocol.md`).
-- **Braki danych:** producent kieruje lukę do właściciela wg `docs/standards/missing-data-routing.md`; niczego nie zgaduj ani nie generuj bez źródła.
-- **Sekrety:** nigdy w repo (certyfikaty, klucze platform, hasła do programów).
+- **Done** = evidence, not a declaration (`docs/standards/definition-of-done.md`). No data to judge = NOT ASSESSED + a gap (`/gap-fill`), never a default OK.
+- **Performance:** budgets (FPS/ms, draw calls, RAM, VRAM, build size, loading) set before the Pre-Production gate and measured on a packaged build (`docs/standards/performance-budgets.md`, `/ue-insights-profile`).
+- **Tests and CI:** Automation/CQTest tests (`/ue-automation-tests`), workflow `.github/workflows/ci.yml`; red CI = no merge (`docs/standards/ci-cd.md`).
+- **Dependencies and external assets:** every third-party plugin/library has a license file and a row in `docs/THIRD_PARTY_INVENTORY.md`; `python tools/third_party_check.py` must pass; an unknown license = do not add (`docs/standards/third-party-and-licenses.md`).
+- **Assets and programs:** before working on an asset, `python tools/toolchain.py require` (code 3 = do not start; `.claude/rules/toolchain-protocol.md`).
+- **Missing data:** the producer routes the gap to the owner per `docs/standards/missing-data-routing.md`; do not guess and do not generate without a source.
+- **Secrets:** never in the repo (certificates, platform keys, program passwords).

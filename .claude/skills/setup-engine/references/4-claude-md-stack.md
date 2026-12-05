@@ -28,7 +28,7 @@ Wait for confirmation before making any edits.
 
 Update the Technology Stack section, replacing the `[CHOOSE]` placeholders with the actual values:
 
-Use the template matching the language chosen above. See `references/godot-language-config.md` (**A1**) for all three variants (GDScript, C#, Both).
+Use the Unreal Engine 5.7.4 / 5.8.4 stack already in `CLAUDE.md`.
 
 ### Engine reference import
 

@@ -1,14 +1,14 @@
-# Spec: skille C++ UE zaimportowane z quodsoler/unreal-engine-skills (MIT)
+# Spec: UE C++ skills imported from quodsoler/unreal-engine-skills (MIT)
 
-Upstream pisany pod UE 5.8; piny projektu UE 5.7.4 i UE 5.8.4. Licencja: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
+Upstream written for UE 5.8; project pins UE 5.7.4 and UE 5.8.4. License: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
 
-## Kontrakt
+## Contract
 - `user-invocable: false`; `allowed-tools: Read, Glob, Grep`.
 - Frontmatter: `name`, `description`, `owners`, `source`, `license: MIT`, `copyright`, `upstream-name`, `engine-pin`.
-- Sekcja "CCGS: availability per engine pin" wylicza identyfikatory tylko-5.8 (na pinie 5.7 = `NOT ASSESSED`).
-- Treść upstream bez zmian (atrybucja w nagłówku); skill nie dodaje mechaniki, assetu ani lore.
+- The section "CCGS: availability per engine pin" lists 5.8-only identifiers (on the 5.7 pin = `NOT ASSESSED`).
+- Upstream content unchanged (attribution in the header); the skill does not add a mechanic, an asset, or lore.
 
-## Lista w tym wpisie
+## List in this entry
 - `ue-cpp-animation-system`
 - `ue-cpp-gameplay-cameras`
 - `ue-cpp-game-features`

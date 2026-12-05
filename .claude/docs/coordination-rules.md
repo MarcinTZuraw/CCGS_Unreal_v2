@@ -26,6 +26,12 @@
    (`python tools/team.py boundary impacts`). A row on that board is not
    permission to edit.
 
+## Technical Director launch (libraries and kit currency)
+
+`technical-director` owns web research and any UPDATE of CCGS structure (engine
+plugins, toolchain, `ccgs_currency`) **before** studio START. Other agents do not
+upgrade libraries. Gate: `python tools/td_launch.py allow-start`. Local WGL training data is synced with `python tools/wgl_bridge.py sync` (`docs/WGL-BRIDGE.md`); only the allowlisted overlap lands in `production/wgl-sync/`.
+
 ## Author scenario order
 Work follows the stage order and data ownership in `.claude/docs/scenario/scenario-pipeline.yaml`; rules in `.claude/rules/author-scenario.md`. Only the human author approves the scenario and its changes; no tier approves on the author's behalf.
 
@@ -50,6 +56,8 @@ Spawned via the `Agent` tool within a single Claude Code session (renamed from
 `team-*` skills and orchestration skills. Subagents share the session's
 permission context, run sequentially or in parallel within the session, and
 return results to the parent.
+At `team.size: individual` or `small`, do not spawn a second agent to “be thorough”.
+If the post id is one of the twelve algorithm seats (`python tools/algorithm_seat.py <id>`), run that CLI instead of `Agent`.
 
 **When to spawn in parallel**: If two subagents' inputs are independent (neither
 needs the other's output to begin), spawn both `Agent` calls simultaneously

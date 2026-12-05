@@ -1,0 +1,129 @@
+{
+  "schema": "ccgs.wgl-sync/1",
+  "synced_at": "2026-12-05T14:08Z",
+  "source": "WGL Szkolenie (allowlisted overlap only)",
+  "fingerprint": "6a320e6d0b843873a112c13f5c7923493eee0bca3e0b3fbd7ae667db097f405b",
+  "oko_plugins": {
+    "CommonUI": {
+      "function_count": 236,
+      "sha256": "954521d8673414469ff4db29d363b7c6ac8079b0be95a4bdb17d1ba4e546991f"
+    },
+    "ControlRig": {
+      "function_count": 483,
+      "sha256": "ab8ff7911e2231a2abb973d95431424302a80d743548a592eb2c55f21eb99c96"
+    },
+    "EnhancedInput": {
+      "function_count": 81,
+      "sha256": "e26a7c5b4572821148f238399696e01ae5195f8b8ee3f6e0b2a25262b19cdacb"
+    },
+    "GameFeatures": {
+      "function_count": 119,
+      "sha256": "85840ab06070e5341590762339359c238c96281816c935cfa4693cfbf71a7f58"
+    },
+    "GameplayCameras": {
+      "function_count": 117,
+      "sha256": "54f418d0596cfaee74cf38724e1f40287d299a854d3ea34ff3c3b6585c78c640"
+    },
+    "Metasound": {
+      "function_count": 112,
+      "sha256": "4519da23e55ad5e9c2344164c0d065fde3f073d1b711d39712dedd68bc056901"
+    },
+    "ModularGameplay": {
+      "function_count": 8,
+      "sha256": "ad2d4153d51ea739b239e75c4eed89bc12daa3397addbdf0716f65e281653bd8"
+    },
+    "MotionWarping": {
+      "function_count": 23,
+      "sha256": "2a82e3e18357f6cde18b1a47ae93720d4aa680f7f0284f8dc4b8ede5f5514413"
+    },
+    "Niagara": {
+      "function_count": 180,
+      "sha256": "e0e1b8e095156f1cba588a8fd41ef988243ff54c21ab00e33450b710429c72d6"
+    },
+    "PCG": {
+      "function_count": 394,
+      "sha256": "6f67ad276dd1ae4786dcb50e03f90d88002b8411c0e1b4818f1124d56fe5b83a"
+    },
+    "PoseSearch": {
+      "function_count": 42,
+      "sha256": "ac67a3f968fc4e92445c06ccfaa46fcc99a14574ff05bb7f6c92f4575dcb0856"
+    },
+    "StateTree": {
+      "function_count": 12,
+      "sha256": "a682582b8a9d98a42705354f9bcc607aac2193766fa9042273fa7d77c0063582"
+    },
+    "Water": {
+      "function_count": 67,
+      "sha256": "2c513645226b409ed906a74df227425f4e2cb0c471b2aa36b56e325bedd9b7de"
+    }
+  },
+  "license_plugins": [
+    "AudioModulation",
+    "ChaosCloth",
+    "ChaosVehiclesPlugin",
+    "CommonUI",
+    "ContextualAnimation",
+    "ControlRig",
+    "DataValidation",
+    "EditorScriptingUtilities",
+    "EnhancedInput",
+    "GameFeatures",
+    "GameplayAbilities",
+    "GameplayCameras",
+    "Gauntlet",
+    "GeometryCollectionPlugin",
+    "HairStrands",
+    "Harmonix",
+    "IKRig",
+    "Interchange",
+    "Iris",
+    "LandscapePatch",
+    "MassGameplay",
+    "MetaHumanCharacter",
+    "Metasound",
+    "ModelViewViewModel",
+    "ModularGameplay",
+    "MotionWarping",
+    "Mover",
+    "Mutable",
+    "NetworkPrediction",
+    "Niagara",
+    "OnlineServicesEOS",
+    "PCG",
+    "PoseSearch",
+    "PythonScriptPlugin",
+    "SmartObjects",
+    "StateTree",
+    "TargetingSystem",
+    "Water",
+    "ZoneGraph"
+  ],
+  "skipped_oko_off_allowlist": [
+    "AISupport",
+    "AnimationWarping",
+    "GameplayBehaviorSmartObjects",
+    "GameplayBehaviors",
+    "GameplayInteractions",
+    "Landmass",
+    "SignificanceManager"
+  ],
+  "written": [
+    "oko/CommonUI.json",
+    "oko/ControlRig.json",
+    "oko/EnhancedInput.json",
+    "oko/GameFeatures.json",
+    "oko/GameplayCameras.json",
+    "oko/Metasound.json",
+    "oko/ModularGameplay.json",
+    "oko/MotionWarping.json",
+    "oko/Niagara.json",
+    "oko/PCG.json",
+    "oko/PoseSearch.json",
+    "oko/StateTree.json",
+    "oko/Water.json",
+    "licenses.json",
+    "aaa_fields.json",
+    "genre_plugins.json"
+  ],
+  "slot_updates": []
+}

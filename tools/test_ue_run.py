@@ -260,5 +260,20 @@ class Mcp(unittest.TestCase):
             self.assertEqual(code, 2)
 
 
+class Chain(unittest.TestCase):
+    def test_chain_dry_run_kit_then_build(self):
+        with tempfile.TemporaryDirectory() as t:
+            up = Path(t) / "P" / "P.uproject"
+            root = str(Path(t) / "E")
+            code, out = call(
+                "chain", "--engine", "5.8", "--ue-root", root,
+                "--uproject", str(up), "--dry-run", "--steps", "kit,build",
+            )
+            self.assertEqual(code, 0, out)
+            names = [s["name"] for s in out["data"]["steps"]]
+            self.assertEqual(names, ["kit", "build"])
+            self.assertEqual(out["data"]["steps"][0]["verdict"], "DRY_RUN")
+
+
 if __name__ == "__main__":
     unittest.main()

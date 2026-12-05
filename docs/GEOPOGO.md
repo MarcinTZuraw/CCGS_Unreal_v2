@@ -1,36 +1,36 @@
 # Geopogo OSM City Data Loader
 
-Sprawdzenie z 15 listopada 2026. Geopogo nie jest zainstalowane.
+Checked on 15 November 2026. Geopogo is not installed.
 
-Źródła producenta: [geopogo.ai/unreal](https://geopogo.ai/unreal) i [geopogo.ai/unreal/docs](https://geopogo.ai/unreal/docs). Pin projektu zostaje Unreal Engine 5.8. Luka: [production/gaps/GAP-003-geopogo-kompatybilnosc.md](../production/gaps/GAP-003-geopogo-kompatybilnosc.md).
+Producer sources: [geopogo.ai/unreal](https://geopogo.ai/unreal) and [geopogo.ai/unreal/docs](https://geopogo.ai/unreal/docs). The project pin stays Unreal Engine 5.8. Gap: [production/gaps/GAP-003-geopogo-kompatybilnosc.md](../production/gaps/GAP-003-geopogo-kompatybilnosc.md).
 
-## Werdykt
+## Verdict
 
-Deklaracja producenta to Unreal Engine **5.3 albo 5.7**, Windows 64-bit. Zatwierdzony pin CCGS to **5.8**. W tabeli wymagań nie ma 5.8. Binaria są tylko Win64. Dokumentacja mówi, że Mac i Linux są planowane, a obecna wersja jest skompilowana dla Windows.
+The producer's declaration is Unreal Engine **5.3 or 5.7**, Windows 64-bit. The approved CCGS pin is **5.8**. The requirements table has no 5.8. Binaries are Win64 only. The documentation says Mac and Linux are planned, and the current version is compiled for Windows.
 
-Zestaw nie ma pliku `.uproject`. Instrukcja instalacji kopiuje zakupiony zip `OSMLoader` do `YourProject/Plugins/OSMLoader/`. Tego zipa nie ma w bibliotece Fab tego zestawu. Wtyczki nie da się tu zbudować ani uruchomić.
+The kit has no `.uproject` file. The install instructions copy a purchased `OSMLoader` zip into `YourProject/Plugins/OSMLoader/`. That zip is not in this kit's Fab library. The plugin cannot be built or run here.
 
-## Co producent deklaruje, a co z tego wynika
+## What the producer declares, and what follows
 
-| Prośba | Dokumentacja producenta |
+| Request | Producer documentation |
 |---|---|
-| Budynki z OpenStreetMap | Ściany i dachy wytłaczane z tagów OSM. Osobne sloty materiału. |
-| Ulice i drogi | Wstęgi dróg, szerokość według typu, skrzyżowania. |
-| Parki i tereny zielone | Poligony parków, ogrodów i terenów rekreacyjnych. |
-| Rzeki i zbiorniki | Płaskie poligony wody. |
-| Teren i dane przestrzenne | Płaszczyzna gruntu na prostokąt zapytania, z wycięciami wody. To nie jest model wysokościowy. |
-| Obszar ze współrzędnych albo promienia | Prostokąt (południe, północ, zachód, wschód) albo środek i promień w kilometrach. |
-| Tysiące aktorów | Strona produktu podaje ponad 24 000 aktorów. Dokumentacja: przy promieniu 4 km może powstać 50 000–100 000 aktorów. To liczba producenta, nie pomiar tego projektu. |
-| UE5 i Windows | Zawężone do 5.3 albo 5.7, Win64. |
+| Buildings from OpenStreetMap | Walls and roofs extruded from OSM tags. Separate material slots. |
+| Streets and roads | Road ribbons, width by type, intersections. |
+| Parks and green areas | Polygons of parks, gardens, and recreation grounds. |
+| Rivers and bodies of water | Flat water polygons. |
+| Terrain and spatial data | A ground plane on the query rectangle, with water cutouts. This is not a height model. |
+| An area from coordinates or a radius | A rectangle (south, north, west, east) or a center and a radius in kilometres. |
+| Thousands of actors | The product page states more than 24,000 actors. Documentation: at a 4 km radius 50,000-100,000 actors can be created. That is the producer's number, not a measurement of this project. |
+| UE5 and Windows | Narrowed to 5.3 or 5.7, Win64. |
 
-Panel edytora: Window → Geopogo OSM City Data Loader. Geometria powstaje w edytorze. Gra paczkowana nie odpytuje sieci. Aktorzy zapisani w poziomie zostają w buildzie. Plugin włącza `ProceduralMeshComponent`.
+Editor panel: Window → Geopogo OSM City Data Loader. Geometry is created in the editor. A packaged game does not query the network. Actors saved in the level stay in the build. The plugin enables `ProceduralMeshComponent`.
 
-Dane mapy producent opisuje jako pochodzące od OpenStreetMap i jego współtwórców. Licencji samej wtyczki nie odczytano z karty Fab, więc nie wchodzi do rejestru oprogramowania zewnętrznego.
+The producer describes map data as coming from OpenStreetMap and its contributors. The plugin's own license was not read from the Fab card, so it does not enter the third-party software registry.
 
-## Zestaw CCGS
+## The CCGS kit
 
-Import nie jest listą ośmiu sektorów i nie jest tekstem kanonu. Pakiet `blender-city-builder` nadal odmawia wymyślonej listy sektorów. Pakiet `world-optimization` nadal wymaga pliku pomiaru, zanim liczba klatek albo aktorów stanie się budżetem.
+Import is not a list of eight sectors and is not canon text. The `world-optimization` package still requires a measurement file before a frame count or an actor count becomes a budget.
 
-Dodatek Geopogo do Blendera to inny produkt (wczesny dostęp, Blender 3.x / 4.x). Tego też nie zainstalowano.
+The Geopogo add-on for Blender is a different product (early access, Blender 3.x / 4.x). That was not installed either.
 
-UnrealClaude zostaje osobną wtyczką o deklaracji `EngineVersion` 5.7.0. Nie testowano jej razem z Geopogo.
+UnrealClaude stays a separate plugin with an `EngineVersion` declaration of 5.7.0. It was not tested together with Geopogo.

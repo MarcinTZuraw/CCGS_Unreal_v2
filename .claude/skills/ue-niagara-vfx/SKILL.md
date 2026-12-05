@@ -14,8 +14,8 @@ upstream-name: unreal-niagara
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** adapted from `unreal-niagara` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. Tekst licencji i NOTICE: `docs/third-party-licenses/`. Zmiany: nazwa `ue-niagara-vfx`, frontmatter CCGS (`owners`, `source`, `license`), odwołania. Wiedza pinned do **UE 5.8** — w razie sprzeczności z `docs/engine-reference/unreal/` wygrywa referencja projektu.
-> **Właściciele / owners:** technical-artist, performance-analyst, ue-umg-specialist
+> **Source:** adapted from `unreal-niagara` in https://github.com/gamedev-skills/awesome-gamedev-agent-skills (v2.0.0) — **Apache-2.0**. License text and NOTICE: `docs/third-party-licenses/`. Changes: name `ue-niagara-vfx`, frontmatter CCGS (`owners`, `source`, `license`), references. Knowledge pinned to **UE 5.8** — if this conflicts with `docs/engine-reference/unreal/` the project reference wins.
+> **Owners:** technical-artist, performance-analyst, ue-umg-specialist
 > **Merged 2026-11-16:** the adapted knowledge skill `ue-niagara` (awesome-gamedev `unreal-niagara`, Apache-2.0) is merged into this CCGS skill `ue-niagara-vfx`; `ue-niagara` is an alias of `ue-niagara-vfx` (catalog `aliases`).
 
 # Unreal Niagara VFX

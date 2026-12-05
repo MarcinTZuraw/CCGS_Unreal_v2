@@ -1,6 +1,6 @@
 ---
 id: GAP-005
-title: UnrealMCP jest opisane jako sprawdzone na UE 5.7, a pin projektu to 5.8
+title: UnrealMCP is described as verified on UE 5.7, and the project pin is 5.8
 level: project
 status: open
 kit: exclude
@@ -9,20 +9,20 @@ reported_by: user
 created: 2026-11-15
 ---
 
-# GAP-005 — UnrealMCP jest opisane jako sprawdzone na UE 5.7, a pin projektu to 5.8
+# GAP-005 — UnrealMCP is described as verified on UE 5.7, and the project pin is 5.8
 
-## Brak
+## Missing
 
-Repozytorium https://github.com/aadeshrao123/Unreal-MCP w wymaganiach podaje Unreal Engine 5.7. Zatwierdzony pin projektu to Unreal Engine 5.8. W zestawie nie ma `.uproject`. Python MCP `unrealmcp` i polecenie `execute_python` nie wchodzą do zestawu. Wtyczka nie została zainstalowana.
+The repository https://github.com/aadeshrao123/Unreal-MCP lists Unreal Engine 5.7 in its requirements. The approved project pin is Unreal Engine 5.8. The kit has no `.uproject`. The Python MCP `unrealmcp` and the `execute_python` command are not part of the kit. The plugin was not installed.
 
-## Propozycja
+## Proposal
 
-Zostawić pin 5.8, UnrealClaude i Blendera 5.2. Nie kopiować `Plugins/UnrealMCP` i nie dodawać serwera `unrealmcp`. Propozycja nie jest decyzją.
+Keep the 5.8 pin, UnrealClaude, and Blender 5.2. Do not copy `Plugins/UnrealMCP` and do not add the `unrealmcp` server. The proposal is not a decision.
 
-## Źródło
+## Source
 
 [docs/UNREALMCP.md](../../docs/UNREALMCP.md).
 
-## Rozstrzygnięcie
+## Resolution
 
-Puste, dopóki luka nie zostanie zamknięta z `--source`.
+Empty until the gap is closed with `--source`.

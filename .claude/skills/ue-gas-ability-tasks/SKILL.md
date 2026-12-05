@@ -10,7 +10,7 @@ license: "wlasny_PP"
 source: "CCGS original written from identifier checks in the GameplayAbilities plugin of the installed 5.7.4 and 5.8.4 engines (2026-11-17); no Epic code or documentation text copied"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in `Engine/Plugins/Runtime/GameplayAbilities` of the installed 5.7.4 and 5.8.4 engines. The plugin is Epic's and covered by the engine licence; no Epic code or documentation text is copied here.
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in `Engine/Plugins/Runtime/GameplayAbilities` of the installed 5.7.4 and 5.8.4 engines. The plugin is Epic's and covered by the engine licence; no Epic code or documentation text is copied here.
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** asynchronous steps inside a Gameplay Ability. ASC, attributes, effects, granting and cues stay in `ue-gas-setup`.
 

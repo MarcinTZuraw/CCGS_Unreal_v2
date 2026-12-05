@@ -1,77 +1,77 @@
-# Studio Postaci — przewodnik stylu postaci: [Imię postaci]
+# Studio Characters — character style guide: [Character name]
 
-*Właściciel: art-director (z technical-artist, narrative-director, writer, unreal-specialist)*
-*Status: [Szkic / Potwierdzone przez autora / Wdrożone w UE]*
-*Powiązane: `narrative-character-sheet.md` (fabuła postaci — tylko od autora), `art-bible.md`, `studio-grip.md` (rejestr licencji)*
+*Owner: art-director (with technical-artist, narrative-director, writer, unreal-specialist)*
+*Status: [Draft / Confirmed by the author / Implemented in UE]*
+*Related: `narrative-character-sheet.md` (character plot — from the author only), `art-bible.md`, `studio-grip.md` (licence register)*
 
-Szablon do wypełniania pole po polu. Studio Postaci opisuje WYGLĄD i WDROŻENIE postaci; biografię i fabułę przepisuje się wyłącznie z materiałów autora.
+A template to fill field by field. Studio Characters describes LOOK and IMPLEMENTATION of a character; biography and plot are copied only from the author's materials.
 
-> **Zasada wypełniania (obowiązkowa):**
-> - Każde pole startuje PUSTE (`—`). Tekst *kursywą* to tylko instrukcja; zamień `—` na wartość, niczego nie usuwaj.
-> - Puste pole = PYTANIE do autora: `python tools/ask.py find "<słowa>"`; brak odpowiedzi → `python tools/ask.py ask --section <sekcja> --question "..." --by <agent> --why "..."` i pole zostaje puste do odpowiedzi. Zakaz wymyślania fabuły, lore, postaci i danych spoza projektu.
-> - Każde wypełnione pole ma potwierdzenie: `[potwierdzone: <autor|agent> RRRR-MM-DD, Q-<ID>]`. Wartość bez potwierdzenia liczy się jako pusta.
-> - Przed pracą na zasobie: `python tools/toolchain.py require --agent <agent> --category <kategoria>`; kod 3 = nie zaczynaj, zapisz GAP (`python tools/team.py gap add`) i zgłoś producentowi.
-> - Wersje silnika: dokument musi być ważny dla **UE 5.7.4 i UE 5.8.4**; różnice między wersjami wpisuj w polu „Uwagi wersji”, nie zgaduj.
+> **Fill rule (mandatory):**
+> - Every field starts EMPTY (`—`). *Italic* text is only an instruction; replace `—` with a value, and do not remove anything.
+> - An empty field = a QUESTION to the author: `python tools/ask.py find "<words>"`; if there is no answer → `python tools/ask.py ask --section <section> --question "..." --by <agent> --why "..."` and the field stays empty until an answer. Do not invent plot, lore, characters, or data from outside the project.
+> - Every filled field has a confirmation: `[confirmed: <author|agent> YYYY-MM-DD, Q-<ID>]`. A value without confirmation counts as empty.
+> - Before working on an asset: `python tools/toolchain.py require --agent <agent> --category <category>`; code 3 = do not start, log a GAP (`python tools/team.py gap add`) and report it to the producer.
+> - Engine versions: the document must be valid for **UE 5.7.4 and UE 5.8.4**; write version differences in the "Version notes" field, and do not guess.
 
-## 1. Wprowadzenie i koncept
+## 1. Introduction and concept
 
-### 1.1 Metryczka
-- **Imię**: — *(oficjalne imię/pseudonim)* [potwierdzone: ]
-- **Wiek**: — *(lata lub przedział; wiek pozorny jeśli inny)* [potwierdzone: ]
-- **Wzrost**: — *(cm; podstawa skali w UE: 1 uu = 1 cm)* [potwierdzone: ]
-- **Rola**: — *(grywalna / NPC / przeciwnik / boss / tło)* [potwierdzone: ]
+### 1.1 Record
+- **Name**: — *(official name/alias)* [confirmed: ]
+- **Age**: — *(years or a range; apparent age if different)* [confirmed: ]
+- **Height**: — *(cm; scale basis in UE: 1 uu = 1 cm)* [confirmed: ]
+- **Role**: — *(playable / NPC / enemy / boss / background)* [confirmed: ]
 
-### 1.2 Archetyp, osobowość, biografia
-- **Archetyp**: — *(np. mentor, buntownik — tylko jeśli autor go nazwał)* [potwierdzone: ]
-- **Osobowość (3–5 cech)**: — [potwierdzone: ]
-- **Biografia (streszczenie)**: — *(cytat/odsyłacz do materiału autora; zakaz dopisywania)* [potwierdzone: ]
+### 1.2 Archetype, personality, biography
+- **Archetype**: — *(for example mentor, rebel — only if the author named it)* [confirmed: ]
+- **Personality (3–5 traits)**: — [confirmed: ]
+- **Biography (summary)**: — *(quote/pointer to the author's material; do not add to it)* [confirmed: ]
 
-### 1.3 Motyw przewodni
-- **Słowa kluczowe designu (3–7)**: — *(np. „surowy”, „asymetria”, „zużyty metal”)* [potwierdzone: ]
-- **Sylwetka w jednym zdaniu**: — *(czytelność w czerni na odległość)* [potwierdzone: ]
-- **Moodboard (PureRef)**: — *(ścieżka w projekcie do pliku .pur)* [potwierdzone: ]
+### 1.3 Leitmotif
+- **Design keywords (3–7)**: — *(for example "raw", "asymmetry", "worn metal")* [confirmed: ]
+- **Silhouette in one sentence**: — *(readable in black at a distance)* [confirmed: ]
+- **Moodboard (PureRef)**: — *(path in the project to the .pur file)* [confirmed: ]
 
-## 2. Model wizualny
+## 2. Visual model
 
 ### 2.1 Turnaround
-| Widok | Plik (ścieżka w projekcie) | Poza (T/A) | Potwierdzone |
+| View | File (path in the project) | Pose (T/A) | Confirmed |
 |---|---|---|---|
-| Przód | — | — | |
-| Profil | — | — | |
+| Front | — | — | |
+| Profile | — | — | |
 | 3/4 | — | — | |
-| Tył | — | — | |
+| Back | — | — | |
 
-*Zasada: jedna poza dla całego turnaroundu; A-pose zalecana dla rigu UE (Manny/Quinn, MetaHuman), T-pose tylko gdy wymaga tego rig źródłowy.*
+*Rule: one pose for the whole turnaround; A-pose is recommended for a UE rig (Manny/Quinn, MetaHuman), T-pose only when the source rig requires it.*
 
-### 2.2 Proporcje i skala
-- **Wysokość w głowach**: — *(np. 7,5 głowy)* [potwierdzone: ]
-- **Porównanie wzrostu z innymi postaciami**: — *(arkusz line-up; ścieżka)* [potwierdzone: ]
-- **Skala referencyjna w UE**: — *(porównanie z manekinem 180 cm, drzwiami 210 cm)* [potwierdzone: ]
+### 2.2 Proportions and scale
+- **Height in heads**: — *(for example 7.5 heads)* [confirmed: ]
+- **Height comparison with other characters**: — *(line-up sheet; path)* [confirmed: ]
+- **Reference scale in UE**: — *(comparison with a 180 cm mannequin, a 210 cm door)* [confirmed: ]
 
-### 2.3 Arkusze detali
-- **Dłonie / twarz / oczy / włosy / akcesoria**: — *(ścieżki do arkuszy zbliżeń)* [potwierdzone: ]
+### 2.3 Detail sheets
+- **Hands / face / eyes / hair / accessories**: — *(paths to close-up sheets)* [confirmed: ]
 
-## 3. Anatomia i geometria
-- **Bryły podstawowe**: — *(dominujące kształty: koło/kwadrat/trójkąt i co komunikują)* [potwierdzone: ]
-- **Nakazy (DO)**: — *(lista reguł, które zawsze obowiązują)* [potwierdzone: ]
-- **Zakazy (DON'T)**: — *(błędy, których nie wolno popełnić — np. zmiana proporcji, symetryzacja blizny)* [potwierdzone: ]
-- **Topologia pod animację**: — *(pętle krawędzi wokół oczu, ust, stawów; deformacja łokci/kolan)* [potwierdzone: ]
+## 3. Anatomy and geometry
+- **Primary masses**: — *(dominant shapes: circle/square/triangle and what they communicate)* [confirmed: ]
+- **Do**: — *(list of rules that always apply)* [confirmed: ]
+- **Don't**: — *(mistakes that must not be made — for example changing proportions, symmetrizing a scar)* [confirmed: ]
+- **Topology for animation**: — *(edge loops around eyes, mouth, joints; elbow/knee deformation)* [confirmed: ]
 
-## 4. Ekspresja
+## 4. Expression
 
-### 4.1 Mimika podstawowa
-| Emocja | Arkusz | Opis kluczowych cech | Potwierdzone |
+### 4.1 Basic facial expression
+| Emotion | Sheet | Key features | Confirmed |
 |---|---|---|---|
-| Radość | — | — | |
-| Smutek | — | — | |
-| Gniew | — | — | |
-| Strach | — | — | |
-| Zaskoczenie | — | — | |
+| Joy | — | — | |
+| Sadness | — | — | |
+| Anger | — | — | |
+| Fear | — | — | |
+| Surprise | — | — | |
 
-- **Skrajne miny (granice deformacji)**: — [potwierdzone: ]
+- **Extreme expressions (deformation limits)**: — [confirmed: ]
 
-### 4.2 Visemy lip-sync
-| Visem | Kształt ust | Morph/curve w UE | Potwierdzone |
+### 4.2 Lip-sync visemes
+| Viseme | Mouth shape | Morph/curve in UE | Confirmed |
 |---|---|---|---|
 | A | — | — | |
 | E | — | — | |
@@ -81,107 +81,107 @@ Szablon do wypełniania pole po polu. Studio Postaci opisuje WYGLĄD i WDROŻENI
 | M/P/B | — | — | |
 | F/V | — | — | |
 | L/Th | — | — | |
-| Spoczynek | — | — | |
+| Rest | — | — | |
 
-*Mapowanie na ARKit (52 blendshape'y) — patrz 8.4. Dialogi pisze autor; Studio Postaci dostarcza tylko kształty ust.*
+*Mapping onto ARKit (52 blendshapes) — see 8.4. The author writes dialogue; Studio Characters supplies mouth shapes only.*
 
-## 5. Pozy i ruch
-- **Key poses — stanie**: — [potwierdzone: ]
-- **Key poses — chód**: — [potwierdzone: ]
-- **Key poses — bieg**: — [potwierdzone: ]
-- **Linia akcji (charakterystyczna)**: — *(szkic; jak postać „się nosi”)* [potwierdzone: ]
-- **Interakcja z rekwizytami**: — *(chwyt broni/narzędzia, sockety dłoni `hand_r`/`hand_l`)* [potwierdzone: ]
+## 5. Poses and motion
+- **Key poses — idle stance**: — [confirmed: ]
+- **Key poses — walk**: — [confirmed: ]
+- **Key poses — run**: — [confirmed: ]
+- **Line of action (characteristic)**: — *(sketch; how the character "carries" themselves)* [confirmed: ]
+- **Interaction with props**: — *(weapon/tool grip, hand sockets `hand_r`/`hand_l`)* [confirmed: ]
 
-## 6. Kolor
+## 6. Color
 
-### 6.1 Oficjalna paleta
-| Element | HEX | RGB (sRGB) | Uwagi | Potwierdzone |
+### 6.1 Official palette
+| Element | HEX | RGB (sRGB) | Notes | Confirmed |
 |---|---|---|---|---|
-| Skóra (baza) | — | — | | |
-| Skóra (cień) | — | — | | |
-| Włosy | — | — | | |
-| Oczy (tęczówka) | — | — | | |
-| Ubranie 1 | — | — | | |
-| Ubranie 2 | — | — | | |
-| Akcent | — | — | | |
+| Skin (base) | — | — | | |
+| Skin (shadow) | — | — | | |
+| Hair | — | — | | |
+| Eyes (iris) | — | — | | |
+| Clothing 1 | — | — | | |
+| Clothing 2 | — | — | | |
+| Accent | — | — | | |
 
-*Wartości HEX/RGB to sRGB; w materiałach UE Base Color jako tekstura sRGB, parametry wektorowe liczone liniowo — technical-artist sprawdza konwersję.*
+*HEX/RGB values are sRGB; in UE materials Base Color is an sRGB texture, vector parameters are computed linearly — the technical-artist checks the conversion.*
 
-### 6.2 Cieniowanie i oświetlenie
-- **Styl cieniowania**: — *(PBR realistyczny / stylizowany / cel-shading)* [potwierdzone: ]
-- **Dzień**: — *(referencja w UE: scena testowa Lumen, kierunkowe + sky)* [potwierdzone: ]
-- **Noc**: — *(jak postać ma się czytać w ciemności; emisja?)* [potwierdzone: ]
+### 6.2 Shading and lighting
+- **Shading style**: — *(realistic PBR / stylized / cel-shading)* [confirmed: ]
+- **Day**: — *(reference in UE: Lumen test scene, directional + sky)* [confirmed: ]
+- **Night**: — *(how the character should read in the dark; emission?)* [confirmed: ]
 
-## 7. Stroje i warianty
-| Wariant | Typ (podstawowy/alternatywny/wiekowy/stanowy) | Arkusz | Slot materiału/mesh | Potwierdzone |
+## 7. Outfits and variants
+| Variant | Type (base/alternate/age/state) | Sheet | Material/mesh slot | Confirmed |
 |---|---|---|---|---|
-| Strój podstawowy | podstawowy | — | — | |
-| — | alternatywny | — | — | |
-| — | wiekowy (np. młodość) | — | — | |
-| — | stanowy (ranny) | — | — | |
-| — | stanowy (retrospekcja) | — | — | |
+| Base outfit | base | — | — | |
+| — | alternate | — | — | |
+| — | age (for example youth) | — | — | |
+| — | state (wounded) | — | — | |
+| — | state (flashback) | — | — | |
 
-*Warianty tylko te, które autor wymienił. Brak wariantu = brak wiersza, nie wymyślaj.*
+*Only variants the author listed. A missing variant means no row; do not invent one.*
 
-## 8. Wdrożenie w Unreal Engine (5.7.4 / 5.8.4)
+## 8. Implementation in Unreal Engine (5.7.4 / 5.8.4)
 
-### 8.1 Ścieżka produkcji
-- **Źródło**: — *(MetaHuman Creator / MetaHuman z mesha / własny Skeletal Mesh z Blendera / asset Daz)* [potwierdzone: ]
-- **Szkielet**: — *(UE5 Manny/Quinn / MetaHuman body / własny + IK Retargeter)* [potwierdzone: ]
-- **Eksport**: — *(FBX z Blendera: skala 1.0, Z-up→UE, Apply Transform; nazwa `SK_<Postać>`)* [potwierdzone: ]
-- **Uwagi wersji 5.7.4 vs 5.8.4**: — *(np. zmiany MetaHuman/Mutable; sprawdzić w release notes, nie zgadywać)* [potwierdzone: ]
+### 8.1 Production path
+- **Source**: — *(MetaHuman Creator / MetaHuman from a mesh / own Skeletal Mesh from Blender / Daz asset)* [confirmed: ]
+- **Skeleton**: — *(UE5 Manny/Quinn / MetaHuman body / own + IK Retargeter)* [confirmed: ]
+- **Export**: — *(FBX from Blender: scale 1.0, Z-up→UE, Apply Transform; name `SK_<Character>`)* [confirmed: ]
+- **Version notes 5.7.4 vs 5.8.4**: — *(for example MetaHuman/Mutable changes; check the release notes, do not guess)* [confirmed: ]
 
-### 8.2 LOD i budżety
-| LOD | Trójkąty (max) | Tekstury (max) | Ekran (screen size) | Potwierdzone |
+### 8.2 LOD and budgets
+| LOD | Triangles (max) | Textures (max) | Screen (screen size) | Confirmed |
 |---|---|---|---|---|
-| LOD0 (hero/cutscenka) | — | — | — | |
+| LOD0 (hero/cutscene) | — | — | — | |
 | LOD1 | — | — | — | |
 | LOD2 | — | — | — | |
 | LOD3 | — | — | — | |
 
-*Budżety ustala technical-director z performance-analyst dla platformy docelowej; puste = pytanie. Nanite dla skeletal mesh tylko po decyzji technical-director (sprawdzić wsparcie w danej wersji).*
+*The technical-director and performance-analyst set budgets for the target platform; empty = a question. Nanite for a skeletal mesh only after a technical-director decision (check support in that version).*
 
-### 8.3 Sloty materiałów
-| Slot | Materiał/Instancja | Tekstury (BC/N/ORM) | Potwierdzone |
+### 8.3 Material slots
+| Slot | Material/Instance | Textures (BC/N/ORM) | Confirmed |
 |---|---|---|---|
-| Skóra | `MI_<Postać>_Skin` | — | |
-| Oczy | — | — | |
-| Włosy (groom/karty) | — | — | |
-| Ubranie | — | — | |
+| Skin | `MI_<Character>_Skin` | — | |
+| Eyes | — | — | |
+| Hair (groom/cards) | — | — | |
+| Clothing | — | — | |
 
-### 8.4 Twarz: ARKit / visemy
-- **Standard**: — *(ARKit 52 blendshape'y / MetaHuman Face rig / własne morph targety)* [potwierdzone: ]
-- **Mapowanie visemów → curves**: — *(tabela 4.2 + Pose Asset)* [potwierdzone: ]
-- **Źródło animacji twarzy**: — *(Live Link Face lokalnie / MetaHuman Animator / ręcznie; bez chmury)* [potwierdzone: ]
+### 8.4 Face: ARKit / visemes
+- **Standard**: — *(ARKit 52 blendshapes / MetaHuman Face rig / own morph targets)* [confirmed: ]
+- **Viseme → curve mapping**: — *(table 4.2 + Pose Asset)* [confirmed: ]
+- **Face animation source**: — *(Live Link Face locally / MetaHuman Animator / by hand; no cloud)* [confirmed: ]
 
-### 8.5 Licencje assetów (wymagane per asset)
-| Asset | Źródło | Licencja | Daz Interactive License wymagana? | Posiadana? | Wpis w rejestrze licencji (`studio-grip.md`) |
+### 8.5 Asset licences (required per asset)
+| Asset | Source | Licence | Daz Interactive License required? | Held? | Entry in the licence register (`studio-grip.md`) |
 |---|---|---|---|---|---|
-| — | — | — | — *(TAK dla każdego assetu Daz użytego w grze)* | — | — |
+| — | — | — | — *(YES for every Daz asset used in the game)* | — | — |
 
-*Assety Daz 3D w grze wymagają Interactive License per produkt. Brak licencji = asset NIE trafia do builda; GAP do producenta.*
+*Daz 3D assets in the game require an Interactive License per product. No licence = the asset does NOT go into the build; GAP to the producer.*
 
-### 8.6 Lista sign-off
-- [ ] Sekcje 1–7 wypełnione i potwierdzone przez autora
-- [ ] Turnaround w jednej pozie, skala zgodna z 2.2 (test obok manekina w UE)
-- [ ] Topologia i deformacja sprawdzone w pozach z sekcji 5
-- [ ] Mimika i visemy działają (Pose Asset / ARKit curves)
-- [ ] Paleta zgodna z 6.1 w oświetleniu dzień/noc
-- [ ] LOD-y i budżety z 8.2 dotrzymane (stat, profiler)
-- [ ] Sloty materiałów zgodne z 8.3, nazewnictwo `SK_/MI_/T_`
-- [ ] Każdy asset ma licencję w rejestrze; Daz Interactive License potwierdzona
-- [ ] Sprawdzone w UE 5.7.4 i 5.8.4
-- [ ] Recenzja: art-director (wygląd), technical-artist (technika), producent (licencje)
+### 8.6 Sign-off list
+- [ ] Sections 1–7 filled and confirmed by the author
+- [ ] Turnaround in one pose, scale matches 2.2 (test next to a mannequin in UE)
+- [ ] Topology and deformation checked in the poses from section 5
+- [ ] Facial expression and visemes work (Pose Asset / ARKit curves)
+- [ ] Palette matches 6.1 in day/night lighting
+- [ ] LODs and budgets from 8.2 met (stat, profiler)
+- [ ] Material slots match 8.3, naming `SK_/MI_/T_`
+- [ ] Every asset has a licence in the register; Daz Interactive License confirmed
+- [ ] Checked in UE 5.7.4 and 5.8.4
+- [ ] Review: art-director (look), technical-artist (technique), producer (licences)
 
-## 9. Narzędzia i agenci
-| Zadanie | Narzędzie | Kategoria toolchain | Agent |
+## 9. Tools and agents
+| Task | Tool | Toolchain category | Agent |
 |---|---|---|---|
 | Moodboard | PureRef | concept-art | art-director |
-| Concept/turnaround | ComfyUI + Flux (lokalnie) | concept-art | art-director |
-| Model, rig, retopologia | Blender | modeling, animation | technical-artist |
-| Tekstury | Material Maker, Krita | texturing | technical-artist |
-| Postać cyfrowa | MetaHuman (UE) | modeling | technical-artist, unreal-specialist |
-| Wdrożenie | Unreal Engine | other | unreal-specialist |
+| Concept/turnaround | ComfyUI + Flux (locally) | concept-art | art-director |
+| Model, rig, retopology | Blender | modeling, animation | technical-artist |
+| Textures | Material Maker, Krita | texturing | technical-artist |
+| Digital character | MetaHuman (UE) | modeling | technical-artist, unreal-specialist |
+| Implementation | Unreal Engine | other | unreal-specialist |
 
-## Otwarte pytania
-- — *(Q-ID, pytanie, do kogo)*
+## Open questions
+- — *(Q-ID, question, to whom)*

@@ -20,7 +20,7 @@
 
 ## CCGS_Unreal_v2 — merge of both lines — 2026-11-16
 
-One repository again. The nested copy's line (team system with boundaries, memory levels, governance, WuGieL, seven Agent Skills packages, imported UE knowledge skills) is merged into `ccgs-aaa-ue574-20261107` (UE 5.7.4 AAA line, task cards, step/gate prechecks, asset provenance, UE command tools). Nothing from either line is dropped on purpose; Godot and Unity stay disabled under `_wylaczone_agenci/`.
+One repository again. The nested copy's line (team system with boundaries, memory levels, governance, five Agent Skill packages, imported UE knowledge skills) is merged into `ccgs-aaa-ue574-20261107` (UE 5.7.4 AAA line, task cards, step/gate prechecks, asset provenance, UE command tools). Nothing from either line is dropped on purpose. This edition runs on Unreal Engine 5.7.4 and 5.8.4.
 
 ### Engines
 - Both engines fully supported, by the owner's decision of 2026-11-16: Unreal Engine **5.7.4** and Unreal Engine **5.8.4**. The 5.8 line moved from 5.8.3 to exactly 5.8.4. `project.yaml` `engine.version` picks the line ("5.7" or "5.8"); install paths stay out of the repo (`UE_ROOT`, `--ue-root`, `project.local.yaml`).
@@ -45,7 +45,7 @@ One repository again. The nested copy's line (team system with boundaries, memor
 - Responsibility boundaries (`production/team/boundaries.json`): C++ agents cannot edit `design/narrative/`; `ai-programmer` cannot edit audio paths until `audio-director` grants an agreement.
 - Impact board for `technical-director` (`python tools/team.py boundary impacts`), including writes that were refused.
 - Enforcement on `locks.py acquire` and the PreToolUse guard when the caller is known.
-- Departments (`production/team/departments.json`) over the existing hierarchy. WuGieL reports to the directorate and does not edit product files. Every WuGieL report carries exactly four repair proposals.
+- Departments (`production/team/departments.json`) over the existing hierarchy. Every agent sits in exactly one department.
 - Five checks: `PROJECT_TRUTH.md` plus `production/truth/approval.json`, task `depends_on` (you cannot finish while your own dependencies are open), owner plus reviewer plus acceptance, gap proposals that do not fill a gap, and a source required before `gap set filled`. Compliance runs on `locks.py acquire` and the guard. `CCGS_TRUTH_MODE=off` skips only that check. A missing `departments.json` allows the write.
 - Blender 5.2 is the modeling program, wired to the official Blender Lab MCP and then to the CCGS toolchain. The add-on minimum is Blender 5.1.0. Login stays unconfirmed until Blender 5.2 is open. Note: `docs/BLENDER-MCP.md`.
 - `tools/configure_blender_52.py` installs that add-on only into Blender 5.2. Blender 4.10 and 5.1 are left as they are.
@@ -60,11 +60,11 @@ One repository again. The nested copy's line (team system with boundaries, memor
 - The checked catalogs now have one map. Each row names what stays, what is refused, and the owner. Note: `docs/KATALOGI.md`.
 - The active roster is 40 agents and 128 skills (91 slash commands). The root README and the skill-testing catalog quote that roster. Godot agents and `gd-*` skills stay disabled. Skill frontmatter may carry `engine-pin` and `upstream-name`. The personal-path scan skips `node_modules`.
 - History headed for a public host keeps the studio identity. The personal-path check also rejects any other mailbox on a commit.
-- Prompt notes from 16 November 2026 stay as six short prompts. The editor-driving product, generated assets, the mannequin, and the inventory scaffold are refused. the private game stays on the user's PC. Note: `docs/PROMPTY.md`.
-- Files from that PC stay there. The module name and the subtitle stay as labels. Plot, the map, build scripts, the gold notes, the Cesium cache, and the wipe alarm stay out. the editor product is not installed. Note: `docs/PLIKI-PC.md`.
-- The user kept the kanon text. Plot, dialogue rules, names, and the faction roster stay in `design/narrative/REMOVED.md`. The wipe is not carried out. The map, the scripts, and the gold notes stay out.
+- Prompt notes from 16 November 2026 stay as six short prompts. The editor-driving product, generated assets, the mannequin, and the inventory scaffold are refused. The private game stays on the user's PC. Note: `docs/PROMPTY.md`.
+- Files from that PC stay there. Plot, the map, build scripts, the gold notes, the Cesium cache, and the wipe alarm stay out.
+- The narrative canon stayed out of the kit. Plot, dialogue rules, names, and the faction roster are not in this repository. The wipe is not carried out. The map, the scripts, and the gold notes stay out.
 - Geopogo OSM City Data Loader was checked against the kit and left uninstalled. The vendor documents UE 5.3 or 5.7, Windows 64-bit. The approved pin stays UE 5.8. Note: `docs/GEOPOGO.md`.
-- Seven Agent Skill packages (`SKILL.md`, `references/`, `scripts/`): UE5_CPP_PROGRAMMER, UE5_BLUEPRINT_SPECIALIST, BLENDER_CITY_BUILDER, NPC_AI_ENGINEER, WORLD_OPTIMIZATION, LORE_GUARD, WU GIEL_TESTING_PROTOCOL. They load when the task matches. They do not add project facts. Gates: `python tools/test_agent_skills.py`.
+- Five Agent Skill packages (`SKILL.md`, `references/`, `scripts/`): UE5_CPP_PROGRAMMER, UE5_BLUEPRINT_SPECIALIST, NPC_AI_ENGINEER, WORLD_OPTIMIZATION, LORE_GUARD. They load when the task matches. They do not add project facts. Gates: `python tools/test_agent_skills.py`.
 - UnrealClaude 1.5.1 (Natfii, MIT) vendored at `Plugins/UnrealClaude`, commit `1f978379f0ff9d3af2b3e4032131cc003fa04dcb`, with the MCP bridge `ue5-mcp-server` 1.5.0. `python tools/install_unrealclaude.py` installs bridge dependencies. The plugin declares EngineVersion 5.7.0 and does not change the UE 5.8 pin. Script auto-approve stays off. The editor plugin is not compiled here.
 
 ## CCGS_Unreal_v2 overlay 2.0.0 — 2026-11-12
@@ -119,13 +119,12 @@ existing project on the older config files.
 - **Changed:** `narrative-character-sheet.md` extended with detailed fields (measurable appearance, clothing, voice, motivation/fears, gameplay/stats hook, items, arc, never-does, animation/mocap notes, open questions). Every field empty by default; empty = ask via `tools/ask.py`; each value records who confirmed it.
 - **Changed:** world-builder, level-designer, art-director, narrative-director, writer and skill team-narrative reference the templates; `level-design-document.md` and `faction-design.md` point to the world sheet; `team-init.py` ships both templates. VERSION stays 1.2.0.
 
-### local bridge bridge and desktop toolchain (2026-10-22)
+### Local playtest bridge removed from the kit (2026-10-22)
 
-- **Added:** `tools/wgl.py` (spec 24): `doctor`, `wzorce`, `pulapki`, `checklista`, `npc-braki`, `keep`, `playtest [--dry]`, `scenario`, `bugs`, `flaky`, `load`, `gauntlet --emit`; `--json` envelope, exit 0/1/2/3; never starts the game (no `--uruchom*`/`--pozwol-uruchomic`), refuses drive E: and the forbidden project, reports only whether `WGL_BOT_TOKEN` exists; reports in `production/qa/wgl/`; bugs only as a report for qa-lead.
-- **Added:** advisory `wgl-report` row in `gate_precheck.py` for production, polish and release (FAIL only for top-severity pulapki in polish). Gate policy: UE 5.7.x playtests may feed the blocking gates through the existing smoke/playtest records; 5.8.x advisory.
-- **Changed:** local bridge notes (PL/EN) in qa-lead, qa-tester, performance-analyst, lead-programmer, gameplay-programmer, technical-artist, narrative-director, devops-engineer, release-manager and in the skills smoke-check, playtest-report, regression-suite, soak-test, test-flakiness, bug-triage, asset-audit, content-audit, code-review, gate-check, release-checklist; `python|py tools/wgl.py *` allowed (settings.json, team-init.py); CI runs `tools/test_wgl.py`; `test_repo_integrity.py` lets the local bridge integration files name local bridge.
-- **Changed:** `production/toolchain.json`: desktop programs assigned through `toolchain.py assign --by producer` (logins not confirmed).
-- **Tests:** `tools/test_wgl.py`. VERSION stays 1.2.0.
+- A machine-local playtest bridge was removed from the kit. The program, its reports and its tokens stay on the owner's machine, outside this repository.
+- Effect-manifest import stays in the kit as `tools/fx_import.py` (copy only, into a generated game project, with provenance).
+- Desktop programs in `production/toolchain.json` stay assigned through `toolchain.py` (logins not confirmed). VERSION stays 1.2.0.
+
 
 ### Mechanical agent duties as scripts (2026-10-22)
 
@@ -188,31 +187,31 @@ existing project on the older config files.
 
 ### Team system v1.2.1 (spec TEAM-SYSTEM-SPEC v1.2.1, 2026-10-18)
 
-- **Fixed (real):** `guard-bash` blokowal tylko masowe usuwanie, wiec edycja cudzego zablokowanego pliku przez `sed -i`, `tee`, `>`/`>>`, `cp`/`mv`/`rm` (Bash i PowerShell) przechodzila. Teraz jest blokowana (exit 2), gdy cel jest zablokowany przez innego agenta lub chroniony i wywolujacy jest rozpoznany; zwykle polecenia (`cat`, `grep`, `git add`, tresc commita, cudzyslowy) przechodza. Znane luki (`$(...)`, `python -c`, skrypty) opisane w spec 5.4.
-- **Changed (honesty):** guard bez rozpoznanego wywolujacego (brak `agent_type` i `CCGS_AGENT`) jest tylko doradczy - komunikat, baner startowy (`team-start.sh`), `team.py status`, `lock-guard.sh` i `docs/TEAM-SYSTEM*.md` mowia to wprost; `lock-guard.sh`/`team-start.sh` zglaszaja brak Pythona zamiast milczec.
-- **Added:** domyslna, neutralna lista sciezek chronionych (`.env`, klucze, `secrets/`, `.git/`, rekordy blokad innych agentow) w `tools/locks.py`, komenda `locks.py protected`, opcjonalny `production/team/protected-paths.txt`, `CCGS_PROTECTED_MODE`. Wczesniej projekt nie mial takiej listy (nie byla "pusta", po prostu nie istniala).
-- **Added:** `handoff`/`review`: walidacja kompletnosci sekcji i kto decyduje (kod 2): `handoff set accepted|done` tylko odbiorca i tylko przy wypelnionych sekcjach, `review set approved` tylko recenzent z hierarchii, bez autora/podwladnego, z Findings+Verdict i odhaczona checlista; `review new` odrzuca samo-recenzje i recenzenta bedacego podwladnym autora; akcje `handoff check` / `review check`; opcja `--by`, pole `status_set_by`. Zmiana zachowania: `set` wymaga `--by <agent>` albo `CCGS_AGENT`.
-- **Fixed:** `team.py journal` odrzuca nieznanego agenta (exit 2), jak `handoff`.
-- **Added:** `team-init.py` scala bezpieczna liste `permissions.deny` (`rm -rf`, `git push --force`, `git reset --hard`, `git clean -f`, `Remove-Item -Recurse`) do `.claude/settings.json` idempotentnie, z kopia `.bak-team-init`, bez usuwania regul uzytkownika; `--no-deny`. (`validate-push.sh` tylko ostrzega - blokade daje deny.)
-- **Fixed (real, pre-existing):** `tools/toolchain.py` - czytnik (`load`, np. `require`) dostawal `PermissionError` (exit 2, zamiast 0/3) na Windows, gdy rownolegly `os.replace` podmienial `toolchain.json`; test `test_parallel_readers_during_writes_never_see_broken_json` padal sporadycznie (backup 0303: 5/150 scenariuszy, live: 8/150). Teraz odczyt ponawia przy `PermissionError` (100 x 50 ms), zapis jest atomowy (tmp + flush + fsync + `os.replace` z ponawianiem, sprzatanie tmp). Test bez zmian (strict).
-- Testy: nowe w `test_locks.py` (zapisy przez powloke, sciezki chronione) i `test_team.py` (journal, handoff/review, baner, deny).
+- **Fixed (real):** `guard-bash` blocked only bulk deletion, so editing someone else's locked file through `sed -i`, `tee`, `>`/`>>`, `cp`/`mv`/`rm` (Bash and PowerShell) went through. It is now blocked (exit 2) when the target is locked by another agent or is protected and the caller is recognized; ordinary commands (`cat`, `grep`, `git add`, commit message text, quotes) go through. Known gaps (`$(...)`, `python -c`, scripts) are described in spec 5.4.
+- **Changed (honesty):** a guard without a recognized caller (no `agent_type` and no `CCGS_AGENT`) is advisory only - the message, the start banner (`team-start.sh`), `team.py status`, `lock-guard.sh`, and `docs/TEAM-SYSTEM*.md` say so outright; `lock-guard.sh`/`team-start.sh` report a missing Python instead of staying silent.
+- **Added:** a default, neutral list of protected paths (`.env`, keys, `secrets/`, `.git/`, other agents' lock records) in `tools/locks.py`, command `locks.py protected`, optional `production/team/protected-paths.txt`, `CCGS_PROTECTED_MODE`. Previously the project did not have such a list (it was not "empty"; it simply did not exist).
+- **Added:** `handoff`/`review`: validation of section completeness and who decides (code 2): `handoff set accepted|done` only the recipient and only when the sections are filled in, `review set approved` only a reviewer from the hierarchy, not the author or a subordinate, with Findings+Verdict and a ticked checklist; `review new` rejects a self-review and a reviewer who is the author's subordinate; actions `handoff check` / `review check`; option `--by`, field `status_set_by`. Behavior change: `set` requires `--by <agent>` or `CCGS_AGENT`.
+- **Fixed:** `team.py journal` rejects an unknown agent (exit 2), like `handoff`.
+- **Added:** `team-init.py` merges a safe `permissions.deny` list (`rm -rf`, `git push --force`, `git reset --hard`, `git clean -f`, `Remove-Item -Recurse`) into `.claude/settings.json` idempotently, with a `.bak-team-init` copy, without removing the user's rules; `--no-deny`. (`validate-push.sh` only warns - the deny provides the block.)
+- **Fixed (real, pre-existing):** `tools/toolchain.py` - the reader (`load`, for example `require`) got `PermissionError` (exit 2, instead of 0/3) on Windows when a concurrent `os.replace` replaced `toolchain.json`; test `test_parallel_readers_during_writes_never_see_broken_json` failed sporadically (backup 0303: 5/150 scenarios, live: 8/150). The read now retries on `PermissionError` (100 x 50 ms), the write is atomic (tmp + flush + fsync + `os.replace` with retries, tmp cleanup). Test unchanged (strict).
+- Tests: new ones in `test_locks.py` (writes through the shell, protected paths) and `test_team.py` (journal, handoff/review, banner, deny).
 
 ### Added
 
-- **Toolchain (spec v1.2):** `production/toolchain.json`, `tools/toolchain.py` (require → kod 3, report, validate), reguła `toolchain-protocol`, skille `/toolchain-setup` i `/toolchain-check`, pole `tools` w `hierarchy.json`, linia w hooku startowym i w `/day-start`, `/team-status`, `/gap-fill`, `/handoff`.
-- **Standardy PRO (UE 5.7):** `docs/standards/` (budżety wydajności, CI/CD, licencje stron trzecich, definition of done, kierowanie braków danych, onboarding), `.claude/rules/pro-standards.md`, szablon `.github/workflows/ci.yml`, `tools/third_party_check.py` + test, `docs/THIRD_PARTY_INVENTORY.md`, audyt `docs/PRO-AUDIT-UNREAL.md`.
+- **Toolchain (spec v1.2):** `production/toolchain.json`, `tools/toolchain.py` (require → code 3, report, validate), rule `toolchain-protocol`, skills `/toolchain-setup` and `/toolchain-check`, `tools` field in `hierarchy.json`, a line in the start hook and in `/day-start`, `/team-status`, `/gap-fill`, `/handoff`.
+- **PRO standards (UE 5.7):** `docs/standards/` (performance budgets, CI/CD, third-party licenses, definition of done, handling of missing data, onboarding), `.claude/rules/pro-standards.md`, template `.github/workflows/ci.yml`, `tools/third_party_check.py` + test, `docs/THIRD_PARTY_INVENTORY.md`, audit `docs/PRO-AUDIT-UNREAL.md`.
 
 ### Fixed
 
-- `team.py` (mutex): na Windows utworzenie pliku `.lck` (O_EXCL) w chwili jego usuwania przez inny proces rzucalo PermissionError zamiast FileExistsError -> sporadyczny exit 2 przy rownoleglych zapisach (niestabilny `test_parallel_journal_loses_nothing`). Teraz ponawiane jak FileExistsError. `test_team.py`: izolacja CCGS_AGENT/CLAUDE_PROJECT_DIR w setUp.
+- `team.py` (mutex): on Windows, creating a `.lck` file (O_EXCL) at the moment another process deleted it raised PermissionError instead of FileExistsError -> sporadic exit 2 on concurrent writes (unstable `test_parallel_journal_loses_nothing`). Now retried like FileExistsError. `test_team.py`: isolation of CCGS_AGENT/CLAUDE_PROJECT_DIR in setUp.
 
 ### Fixed
 
-- `team-init.py`: hierarchy.json tworzony przez team-init zawiera tylko skille istniejace w projekcie (brak `ue-*` w pustym projekcie); istniejacej hierarchii uzytkownika nie zmienia. `team.py validate` w projekcie z samym kitem raportuje brakujacy skill spoza kitu jako ostrzezenie, nie blad. Test regresyjny w `tools/test_team.py`. Format plikow bez zmian.
+- `team-init.py`: hierarchy.json created by team-init contains only skills that exist in the project (no `ue-*` in an empty project); it does not change the user's existing hierarchy. `team.py validate` in a project with only the kit reports a missing skill from outside the kit as a warning, not an error. Regression test in `tools/test_team.py`. File format unchanged.
 
-- `settings.json`: dodane reguly `permissions.allow` dla `tools/toolchain.py` (python i py).
-- `ue-build-package`: usuniete odwolanie do konkretnej litery dysku.
-- Nowy `tools/test_repo_integrity.py` (18 testow: frontmatter, katalog, JSON, py_compile, bash -n, kodowanie, LF, linki, sekrety, osobiste sciezki).
+- `settings.json`: added `permissions.allow` rules for `tools/toolchain.py` (python and py).
+- `ue-build-package`: removed a reference to a specific drive letter.
+- New `tools/test_repo_integrity.py` (18 tests: frontmatter, catalog, JSON, py_compile, bash -n, encoding, LF, links, secrets, personal paths).
 
 ### Added (sale readiness, 2026-10-18)
 
@@ -220,22 +219,22 @@ existing project on the older config files.
 
 ### Fixed (pass 3, 2026-10-18)
 
-- `tools/team-init.py`: lista `GITIGNORE` zna teraz wszystkie linie runtime-state z `.gitignore` repo (dodane `production/*.tmp`, `production/*.lck`, `*.bak-team-init`); wczesniej nowy projekt nie dostawal ignorow dla mutexu rejestru toolchain w `production/`. Nowy test regresyjny `GitignoreParityTests` w `tools/test_team.py` porownuje oba zrodla i sprawdza idempotencje. SPEC (`docs/TEAM-SYSTEM-SPEC.md`) uaktualniony.
+- `tools/team-init.py`: the `GITIGNORE` list now knows every runtime-state line from the repo `.gitignore` (added `production/*.tmp`, `production/*.lck`, `*.bak-team-init`); previously a new project did not get ignores for the toolchain register mutex in `production/`. New regression test `GitignoreParityTests` in `tools/test_team.py` compares both sources and checks idempotence. SPEC (`docs/TEAM-SYSTEM-SPEC.md`) updated.
 
 ### Fixed (pass 2: hardening, 2026-10-18)
 
-- Skille `help` i `sprint-status`: regula `allowed-tools` `Bash(bash .claude/scripts/story-status.sh*)` pasowala tez do `story-status.shX`; zmieniona na forme ze spacja `... story-status.sh *` (wg dokumentacji Claude Code: spacja przed koncowym `*` wymusza granice slowa; `Bash(cmd *)` pasuje tez do samego `cmd`). Reguly `deny` bez spacji (`rm -rf*` itd.) zostaja celowo: szersze dopasowanie w deny jest bezpieczniejsze.
-- `.github/workflows/ci.yml`: akcje przypiete do pelnych SHA commitow (`actions/checkout` v4.4.0, `actions/setup-python` v5.6.0, SHA zweryfikowane przez `git ls-remote` i API GitHub), `persist-credentials: false` w obu checkoutach, `vars.UE_ROOT` przekazywane przez `env:` zamiast interpolacji w skrypcie; `permissions: contents: read` bez zmian.
-- Pliki PowerShell (3 zaparkowane): dodany BOM UTF-8 (PS 5.1 czyta bez BOM jako ANSI). Aktywnych launcherow `.ps1` w repo nie ma.
-- `lock-guard.sh`, `team-start.sh`: kandydat Pythona (python, py, python3) musi uruchomic sie i byc >= 3.8 (atrapa `python3` ze Sklepu MS nie przechodzi).
-- `project-coherence.sh`: `$(find ...)` rozbijany po spacjach w sciezkach -> `find -print0 | xargs -0 grep`. `validate-commit.sh`: `for _p in $(grep ...)` (globbing/rozbijanie) -> `while IFS= read -r`.
-- Linki do dokumentacji silnika: `docs.unrealengine.com/5.7/en-US/<slug>` (stara domena) i linki `dev.epicgames.com` bez wersji przepiete na `...?application_version=5.7` (17 plikow + 2 linki API).
-- `.gitignore`: `production/*.lck` (mutex rejestru toolchain).
-- `tools/test_repo_integrity.py`: 18 -> 33 testow (skladnia regul uprawnien, CI, PowerShell, cytowanie bash, hooki w sciezce ze spacjami/polskimi znakami/CRLF, linki).
+- Skills `help` and `sprint-status`: the `allowed-tools` rule `Bash(bash .claude/scripts/story-status.sh*)` also matched `story-status.shX`; changed to the form with a space `... story-status.sh *` (per Claude Code documentation: a space before the trailing `*` forces a word boundary; `Bash(cmd *)` also matches `cmd` alone). `deny` rules without a space (`rm -rf*` and so on) stay on purpose: a wider match in deny is safer.
+- `.github/workflows/ci.yml`: actions pinned to full commit SHAs (`actions/checkout` v4.4.0, `actions/setup-python` v5.6.0, SHAs verified by `git ls-remote` and the GitHub API), `persist-credentials: false` in both checkouts, `vars.UE_ROOT` passed through `env:` instead of interpolation in the script; `permissions: contents: read` unchanged.
+- PowerShell files (3 parked): added a UTF-8 BOM (PS 5.1 reads a file with no BOM as ANSI). There are no active `.ps1` launchers in the repo.
+- `lock-guard.sh`, `team-start.sh`: a Python candidate (python, py, python3) must start and be >= 3.8 (a `python3` stub from the MS Store does not pass).
+- `project-coherence.sh`: `$(find ...)` was split on spaces in paths -> `find -print0 | xargs -0 grep`. `validate-commit.sh`: `for _p in $(grep ...)` (globbing/splitting) -> `while IFS= read -r`.
+- Engine documentation links: `docs.unrealengine.com/5.7/en-US/<slug>` (old domain) and `dev.epicgames.com` links without a version were moved to `...?application_version=5.7` (17 files + 2 API links).
+- `.gitignore`: `production/*.lck` (toolchain register mutex).
+- `tools/test_repo_integrity.py`: 18 -> 33 tests (permission-rule syntax, CI, PowerShell, bash quoting, hooks on a path with spaces/Polish characters/CRLF, links).
 
 ### Changed
 
-- `TEAM-SYSTEM-SPEC` v1.1 → v1.2 (sekcje 17–18); `team.py validate` sprawdza `tools`; `team.py status` pokazuje stan toolchain; liczniki: 100 skilli, 39 agentów.
+- `TEAM-SYSTEM-SPEC` v1.1 → v1.2 (sections 17–18); `team.py validate` checks `tools`; `team.py status` shows toolchain state; counts: 100 skills, 39 agents.
 
 ---
 
@@ -628,7 +627,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   never applied.
 - **Agent models are documented as they run**, with the one-line setting that
   fixes a pinned agent overflowing a large-context session
-  ([#67](https://github.com/Donchitos/Claude-Code-Game-Studios/issues/67)).
+  (#67).
 - **Agent specs can be run, and they match the agents.** `/skill-test spec` and
   `/skill-test category` looked only in `.claude/skills/`, so every agent spec
   in the testing framework was refused as not found; both now take an agent
@@ -639,7 +638,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   Tiers are written as the aliases `model:` takes — `opus`, `sonnet`, `haiku`,
   `inherit` — never as model IDs, so a new model release leaves them correct;
   the agent roster and gate index no longer repeat them
-  ([#131](https://github.com/Donchitos/Claude-Code-Game-Studios/issues/131)).
+  (#131).
 - **`devops-engineer` and `community-manager` run on Sonnet.** They were the
   only agents pinned to Haiku, the tier `model-tiers.md` keeps for read-only
   lookups and formatting. One builds your CI pipelines and the other writes what
@@ -1047,7 +1046,7 @@ Code 2.1.281 to 2.1.284, on Windows, Linux (bash 5 and 3.2) and macOS. **If you 
 ## [1.1.1] — 2026-09-24
 
 **Skills and agents work again outside auto mode.** A fix release for
-[#128](https://github.com/Donchitos/Claude-Code-Game-Studios/issues/128).
+#128.
 
 ### Fixed
 

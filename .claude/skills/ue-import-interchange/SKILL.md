@@ -101,6 +101,45 @@ pipeline behavior and failure recovery in UE5.7.4/Windows. Stage1 mesh export sc
 is `<scope>/StaticMeshes`; feed the actual raw report to the existing metadata checker
 with an explicit project profile. No duplicate approver/fabricated checked counts.
 
+## Naming and pipeline pack (DCC sources, both pins)
+
+This pack states what the generic Interchange pipeline reads from node names and which pipeline properties differ between pins. It does not authorize an import; the executor rules above still apply. The Blender side of these rules (export parameters, receipts) is `docs/prompty/blender.md`.
+
+| Topic | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| FBX axis/unit conversion | `bConvertScene=true`, `bConvertSceneUnit=true`, `bForceFrontXAxis=false`, `bUseUfbxParser=false` | same, plus `bConsiderClusterBeforePoseForMeshBindPose=false` | `Plugins/Interchange/Runtime/Source/Import/Public/Fbx/InterchangeFbxTranslator.h` |
+| Collision by name | prefixes `UBX_`, `UCX_` / `MCDCX_`, `USP_`, `UCP_`; `UBX_House` and `UBX_House_01` both match mesh `House`; `bImportCollisionAccordingToMeshName=true`, `bOneConvexHullPerUCX=true` | same | `Pipelines/Private/InterchangeGenericStaticMeshPipeline.cpp`, `Pipelines/Public/InterchangeGenericMeshPipeline.h` |
+| LOD by name | sibling nodes named `LOD<digit>_...` (case-sensitive, fifth character `_`) under one parent with at least two children; a single child does not form a LOD group | same | `Pipelines/Private/InterchangePipelineMeshesUtilities.cpp` (`FindNamedLodGroup`) |
+| Sockets | static mesh `SOCKET_<MeshName>_xx`; skeletal mesh: any leaf node under the skeleton root starting with `SOCKET_`; `bImportSockets=true` on `CommonMeshesProperties` | same | `Pipelines/Public/InterchangeGenericAssetsPipelineSharedSettings.h`, `FactoryNodes/Private/InterchangeMeshFactoryNode.cpp` |
+| Texture compression | Not read from the node name. Interchange pipelines under `Engine/Plugins/Interchange` do not match `T_` or `MI_`. After import, `UTexture::CompressionSettings` (`UPROPERTY`, BlueprintReadWrite) is the setting. `TC_Masks` is "Masks (no sRGB)", tooltip "Same compression as Default". `TC_EditorIcon` is "Uncompressed (RGBA8)", tooltip "Very high memory use; prefer BC7 or Default instead", and `IsUncompressed` returns true for it. A mask map uses `TC_Masks`. Do not set a UI texture to `TC_EditorIcon` unless the card accepts the uncompressed cost. | same enum and the same tooltip | `Engine/Source/Runtime/Engine/Classes/Engine/TextureDefines.h` (5.7.4 enum line 391, `TC_EditorIcon` inside `IsUncompressed` line 567; 5.8.4 `TC_Masks` line 395, `IsUncompressed` line 568) and `Engine/Classes/Engine/Texture.h` (`CompressionSettings`, 5.7.4 line 1470, 5.8.4 line 1512) |
+| Name sanitising | characters in `INVALID_OBJECTNAME_CHARACTERS` (including `.` and space) become `_`; for joints space becomes `-` and `+` becomes `_` | same | `Engine/Source/Runtime/Interchange/Core/Private/InterchangeHelper.cpp` (`SanitizeName`) |
+| Combine meshes | `bCombineStaticMeshes=false` | `CombineStaticMeshesBehavior` (`All`, `VisibleOnly`, `DoNotCombine`; default `DoNotCombine`) and `CombineSkeletalMeshesBehavior` (`BySkeleton`, `BySkeletonVisibleOnly`, `DoNotCombine`; default `BySkeleton`); `bCombineStaticMeshes` is deprecated | `Pipelines/Public/InterchangeGenericMeshPipeline.h` |
+| Animation frame snapping | `bSnapToClosestFrameBoundary=false` | `FrameAlignment` (`None`, `SnapToFloor`, `SnapToClosest`, `SnapToCeiling`; default `None`) | `Pipelines/Public/InterchangeGenericAnimationPipeline.h` |
+| Pipeline subobjects | `CommonMeshesProperties`, `CommonSkeletalMeshesAndAnimationsProperties`, `MeshPipeline`, `AnimationPipeline`, `MaterialPipeline`, `GroomPipeline` | same | `Pipelines/Public/InterchangeGenericAssetsPipeline.h` |
+
+C++ and Blueprint: the pipeline classes live in the `InterchangePipelines` module of the `Interchange` plugin; the properties above are `UPROPERTY(EditAnywhere, BlueprintReadWrite)`, so a Blueprint or Python pipeline override reads and writes them by name. Project code depends on the module only when it subclasses a pipeline; reading the receipt needs none.
+
+Python audit (read-only, editor terminal process as above; confirm every property name with `dir()` on the active pin first):
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+gp = unreal.InterchangeGenericAssetsPipeline()
+mesh = gp.get_editor_property("mesh_pipeline")
+anim = gp.get_editor_property("animation_pipeline")
+common = gp.get_editor_property("common_meshes_properties")
+combine = ("combine_static_meshes_behavior" if pin.startswith("5.8") else "combine_static_meshes")
+snap = ("frame_alignment" if pin.startswith("5.8") else "snap_to_closest_frame_boundary")
+unreal.log("CCGS_INTERCHANGE_SETTINGS pin={} combine={} collision_by_name={} ucx_one_hull={} sockets={} snap={}".format(
+    pin, mesh.get_editor_property(combine),
+    mesh.get_editor_property("import_collision_according_to_mesh_name"),
+    mesh.get_editor_property("one_convex_hull_per_ucx"),
+    common.get_editor_property("import_sockets"),
+    anim.get_editor_property(snap)))
+```
+
+Test: the plugin ships no automated test for these name rules in this kit; the project proof is the import receipt plus the counts check (collision primitives, LODs, sockets per asset against the source list). Genre profiles: every genre imports through this path; the naming rules matter most for `fps`, `tpp_action`, `racing` and `sandbox_building` (collision-heavy props), and LOD naming for `rpg`, `action_adventure` and `sim_management` (large worlds, many instances).
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -143,6 +182,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Import settings are recorded
 - [ ] Asset paths follow the folder rules
 - [ ] Provenance is recorded
+- [ ] Collision, LOD and socket counts in the imported asset match the source list (names checked against the naming pack)
+- [ ] The pin-specific combine and frame-snapping properties are logged with `CCGS_INTERCHANGE_SETTINGS`
 
 ### 6. Availability per engine pin
 
@@ -158,6 +199,9 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: `Interchange.FeatureFlags.Import.FBX` and `.FBX.ToLevel` exist and default to true in the installed source; the importer path MUST NOT be assumed, it is logged per file (rules table below).
 - 5.8.4: NEVER call `UE_STATIC_FIXTURE_IMPORT` as engine API on this pin (not in the 5.8.4 tree; example or project names, or missing).
 - 5.8.4: The import MUST NOT be run through an MCP server or editor-bridge call on 5.8.4 either.
+- 5.7.4: `CombineStaticMeshesBehavior`, `CombineSkeletalMeshesBehavior` and `FrameAlignment` do not exist; use `bCombineStaticMeshes` and `bSnapToClosestFrameBoundary`.
+- 5.8.4: `bCombineStaticMeshes` and `bSnapToClosestFrameBoundary` are deprecated; a script written for 5.7.4 that sets them silently does nothing useful.
+- Both pins: LOD nodes are `LOD0_`, `LOD1_` ... (digit before the underscore), not `LOD_`; a lone `LOD0_` child is not a LOD group.
 
 ### 8. Sources
 
@@ -165,4 +209,6 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.7
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-framework-in-unreal-engine?application_version=5.8
 - Repository: `tools/UE_STATIC_FIXTURE_IMPORT.md`
+- Repository: `docs/prompty/blender.md` (Blender 5.2 export side of the naming pack)
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Interchange/Runtime/Source/Pipelines/Public/InterchangeGenericMeshPipeline.h`, `InterchangeGenericAnimationPipeline.h`, `InterchangeGenericAssetsPipelineSharedSettings.h`, `Pipelines/Private/InterchangePipelineMeshesUtilities.cpp`, `Engine/Source/Runtime/Interchange/Core/Private/InterchangeHelper.cpp`
 <!-- skill-contract:end -->

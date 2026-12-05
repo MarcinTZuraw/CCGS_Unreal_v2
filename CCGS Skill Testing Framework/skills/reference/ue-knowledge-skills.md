@@ -1,14 +1,14 @@
-# Spec: skille wiedzy (upstream pod Unreal Engine 5.8; piny projektu 5.7.4 i 5.8.4)
+# Spec: knowledge skills (upstream for Unreal Engine 5.8; project pins 5.7.4 and 5.8.4)
 
-Dotyczy skilli zaimportowanych do aktywnego drzewa (lista i licencja: `docs/UE_SKILLS_IMPORTED.md`).
+Applies to skills imported into the active tree (list and license: `docs/UE_SKILLS_IMPORTED.md`).
 
-## Kontrakt
-- `user-invocable: false`; `allowed-tools: Read, Glob, Grep` (skill niczego nie zapisuje).
-- Frontmatter ma `name` zgodne z katalogiem, `description`, `owners`, oraz pola pinu `engine-pin` i `upstream-name`, gdy skill ma źródło upstream.
-- Przy sprzeczności ze `docs/engine-reference/unreal/` wygrywa referencja projektu. Piny zostają Unreal Engine 5.7.4 i 5.8.4.
-- Ten plik nie dodaje mechaniki, assetu, Blueprintu ani dźwięku.
+## Contract
+- `user-invocable: false`; `allowed-tools: Read, Glob, Grep` (the skill writes nothing).
+- Frontmatter has `name` matching the directory, `description`, `owners`, and the pin fields `engine-pin` and `upstream-name` when the skill has an upstream source.
+- On a conflict with `docs/engine-reference/unreal/` the project reference wins. The pins stay Unreal Engine 5.7.4 and 5.8.4.
+- This file does not add a mechanic, an asset, a Blueprint, or a sound.
 
-## Lista w tym wpisie
+## List in this entry
 - `disc-ai-behavior-trees-utility-ai`
 - `disc-audio-design`
 - `disc-camera-systems`

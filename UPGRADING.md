@@ -1,6 +1,6 @@
 # Upgrading Claude Code Game Studios
 
-> **Owner decision - local only:** no GitHub, no cloud, no remote. Use local Git only (`git init`, `git add`, `git commit`, branches, tags); never `git remote add`, `git push`, `gh`, pull requests, the GitHub API or GitHub Actions. Run tests locally: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
+> **Owner decision (2026-12-05):** the kit may be published to GitHub. Agents still must not `git remote add`, `git push`, or `gh` unless the owner asks in that session. Tests stay local: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
 
 This guide covers upgrading your existing game project repo from one version
 of the template to the next.
@@ -45,7 +45,7 @@ your repo shares history with the template.
 
 ```bash
 # Add the template as a remote (one-time setup; skip this if `git remote -v` already lists template)
-git remote add template https://github.com/Donchitos/Claude-Code-Game-Studios.git
+git remote add template <local-template-path>
 
 # Fetch the new version
 git fetch template main
@@ -86,7 +86,7 @@ Best when: your repo has no common history with the template but you do use git.
 
 ```bash
 # One-time setup; skip it if `git remote -v` already lists template
-git remote add template https://github.com/Donchitos/Claude-Code-Game-Studios.git
+git remote add template <local-template-path>
 git fetch template main
 
 # Take the framework-owned paths wholesale from the new version.
@@ -151,7 +151,7 @@ the full update).
 
 ```bash
 # One-time setup; skip it if `git remote -v` already lists template
-git remote add template https://github.com/Donchitos/Claude-Code-Game-Studios.git
+git remote add template <local-template-path>
 git fetch template main
 
 # Cherry-pick the specific commit(s) you want
@@ -480,7 +480,7 @@ for this release.
 
 **Released:** 2026-09-24
 **Commit range:** `d056997..v1.1.1`
-**Key themes:** Fix for skills and agents failing to start outside auto mode ([#128](https://github.com/Donchitos/Claude-Code-Game-Studios/issues/128))
+**Key themes:** Fix for skills and agents failing to start outside auto mode (#128)
 
 ### What Changed
 

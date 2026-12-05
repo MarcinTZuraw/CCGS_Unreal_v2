@@ -4,115 +4,115 @@ agent: localization-lead
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `localization-lead`
+# Prompts for agent `localization-lead`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-localization-lead-01 — Wydzielenie twardo zapisanych tekstów i stanu zamrożenia
-
-- **Agent:** `localization-lead`
-- **Skill:** `localize` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Wskazany istniejący zestaw plików albo jeden istniejący ekran z tekstem dla gracza oraz, jeśli jest, istniejący zapis zamrożenia stringów.
-- **Miejsce:** Wskazany w zadaniu istniejący plik źródłowy, tabelę stringów albo zapis zamrożenia.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Wydziel
-- **Zakres:** Tylko wskazany wycinek: twarde napisy, istniejące tabele, stan zamrożenia. Poza zakresem: tłumaczenie na nowe locale, nagrywanie VO, cały projekt, wymyślanie tłumaczeń.
-- **Kryterium:** Raport wymienia twarde napisy z miejscem w pliku oraz stan zamrożenia (jest / nie ma / złamane). Żaden tekst nie zostaje przetłumaczony w tym przebiegu.
-- **Duże zadanie:**
-  1. Wydziel z wskazanego wycinka napisy zapisane na twardo i napisy już w tabelach. **Kryterium punktu:** Każdy napis ma ścieżkę względną i miejsce w pliku. Brak liter dyskowych.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź, czy zamrożenie stringów jest zapisane i czy wycinek go łamie. **Kryterium punktu:** Stan zamrożenia ma źródło albo jest „nieudokumentowany”.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez edycji tekstów i bez nowych locale. **Kryterium punktu:** Pliki źródłowe zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-localization-lead-02 — Sprawdzenie jednego przebiegu zbierania tekstu UI
+## P-localization-lead-01 — Extraction of hardcoded text and the freeze state
 
 - **Agent:** `localization-lead`
-- **Skill:** `ue-ui-localization-gather` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący zapis przebiegu Localization Dashboard albo GatherText, albo wskazany istniejący wycinek UI do zebrania, plus informacja, czy jest zgoda na skrypt.
-- **Miejsce:** Wskazany w zadaniu istniejący raport zbierania albo `production/team/localization-lead/notes.md`.
-- **Kontekst:** Brak zgody na skrypt zostaje brakiem zgody.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Zweryfikuj
-- **Zakres:** Tylko jeden przebieg zbierania tekstu UI. Skill nie służy do wymyślania tłumaczeń. Poza zakresem: nowe locale, tłumaczenie, cały projekt, commandlet bez zgody.
-- **Kryterium:** Notatka kończy się linią `CCGS_UI LOCGATHER` na podstawie istniejącego przebiegu albo werdyktem „przebieg niewykonany / brak zgody / brak wejścia”.
-- **Duże zadanie:**
-  1. Ustal, czy istnieje już wynik Localization Dashboard albo GatherText dla wskazanego wycinka. **Kryterium punktu:** Istnienie wyniku jest potwierdzone plikiem albo oznaczone jako brak.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Jeśli wynik jest, zweryfikuj, czy obejmuje wskazany wycinek UI. Jeśli go nie ma, nie uruchamiaj zbierania bez zgody. **Kryterium punktu:** Brak zgody zatrzymuje skrypt. Brak wyniku nie jest zastępowany ręcznym tłumaczeniem.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_UI LOCGATHER` albo jawny brak. **Kryterium punktu:** Nie powstają nowe tłumaczenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `localize` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An indicated existing set of files, or one existing screen with player-facing text, and, if it exists, an existing string-freeze record.
+- **Place:** An existing source file, string table, or freeze record indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Extract
+- **Scope:** Only the indicated slice: hardcoded strings, existing tables, the freeze state. Out of scope: translation into new locales, recording VO, the whole project, inventing translations.
+- **Criterion:** The report lists hardcoded strings with their place in the file and the freeze state (present / absent / broken). No text is translated in this run.
+- **Large task:**
+  1. Extract from the indicated slice the strings written in hard form and the strings already in tables. **Point criterion:** Every string has a relative path and a place in the file. No drive letters.
+     A failed point starts over. The next point waits.
+  2. Check whether the string freeze is recorded and whether the slice breaks it. **Point criterion:** The freeze state has a source or is "undocumented".
+     A failed point starts over. The next point waits.
+  3. Record the report, without editing texts and without new locales. **Point criterion:** The source files stay untouched.
+     A failed point starts over. The next point waits.
 
-## P-localization-lead-03 — Kontrola tekstów UI w FText i tabelach stringów
-
-- **Agent:** `localization-lead`
-- **Skill:** `ue-ui-string-tables` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Wskazany istniejący widżet, plik C++ albo asset `UStringTable` z tekstem dla gracza.
-- **Miejsce:** Wskazany w zadaniu istniejący widżet, plik źródłowy albo tabela stringów.
-- **Kontekst:** Efekt ma zgadzać się z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazany wycinek: czy tekst gracza jest w `FText` albo w `UStringTable`. Poza zakresem: uruchamianie GatherText, tłumaczenia, cały UI.
-- **Kryterium:** Raport kończy się linią `CCGS_UI STRINGS` albo listą twardych napisów w wskazanym wycinku. Żaden tekst nie zostaje przetłumaczony.
-- **Duże zadanie:**
-  1. Spisz teksty dla gracza w wskazanym wycinku i ich typ (`FText`, tabela, twardy napis). **Kryterium punktu:** Każda pozycja ma miejsce w pliku albo w assetcie.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź zgodność ze skillem, bez uruchamiania commandletów. **Kryterium punktu:** Nie pojawiają się nowe klucze bez źródła w wycinku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_UI STRINGS` albo listę odstępstw do potwierdzenia. **Kryterium punktu:** Pliki nie są edytowane w tym przebiegu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-localization-lead-04 — Sprawdzenie tekstu dialogu na osi jednego sekwensera
+## P-localization-lead-02 — Check of one UI text gather pass
 
 - **Agent:** `localization-lead`
-- **Skill:** `ue-cine-dialogue-subtitles` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jedna istniejąca sekwencja z tekstem albo ścieżką dialogu, wskazana w zadaniu.
-- **Miejsce:** Wskazana w zadaniu istniejąca sekwencja (Level Sequence) albo jej istniejący zapis.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Spisz
-- **Zakres:** Tylko wskazana sekwencja: tory tekstu i audio opisane w skillu (`UMovieSceneTextTrack`, `UMovieSceneTextSection`, `UMovieSceneAudioSection`). Poza zakresem: nowe tłumaczenia, nowy dialog, cały film, wymyślanie typów spoza skilla.
-- **Kryterium:** Spis kwestii i timingów pochodzi z istniejącej sekwencji. Linia `CCGS_CINE DIAL` albo jawny brak danych kończy pracę. Żadna kwestia nie zostaje dopisana.
-- **Duże zadanie:**
-  1. Spisz istniejące sekcje tekstu i audio na osi wskazanej sekwencji. **Kryterium punktu:** Lista pochodzi z sekwencji. Brak toru jest jawny.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz, które kwestie mają timing i które są puste, wyłącznie typami ze skilla. **Kryterium punktu:** Nie pojawiają się typy spoza skilla.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_CINE DIAL` albo brak danych, bez edycji sekwencji. **Kryterium punktu:** Sekwencja zostaje nietknięta.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-ui-localization-gather` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing record of a Localization Dashboard or GatherText pass, or an indicated existing UI slice to gather, plus whether there is consent for a script.
+- **Place:** An existing gather report indicated in the task, or `production/team/localization-lead/notes.md`.
+- **Context:** Lack of consent for a script remains lack of consent.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Verify
+- **Scope:** Only one UI text gather pass. The skill is not for inventing translations. Out of scope: new locales, translation, the whole project, a commandlet without consent.
+- **Criterion:** The note ends with the line `CCGS_UI LOCGATHER` from an existing pass, or the verdict "pass not performed / no consent / input missing".
+- **Large task:**
+  1. Determine whether a Localization Dashboard or GatherText result already exists for the indicated slice. **Point criterion:** The existence of a result is confirmed by a file or marked as missing.
+     A failed point starts over. The next point waits.
+  2. If a result exists, verify whether it covers the indicated UI slice. If it does not exist, do not run a gather without consent. **Point criterion:** Lack of consent stops the script. A missing result is not replaced by a manual translation.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_UI LOCGATHER` or an explicit gap. **Point criterion:** No new translations are created.
+     A failed point starts over. The next point waits.
 
-## P-localization-lead-05 — Porównanie napisów dźwięku z przygotowaniem locale
+## P-localization-lead-03 — Check of UI text in FText and string tables
 
 - **Agent:** `localization-lead`
-- **Skill:** `ue-audio-subtitles` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący zestaw napisów albo zamkniętych podpisów pod wskazanym dźwiękiem oraz, jeśli jest, istniejąca tabela locale.
-- **Miejsce:** Wskazany w zadaniu istniejący asset napisów albo plik podpisów.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Porównaj
-- **Zakres:** Tylko wskazany zestaw napisów wobec przygotowania do locale (klucze, timing, flaga `UEngine::bSubtitlesEnabled`, jeśli jest). Poza zakresem: tłumaczenie treści, nowy dialog, cały film.
-- **Kryterium:** Raport pokazuje, czy napisy są gotowe do zbierania locale (klucz, timing, brak twardego języka w assetcie), bez tworzenia tłumaczeń.
-- **Duże zadanie:**
-  1. Spisz istniejące podpisy, timing i ewentualne klucze. **Kryterium punktu:** Lista pochodzi z assetu albo pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Porównaj je z wymaganiami przygotowania do locale, bez tłumaczenia. **Kryterium punktu:** Każda luka dotyczy klucza, timingu albo twardego tekstu, nie nowej kwestii.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz wynik, bez edycji assetu i bez nowych locale. **Kryterium punktu:** Asset zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-ui-string-tables` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An indicated existing widget, C++ file, or `UStringTable` asset with player-facing text.
+- **Place:** An existing widget, source file, or string table indicated in the task.
+- **Context:** The result must agree with `PROJECT_TRUTH.md`. An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated slice: whether player text is in `FText` or in `UStringTable`. Out of scope: running GatherText, translations, the whole UI.
+- **Criterion:** The report ends with the line `CCGS_UI STRINGS` or a list of hardcoded strings in the indicated slice. No text is translated.
+- **Large task:**
+  1. Record the player-facing texts in the indicated slice and their type (`FText`, table, hardcoded string). **Point criterion:** Every item has a place in the file or in the asset.
+     A failed point starts over. The next point waits.
+  2. Check agreement with the skill, without running commandlets. **Point criterion:** No new keys appear without a source in the slice.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_UI STRINGS` or a list of departures for confirmation. **Point criterion:** Files are not edited in this run.
+     A failed point starts over. The next point waits.
+
+## P-localization-lead-04 — Check of dialogue text on the track of one sequencer
+
+- **Agent:** `localization-lead`
+- **Skill:** `ue-cine-dialogue-subtitles` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing sequence with text or a dialogue path, indicated in the task.
+- **Place:** An existing sequence (Level Sequence) indicated in the task, or its existing record.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Record
+- **Scope:** Only the indicated sequence: the text and audio tracks described in the skill (`UMovieSceneTextTrack`, `UMovieSceneTextSection`, `UMovieSceneAudioSection`). Out of scope: new translations, new dialogue, the whole film, inventing types outside the skill.
+- **Criterion:** The list of lines and timings comes from the existing sequence. The line `CCGS_CINE DIAL` or an explicit lack of data ends the work. No line is added.
+- **Large task:**
+  1. Record the existing text and audio sections on the track of the indicated sequence. **Point criterion:** The list comes from the sequence. A missing track is explicit.
+     A failed point starts over. The next point waits.
+  2. Mark which lines have timing and which are empty, using only types from the skill. **Point criterion:** No types appear outside the skill.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_CINE DIAL` or the lack of data, without editing the sequence. **Point criterion:** The sequence stays untouched.
+     A failed point starts over. The next point waits.
+
+## P-localization-lead-05 — Comparison of audio subtitles with locale preparation
+
+- **Agent:** `localization-lead`
+- **Skill:** `ue-audio-subtitles` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing set of subtitles or closed captions under the indicated sound and, if it exists, an existing locale table.
+- **Place:** An existing subtitle asset or caption file indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Compare
+- **Scope:** Only the indicated subtitle set against locale preparation (keys, timing, the `UEngine::bSubtitlesEnabled` flag, if it is present). Out of scope: translating content, new dialogue, the whole film.
+- **Criterion:** The report shows whether the subtitles are ready for locale gathering (key, timing, no hardcoded language in the asset), without creating translations.
+- **Large task:**
+  1. Record the existing captions, timing, and any keys. **Point criterion:** The list comes from the asset or the file.
+     A failed point starts over. The next point waits.
+  2. Compare them with the locale-preparation requirements, without translating. **Point criterion:** Every gap concerns a key, timing, or hardcoded text, not a new line.
+     A failed point starts over. The next point waits.
+  3. Record the result, without editing the asset and without new locales. **Point criterion:** The asset stays untouched.
+     A failed point starts over. The next point waits.

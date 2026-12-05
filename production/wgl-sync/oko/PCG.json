@@ -1,0 +1,2372 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "PCG",
+  "function_count": 394,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UPCGAssetExporter",
+      "function": "BP_GetAssetType",
+      "header": "PCGAssetExporter.h"
+    },
+    {
+      "n": 2,
+      "class": "UPCGAssetExporter",
+      "function": "BP_ExportToAsset",
+      "header": "PCGAssetExporter.h"
+    },
+    {
+      "n": 3,
+      "class": "UPCGAssetExporterUtils",
+      "function": "CreateAsset",
+      "header": "PCGAssetExporterUtils.h"
+    },
+    {
+      "n": 4,
+      "class": "UPCGComponent",
+      "function": "SetGraph",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 5,
+      "class": "UPCGComponent",
+      "function": "AddToManagedResources",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 6,
+      "class": "UPCGComponent",
+      "function": "AddComponentsToManagedResources",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 7,
+      "class": "UPCGComponent",
+      "function": "AddActorsToManagedResources",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 8,
+      "class": "UPCGComponent",
+      "function": "GenerateLocal",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 9,
+      "class": "UPCGComponent",
+      "function": "CleanupLocal",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 10,
+      "class": "UPCGComponent",
+      "function": "Generate",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 11,
+      "class": "UPCGComponent",
+      "function": "Cleanup",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 12,
+      "class": "UPCGComponent",
+      "function": "NotifyPropertiesChangedFromBlueprint",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 13,
+      "class": "UPCGComponent",
+      "function": "ClearPCGLink",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 14,
+      "class": "UPCGComponent",
+      "function": "SetEditingMode",
+      "header": "PCGComponent.h"
+    },
+    {
+      "n": 15,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetTypedInputs",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 16,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetTypedInputsByPin",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 17,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetTypedInputsByPinLabel",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 18,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetTypedInputsByTag",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 19,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "AddToCollection",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 20,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetInputs",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 21,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetInputsByPinLabel",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 22,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetInputsByTag",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 23,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetParams",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 24,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetParamsByPinLabel",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 25,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetParamsByTag",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 26,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "GetAllSettings",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 27,
+      "class": "UPCGDataFunctionLibrary",
+      "function": "BreakTaggedData",
+      "header": "PCGData.h"
+    },
+    {
+      "n": 28,
+      "class": "UPCGGraphInterface",
+      "function": "GetMutablePCGGraph",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 29,
+      "class": "UPCGGraphInterface",
+      "function": "GetConstPCGGraph",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 30,
+      "class": "UPCGGraph",
+      "function": "AddNodeOfType",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 31,
+      "class": "UPCGGraph",
+      "function": "AddNodeInstance",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 32,
+      "class": "UPCGGraph",
+      "function": "AddNodeCopy",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 33,
+      "class": "UPCGGraph",
+      "function": "RemoveNode",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 34,
+      "class": "UPCGGraph",
+      "function": "RemoveNodes",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 35,
+      "class": "UPCGGraph",
+      "function": "AddEdge",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 36,
+      "class": "UPCGGraph",
+      "function": "RemoveEdge",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 37,
+      "class": "UPCGGraph",
+      "function": "ForceNotificationForEditor",
+      "header": "PCGGraph.h"
+    },
+    {
+      "n": 38,
+      "class": "UPCGNode",
+      "function": "GetGraph",
+      "header": "PCGNode.h"
+    },
+    {
+      "n": 39,
+      "class": "UPCGNode",
+      "function": "AddEdgeTo",
+      "header": "PCGNode.h"
+    },
+    {
+      "n": 40,
+      "class": "UPCGNode",
+      "function": "RemoveEdgeTo",
+      "header": "PCGNode.h"
+    },
+    {
+      "n": 41,
+      "class": "UPCGNode",
+      "function": "GetSettings",
+      "header": "PCGNode.h"
+    },
+    {
+      "n": 42,
+      "class": "UPCGNode",
+      "function": "GetNodePosition",
+      "header": "PCGNode.h"
+    },
+    {
+      "n": 43,
+      "class": "UPCGNode",
+      "function": "SetNodePosition",
+      "header": "PCGNode.h"
+    },
+    {
+      "n": 44,
+      "class": "UPCGParamData",
+      "function": "FindMetadataKey",
+      "header": "PCGParamData.h"
+    },
+    {
+      "n": 45,
+      "class": "UPCGParamData",
+      "function": "FindOrAddMetadataKey",
+      "header": "PCGParamData.h"
+    },
+    {
+      "n": 46,
+      "class": "UPCGParamData",
+      "function": "K2_FilterParamsByName",
+      "header": "PCGParamData.h"
+    },
+    {
+      "n": 47,
+      "class": "UPCGParamData",
+      "function": "K2_FilterParamsByKey",
+      "header": "PCGParamData.h"
+    },
+    {
+      "n": 48,
+      "class": "UPCGBlueprintPinHelpers",
+      "function": "GetCorrespondingDataType",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 49,
+      "class": "UPCGBlueprintPinHelpers",
+      "function": "MakePinProperty",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 50,
+      "class": "UPCGBlueprintPinHelpers",
+      "function": "IsOfType",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 51,
+      "class": "UPCGBlueprintPinHelpers",
+      "function": "IsExactlySameType",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 52,
+      "class": "UPCGPin",
+      "function": "GetTooltip",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 53,
+      "class": "UPCGPin",
+      "function": "SetTooltip",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 54,
+      "class": "UPCGPin",
+      "function": "IsConnected",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 55,
+      "class": "UPCGPin",
+      "function": "IsOutputPin",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 56,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "AllowsMultipleConnections",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 57,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "SetAllowMultipleConnections",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 58,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "IsAdvancedPin",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 59,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "SetAdvancedPin",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 60,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "IsRequiredPin",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 61,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "SetRequiredPin",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 62,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "IsNormalPin",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 63,
+      "class": "UPCGPinPropertiesBlueprintHelpers",
+      "function": "SetNormalPin",
+      "header": "PCGPin.h"
+    },
+    {
+      "n": 64,
+      "class": "UPCGSettings",
+      "function": "GetTypeUnionIDOfIncidentEdges",
+      "header": "PCGSettings.h"
+    },
+    {
+      "n": 65,
+      "class": "UPCGSettings",
+      "function": "BP_GetTypeUnionOfIncidentEdges",
+      "header": "PCGSettings.h"
+    },
+    {
+      "n": 66,
+      "class": "UPCGBasePointData",
+      "function": "GetNumPoints",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 67,
+      "class": "UPCGBasePointData",
+      "function": "SetNumPoints",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 68,
+      "class": "UPCGBasePointData",
+      "function": "BP_AllocateProperties",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 69,
+      "class": "UPCGBasePointData",
+      "function": "SetTransform",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 70,
+      "class": "UPCGBasePointData",
+      "function": "SetDensity",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 71,
+      "class": "UPCGBasePointData",
+      "function": "SetBoundsMin",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 72,
+      "class": "UPCGBasePointData",
+      "function": "SetBoundsMax",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 73,
+      "class": "UPCGBasePointData",
+      "function": "SetColor",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 74,
+      "class": "UPCGBasePointData",
+      "function": "SetSteepness",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 75,
+      "class": "UPCGBasePointData",
+      "function": "SetSeed",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 76,
+      "class": "UPCGBasePointData",
+      "function": "SetMetadataEntry",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 77,
+      "class": "UPCGBasePointData",
+      "function": "SetExtents",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 78,
+      "class": "UPCGBasePointData",
+      "function": "SetLocalCenter",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 79,
+      "class": "UPCGBasePointData",
+      "function": "GetTransform",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 80,
+      "class": "UPCGBasePointData",
+      "function": "GetDensity",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 81,
+      "class": "UPCGBasePointData",
+      "function": "GetBoundsMin",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 82,
+      "class": "UPCGBasePointData",
+      "function": "GetBoundsMax",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 83,
+      "class": "UPCGBasePointData",
+      "function": "GetColor",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 84,
+      "class": "UPCGBasePointData",
+      "function": "GetSteepness",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 85,
+      "class": "UPCGBasePointData",
+      "function": "GetSeed",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 86,
+      "class": "UPCGBasePointData",
+      "function": "GetMetadataEntry",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 87,
+      "class": "UPCGBasePointData",
+      "function": "GetDensityBounds",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 88,
+      "class": "UPCGBasePointData",
+      "function": "GetLocalDensityBounds",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 89,
+      "class": "UPCGBasePointData",
+      "function": "GetLocalBounds",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 90,
+      "class": "UPCGBasePointData",
+      "function": "GetLocalCenter",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 91,
+      "class": "UPCGBasePointData",
+      "function": "GetExtents",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 92,
+      "class": "UPCGBasePointData",
+      "function": "GetScaledExtents",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 93,
+      "class": "UPCGBasePointData",
+      "function": "GetLocalSize",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 94,
+      "class": "UPCGBasePointData",
+      "function": "GetScaledLocalSize",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 95,
+      "class": "UPCGBasePointData",
+      "function": "BP_SetPointsFrom",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 96,
+      "class": "UPCGBasePointData",
+      "function": "GetTransformValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 97,
+      "class": "UPCGBasePointData",
+      "function": "GetDensityValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 98,
+      "class": "UPCGBasePointData",
+      "function": "GetBoundsMinValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 99,
+      "class": "UPCGBasePointData",
+      "function": "GetBoundsMaxValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 100,
+      "class": "UPCGBasePointData",
+      "function": "GetColorValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 101,
+      "class": "UPCGBasePointData",
+      "function": "GetSteepnessValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 102,
+      "class": "UPCGBasePointData",
+      "function": "GetSeedValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 103,
+      "class": "UPCGBasePointData",
+      "function": "GetMetadataEntryValuesFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 104,
+      "class": "UPCGBasePointData",
+      "function": "SetTransformValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 105,
+      "class": "UPCGBasePointData",
+      "function": "SetDensityValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 106,
+      "class": "UPCGBasePointData",
+      "function": "SetBoundsMinValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 107,
+      "class": "UPCGBasePointData",
+      "function": "SetBoundsMaxValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 108,
+      "class": "UPCGBasePointData",
+      "function": "SetColorValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 109,
+      "class": "UPCGBasePointData",
+      "function": "SetSteepnessValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 110,
+      "class": "UPCGBasePointData",
+      "function": "SetSeedValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 111,
+      "class": "UPCGBasePointData",
+      "function": "SetMetadataEntryValuesOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 112,
+      "class": "UPCGBasePointData",
+      "function": "GetPointFromRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 113,
+      "class": "UPCGBasePointData",
+      "function": "SetPointOnRange",
+      "header": "PCGBasePointData.h"
+    },
+    {
+      "n": 114,
+      "class": "UPCGDifferenceData",
+      "function": "Initialize",
+      "header": "PCGDifferenceData.h"
+    },
+    {
+      "n": 115,
+      "class": "UPCGDifferenceData",
+      "function": "K2_AddDifference",
+      "header": "PCGDifferenceData.h"
+    },
+    {
+      "n": 116,
+      "class": "UPCGDifferenceData",
+      "function": "SetDensityFunction",
+      "header": "PCGDifferenceData.h"
+    },
+    {
+      "n": 117,
+      "class": "UPCGDynamicMeshData",
+      "function": "K2_Initialize",
+      "header": "PCGDynamicMeshData.h"
+    },
+    {
+      "n": 118,
+      "class": "UPCGDynamicMeshData",
+      "function": "SetMaterials",
+      "header": "PCGDynamicMeshData.h"
+    },
+    {
+      "n": 119,
+      "class": "UPCGIntersectionData",
+      "function": "Initialize",
+      "header": "PCGIntersectionData.h"
+    },
+    {
+      "n": 120,
+      "class": "UPCGPointData",
+      "function": "GetPoint",
+      "header": "PCGPointData.h"
+    },
+    {
+      "n": 121,
+      "class": "UPCGPointData",
+      "function": "SetPoints",
+      "header": "PCGPointData.h"
+    },
+    {
+      "n": 122,
+      "class": "UPCGPolyLineData",
+      "function": "GetNumSegments",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 123,
+      "class": "UPCGPolyLineData",
+      "function": "GetNumVertices",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 124,
+      "class": "UPCGPolyLineData",
+      "function": "GetSegmentLength",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 125,
+      "class": "UPCGPolyLineData",
+      "function": "GetLength",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 126,
+      "class": "UPCGPolyLineData",
+      "function": "K2_GetTransformAtDistance",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 127,
+      "class": "UPCGPolyLineData",
+      "function": "GetLocationAtDistance",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 128,
+      "class": "UPCGPolyLineData",
+      "function": "GetAlphaAtDistance",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 129,
+      "class": "UPCGPolyLineData",
+      "function": "GetInputKeyAtAlpha",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 130,
+      "class": "UPCGPolyLineData",
+      "function": "GetTangentsAtSegmentStart",
+      "header": "PCGPolyLineData.h"
+    },
+    {
+      "n": 131,
+      "class": "UPCGRenderTargetData",
+      "function": "Initialize",
+      "header": "PCGRenderTargetData.h"
+    },
+    {
+      "n": 132,
+      "class": "UPCGSpatialData",
+      "function": "GetDimension",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 133,
+      "class": "UPCGSpatialData",
+      "function": "GetBounds",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 134,
+      "class": "UPCGSpatialData",
+      "function": "GetStrictBounds",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 135,
+      "class": "UPCGSpatialData",
+      "function": "GetNormal",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 136,
+      "class": "UPCGSpatialData",
+      "function": "GetDensityAtPosition",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 137,
+      "class": "UPCGSpatialData",
+      "function": "ToPointData",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 138,
+      "class": "UPCGSpatialData",
+      "function": "ToPointDataWithContext",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 139,
+      "class": "UPCGSpatialData",
+      "function": "ToBasePointDataWithContext",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 140,
+      "class": "UPCGSpatialData",
+      "function": "K2_SamplePoint",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 141,
+      "class": "UPCGSpatialData",
+      "function": "K2_ProjectPoint",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 142,
+      "class": "UPCGSpatialData",
+      "function": "K2_IntersectWith",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 143,
+      "class": "UPCGSpatialData",
+      "function": "K2_ProjectOn",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 144,
+      "class": "UPCGSpatialData",
+      "function": "K2_UnionWith",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 145,
+      "class": "UPCGSpatialData",
+      "function": "K2_Subtract",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 146,
+      "class": "UPCGSpatialData",
+      "function": "CreateEmptyMetadata",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 147,
+      "class": "UPCGSpatialData",
+      "function": "InitializeFromData",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 148,
+      "class": "UPCGSpatialData",
+      "function": "InitializeFromDataWithParams",
+      "header": "PCGSpatialData.h"
+    },
+    {
+      "n": 149,
+      "class": "UPCGSplineData",
+      "function": "Initialize",
+      "header": "PCGSplineData.h"
+    },
+    {
+      "n": 150,
+      "class": "UPCGSplineData",
+      "function": "K2_Initialize",
+      "header": "PCGSplineData.h"
+    },
+    {
+      "n": 151,
+      "class": "UPCGSplineData",
+      "function": "GetSplinePoints",
+      "header": "PCGSplineData.h"
+    },
+    {
+      "n": 152,
+      "class": "UPCGSplineData",
+      "function": "GetMetadataEntryKeysForSplinePoints",
+      "header": "PCGSplineData.h"
+    },
+    {
+      "n": 153,
+      "class": "UPCGUnionData",
+      "function": "Initialize",
+      "header": "PCGUnionData.h"
+    },
+    {
+      "n": 154,
+      "class": "UPCGUnionData",
+      "function": "AddData",
+      "header": "PCGUnionData.h"
+    },
+    {
+      "n": 155,
+      "class": "UPCGDataTypeIdentifierHelpers",
+      "function": "GetIdentifierFromClass",
+      "header": "PCGDataTypeIdentifier.h"
+    },
+    {
+      "n": 156,
+      "class": "UPCGDataTypeIdentifierHelpers",
+      "function": "GetIdentifierFromLegacyType",
+      "header": "PCGDataTypeIdentifier.h"
+    },
+    {
+      "n": 157,
+      "class": "UPCGDataTypeIdentifierHelpers",
+      "function": "IsValid",
+      "header": "PCGDataTypeIdentifier.h"
+    },
+    {
+      "n": 158,
+      "class": "UPCGDataTypeIdentifierHelpers",
+      "function": "IsComposition",
+      "header": "PCGDataTypeIdentifier.h"
+    },
+    {
+      "n": 159,
+      "class": "UPCGDataTypeIdentifierHelpers",
+      "function": "IsSameType",
+      "header": "PCGDataTypeIdentifier.h"
+    },
+    {
+      "n": 160,
+      "class": "UPCGDataTypeIdentifierHelpers",
+      "function": "IsIdentical",
+      "header": "PCGDataTypeIdentifier.h"
+    },
+    {
+      "n": 161,
+      "class": "UPCGBlueprintSettings",
+      "function": "SetElementType",
+      "header": "PCGExecuteBlueprint.h"
+    },
+    {
+      "n": 162,
+      "class": "UPCGBlueprintSettings",
+      "function": "SetBlueprintElementType",
+      "header": "PCGExecuteBlueprint.h"
+    },
+    {
+      "n": 163,
+      "class": "UPCGPointMatchAndSetSettings",
+      "function": "SetMatchAndSetType",
+      "header": "PCGPointMatchAndSet.h"
+    },
+    {
+      "n": 164,
+      "class": "UPCGSkinnedMeshSpawnerSettings",
+      "function": "SetInstancePackerType",
+      "header": "PCGSkinnedMeshSpawner.h"
+    },
+    {
+      "n": 165,
+      "class": "UPCGStaticMeshSpawnerSettings",
+      "function": "SetMeshSelectorType",
+      "header": "PCGStaticMeshSpawner.h"
+    },
+    {
+      "n": 166,
+      "class": "UPCGStaticMeshSpawnerSettings",
+      "function": "SetInstancePackerType",
+      "header": "PCGStaticMeshSpawner.h"
+    },
+    {
+      "n": 167,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "Execute",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 168,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "NodeTitleOverride",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 169,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "NodeColorOverride",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 170,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "NodeTypeOverride",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 171,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "DynamicPinTypesOverride",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 172,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "IsCacheableOverride",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 173,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "CustomInputLabels",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 174,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "CustomOutputLabels",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 175,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "GetInputPins",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 176,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "GetOutputPins",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 177,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "GetInputPinByLabel",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 178,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "GetOutputPinByLabel",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 179,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "GetSeedWithContext",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 180,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "GetRandomStreamWithContext",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 181,
+      "class": "UPCGBlueprintBaseElement",
+      "function": "GetContextHandle",
+      "header": "PCGBlueprintBaseElement.h"
+    },
+    {
+      "n": 182,
+      "class": "UPCGBlueprintElement",
+      "function": "ExecuteWithContext",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 183,
+      "class": "UPCGBlueprintElement",
+      "function": "PointLoop",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 184,
+      "class": "UPCGBlueprintElement",
+      "function": "VariableLoop",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 185,
+      "class": "UPCGBlueprintElement",
+      "function": "NestedLoop",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 186,
+      "class": "UPCGBlueprintElement",
+      "function": "IterationLoop",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 187,
+      "class": "UPCGBlueprintElement",
+      "function": "GetRandomStream",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 188,
+      "class": "UPCGBlueprintElement",
+      "function": "GetSeed",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 189,
+      "class": "UPCGBlueprintElement",
+      "function": "GetContext",
+      "header": "PCGBlueprintDeprecatedElement.h"
+    },
+    {
+      "n": 190,
+      "class": "UPCGBlueprintPointProcessorElement",
+      "function": "PointLoop",
+      "header": "PCGBlueprintPointProcessorElement.h"
+    },
+    {
+      "n": 191,
+      "class": "UPCGBlueprintPointProcessorElement",
+      "function": "PointLoopInitialize",
+      "header": "PCGBlueprintPointProcessorElement.h"
+    },
+    {
+      "n": 192,
+      "class": "UPCGBlueprintPointProcessorElement",
+      "function": "IterationLoop",
+      "header": "PCGBlueprintPointProcessorElement.h"
+    },
+    {
+      "n": 193,
+      "class": "UPCGBlueprintPointProcessorElement",
+      "function": "IterationLoopInitialize",
+      "header": "PCGBlueprintPointProcessorElement.h"
+    },
+    {
+      "n": 194,
+      "class": "APCGPartitionActor",
+      "function": "BP_GetPCGGridSize",
+      "header": "PCGPartitionActor.h"
+    },
+    {
+      "n": 195,
+      "class": "APCGPartitionActor",
+      "function": "GetLocalComponent",
+      "header": "PCGPartitionActor.h"
+    },
+    {
+      "n": 196,
+      "class": "APCGPartitionActor",
+      "function": "GetOriginalComponent",
+      "header": "PCGPartitionActor.h"
+    },
+    {
+      "n": 197,
+      "class": "UPCGGenerateGraphAsync",
+      "function": "GenerateGraphAsync",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 198,
+      "class": "UPCGBlueprintHelpers",
+      "function": "ComputeSeedFromPosition",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 199,
+      "class": "UPCGBlueprintHelpers",
+      "function": "SetSeedFromPosition",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 200,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetRandomStreamFromPoint",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 201,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetRandomStreamFromTwoPoints",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 202,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetSettings",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 203,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetSettingsWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 204,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetActorData",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 205,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetActorDataWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 206,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetInputData",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 207,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetInputDataWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 208,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetComponent",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 209,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetComponentWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 210,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetOriginalComponent",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 211,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetOriginalComponentWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 212,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetTargetActor",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 213,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetTargetActorWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 214,
+      "class": "UPCGBlueprintHelpers",
+      "function": "SetExtents",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 215,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetExtents",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 216,
+      "class": "UPCGBlueprintHelpers",
+      "function": "SetLocalCenter",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 217,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetLocalCenter",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 218,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetTransformedBounds",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 219,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetActorBoundsPCG",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 220,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetActorLocalBoundsPCG",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 221,
+      "class": "UPCGBlueprintHelpers",
+      "function": "CreatePCGDataFromActor",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 222,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetInterpolatedPCGLandscapeLayerWeights",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 223,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetTaskId",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 224,
+      "class": "UPCGBlueprintHelpers",
+      "function": "GetTaskIdWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 225,
+      "class": "UPCGBlueprintHelpers",
+      "function": "FlushPCGCache",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 226,
+      "class": "UPCGBlueprintHelpers",
+      "function": "RefreshPCGRuntimeComponent",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 227,
+      "class": "UPCGBlueprintHelpers",
+      "function": "DuplicateData",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 228,
+      "class": "UPCGBlueprintHelpers",
+      "function": "DuplicateDataWithContext",
+      "header": "PCGBlueprintHelpers.h"
+    },
+    {
+      "n": 229,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "IsOverridden",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 230,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetFloatParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 231,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetDoubleParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 232,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetBoolParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 233,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetByteParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 234,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetInt32Parameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 235,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetInt64Parameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 236,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetNameParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 237,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetStringParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 238,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetEnumParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 239,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetSoftObjectPathParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 240,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetSoftObjectParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 241,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetSoftClassParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 242,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetObjectParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 243,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetClassParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 244,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetVectorParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 245,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetRotatorParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 246,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetTransformParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 247,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetVector4Parameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 248,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetVector2DParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 249,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "GetQuaternionParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 250,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetFloatParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 251,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetDoubleParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 252,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetBoolParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 253,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetByteParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 254,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetInt32Parameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 255,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetInt64Parameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 256,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetNameParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 257,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetStringParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 258,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetEnumParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 259,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetSoftObjectPathParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 260,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetSoftObjectParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 261,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetSoftClassParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 262,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetObjectParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 263,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetClassParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 264,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetVectorParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 265,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetRotatorParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 266,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetTransformParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 267,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetVector4Parameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 268,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetVector2DParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 269,
+      "class": "UPCGGraphParametersHelpers",
+      "function": "SetQuaternionParameter",
+      "header": "PCGGraphParametersHelpers.h"
+    },
+    {
+      "n": 270,
+      "class": "UPCGInstanceDataPackerBase",
+      "function": "PackInstances",
+      "header": "PCGInstanceDataPackerBase.h"
+    },
+    {
+      "n": 271,
+      "class": "UPCGInstanceDataPackerBase",
+      "function": "AddTypeToPacking",
+      "header": "PCGInstanceDataPackerBase.h"
+    },
+    {
+      "n": 272,
+      "class": "UPCGInstanceDataPackerBase",
+      "function": "PackCustomDataFromAttributes",
+      "header": "PCGInstanceDataPackerBase.h"
+    },
+    {
+      "n": 273,
+      "class": "UPCGSkinnedMeshInstanceDataPackerBase",
+      "function": "PackInstances",
+      "header": "PCGSkinnedMeshInstanceDataPackerBase.h"
+    },
+    {
+      "n": 274,
+      "class": "UPCGSkinnedMeshInstanceDataPackerBase",
+      "function": "AddTypeToPacking",
+      "header": "PCGSkinnedMeshInstanceDataPackerBase.h"
+    },
+    {
+      "n": 275,
+      "class": "UPCGSkinnedMeshInstanceDataPackerBase",
+      "function": "PackCustomDataFromAttributes",
+      "header": "PCGSkinnedMeshInstanceDataPackerBase.h"
+    },
+    {
+      "n": 276,
+      "class": "UPCGMatchAndSetBase",
+      "function": "ValidatePreconditions",
+      "header": "PCGMatchAndSetBase.h"
+    },
+    {
+      "n": 277,
+      "class": "UPCGMatchAndSetBase",
+      "function": "MatchAndSet",
+      "header": "PCGMatchAndSetBase.h"
+    },
+    {
+      "n": 278,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "SetPointProperty",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 279,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "SetAttributeName",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 280,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "SetPropertyName",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 281,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "SetExtraProperty",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 282,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "SetDomainName",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 283,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetSelection",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 284,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetPointProperty",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 285,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetAttributeName",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 286,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetPropertyName",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 287,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetDomainName",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 288,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetExtraProperty",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 289,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetExtraNames",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 290,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "GetName",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 291,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "CopyAndFixLast",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 292,
+      "class": "UPCGAttributePropertySelectorBlueprintHelpers",
+      "function": "CopyAndFixSource",
+      "header": "PCGAttributePropertySelector.h"
+    },
+    {
+      "n": 293,
+      "class": "UPCGMetadata",
+      "function": "Initialize",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 294,
+      "class": "UPCGMetadata",
+      "function": "InitializeWithAttributeFilter",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 295,
+      "class": "UPCGMetadata",
+      "function": "AddAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 296,
+      "class": "UPCGMetadata",
+      "function": "AddAttributesFiltered",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 297,
+      "class": "UPCGMetadata",
+      "function": "BP_AddAttribute",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 298,
+      "class": "UPCGMetadata",
+      "function": "CopyAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 299,
+      "class": "UPCGMetadata",
+      "function": "BP_CopyAttribute",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 300,
+      "class": "UPCGMetadata",
+      "function": "Flatten",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 301,
+      "class": "UPCGMetadata",
+      "function": "BP_HasAttribute",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 302,
+      "class": "UPCGMetadata",
+      "function": "HasCommonAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 303,
+      "class": "UPCGMetadata",
+      "function": "GetAttributeCount",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 304,
+      "class": "UPCGMetadata",
+      "function": "GetAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 305,
+      "class": "UPCGMetadata",
+      "function": "BP_DeleteAttribute",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 306,
+      "class": "UPCGMetadata",
+      "function": "BP_CopyExistingAttribute",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 307,
+      "class": "UPCGMetadata",
+      "function": "BP_RenameAttribute",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 308,
+      "class": "UPCGMetadata",
+      "function": "BP_ClearAttribute",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 309,
+      "class": "UPCGMetadata",
+      "function": "AddEntry",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 310,
+      "class": "UPCGMetadata",
+      "function": "MergeAttributesByKey",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 311,
+      "class": "UPCGMetadata",
+      "function": "ResetWeightedAttributesByKey",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 312,
+      "class": "UPCGMetadata",
+      "function": "AccumulateWeightedAttributesByKey",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 313,
+      "class": "UPCGMetadata",
+      "function": "SetAttributesByKey",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 314,
+      "class": "UPCGMetadata",
+      "function": "MergePointAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 315,
+      "class": "UPCGMetadata",
+      "function": "SetPointAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 316,
+      "class": "UPCGMetadata",
+      "function": "ResetPointWeightedAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 317,
+      "class": "UPCGMetadata",
+      "function": "AccumulatePointWeightedAttributes",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 318,
+      "class": "UPCGMetadata",
+      "function": "GetItemCountForChild",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 319,
+      "class": "UPCGMetadata",
+      "function": "K2_InitializeAsCopy",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 320,
+      "class": "UPCGMetadata",
+      "function": "K2_InitializeAsCopyWithAttributeFilter",
+      "header": "PCGMetadata.h"
+    },
+    {
+      "n": 321,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetInteger32AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 322,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetInteger32AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 323,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetInteger64AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 324,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetInteger64AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 325,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetFloatAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 326,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetFloatAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 327,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetDoubleAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 328,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetDoubleAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 329,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetVectorAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 330,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetVectorAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 331,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetVector4AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 332,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetVector4AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 333,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetVector2AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 334,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetVector2AttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 335,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetRotatorAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 336,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetRotatorAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 337,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetQuatAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 338,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetQuatAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 339,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetTransformAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 340,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetTransformAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 341,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetStringAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 342,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetStringAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 343,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetBoolAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 344,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetBoolAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 345,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetSoftObjectPathAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 346,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetSoftObjectPathAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 347,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetSoftClassPathAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 348,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetSoftClassPathAttributeByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 349,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetAttributeFromPropertyByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 350,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "HasAttributeSetByMetadataKey",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 351,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "CopyPoint",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 352,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "InitializeMetadata",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 353,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetInteger32Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 354,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetInteger32Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 355,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetInteger64Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 356,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetInteger64Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 357,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetFloatAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 358,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetFloatAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 359,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetDoubleAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 360,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetDoubleAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 361,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetVectorAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 362,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetVectorAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 363,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetVector4Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 364,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetVector4Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 365,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetVector2Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 366,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetVector2Attribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 367,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetRotatorAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 368,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetRotatorAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 369,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetQuatAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 370,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetQuatAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 371,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetTransformAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 372,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetTransformAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 373,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetStringAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 374,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetStringAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 375,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetNameAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 376,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetNameAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 377,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetBoolAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 378,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetBoolAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 379,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetSoftObjectPathAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 380,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetSoftObjectPathAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 381,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "GetSoftClassPathAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 382,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "SetSoftClassPathAttribute",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 383,
+      "class": "UPCGMetadataAccessorHelpers",
+      "function": "HasAttributeSet",
+      "header": "PCGMetadataAccessor.h"
+    },
+    {
+      "n": 384,
+      "class": "UPCGOctreeQueries",
+      "function": "GetPointsInsideBounds",
+      "header": "PCGOctreeQueries.h"
+    },
+    {
+      "n": 385,
+      "class": "UPCGOctreeQueries",
+      "function": "GetPointsInsideSphere",
+      "header": "PCGOctreeQueries.h"
+    },
+    {
+      "n": 386,
+      "class": "UPCGOctreeQueries",
+      "function": "GetClosestPoint",
+      "header": "PCGOctreeQueries.h"
+    },
+    {
+      "n": 387,
+      "class": "UPCGOctreeQueries",
+      "function": "GetClosestPointFromOtherPoint",
+      "header": "PCGOctreeQueries.h"
+    },
+    {
+      "n": 388,
+      "class": "UPCGOctreeQueries",
+      "function": "GetFarthestPoint",
+      "header": "PCGOctreeQueries.h"
+    },
+    {
+      "n": 389,
+      "class": "UPCGOctreeQueries",
+      "function": "GetFarthestPointFromOtherPoint",
+      "header": "PCGOctreeQueries.h"
+    },
+    {
+      "n": 390,
+      "class": "UPCGDeterminismTestBlueprintBase",
+      "function": "ExecuteTest",
+      "header": "PCGDeterminismTestBlueprintBase.h"
+    },
+    {
+      "n": 391,
+      "class": "UPCGLevelToAsset",
+      "function": "BP_ExportWorld",
+      "header": "PCGLevelToAsset.h"
+    },
+    {
+      "n": 392,
+      "class": "UPCGLevelToAsset",
+      "function": "SetWorld",
+      "header": "PCGLevelToAsset.h"
+    },
+    {
+      "n": 393,
+      "class": "UPCGLevelToAsset",
+      "function": "SetWorldObject",
+      "header": "PCGLevelToAsset.h"
+    },
+    {
+      "n": 394,
+      "class": "UPCGLevelToAsset",
+      "function": "GetWorld",
+      "header": "PCGLevelToAsset.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

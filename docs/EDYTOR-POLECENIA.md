@@ -1,49 +1,49 @@
-# Katalog edytora
+# Editor catalog
 
-Sprawdzenie z 15 listopada 2026. Katalog poleceń `cfa` nie jest zainstalowany.
+Checked on 15 November 2026. The `cfa` command catalog is not installed.
 
-To jeden zrzut CodeFizz Editor Agent: polecenia planów oraz samouczki materiału, Niagara, szkieletu sterowania, animacji, MetaSound i Sound Cue. CodeFizz zostaje poza zestawem. Opis tamtej odmowy: [UNREALMCP.md](UNREALMCP.md). Reguły planu z poprzedniego katalogu zostają w [BLUEPRINT-POLECENIA.md](BLUEPRINT-POLECENIA.md). Edycja, gdy dyrekcja ją zleci, idzie przez UnrealClaude. Zgoda na skrypty zostaje wyłączona. Dźwięk zostaje u `audio-director`.
+This is one dump of CodeFizz Editor Agent: Blueprint commands and tutorials for material, Niagara, Control Rig, animation, MetaSound, and Sound Cue. CodeFizz stays outside the kit. The description of that refusal: [UNREALMCP.md](UNREALMCP.md). Blueprint rules from the previous catalog stay in [BLUEPRINT-POLECENIA.md](BLUEPRINT-POLECENIA.md). An edit, when direction assigns it, goes through UnrealClaude. Script consent stays off. Sound stays with `audio-director`.
 
-## Co zostaje
+## What stays
 
-Zostają reguły edytora na linii 5.8 (UE 5.8.4). Nie powstaje z nich żaden zasób.
+Editor rules on the 5.8 line (UE 5.8.4) stay. No asset is created from them.
 
-Plan, właściciel `ue-blueprint-specialist`:
+Blueprint, owner `ue-blueprint-specialist`:
 
-- Komponent zadeklarowany w C++ albo w nadrzędnym Blueprint nie daje się usunąć ani przepiąć z poziomu dziecka. Usunięcie węzła w drzewie komponentów Blueprint podnosi jego dzieci do rodzica. Komponent dodany tylko na umieszczonym aktorze nie siedzi w obiekcie domyślnym klasy.
-- Główny komponent jest komponentem sceny.
-- Zmienna lokalna żyje w funkcji. Graf zdarzeń i makro jej nie przyjmują.
-- Blueprint zachowuje co najmniej jeden graf zdarzeń.
-- Usunięcie funkcji zostawia uszkodzone wywołania w innych grafach. Przed usunięciem odczytaj odwołania.
-- Zmiana klasy nadrzędnej kompiluje plan od nowa. Błąd kompilacji zwykle znaczy, że węzeł wołał członka, który był tylko w starym rodzicu. Widżet ma osobną ścieżkę zmiany rodzica.
-- Funkcja Pure nie ma pinów wykonania.
+- A component declared in C++ or in a parent Blueprint cannot be removed or reparented from the child. Deleting a node in the Blueprint component tree promotes its children to the parent. A component added only on a placed actor does not sit in the class default object.
+- The root component is a scene component.
+- A local variable lives in a function. The event graph and a macro do not accept it.
+- A Blueprint keeps at least one event graph.
+- Deleting a function leaves broken calls in other graphs. Read the references before deleting.
+- Changing the parent class compiles the Blueprint again. A compile error usually means a node called a member that existed only on the old parent. A widget has a separate path for changing the parent.
+- A Pure function has no execution pins.
 
-Materiał, Niagara, animacja i Control Rig, właściciel `technical-artist`:
+Material, Niagara, animation, and Control Rig, owner `technical-artist`:
 
-- Tryb mieszania i model cieniowania ustawia się przy tworzeniu materiału. Zapis na ścieżkę, na której zasób już jest, wymaga osobnej zgody.
-- Nazwa parametru instancji materiału jest identyczna z parametrem skalarnym albo wektorowym w rodzicu. Błędna nazwa pinu zostawia węzeł bez połączenia i bez błędu. Czarny materiał często znaczy, że nic nie dochodzi do wyjścia, albo że emisja jest zbyt niska, żeby ją zobaczyć.
-- Moduł Niagara na złym stosie kompiluje się i nic nie robi. Emiter bez renderera nie rysuje cząstek. Nazwa wejścia modułu jest dokładna, łącznie ze spacjami. Ścieżka modułu jest pełną ścieżką zasobu, a pod `/Niagara/Modules/` segment nazwy bywa zdublowany. Emiter otwarty we własnym edytorze edytuje kopię przejściową.
-- Przejście animacji bez reguły na pinie wejścia kompiluje się i nigdy nie może zostać podjęte. Maszyna dochodzi do stanu i z niego nie wychodzi. Reguła od końca sekwencji wymaga animacji bez pętli, bo zapętlona sekwencja nigdy się nie kończy. Zagnieżdżony graf adresuje się ścieżką ze slashem. Grafy reguł przejść nazywają się tak samo, więc sama nazwa `Transition` jest niejednoznaczna. Interfejs warstwy kompiluje się, zanim implementacja dostanie graf warstwy.
-- Kompilacja Control Rig przy otwartej sekwencji poziomu, która ten rig zawiera, bywa przyczyną awarii edytora, gdy rig nie jest powiązany. Sequencer wiąże skompilowany rig, gdy tryb animacji jest aktywny.
+- Blend mode and shading model are set when the material is created. A write to a path where the asset already exists needs separate consent.
+- A material-instance parameter name is identical to a scalar or vector parameter in the parent. A wrong pin name leaves the node unconnected and without an error. A black material often means nothing reaches the output, or that emissive is too low to see.
+- A Niagara module on the wrong stack compiles and does nothing. An emitter without a renderer does not draw particles. A module input name is exact, including spaces. A module path is the full asset path, and under `/Niagara/Modules/` the name segment is sometimes duplicated. An emitter open in its own editor edits a transient copy.
+- An animation transition with no rule on the input pin compiles and can never be taken. The machine reaches a state and does not leave it. A rule from the end of a sequence requires a non-looping animation, because a looping sequence never ends. A nested graph is addressed by a path with a slash. Transition-rule graphs share a name, so the name `Transition` alone is ambiguous. A layer interface compiles before the implementation gets a layer graph.
+- Compiling a Control Rig while a level sequence that contains that rig is open can crash the editor when the rig is not bound. Sequencer binds the compiled rig when animation mode is active.
 
-Dźwięk, właściciele `audio-director` i `sound-designer`:
+Sound, owners `audio-director` and `sound-designer`:
 
-- Łata MetaSound nie ma formatu wyjściowego i sama nie gra.
-- Sound Cue wymaga korzenia, osiągalnych węzłów, zapełnionych slotów dzieci i fali w odtwarzaczu fali.
-- Te reguły nie przenoszą dźwięku poza dział audio.
+- A MetaSound patch has no output format and does not play by itself.
+- A Sound Cue needs a root, reachable nodes, filled child slots, and a wave in the wave player.
+- These rules do not move sound outside the audio department.
 
-Siatka i tekstura nie są w całości opisane przez refleksję właściwości. Zrzut JSON nie zastępuje takiego zasobu.
+A mesh and a texture are not fully described by property reflection. A JSON dump does not replace such an asset.
 
-Dalsze reguły Mutable, roślinności, krajobrazu, partycji świata, wejścia, widżetów i tabel są w [SWIAT-DANE.md](SWIAT-DANE.md).
+Further rules for Mutable, vegetation, landscape, world partition, input, widgets, and tables are in [SWIAT-DANE.md](SWIAT-DANE.md).
 
-## Co idzie do kubła
+## What is left out
 
-Reszta katalogu nie wchodzi do zestawu i nie jest treścią projektu.
+The rest of the catalog does not enter the kit and is not project content.
 
-- Wszystkie polecenia `cfa`, w tym eksport, odbudowę i łatanie grafu, `health_check` oraz folder `Saved/CodeFizzEditorAgent`.
-- Umiejętności AI, które same składają materiał, efekt, postać, animację albo dźwięk.
-- Notatnik HLSL Niagara.
-- Progi układu grafu z tego katalogu, w tym przewód dłuższy niż 2000 jednostek.
-- Nazwy z przykładów: `BP_ConveyorSplitter`, `BP_MinerT2`, `InteractableActor`, `MinerActor`, `MassProcessor`, `BP_Door`, `WBP_CFADemo`, `M_Glow`, `M_Glass`, `MI_Glow_Hot`, `NS_Sparks`, `NS_Fire`, `ABP_Hero`, `SK_Hero`, `AM_Attack`, `CR_Hero`, `MS_Song`, `MSP_Voice`, `SC_Footstep`, `SM_Rock`, `PCG_Forest`.
+- All `cfa` commands, including export, rebuild, and graph patching, `health_check`, and the folder `Saved/CodeFizzEditorAgent`.
+- AI skills that assemble a material, an effect, a character, an animation, or a sound on their own.
+- The Niagara HLSL notepad.
+- Graph-layout thresholds from this catalog, including a wire longer than 2000 units.
+- Names from the examples: `BP_ConveyorSplitter`, `BP_MinerT2`, `InteractableActor`, `MinerActor`, `MassProcessor`, `BP_Door`, `WBP_CFADemo`, `M_Glow`, `M_Glass`, `MI_Glow_Hot`, `NS_Sparks`, `NS_Fire`, `ABP_Hero`, `SK_Hero`, `AM_Attack`, `CR_Hero`, `MS_Song`, `MSP_Voice`, `SC_Footstep`, `SM_Rock`, `PCG_Forest`.
 
-To nie zmienia pinu.
+This does not change the pin.

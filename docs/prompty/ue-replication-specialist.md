@@ -1,85 +1,85 @@
-# Prompty agenta `ue-replication-specialist`
+# Prompts for agent `ue-replication-specialist`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## ue-replication-specialist-01
 
 - **Skill:** `ue-replication-audit`
-- **Czasownik:** Sporządź
-- **Miejsce:** `.claude/skills/ue-replication-audit/SKILL.md`
-- **Kontekst:** Tej gry nie ma w tym repozytorium. Test na żywo odbywa się na tamtym komputerze. Ten plik nie dostaje z tej gry sektorów ani assetów.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko karta kontroli właściwości replikowanych z skillu ue-replication-audit: DOREPLIFETIME albo odpowiednik na pinie, funkcje OnRep, warunki replikacji i typ właściwości, bez osi RPC i relevancy rozpisanych osobno i bez uznawania braku kodu gry za PASS. Poza zakresem są exploity, włączanie Iris i kopiowanie gry P.P. do tego repozytorium.
-- **Wejście:** .claude/skills/ue-replication-audit/SKILL.md, docs/engine-reference/unreal/modules/networking.md i PROJECT_TRUTH.md.
-- **Kryterium sukcesu:** Lista kontroli jest mierzalna. Zbiorczy werdykt przy braku Source/ gry jest NOT ASSESSED. Raport nie zawiera procedury ataku i nie włącza wtyczek.
+- **Verb:** Draft
+- **Place:** `.claude/skills/ue-replication-audit/SKILL.md`
+- **Context:** This game is not in this repository. The live test happens on that computer. This file does not receive sectors or assets from that game.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the replicated-property control card from the skill ue-replication-audit: DOREPLIFETIME or the pin equivalent, OnRep functions, replication conditions, and the property type, without the RPC and relevancy axes written up separately and without treating missing game code as PASS. Out of scope are exploits, enabling Iris, and copying the P.P. game into this repository.
+- **Input:** .claude/skills/ue-replication-audit/SKILL.md, docs/engine-reference/unreal/modules/networking.md, and PROJECT_TRUTH.md.
+- **Success criterion:** The control list is measurable. The set verdict when the game Source/ is missing is NOT ASSESSED. The report does not contain an attack procedure and does not enable plugins.
 
-### Punkty
+### Points
 
-1. Wypisz osie audytu ze skillu. Kryterium: każda oś ma pytanie i kryterium.
-2. Zapisz regułę braku kodu gry w zestawie. Kryterium: nie zostaje pominięta i nie daje PASS.
+1. List the audit axes from the skill. Criterion: every axis has a question and a criterion.
+2. Record the rule for missing game code in the set. Criterion: it is not omitted and it does not give PASS.
 
 ## ue-replication-specialist-02
 
 - **Skill:** `ue-replication-audit`
-- **Czasownik:** Oznacz
-- **Miejsce:** `.claude/skills/ue-replication-audit/SKILL.md`
-- **Kontekst:** Listy wtyczek dla każdego silnika w project.yaml w polu engine_plugins są puste do decyzji użytkownika.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie w skillu ue-replication-audit miejsc, które zakładają włączone Iris, push model albo inny warunek sieciowy niewpisany na listę wtyczek. Poza zakresem jest włączanie Iris i zmiana .uproject.
-- **Wejście:** .claude/skills/ue-replication-audit/SKILL.md, .claude/skills/ue-iris-replication/SKILL.md i project.yaml.
-- **Kryterium sukcesu:** Każdy krok zależny od Iris albo od niezatwierdzonej wtyczki jest oznaczony jako zablokowany. Lista engine_plugins nie została zmieniona.
+- **Verb:** Mark
+- **Place:** `.claude/skills/ue-replication-audit/SKILL.md`
+- **Context:** The engine_plugins list in project.yaml has, for each engine line, 39 plugins approved by the owner (37 engine plugins and 2 editor tools: PythonScriptPlugin, EditorScriptingUtilities); a plugin outside the list waits for a user decision. Iris is on the list.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking, in the skill ue-replication-audit, the places that assume Iris is enabled, the push model, or another network condition that is not entered on the plugin list. Out of scope is enabling Iris and changing .uproject.
+- **Input:** .claude/skills/ue-replication-audit/SKILL.md, .claude/skills/ue-iris-replication/SKILL.md, and project.yaml.
+- **Success criterion:** Every step that depends on a plugin outside the engine_plugins list is marked as blocked, and an Iris step has an entry that a .uproject change waits for a lock and consent. The engine_plugins list was not changed.
 
-### Punkty
+### Points
 
-1. Wyszukaj w skillu wzmianki o Iris, push model i wymaganych wtyczkach. Kryterium: każde trafienie ma cytat.
-2. Przypisz im status zablokowany przy pustej liście. Kryterium: żaden taki krok nie jest polecony do wykonania teraz.
+1. Search the skill for mentions of Iris, the push model, and required plugins. Criterion: every hit has a quote.
+2. Assign them the status blocked when the list is empty. Criterion: no such step is recommended for execution now.
 
 ## ue-replication-specialist-03
 
 - **Skill:** `ue-iris-replication`
-- **Czasownik:** Porównaj
-- **Miejsce:** `docs/engine-reference/unreal/modules/networking.md`
-- **Kontekst:** Skill Iris podaje status Beta na 5.7 i gotowość produkcyjną dla licencjobiorców według notatek 5.8. Listy wtyczek projektu są puste.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko porównanie statusu Iris na pinie 5.7.4 i na pinie 5.8.4 w skillu ue-iris-replication oraz w modules/networking.md, bez włączania wtyczki. Poza zakresem jest SetupIrisSupport w projekcie i test ruchu.
-- **Wejście:** docs/engine-reference/unreal/modules/networking.md, .claude/skills/ue-iris-replication/SKILL.md, docs/engine-reference/unreal/PLUGINS.md i docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md.
-- **Kryterium sukcesu:** Tabela statusu ma źródło albo NOT SOURCEABLE dla obu pinów. Wniosek nie włącza Iris. Rozjazd między skillem a dokumentacją jest listą.
+- **Verb:** Compare
+- **Place:** `docs/engine-reference/unreal/modules/networking.md`
+- **Context:** The Iris skill gives Beta on 5.7 and production readiness for licensees according to the 5.8 notes. The project plugin lists are empty.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a comparison of the Iris status on pin 5.7.4 and on pin 5.8.4 in the skill ue-iris-replication and in modules/networking.md, without enabling the plugin. Out of scope is SetupIrisSupport in the project and a movement test.
+- **Input:** docs/engine-reference/unreal/modules/networking.md, .claude/skills/ue-iris-replication/SKILL.md, docs/engine-reference/unreal/PLUGINS.md, and docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md.
+- **Success criterion:** The status table has a source or NOT SOURCEABLE for both pins. The conclusion does not enable Iris. A mismatch between the skill and the documentation is a list.
 
-### Punkty
+### Points
 
-1. Wypisz twierdzenia o statusie Iris z każdego źródła. Kryterium: każde ma pin i cytat.
-2. Zatrzymaj się przed krokami aktywacji. Kryterium: te kroki są zablokowane pustą listą wtyczek.
+1. List the claims about the Iris status from each source. Criterion: each has a pin and a quote.
+2. Stop before the activation steps. Criterion: those steps are blocked by an empty plugin list.
 
 ## ue-replication-specialist-04
 
 - **Skill:** `ue-iris-replication`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `.claude/skills/ue-iris-replication/SKILL.md`
-- **Kontekst:** API albo zmienna konsoli, której nie da się potwierdzić w dokumentacji pinu albo w nagłówkach silnika, zostaje NOT SOURCEABLE i nie pochodzi z pamięci.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko weryfikacja identyfikatorów SetupIrisSupport, bUseIris i net.Iris.UseIrisReplication w dokumentacji zestawu i, po zgodzie, w nagłówkach silnika. Poza zakresem jest włączanie Iris, zgadywanie flag i zapis ścieżki silnika do repozytorium.
-- **Wejście:** .claude/skills/ue-iris-replication/SKILL.md, docs/engine-reference/unreal/modules/networking.md i tools/ue_engine_path.py, bez startu edytora.
-- **Kryterium sukcesu:** Każdy z trzech identyfikatorów ma POTWIERDZONY albo NOT SOURCEABLE na 5.7.4 i na 5.8.4. Brak zgody na odczyt nagłówków nie jest zastąpiony pamięcią. Iris nie zostaje włączony.
+- **Verb:** Verify
+- **Place:** `.claude/skills/ue-iris-replication/SKILL.md`
+- **Context:** An API or a console variable that cannot be confirmed in the pin documentation or in the engine headers stays NOT SOURCEABLE and does not come from memory.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only verification of the identifiers SetupIrisSupport, bUseIris, and net.Iris.UseIrisReplication in the set documentation and, after consent, in the engine headers. Out of scope is enabling Iris, guessing flags, and writing the engine path into the repository.
+- **Input:** .claude/skills/ue-iris-replication/SKILL.md, docs/engine-reference/unreal/modules/networking.md, and tools/ue_engine_path.py, without starting the editor.
+- **Success criterion:** Each of the three identifiers has CONFIRMED or NOT SOURCEABLE on 5.7.4 and on 5.8.4. Lack of consent to read the headers is not replaced by memory. Iris is not enabled.
 
-### Punkty
+### Points
 
-1. Szukaj trzech identyfikatorów w dokumentacji zestawu. Kryterium: każde wyszukanie ma wynik znaleziono albo nie znaleziono.
-2. Jeśli dokumentacji nie starcza i nie ma zgody na nagłówki, zapisz NOT ASSESSED albo NOT SOURCEABLE. Kryterium: nie pojawia się pewny werdykt z pamięci.
+1. Search for the three identifiers in the set documentation. Criterion: every search has the result found or not found.
+2. If the documentation is not enough and there is no consent for the headers, record NOT ASSESSED or NOT SOURCEABLE. Criterion: a confident verdict from memory does not appear.
 
 ## ue-replication-specialist-05
 
 - **Skill:** `ue-replication-audit`
-- **Czasownik:** Wypisz
-- **Miejsce:** `PROJECT_TRUTH.md`
-- **Kontekst:** P.P. to ta gra. Leży tylko na komputerze użytkownika. Tego projektu nie ma w tym repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko zasada werdyktu audytu replikacji, gdy w repozytorium zestawu nie ma Source/ ani Content/ tej gry: jak zapisać NOT ASSESSED i czego nie przenosić z komputera użytkownika. Poza zakresem jest kopiowanie gry P.P. do tego repozytorium i audyt na żywo udający PASS.
-- **Wejście:** PROJECT_TRUTH.md, docs/PROMPTY.md i .claude/skills/ue-replication-audit/SKILL.md.
-- **Kryterium sukcesu:** Tekst zasady jest jednoznaczny: brak drzewa gry w zestawie daje NOT ASSESSED. Prompt nie kopiuje plików P.P. i nie ogłasza audytu za zdany.
+- **Verb:** List
+- **Place:** `PROJECT_TRUTH.md`
+- **Context:** P.P. is that game. It lies only on the user's computer. That project is not in this repository.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the replication-audit verdict rule when the set repository has neither Source/ nor Content/ of that game: how to record NOT ASSESSED and what not to carry over from the user's computer. Out of scope is copying the P.P. game into this repository and a live audit pretending to be PASS.
+- **Input:** PROJECT_TRUTH.md, docs/PROMPTY.md, and .claude/skills/ue-replication-audit/SKILL.md.
+- **Success criterion:** The rule text is unambiguous: a missing game tree in the set gives NOT ASSESSED. The prompt does not copy P.P. files and does not announce the audit as passed.
 
-### Punkty
+### Points
 
-1. Zacytuj zdania o miejscu gry z PROJECT_TRUTH.md. Kryterium: cytat nie zawiera danych z poza zestawu.
-2. Zapisz formę werdyktu audytu przy braku kodu. Kryterium: jest NOT ASSESSED i nie PASS.
+1. Quote the sentences about where the game is from PROJECT_TRUTH.md. Criterion: the quote must not contain data from outside the set.
+2. Record the form of the audit verdict when code is missing. Criterion: it is NOT ASSESSED and not PASS.

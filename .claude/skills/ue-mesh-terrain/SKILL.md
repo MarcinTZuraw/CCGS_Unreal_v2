@@ -8,8 +8,8 @@ owners: [world-builder, level-designer, technical-artist]
 engine-pin: "Unreal Engine 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** world-builder, level-designer, technical-artist
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** world-builder, level-designer, technical-artist
 > **Pin:** Unreal Engine 5.8.4 only (not available on 5.7.4)
 
 # Mesh Terrain / Mesh Partition

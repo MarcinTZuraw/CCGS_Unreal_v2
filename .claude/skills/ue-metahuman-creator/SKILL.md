@@ -8,8 +8,8 @@ owners: [art-director, technical-artist, unreal-specialist]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** art-director, technical-artist, unreal-specialist
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** art-director, technical-artist, unreal-specialist
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # MetaHuman Creator in Unreal Engine
@@ -86,6 +86,22 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-skeletal-editor-blendshapes`
 - `ue-chaos-hair`
 
+## Execution pack: C++ modules, Blueprint, data, engine tests (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`.uplugin`) | runtime: `MetaHumanCharacter`, `MetaHumanCharacterPalette`, `MetaHumanDefaultPipeline`; editor: `MetaHumanCharacterEditor`, `MetaHumanCharacterPaletteEditor`, `MetaHumanDefaultEditorPipeline`, `MetaHumanCharacterMigrationEditor` | same | `Engine/Plugins/MetaHuman/MetaHumanCharacter/MetaHumanCharacter.uplugin` |
+| Plugin dependencies the engine enables with it | `MeshModelingToolset`, `EditorScriptingUtilities`, `AppleARKit`, `AppleARKitFaceSupport`, `LiveLink`, `LiveLinkControlRig`, `RigLogic`, `MetaHumanSDK`, `HairStrands`, `Dataflow`, `MetaHuman`, `TextureGraph`, `ChaosClothAsset`, `ChaosClothAssetEditor`, `ChaosOutfitAsset`, `PerformanceCaptureCore` | same, but `ChaosClothAssetEditorCore` instead of `ChaosClothAssetEditor` | same `.uplugin` |
+| Character data (`UMetaHumanCharacter`) | `EyesSettings`, `MakeupSettings`, `ViewportSettings`, `PreviewMaterialType` (EditAnywhere, BlueprintReadWrite); `SkinSettings`, `HeadModelSettings`, `FaceEvaluationSettings`, `bFixedBodyType`, texture info (VisibleAnywhere, BlueprintReadOnly) | same plus target-mesh key points and tracking collections | `MetaHumanCharacter/Public/MetaHumanCharacter.h` |
+| Blueprint (editor) on `UMetaHumanCharacterEditorSubsystem` | `CanBuildMetaHuman`, `BuildMetaHuman`, `SpawnMetaHumanActor`, `CommitSkinSettings`, `CommitEyesSettings`, `CommitMakeupSettings`, `CommitHeadModelSettings`, `CommitFaceState`, `CommitBodyState`, `ConformBody`, `RequestAutoRigging`, `RequestTextureSources`, `ImportFromFaceDna`, `ImportFromTemplate` | same plus 23 more (for example `ConformToTargetMeshes`, `ImportFromIdentity`, `TrackFaceLandmarksFromImage`, `RemoveFaceRig`, `SetBodyMesh`) | `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h` |
+| Engine automation tests | 21: `MetaHuman.Creator.*` (3) and `MetaHumanCreator.*` (`Character`, `CoreTech`, `Regression.OpenAndClose`, `Service`, `TextureSynthesis`) | 29: the same plus `MetaHumanCreator.Build`, `DCCExport.*`, `EditorSubsystem`, `MaterialShaderCompilation`, `SkelMeshUtils.UpdateSkelMeshFromDNA`, `SkinMaterials`, `Character.TargetKeyPointsChangedBroadcast` | plugin test sources |
+
+C++: game code depends only on the runtime modules (and on the assembled output, see `ue-metahuman-runtime`); editor-subsystem calls belong in editor modules or editor utility Blueprints, never in a game module. The Python audit for MetaHuman assets is in `ue-metahuman-python-validation`.
+
+Engine tests on the pin: `python tools/ue_run.py test --filter MetaHumanCreator` and `--filter MetaHuman.Creator` (21 on 5.7.4, 29 on 5.8.4 together). The `Service.*` tests exercise the MetaHuman services by name (`AutoRigServiceTest`, `TexturesRequestService`); a test that cannot reach its service on the machine is reported NOT ASSESSED, not PASS.
+
+Genre profiles: `.claude/docs/genres/genres.json` lists no genre system for this skill. The plugin assignment in `docs/WYMAGANIA-CCGS-UE-AAA.md` names `rpg`, `narrative_adventure`, `action_adventure`, `tpp_action` and `fighting` as candidates; a profile is adopted only when the design document of that genre names the character feature.
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -130,6 +146,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Open the assembled Blueprint in a test level with the project's lighting (5.8: custom lighting scene in the Creator).
 - [ ] Run `/ue-asset-pipeline` checks on the assembled assets.
 - [ ] Epic's page states the Unreal Engine EULA applies to MetaHuman characters upgraded from the web app; record licence terms in the asset register ...
+- [ ] Engine tests `MetaHumanCreator` and `MetaHuman.Creator` were run on the active pin, with service tests that could not run reported as NOT ASSESSED
+- [ ] No game module includes `MetaHumanCharacterEditor` headers; editor-subsystem calls stay in editor code or editor utilities
 
 ### 6. Availability per engine pin
 
@@ -145,6 +163,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - Plugin `MetaHumanCharacter` (MetaHuman Creator): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `MetaHumanSDK` (MetaHuman SDK): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: true; 5.8.4: true - enable it explicitly when it is not on by default.
 - Plugin `MetaHumanCoreTech` (MetaHuman Core Tech): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- 5.7.4: the 23 editor-subsystem functions added in 5.8.4 (for example `ConformToTargetMeshes`, `ImportFromIdentity`, `TrackFaceLandmarksFromImage`) do not exist.
+- 5.8.4: the dependency `ChaosClothAssetEditor` is replaced by `ChaosClothAssetEditorCore`; a project that names the old plugin by hand breaks on this pin.
 
 ### 8. Sources
 
@@ -154,4 +174,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/metahuman/metahuman-creator-unbaked-assembly-in-unreal-engine?application_version=5.8
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#metahumancreator
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#metahumancreator
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/MetaHuman/MetaHumanCharacter/MetaHumanCharacter.uplugin`, `Source/MetaHumanCharacter/Public/MetaHumanCharacter.h`, `Source/MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`, plugin test sources.
 <!-- skill-contract:end -->

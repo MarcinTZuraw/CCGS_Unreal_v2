@@ -64,11 +64,48 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-umg-commonui`.
 
-## UE 5.7.4 vs 5.8.4 (from Epic release notes; not verified against a 5.8 install)
+## UE 5.7.4 vs 5.8.4 (Epic release notes, identifiers confirmed in the installed trees 2026-11-28)
 
 - 5.7: legacy input mappings warn (`bEnabledLegacyMappingDeprecationWarnings`); `ENHANCED_INPUT_ALLOW_LEGACY_BINDING` in `.Build.cs` keeps legacy key bindings during migration.
 - 5.8: Raw Input plugin deprecated in favour of "Game Input for Windows"; fixes behind CVars `EnhancedInput.IgnoreHeldKeysOnFlush` and `EnhancedInput.CorrectTouchBoolActionKeys` (default on); `UE_USE_LEGACY_INPUT_DEVICE_SCOPE` restores `FInputDeviceScope`.
 - Details and sources: docs/engine-reference/unreal/ENGINE-COMPATIBILITY.md
+
+## Execution pack: mapping data, Python, engine tests, genres (checked 2026-11-28)
+
+Mapping data (`EnhancedInput/Public/InputMappingContext.h`, same on both pins): `UInputMappingContext::Mappings` is `UE_DEPRECATED(5.7, "Use the DefaultKeyMappings struct instead.")`. The mappings live in `DefaultKeyMappings` (`FInputMappingContextMappingData`, field `Mappings`), with per-profile variants in `MappingProfileOverrides` (`TMap<FString, FInputMappingContextMappingData>`). C++ reads them with `GetMappings()` or `GetMappingsForProfile(ProfileId)`; Blueprint edits them with `MapKey` / `UnmapKey` (BlueprintCallable). `RegistrationTrackingMode` (`EMappingContextRegistrationTrackingMode`, default `Untracked`) controls the warning about contexts still applied at deinitialisation.
+
+C++ and Blueprint split: actions, contexts, triggers and modifiers are data assets edited in the editor; C++ owns `AddMappingContext` / `RemoveMappingContext` on `UEnhancedInputLocalPlayerSubsystem` and the `BindAction` handlers; Blueprint may bind the same actions through Enhanced Input action events in a pawn or controller, but one action is bound in one place only.
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the mapping table is read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm property names with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+imc = unreal.load_asset("<mapping context path>")
+rows = imc.get_editor_property("default_key_mappings").get_editor_property("mappings")
+for m in rows:
+    unreal.log("CCGS_INPUT_MAP pin={} context={} action={} key={} triggers={} modifiers={}".format(
+        pin, imc.get_name(), m.get_editor_property("action").get_name(), m.get_editor_property("key"),
+        len(m.get_editor_property("triggers")), len(m.get_editor_property("modifiers"))))
+unreal.log("CCGS_INPUT_MAP pin={} context={} rows={} profiles={}".format(
+    pin, imc.get_name(), len(rows), len(imc.get_editor_property("mapping_profile_overrides"))))
+```
+
+Engine tests on the pin: `python tools/ue_run.py test --filter Input.` runs the plugin's tests: 33 on 5.7.4 (`Input.Binding`, `Input.Integration`, `Input.Modifiers`, `Input.PlayerMappableKeys`, `Input.System`, `Input.Triggers`) and 60 on 5.8.4 (the same groups with more cases, for example `Input.Integration.Triggers.Pulse` and `Input.Modifiers.DeadZone.Radial`, plus the 5.8-only group `Input.Processing`). The project proof stays the injected-input test in step 8.
+
+Genre profiles (systems in `.claude/docs/genres/genres.json` that list this skill):
+
+| Genre | System | Emphasis for this skill |
+|---|---|---|
+| `fps` | First-person character and movement | Axis2D move and look; look sensitivity as a modifier, not handler code |
+| `strategy` | RTS camera pawn; selection and commands | separate camera and command contexts; chorded keys for groups |
+| `racing` | Input: gamepad triggers, wheel | Axis1D throttle and brake from triggers; dead zones as modifiers |
+| `platformer` | Input buffering and game feel | buffer windows from triggers and timestamps; no frame-rate dependent polling |
+| `fighting` | Input buffer, motion inputs, negative edge | Started and Completed both bound; motion inputs read from a buffer, not chained triggers |
+| `sports` | Player control and switching | context swap on player switch; priorities documented |
+| `puzzle` | Piece interaction | pointer and gamepad mapped to the same actions |
+| `rhythm` | Judgement windows and latency calibration | input timestamps feed the judgement; calibration offset stored in user settings |
+| `moba` | Click-to-move and attack-move on a navmesh | modifier keys as chorded actions; menu context above gameplay |
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -112,6 +149,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Contexts have priorities
 - [ ] Actions are rebindable through user settings
 - [ ] Triggers and modifiers are tested per device
+- [ ] Code and scripts read `DefaultKeyMappings` (and `MappingProfileOverrides`), never the deprecated `Mappings` field
+- [ ] Engine tests `Input.` were run on the active pin and the count matches the pin (33 on 5.7.4, 60 on 5.8.4)
 
 ### 6. Availability per engine pin
 
@@ -123,6 +162,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 ### 7. Common mistakes / API pitfalls per pin
 
 - 5.7.4: NEVER call `UE_USE_LEGACY_INPUT_DEVICE_SCOPE` as engine API on this pin (not in the 5.7.4 tree; example or project names, or missing).
+- Both pins: reading or writing `UInputMappingContext::Mappings`; it is deprecated since 5.7, use `DefaultKeyMappings.Mappings` or `GetMappings()`.
+- 5.7.4: the `Input.Processing` test group does not exist; a filter that expects it reports zero tests, not a pass.
 - 5.8.4: the 5.8-only items above are available here; after an engine update re-run `python tools/ue_api_anchor_check.py --skill ue-enhanced-input` before relying on them.
 
 ### 8. Sources
@@ -132,4 +173,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `tools/team.py`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/EnhancedInput/Source/EnhancedInput/Public/InputMappingContext.h`, `EnhancedActionKeyMapping.h`, plugin test sources; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

@@ -15,12 +15,12 @@ metadata:
   roles: [gameplay-programmer, network-programmer]
   content_kinds: [cpp, blueprint]
   engine_574: "plugin installed (5.7 port); workflow NOT ASSESSED until run"
-  engine_584: "nie sprawdzone (port 5.8 zablokowany SDK)"
+  engine_584: "not checked (5.8 port blocked by the SDK)"
   trigger_keywords: ["AbilityTask", "UAbilityTask_InputLock", "InstantMoveToLocation", "MoveInDirection", "OnTickEvent", "GAS tasks"]
   stream: skille-wtyczek-20261117
 ---
 
-> **Źródło / Source:** own CCGS skill (`wlasny_PP`), stream "skille z wtyczek 5.7" (2026-11-17). Source plugin(s): `GASAbilityTaskRegistry`, read-only analysis of `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/_Przeniesione_z_5_5/GASAbilityTaskRegistry`. The source plugin is tagged `licencja_nieznana`: it may be used only for learning and tests, never in P.P. or anything sold. This skill is our own text (`wlasny_PP`), written from scratch after reading how the plugin works; no plugin code, documentation text or asset was copied or translated line by line.
+> **Source:** own CCGS skill (`wlasny_PP`), stream "skills from plugins 5.7" (2026-11-17). Source plugin(s): `GASAbilityTaskRegistry`, read-only analysis of `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/_Przeniesione_z_5_5/GASAbilityTaskRegistry`. The source plugin is tagged `licencja_nieznana`: it may be used only for learning and tests, never in P.P. or anything sold. This skill is our own text (`wlasny_PP`), written from scratch after reading how the plugin works; no plugin code, documentation text or asset was copied or translated line by line.
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4 (per-pin status below)
 
 # GASAbilityTaskRegistry: using its five ready AbilityTasks safely (input lock, teleport, scripted move, tick)
@@ -40,7 +40,7 @@ The plugin adds five AbilityTasks on top of GameplayAbilities. They save boilerp
 | Pin | Status |
 |---|---|
 | UE 5.7.4 | Plugin `GASAbilityTaskRegistry` installed for 5.7 under `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/_Przeniesione_z_5_5/` (port build OK, smoke 2026-11-16: modules loaded, editor reached "Engine is initialized"). This workflow has not been run in a project yet, so its result stays NOT ASSESSED until the evidence in section 4 exists. Depends on GameplayAbilities, GameplayTags, GameplayTasks. |
-| UE 5.8.4 | nie sprawdzone (port 5.8 zablokowany SDK): the plugin is not built or installed for 5.8.4 (UE 5.8 needs Windows SDK 10.0.22621 or newer). |
+| UE 5.8.4 | not checked (5.8 port blocked by the SDK): the plugin is not built or installed for 5.8.4 (UE 5.8 needs Windows SDK 10.0.22621 or newer). |
 
 ## When to use
 
@@ -137,7 +137,7 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 | Pin | Status for this skill |
 |---|---|
 | 5.7.4 | Plugin `GASAbilityTaskRegistry` installed for 5.7 under `<UE_ROOT_5_7>/Engine/Plugins/Marketplace/_Przeniesione_z_5_5/` (port build OK, smoke 2026-11-16: modules loaded, editor reached "Engine is initialized"). This workflow has not been run in a project yet, so its result stays NOT ASSESSED until the evidence in section 4 exists. Depends on GameplayAbilities, GameplayTags, GameplayTasks. |
-| 5.8.4 | nie sprawdzone (port 5.8 zablokowany SDK): the plugin is not built or installed for 5.8.4 (UE 5.8 needs Windows SDK 10.0.22621 or newer). |
+| 5.8.4 | not checked (5.8 port blocked by the SDK): the plugin is not built or installed for 5.8.4 (UE 5.8 needs Windows SDK 10.0.22621 or newer). |
 
 ### 7. Common mistakes / API pitfalls per pin
 

@@ -1,6 +1,6 @@
 # TEAM-SYSTEM-SPEC (v1.2.1; sections 21-24 = v1.3.0 DRAFT; sections 5.7 and 25-28 merged from the nested line 2026-11-16) - engine-neutral team/agent management system
 
-> **Owner decision - local only:** no GitHub, no cloud, no remote. Use local Git only (`git init`, `git add`, `git commit`, branches, tags); never `git remote add`, `git push`, `gh`, pull requests, the GitHub API or GitHub Actions. Run tests locally: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
+> **Owner decision (2026-12-05):** the kit may be published to GitHub. Agents still must not `git remote add`, `git push`, or `gh` unless the owner asks in that session. Tests stay local: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
 
 Normative spec shared by the Unreal (`CCGS_Unreal_v2`) and Godot variants. Paths, file names and formats below are
 exact: a conforming implementation may add engine-specific skills and `owns` paths but must not rename anything here.
@@ -157,9 +157,9 @@ Extra keys on the lock JSON (older locks without them mean `editing`, an empty q
 - **Owner** is the agent id. **started** and **expires** stay UTC. **state** is `editing` (the holder is editing) or `locked` (reserved; `acquire --state locked`).
 - **Queue.** A conflicting `acquire` still exits 1 and still prints `LOCKED` on stderr. It also appends the caller (`QUEUED <waiter> behind <owner>`) unless that agent is already queued. The same waiter is not stored twice. A lost race while appending the queue does not change the exit code.
 - **Release.** Owner release with an empty queue deletes the lock (`RELEASED`). Owner release with a queue rewrites the same lock for the head of the queue (`PASSED <path> to <agent>`), gives that agent a fresh 120-minute window and a new change record, and leaves the rest of the queue in order. `--force` by someone who is not the owner drops the lock and the queue. An expired lock is never passed on: `gc` deletes it and records `queue_dropped` on the change. Waiters acquire again.
-- **Board.** `locks.py board [path...]` prints `Plik  Właściciel  Stan  Kolejka`. Stan is `Edycja` when the holder is editing and nobody is waiting, `Zablokowany` when `state` is `locked` or the queue is not empty, and `Wolny` for a path argument that no live lock covers. The free row's owner is the hierarchy `owns` prefix (longest match), shown as a role label (`ai-programmer` -> `AI Programmer`). A free path with no owner prints `—`. The four-row example is a board, not files in the kit:
+- **Board.** `locks.py board [path...]` prints four columns: file, owner, state, queue. State is `Edycja` when the holder is editing and nobody is waiting, `Zablokowany` when `state` is `locked` or the queue is not empty, and `Wolny` for a path argument that no live lock covers. The free row's owner is the hierarchy `owns` prefix (longest match), shown as a role label (`ai-programmer` -> `AI Programmer`). A free path with no owner prints `—`. The four-row example is a board, not files in the kit:
 
-  | Plik | Właściciel | Stan |
+  | File | Owner | State |
   |---|---|---|
   | NPC_Controller.cpp | AI Programmer | Edycja |
   | WorldManager.cpp | Lead Programmer | Zablokowany |
@@ -237,7 +237,7 @@ Everything else (formats above, exit codes, skill names, `toolchain.json` and `t
 
 ## 17. Toolchain registry (v1.2) - programs hooked to asset creation
 Purpose: every agent that produces game assets works only through a program the producer hooked up and logged into. Identical in the Unreal and Godot variants; engine hints belong in skill examples, never in this format.
-Producer's standing order (Polish, verbatim): "Godot jest łatwiejszy i prostszy niż UE, ale oba programy wymagają tych samych standardów. Jeśli brakuje danych, program ma kierować producenta do wykonania kroków np. w Blenderze lub innych programach, których producent nie ustalił od razu (nie podpiął programów do tworzenia elementów gry). Każdy z dwóch programów musi wołać od producenta podpięcia agentów pod odpowiednie programy do tworzenia zasobów gry. Wybór płatnego czy darmowego programu nie jest dla agentów przeszkodą ani ograniczeniem; agent może co najwyżej przypomnieć o płatnościach w danym programie. Agent wymaga zalogowania się w odpowiednim programie, by móc z niego korzystać; inaczej nie podejmie pracy i nie wypełni zadania."
+Producer's standing order: "Godot is easier and simpler than UE, but both programs require the same standards. If data is missing, the program must direct the producer to carry out steps, for example in Blender or in other programs the producer did not settle at once (did not hook programs up for creating game elements). Each of the two programs must ask the producer to hook agents up to the right programs for creating game assets. Choosing a paid or a free program is not an obstacle or a limit for agents; an agent may at most remind about payments in that program. An agent requires a login in the right program in order to use it; otherwise the agent does not take up the work and does not complete the task."
 Variant note (Unreal): UE is more demanding (DCC such as Blender/Maya + FBX/glTF export, Substance, Quixel/Fab) - the standard is the same; such hints appear only as examples in `/toolchain-setup`.
 
 ### 17.1 `production/toolchain.json` (UTF-8, LF, no BOM on write; BOM tolerated on read)
@@ -257,8 +257,8 @@ Variant note (Unreal): UE is more demanding (DCC such as Blender/Maya + FBX/glTF
   } ] }
 ```
 The shipped template has one entry per category (`id` = category), all `unassigned`, `login_confirmed: false`. More entries per category are allowed (e.g. two programs); ids stay unique.
-The kit then assigns `modeling` (and `concept-art`) to Blender 5.2 through `tools/toolchain.py assign` and leaves login unconfirmed. See `docs/BLENDER-MCP.md`. `production/toolchain.json` also carries `engine_plugins` (per-engine plugin lists for UE 5.7.4 and UE 5.8.4), empty until the owner decides.
-Consistency rules (`toolchain.py validate`, exit 1): all fields present; enums valid; `assigned|login-required|ready` need a non-empty `program`; `ready` needs `login_confirmed: true` and non-empty `owner_agents`; `login_confirmed: true` is invalid in any other status; any key that looks like a secret (`pass`, `secret`, `token`, `hasło`, `credential`, `api key`, `pwd`) is an error. Unknown keys and missing categories are warnings.
+The kit then assigns `modeling` (and `concept-art`) to Blender 5.2 through `tools/toolchain.py assign` and leaves login unconfirmed. See `docs/BLENDER-MCP.md`. `production/toolchain.json` also carries `engine_plugins` (per-engine plugin lists for UE 5.7.4 and UE 5.8.4): 39 engine plugins approved by the owner on 2026-11-28 (`Q-ARCHITECTURE-001` and `Q-ARCHITECTURE-002`, `docs/WYMAGANIA-CCGS-UE-AAA.md`).
+Consistency rules (`toolchain.py validate`, exit 1): all fields present; enums valid; `assigned|login-required|ready` need a non-empty `program`; `ready` needs `login_confirmed: true` and non-empty `owner_agents`; `login_confirmed: true` is invalid in any other status; any key that looks like a secret (`pass`, `secret`, `token`, `haslo` with either form of the letter l, `credential`, `api key`, `pwd`) is an error. Unknown keys and missing categories are warnings.
 
 ### 17.2 `tools/toolchain.py` (global `--root DIR`, same root resolution as locks.py)
 `init` | `status` | `list [--category C] [--json]` | `assign --category C --program P [--license L] [--agents a,b | --add a,b] [--id ID] [--path X] [--notes N]` | `login-confirm --id ID | --category C [--program P]` | `login-reset ...` | `decline --category C|--id ID [--reason T]` | `require --agent A --category C [--notify] [--quiet]` | `report [--json] [--strict]` | `brief` | `validate`.
@@ -378,7 +378,6 @@ Rules: at most two attempts per step; only the last step may be unfinished; a st
 6. (2026-10-20) `step.py`: mutex wait honours `CCGS_MUTEX_WAIT`, a busy checkpoint is exit 1 `busy`, `atomic_write` never leaves a temp file (21.8).
 7. (2026-10-20) `step.py` refuses an agent name without `.claude/agents/<name>.md` (exit 2, nothing written); parity with the Godot edition (`test_interface_compat.py` `test_known_difference_unknown_agent_name`).
 8. (2026-10-22) New `tools/agent_mech.py` (section 23) with `tools/test_agent_mech.py`; no existing tool or file format changed.
-9. (2026-10-22) New `tools/wgl.py` (section 24) with `tools/test_wgl.py`; advisory `wgl-report` row in `gate_precheck.py`.
 
 ## 23. Mechanical agent duties: `tools/agent_mech.py` (v1.3.0 draft)
 Goal: fewer tokens. The mechanical half of eight agents runs as a deterministic, read-only command; the agent (LLM) is called only for the judgment step. Each of the eight agent files ends with a bilingual block `<!-- mech-scripts:start -->` ... `<!-- mech-scripts:end -->` (PL/EN: which command first, what the agent still decides); the "Level and role" section and the no-invention rule are unchanged.
@@ -397,21 +396,6 @@ Interface as 21.1: `--root DIR`, `--json` -> one object `{"ok","code","message",
 
 `route --agent A` prints the list for any of the eight. Not scripted (needs the engine, a store or judgment): taking a profile capture (Unreal Insights), UE `GatherText` extraction, certification and store checks, git tags (the kit has no git dependency), severity and every verdict. `team-init.py` ships `tools/agent_mech.py` and its `permissions.allow` rules; tests: `tools/test_agent_mech.py` (also in CI).
 
-## 24. local bridge bridge: `tools/wgl.py` (v1.3.0 draft)
-Optional bridge to a local local bridge install (playtest bot and static scans). Location: `--wgl DIR`, else env `WGL_HOME`, else `` (local bridge 1.6.0). Interface as 21.1 (`--root`, `--json` -> `{ok, code, message, data}`; exit 0 ok | 1 refused or finding | 2 bad argument | 3 not ready with `data.questions`: local bridge missing, bridge not running, input missing). Built on the `step.py` helpers; stdlib only.
-
-| Command | local bridge module (always with `--jsonl` where the module has it; WZORCE/CHECKLISTA print JSONL themselves) |
-|---|---|
-| `doctor` | `silnik/wgl_doctor.py --json`; `data.token_present` says whether `WGL_BOT_TOKEN` exists - its value is never printed or stored (secret-like keys and `-WGLBotToken=` values are redacted) |
-| `wzorce`, `checklista` | `Tools/WZORCE.py`, `Tools/CHECKLISTA.py` with `--na-sucho` (read-only, nothing written into local bridge) |
-| `pulapki`, `npc-braki`, `keep` | `silnik/pulapki_lite.py`, `silnik/npc_braki_lite.py`, `silnik/keep_pro.py --scan-invent` (static) |
-| `playtest [--checklista F] [--dry]` | `WGL_Modules/Gracz_bot` (`python -m wgl_gracz.cli --jsonl ... graj --bez-bazy`) against a game ALREADY running with `-WGLBot` (bridge 127.0.0.1, port from `bot_port` of `WGLVP_Config.json`, default 37771); bridge down = exit 3; `--dry` probes and prints the command only |
-| `scenario --file F` | `silnik/scenariusze.py` through the running bridge (exit 3 when it is down) |
-| `bugs`, `flaky`, `load` | `silnik/baza_bledow_cli.py stan`, `silnik/aaaa_telemetria.py`, `silnik/wgl_load.py` (prints its budgets; advisory, NOT_ASSESSED when it prints none) |
-| `gauntlet --emit` | `silnik/gauntlet_bridge.py --dry`: generates the RunUAT/Gauntlet scripts, never runs them |
-
-Rules: no `--uruchom*`, `--uruchom-gre` or `--pozwol-uruchomic` is ever passed (refused before the call); paths on drive E: or naming the forbidden project are refused (exit 1 `forbidden_path`); excluded local bridge parts: the WGLVirtualPlayerProteusz player, `auto_naprawa`, `informator`, `porzadkowanie`. The WGLVP panel is a GUI for manual use only; the wrapper uses its engine modules. Reports: `production/qa/wgl/<kind>-<stamp>.json` (bugs also `.md`), never overwritten. Bugs are a report for qa-lead and are never written to `production/qa/bugs/`.
-Gate policy (`data.gate_policy`, from the `.uproject` `EngineAssociation`, else `engine.version`): 5.7.x = `blocking-eligible` - playtest results may feed the blocking polish/release gates through the existing smoke/playtest records; 5.8.x = `advisory`. `gate_precheck.py` phases production, polish and release carry an advisory `wgl-report` row (INFO); it is FAIL only in polish when the newest pulapki report has a top-severity item (severity S1/critical). `pulapki_lite.py` items carry no severity (`unrated`), so they never block. Agents and skills with a local bridge note: see CHANGELOG. Tests: `tools/test_wgl.py` (fake local bridge tree).
 
 <!-- Sections 25-28 come from the nested CCGS line (numbered 19-22 there), merged 2026-11-16. -->
 
@@ -490,11 +474,11 @@ Notes are JSON lines under `production/memory/notes/` (durable, not gitignored):
 
 `team.py status` prints where the briefing file is written. The SessionStart banner still refreshes section 7 only; it does not know which agent the session is. When `PROJECT_TRUTH.md` exists, level 3 names that file. It does not copy the file into the briefing.
 
-## 27. Departments, WuGieL, and the five checks
+## 27. Departments and the five checks
 
 `production/team/departments.json` is an overlay on `hierarchy.json`. `reports_to` stays a single parent. A missing departments file is valid: `team.py validate` does not add org errors, and `governance.py` `decide` allows the write. An unreadable departments file is an error on validate and on acquire (exit 2).
 
-The directorate is exactly the tier-1 agents. WuGieL is tier 2, `reports_to` the chair (`producer`), reviewer a directorate member, and the only member of the `wugiel` department. That chair must not sit in `technical`, `gameplay`, or `quality`. `audio-director` and `sound-designer` stay in the `audio` department when those agents exist. Every hierarchy agent is in exactly one department.
+The directorate is exactly the tier-1 agents. `audio-director` and `sound-designer` stay in the `audio` department when those agents exist. Every hierarchy agent is in exactly one department.
 
 The five checks live in `tools/governance.py` and are reached from `tools/team.py` and from `tools/locks.py`.
 
@@ -502,29 +486,25 @@ The five checks live in `tools/governance.py` and are reached from `tools/team.p
 2. **Dependencies.** `team.py task new` writes `production/tasks/TK-NNNN.json` with `depends_on`. Status is `blocked` while any dependency is not `done`, otherwise `ready`. `task finish` exits 1 while one of those dependencies is unfinished, and sets the task back to `blocked`. Finishing a task that others depend on is allowed. Dependents whose dependencies are then all `done` move from `blocked` to `ready`. The command prints `unblocked:` and those ids. Finish does not wait for the dependents themselves.
 3. **Responsibility.** `task new` exits 2 without a known owner, a known reviewer who is not the owner, a title, and at least one acceptance criterion (`--acceptance`, repeatable, `|` splits one argument). `task accept --by` must be the reviewer and exits 1 while dependencies are unfinished. `task finish --by` must be the owner and exits 1 until the status is `accepted`. Setting a handoff to `done` runs the same finish gate when its `task` field is a `TK-NNNN` that exists. Any other handoff task value is left alone.
 4. **Missing information.** `team.py gap propose <id> --text ...` appends a proposal and does not change `status`. Text is one line, 1..500 characters. A proposal on a `filled` or `wontfill` gap exits 1. `gap set <id> filled` exits 2 without `--source` and exits 1 when `--source` is not `user` and not an existing path inside the project. The source is then written into the gap front matter. `wontfill` does not require a source.
-5. **Compliance.** On `locks.py acquire` and on the Write/Edit guard, when the caller is known: only the directorate or `user` may write `PROJECT_TRUTH.md` and `production/truth/`; only `wugiel` may write `production/wugiel/`; `wugiel` may not write `Source/`, `src/`, `Content/`, `design/`, `Config/`, or `docs/architecture/`. A refusal prints `FORBID`, exits 1 from acquire (no lock) and 2 from the guard. `CCGS_TRUTH_MODE=off` skips only this check. Section 19 still applies. Paths the lock guard already exempts (`production/journal/` and the other exempt prefixes) are not rechecked.
-
-`team.py wugiel report --scenario S --defect D --proposal P` four times writes `production/wugiel/WG-NNNN.json` and a markdown twin. Exit 1 when the proposal count is not 4. Recipients are the directorate list, not a programmer. The proposals are labeled as not facts.
+5. **Compliance.** On `locks.py acquire` and on the Write/Edit guard, when the caller is known: only the directorate or `user` may write `PROJECT_TRUTH.md` and `production/truth/`. A refusal prints `FORBID`, exits 1 from acquire (no lock) and 2 from the guard. `CCGS_TRUTH_MODE=off` skips only this check. Section 19 still applies. Paths the lock guard already exempts (`production/journal/` and the other exempt prefixes) are not rechecked.
 
 `team.py comply <agent> <path>` prints the same verdict without taking a lock. `team.py status` and the session banner print one project-truth line.
 
-The approved engine pins are Unreal Engine 5.7.4 and Unreal Engine 5.8.4 (owner decision 2026-11-16; `docs/engine-reference/unreal/VERSION.md`, `project.yaml` `engine.version` picks the line). GAP-001 is closed by that decision. Another engine version is still a gap, not an edit to the pins. Map sectors, crafting rules, and Proteus lore are department scope until a sourced decision is approved into `PROJECT_TRUTH.md`. The tools do not create those assets.
+The approved engine pins are Unreal Engine 5.7.4 and Unreal Engine 5.8.4 (owner decision 2026-11-16; `docs/engine-reference/unreal/VERSION.md`, `project.yaml` `engine.version` picks the line). GAP-001 is closed by that decision. Another engine version is still a gap, not an edit to the pins. Map sectors, crafting rules, and narrative text are department scope until a sourced decision is approved into `PROJECT_TRUTH.md`. The tools do not create those assets.
 
 ## 28. Agent Skill packages
 
-Seven packages follow the Agent Skills layout (`SKILL.md`, `references/`, `scripts/`). The `name` and `description` are the part an agent sees up front. The procedure loads when the task matches. Reference files and scripts load at the step that names them. The index is `docs/AGENT-SKILLS.md`. Gates: `python tools/test_agent_skills.py`.
+Five packages follow the Agent Skills layout (`SKILL.md`, `references/`, `scripts/`). The `name` and `description` are the part an agent sees up front. The procedure loads when the task matches. Reference files and scripts load at the step that names them. The index is `docs/AGENT-SKILLS.md`. Gates: `python tools/test_agent_skills.py`.
 
 | Package | Directory | Loaded for |
 |---|---|---|
 | UE5_CPP_PROGRAMMER | `.claude/skills/ue5-cpp-programmer/` | lead-programmer, gameplay-programmer, engine-programmer, unreal-specialist |
 | UE5_BLUEPRINT_SPECIALIST | `.claude/skills/ue5-blueprint-specialist/` | ue-blueprint-specialist |
-| BLENDER_CITY_BUILDER | `.claude/skills/blender-city-builder/` | art-director, level-designer, technical-artist |
 | NPC_AI_ENGINEER | `.claude/skills/npc-ai-engineer/` | ai-programmer |
 | WORLD_OPTIMIZATION | `.claude/skills/world-optimization/` | performance-analyst, technical-artist |
 | LORE_GUARD | `.claude/skills/lore-guard/` | narrative-director, writer, world-builder |
-| WU GIEL_TESTING_PROTOCOL | `.claude/skills/wugiel-testing-protocol/` | wugiel |
 
-A package does not add a project fact. The engine pins stay Unreal Engine 5.7.4 and 5.8.4. `scripts/pin.py` prints them and the project line. Sector names, crafting rules, and Proteus text stay out of `PROJECT_TRUTH.md` until a sourced decision is approved. WuGieL still files exactly four proposals to the directorate. NPC audio edits still need an agreement file under `production/agreements/`. Blueprint and C++ script execution keep `bAutoApproveScripts` false.
+A package does not add a project fact. The engine pins stay Unreal Engine 5.7.4 and 5.8.4. `scripts/pin.py` prints them and the project line. Sector names, crafting rules, and narrative text stay out of `PROJECT_TRUTH.md` until a sourced decision is approved. NPC audio edits still need an agreement file under `production/agreements/`. Blueprint and C++ script execution keep `bAutoApproveScripts` false.
 
 ## 29. Data order: ownership, stage order, scenario version (`tools/data_order.py`)
 

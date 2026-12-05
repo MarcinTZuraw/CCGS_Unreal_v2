@@ -1,128 +1,128 @@
-# CCGS jako system tworzący gry: braki i poprawki (audyt 2026-11-27)
+# CCGS as a system that makes games: gaps and fixes (audit 2026-11-27)
 
-Zakres tej części: strona projektowa (od pomysłu przez GDD do backlogu, przekazania między agentami, spójność hierarchy.json i catalog.yaml, stan między sesjami, onboarding, komendy, agenci właściciele skilli Grok Bota) oraz test dymny łańcucha UE 5.7.4. Część techniczna (5.7.4 po poprawkach, 5.8.4, połączenie z edytorem) jest w pliku części technicznej w tym folderze (CZESC_*_TECHNICZNA.md), jeśli już powstał.
+Scope of this part: the design side (from the idea through the GDD to the backlog, handoffs between agents, consistency of hierarchy.json and catalog.yaml, state between sessions, onboarding, commands, agents that own the Grok Bot skills) and a smoke test of the UE 5.7.4 chain. The technical part (5.7.4 after the fixes, 5.8.4, the editor connection) is in the technical-part file in this folder (CZESC_*_TECHNICZNA.md), if it already exists.
 
-Drzewo: `ccgs-aaa-ue574-20261107`, baza `92a46fb` (548 skilli, 40 agentów, 206 promptów).
+Tree: `ccgs-aaa-ue574-20261107`, base `92a46fb` (548 skills, 40 agents, 206 prompts).
 
-## 1. Etapy: kto jest właścicielem, co je pokrywa, czy da się je wykonać
+## 1. Stages: who owns them, what covers them, whether they can be carried out
 
-| Etap | Właściciel | Pokrycie | Wykonywalne | Test dymny 5.7.4 |
+| Stage | Owner | Coverage | Executable | Smoke test 5.7.4 |
 |---|---|---|---|---|
-| Pomysł → koncept | creative-director, game-designer | `/start`, `/brainstorm`, genre-* (9) | T (dokumenty) | nie dotyczy |
-| GDD / systemy | game-designer, systems-designer | `/map-systems`, `/design-system`, `/quick-design`, `/review-all-gdds` | T (szablony) | nie dotyczy |
-| Backlog / zadania | producer | `/create-epics`, `/create-stories`, `/sprint-plan`, `tools/team.py task` | T | `team.py validate` = 0 błędów |
-| Bootstrap projektu UE | technical-director, unreal-specialist | `/setup-engine` (krok 7.5 tylko Godot) | N (B2, technika) | projekt założony ręcznie; `ue_engine_path.py` = CONSISTENT |
-| C++ + UBT | gameplay-/engine-programmer | `ue-cpp-*`, `ue-build-package` | T (Build.bat prozą, runner) | PASS 2026-11-27 po B1 (Build.bat SmokeGameEditor, kod 0; `logs/10_build_editor_go.log`); wcześniej FAIL (W1, B1) |
-| Blueprinty | ue-blueprint-specialist | `ue-bp-*`, `ue-editor-bridge-574` | częściowo (Python, brak gotowego skryptu: S1) | PASS: `BP_SmokeActor` z klasy C++ utworzony i skompilowany przez `-ExecutePythonScript` (`logs/20_editor_python_bp_map.log`) |
-| Import zasobów | technical-artist, tools-programmer | `ue-import-interchange`, `tools/ue_fixture_import.py` | T | nie testowano w tym przebiegu |
-| Poziom / świat | level-designer, world-builder | `ue-world-*`, `ue-pcg-*` | częściowo (Python) | PASS: mapa `/Game/Maps/SmokeMap` z BP, PlayerStart i światłem zapisana tym samym skryptem |
-| UI / audio / AI | ue-umg-specialist; audio-director; ai-programmer | `ue-umg-*`, `ue-audio-*`, `ue-behavior-trees`, `ue-cpp-state-trees` | prozą | nie testowano w tym przebiegu |
-| Testy automatyczne | qa-lead | `ue-automation-tests`, `ue-headless-tests` | T | PASS 1/1 `Project.Smoke.AddScore` przez `run_tests.py` (z `--no-build` i z własnym buildem runnera); diagnoza SDK nadal błędna przy nieudanym buildzie (W2) |
-| Build / package | devops-engineer, release-manager | `ue-build-*` (12) | prozą (RunUAT) | PASS: BuildCookRun Win64 Development, BUILD SUCCESSFUL, 0 błędów, 4 ostrzeżenia środowiska (E1); gra z paczki wczytała `SmokeMap`, 0 linii `Error:` |
-| QA / wydanie | qa-lead, release-manager, producer | `/qa-plan`, `/release-checklist`, `/team-release` | T | specjalista Unreal dodany (W3) |
-| „Zobacz grę” (Visual/UI) | qa-tester | `.claude/docs/run-and-observe.md` | N dla Unreal (B3, technika) | nie dotyczy |
+| Idea → concept | creative-director, game-designer | `/start`, `/brainstorm`, genre-* (9) | yes (documents) | does not apply |
+| GDD / systems | game-designer, systems-designer | `/map-systems`, `/design-system`, `/quick-design`, `/review-all-gdds` | yes (templates) | does not apply |
+| Backlog / tasks | producer | `/create-epics`, `/create-stories`, `/sprint-plan`, `tools/team.py task` | yes | `team.py validate` = 0 errors |
+| UE project bootstrap | technical-director, unreal-specialist | `/setup-engine` (step 7.5 is Godot only) | no (B2, technical) | project created by hand; `ue_engine_path.py` = CONSISTENT |
+| C++ + UBT | gameplay-/engine-programmer | `ue-cpp-*`, `ue-build-package` | yes (Build.bat in prose, the runner) | PASS 2026-11-27 after B1 (Build.bat SmokeGameEditor, code 0; `logs/10_build_editor_go.log`); earlier FAIL (W1, B1) |
+| Blueprints | ue-blueprint-specialist | `ue-bp-*`, `ue-editor-bridge-574` | partial (Python, no ready script: S1) | PASS: `BP_SmokeActor` from a C++ class created and compiled through `-ExecutePythonScript` (`logs/20_editor_python_bp_map.log`) |
+| Asset import | technical-artist, tools-programmer | `ue-import-interchange`, `tools/ue_fixture_import.py` | yes | not tested in this run |
+| Level / world | level-designer, world-builder | `ue-world-*`, `ue-pcg-*` | partial (Python) | PASS: map `/Game/Maps/SmokeMap` with the BP, PlayerStart, and a light saved by the same script |
+| UI / audio / AI | ue-umg-specialist; audio-director; ai-programmer | `ue-umg-*`, `ue-audio-*`, `ue-behavior-trees`, `ue-cpp-state-trees` | in prose | not tested in this run |
+| Automation tests | qa-lead | `ue-automation-tests`, `ue-headless-tests` | yes | PASS 1/1 `Project.Smoke.AddScore` through `run_tests.py` (with `--no-build` and with the runner's own build); the SDK diagnosis is still wrong on a failed build (W2) |
+| Build / package | devops-engineer, release-manager | `ue-build-*` (12) | in prose (RunUAT) | PASS: BuildCookRun Win64 Development, BUILD SUCCESSFUL, 0 errors, 4 environment warnings (E1); the game from the package loaded `SmokeMap`, 0 `Error:` lines |
+| QA / release | qa-lead, release-manager, producer | `/qa-plan`, `/release-checklist`, `/team-release` | yes | Unreal specialist added (W3) |
+| "See the game" (Visual/UI) | qa-tester | `.claude/docs/run-and-observe.md` | no for Unreal (B3, technical) | does not apply |
 
-5.8.4: przejście od początku do końca zakończone wynikiem PASS (według części technicznej).
+5.8.4: the pass from start to finish ended with PASS (according to the technical part).
 
-Co działa (sprawdzone skryptem statycznym): 40 agentów i 548 skilli nie mają osieroconych właścicieli, każdy agent ma co najmniej jeden skill, a `hierarchy.json` i `catalog.yaml` nie mają błędnych odwołań. Wszystkie 42 komendy z `workflow-catalog.yaml` i wszystkie 18 hooków istnieją. Bramki `step.py`, `gate_precheck.py` i `team.py validate` przechodzą. 191 skilli z paczek Grok Bota jest w drzewie, a ich 35 agentów właścicieli istnieje, każdy z kartą roli, przełożonym, recenzentem i polem „Hands to”.
+What works (checked with a static script): 40 agents and 548 skills have no orphaned owners, every agent has at least one skill, and `hierarchy.json` and `catalog.yaml` have no bad references. All 42 commands from `workflow-catalog.yaml` and all 18 hooks exist. The gates `step.py`, `gate_precheck.py`, and `team.py validate` pass. 191 skills from the Grok Bot packs are in the tree, and their 35 owner agents exist, each with a role card, a supervisor, a reviewer, and a "Hands to" field.
 
-## 2. Braki i stan poprawek
+## 2. Gaps and the state of the fixes
 
-### BLOKUJĄCE
+### BLOCKING
 
-- **B1. Środowisko 5.7.4: zdublowane moduły wtyczek dawały RulesError w każdym projekcie C++.** POPRAWIONE w części technicznej: przeniesiono 4 wtyczki (AIToolKit, EmergenceCore, TSBC_Plugin_Runtime, TSIF_Plugin_Runtime) i pusty projekt C++ buduje się teraz na 5.7.4. Dowód sprzed poprawki: `<SCRATCH>\ccgs_test_gry_20261127\logs\01_build_editor_proba2.log`.
-- **B2. CCGS nie zakłada projektu Unreal** (krok 7.5 w `setup-engine` obsługuje tylko Godota). Technika: w toku w części technicznej.
-- **B3. W `run-and-observe.md` nie ma wiersza Unreal**, więc historie wizualne i UI nie mogą się zamknąć. Technika: w toku w części technicznej.
-- **B4. Narracja była przyspawana do kanonu P.P.** POPRAWIONE (ten commit):
-  - writer, narrative-director, world-builder, creative-director, technical-director i security-engineer dostały przed regułą kanonu akapit „Canon scope (P.P. vs a new game)”. Reguła działa tylko wtedy, gdy plik kanonu P.P. istnieje w `design/narrative/`. W innej grze kanonem jest `design/narrative/canon.md`, a reguła „bez źródła nie ma zdania” obowiązuje wobec niego. Zapisy chroniące P.P. zostały bez zmian.
-  - Skill straży lore P.P. (`.claude/skills/*-lore-guard`): dodany krok 0 (zakres tylko P.P.), opis zawężony do projektu P.P., skrypt guard.py bez zmian.
-  - Nowy szablon kanonu dla nowej gry: `.claude/docs/templates/narrative-canon.md`.
-  - Na końcu pliku kanonu P.P. dodany znacznik `kit: exclude` (komentarz HTML). Treść kanonu nie została zmieniona; plik po prostu nie trafia do szablonu wydania.
-- **B5. Toolchain blokował agentów od zasobów.** POPRAWIONE częściowo (ten commit). Przez `tools/toolchain.py assign` podpięto tylko programy, których plik wykonywalny sprawdziłem na tym PC:
+- **B1. 5.7.4 environment: duplicate plugin modules gave RulesError in every C++ project.** FIXED in the technical part: 4 plugins were moved (AIToolKit, EmergenceCore, TSBC_Plugin_Runtime, TSIF_Plugin_Runtime) and an empty C++ project now builds on 5.7.4. Evidence from before the fix: `<SCRATCH>\ccgs_test_gry_20261127\logs\01_build_editor_proba2.log`.
+- **B2. CCGS does not create an Unreal project** (step 7.5 in `setup-engine` handles only Godot). Technical: in progress in the technical part.
+- **B3. `run-and-observe.md` has no Unreal row**, so visual and UI stories cannot close. Technical: in progress in the technical part.
+- **B4. Narrative was welded to the P.P. canon.** FIXED (this commit):
+  - writer, narrative-director, world-builder, creative-director, technical-director, and security-engineer received, before the canon rule, the paragraph "Canon scope (P.P. vs a new game)". The rule applies only when the P.P. canon file exists in `design/narrative/`. In another game the canon is `design/narrative/canon.md`, and the rule "no sentence without a source" applies to it. The records that protect P.P. were left unchanged.
+  - The P.P. lore-guard skill (`.claude/skills/*-lore-guard`): step 0 added (scope P.P. only), the description narrowed to the P.P. project, guard.py unchanged.
+  - New canon template for a new game: `.claude/docs/templates/narrative-canon.md`.
+  - At the end of the P.P. canon file the marker `kit: exclude` was added (an HTML comment). The canon content was not changed; the file simply does not enter the release template.
+- **B5. The toolchain blocked asset agents.** PARTLY FIXED (this commit). Through `tools/toolchain.py assign` only programs whose executable I checked on this PC were hooked up:
 
-  | Kategoria | Program | Licencja | Agenci |
+  | Category | Program | License | Agents |
   |---|---|---|---|
   | texturing, ui-art | Krita 5.3.4 | free | art-director, technical-artist / ux-designer, ue-umg-specialist |
-  | animation | Cascadeur 2026.2.3 | unknown (plan nieznany) | technical-artist, art-director |
-  | audio, music | FL Studio 2026 | unknown (edycja nieznana) | sound-designer, audio-director |
+  | animation | Cascadeur 2026.2.3 | unknown (plan unknown) | technical-artist, art-director |
+  | audio, music | FL Studio 2026 | unknown (edition unknown) | sound-designer, audio-director |
   | video | OBS Studio | free | community-manager, art-director |
   | version-control | Git 2.56.0 | free | devops-engineer, release-manager |
-  | other | ComfyUI (lokalny folder) | free | technical-artist, sound-designer, art-director |
+  | other | ComfyUI (local folder) | free | technical-artist, sound-designer, art-director |
 
-  modeling i concept-art (Blender 5.2) zostały bez zmian. **vfx zostaje NIEPODPIĘTE**, bo na PC nie ma programu VFX poza edytorem (nie wymyślano). Ścieżki zapisano bez liter dysków (`%ProgramFiles%\...`). **Żadna kategoria nie jest jeszcze `ready`**: logowanie i potwierdzenie (`python tools/toolchain.py login-confirm --id <kategoria>` albo `/toolchain-setup`) należą do producenta lub właściciela. Do tego czasu agenci od zasobów nadal dostają kod 3. Test `test_shipped_registry_is_the_template_plus_blender` dopuszcza teraz kategorie ze statusem `assigned`, bez potwierdzonego logowania i ze ścieżką bez litery dysku.
+  modeling and concept-art (Blender 5.2) were left unchanged. **vfx stays UNASSIGNED**, because the PC has no VFX program outside the editor (none was invented). Paths were recorded without drive letters (`%ProgramFiles%\...`). **No category is `ready` yet**: login and confirmation (`python tools/toolchain.py login-confirm --id <category>` or `/toolchain-setup`) belong to the producer or the owner. Until then asset agents still get code 3. The test `test_shipped_registry_is_the_template_plus_blender` now allows categories with status `assigned`, without confirmed login, and with a path that has no drive letter.
 
-### WAŻNE
+### IMPORTANT
 
-- **W1.** Wzorzec Target.cs w `ue-cpp-module-build-system` działa tylko na 5.8 (`CS0117 V7 / Unreal5_8` na 5.7.4). Technika.
-- **W2.** `run_tests.py` przypisuje RulesError brakowi Windows SDK, stosuje wymóg SDK 22621 także do 5.7 i nie dodaje `-muteaudio`. Technika.
-- **W3.** `team-release` i `team-polish` miały specjalistę silnika tylko dla Godota. POPRAWIONE (ten commit): dodani `unreal-specialist` (zgodność wersji silnika, log BuildCookRun, `ue-build-package-validate`, w polish profilowanie przez `ue-insights-headless-capture` i `ue-perf-regression-compare`) oraz `ue-replication-specialist`.
-- **W4.** Routing skilli nie rozumie poleceń po polsku. Technika.
-- **W5.** Onboarding z README (klon upstreamu, przykład z Godotem, brak `project.local.yaml`). Technika i dokumentacja.
-- **W6.** Szablon dziedziczył luki samego CCGS. POPRAWIONE (ten commit):
-  - GAP-002…006 (open, dotyczą integracji CCGS) mają `kit: exclude`, a `tools/build_release.py` pomija pliki .md ze znacznikiem `kit: exclude`.
-  - GAP-001 (zamknięta decyzja o wersji silnika, z linkiem w PROJECT_TRUTH; wymaga jej `test_governance`) zostaje w szablonie.
-  - `tools/team-init.py` już wcześniej kopiował do nowego projektu tylko `production/gaps/_TEMPLATE.md`.
-  - Nowy test `test_kit_exclude_files_not_in_template` w `tools/test_release.py`.
-  - Zostaje do decyzji: `PROJECT_TRUTH.md` w szablonie nadal opisuje stan P.P. (skrót należy do właściciela).
-- **W7.** 6 pakietów etapów z gałęzi zaparkowanej: przywraca je część techniczna (zgoda udzielona).
+- **W1.** The Target.cs pattern in `ue-cpp-module-build-system` works only on 5.8 (`CS0117 V7 / Unreal5_8` on 5.7.4). Technical.
+- **W2.** `run_tests.py` attributes RulesError to a missing Windows SDK, applies the SDK 22621 requirement to 5.7 as well, and does not add `-muteaudio`. Technical.
+- **W3.** `team-release` and `team-polish` had an engine specialist only for Godot. FIXED (this commit): added `unreal-specialist` (engine version compatibility, the BuildCookRun log, `ue-build-package-validate`, and in polish profiling through `ue-insights-headless-capture` and `ue-perf-regression-compare`) and `ue-replication-specialist`.
+- **W4.** Skill routing does not understand commands in Polish. Technical.
+- **W5.** Onboarding from the README (an upstream clone, a Godot example, no `project.local.yaml`). Technical and documentation.
+- **W6.** The template inherited gaps of CCGS itself. FIXED (this commit):
+  - GAP-002…006 (open, they concern CCGS integration) have `kit: exclude`, and `tools/build_release.py` skips .md files with the `kit: exclude` marker.
+  - GAP-001 (a closed engine-version decision, with a link in PROJECT_TRUTH; `test_governance` requires it) stays in the template.
+  - `tools/team-init.py` already copied only `production/gaps/_TEMPLATE.md` into a new project.
+  - New test `test_kit_exclude_files_not_in_template` in `tools/test_release.py`.
+  - Left for a decision: `PROJECT_TRUTH.md` in the template still describes the P.P. state (the digest belongs to the owner).
+- **W7.** 6 stage packs from the parked branch: the technical part restores them (consent given).
 
-### DROBNE
+### MINOR
 
-- **D1.** Odwołania do nieistniejącego `tools/ci/`. Technika.
-- **D2.** `/accessibility-review` w `ue-audio-subtitles` zamienione na `/ux-review`. POPRAWIONE (ten commit). Druga pozycja (`/design-systems` w UPGRADING.md) okazała się fałszywym alarmem: to opis historycznej zmiany nazwy na `/map-systems`, więc zostaje bez zmian.
-- **D3.** Nierówne obciążenie właścicieli (gameplay-programmer 169 skilli, wugiel 1). Do rozważenia przy następnym porządku katalogu.
-- **D4.** Uprawnienia do budowania UE. Technika, w toku.
-- **D5.** Na Pulpicie są 33 puste foldery skilli (pozostałość po zaparkowanych zmianach, bez plików). Nie ruszano ich. To one powodują 3 nieudane testy w `tools/test_repo_integrity.py` (Frontmatter::test_skills, Catalog::test_catalog_matches_disk, Catalog::test_counters_in_framework_docs), bo test liczy 581 folderów zamiast 548 skilli.
+- **D1.** References to the nonexistent `tools/ci/`. Technical.
+- **D2.** `/accessibility-review` in `ue-audio-subtitles` replaced with `/ux-review`. FIXED (this commit). The second item (`/design-systems` in UPGRADING.md) turned out to be a false alarm: it is a description of a historical rename to `/map-systems`, so it stays unchanged.
+- **D3.** Uneven owner load (gameplay-programmer 169 skills). To consider at the next catalog tidy.
+- **D4.** Permissions to build UE. Technical, in progress.
+- **D5.** On the Desktop there are 33 empty skill folders (a leftover of parked changes, no files). They were not touched. They cause 3 failed tests in `tools/test_repo_integrity.py` (Frontmatter::test_skills, Catalog::test_catalog_matches_disk, Catalog::test_counters_in_framework_docs), because the test counts 581 folders instead of 548 skills.
 
-## 3. Do wprowadzenia w części technicznej (łańcuch 5.7.4)
+## 3. To land in the technical part (the 5.7.4 chain)
 
-| # | Plik / miejsce | Zmiana | Test |
+| # | File / place | Change | Test |
 |---|---|---|---|
-| B2 | `.claude/skills/setup-engine/references/7.5-scaffold.md`, `.claude/docs/workflow-catalog.yaml` | sekcja Unreal (`.uproject`, `Source/<Name>`, Target.cs zależnie od wersji: 5.7 V6/Unreal5_7, 5.8 V7/Unreal5_8, `Config/DefaultEngine.ini`, `project.local.yaml`), artefakt `*.uproject` | nowy test scaffoldu + Build.bat z kodem 0 |
-| B3 | `.claude/docs/run-and-observe.md` | wiersz i sekcja Unreal: zrzut ekranu headless (`-game -RenderOffScreen -muteaudio`, HighResShot), kopia do `production/qa/evidence/` | PNG z mapy testowej |
-| W1 | `.claude/skills/ue-cpp-module-build-system/SKILL.md`, `tools/ue_api_anchor_check.py` | wariant Target.cs dla 5.7, kontrola elementów enumów | Build.bat 5.7 i 5.8 |
-| W2 | `.claude/skills/ue-headless-tests/scripts/run_tests.py` | rozpoznawanie RulesError, SDK zależnie od wersji, `-muteaudio` | fikstura z RulesError w `tools/test_ue_headless_tests.py` |
-| W4 | `tools/skill_index_build.py` + przebudowa catalog | polskie słowa kluczowe dla około 40 skilli przepływu | 6 polskich zapytań z trafieniem |
-| W5 | `README_UNREAL_EDITION.md`, `README.md` | „Nowa gra w 6 krokach” | `tools/test_repo_integrity.py` |
-| D1 | `.claude/agents/devops-engineer.md`, `.claude/docs/hooks-reference/pre-push-test-gate.md` | odwołanie do `tools/ci/` | `tools/test_repo_integrity.py` |
+| B2 | `.claude/skills/setup-engine/references/7.5-scaffold.md`, `.claude/docs/workflow-catalog.yaml` | an Unreal section (`.uproject`, `Source/<Name>`, Target.cs depending on version: 5.7 V6/Unreal5_7, 5.8 V7/Unreal5_8, `Config/DefaultEngine.ini`, `project.local.yaml`), artifact `*.uproject` | a new scaffold test + Build.bat with code 0 |
+| B3 | `.claude/docs/run-and-observe.md` | an Unreal row and section: a headless screenshot (`-game -RenderOffScreen -muteaudio`, HighResShot), a copy to `production/qa/evidence/` | a PNG from the test map |
+| W1 | `.claude/skills/ue-cpp-module-build-system/SKILL.md`, `tools/ue_api_anchor_check.py` | a Target.cs variant for 5.7, a check of enum elements | Build.bat 5.7 and 5.8 |
+| W2 | `.claude/skills/ue-headless-tests/scripts/run_tests.py` | recognizing RulesError, SDK depending on version, `-muteaudio` | a fixture with RulesError in `tools/test_ue_headless_tests.py` |
+| W4 | `tools/skill_index_build.py` + a catalog rebuild | Polish keywords for about 40 flow skills | 6 Polish queries with a hit |
+| W5 | `README_UNREAL_EDITION.md`, `README.md` | "A new game in 6 steps" | `tools/test_repo_integrity.py` |
+| D1 | `.claude/agents/devops-engineer.md`, `.claude/docs/hooks-reference/pre-push-test-gate.md` | the reference to `tools/ci/` | `tools/test_repo_integrity.py` |
 
-Gotowy wzorzec plików projektu i test: `<SCRATCH>\ccgs_test_gry_20261127\SmokeGame` (aktor `ASmokeActor`, test `Project.Smoke.AddScore`, `GameDefaultMap=/Game/Maps/SmokeMap`).
+Ready project-file pattern and test: `<SCRATCH>\ccgs_test_gry_20261127\SmokeGame` (actor `ASmokeActor`, test `Project.Smoke.AddScore`, `GameDefaultMap=/Game/Maps/SmokeMap`).
 
-## 4. Test dymny 5.7.4: wynik (ponowienie 2026-11-27, 07:39–07:52 UTC)
+## 4. Smoke test 5.7.4: result (rerun 2026-11-27, 07:39–07:52 UTC)
 
-Środowisko: 5.7.4, wtyczki silnika po porządku w części technicznej (11 przeniesionych: 4 duplikaty i 7 wywracających edytor; pozostałe 112 się ładują). Projekt gry: `<SCRATCH>\ccgs_test_gry_20261127\SmokeGame`. `tools/ue_run.py` nie było jeszcze w drzewie, więc każdy krok szedł ścieżką opisaną w skillach (`ue-build-package`, `ue-headless-tests`, `-ExecutePythonScript` według skilli `ue-*-python-*`). Flagi: `-RenderOffScreen -muteaudio`, bez `-nullrhi` i `-nosound` (wyjątek: runner sam nie dodaje `-muteaudio`, W2). Logi w `<SCRATCH>\ccgs_test_gry_20261127\logs`.
+Environment: 5.7.4, engine plugins after the tidy in the technical part (11 moved: 4 duplicates and 7 that crash the editor; the other 112 load). Game project: `<SCRATCH>\ccgs_test_gry_20261127\SmokeGame`. `tools/ue_run.py` was not in the tree yet, so every step followed the path described in the skills (`ue-build-package`, `ue-headless-tests`, `-ExecutePythonScript` according to the `ue-*-python-*` skills). Flags: `-RenderOffScreen -muteaudio`, without `-nullrhi` and `-nosound` (exception: the runner itself does not add `-muteaudio`, W2). Logs in `<SCRATCH>\ccgs_test_gry_20261127\logs`.
 
-| Krok | Wynik | Dowód |
+| Step | Result | Evidence |
 |---|---|---|
-| Założenie projektu | brak narzędzia w CCGS (B2; folder `ue-game-bootstrap` pusty, W7); projekt zrobiony ręcznie według wzorca; `ue_engine_path.py` = CONSISTENT | `00_ue_engine_path.txt` |
-| Kompilacja C++ (Build.bat SmokeGameEditor Win64 Development) | **PASS**, kod 0, 224 s, próba 1 | `10_build_editor_go.log` |
-| Blueprint + mapa (edytor, `-ExecutePythonScript`) | **PASS**, próba 1: `BP_SmokeActor` (rodzic `ASmokeActor`) skompilowany i zapisany, mapa `SmokeMap` zapisana, kod 0. Skrypt trzeba było napisać od zera (S1). Przy starcie edytora 6 linii `LogAutomationTest: Error: Condition failed` przed wczytaniem projektu (E2) | `20_editor_python_bp_map.log`, `SmokeGame/Saved/Smoke/bp_map_result.json` |
-| Test automatyczny (`run_tests.py --engine 5.7 --mode automation --filter Project.Smoke`) | **PASS** 1/1, próba 1 z `--no-build`; kontrolnie także z buildem runnera: PASS 1/1 | `30_run_tests_automation_go.log`, `31_run_tests_with_build.log` |
-| Paczka (RunUAT BuildCookRun Win64 Development, `-pak -iostore -archive -map=/Game/Maps/SmokeMap`) | **PASS**, BUILD SUCCESSFUL, kod 0, 0 błędów, 4 ostrzeżenia o zdublowanych wtyczkach Marketplace (E1), 4 min 37 s | `40_package_win64_dev.log` |
-| Uruchomienie gry z paczki (`-log -RenderOffScreen -muteaudio`, 45 s, potem zamknięcie) | **PASS**: `LoadMap /Game/Maps/SmokeMap` zakończone, 0 linii `Error:`; brak narzędzia CCGS do tego kroku (S2) | `50_packaged_run.log` |
+| Project creation | no tool in CCGS (B2; the `ue-game-bootstrap` folder is empty, W7); the project was made by hand from the pattern; `ue_engine_path.py` = CONSISTENT | `00_ue_engine_path.txt` |
+| C++ compile (Build.bat SmokeGameEditor Win64 Development) | **PASS**, code 0, 224 s, attempt 1 | `10_build_editor_go.log` |
+| Blueprint + map (editor, `-ExecutePythonScript`) | **PASS**, attempt 1: `BP_SmokeActor` (parent `ASmokeActor`) compiled and saved, map `SmokeMap` saved, code 0. The script had to be written from scratch (S1). At editor start, 6 lines `LogAutomationTest: Error: Condition failed` before the project loaded (E2) | `20_editor_python_bp_map.log`, `SmokeGame/Saved/Smoke/bp_map_result.json` |
+| Automation test (`run_tests.py --engine 5.7 --mode automation --filter Project.Smoke`) | **PASS** 1/1, attempt 1 with `--no-build`; also checked with the runner build: PASS 1/1 | `30_run_tests_automation_go.log`, `31_run_tests_with_build.log` |
+| Package (RunUAT BuildCookRun Win64 Development, `-pak -iostore -archive -map=/Game/Maps/SmokeMap`) | **PASS**, BUILD SUCCESSFUL, code 0, 0 errors, 4 warnings about duplicate Marketplace plugins (E1), 4 min 37 s | `40_package_win64_dev.log` |
+| Launch of the game from the package (`-log -RenderOffScreen -muteaudio`, 45 s, then close) | **PASS**: `LoadMap /Game/Maps/SmokeMap` completed, 0 `Error:` lines; no CCGS tool for this step (S2) | `50_packaged_run.log` |
 
-Braki ujawnione w tym przebiegu:
+Gaps revealed in this run:
 
-- **W2 (potwierdzone, technika).** `run_tests.py`, `one_engine()`: warunek `SDK_BLOCK_RE.search(btext) or (sdk and not sdk.get("meets_required"))` zwraca ENV_BLOCKED „Windows SDK” przy każdym nieudanym buildzie, bo na tym PC `meets_required` jest False (wymagany 10.0.22621.0, kompletny 10.0.19041.0, niekompletny 10.0.26100.0), a build 5.7.4 mimo to przechodzi. Poprawka: ENV_BLOCKED tylko przy trafieniu `SDK_BLOCK_RE`; dane SDK dołączać jako kontekst; RulesError dawać jako FAIL z powodem „UBT RulesError”. `automation_cmd()` dodaje `-muteaudio`. Test: fikstura logu z RulesError i z błędem SDK w `tools/test_ue_headless_tests.py`.
-- **S1 (technika, z W7).** Brak gotowego skryptu „Blueprint z klasy C++ + mapa startowa” w CCGS. Wzorzec działający na 5.7.4: `SmokeGame/Scripts/smoke_bp_map.py` (BlueprintFactory z `parent_class`, `BlueprintEditorLibrary.compile_blueprint`, `LevelEditorSubsystem.new_level` / `save_current_level`, `EditorActorSubsystem.spawn_actor_from_class`, na końcu `SystemLibrary.quit_editor`). Proponowane miejsce: pakiet `ue-game-bootstrap` (W7) albo etap `editor-python` w `tools/ue_run.py`.
-- **S2 (technika).** `ue-build-package` wymaga dowodu „gra z paczki doszła do pierwszej mapy bez `Error:`”, ale nie podaje komendy ani narzędzia. Poprawka: etap `run` w `tools/ue_run.py` (exe z `-log -RenderOffScreen -muteaudio -abslog=<log>`, limit czasu, zamknięcie procesu, sprawdzenie `LoadMap ... complete` i braku `Error:`) oraz jedna linia komendy w skillu.
-- **E1 (środowisko, technika).** Zdublowane wtyczki Marketplace w silniku 5.7: MossPlugin, PlantingSystem, RestartEditor, ScreenFade (kopie w `Engine/Plugins/Marketplace` i `_MarketplaceQuarantine_20260805`). Nie blokują, tylko ostrzeżenia przy cookowaniu.
-- **E2 (silnik/środowisko, technika).** 6 linii `LogAutomationTest: Error: Condition failed` przy starcie edytora, zaraz po wczytaniu wtyczek (FabLauncher), przed projektem. Nie wpływa na wyniki; do sprawdzenia, która wtyczka silnika je wypisuje.
+- **W2 (confirmed, technical).** `run_tests.py`, `one_engine()`: the condition `SDK_BLOCK_RE.search(btext) or (sdk and not sdk.get("meets_required"))` returns ENV_BLOCKED "Windows SDK" on every failed build, because on this PC `meets_required` is False (required 10.0.22621.0, complete 10.0.19041.0, incomplete 10.0.26100.0), and the 5.7.4 build passes anyway. Fix: ENV_BLOCKED only on a `SDK_BLOCK_RE` hit; attach the SDK data as context; give RulesError as FAIL with the reason "UBT RulesError". `automation_cmd()` adds `-muteaudio`. Test: a log fixture with RulesError and with an SDK error in `tools/test_ue_headless_tests.py`.
+- **S1 (technical, from W7).** No ready script "Blueprint from a C++ class + start map" in CCGS. Pattern that works on 5.7.4: `SmokeGame/Scripts/smoke_bp_map.py` (BlueprintFactory with `parent_class`, `BlueprintEditorLibrary.compile_blueprint`, `LevelEditorSubsystem.new_level` / `save_current_level`, `EditorActorSubsystem.spawn_actor_from_class`, and at the end `SystemLibrary.quit_editor`). Proposed place: the `ue-game-bootstrap` pack (W7) or an `editor-python` stage in `tools/ue_run.py`.
+- **S2 (technical).** `ue-build-package` requires evidence that "the game from the package reached the first map without `Error:`", but it gives neither a command nor a tool. Fix: a `run` stage in `tools/ue_run.py` (the exe with `-log -RenderOffScreen -muteaudio -abslog=<log>`, a time limit, closing the process, a check of `LoadMap ... complete` and of no `Error:`) and one command line in the skill.
+- **E1 (environment, technical).** Duplicate Marketplace plugins in the 5.7 engine: MossPlugin, PlantingSystem, RestartEditor, ScreenFade (copies in `Engine/Plugins/Marketplace` and `_MarketplaceQuarantine_20260805`). They do not block, only warnings while cooking.
+- **E2 (engine/environment, technical).** 6 lines `LogAutomationTest: Error: Condition failed` at editor start, right after the plugins load (FabLauncher), before the project. It does not affect the results; to check which engine plugin prints them.
 
-## 5. Znane 22 nieudane testy (nie badano ponownie)
+## 5. Known 22 failed tests (not re-investigated)
 
-Osobiste ścieżki, litery dysków i nazwy projektów w plikach; autor upstreamu w historii; skrót PROJECT_TRUTH; brak `third_party/blender_mcp`; brak `Plugins/UnrealClaude`; przypięcie wersji blender-mcp; ustawienie Blendera 5.2; 4 testy niewdrożonych propozycji dispatchu; test wielkości liter na Windows.
+Personal paths, drive letters, and project names in files; the upstream author in history; the PROJECT_TRUTH digest; missing `third_party/blender_mcp`; missing `Plugins/UnrealClaude`; the blender-mcp version pin; the Blender 5.2 setting; 4 tests of unimplemented dispatch proposals; a letter-case test on Windows.
 
-## 6. Do decyzji właściciela
+## 6. For the owner to decide
 
-1. Logowanie i potwierdzenie programów w toolchain (10 kategorii czeka na logowanie) oraz wybór programu do vfx.
-2. Licencje Cascadeur i FL Studio (wpisane jako `unknown`).
-3. `PROJECT_TRUTH.md` w szablonie opisuje P.P.; ewentualna zmiana wymaga nowego skrótu.
-4. Zostają bez zmian: Windows SDK i wtyczka Blendera w 5.8.
+1. Login and confirmation of the programs in the toolchain (10 categories wait on login) and the choice of a program for vfx.
+2. Cascadeur and FL Studio licenses (entered as `unknown`).
+3. `PROJECT_TRUTH.md` in the template describes P.P.; a change, if any, needs a new digest.
+4. Left unchanged: the Windows SDK and the Blender plugin in 5.8.
 
-## 7. Testy po zmianach
+## 7. Tests after the changes
 
-- Zestaw powiązany (skill contract, właściciele, agent skills, repo integrity, release, team, toolchain, unrealclaude, governance, gate precheck): przed zmianami 9 nieudanych, 253 zaliczone, 1 pominięty. Po zmianach 9 nieudanych (te same, z grupy znanych), 254 zaliczone (doszedł nowy test W6), 1 pominięty.
-- `python tools/team.py validate`: 0 błędów. `python tools/toolchain.py validate`: 0 błędów.
-- Walidator promptów: 100 promptów sparsowanych, 100 podpiętych do żywych skilli, 0 par powyżej 0,85. Jedyny błąd to brak pliku indeksu, którego wymaga format stagingu, a nie repo.
-- Pełny zestaw nie był uruchamiany, bo w tym czasie na PC uruchamiany był edytor 5.7.4.
+- Related set (skill contract, owners, agent skills, repo integrity, release, team, toolchain, unrealclaude, governance, gate precheck): before the changes 9 failed, 253 passed, 1 skipped. After the changes 9 failed (the same ones, from the known group), 254 passed (the new W6 test was added), 1 skipped.
+- `python tools/team.py validate`: 0 errors. `python tools/toolchain.py validate`: 0 errors.
+- Prompt validator: 100 prompts parsed, 100 hooked to live skills, 0 pairs above 0.85. The only error is a missing index file, which the staging format requires, not the repo.
+- The full set was not run, because the 5.7.4 editor was running on the PC at that time.

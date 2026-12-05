@@ -1,7 +1,7 @@
 # Unreal Engine — Version Reference
 
 **Pinned for CCGS_Unreal_v2:** two fully supported engine lines, Unreal Engine **5.7.4** and Unreal Engine **5.8.4**
-(owner decision 2026-11-16: "CCGS MA W PEŁNI OBSŁUGIWAĆ OBA SILNIKI"; the second line is exactly 5.8.4).
+(owner decision 2026-11-16: "CCGS MUST FULLY SUPPORT BOTH ENGINES"; the second line is exactly 5.8.4).
 A project uses one line at a time, chosen by `engine.version` in `project.yaml` (`"5.7"` or `"5.8"`).
 Engine install paths are machine-specific and are not stored in the repo (`UE_ROOT`, `--ue-root`, or `engine.path` in `project.local.yaml`).
 
@@ -26,10 +26,10 @@ The tool and every `tools/ue_cmd_common.py` command (`ue_data_validation.py`, `u
 | Field | Value |
 |-------|-------|
 | **Engine Version** | Unreal Engine 5.7 (hotfix 5.7.4) or 5.8 (hotfix 5.8.4) - one per project, set in `project.yaml` `engine.version` (`"5.7"` or `"5.8"`) |
-| **Installed at pin time** | NOT DETERMINED — `/setup-engine` §3 probes the installed editor and records the result here. |
+| **Installed at pin time** | 2026-12-05: both pins CONSISTENT (Windows `UnrealEditor-Cmd.exe` present). `python tools/ue_engine_path.py` / `ue_desktop_hosts.py`. Paths stay in `project.local.yaml`, not this file. |
 | **Release Date** | 5.7: November 2025 (5.7.4: 2026-03-10); 5.8: June 2026 (5.8.3: 2026-09-22; 5.8.4: 2026-10-20, per ENGINE-COMPATIBILITY.md) |
 | **Project Pinned** | 2026-02-13 |
-| **Last Docs Verified** | 2026-02-13 (5.7); 2026-10-20 (5.8 release notes, see ENGINE-COMPATIBILITY.md) |
+| **Last Docs Verified** | 2026-12-05 (installed trees + allowlist fingerprints); 5.8.4 Epic notes page still NOT ASSESSED (see ENGINE-COMPATIBILITY.md) |
 | **LLM Knowledge Cutoff** | May 2025 |
 
 ## Knowledge Gap Warning

@@ -1,0 +1,1088 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "Niagara",
+  "function_count": 180,
+  "functions": [
+    {
+      "n": 1,
+      "class": "ANiagaraActor",
+      "function": "SetDestroyOnSystemFinish",
+      "header": "NiagaraActor.h"
+    },
+    {
+      "n": 2,
+      "class": "UNiagaraComponent",
+      "function": "SetAsset",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 3,
+      "class": "UNiagaraComponent",
+      "function": "SetOcclusionQueryMode",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 4,
+      "class": "UNiagaraComponent",
+      "function": "SetForceSolo",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 5,
+      "class": "UNiagaraComponent",
+      "function": "SetGpuComputeDebug",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 6,
+      "class": "UNiagaraComponent",
+      "function": "SetCustomTimeDilation",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 7,
+      "class": "UNiagaraComponent",
+      "function": "GetAgeUpdateMode",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 8,
+      "class": "UNiagaraComponent",
+      "function": "SetAgeUpdateMode",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 9,
+      "class": "UNiagaraComponent",
+      "function": "GetDesiredAge",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 10,
+      "class": "UNiagaraComponent",
+      "function": "SetDesiredAge",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 11,
+      "class": "UNiagaraComponent",
+      "function": "SeekToDesiredAge",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 12,
+      "class": "UNiagaraComponent",
+      "function": "SetCanRenderWhileSeeking",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 13,
+      "class": "UNiagaraComponent",
+      "function": "GetSeekDelta",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 14,
+      "class": "UNiagaraComponent",
+      "function": "SetSeekDelta",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 15,
+      "class": "UNiagaraComponent",
+      "function": "GetLockDesiredAgeDeltaTimeToSeekDelta",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 16,
+      "class": "UNiagaraComponent",
+      "function": "SetLockDesiredAgeDeltaTimeToSeekDelta",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 17,
+      "class": "UNiagaraComponent",
+      "function": "GetMaxSimTime",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 18,
+      "class": "UNiagaraComponent",
+      "function": "SetMaxSimTime",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 19,
+      "class": "UNiagaraComponent",
+      "function": "SetAutoDestroy",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 20,
+      "class": "UNiagaraComponent",
+      "function": "SetTickBehavior",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 21,
+      "class": "UNiagaraComponent",
+      "function": "SetSystemFixedBounds",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 22,
+      "class": "UNiagaraComponent",
+      "function": "GetSystemFixedBounds",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 23,
+      "class": "UNiagaraComponent",
+      "function": "ClearSystemFixedBounds",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 24,
+      "class": "UNiagaraComponent",
+      "function": "SetEmitterFixedBounds",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 25,
+      "class": "UNiagaraComponent",
+      "function": "GetEmitterFixedBounds",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 26,
+      "class": "UNiagaraComponent",
+      "function": "ClearEmitterFixedBounds",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 27,
+      "class": "UNiagaraComponent",
+      "function": "SetRandomSeedOffset",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 28,
+      "class": "UNiagaraComponent",
+      "function": "ResetSystem",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 29,
+      "class": "UNiagaraComponent",
+      "function": "ReinitializeSystem",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 30,
+      "class": "UNiagaraComponent",
+      "function": "SetRenderingEnabled",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 31,
+      "class": "UNiagaraComponent",
+      "function": "AdvanceSimulation",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 32,
+      "class": "UNiagaraComponent",
+      "function": "AdvanceSimulationByTime",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 33,
+      "class": "UNiagaraComponent",
+      "function": "SetPaused",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 34,
+      "class": "UNiagaraComponent",
+      "function": "IsPaused",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 35,
+      "class": "UNiagaraComponent",
+      "function": "GetDataInterface",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 36,
+      "class": "UNiagaraComponent",
+      "function": "SetPreviewLODDistance",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 37,
+      "class": "UNiagaraComponent",
+      "function": "GetPreviewLODDistanceEnabled",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 38,
+      "class": "UNiagaraComponent",
+      "function": "GetPreviewLODDistance",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 39,
+      "class": "UNiagaraComponent",
+      "function": "InitForPerformanceBaseline",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 40,
+      "class": "UNiagaraComponent",
+      "function": "SetSimCache",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 41,
+      "class": "UNiagaraComponent",
+      "function": "GetSimCache",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 42,
+      "class": "UNiagaraComponent",
+      "function": "ClearSimCache",
+      "header": "NiagaraComponent.h"
+    },
+    {
+      "n": 43,
+      "class": "UNiagaraDataChannelReader",
+      "function": "Num",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 44,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadFloat",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 45,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadVector2D",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 46,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadVector",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 47,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadVector4",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 48,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadQuat",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 49,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadLinearColor",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 50,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadInt",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 51,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadEnum",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 52,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadBool",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 53,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadPosition",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 54,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadID",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 55,
+      "class": "UNiagaraDataChannelReader",
+      "function": "ReadSpawnInfo",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 56,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "Num",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 57,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteFloat",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 58,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteVector2D",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 59,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteVector",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 60,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteVector4",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 61,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteQuat",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 62,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteLinearColor",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 63,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteInt",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 64,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteEnum",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 65,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteBool",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 66,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteSpawnInfo",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 67,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WritePosition",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 68,
+      "class": "UNiagaraDataChannelWriter",
+      "function": "WriteID",
+      "header": "NiagaraDataChannelAccessor.h"
+    },
+    {
+      "n": 69,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "WriteToNiagaraDataChannel",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 70,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "ReadFromNiagaraDataChannel",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 71,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "ReadFromNiagaraDataChannelSingle",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 72,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "ReadFromNiagaraDataChannel_WithContext",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 73,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "WriteToNiagaraDataChannel_WithContext",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 74,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "GetDataChannelElementCount_WithContext",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 75,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "SubscribeToNiagaraDataChannel_WithContext",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 76,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "ReadFromNiagaraDataChannelSingle_WithContext",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 77,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "GetUsableAccessContextFromNDC",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 78,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "GetUsableAccessContextFromNDCRef",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 79,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "PrepareAccessContextFromNDCRef",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 80,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "MakeNDCAccessContextInstance",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 81,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "GetMembersInNDCAccessContextInstance",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 82,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "SetMembersInNDCAccessContextInstance",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 83,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "GetSinglePropertyInNDCAccessContextInstance",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 84,
+      "class": "UNiagaraDataChannelLibrary",
+      "function": "SetSinglePropertyInNDCAccessContextInstance",
+      "header": "NiagaraDataChannelFunctionLibrary.h"
+    },
+    {
+      "n": 85,
+      "class": "UNiagaraDataChannelHandler",
+      "function": "GetDataChannelWriter",
+      "header": "NiagaraDataChannelHandler.h"
+    },
+    {
+      "n": 86,
+      "class": "UNiagaraDataChannelHandler",
+      "function": "GetDataChannelReader",
+      "header": "NiagaraDataChannelHandler.h"
+    },
+    {
+      "n": 87,
+      "class": "UNiagaraDataChannelHandler",
+      "function": "SubscribeToDataChannelUpdates_WithContext",
+      "header": "NiagaraDataChannelHandler.h"
+    },
+    {
+      "n": 88,
+      "class": "UNiagaraDIRigidMeshCollisionFunctionLibrary",
+      "function": "SetSourceActors",
+      "header": "NiagaraDataInterfaceRigidMeshCollisionQuery.h"
+    },
+    {
+      "n": 89,
+      "class": "ANiagaraEditorPreviewActor",
+      "function": "CalculateLocation",
+      "header": "NiagaraEditorPreviewActor.h"
+    },
+    {
+      "n": 90,
+      "class": "ANiagaraEditorPreviewActor",
+      "function": "CalculateRotation",
+      "header": "NiagaraEditorPreviewActor.h"
+    },
+    {
+      "n": 91,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SpawnSystemAtLocationWithParams",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 92,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SpawnSystemAttachedWithParams",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 93,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SpawnSystemAtLocation",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 94,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SpawnSystemAttached",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 95,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "OverrideSystemUserVariableStaticMeshComponent",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 96,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "OverrideSystemUserVariableStaticMesh",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 97,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "OverrideSystemUserVariableSkeletalMeshComponent",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 98,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetSkeletalMeshDataInterfaceSamplingRegions",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 99,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetSkeletalMeshDataInterfaceFilteredBones",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 100,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetSkeletalMeshDataInterfaceFilteredSockets",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 101,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetSceneCapture2DDataInterfaceManagedMode",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 102,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetTextureObject",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 103,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetTexture2DArrayObject",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 104,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetVolumeTextureObject",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 105,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "GetNiagaraParameterCollection",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 106,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetComponentNiagaraGPURayTracedCollisionGroup",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 107,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "SetActorNiagaraGPURayTracedCollisionGroup",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 108,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "AcquireNiagaraGPURayTracedCollisionGroup",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 109,
+      "class": "UNiagaraFunctionLibrary",
+      "function": "ReleaseNiagaraGPURayTracedCollisionGroup",
+      "header": "NiagaraFunctionLibrary.h"
+    },
+    {
+      "n": 110,
+      "class": "ANiagaraPreviewBase",
+      "function": "SetSystem",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 111,
+      "class": "ANiagaraPreviewBase",
+      "function": "SetLabelText",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 112,
+      "class": "UNiagaraPreviewAxis",
+      "function": "Num",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 113,
+      "class": "UNiagaraPreviewAxis",
+      "function": "ApplyToPreview",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 114,
+      "class": "ANiagaraPreviewGrid",
+      "function": "ActivatePreviews",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 115,
+      "class": "ANiagaraPreviewGrid",
+      "function": "DeactivatePreviews",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 116,
+      "class": "ANiagaraPreviewGrid",
+      "function": "SetPaused",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 117,
+      "class": "ANiagaraPreviewGrid",
+      "function": "GetPreviews",
+      "header": "NiagaraPreviewGrid.h"
+    },
+    {
+      "n": 118,
+      "class": "UNiagaraSystemCollection",
+      "function": "Num",
+      "header": "NiagaraSystemCollection.h"
+    },
+    {
+      "n": 119,
+      "class": "UNiagaraSystemCollection",
+      "function": "LoadAsync",
+      "header": "NiagaraSystemCollection.h"
+    },
+    {
+      "n": 120,
+      "class": "UNiagaraSystemCollection",
+      "function": "LoadSynchronous",
+      "header": "NiagaraSystemCollection.h"
+    },
+    {
+      "n": 121,
+      "class": "UNiagaraSystemCollection",
+      "function": "Release",
+      "header": "NiagaraSystemCollection.h"
+    },
+    {
+      "n": 122,
+      "class": "UNiagaraSystemCollection",
+      "function": "GetSystems",
+      "header": "NiagaraSystemCollection.h"
+    },
+    {
+      "n": 123,
+      "class": "UAnimNotifyState_TimedNiagaraEffect",
+      "function": "GetSpawnedEffect",
+      "header": "AnimNotifyState_TimedNiagaraEffect.h"
+    },
+    {
+      "n": 124,
+      "class": "UAnimNotifyState_TimedNiagaraEffectAdvanced",
+      "function": "GetNotifyProgress",
+      "header": "AnimNotifyState_TimedNiagaraEffect.h"
+    },
+    {
+      "n": 125,
+      "class": "UAnimNotify_PlayNiagaraEffect",
+      "function": "GetSpawnedEffect",
+      "header": "AnimNotify_PlayNiagaraEffect.h"
+    },
+    {
+      "n": 126,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "TryGetInputByName",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 127,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "TryGetLocalValueAsFloat",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 128,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "TryGetLocalValueAsInt",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 129,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "TrySetLocalValueAsInt",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 130,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "GetTypeName",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 131,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateColorLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 132,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateFloatLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 133,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateMatrixLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 134,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateQuatLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 135,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateVec2LocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 136,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateVec3LocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 137,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateVec4LocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 138,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateIntLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 139,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateBoolLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 140,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateStructLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 141,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateEnumLocalValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 142,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateEnumLinkedValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 143,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateLinkedValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 144,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateDataValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 145,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateExpressionValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 146,
+      "class": "UNiagaraClipboardEditorScriptingUtilities",
+      "function": "CreateDynamicValueInput",
+      "header": "NiagaraClipboard.h"
+    },
+    {
+      "n": 147,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "IsSet",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 148,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "IsLocalValue",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 149,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "IsLinkedValue",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 150,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsFloat",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 151,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsInt",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 152,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsBool",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 153,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsVec2",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 154,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsVec3",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 155,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsVec4",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 156,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsColor",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 157,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsQuat",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 158,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsEnum",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 159,
+      "class": "UNiagaraPythonScriptModuleInput",
+      "function": "AsLinkedValue",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 160,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "GetOldInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 161,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetFloatInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 162,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetIntInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 163,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetBoolInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 164,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetVec2Input",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 165,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetVec3Input",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 166,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetVec4Input",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 167,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetColorInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 168,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetQuatInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 169,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetEnumInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 170,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetEnumInputFromInt",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 171,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetLinkedInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 172,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "SetNewInput",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 173,
+      "class": "UUpgradeNiagaraScriptResults",
+      "function": "ResetToDefault",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 174,
+      "class": "UNiagaraPythonModule",
+      "function": "GetObject",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 175,
+      "class": "UNiagaraPythonEmitter",
+      "function": "GetObject",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 176,
+      "class": "UNiagaraPythonEmitter",
+      "function": "GetProperties",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 177,
+      "class": "UNiagaraPythonEmitter",
+      "function": "SetProperties",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 178,
+      "class": "UNiagaraPythonEmitter",
+      "function": "GetModules",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 179,
+      "class": "UNiagaraPythonEmitter",
+      "function": "HasModule",
+      "header": "UpgradeNiagaraScriptResults.h"
+    },
+    {
+      "n": 180,
+      "class": "UNiagaraPythonEmitter",
+      "function": "GetModule",
+      "header": "UpgradeNiagaraScriptResults.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

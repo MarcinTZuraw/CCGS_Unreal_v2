@@ -1,6 +1,6 @@
 # Upstream sync: Claude Code Game Studios v1.3.0 (2026-11-16)
 
-Base framework: Donchitos/Claude-Code-Game-Studios (MIT, `LICENSE`). This kit was forked at v1.1.3 and has since been
+Base framework: Claude Code Game Studios (MIT, `LICENSE`). This kit was forked at v1.1.3 and has since been
 heavily changed (UE 5.7.4/5.8.4 pins, locks, team system, AAA tools). The sync is **selective**, not a merge.
 
 ## Method

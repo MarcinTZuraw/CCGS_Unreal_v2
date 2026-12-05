@@ -1,65 +1,65 @@
-# CCGS: część techniczna (audyt 2026-11-27)
+# CCGS: technical part (audit 2026-11-27)
 
-Zakres: łańcuch techniczny od pomysłu do spakowanej gry na UE 5.7.4 i 5.8.4, czyli runner `tools/ue_run.py`, testy bezokienkowe, połączenie z edytorem (MCP na 5.8.4, Python na 5.7.4, UnrealClaude, Blender), poprawki testów i higiena repozytorium. Część projektowa jest w `RAPORT.md` w tym folderze.
+Scope: the technical chain from an idea to a packaged game on UE 5.7.4 and 5.8.4, that is the runner `tools/ue_run.py`, headless tests, the editor connection (MCP on 5.8.4, Python on 5.7.4, UnrealClaude, Blender), test fixes, and repository hygiene. The design part is in `RAPORT.md` in this folder.
 
-Oznaczenia ścieżek: `<REPO>` to katalog zestawu CCGS, `<SCRATCH>` to folder roboczy na projekty testowe (ustawiany zmienną `CCGS_SCRATCH_ROOT`), a `<UE_5_7>` i `<UE_5_8>` to katalogi instalacji silnika. Gałąź: `ccgs-aaa-ue574-20261107`. Commity części technicznej: `dbc1ffb`..`15e3841` (nic nie wypchnięto).
+Path markers: `<REPO>` is the CCGS kit directory, `<SCRATCH>` is the working folder for test projects (set by the variable `CCGS_SCRATCH_ROOT`), and `<UE_5_7>` and `<UE_5_8>` are the engine install directories. Branch: `ccgs-aaa-ue574-20261107`. Commits of the technical part: `dbc1ffb`..`15e3841` (nothing was pushed).
 
-## 1. Etapy łańcucha
+## 1. Chain stages
 
-Projekty testowe: `<SCRATCH>/ccgs_e2e_20261127/CcgsE2E57.uproject` (5.7.4) i `<SCRATCH>/ccgs_e2e58_20261127/CcgsE2E58.uproject` (5.8.4). Oba utworzone poleceniem `ue_run new`. Każdy etap uruchomiono 2026-11-27 rano (Europe/London), a wynik JSON jest obok projektu w plikach `_57_<etap>.json` i `_58_<etap>.json`.
+Test projects: `<SCRATCH>/ccgs_e2e_20261127/CcgsE2E57.uproject` (5.7.4) and `<SCRATCH>/ccgs_e2e58_20261127/CcgsE2E58.uproject` (5.8.4). Both created with the command `ue_run new`. Each stage was run on the morning of 2026-11-27 (Europe/London), and the JSON result sits next to the project in the files `_57_<stage>.json` and `_58_<stage>.json`.
 
-| Etap | Status | Dowód (polecenie + ścieżka) | Bloker | Propozycja | Wymaga właściciela |
+| Stage | Status | Evidence (command + path) | Blocker | Proposal | Needs the owner |
 |---|---|---|---|---|---|
-| Nowy projekt (`new`) | działa | `python tools/ue_run.py new --name CcgsE2E57 --dir <SCRATCH>/ccgs_e2e_20261127 --engine 5.7` i to samo z `5.8`: PASS. Powstają `.uproject`, moduł, Target.cs (V6/Unreal5_7 albo V7/Unreal5_8), aktor C++, test `<Name>.Score.AddTo`, `Config/*.ini` z `L_Start` i `Scripts/ccgs_make_start_level.py` | brak | brak | nie |
-| Kompilacja (`build`) | działa | `ue_run build --uproject <...>.uproject`: PASS na 5.7.4 i 5.8.4 (`_57_build.json`, `_58_build.json`) | 5.8 przy pinie zestawu 5.7 dawało ENV_BLOCKED; naprawione w `15e3841` (EngineAssociation projektu ma pierwszeństwo przed `project.yaml`) | brak | nie |
-| Blueprint z C++ i mapa startowa (`python`) | działa | `ue_run python --uproject <...> --script Scripts/ccgs_make_start_level.py`: PASS na obu. `Saved/CCGS/start_level_result.json`: `BP_<Name>ScoreActor` skompilowany, `/Game/Maps/L_Start`, `errors: []` | brak | brak | nie |
-| Test automatyczny (`test`) | działa | `ue_run test --uproject <...> --filter <Name>.`: PASS, 1/1 na obu (`_57_test.json`, `_58_test.json`) | brak | brak | nie |
-| Paczka (`package`) | działa | `ue_run package --uproject <...> --out <archiwum>`: PASS, "BuildCookRun succeeded" na obu (`Saved/CCGS/5.x.4-package-*/uat.log`) | ostrzeżenia o zdublowanych wtyczkach silnika (E1, punkt 4) | przenieść duplikaty poza `Engine/Plugins` | tak |
-| Uruchomienie paczki (`launch`) | działa | `ue_run launch --archive <archiwum> --seconds 120`: PASS na obu. Log `CCGS-launch.log` w archiwum: `Load map complete /Game/Maps/L_Start`, 0 linii `Error:`, exit 0. Flagi: `-log -RenderOffScreen -muteaudio -unattended -abslog=...` | brak | brak | nie |
-| Zrzut ekranu (`shot`) | działa | `ue_run shot --uproject <...> --map /Game/Maps/L_Start`: PASS, `Saved/Screenshots/WindowsEditor/HighresScreenshot00000.png` na obu. Obraz 5.7.4 obejrzany: oświetlona podłoga, nie czarny kadr | brak | brak | nie |
-| MCP edytora 5.8.4 (`mcp`) | działa | `ue_run mcp --port 8123` podaje wpis `http://127.0.0.1:8123/mcp` i flagi edytora. Edytor 5.8.4 z wtyczkami ModelContextProtocol i AllToolsets oraz `-ModelContextProtocolStartServer -ModelContextProtocolPort=8123 -RenderOffScreen -muteaudio` odpowiedział: `initialize` 200 z sesją, `tools/list` zwraca `list_toolsets`, `describe_toolset`, `call_tool`, a `tools/call list_toolsets` 200 (`_58_mcp_tools_list.json`, `_58_mcp_list_toolsets.json`) | wtyczki są Experimental i domyślnie wyłączone | włączać per projekt, port w `project.local.yaml` (`mcp_port_5_8`) | nie |
-| Most edytora 5.7.4 | działa | 5.7.4 nie ma wbudowanego MCP; praca w edytorze idzie przez `ue_run python --script` (etap wyżej, PASS) | brak | brak | nie |
-| UnrealClaude | częściowo | `Plugins/UnrealClaude` (MIT, zagnieżdżone repo) jest nieśledzone; wpis `unrealclaude` w `.mcp.json`; testy `tools/test_unrealclaude.py` 14/15 (pada tylko na haszu PROJECT_TRUTH) | opcjonalny, nie śledzony w git | zostawić opcjonalny; śledzić tylko z NOTICE i przypiętym commitem | tak |
-| Blender MCP | częściowo | `third_party/blender_mcp` (GPL-3.0-or-later) jest nieśledzone; pin w `tools/install_blender_mcp.py`; testy Blendera przechodzą na Windows po poprawce kodowania | GPL-3.0 nie trafia do repo | zostaje opcjonalny i nieśledzony | nie |
-| Testy bezokienkowe (`run_tests.py`) | działa | zawsze `-RenderOffScreen -muteaudio`, nigdy `-nullrhi`. RulesError daje FAIL "UBT RulesError: ..." z nazwami duplikatów, ENV_BLOCKED tylko przy błędzie Windows SDK w `build.log`. `tools/test_ue_headless_tests.py` 25/25 | brak | brak | nie |
-| Pełny zestaw testów | częściowo | 49 plików, każdy osobno `python -m pytest -q <plik>`: przed 19 nieudanych, po 896 zaliczonych / 5 nieudanych / 43 pominięte. Logi: `<SCRATCH>/ccgs_gra_probna_20261127/desktop_after/` | 5 pozostałych to decyzje właściciela (punkt 6) | punkt 6 | tak |
+| New project (`new`) | works | `python tools/ue_run.py new --name CcgsE2E57 --dir <SCRATCH>/ccgs_e2e_20261127 --engine 5.7` and the same with `5.8`: PASS. Created: `.uproject`, module, Target.cs (V6/Unreal5_7 or V7/Unreal5_8), a C++ actor, test `<Name>.Score.AddTo`, `Config/*.ini` with `L_Start` and `Scripts/ccgs_make_start_level.py` | none | none | no |
+| Compile (`build`) | works | `ue_run build --uproject <...>.uproject`: PASS on 5.7.4 and 5.8.4 (`_57_build.json`, `_58_build.json`) | 5.8 with the kit pin at 5.7 gave ENV_BLOCKED; fixed in `15e3841` (the project's EngineAssociation takes precedence over `project.yaml`) | none | no |
+| Blueprint from C++ and the start map (`python`) | works | `ue_run python --uproject <...> --script Scripts/ccgs_make_start_level.py`: PASS on both. `Saved/CCGS/start_level_result.json`: `BP_<Name>ScoreActor` compiled, `/Game/Maps/L_Start`, `errors: []` | none | none | no |
+| Automation test (`test`) | works | `ue_run test --uproject <...> --filter <Name>.`: PASS, 1/1 on both (`_57_test.json`, `_58_test.json`) | none | none | no |
+| Package (`package`) | works | `ue_run package --uproject <...> --out <archive>`: PASS, "BuildCookRun succeeded" on both (`Saved/CCGS/5.x.4-package-*/uat.log`) | warnings about duplicate engine plugins (E1, section 4) | move the duplicates outside `Engine/Plugins` | yes |
+| Package launch (`launch`) | works | `ue_run launch --archive <archive> --seconds 120`: PASS on both. Log `CCGS-launch.log` in the archive: `Load map complete /Game/Maps/L_Start`, 0 `Error:` lines, exit 0. Flags: `-log -RenderOffScreen -muteaudio -unattended -abslog=...` | none | none | no |
+| Screenshot (`shot`) | works | `ue_run shot --uproject <...> --map /Game/Maps/L_Start`: PASS, `Saved/Screenshots/WindowsEditor/HighresScreenshot00000.png` on both. The 5.7.4 image was viewed: a lit floor, not a black frame | none | none | no |
+| Editor MCP 5.8.4 (`mcp`) | works | `ue_run mcp --port 8123` prints the entry `http://127.0.0.1:8123/mcp` and the editor flags. The 5.8.4 editor with the ModelContextProtocol and AllToolsets plugins and `-ModelContextProtocolStartServer -ModelContextProtocolPort=8123 -RenderOffScreen -muteaudio` answered: `initialize` 200 with a session, `tools/list` returns `list_toolsets`, `describe_toolset`, `call_tool`, and `tools/call list_toolsets` 200 (`_58_mcp_tools_list.json`, `_58_mcp_list_toolsets.json`) | the plugins are Experimental and off by default | enable per project, port in `project.local.yaml` (`mcp_port_5_8`) | no |
+| Editor bridge 5.7.4 | works | 5.7.4 has no built-in MCP; editor work goes through `ue_run python --script` (the stage above, PASS) | none | none | no |
+| UnrealClaude | partial | `Plugins/UnrealClaude` (MIT, nested repo) is untracked; entry `unrealclaude` in `.mcp.json`; tests `tools/test_unrealclaude.py` 14/15 (fails only on the PROJECT_TRUTH hash) | optional, not tracked in git | leave it optional; track only with NOTICE and a pinned commit | yes |
+| Blender MCP | partial | `third_party/blender_mcp` (GPL-3.0-or-later) is untracked; pin in `tools/install_blender_mcp.py`; Blender tests pass on Windows after the encoding fix | GPL-3.0 does not enter the repo | stays optional and untracked | no |
+| Headless tests (`run_tests.py`) | works | always `-RenderOffScreen -muteaudio`, never `-nullrhi`. RulesError gives FAIL "UBT RulesError: ..." with the duplicate names, ENV_BLOCKED only on a Windows SDK error in `build.log`. `tools/test_ue_headless_tests.py` 25/25 | none | none | no |
+| Full test set | partial | 49 files, each separately `python -m pytest -q <file>`: before, 19 failed; after, 896 passed / 5 failed / 43 skipped. Logs: `<SCRATCH>/ccgs_gra_probna_20261127/desktop_after/` | the 5 remaining are owner decisions (section 6) | section 6 | yes |
 
-## 2. Co zmieniono (commity)
+## 2. What changed (commits)
 
-| Commit | Zakres |
+| Commit | Scope |
 |---|---|
-| `dbc1ffb` | `tools/ue_run.py` i testy: new/build/python/test/package/launch/shot/mcp. Wąskie reguły allow dla `ue_run`, `ue_engine_path` i `run_tests`. W `.mcp.json` wpis `unreal-mcp` = `http://127.0.0.1:${CCGS_UE_MCP_PORT:-8000}/mcp`. `docs/UNREAL-MCP-58.md` |
-| `d5cc710` | ue-headless-tests: werdykty RulesError i SDK, flagi renderowania, fixture z prawdziwym logiem |
-| `15d9133` | `step.py --verify` bez powłoki (argv, shell=False, 127 gdy program nie wystartował) plus testy |
-| `231b049` | 8 paczek W7 (ue-game-bootstrap, ue-gameplay-core, ue-character-locomotion, ue-npc-sector-ai, ue-world-build, ue-vfx-audio-loop, ue-content-ingest, ue-cpp-memory-perf), katalog, routing agentów, wspólna specyfikacja. Polskie frazy w indeksie skilli (W4). Liczniki 548 na 556. README "Nowa gra w 6 krokach" (W5) |
-| `4b2305a` | Notka o runnerze w 77 skillach. ue-build-package wskazuje `ue_run`. Pozytywne użycia `-nullrhi` zamienione na `-RenderOffScreen -muteaudio`. W1, B2 (scaffold przez `ue_run new`), B3 |
-| `1bc8c61` | D1: devops-engineer jest właścicielem `tools/ue_run.py` zamiast nieistniejącego `tools/ci/`; bramka pre-push używa `tools/perf_csv_check.py` |
-| `083470d` | Poprawki testów bez osłabiania asercji: provenance na systemie plików bez rozróżniania wielkości liter, kodowanie UTF-8 i wrapper `.cmd` w testach Blendera, repo_integrity (pomija vendorowane `Plugins/` i `third_party/`, ścieżki runtime, placeholdery NNNN) |
-| `81272bd` | Placeholdery zamiast ścieżek osobistych w planie AAA, briefach 1-5 i README fixtures. `ue_cmd_common` bierze folder roboczy z `CCGS_SCRATCH_ROOT` |
-| `15e3841` | Poprawka po przebiegu 5.8.4: EngineAssociation projektu ma pierwszeństwo przed pinem zestawu, plus test regresji. `--dir` w ue-game-bootstrap to folder projektu |
+| `dbc1ffb` | `tools/ue_run.py` and tests: new/build/python/test/package/launch/shot/mcp. Narrow allow rules for `ue_run`, `ue_engine_path`, and `run_tests`. In `.mcp.json` the entry `unreal-mcp` = `http://127.0.0.1:${CCGS_UE_MCP_PORT:-8000}/mcp`. `docs/UNREAL-MCP-58.md` |
+| `d5cc710` | ue-headless-tests: RulesError and SDK verdicts, rendering flags, a fixture with a real log |
+| `15d9133` | `step.py --verify` without a shell (argv, shell=False, 127 when the program did not start) plus tests |
+| `231b049` | 8 W7 packs (ue-game-bootstrap, ue-gameplay-core, ue-character-locomotion, ue-npc-sector-ai, ue-world-build, ue-vfx-audio-loop, ue-content-ingest, ue-cpp-memory-perf), the catalog, agent routing, a shared specification. Polish phrases in the skill index (W4). Counters 548 of 556. README "A new game in 6 steps" (W5) |
+| `4b2305a` | A note about the runner in 77 skills. ue-build-package points at `ue_run`. Positive uses of `-nullrhi` replaced with `-RenderOffScreen -muteaudio`. W1, B2 (scaffold through `ue_run new`), B3 |
+| `1bc8c61` | D1: devops-engineer owns `tools/ue_run.py` instead of the nonexistent `tools/ci/`; the pre-push gate uses `tools/perf_csv_check.py` |
+| `083470d` | Test fixes without weakening assertions: provenance on a case-insensitive file system, UTF-8 encoding and a `.cmd` wrapper in the Blender tests, repo_integrity (skips vendored `Plugins/` and `third_party/`, runtime paths, NNNN placeholders) |
+| `81272bd` | Placeholders instead of personal paths in the AAA plan, briefs 1-5, and README fixtures. `ue_cmd_common` takes the working folder from `CCGS_SCRATCH_ROOT` |
+| `15e3841` | Fix after the 5.8.4 run: the project's EngineAssociation takes precedence over the kit pin, plus a regression test. `--dir` in ue-game-bootstrap is the project folder |
 
-Liczby po zmianach: 556 skilli (110 komend slash, 446 skilli wiedzy), 40 agentów. Prompty bez zmian (stan bazowy 206 według `RAPORT.md`).
+Counts after the changes: 556 skills (110 slash commands, 446 knowledge skills), 40 agents. Prompts unchanged (baseline 206 according to `RAPORT.md`).
 
-## 3. Zmiany z migawki 920 zmian (gałąź `ccgs-desktop-niezacommitowane-20261127`, e8e6558)
+## 3. Changes from the 920-change snapshot (branch `ccgs-desktop-niezacommitowane-20261127`, e8e6558)
 
-| Zmiana | Decyzja | Powód |
+| Change | Decision | Reason |
 |---|---|---|
-| `step.py` `split_verify_command` (`--verify` bez powłoki) | przyjęta | usuwa wykonanie przez powłokę; dodane testy |
-| 8 paczek W7 (stage packs) | przyjęte po adaptacji | `user-invocable: false`, zawężone allowed-tools, `ue_run` i most MCP, zgoda przez `ask.py` dla `engine_plugins`; usunięte odwołania do pustych skilli objętych pytaniem właściciela o treści własne |
-| Masowa zamiana godot na unreal | odrzucona | psuła poprawne odwołania historyczne ("parity with the Godot edition") |
-| Usunięcie `_wylaczone_agenci` | odrzucone | zasada: niczego nie usuwamy |
-| Skille z treściami własnymi właściciela (prefiks objęty pytaniem w punkcie 6) | odrzucone | pytanie czeka na właściciela |
-| Usunięcia agentów | odrzucone | 40 agentów zostaje |
-| `route_task` | odrzucone | poza zakresem, brak testów |
+| `step.py` `split_verify_command` (`--verify` without a shell) | accepted | removes execution through a shell; tests added |
+| 8 W7 packs (stage packs) | accepted after adaptation | `user-invocable: false`, narrowed allowed-tools, `ue_run` and the MCP bridge, consent through `ask.py` for `engine_plugins`; removed references to empty skills covered by the owner's question about their own content |
+| Mass replacement of godot with unreal | rejected | it broke correct historical references ("parity with the Godot edition") |
+| Removal of `_wylaczone_agenci` | rejected | rule: we delete nothing |
+| Skills with the owner's own content (prefix covered by the question in section 6) | rejected | the question waits on the owner |
+| Agent removals | rejected | 40 agents stay |
+| `route_task` | rejected | out of scope, no tests |
 
-Puste foldery skilli (25, bez plików; wcześniej szacowano 33) przeniesiono do `<SCRATCH>/ccgs_puste_foldery_skilli_20261127/` z `PRZENIESIONE.csv` i `NOTATKA.txt`: 21 `ue-plugin-family-*`, 3 foldery skilli z treściami własnymi właściciela i `fl-studio-music-pipeline` (pełna lista w `PRZENIESIONE.csv`). Dwa z nich miały tylko pusty podfolder `references`.
+Empty skill folders (25, no files; earlier estimated at 33) were moved to `<SCRATCH>/ccgs_puste_foldery_skilli_20261127/` with `PRZENIESIONE.csv` and `NOTATKA.txt`: 21 `ue-plugin-family-*`, 3 skill folders with the owner's own content, and `fl-studio-music-pipeline` (the full list is in `PRZENIESIONE.csv`). Two of them had only an empty `references` subfolder.
 
-## 4. Wtyczki silnika (E1, E2, przeniesienia na 5.7.4)
+## 4. Engine plugins (E1, E2, moves on 5.7.4)
 
-- **Duplikaty klas ModuleRules na 5.7.4.** Wtyczki AIToolKit, EmergenceCore, TSBC_Plugin_Runtime i TSIF_Plugin_Runtime przeniesiono do `<SCRATCH>/port_wtyczek_20261116/wylaczone_duplikaty_57/` (lista w `PRZENIESIONE.csv`). Bez tego UBT kończył się RulesError.
-- **Wtyczki wywracające edytor 5.7.4.** 7 wtyczek przeniesiono do `<SCRATCH>/port_wtyczek_20261116/wylaczone_crash_57/`, każdą z przyczyną z callstacku w `PRZENIESIONE.csv`. W `INSTALLED.csv` mają status ODINSTALOWANO:
+- **Duplicate ModuleRules classes on 5.7.4.** The plugins AIToolKit, EmergenceCore, TSBC_Plugin_Runtime, and TSIF_Plugin_Runtime were moved to `<SCRATCH>/port_wtyczek_20261116/wylaczone_duplikaty_57/` (list in `PRZENIESIONE.csv`). Without that, UBT ended with RulesError.
+- **Plugins that crash the 5.7.4 editor.** 7 plugins were moved to `<SCRATCH>/port_wtyczek_20261116/wylaczone_crash_57/`, each with the cause from the callstack in `PRZENIESIONE.csv`. In `INSTALLED.csv` they have status ODINSTALOWANO:
 
-  | Wtyczka (folder) | Pliki |
+  | Plugin (folder) | Files |
   |---|---|
   | DeltacastMedia | 161 |
   | LiveLinkAugmenta | 80 |
@@ -69,40 +69,40 @@ Puste foldery skilli (25, bez plików; wcześniej szacowano 33) przeniesiono do 
   | SavJsonConverter (ConvertTools) | 53 |
   | ModbusRTU | 23 |
 
-  Weryfikacja końcowa: 112 pozostałych przeniesionych wtyczek włączonych w jednym projekcie, edytor startuje i kończy pracę z exit 0. Zostaje niekrytyczny ensure CAIS (GameplayTagsManager.cpp:2229). Skutek uboczny: skill `plugin-converttools-sav-json-inspection` nie ma na 5.7.4 swojej wtyczki.
-- **E1: ostrzeżenia paczki o zdublowanych wtyczkach.**
-  - 5.7.4: MossPlugin, PlantingSystem, RestartEditor i ScreenFade (kopie w `Engine/Plugins/Marketplace` i `Engine/Plugins/_MarketplaceQuarantine_20260805`).
-  - 5.8.4: BlenderEditorControlsPlugin, ScreenFade i NiagaraUIRenderer (kopia Marketplace obok `Engine/Plugins/FX`).
-  - Wyłącznie udokumentowane; paczki przechodzą. Wymaga decyzji właściciela.
-- **E2: linie "Condition failed".** Pochodzą z samego silnika: pojawiają się na pustym projekcie z wyłączonym Fab (6 linii na 5.7, 15 na 5.8; `<SCRATCH>/port_wtyczek_20261116/test_57_po_duplikatach/e2_pusty` i `e2_bez_fab`). Nie stoi za nimi żadna wtyczka, więc żadnej nie przeniesiono. W logach uruchomienia spakowanych gier z tego audytu jest 0 takich linii.
+  Final check: 112 remaining moved plugins enabled in one project, the editor starts and finishes with exit 0. A non-critical CAIS ensure remains (GameplayTagsManager.cpp:2229). Side effect: the skill `plugin-converttools-sav-json-inspection` does not have its plugin on 5.7.4.
+- **E1: package warnings about duplicate plugins.**
+  - 5.7.4: MossPlugin, PlantingSystem, RestartEditor, and ScreenFade (copies in `Engine/Plugins/Marketplace` and `Engine/Plugins/_MarketplaceQuarantine_20260805`).
+  - 5.8.4: BlenderEditorControlsPlugin, ScreenFade, and NiagaraUIRenderer (a Marketplace copy next to `Engine/Plugins/FX`).
+  - Documented only; packages pass. Needs an owner decision.
+- **E2: "Condition failed" lines.** They come from the engine itself: they appear on an empty project with Fab disabled (6 lines on 5.7, 15 on 5.8; `<SCRATCH>/port_wtyczek_20261116/test_57_po_duplikatach/e2_pusty` and `e2_bez_fab`). No plugin is behind them, so none was moved. In the launch logs of the packaged games from this audit there are 0 such lines.
 
-## 5. Incydent: zabłąkane foldery 161/, 302/, 80/, 85/ w drzewie zestawu
+## 5. Incident: stray folders 161/, 302/, 80/, 85/ in the kit tree
 
-- **Co się stało.** 2026-11-27 o 07:32 w katalogu głównym `<REPO>` pojawiły się nieśledzone foldery `161`, `302`, `80` i `85`.
-- **Przyczyna.** Błąd w skrypcie PowerShell przenoszącym wtyczki 5.7: zmienne `$d` (liczba plików) i `$D` (folder docelowy) to w PowerShell ta sama zmienna, bo wielkość liter nie ma znaczenia. Po pierwszej wtyczce cel zamienił się w liczbę, więc robocopy przenosił kolejne wtyczki do folderów względnych w bieżącym katalogu.
-- **Zawartość:**
+- **What happened.** On 2026-11-27 at 07:32, untracked folders `161`, `302`, `80`, and `85` appeared in the `<REPO>` root.
+- **Cause.** A bug in the PowerShell script that moved the 5.7 plugins: the variables `$d` (file count) and `$D` (destination folder) are the same variable in PowerShell, because letter case does not matter. After the first plugin the destination turned into a number, so robocopy moved the next plugins into relative folders in the current directory.
+- **Contents:**
 
-  | Folder | Wtyczka | Pliki |
+  | Folder | Plugin | Files |
   |---|---|---|
   | `161/` | LiveLinkAugmenta | 80 |
   | `80/` | MetasoundBranches | 85 |
   | `85/` | DiscordBridge | 302 |
   | `302/` | CapyAiSdk | 31 |
 
-  Ten sam błąd umieścił ModbusRTU (23 pliki) w `test_57_po_duplikatach/c_exit/ModbusRTU`, czyli poza `Plugins/`, więc edytor jej nie ładował.
-- **Naprawa (nic nie usunięto).** Wszystkie pięć wtyczek przeniesiono `robocopy /MOVE` do `<SCRATCH>/port_wtyczek_20261116/wylaczone_crash_57/`. Puste foldery `161`, `302`, `80` i `85` przeniesiono do `<SCRATCH>/port_wtyczek_20261116/zablakane_foldery_desktop_20261127/` razem z `NOTATKA.txt` i plikiem `c_exit_PRZENIESIONE_bledny_zapis.csv`.
-- **Kompletność sprawdzona 2026-11-27 rano.** `wylaczone_crash_57` zawiera 7 wtyczek, a liczby plików zgadzają się z `PRZENIESIONE.csv`. Każda ma swój `.uplugin` (ConvertTools zawiera wtyczkę SavJsonConverter). Cztery zabłąkane foldery mają po 0 elementów. W `<REPO>` nie ma już `161/`, `302/`, `80/` ani `85/`; `git status` pokazuje tylko znane nieśledzone `Plugins/`, `third_party/`, `production/memory/notes/` i `production/questions/`.
+  The same bug placed ModbusRTU (23 files) in `test_57_po_duplikatach/c_exit/ModbusRTU`, that is outside `Plugins/`, so the editor did not load it.
+- **Repair (nothing was deleted).** All five plugins were moved with `robocopy /MOVE` to `<SCRATCH>/port_wtyczek_20261116/wylaczone_crash_57/`. The empty folders `161`, `302`, `80`, and `85` were moved to `<SCRATCH>/port_wtyczek_20261116/zablakane_foldery_desktop_20261127/` together with `NOTATKA.txt` and the file `c_exit_PRZENIESIONE_bledny_zapis.csv`.
+- **Completeness checked on the morning of 2026-11-27.** `wylaczone_crash_57` contains 7 plugins, and the file counts match `PRZENIESIONE.csv`. Each has its `.uplugin` (ConvertTools contains the SavJsonConverter plugin). The four stray folders have 0 items each. `<REPO>` no longer has `161/`, `302/`, `80/`, or `85/`; `git status` shows only the known untracked `Plugins/`, `third_party/`, `production/memory/notes/`, and `production/questions/`.
 
-## 6. Decyzje właściciela (dokładne polecenia)
+## 6. Owner decisions (exact commands)
 
-| Sprawa | Polecenie / działanie | Wymaga właściciela |
+| Matter | Command / action | Needs the owner |
 |---|---|---|
-| Hasz PROJECT_TRUTH (3 testy: governance x2, unrealclaude x1) | po przeczytaniu `PROJECT_TRUTH.md`: `python tools/team.py truth approve --by <właściciel>`. Agenci tego nie zatwierdzają | tak |
-| Autorzy w historii git (test_history_authors_stay_impersonal) | bez przepisywania historii (Donchitos zostaje). Albo akceptacja wyjątku w teście, albo nowa tożsamość dla przyszłych commitów: `git config user.name "<studio>"` i `git config user.email "<studio-mail>"` | tak |
-| Pytanie o treści własne właściciela (53 trafienia nazwy projektu w `Hygiene.test_no_personal_paths_projects_or_drives`) | decyzja, czy te treści zostają w produkcie (wtedy wpisać pliki do wyjątków testu), czy idą do osobnego katalogu | tak |
-| Folder roboczy dla narzędzi walidacji | jednorazowo `setx CCGS_SCRATCH_ROOT <SCRATCH>` (domyślnie neutralne `C:\_SCRATCH_AI`) | tak |
-| Windows SDK | zostawić pin 19041 w `%APPDATA%\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml` (oba silniki budują) albo naprawić niekompletne SDK 10.0.26100 przez Instalator Visual Studio (Modyfikuj, Windows 11 SDK 10.0.26100) | tak |
-| Duplikaty wtyczek (E1) | przenieść jedną z kopii poza `Engine/Plugins`, np. do folderu w `<SCRATCH>`: na 5.7.4 MossPlugin, PlantingSystem, RestartEditor i ScreenFade; na 5.8.4 BlenderEditorControlsPlugin, ScreenFade i NiagaraUIRenderer | tak |
-| Wtyczka Blendera w `<UE_5_8>` | bez zmian, decyzja właściciela | tak |
-| UnrealClaude w repo | śledzić tylko z `THIRD_PARTY_NOTICES` i przypiętym commitem (MIT); obecnie opcjonalny i nieśledzony | tak |
-| Wypchnięcie commitów | `git push origin ccgs-aaa-ue574-20261107` dopiero po przeglądzie | tak |
+| PROJECT_TRUTH hash (3 tests: governance x2, unrealclaude x1) | after reading `PROJECT_TRUTH.md`: `python tools/team.py truth approve --by <owner>`. Agents do not approve this | yes |
+| Authors in git history (test_history_authors_stay_impersonal) | history authors are impersonal. Do not record a personal git account here. | yes |
+| Question about the owner's own content (53 hits of the project name in `Hygiene.test_no_personal_paths_projects_or_drives`) | a decision whether this content stays in the product (then enter the files in the test exceptions) or goes to a separate directory | yes |
+| Working folder for the validation tools | one-time `setx CCGS_SCRATCH_ROOT <SCRATCH>` (default the neutral `C:\_SCRATCH_AI`) | yes |
+| Windows SDK | keep pin 19041 in `%APPDATA%\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml` (both engines build) or repair the incomplete SDK 10.0.26100 through the Visual Studio Installer (Modify, Windows 11 SDK 10.0.26100) | yes |
+| Plugin duplicates (E1) | move one of the copies outside `Engine/Plugins`, for example to a folder in `<SCRATCH>`: on 5.7.4 MossPlugin, PlantingSystem, RestartEditor, and ScreenFade; on 5.8.4 BlenderEditorControlsPlugin, ScreenFade, and NiagaraUIRenderer | yes |
+| Blender plugin in `<UE_5_8>` | no change, owner decision | yes |
+| UnrealClaude in the repo | track only with `THIRD_PARTY_NOTICES` and a pinned commit (MIT); currently optional and untracked | yes |
+| Pushing the commits | `git push origin ccgs-aaa-ue574-20261107` only after review | yes |

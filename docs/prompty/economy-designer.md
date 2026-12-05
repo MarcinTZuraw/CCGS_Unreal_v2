@@ -4,113 +4,113 @@ agent: economy-designer
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `economy-designer`
+# Prompts for agent `economy-designer`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-economy-designer-01 — Poszukiwanie odchyleń w istniejących wzorach ekonomii
-
-- **Agent:** `economy-designer`
-- **Skill:** `balance-check` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejące wzory, tabele albo dane ekonomii, progresji albo nagród, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik wzorów albo tabel, na przykład `design/registry/entities.yaml`, jeśli to on został wskazany.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Wskaż
-- **Zakres:** Tylko wskazany zestaw liczb: odchylenia, martwe końce, dominujące strategie, nierównowaga źródła i ujścia. Poza zakresem: nowa waluta, nowa tabela łupów, zmiana wszystkich systemów, implementacja.
-- **Kryterium:** Raport wskazuje konkretne istniejące wartości i powód odchylenia. Żadna liczba nie zostaje zmieniona w tym przebiegu.
-- **Duże zadanie:**
-  1. Spisz istniejące źródła, ujścia i wartości ze wskazanego pliku. **Kryterium punktu:** Każda wartość ma miejsce w pliku. Brak wzoru jest jawny.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Wskaż odchylenia, martwe końce albo dominujące ścieżki wyłącznie na podstawie tych liczb. **Kryterium punktu:** Każdy zarzut cytuje wartość źródłową. Brak domysłów spoza pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zaproponuj pytania do korekty, bez wpisywania nowych liczb do pliku. **Kryterium punktu:** Plik danych zostaje nietknięty do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-economy-designer-02 — Ustalenie zmian ekonomii dla jednego wydarzenia na żywo
+## P-economy-designer-01 — Search for deviations in existing economy formulas
 
 - **Agent:** `economy-designer`
-- **Skill:** `team-live-ops` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący opis jednego sezonu albo wydarzenia oraz istniejące wzory albo tabele nagród, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący opis wydarzenia oraz istniejący plik nagród.
-- **Kontekst:** Jeden prompt nie obejmuje całego projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Zestaw
-- **Zakres:** Tylko nagrody i źródła wskazanego wydarzenia wobec istniejącej ekonomii. Poza zakresem: komunikacja społeczności, cały kalendarz, nowa waluta, implementacja eventów.
-- **Kryterium:** Zestawienie pokazuje, które istniejące nagrody wydarzenia wchodzą w istniejącą ekonomikę i gdzie brakuje liczby. Nic nie zostaje dodane do tabeli bez potwierdzenia.
-- **Duże zadanie:**
-  1. Wypisz nagrody i źródła z opisu wydarzenia. **Kryterium punktu:** Lista pochodzi z opisu wydarzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Zestaw je z istniejącymi wzorami ekonomii. **Kryterium punktu:** Każda nagroda ma stan: wpasowuje się / brakuje wzoru / sprzeczna, ze źródłem.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz wnioski dla zespołu live-ops, bez zmiany tabel i bez publikacji. **Kryterium punktu:** Tabele zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `balance-check` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** Existing formulas, tables, or economy, progression, or reward data, indicated in the task.
+- **Place:** An existing formulas or tables file indicated in the task, for example `design/registry/entities.yaml`, if that is the one indicated.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Indicate
+- **Scope:** Only the indicated set of numbers: deviations, dead ends, dominant strategies, source-and-sink imbalance. Out of scope: a new currency, a new loot table, changing every system, implementation.
+- **Criterion:** The report points to concrete existing values and the reason for the deviation. No number is changed in this run.
+- **Large task:**
+  1. Record the existing sources, sinks, and values from the indicated file. **Point criterion:** Every value has a place in the file. A missing formula is explicit.
+     A failed point starts over. The next point waits.
+  2. Indicate deviations, dead ends, or dominant paths only from those numbers. **Point criterion:** Every charge quotes a source value. No guesses outside the file.
+     A failed point starts over. The next point waits.
+  3. Propose questions for a correction, without writing new numbers into the file. **Point criterion:** The data file stays untouched until confirmation.
+     A failed point starts over. The next point waits.
 
-## P-economy-designer-03 — Sprawdzenie źródeł i ujść jednej istniejącej waluty
-
-- **Agent:** `economy-designer`
-- **Skill:** `ue-designops-source-sink` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący model źródeł i ujść albo istniejąca sekcja ekonomii, wskazana w zadaniu, plus nazwy walut już obecne w tym pliku.
-- **Miejsce:** Wskazany w zadaniu istniejący plik modelu źródeł i ujść albo GDD ekonomii.
-- **Kontekst:** Efekt ma zgadzać się z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Spisz
-- **Zakres:** Tylko wskazany model: źródła (faucety), ujścia i okno już zapisane dla walut, które już istnieją. Poza zakresem: nowa waluta (`ue-designops-currency`), nowe wiersze łupów (`ue-designops-loot-datatables`), tor battle passu, kod.
-- **Kryterium:** Raport kończy się linią `CCGS_DESIGNOPS SINK` albo jawnym brakiem danych. Waluta tylko ze źródłem albo tylko z ujściem jest luką, chyba że dokument już zapisuje wyjątek. Plik nie jest nadpisywany.
-- **Duże zadanie:**
-  1. Wypisz z pliku istniejące waluty oraz ich już nazwane źródła, ujścia i okno. **Kryterium punktu:** Wypis jest zakorzeniony w pliku. Brak nowej waluty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz waluty zbilansowane, tylko ze źródłem albo tylko z ujściem, zgodnie ze skillem. **Kryterium punktu:** Wyjątek liczy się wyłącznie gdy jest już zapisany. Żadna stawka nie zostaje wymyślona.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_DESIGNOPS SINK` do przeglądu, bez edycji tabel i bez nowych wierszy łupów. **Kryterium punktu:** Plik modelu zostaje nietknięty do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-## P-economy-designer-04 — Sprawdzenie tabeli łupów w DataTable albo CurveTable
+## P-economy-designer-02 — Determination of economy changes for one live event
 
 - **Agent:** `economy-designer`
-- **Skill:** `ue-designops-loot-datatables` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący asset `UDataTable` (oraz opcjonalnie `UCurveTable`) z łupami albo wagami, wskazany w zadaniu, plus wymagane nazwy wierszy.
-- **Miejsce:** Wskazany w zadaniu istniejący asset tabeli łupów albo rejestr wskazujący tę tabelę.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazana tabela: `UDataTable::FindRow` / `GetRowNames` oraz, jeśli jest krzywa, `UCurveTable::FindCurve` i `FCurveTableRowHandle::Eval`. Poza zakresem: nowy wiersz, nowy podsystem łupów, cały gatunek RPG, questy, walka.
-- **Kryterium:** Raport kończy się linią `CCGS_DESIGNOPS LOOT`. Każdy wymagany wiersz ma niepuste `FindRow`. `FindSimpleCurve` nie jest używane, gdy `ECurveTableMode` to `RichCurves`. Żaden nowy przedmiot nie zostaje dodany.
-- **Duże zadanie:**
-  1. Spisz nazwy wierszy wskazanej `UDataTable` przez `GetRowNames` albo z istniejącego zapisu tabeli. **Kryterium punktu:** Lista pochodzi z assetu albo z zapisu. Brak nowej nazwy.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź każdy wymagany wiersz przez `FindRow`. Jeśli jest krzywa, zapisz `ECurveTableMode` i nie używaj `FindSimpleCurve` na `RichCurves`. **Kryterium punktu:** Brakujący wymagany wiersz jest jawną luką. Typy pochodzą ze skilla.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_DESIGNOPS LOOT`, bez edycji tabeli i bez wymyślania podsystemu łupów. **Kryterium punktu:** Plik i asset zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-## P-economy-designer-05 — Porównanie ekonomii w dwóch wskazanych dokumentach
+- **Skill:** `team-live-ops` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing description of one season or event, and existing reward formulas or tables, indicated in the task.
+- **Place:** An existing event description indicated in the task, and an existing rewards file.
+- **Context:** One prompt does not cover the whole project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Collate
+- **Scope:** Only the rewards and sources of the indicated event against the existing economy. Out of scope: community communication, the whole calendar, a new currency, event implementation.
+- **Criterion:** The collation shows which existing event rewards fit the existing economy and where a number is missing. Nothing is added to the table without confirmation.
+- **Large task:**
+  1. List the rewards and sources from the event description. **Point criterion:** The list comes from the event description.
+     A failed point starts over. The next point waits.
+  2. Collate them with the existing economy formulas. **Point criterion:** Every reward has a state: fits / formula missing / contradictory, with a source.
+     A failed point starts over. The next point waits.
+  3. Record the findings for the live-ops team, without changing tables and without publication. **Point criterion:** The tables stay untouched.
+     A failed point starts over. The next point waits.
+
+## P-economy-designer-03 — Check of sources and sinks of one existing currency
 
 - **Agent:** `economy-designer`
-- **Skill:** `review-all-gdds` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Dokładnie dwa istniejące dokumenty, które opisują nagrody, koszty albo walutę, wskazane w zadaniu.
-- **Miejsce:** Dwa wskazane w zadaniu istniejące pliki.
-- **Kontekst:** Jeden prompt nie obejmuje całego projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Porównaj
-- **Zakres:** Tylko sprzeczności ekonomiczne między tymi dwoma dokumentami. Poza zakresem: reszta GDD, fabuła, implementacja, nowa waluta.
-- **Kryterium:** Raport cytuje pary zdań albo liczb, które się wykluczają albo dublują źródło i ujście. Brak sprzeczności też jest wynikiem.
-- **Duże zadanie:**
-  1. Wypisz z obu plików zdania i liczby o nagrodach, kosztach i walucie. **Kryterium punktu:** Każda pozycja ma miejsce w jednym z dwóch plików.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Porównaj pary i oznacz zgodność, dublowanie albo sprzeczność. **Kryterium punktu:** Sprzeczność wymaga dwóch źródeł.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport bez edycji dokumentów. **Kryterium punktu:** Oba pliki zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-designops-source-sink` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing source-and-sink model or an existing economy section, indicated in the task, plus currency names already present in that file.
+- **Place:** An existing source-and-sink model file or economy GDD indicated in the task.
+- **Context:** The result must agree with `PROJECT_TRUTH.md`. An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Record
+- **Scope:** Only the indicated model: sources (faucets), sinks, and the window already recorded for currencies that already exist. Out of scope: a new currency (`ue-designops-currency`), new loot rows (`ue-designops-loot-datatables`), a battle-pass track, code.
+- **Criterion:** The report ends with the line `CCGS_DESIGNOPS SINK` or an explicit lack of data. A currency with only a source or only a sink is a gap, unless the document already records an exception. The file is not overwritten.
+- **Large task:**
+  1. List from the file the existing currencies and their already named sources, sinks, and window. **Point criterion:** The list is rooted in the file. No new currency.
+     A failed point starts over. The next point waits.
+  2. Mark currencies that are balanced, source-only, or sink-only, according to the skill. **Point criterion:** An exception counts only when it is already recorded. No rate is invented.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_DESIGNOPS SINK` for review, without editing tables and without new loot rows. **Point criterion:** The model file stays untouched until confirmation.
+     A failed point starts over. The next point waits.
+## P-economy-designer-04 — Check of the loot table in a DataTable or CurveTable
+
+- **Agent:** `economy-designer`
+- **Skill:** `ue-designops-loot-datatables` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing `UDataTable` asset (and optionally a `UCurveTable`) with loot or weights, indicated in the task, plus the required row names.
+- **Place:** An existing loot-table asset indicated in the task, or a registry that points to that table.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated table: `UDataTable::FindRow` / `GetRowNames` and, if there is a curve, `UCurveTable::FindCurve` and `FCurveTableRowHandle::Eval`. Out of scope: a new row, a new loot subsystem, the whole RPG genre, quests, combat.
+- **Criterion:** The report ends with the line `CCGS_DESIGNOPS LOOT`. Every required row has a non-empty `FindRow`. `FindSimpleCurve` is not used when `ECurveTableMode` is `RichCurves`. No new item is added.
+- **Large task:**
+  1. Record the row names of the indicated `UDataTable` through `GetRowNames` or from an existing table record. **Point criterion:** The list comes from the asset or from the record. No new name.
+     A failed point starts over. The next point waits.
+  2. Check every required row through `FindRow`. If there is a curve, record `ECurveTableMode` and do not use `FindSimpleCurve` on `RichCurves`. **Point criterion:** A missing required row is an explicit gap. Types come from the skill.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_DESIGNOPS LOOT`, without editing the table and without inventing a loot subsystem. **Point criterion:** The file and the asset stay untouched.
+     A failed point starts over. The next point waits.
+## P-economy-designer-05 — Comparison of the economy in two indicated documents
+
+- **Agent:** `economy-designer`
+- **Skill:** `review-all-gdds` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** Exactly two existing documents that describe rewards, costs, or currency, indicated in the task.
+- **Place:** Two existing files indicated in the task.
+- **Context:** One prompt does not cover the whole project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Compare
+- **Scope:** Only economic contradictions between these two documents. Out of scope: the rest of the GDD, the story, implementation, a new currency.
+- **Criterion:** The report quotes pairs of sentences or numbers that exclude each other or duplicate a source and a sink. A lack of contradiction is a result too.
+- **Large task:**
+  1. List from both files the sentences and numbers about rewards, costs, and currency. **Point criterion:** Every item has a place in one of the two files.
+     A failed point starts over. The next point waits.
+  2. Compare the pairs and mark agreement, duplication, or contradiction. **Point criterion:** A contradiction requires two sources.
+     A failed point starts over. The next point waits.
+  3. Record the report without editing the documents. **Point criterion:** Both files stay untouched.
+     A failed point starts over. The next point waits.

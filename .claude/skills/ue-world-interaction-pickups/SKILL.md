@@ -12,8 +12,8 @@ upstream-name: ue5-world-interaction
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4 (upstream targets 5.6-5.8); differences listed below"
 ---
 
-> **Źródło / Source:** `ue5-world-interaction` from https://github.com/UnrealXu/UnrealEngine5-Skills (commit `c21bb876a128a7c06e2782769bda524a3301aa99`) - **MIT**, Copyright (c) 2026 UnrealXu. Licence text: `docs/third-party-licenses/LICENSE-UnrealXu-UnrealEngine5-Skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-world-interaction-pickups`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings and BOM normalised, this header, the availability section and the contract block; the upstream body below is unchanged. Upstream targets UE 5.6-5.8; CCGS checked identifier presence in both installed trees, not behaviour.
-> **Właściciele / owners:** gameplay-programmer, level-designer, network-programmer
+> **Source:** `ue5-world-interaction` from https://github.com/UnrealXu/UnrealEngine5-Skills (commit `c21bb876a128a7c06e2782769bda524a3301aa99`) - **MIT**, Copyright (c) 2026 UnrealXu. Licence text: `docs/third-party-licenses/LICENSE-UnrealXu-UnrealEngine5-Skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-world-interaction-pickups`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings and BOM normalised, this header, the availability section and the contract block; the upstream body below is unchanged. Upstream targets UE 5.6-5.8; CCGS checked identifier presence in both installed trees, not behaviour.
+> **Owners:** gameplay-programmer, level-designer, network-programmer
 
 ## CCGS: availability per engine pin (5.7.4 / 5.8.4)
 

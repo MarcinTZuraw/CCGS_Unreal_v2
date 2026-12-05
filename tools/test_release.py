@@ -32,6 +32,7 @@ class ReleaseTests(unittest.TestCase):
             bad = [n for n in z.namelist() if "/.git/" in n or "/dist/" in n or "project.local.yaml" in n or "_wylaczone" in n or n.endswith(".lck")]
             self.assertEqual(bad, [])
             self.assertTrue(any(n.endswith("/LICENSE") for n in z.namelist()))
+            self.assertTrue(any(n.endswith("/NOTICE") for n in z.namelist()))
             self.assertTrue(any(n.endswith("/THIRD_PARTY_NOTICES.md") for n in z.namelist()))
 
     def test_kit_exclude_files_not_in_template(self):
@@ -53,7 +54,7 @@ class ReleaseTests(unittest.TestCase):
 
 class SaleEditionTests(unittest.TestCase):
     ROOT = os.path.dirname(HERE)
-    UPSTREAM = ("buymeacoffee", "github.com/sponsors", "donchitos3", "github: Donchitos")
+    UPSTREAM = ("buymeacoffee", "github.com/sponsors", "github.com/")
 
     def read(self, rel):
         with open(os.path.join(self.ROOT, rel), encoding="utf-8", errors="replace") as f:
@@ -64,16 +65,21 @@ class SaleEditionTests(unittest.TestCase):
             t = self.read(rel)
             for bad in self.UPSTREAM:
                 self.assertNotIn(bad, t, rel)
-        self.assertNotIn("Donchitos/Claude-Code-Game-Studios/security", self.read("SECURITY.md"))
-        self.assertNotIn("Donchitos/Claude-Code-Game-Studios/issues", self.read("README.md"))
+        self.assertNotIn("Claude Code Game Studios/security", self.read("SECURITY.md"))
+        self.assertNotIn("Claude Code Game Studios/issues", self.read("README.md"))
         self.assertIn("<set before sale", self.read("SECURITY.md"))
         self.assertIn("<set before sale", self.read(".github/FUNDING.yml"))
 
     def test_mit_attribution_kept(self):
-        self.assertIn("Donchitos", self.read("LICENSE"))
-        self.assertIn("Donchitos", self.read("THIRD_PARTY_NOTICES.md"))
+        lic = self.read("LICENSE")
+        self.assertIn("MIT License", lic)
+        self.assertIn("Copyright (c) 2026 CCGS", lic)
+        self.assertIn("Copyright (c) 2026 DCSTUDIOGAM3", lic)
+        self.assertNotIn("github.com/", lic)
+        self.assertIn("MIT", self.read("THIRD_PARTY_NOTICES.md"))
         rp = self.read("README-PRODUCT.md")
-        self.assertIn("Based on [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)", rp)
+        self.assertIn("Based on Claude Code Game Studios (MIT)", rp)
+        self.assertNotIn("github.com/", rp)
 
     def test_branding_name_and_disclaimers(self):
         import json

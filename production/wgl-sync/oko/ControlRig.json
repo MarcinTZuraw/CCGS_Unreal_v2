@@ -1,0 +1,2906 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "ControlRig",
+  "function_count": 483,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UAnimNodeControlRigLibrary",
+      "function": "ConvertToControlRig",
+      "header": "AnimNode_ControlRig_Library.h"
+    },
+    {
+      "n": 2,
+      "class": "UAnimNodeControlRigLibrary",
+      "function": "SetControlRigClass",
+      "header": "AnimNode_ControlRig_Library.h"
+    },
+    {
+      "n": 3,
+      "class": "UControlRig",
+      "function": "FindControlRigs",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 4,
+      "class": "UControlRig",
+      "function": "CreateTransformableControlHandle",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 5,
+      "class": "UControlRig",
+      "function": "GetHostingActor",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 6,
+      "class": "UControlRig",
+      "function": "RequestConstruction",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 7,
+      "class": "UControlRig",
+      "function": "SupportsBackwardsSolve",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 8,
+      "class": "UControlRig",
+      "function": "SelectControl",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 9,
+      "class": "UControlRig",
+      "function": "ClearControlSelection",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 10,
+      "class": "UControlRig",
+      "function": "CurrentControlSelection",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 11,
+      "class": "UControlRig",
+      "function": "IsControlSelected",
+      "header": "ControlRig.h"
+    },
+    {
+      "n": 12,
+      "class": "UControlRigComponent",
+      "function": "GetControlRig",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 13,
+      "class": "UControlRigComponent",
+      "function": "CanExecute",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 14,
+      "class": "UControlRigComponent",
+      "function": "GetAbsoluteTime",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 15,
+      "class": "UControlRigComponent",
+      "function": "OnPreInitialize",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 16,
+      "class": "UControlRigComponent",
+      "function": "OnPostInitialize",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 17,
+      "class": "UControlRigComponent",
+      "function": "OnPreConstruction",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 18,
+      "class": "UControlRigComponent",
+      "function": "OnPostConstruction",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 19,
+      "class": "UControlRigComponent",
+      "function": "OnPreForwardsSolve",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 20,
+      "class": "UControlRigComponent",
+      "function": "OnPostForwardsSolve",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 21,
+      "class": "UControlRigComponent",
+      "function": "Initialize",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 22,
+      "class": "UControlRigComponent",
+      "function": "ClearMappedElements",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 23,
+      "class": "UControlRigComponent",
+      "function": "SetMappedElements",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 24,
+      "class": "UControlRigComponent",
+      "function": "AddMappedElements",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 25,
+      "class": "UControlRigComponent",
+      "function": "AddMappedComponents",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 26,
+      "class": "UControlRigComponent",
+      "function": "AddMappedSkeletalMesh",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 27,
+      "class": "UControlRigComponent",
+      "function": "AddMappedCompleteSkeletalMesh",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 28,
+      "class": "UControlRigComponent",
+      "function": "SetBoneInitialTransformsFromSkeletalMesh",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 29,
+      "class": "UControlRigComponent",
+      "function": "GetElementNames",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 30,
+      "class": "UControlRigComponent",
+      "function": "DoesElementExist",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 31,
+      "class": "UControlRigComponent",
+      "function": "GetBoneTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 32,
+      "class": "UControlRigComponent",
+      "function": "GetInitialBoneTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 33,
+      "class": "UControlRigComponent",
+      "function": "SetBoneTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 34,
+      "class": "UControlRigComponent",
+      "function": "SetInitialBoneTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 35,
+      "class": "UControlRigComponent",
+      "function": "GetControlBool",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 36,
+      "class": "UControlRigComponent",
+      "function": "GetControlFloat",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 37,
+      "class": "UControlRigComponent",
+      "function": "GetControlInt",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 38,
+      "class": "UControlRigComponent",
+      "function": "GetControlVector2D",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 39,
+      "class": "UControlRigComponent",
+      "function": "GetControlPosition",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 40,
+      "class": "UControlRigComponent",
+      "function": "GetControlRotator",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 41,
+      "class": "UControlRigComponent",
+      "function": "GetControlScale",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 42,
+      "class": "UControlRigComponent",
+      "function": "GetControlTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 43,
+      "class": "UControlRigComponent",
+      "function": "SetControlBool",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 44,
+      "class": "UControlRigComponent",
+      "function": "SetControlFloat",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 45,
+      "class": "UControlRigComponent",
+      "function": "SetControlInt",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 46,
+      "class": "UControlRigComponent",
+      "function": "SetControlVector2D",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 47,
+      "class": "UControlRigComponent",
+      "function": "SetControlPosition",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 48,
+      "class": "UControlRigComponent",
+      "function": "SetControlRotator",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 49,
+      "class": "UControlRigComponent",
+      "function": "SetControlScale",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 50,
+      "class": "UControlRigComponent",
+      "function": "SetControlTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 51,
+      "class": "UControlRigComponent",
+      "function": "GetControlOffset",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 52,
+      "class": "UControlRigComponent",
+      "function": "SetControlOffset",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 53,
+      "class": "UControlRigComponent",
+      "function": "GetSpaceTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 54,
+      "class": "UControlRigComponent",
+      "function": "GetInitialSpaceTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 55,
+      "class": "UControlRigComponent",
+      "function": "SetInitialSpaceTransform",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 56,
+      "class": "UControlRigComponent",
+      "function": "SetControlRigClass",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 57,
+      "class": "UControlRigComponent",
+      "function": "SetObjectBinding",
+      "header": "ControlRigComponent.h"
+    },
+    {
+      "n": 58,
+      "class": "AControlRigControlActor",
+      "function": "ResetControlActor",
+      "header": "ControlRigControlActor.h"
+    },
+    {
+      "n": 59,
+      "class": "AControlRigControlActor",
+      "function": "Clear",
+      "header": "ControlRigControlActor.h"
+    },
+    {
+      "n": 60,
+      "class": "AControlRigControlActor",
+      "function": "Refresh",
+      "header": "ControlRigControlActor.h"
+    },
+    {
+      "n": 61,
+      "class": "AControlRigShapeActor",
+      "function": "SetGlobalTransform",
+      "header": "ControlRigGizmoActor.h"
+    },
+    {
+      "n": 62,
+      "class": "AControlRigShapeActor",
+      "function": "GetGlobalTransform",
+      "header": "ControlRigGizmoActor.h"
+    },
+    {
+      "n": 63,
+      "class": "UControlRigReplay",
+      "function": "CreateNewAsset",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 64,
+      "class": "UControlRigReplay",
+      "function": "GetTimeRange",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 65,
+      "class": "UControlRigReplay",
+      "function": "StartRecording",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 66,
+      "class": "UControlRigReplay",
+      "function": "StopRecording",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 67,
+      "class": "UControlRigReplay",
+      "function": "StartReplay",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 68,
+      "class": "UControlRigReplay",
+      "function": "StopReplay",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 69,
+      "class": "UControlRigReplay",
+      "function": "PauseReplay",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 70,
+      "class": "UControlRigReplay",
+      "function": "IsReplaying",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 71,
+      "class": "UControlRigReplay",
+      "function": "IsPaused",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 72,
+      "class": "UControlRigReplay",
+      "function": "IsRecording",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 73,
+      "class": "UControlRigReplay",
+      "function": "GetPlaybackMode",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 74,
+      "class": "UControlRigReplay",
+      "function": "SetPlaybackMode",
+      "header": "ControlRigReplay.h"
+    },
+    {
+      "n": 75,
+      "class": "UControlRigTestData",
+      "function": "GetFrameIndexForTime",
+      "header": "ControlRigTestData.h"
+    },
+    {
+      "n": 76,
+      "class": "UModularRig",
+      "function": "GetModulePaths",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 77,
+      "class": "UModularRig",
+      "function": "GetModuleNames",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 78,
+      "class": "UModularRig",
+      "function": "GetModuleRig",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 79,
+      "class": "UModularRig",
+      "function": "GetModuleRigByName",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 80,
+      "class": "UModularRig",
+      "function": "GetParentPathForBP",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 81,
+      "class": "UModularRig",
+      "function": "GetParentModuleNameForBP",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 82,
+      "class": "UModularRig",
+      "function": "GetEventsForAllModules",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 83,
+      "class": "UModularRig",
+      "function": "GetEventsForModule",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 84,
+      "class": "UModularRig",
+      "function": "GetEventsForModuleByName",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 85,
+      "class": "UModularRig",
+      "function": "ExecuteEventOnAllModules",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 86,
+      "class": "UModularRig",
+      "function": "ExecuteEventOnModuleForBP",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 87,
+      "class": "UModularRig",
+      "function": "ExecuteEventOnModuleByNameForBP",
+      "header": "ModularRig.h"
+    },
+    {
+      "n": 88,
+      "class": "UModularRigController",
+      "function": "AddModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 89,
+      "class": "UModularRigController",
+      "function": "CanConnectConnectorToElement",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 90,
+      "class": "UModularRigController",
+      "function": "CanConnectConnectorToElements",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 91,
+      "class": "UModularRigController",
+      "function": "ConnectConnectorToElement",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 92,
+      "class": "UModularRigController",
+      "function": "ConnectConnectorToElements",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 93,
+      "class": "UModularRigController",
+      "function": "AddTargetToArrayConnector",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 94,
+      "class": "UModularRigController",
+      "function": "DisconnectConnector",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 95,
+      "class": "UModularRigController",
+      "function": "DisconnectCyclicConnectors",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 96,
+      "class": "UModularRigController",
+      "function": "AutoConnectSecondaryConnectors",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 97,
+      "class": "UModularRigController",
+      "function": "AutoConnectModules",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 98,
+      "class": "UModularRigController",
+      "function": "SetConfigValueInModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 99,
+      "class": "UModularRigController",
+      "function": "ResetConfigValueInModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 100,
+      "class": "UModularRigController",
+      "function": "BindModuleVariable",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 101,
+      "class": "UModularRigController",
+      "function": "DeleteModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 102,
+      "class": "UModularRigController",
+      "function": "RenameModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 103,
+      "class": "UModularRigController",
+      "function": "ReparentModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 104,
+      "class": "UModularRigController",
+      "function": "ReorderModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 105,
+      "class": "UModularRigController",
+      "function": "MirrorModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 106,
+      "class": "UModularRigController",
+      "function": "SwapModuleClass",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 107,
+      "class": "UModularRigController",
+      "function": "SwapModulesOfClass",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 108,
+      "class": "UModularRigController",
+      "function": "SelectModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 109,
+      "class": "UModularRigController",
+      "function": "DeselectModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 110,
+      "class": "UModularRigController",
+      "function": "SetModuleSelection",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 111,
+      "class": "UModularRigController",
+      "function": "GetAllModules",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 112,
+      "class": "UModularRigController",
+      "function": "GetSelectedModules",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 113,
+      "class": "UModularRigController",
+      "function": "ExportModuleSettingsToString",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 114,
+      "class": "UModularRigController",
+      "function": "ImportModuleSettingsFromString",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 115,
+      "class": "UModularRigController",
+      "function": "GetModuleReference",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 116,
+      "class": "UModularRigController",
+      "function": "GetConnectorsForModule",
+      "header": "ModularRigController.h"
+    },
+    {
+      "n": 117,
+      "class": "URigHierarchy",
+      "function": "Reset",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 118,
+      "class": "URigHierarchy",
+      "function": "ResetToDefault",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 119,
+      "class": "URigHierarchy",
+      "function": "CopyHierarchy",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 120,
+      "class": "URigHierarchy",
+      "function": "CopyPose",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 121,
+      "class": "URigHierarchy",
+      "function": "ResetPoseToInitial",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 122,
+      "class": "URigHierarchy",
+      "function": "ResetCurveValues",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 123,
+      "class": "URigHierarchy",
+      "function": "Num",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 124,
+      "class": "URigHierarchy",
+      "function": "IsValidIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 125,
+      "class": "URigHierarchy",
+      "function": "Contains_ForBlueprint",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 126,
+      "class": "URigHierarchy",
+      "function": "IsProcedural",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 127,
+      "class": "URigHierarchy",
+      "function": "GetIndex_ForBlueprint",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 128,
+      "class": "URigHierarchy",
+      "function": "GetLocalIndex_ForBlueprint",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 129,
+      "class": "URigHierarchy",
+      "function": "NumComponents",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 130,
+      "class": "URigHierarchy",
+      "function": "GetAllComponentKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 131,
+      "class": "URigHierarchy",
+      "function": "GetComponentKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 132,
+      "class": "URigHierarchy",
+      "function": "GetComponentKey",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 133,
+      "class": "URigHierarchy",
+      "function": "GetComponentName",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 134,
+      "class": "URigHierarchy",
+      "function": "GetComponentType",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 135,
+      "class": "URigHierarchy",
+      "function": "GetComponentContent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 136,
+      "class": "URigHierarchy",
+      "function": "GetBoneKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 137,
+      "class": "URigHierarchy",
+      "function": "GetNullKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 138,
+      "class": "URigHierarchy",
+      "function": "GetControlKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 139,
+      "class": "URigHierarchy",
+      "function": "GetCurveKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 140,
+      "class": "URigHierarchy",
+      "function": "GetReferenceKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 141,
+      "class": "URigHierarchy",
+      "function": "GetConnectorKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 142,
+      "class": "URigHierarchy",
+      "function": "GetSocketStates",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 143,
+      "class": "URigHierarchy",
+      "function": "RestoreSocketsFromStates",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 144,
+      "class": "URigHierarchy",
+      "function": "GetConnectorStates",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 145,
+      "class": "URigHierarchy",
+      "function": "RestoreConnectorsFromStates",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 146,
+      "class": "URigHierarchy",
+      "function": "GetSocketKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 147,
+      "class": "URigHierarchy",
+      "function": "GetMetadataNames",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 148,
+      "class": "URigHierarchy",
+      "function": "GetMetadataType",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 149,
+      "class": "URigHierarchy",
+      "function": "RemoveMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 150,
+      "class": "URigHierarchy",
+      "function": "RemoveAllMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 151,
+      "class": "URigHierarchy",
+      "function": "GetBoolMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 152,
+      "class": "URigHierarchy",
+      "function": "GetBoolArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 153,
+      "class": "URigHierarchy",
+      "function": "SetBoolMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 154,
+      "class": "URigHierarchy",
+      "function": "SetBoolArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 155,
+      "class": "URigHierarchy",
+      "function": "GetFloatMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 156,
+      "class": "URigHierarchy",
+      "function": "GetFloatArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 157,
+      "class": "URigHierarchy",
+      "function": "SetFloatMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 158,
+      "class": "URigHierarchy",
+      "function": "SetFloatArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 159,
+      "class": "URigHierarchy",
+      "function": "GetInt32Metadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 160,
+      "class": "URigHierarchy",
+      "function": "GetInt32ArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 161,
+      "class": "URigHierarchy",
+      "function": "SetInt32Metadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 162,
+      "class": "URigHierarchy",
+      "function": "SetInt32ArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 163,
+      "class": "URigHierarchy",
+      "function": "GetNameMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 164,
+      "class": "URigHierarchy",
+      "function": "GetNameArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 165,
+      "class": "URigHierarchy",
+      "function": "SetNameMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 166,
+      "class": "URigHierarchy",
+      "function": "SetNameArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 167,
+      "class": "URigHierarchy",
+      "function": "GetVectorMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 168,
+      "class": "URigHierarchy",
+      "function": "GetVectorArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 169,
+      "class": "URigHierarchy",
+      "function": "SetVectorMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 170,
+      "class": "URigHierarchy",
+      "function": "SetVectorArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 171,
+      "class": "URigHierarchy",
+      "function": "GetRotatorMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 172,
+      "class": "URigHierarchy",
+      "function": "GetRotatorArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 173,
+      "class": "URigHierarchy",
+      "function": "SetRotatorMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 174,
+      "class": "URigHierarchy",
+      "function": "SetRotatorArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 175,
+      "class": "URigHierarchy",
+      "function": "GetQuatMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 176,
+      "class": "URigHierarchy",
+      "function": "GetQuatArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 177,
+      "class": "URigHierarchy",
+      "function": "SetQuatMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 178,
+      "class": "URigHierarchy",
+      "function": "SetQuatArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 179,
+      "class": "URigHierarchy",
+      "function": "GetTransformMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 180,
+      "class": "URigHierarchy",
+      "function": "GetTransformArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 181,
+      "class": "URigHierarchy",
+      "function": "SetTransformMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 182,
+      "class": "URigHierarchy",
+      "function": "SetTransformArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 183,
+      "class": "URigHierarchy",
+      "function": "GetLinearColorMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 184,
+      "class": "URigHierarchy",
+      "function": "GetLinearColorArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 185,
+      "class": "URigHierarchy",
+      "function": "SetLinearColorMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 186,
+      "class": "URigHierarchy",
+      "function": "SetLinearColorArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 187,
+      "class": "URigHierarchy",
+      "function": "GetRigElementKeyMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 188,
+      "class": "URigHierarchy",
+      "function": "GetRigElementKeyArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 189,
+      "class": "URigHierarchy",
+      "function": "SetRigElementKeyMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 190,
+      "class": "URigHierarchy",
+      "function": "SetRigElementKeyArrayMetadata",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 191,
+      "class": "URigHierarchy",
+      "function": "GetModuleFName",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 192,
+      "class": "URigHierarchy",
+      "function": "GetModuleName",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 193,
+      "class": "URigHierarchy",
+      "function": "GetModulePrefix",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 194,
+      "class": "URigHierarchy",
+      "function": "GetTags",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 195,
+      "class": "URigHierarchy",
+      "function": "HasTag",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 196,
+      "class": "URigHierarchy",
+      "function": "SetTag",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 197,
+      "class": "URigHierarchy",
+      "function": "GetSelectedKeys",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 198,
+      "class": "URigHierarchy",
+      "function": "GetSelectedHierarchyKeys_ForBlueprint",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 199,
+      "class": "URigHierarchy",
+      "function": "IsSelected",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 200,
+      "class": "URigHierarchy",
+      "function": "IsComponentSelected",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 201,
+      "class": "URigHierarchy",
+      "function": "IsSelectedByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 202,
+      "class": "URigHierarchy",
+      "function": "GetLocalTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 203,
+      "class": "URigHierarchy",
+      "function": "GetLocalTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 204,
+      "class": "URigHierarchy",
+      "function": "SetLocalTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 205,
+      "class": "URigHierarchy",
+      "function": "SetLocalTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 206,
+      "class": "URigHierarchy",
+      "function": "GetGlobalTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 207,
+      "class": "URigHierarchy",
+      "function": "GetGlobalTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 208,
+      "class": "URigHierarchy",
+      "function": "SetGlobalTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 209,
+      "class": "URigHierarchy",
+      "function": "SetGlobalTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 210,
+      "class": "URigHierarchy",
+      "function": "GetGlobalControlOffsetTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 211,
+      "class": "URigHierarchy",
+      "function": "GetGlobalControlOffsetTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 212,
+      "class": "URigHierarchy",
+      "function": "GetLocalControlShapeTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 213,
+      "class": "URigHierarchy",
+      "function": "GetLocalControlShapeTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 214,
+      "class": "URigHierarchy",
+      "function": "GetGlobalControlShapeTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 215,
+      "class": "URigHierarchy",
+      "function": "GetGlobalControlShapeTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 216,
+      "class": "URigHierarchy",
+      "function": "GetControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 217,
+      "class": "URigHierarchy",
+      "function": "GetControlValueByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 218,
+      "class": "URigHierarchy",
+      "function": "GetControlPreferredRotator",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 219,
+      "class": "URigHierarchy",
+      "function": "GetControlPreferredRotatorByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 220,
+      "class": "URigHierarchy",
+      "function": "SetControlPreferredRotator",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 221,
+      "class": "URigHierarchy",
+      "function": "SetControlPreferredRotatorByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 222,
+      "class": "URigHierarchy",
+      "function": "GetControlPreferredEulerAngles",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 223,
+      "class": "URigHierarchy",
+      "function": "GetControlPreferredEulerAnglesByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 224,
+      "class": "URigHierarchy",
+      "function": "SetControlPreferredEulerAngles",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 225,
+      "class": "URigHierarchy",
+      "function": "SetControlPreferredEulerAnglesByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 226,
+      "class": "URigHierarchy",
+      "function": "GetControlPreferredEulerRotationOrder",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 227,
+      "class": "URigHierarchy",
+      "function": "GetControlPreferredEulerRotationOrderByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 228,
+      "class": "URigHierarchy",
+      "function": "SetControlPreferredRotationOrder",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 229,
+      "class": "URigHierarchy",
+      "function": "SetControlPreferredRotationOrderByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 230,
+      "class": "URigHierarchy",
+      "function": "SetControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 231,
+      "class": "URigHierarchy",
+      "function": "SetControlValueByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 232,
+      "class": "URigHierarchy",
+      "function": "SetControlVisibility",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 233,
+      "class": "URigHierarchy",
+      "function": "SetControlVisibilityByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 234,
+      "class": "URigHierarchy",
+      "function": "GetCurveValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 235,
+      "class": "URigHierarchy",
+      "function": "GetCurveValueByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 236,
+      "class": "URigHierarchy",
+      "function": "IsCurveValueSet",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 237,
+      "class": "URigHierarchy",
+      "function": "IsCurveValueSetByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 238,
+      "class": "URigHierarchy",
+      "function": "SetCurveValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 239,
+      "class": "URigHierarchy",
+      "function": "SetCurveValueByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 240,
+      "class": "URigHierarchy",
+      "function": "SetControlOffsetTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 241,
+      "class": "URigHierarchy",
+      "function": "SetControlOffsetTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 242,
+      "class": "URigHierarchy",
+      "function": "SetControlShapeTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 243,
+      "class": "URigHierarchy",
+      "function": "SetControlShapeTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 244,
+      "class": "URigHierarchy",
+      "function": "SetControlSettings",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 245,
+      "class": "URigHierarchy",
+      "function": "SetControlSettingsByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 246,
+      "class": "URigHierarchy",
+      "function": "SetConnectorSettings",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 247,
+      "class": "URigHierarchy",
+      "function": "SetConnectorSettingsByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 248,
+      "class": "URigHierarchy",
+      "function": "GetParentTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 249,
+      "class": "URigHierarchy",
+      "function": "GetParentTransformByIndex",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 250,
+      "class": "URigHierarchy",
+      "function": "GetChildren",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 251,
+      "class": "URigHierarchy",
+      "function": "GetParents",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 252,
+      "class": "URigHierarchy",
+      "function": "GetDefaultParent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 253,
+      "class": "URigHierarchy",
+      "function": "GetFirstParent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 254,
+      "class": "URigHierarchy",
+      "function": "GetNumberOfParents",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 255,
+      "class": "URigHierarchy",
+      "function": "GetParentWeight",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 256,
+      "class": "URigHierarchy",
+      "function": "GetParentWeightArray",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 257,
+      "class": "URigHierarchy",
+      "function": "SetParentWeight",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 258,
+      "class": "URigHierarchy",
+      "function": "SetParentWeightArray",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 259,
+      "class": "URigHierarchy",
+      "function": "SwitchToParent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 260,
+      "class": "URigHierarchy",
+      "function": "SwitchToDefaultParent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 261,
+      "class": "URigHierarchy",
+      "function": "SwitchToWorldSpace",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 262,
+      "class": "URigHierarchy",
+      "function": "IsParentedTo",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 263,
+      "class": "URigHierarchy",
+      "function": "GetAllKeys_ForBlueprint",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 264,
+      "class": "URigHierarchy",
+      "function": "SendAutoKeyEvent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 265,
+      "class": "URigHierarchy",
+      "function": "IsControllerAvailable",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 266,
+      "class": "URigHierarchy",
+      "function": "GetController",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 267,
+      "class": "URigHierarchy",
+      "function": "GetRuleManager",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 268,
+      "class": "URigHierarchy",
+      "function": "GetPose",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 269,
+      "class": "URigHierarchy",
+      "function": "SetPose_ForBlueprint",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 270,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromBool",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 271,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromFloat",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 272,
+      "class": "URigHierarchy",
+      "function": "GetFloatFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 273,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromInt",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 274,
+      "class": "URigHierarchy",
+      "function": "GetIntFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 275,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromVector2D",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 276,
+      "class": "URigHierarchy",
+      "function": "GetVector2DFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 277,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromVector",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 278,
+      "class": "URigHierarchy",
+      "function": "GetVectorFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 279,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromRotator",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 280,
+      "class": "URigHierarchy",
+      "function": "GetRotatorFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 281,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 282,
+      "class": "URigHierarchy",
+      "function": "GetTransformFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 283,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromEulerTransform",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 284,
+      "class": "URigHierarchy",
+      "function": "GetEulerTransformFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 285,
+      "class": "URigHierarchy",
+      "function": "MakeControlValueFromTransformNoScale",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 286,
+      "class": "URigHierarchy",
+      "function": "GetTransformNoScaleFromControlValue",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 287,
+      "class": "URigHierarchy",
+      "function": "GetPreviousName",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 288,
+      "class": "URigHierarchy",
+      "function": "GetPreviousHierarchyName",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 289,
+      "class": "URigHierarchy",
+      "function": "GetPreviousParent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 290,
+      "class": "URigHierarchy",
+      "function": "GetPreviousHierarchyParent",
+      "header": "RigHierarchy.h"
+    },
+    {
+      "n": 291,
+      "class": "URigHierarchyController",
+      "function": "GetHierarchy",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 292,
+      "class": "URigHierarchyController",
+      "function": "SetHierarchy",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 293,
+      "class": "URigHierarchyController",
+      "function": "SelectElement",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 294,
+      "class": "URigHierarchyController",
+      "function": "DeselectElement",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 295,
+      "class": "URigHierarchyController",
+      "function": "SelectComponent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 296,
+      "class": "URigHierarchyController",
+      "function": "DeselectComponent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 297,
+      "class": "URigHierarchyController",
+      "function": "SelectHierarchyKey",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 298,
+      "class": "URigHierarchyController",
+      "function": "DeselectHierarchyKey",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 299,
+      "class": "URigHierarchyController",
+      "function": "SetSelection",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 300,
+      "class": "URigHierarchyController",
+      "function": "SetComponentSelection",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 301,
+      "class": "URigHierarchyController",
+      "function": "SetHierarchySelection",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 302,
+      "class": "URigHierarchyController",
+      "function": "ClearSelection",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 303,
+      "class": "URigHierarchyController",
+      "function": "AddBone",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 304,
+      "class": "URigHierarchyController",
+      "function": "AddNull",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 305,
+      "class": "URigHierarchyController",
+      "function": "AddControl_ForBlueprint",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 306,
+      "class": "URigHierarchyController",
+      "function": "AddAnimationChannel_ForBlueprint",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 307,
+      "class": "URigHierarchyController",
+      "function": "AddCurve",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 308,
+      "class": "URigHierarchyController",
+      "function": "AddConnector",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 309,
+      "class": "URigHierarchyController",
+      "function": "AddSocket",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 310,
+      "class": "URigHierarchyController",
+      "function": "GetControlSettings",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 311,
+      "class": "URigHierarchyController",
+      "function": "SetControlSettings",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 312,
+      "class": "URigHierarchyController",
+      "function": "AddComponent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 313,
+      "class": "URigHierarchyController",
+      "function": "RemoveComponent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 314,
+      "class": "URigHierarchyController",
+      "function": "RenameComponent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 315,
+      "class": "URigHierarchyController",
+      "function": "ReparentComponent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 316,
+      "class": "URigHierarchyController",
+      "function": "SetComponentContent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 317,
+      "class": "URigHierarchyController",
+      "function": "ImportBones",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 318,
+      "class": "URigHierarchyController",
+      "function": "ImportBonesFromSkeletalMesh",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 319,
+      "class": "URigHierarchyController",
+      "function": "ImportSocketsFromSkeletalMesh",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 320,
+      "class": "URigHierarchyController",
+      "function": "ImportBonesFromAsset",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 321,
+      "class": "URigHierarchyController",
+      "function": "ImportCurves",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 322,
+      "class": "URigHierarchyController",
+      "function": "ImportCurvesFromSkeletalMesh",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 323,
+      "class": "URigHierarchyController",
+      "function": "ImportCurvesFromAsset",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 324,
+      "class": "URigHierarchyController",
+      "function": "ImportPreviewSkeletalMesh",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 325,
+      "class": "URigHierarchyController",
+      "function": "ExportSelectionToText",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 326,
+      "class": "URigHierarchyController",
+      "function": "ExportToText",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 327,
+      "class": "URigHierarchyController",
+      "function": "ImportFromText",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 328,
+      "class": "URigHierarchyController",
+      "function": "RemoveElement",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 329,
+      "class": "URigHierarchyController",
+      "function": "RenameElement",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 330,
+      "class": "URigHierarchyController",
+      "function": "ReorderElement",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 331,
+      "class": "URigHierarchyController",
+      "function": "SetDisplayName",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 332,
+      "class": "URigHierarchyController",
+      "function": "AddParent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 333,
+      "class": "URigHierarchyController",
+      "function": "RemoveParent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 334,
+      "class": "URigHierarchyController",
+      "function": "RemoveAllParents",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 335,
+      "class": "URigHierarchyController",
+      "function": "SetParent",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 336,
+      "class": "URigHierarchyController",
+      "function": "AddAvailableSpace",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 337,
+      "class": "URigHierarchyController",
+      "function": "RemoveAvailableSpace",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 338,
+      "class": "URigHierarchyController",
+      "function": "SetAvailableSpaceIndex",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 339,
+      "class": "URigHierarchyController",
+      "function": "SetAvailableSpaceLabel",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 340,
+      "class": "URigHierarchyController",
+      "function": "AddChannelHost",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 341,
+      "class": "URigHierarchyController",
+      "function": "RemoveChannelHost",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 342,
+      "class": "URigHierarchyController",
+      "function": "DuplicateElements",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 343,
+      "class": "URigHierarchyController",
+      "function": "MirrorElements",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 344,
+      "class": "URigHierarchyController",
+      "function": "GeneratePythonCommands",
+      "header": "RigHierarchyController.h"
+    },
+    {
+      "n": 345,
+      "class": "UControlRigPoseAsset",
+      "function": "SavePose",
+      "header": "ControlRigPose.h"
+    },
+    {
+      "n": 346,
+      "class": "UControlRigPoseAsset",
+      "function": "PastePose",
+      "header": "ControlRigPose.h"
+    },
+    {
+      "n": 347,
+      "class": "UControlRigPoseAsset",
+      "function": "SelectControls",
+      "header": "ControlRigPose.h"
+    },
+    {
+      "n": 348,
+      "class": "UControlRigPoseAsset",
+      "function": "GetCurrentPose",
+      "header": "ControlRigPose.h"
+    },
+    {
+      "n": 349,
+      "class": "UControlRigPoseAsset",
+      "function": "GetControlNames",
+      "header": "ControlRigPose.h"
+    },
+    {
+      "n": 350,
+      "class": "UControlRigPoseAsset",
+      "function": "ReplaceControlName",
+      "header": "ControlRigPose.h"
+    },
+    {
+      "n": 351,
+      "class": "UControlRigPoseAsset",
+      "function": "DoesMirrorMatch",
+      "header": "ControlRigPose.h"
+    },
+    {
+      "n": 352,
+      "class": "UControlRigWorkflowOptions",
+      "function": "EnsureAtLeastOneRigElementSelected",
+      "header": "ControlRigNodeWorkflow.h"
+    },
+    {
+      "n": 353,
+      "class": "UControlRigBlueprint",
+      "function": "GetControlRigClass",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 354,
+      "class": "UControlRigBlueprint",
+      "function": "CreateControlRig",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 355,
+      "class": "UControlRigBlueprint",
+      "function": "GetDebuggedControlRig",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 356,
+      "class": "UControlRigBlueprint",
+      "function": "SetPreviewMesh",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 357,
+      "class": "UControlRigBlueprint",
+      "function": "GetPreviewMesh",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 358,
+      "class": "UControlRigBlueprint",
+      "function": "IsControlRigModule",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 359,
+      "class": "UControlRigBlueprint",
+      "function": "TurnIntoControlRigModule_Blueprint",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 360,
+      "class": "UControlRigBlueprint",
+      "function": "CanTurnIntoStandaloneRig_Blueprint",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 361,
+      "class": "UControlRigBlueprint",
+      "function": "TurnIntoStandaloneRig_Blueprint",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 362,
+      "class": "UControlRigBlueprint",
+      "function": "ConvertHierarchyElementsToSpawnerNodes",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 363,
+      "class": "UControlRigBlueprint",
+      "function": "GetRigModuleIcon",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 364,
+      "class": "UControlRigBlueprint",
+      "function": "FindReferencesToModule",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 365,
+      "class": "UControlRigBlueprint",
+      "function": "GetCurrentlyOpenRigBlueprints",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 366,
+      "class": "UControlRigBlueprint",
+      "function": "GetHierarchyController",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 367,
+      "class": "UControlRigBlueprint",
+      "function": "GetModularRigController",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 368,
+      "class": "UControlRigBlueprint",
+      "function": "RecompileModularRig",
+      "header": "ControlRigBlueprintLegacy.h"
+    },
+    {
+      "n": 369,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "CastToControlRigBlueprint",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 370,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "SetPreviewMesh",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 371,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "GetPreviewMesh",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 372,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "RequestControlRigInit",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 373,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "GetCurrentlyOpenRigBlueprints",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 374,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "GetAvailableRigUnits",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 375,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "GetHierarchy",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 376,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "GetHierarchyController",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 377,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "SetupAllEditorMenus",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 378,
+      "class": "UControlRigBlueprintEditorLibrary",
+      "function": "GetAvailableRigModules",
+      "header": "ControlRigBlueprintEditorLibrary.h"
+    },
+    {
+      "n": 379,
+      "class": "UControlRigBlueprintFactory",
+      "function": "CreateNewControlRigAsset",
+      "header": "ControlRigBlueprintFactory.h"
+    },
+    {
+      "n": 380,
+      "class": "UControlRigBlueprintFactory",
+      "function": "CreateControlRigFromSkeletalMeshOrSkeleton",
+      "header": "ControlRigBlueprintFactory.h"
+    },
+    {
+      "n": 381,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetVisibleControlRigs",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 382,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetControlRigs",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 383,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "FindOrCreateControlRigTrack",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 384,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "FindOrCreateControlRigComponentTrack",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 385,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "ExportAnimSequenceFromSequencer",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 386,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "LoadAnimSequenceIntoControlRigSectionWithRange",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 387,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "LoadAnimSequenceIntoControlRigSection",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 388,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "ControlRigCopyVectorParameterCurvesToTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 389,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "BakeToControlRig",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 390,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SmartReduce",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 391,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "BakeConstraint",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 392,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "BakeConstraints",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 393,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "AddConstraint",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 394,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetConstraintKeys",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 395,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetConstraintActiveKey",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 396,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetConstraintsForHandle",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 397,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "MoveConstraintKey",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 398,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "DeleteConstraintKey",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 399,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "Compensate",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 400,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "CompensateAll",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 401,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "TweenControlRig",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 402,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "BlendValuesOnSelected",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 403,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SnapControlRig",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 404,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetActorWorldTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 405,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetActorWorldTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 406,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetSkeletalMeshComponentWorldTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 407,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetSkeletalMeshComponentWorldTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 408,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetInteraction",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 409,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetControlRigWorldTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 410,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetControlRigWorldTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 411,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetControlRigWorldTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 412,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetControlRigWorldTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 413,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigFloat",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 414,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigFloats",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 415,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigFloat",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 416,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigFloats",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 417,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigBool",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 418,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigBools",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 419,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigBool",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 420,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigBools",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 421,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigInt",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 422,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigInts",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 423,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigInt",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 424,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigInts",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 425,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigVector2D",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 426,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigVector2Ds",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 427,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigVector2D",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 428,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigVector2Ds",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 429,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigPosition",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 430,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigPositions",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 431,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigPosition",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 432,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigPositions",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 433,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigRotator",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 434,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigRotators",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 435,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigRotator",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 436,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigRotators",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 437,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigScale",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 438,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigScales",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 439,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigScale",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 440,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigScales",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 441,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigEulerTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 442,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigEulerTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 443,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigEulerTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 444,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigEulerTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 445,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigTransformNoScale",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 446,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigTransformNoScales",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 447,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigTransformNoScale",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 448,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigTransformNoScales",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 449,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 450,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetLocalControlRigTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 451,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigTransform",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 452,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetLocalControlRigTransforms",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 453,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "ImportFBXToControlRigTrack",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 454,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "ExportFBXFromControlRigSection",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 455,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "CollapseControlRigAnimLayers",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 456,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "CollapseControlRigAnimLayersWithSettings",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 457,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetDefaultParentKey",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 458,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetWorldSpaceReferenceKey",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 459,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetControlRigSpace",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 460,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "BakeControlRigSpace",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 461,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SpaceCompensate",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 462,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "DeleteControlRigSpace",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 463,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "MoveControlRigSpace",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 464,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "RenameControlRigControlChannels",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 465,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetControlsMask",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 466,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetControlsMask",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 467,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "ShowAllControls",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 468,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "HideAllControls",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 469,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetControlRigPriorityOrder",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 470,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetControlRigPriorityOrder",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 471,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "IsFKControlRig",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 472,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "IsLayeredControlRig",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 473,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetControlRigLayeredMode",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 474,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetFKControlRigApplyMode",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 475,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "SetControlRigApplyMode",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 476,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "DeleteAnimLayer",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 477,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "DuplicateAnimLayer",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 478,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "AddAnimLayerFromSelection",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 479,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "MergeAnimLayers",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 480,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "MergeAnimLayersWithSettings",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 481,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetAnimLayers",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 482,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetAnimLayerIndex",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    },
+    {
+      "n": 483,
+      "class": "UControlRigSequencerEditorLibrary",
+      "function": "GetSelectionSets",
+      "header": "ControlRigSequencerEditorLibrary.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

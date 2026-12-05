@@ -10,7 +10,7 @@ Commands:
   release <path>... | --all   --owner A [--force]
   status  [<path>] [--owner A]
   list    [--all] [--json]
-  board   [<path>...]          Polish table: Plik, Właściciel, Stan (Edycja / Zablokowany / Wolny)
+  board   [<path>...]          table: File, Owner, State (Editing / Locked / Free)
   pre-merge <path>... --owner A
   changes [--status S] [--json]
   rollback <CH-id> --owner A [--force]
@@ -330,8 +330,8 @@ def carry_hold(data, cur, state):
 def board_state(d):
     waiting = [x for x in (d.get("queue") or []) if isinstance(x, dict) and x.get("agent")]
     if waiting or d.get("state") == "locked":
-        return "Zablokowany"
-    return "Edycja"
+        return "Locked"
+    return "Editing"
 
 
 def changes_dir(root):
@@ -1535,12 +1535,12 @@ def cmd_board(a):
         if any(overlaps(c, rel) for c in covered):
             continue
         who = hierarchy_owner(root, rel)
-        rows.append((rel, role_label(who), "Wolny", "—"))
+        rows.append((rel, role_label(who), "Free", "—"))
         covered.append(rel)
     if not rows:
-        print("(brak blokad)")
+        print("(no locks)")
         return 0
-    headers = ("Plik", "Właściciel", "Stan", "Kolejka")
+    headers = ("File", "Owner", "State", "Queue")
     widths = [len(h) for h in headers]
     for row in rows:
         for i, cell in enumerate(row):
@@ -1655,7 +1655,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("acquire"); s.add_argument("paths", nargs="+"); s.add_argument("--owner"); s.add_argument("--task")
     s.add_argument("--ttl", type=int, default=DEFAULT_TTL_MIN, help="minutes (default 120, max 1440)"); s.add_argument("--purpose")
-    s.add_argument("--state", choices=LOCK_STATES, default=None, help="editing (Edycja) or locked (Zablokowany)")
+    s.add_argument("--state", choices=LOCK_STATES, default=None, help="editing or locked")
     s.set_defaults(fn=cmd_acquire)
     s = sub.add_parser("release"); s.add_argument("paths", nargs="*"); s.add_argument("--owner"); s.add_argument("--all", action="store_true"); s.add_argument("--force", action="store_true")
     s.set_defaults(fn=cmd_release)

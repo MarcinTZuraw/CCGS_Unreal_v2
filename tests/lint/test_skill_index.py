@@ -1,7 +1,7 @@
 """Skill index lint: every catalogued skill carries the routing fields, and example tasks resolve to the right skills.
 
 Fields (CCGS Skill Testing Framework/catalog.yaml, per skill): plugin (name or "none"), role, engine (5.7/5.8),
-content_kind and keywords. Agents consult `python tools/skill_index.py "<task>"` first and read only matching skills.
+content_kind and keywords. Agents consult `python tools/skill_index.py "<task>"` first (default `--top 2`) and read only matching skills.
 Regenerate the fields with `python tools/skill_index_build.py` after adding a skill.
 """
 import os, sys, unittest
@@ -40,15 +40,6 @@ FIXTURE = [
     ("Run the automation tests headless on both engines and report the verdict", None, {"ue-headless-tests"}),
     ("Gauntlet boot test before running tests", None, {"ue-headless-tests"}),
     ("ue-asset-import a static mesh with licence tags from a terminal script", None, {"ue-import-interchange"}),
-    # Polish requests (W4 of the 2026-11-27 game-creation audit): diacritics are folded on both sides
-    ("Nowa gra: od czego zacząć?", None, {"start"}),
-    ("Zbuduj grę i spakuj ją na Windows", None, {"ue-build-package"}),
-    ("Uruchom testy automatyczne projektu", None, {"ue-headless-tests"}),
-    ("Zaprojektuj system walki", None, {"design-system"}),
-    ("Rozpisz historie do backlogu", None, {"create-stories"}),
-    ("Zgłoś błąd w HUD", None, {"bug-report"}),
-    ("Sprawdź wydajność i klatki na sekundę", None, {"perf-profile"}),
-    ("Połącz z edytorem przez MCP", None, {"ue-unreal-mcp"}),
 ]
 
 # merged skills: old name -> skill that now holds it (catalog `aliases`, SKILL.md frontmatter `aliases`)
@@ -87,6 +78,18 @@ class SkillIndex(unittest.TestCase):
                 bad.append((n, "keywords", "fewer than 3"))
         self.assertEqual(bad, [])
 
+    def test_polish_task_warns_index_query_not_english(self):
+        import io
+        from contextlib import redirect_stderr
+        err = io.StringIO()
+        with redirect_stderr(err):
+            skill_index.main(["scenariusz gry"])
+        self.assertIn("INDEX_QUERY_NOT_ENGLISH", err.getvalue())
+
+    def test_default_top_is_two(self):
+        got = skill_index.resolve("Import FBX through Interchange", index=self.idx)
+        self.assertLessEqual(len(got), 2)
+
     def test_fixture_tasks_resolve(self):
         miss = []
         for task, pin, want in FIXTURE:
@@ -116,6 +119,31 @@ class SkillIndex(unittest.TestCase):
                 if need not in block:
                     bad.append((f, need))
         self.assertEqual(bad, [])
+
+    def test_allowlist_keeps_named_plugins_and_required_deps(self):
+        names = skill_index.engine_plugin_allowlist(os.path.join(ROOT, "project.yaml"), "5.7")
+        self.assertEqual(len(names), 39)
+        self.assertIn("GameplayAbilities", names)
+        self.assertNotIn("BuffSystem", names)
+        expanded = skill_index.expand_allowlist(names, "5.7")
+        self.assertIn("Fracture", expanded)  # GeometryCollectionPlugin required dependency, 5.7.4 .uplugin
+        self.assertNotIn("BuffSystem", expanded)
+        self.assertIn("HairStrands", expanded)
+        bare = skill_index.resolve("buff status effect stack", top=5, index=self.idx)
+        self.assertIn("plugin-buffsystem-buff-table-design", bare)
+        gated = skill_index.resolve("buff status effect stack", index=self.idx, plugins=expanded)
+        self.assertNotIn("plugin-buffsystem-buff-table-design", gated)
+
+    def test_uproject_disables_only_explicit_false(self):
+        import json, tempfile
+        body = {"Plugins": [{"Name": "Niagara", "Enabled": False}, {"Name": "Interchange", "Enabled": True}]}
+        with tempfile.NamedTemporaryFile("w", suffix=".uproject", delete=False, encoding="utf-8") as f:
+            json.dump(body, f)
+            path = f.name
+        try:
+            self.assertEqual(skill_index.disabled_plugins(path), {"Niagara"})
+        finally:
+            os.remove(path)
 
     def test_pin_filter_excludes_other_pin_skills(self):
         got = skill_index.resolve("MetaHuman crowd with Mass", pin="5.7", top=10, index=self.idx)

@@ -10,7 +10,7 @@ This tool reads ONLY that list; it never scans an asset library itself.
 Rules
   - copy only: sources are never moved, renamed or modified; an existing different file in the project is kept (reported)
   - only into a game project: a .uproject inside the CCGS kit is refused; paths on drive E: or naming the forbidden
-    project are refused (wgl.guard)
+    project are refused (guard)
   - <UE_ROOT_5_x> in sciezka resolves from the engine roots ue_run knows (or env UE_ROOT_5_x); unresolved -> skipped
   - .uasset rows need silnik <= the project engine (a newer package does not load in an older engine)
   - tag_licencji licencja_nieznana -> skipped (never shippable); everything copied gets a provenance record
@@ -34,7 +34,19 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from wgl import Forbidden, guard  # noqa: E402
+class Forbidden(Exception):
+    pass
+
+
+def guard(path, what):
+    """Refuse a path on drive E. The kit never reads or writes that drive."""
+    p = str(path or "")
+    drive = os.path.splitdrive(os.path.abspath(p))[0] if os.name == "nt" else ""
+    if p[:2].upper() == "E:" or drive.upper() == "E:":
+        raise Forbidden("%s on drive E is refused: %s" % (what, p))
+    return p
+
+
 
 COLUMNS = ["sciezka", "silnik", "wtyczka", "typ", "wykrycie", "rozmiar_B", "tag_licencji", "zrodlo_licencji", "cel", "slot",
            "zdarzenie", "powierzchnia", "uwagi"]

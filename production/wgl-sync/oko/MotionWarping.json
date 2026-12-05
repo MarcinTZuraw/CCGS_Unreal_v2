@@ -1,0 +1,146 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "MotionWarping",
+  "function_count": 23,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UAnimNotifyState_MotionWarping",
+      "function": "AddRootMotionModifier",
+      "header": "AnimNotifyState_MotionWarping.h"
+    },
+    {
+      "n": 2,
+      "class": "UMotionWarpingUtilities",
+      "function": "ExtractRootMotionFromAnimation",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 3,
+      "class": "UMotionWarpingUtilities",
+      "function": "GetMotionWarpingWindowsFromAnimation",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 4,
+      "class": "UMotionWarpingUtilities",
+      "function": "GetMotionWarpingWindowsForWarpTargetFromAnimation",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 5,
+      "class": "UMotionWarpingUtilities",
+      "function": "ExtractBoneTransformFromAnimationAtTime",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 6,
+      "class": "UMotionWarpingComponent",
+      "function": "DisableAllRootMotionModifiers",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 7,
+      "class": "UMotionWarpingComponent",
+      "function": "AddOrUpdateWarpTarget",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 8,
+      "class": "UMotionWarpingComponent",
+      "function": "AddOrUpdateWarpTargetFromTransform",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 9,
+      "class": "UMotionWarpingComponent",
+      "function": "AddOrUpdateWarpTargetFromComponent",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 10,
+      "class": "UMotionWarpingComponent",
+      "function": "AddOrUpdateWarpTargetFromLocation",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 11,
+      "class": "UMotionWarpingComponent",
+      "function": "AddOrUpdateWarpTargetFromLocationAndRotation",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 12,
+      "class": "UMotionWarpingComponent",
+      "function": "RemoveWarpTarget",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 13,
+      "class": "UMotionWarpingComponent",
+      "function": "RemoveAllWarpTargets",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 14,
+      "class": "UMotionWarpingComponent",
+      "function": "RemoveWarpTargets",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 15,
+      "class": "UMotionWarpingComponent",
+      "function": "AddSwitchOffCondition",
+      "header": "MotionWarpingComponent.h"
+    },
+    {
+      "n": 16,
+      "class": "UMotionWarpingFunctionLibrary",
+      "function": "MakeMotionWarpingTarget",
+      "header": "MotionWarpingFunctionLibrary.h"
+    },
+    {
+      "n": 17,
+      "class": "UMotionWarpingSwitchOffDistanceCondition",
+      "function": "CreateSwitchOffDistanceCondition",
+      "header": "MotionWarpingSwitchOffCondition.h"
+    },
+    {
+      "n": 18,
+      "class": "UMotionWarpingSwitchOffAngleToTargetCondition",
+      "function": "CreateSwitchOffAngleToTargetCondition",
+      "header": "MotionWarpingSwitchOffCondition.h"
+    },
+    {
+      "n": 19,
+      "class": "UMotionWarpingSwitchOffCompositeCondition",
+      "function": "CreateSwitchOffCompositeCondition",
+      "header": "MotionWarpingSwitchOffCondition.h"
+    },
+    {
+      "n": 20,
+      "class": "UMotionWarpingSwitchOffBlueprintableCondition",
+      "function": "CreateSwitchOffBlueprintableCondition",
+      "header": "MotionWarpingSwitchOffCondition.h"
+    },
+    {
+      "n": 21,
+      "class": "UMotionWarpingSwitchOffBlueprintableCondition",
+      "function": "BP_Check",
+      "header": "MotionWarpingSwitchOffCondition.h"
+    },
+    {
+      "n": 22,
+      "class": "UMotionWarpingSwitchOffBlueprintableCondition",
+      "function": "BP_ExtraDebugInfo",
+      "header": "MotionWarpingSwitchOffCondition.h"
+    },
+    {
+      "n": 23,
+      "class": "URootMotionModifier_Scale",
+      "function": "AddRootMotionModifierScale",
+      "header": "RootMotionModifier.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

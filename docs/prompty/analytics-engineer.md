@@ -1,85 +1,85 @@
-# Prompty agenta `analytics-engineer`
+# Prompts for agent `analytics-engineer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## analytics-engineer-01
 
 - **Skill:** `playtest-report`
-- **Czasownik:** Ułóż
-- **Miejsce:** `.claude/skills/playtest-report/SKILL.md`
-- **Kontekst:** Notatki o promptach zostawiają krótkie polecenie z miejscem, kontekstem, zasadą, czasownikiem, zakresem i podziałem dużego zadania.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko szablon raportu z playtestu: pola mierzalne, pin silnika, wejście i kryterium, bez wpisywania wyników sesji jako faktów projektu. Poza zakresem jest dopisywanie KPI do PROJECT_TRUTH.md i wymyślanie metryk, których nie ma w skillu ani w istniejącym pliku.
-- **Wejście:** Skill playtest-report oraz PROJECT_TRUTH nie jest źródłem liczb. Wejściem nie są dane gry P.P., bo tej gry nie ma w tym repozytorium.
-- **Kryterium sukcesu:** Szablon ma nazwane pola (data, pin 5.7.4 albo 5.8.4, liczba uczestników, obserwacja, pomiar albo oznaczenie braku pomiaru). Żadne pole nie jest wypełnione fikcyjnym wynikiem. Szablon nie zmienia PROJECT_TRUTH.md.
+- **Verb:** Arrange
+- **Place:** `.claude/skills/playtest-report/SKILL.md`
+- **Context:** Notes about prompts leave a short instruction with a place, a context, a rule, a verb, a scope, and a split of the large task.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the playtest report template: measurable fields, the engine pin, the input, and the criterion, without entering session results as project facts. Out of scope is adding KPIs to PROJECT_TRUTH.md and inventing metrics that are not in the skill or in an existing file.
+- **Input:** The playtest-report skill, and PROJECT_TRUTH is not a source of numbers. The input is not P.P. game data, because that game is not in this repository.
+- **Success criterion:** The template has named fields (date, pin 5.7.4 or 5.8.4, participant count, observation, measurement, or a mark that there is no measurement). No field is filled with a fictional result. The template does not change PROJECT_TRUTH.md.
 
-### Punkty
+### Points
 
-1. Odczytaj wymagane sekcje skillu playtest-report. Kryterium: każda sekcja szablonu ma odpowiednik w skillu albo jest oznaczona jako propozycja, nie jako fakt.
-2. Dodaj pole pinu silnika i pole „brak pomiaru / NOT ASSESSED”. Kryterium: szablon nie pozwala uznać pustego pomiaru za sukces.
+1. Read the required sections of the playtest-report skill. Criterion: every template section has a counterpart in the skill or is marked as a proposal, not as a fact.
+2. Add an engine-pin field and a "no measurement / NOT ASSESSED" field. Criterion: the template does not allow an empty measurement to count as success.
 
 ## analytics-engineer-02
 
 - **Skill:** `playtest-report`
-- **Czasownik:** Oznacz
-- **Miejsce:** `PROJECT_TRUTH.md`
-- **Kontekst:** Jedyna zatwierdzona wersja stanu projektu jest w PROJECT_TRUTH.md, dopóki dyrekcja nie wpisze tu zmiany i nie zatwierdzi skrótu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie zdań, które w notatkach albo w szablonie playtestu brzmią jak stan projektu, a nie stoją w PROJECT_TRUTH.md. Poza zakresem jest poprawianie prawdy projektu i dopisywanie wyników testów.
-- **Wejście:** PROJECT_TRUTH.md, .claude/skills/playtest-report/SKILL.md i production/team/analytics-engineer/notes.md, jeśli coś w nim jest. Puste notatki zostają pustymi notatkami.
-- **Kryterium sukcesu:** Lista zdań ma przy każdym werdykt: jest w PROJECT_TRUTH.md, nie ma go, albo NOT ASSESSED bo brak źródła. Żadne zdanie nie zostało wpisane do prawdy projektu.
+- **Verb:** Mark
+- **Place:** `PROJECT_TRUTH.md`
+- **Context:** The only approved version of the project state is in PROJECT_TRUTH.md, until the directorate writes a change here and approves the summary.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking sentences that, in the notes or in the playtest template, sound like project state and do not stand in PROJECT_TRUTH.md. Out of scope is correcting the project truth and adding test results.
+- **Input:** PROJECT_TRUTH.md, .claude/skills/playtest-report/SKILL.md, and production/team/analytics-engineer/notes.md, if anything is in it. Empty notes stay empty notes.
+- **Success criterion:** The list of sentences has a verdict on each: it is in PROJECT_TRUTH.md, it is not, or NOT ASSESSED because there is no source. No sentence was written into the project truth.
 
-### Punkty
+### Points
 
-1. Wypisz zdania z notatek i z przykładów w skillu, które wyglądają na fakt o grze albo o liczbie. Kryterium: lista jest skończona i cytowana.
-2. Porównaj je z PROJECT_TRUTH.md. Kryterium: każde zdanie ma werdykt i żadne nie zostaje „zatwierdzone” tym promptem.
+1. List sentences from the notes and from the examples in the skill that look like a fact about the game or about a number. Criterion: the list is finite and quoted.
+2. Compare them with PROJECT_TRUTH.md. Criterion: every sentence has a verdict and none becomes "approved" by this prompt.
 
 ## analytics-engineer-03
 
 - **Skill:** `team-live-ops`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/team-live-ops/SKILL.md`
-- **Kontekst:** Nie ma zatwierdzonej listy ośmiu sektorów i nie ma zatwierdzonego przepisu craftingu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko dane, które analytics-engineer ma dostarczyć przy koordynacji sezonu albo wydarzenia opisanej w skillu team-live-ops. Poza zakresem jest wymyślanie sezonu, ekonomii, KPI i treści live oraz zmiana designu.
-- **Wejście:** Skill team-live-ops, mapa działów w production/team/departments.json i PROJECT_TRUTH.md jako filtr faktów.
-- **Kryterium sukcesu:** Lista pytań i typów danych jest przypisana do roli analytics-engineer. Każda pozycja, której nie da się oprzeć o zatwierdzony fakt, ma oznaczenie luki. Nie powstał plan sezonu.
+- **Verb:** List
+- **Place:** `.claude/skills/team-live-ops/SKILL.md`
+- **Context:** There is no approved list of eight sectors and there is no approved crafting recipe.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the data that analytics-engineer must supply during coordination of a season or event described in the team-live-ops skill. Out of scope is inventing a season, an economy, KPIs, and live content, and changing the design.
+- **Input:** The team-live-ops skill, the department map in production/team/departments.json, and PROJECT_TRUTH.md as a fact filter.
+- **Success criterion:** The list of questions and data types is assigned to the analytics-engineer role. Every item that cannot rest on an approved fact is marked as a gap. No season plan was created.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu obowiązki analytics-engineer w zespole live-ops. Kryterium: każda pozycja pochodzi ze skillu albo z departments.json.
-2. Przy każdej pozycji zapisz, czy PROJECT_TRUTH.md daje podstawę, czy zostaje luka. Kryterium: brak zatwierdzonej ekonomii albo sezonu nie jest zastąpiony domysłem.
+1. List from the skill the analytics-engineer duties in the live-ops team. Criterion: every item comes from the skill or from departments.json.
+2. For each item, record whether PROJECT_TRUTH.md gives a basis or whether a gap remains. Criterion: the lack of an approved economy or season is not replaced by a guess.
 
 ## analytics-engineer-04
 
 - **Skill:** `team-live-ops`
-- **Czasownik:** Rozdziel
-- **Miejsce:** `production/team/departments.json`
-- **Kontekst:** Dział mówi, kto za co odpowiada. Nie każdy dział jest czyimś nowym szefem.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko podział pytań telemetrycznych analytics-engineer od zadań live-ops-designer, economy-designer, community-manager i writer przy jednym wydarzeniu live opisanym w skillu. Poza zakresem jest zlecanie treści, zmiana ekonomii i pisanie ogłoszeń.
-- **Wejście:** production/team/departments.json, .claude/skills/team-live-ops/SKILL.md i hierarchia w production/team/hierarchy.json, jeśli plik jest.
-- **Kryterium sukcesu:** Tabela ról nie dubluje obowiązków. Analytics-engineer zostaje przy danych i pomiarze, nie przy treści ani przy cenie. Brakujący plik hierarchii daje NOT ASSESSED przy tym wierszu, nie domysł.
+- **Verb:** Split
+- **Place:** `production/team/departments.json`
+- **Context:** A department says who is responsible for what. Not every department is someone's new boss.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the split of analytics-engineer telemetry questions from the tasks of live-ops-designer, economy-designer, community-manager, and writer for one live event described in the skill. Out of scope is commissioning content, changing the economy, and writing announcements.
+- **Input:** production/team/departments.json, .claude/skills/team-live-ops/SKILL.md, and the hierarchy in production/team/hierarchy.json, if the file exists.
+- **Success criterion:** The role table does not duplicate duties. Analytics-engineer stays with data and measurement, not with content or with price. A missing hierarchy file gives NOT ASSESSED on that row, not a guess.
 
-### Punkty
+### Points
 
-1. Zestaw pięć ról z skillu team-live-ops. Kryterium: każda rola ma jeden zakres w tabeli.
-2. Przypisz pytania o pomiar wyłącznie do analytics-engineer. Kryterium: żadne pytanie o tekst, cenę albo ogłoszenie nie zostaje przy tej roli.
+1. Collate the five roles from the team-live-ops skill. Criterion: every role has one scope in the table.
+2. Assign measurement questions only to analytics-engineer. Criterion: no question about text, price, or an announcement stays with this role.
 
 ## analytics-engineer-05
 
 - **Skill:** `playtest-report`
-- **Czasownik:** Zestaw
-- **Miejsce:** `.claude/skills/playtest-report/SKILL.md`
-- **Kontekst:** Efekt ma zgadzać się z PROJECT_TRUTH.md. Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko porównanie pól istniejącego szablonu w skillu playtest-report z wymogiem mierzalności: wejście, liczba albo warunek, kryterium sukcesu. Poza zakresem jest przepisywanie skillu w repozytorium Desktop i wypełnianie szablonu fikcyjnymi liczbami.
-- **Wejście:** Treść skillu playtest-report i docs/PROMPTY.md jako wzorzec mierzalnego kryterium.
-- **Kryterium sukcesu:** Raport wymienia pola skillu, które mają kryterium, i pola, którym go brakuje. Propozycja uzupełnienia zostaje w raporcie, nie w skillu tego repozytorium.
+- **Verb:** Collate
+- **Place:** `.claude/skills/playtest-report/SKILL.md`
+- **Context:** The result must agree with PROJECT_TRUTH.md. An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a comparison of the fields of the existing template in the playtest-report skill with the measurability requirement: input, a number or a condition, a success criterion. Out of scope is rewriting the skill in the Desktop repository and filling the template with fictional numbers.
+- **Input:** The playtest-report skill text and docs/PROMPTY.md as the pattern of a measurable criterion.
+- **Success criterion:** The report names the skill fields that have a criterion and the fields that lack one. A proposal to fill a gap stays in the report, not in the skill of this repository.
 
-### Punkty
+### Points
 
-1. Wypisz pola i sekcje skillu. Kryterium: lista jest kompletna względem pliku skillu.
-2. Przy każdym polu zapisz, czy da się je zmierzyć, czy kończy się NOT ASSESSED. Kryterium: pole bez jednostki, źródła albo warunku nie jest uznane za mierzalne.
+1. List the fields and sections of the skill. Criterion: the list is complete relative to the skill file.
+2. For each field, record whether it can be measured or whether it ends as NOT ASSESSED. Criterion: a field without a unit, a source, or a condition is not treated as measurable.

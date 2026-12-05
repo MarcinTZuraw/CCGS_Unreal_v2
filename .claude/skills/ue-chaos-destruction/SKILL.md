@@ -8,7 +8,7 @@ owners: [world-builder, engine-programmer, level-designer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official Chaos, Geometry Collection, Field System, Chaos Vehicles, Chaos Cloth, Chaos Flesh, Chaos Caching, PhysicsControl and engine PhysicsAsset trees of the installed 5.7.4 and 5.8.4 engines. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official Chaos, Geometry Collection, Field System, Chaos Vehicles, Chaos Cloth, Chaos Flesh, Chaos Caching, PhysicsControl and engine PhysicsAsset trees of the installed 5.7.4 and 5.8.4 engines. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** Technical Designer / world (Geometry Collection destruction). Complements `ue-physics-chaos` and `ue-dataflow`.
 
@@ -33,6 +33,29 @@ Fields that drive strain or anchors are authored with `ue-chaos-fields`. World P
 | Plugins `GeometryCollectionPlugin` (Beta, default off), `Fracture` (Beta, default off) | available | available |
 | `SetLinearDampingPerTransform`, `SetAngularDampingPerTransform` | not available | available (5.8-only) |
 | `ApexDestruction` as the Chaos path | present as a separate non-Chaos plugin | same — do not use as substitute |
+
+## Execution pack (re-checked 2026-11-28)
+
+**Plugin shape.** `GeometryCollectionPlugin` holds editor, Sequencer and Dataflow-node modules (`GeometryCollectionEditor`, `GeometryCollectionTracks`, `GeometryCollectionSequencer`, `GeometryCollectionNodes`, `GeometryCollectionDepNodes`) and depends on `Fracture`, `ChaosSolverPlugin`, `Dataflow`, `PlanarCut`, `GeometryProcessing`, `GeometryDataflow`, `ProceduralMeshComponent` and `EditorScriptingUtilities`. The runtime types themselves live in the engine module `GeometryCollectionEngine` (`Engine/Source/Runtime/Experimental/GeometryCollectionEngine`).
+
+**C++.** Build.cs: `"GeometryCollectionEngine"`, `"Chaos"`, `"ChaosSolverEngine"` (all engine modules on both pins). Gameplay reacts to destruction through the component events, enabled per component with `SetNotifyBreaks`, `SetNotifyRemovals`, `SetNotifyCrumblings` (global variants `SetNotifyGlobalBreaks`, ... for one listener per world):
+
+- `OnChaosBreakEvent` (`FChaosBreakEvent`), `OnChaosRemovalEvent` (`FChaosRemovalEvent`), `OnChaosCrumblingEvent` (`FChaosCrumblingEvent`), `OnChaosPhysicsCollision`.
+- Damage: `SetDamageThreshold`, `SetDamageModel`, `SetDamagePropagationData`, `SetUseMaterialDamageModifiers`, `ApplyExternalStrain`, `ApplyInternalStrain`, `CrumbleCluster`, `CrumbleActiveClusters`; fields through `ApplyPhysicsField` / `ApplyKinematicField` (`ue-chaos-fields`).
+- State: `IsRootBroken`, `GetRootIndex`, `ResetState`, `FindLeafTransformByLineTrace` (hit to piece index for weapon impacts).
+- 5.8.4 only: `GetCurrentTransforms`, `GetCurrentTransformsFromIndices`, `SetLinearDampingPerTransform`, `SetAngularDampingPerTransform`, `SetNotifyTrailings`, `SetNotifyGlobalTrailings`.
+
+**Blueprint.** All functions above are Blueprint-callable on both pins (5.8-only ones only on 5.8.4). Bind the Chaos events on the component; spawn VFX/SFX pairs from the break and crumble events (`ue-vfx-audio-loop`), never from a per-frame poll.
+
+**Data (asset `UGeometryCollection`, same on both pins).** Damage: `DamageModel`, `DamageThreshold`, `bUseSizeSpecificDamageThreshold`, `bUseMaterialDamageModifiers`, `DamagePropagationData`. Clustering: `EnableClustering`, `MaxClusterLevel`, `ClusterConnectionType`, `bAutomaticCrumblePartialClusters`. Collision: `CollisionType`, `MaximumCollisionParticles`, `SizeSpecificData`. Cost: `EnableNanite`, `bEnableNaniteFallback`, `AutoInstanceMeshes`, `bRemoveOnMaxSleep`, `RemovalDuration`, `bScaleOnRemoval`. Thresholds and removal times come from the game design document and the perf budget (`ue-chaos-perf-budgets`).
+
+**Source mesh.** The unfractured mesh comes from `SourceArt` (Blender in CCGS) through `ue-import-interchange`; fracture happens in the editor Fracture mode or a Dataflow graph (`ue-dataflow`), not in the DCC, so pieces stay a Geometry Collection.
+
+**Python (editor, needs `PythonScriptPlugin` enabled in the project; allowlisted in `Q-ARCHITECTURE-002`).** Audit only: list `unreal.GeometryCollection` assets and report `damage_threshold`, `enable_nanite`, `remove_on_max_sleep` per asset against the budget, through `python tools/ue_run.py python --script <file>`. No fracturing from Python in this skill.
+
+**Test.** No dedicated GeometryCollection automation test was identified in this check; the project functional test below is the runtime evidence.
+
+**Genre profiles.** `fps` (cover and wall breach: strain from weapon hits via `FindLeafTransformByLineTrace`), `sandbox_building` (player structures: anchors with `SetAnchoredByBox`, size-specific thresholds), `survival_horror` (scripted breaks: `CrumbleCluster` from a trigger), `racing` (roadside props: collision damage, removal on sleep), `tpp_action` and `action_adventure` (set-piece collapse driven by fields). Destruction in multiplayer needs a replication review (`ue-replication-specialist`) before use.
 
 ## Proof
 
@@ -85,6 +108,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] 5.8-only per-transform damping was not used on 5.7.4
 - [ ] Apex Destruction was not used as the Chaos path
 - [ ] Piece/cluster count came from a written official source
+- [ ] Gameplay reacts through `OnChaosBreakEvent` / `OnChaosCrumblingEvent` with notify flags set, not by polling
+- [ ] Damage thresholds and removal settings in the asset match the written budget
 - [ ] 5.7.4 used `-RenderOffScreen`
 
 ### 6. Availability per engine pin

@@ -63,13 +63,91 @@ workflow_overrides:
 #   build: { default: "<your build command>" }
 #   test:  { default: "<your test command>" }
 
-# Per-engine plugin lists - EMPTY ON PURPOSE (owner decision pending, 2026-11-16).
-# Which plugins a project enables is the owner's decision; no entry is invented here.
-# Fill each list only from a sourced decision. Installed-plugin inventory taken on the
-# owner's PC, kept outside this repo in the scratch folder `_SCRATCH_AI/wtyczki_ue_20261116/`
-# (engine_plugins.csv, engine_plugins_57_vs_58_gaps.csv, marketplace_fab_plugins.csv,
-# marketplace_57_vs_58_gaps.csv).
+# Per-engine plugin allowlists - owner decision 2026-11-28 (production/questions/architecture.md,
+# Q-ARCHITECTURE-001): 37 Epic engine plugins, each present in both installed engines.
+# Q-ARCHITECTURE-002 (2026-11-28): + PythonScriptPlugin, EditorScriptingUtilities (editor audits) = 39.
+# Paths, .uplugin status (stable / beta / experimental) and genre mapping: docs/WYMAGANIA-CCGS-UE-AAA.md.
+# Experimental plugins need owner risk acceptance before a Shipping package.
+# UE enables a plugin's own .uplugin dependencies (e.g. MassGameplay -> MassEntity) automatically.
 # Mirror: production/toolchain.json -> engine_plugins.
 engine_plugins:
-  ue_5_7_4: []
-  ue_5_8_4: []
+  ue_5_7_4:
+    - GameplayAbilities
+    - EnhancedInput
+    - CommonUI
+    - ModelViewViewModel
+    - GameFeatures
+    - ModularGameplay
+    - DataValidation
+    - Interchange
+    - ControlRig
+    - IKRig
+    - PoseSearch
+    - MotionWarping
+    - ContextualAnimation
+    - GameplayCameras
+    - Mover
+    - ChaosVehiclesPlugin
+    - StateTree
+    - SmartObjects
+    - MassGameplay
+    - ZoneGraph
+    - TargetingSystem
+    - PCG
+    - Water
+    - LandscapePatch
+    - GeometryCollectionPlugin
+    - Niagara
+    - Metasound
+    - AudioModulation
+    - Harmonix
+    - ChaosCloth
+    - HairStrands
+    - MetaHumanCharacter
+    - Mutable
+    - Iris
+    - NetworkPrediction
+    - OnlineServicesEOS
+    - Gauntlet
+    - PythonScriptPlugin
+    - EditorScriptingUtilities
+  ue_5_8_4:
+    - GameplayAbilities
+    - EnhancedInput
+    - CommonUI
+    - ModelViewViewModel
+    - GameFeatures
+    - ModularGameplay
+    - DataValidation
+    - Interchange
+    - ControlRig
+    - IKRig
+    - PoseSearch
+    - MotionWarping
+    - ContextualAnimation
+    - GameplayCameras
+    - Mover
+    - ChaosVehiclesPlugin
+    - StateTree
+    - SmartObjects
+    - MassGameplay
+    - ZoneGraph
+    - TargetingSystem
+    - PCG
+    - Water
+    - LandscapePatch
+    - GeometryCollectionPlugin
+    - Niagara
+    - Metasound
+    - AudioModulation
+    - Harmonix
+    - ChaosCloth
+    - HairStrands
+    - MetaHumanCharacter
+    - Mutable
+    - Iris
+    - NetworkPrediction
+    - OnlineServicesEOS
+    - Gauntlet
+    - PythonScriptPlugin
+    - EditorScriptingUtilities

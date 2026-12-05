@@ -12,8 +12,8 @@ upstream-name: ue-game-features
 engine-pin: "Unreal Engine 5.8.4 (upstream target); 5.7.4 differences listed below"
 ---
 
-> **Źródło / Source:** `ue-game-features` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-game-features`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header and the availability section; the upstream body below is unchanged. Upstream says its APIs were checked against UE 5.8 headers; CCGS did not re-verify behaviour.
-> **Właściciele / owners:** engine-programmer, gameplay-programmer
+> **Source:** `ue-game-features` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-game-features`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header and the availability section; the upstream body below is unchanged. Upstream says its APIs were checked against UE 5.8 headers; CCGS did not re-verify behaviour.
+> **Owners:** engine-programmer, gameplay-programmer
 
 ## CCGS: availability per engine pin (5.7.4 / 5.8.4)
 
@@ -521,6 +521,37 @@ void UMyModularComponent::HandleChangeInitState(UGameFrameworkComponentManager* 
 - `ue-gameplay-framework` — GameMode, GameState, PlayerController and PlayerState lifecycle
 - `ue-world-level-streaming` — World Partition content bundles and data layers added by features
 
+## CCGS execution pack: modules, Blueprint surface, Python, engine tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules | `GameFeatures`, `GameFeaturesEditor` (plugin `GameFeatures`); `ModularGameplay` (plugin `ModularGameplay`) | same | `Engine/Plugins/Runtime/GameFeatures/Source/*/*.Build.cs`, `Engine/Plugins/Runtime/ModularGameplay/Source/ModularGameplay/ModularGameplay.Build.cs` |
+| Blueprint-callable on `UGameFrameworkComponentManager` | `AddReceiver`, `RemoveReceiver`, `SendExtensionEvent`, `RegisterAndCallForActorInitState`, `UnregisterActorInitStateDelegate`, `RegisterAndCallForClassInitState`, `UnregisterClassInitStateDelegate` | same | `ModularGameplay/Public/Components/GameFrameworkComponentManager.h` |
+| Blueprint-callable on `UGameFeaturesSubsystem` | none; state changes are C++ or console | none | `GameFeatures/Public/GameFeaturesSubsystem.h` |
+| Console commands (`RegisterConsoleCommand` / `FAutoConsoleCommand`) | `ListGameFeaturePlugins`, `LoadGameFeaturePlugin`, `DeactivateGameFeaturePlugin`, `UnloadGameFeaturePlugin`, `UnloadAndKeepRegisteredGameFeaturePlugin`, `ReleaseGameFeaturePlugin`, `CancelGameFeaturePlugin`, `TerminateGameFeaturePlugin`, `EnableDebugGameFeatureState`, `DisableDebugGameFeatureState`, `GameFeaturePlugin.PrintActionUsage`, `GameFeaturePlugin.PrintLoadStats` | same plus `ListGameFeatureStateHandles` | `GameFeatures/Private/GameFeaturesSubsystem.cpp` and plugin sources |
+| Engine automation tests | `GameFeaturePlugin.Subsystem.*`: `ChangeTargetState`, `DeactivatePreventsDependsDowngradeIfRefCount`, `FilePluginProtocol`, `GetGameFeatureData`, `NonBuiltinPluginDoesntConvertToBuiltinPlugin` | same five | GameFeatures plugin sources |
+| ModularGameplay automation tests | none found | none found | ModularGameplay plugin sources |
+
+Blueprint split: a Blueprint actor that should receive injected components calls `AddReceiver` in BeginPlay and `RemoveReceiver` in EndPlay; init-state waits use `RegisterAndCallForActorInitState`. Activating or deactivating a feature stays in C++ (`UGameFeaturesSubsystem`) or in an experience/asset flow; a Blueprint that needs it calls a project C++ function, not a console command.
+
+Python check (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same console command is run with `-ExecCmds`. Run through `python tools/ue_run.py python --script <file>`; confirm names with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+gfd = reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/GameFeatures", "GameFeatureData"))
+for a in gfd:
+    unreal.log("CCGS_GAMEFEATURE pin={} data={}".format(pin, a.package_name))
+unreal.SystemLibrary.execute_console_command(None, "ListGameFeaturePlugins -activeonly")
+```
+
+The log of `ListGameFeaturePlugins` then shows each plugin and its state; the Definition of Done still needs the PIE line with the state change to Active.
+
+Engine tests on the pin: `python tools/ue_run.py test --filter GameFeaturePlugin.Subsystem` (both pins). ModularGameplay has no engine tests; its project proof is a functional test or PIE log that shows the injected component on the receiver and the init-state transitions in order.
+
+Genre profiles: `.claude/docs/genres/genres.json` lists no genre system for Game Features, because it is project architecture, not a mechanic. Candidate uses, to be adopted only through a design document: `moba` (hero kits as separately activated features), `rpg` and `action_adventure` (expansions or regions loaded on demand), `sandbox_building` (optional building sets), `card_deckbuilder` (card sets). Modular Gameplay component injection is the default for any genre that adds behaviour to pawns from features.
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -564,6 +595,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Features activate and deactivate cleanly
 - [ ] Dependencies are declared
 - [ ] Content is loaded on activation only
+- [ ] Receivers call `AddReceiver` / `RemoveReceiver` in pairs; injected components were seen on the receiver in the proof
+- [ ] Engine tests `GameFeaturePlugin.Subsystem` were run on the active pin before the project proof
 
 ### 6. Availability per engine pin
 
@@ -575,6 +608,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 ### 7. Common mistakes / API pitfalls per pin
 
 - 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (`FPluginString`, `UE_GAME_FEATURE_PLUGIN_DETAILS_USE_UTF8_STRING`, `UIrisFilterGameFeatureAction`); the upstream text targets 5.8.
+- 5.7.4: the console command `ListGameFeatureStateHandles` does not exist; use `ListGameFeaturePlugins`.
+- Both pins: expecting a Blueprint node on `UGameFeaturesSubsystem` to change plugin state; there is none, so a Blueprint calls project C++.
 - 5.8.4: identifiers only in 5.7.4 (removed or renamed): none found. Respect the upstream "Deprecated - do not use" table on both pins.
 
 ### 8. Sources
@@ -582,4 +617,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - quodsoler/unreal-engine-skills `ue-game-features` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
 - https://github.com/quodsoler/unreal-engine-skills
 - Repository: `docs/UE_SKILLS_IMPORTED.md`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/GameFeatures/Source/GameFeatures/Public/GameFeaturesSubsystem.h`, `Private/GameFeaturesSubsystem.cpp`, `Engine/Plugins/Runtime/ModularGameplay/Source/ModularGameplay/Public/Components/GameFrameworkComponentManager.h`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

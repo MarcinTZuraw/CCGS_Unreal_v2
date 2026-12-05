@@ -1,68 +1,68 @@
-# Prompty z notatek
+# Prompts from the notes
 
-Sprawdzenie z 16 listopada 2026. Produkt, który steruje edytorem jak osoba przy klawiaturze, nie jest zainstalowany.
+Checked on 16 November 2026. A product that drives the editor like a person at the keyboard is not installed.
 
-Notatki opisują, jak z krótkiego polecenia dojść do efektu, i osobno opisują produkt z czatem, załogą, indeksem projektu i generowaniem zasobów. Produkt zostaje poza zestawem. Zostaje sposób pisania promptu.
+The notes describe how to get from a short command to an effect, and separately they describe a product with a chat, a crew, a project index, and asset generation. The product stays outside the kit. The way of writing a prompt stays.
 
-## Co zostaje
+## What stays
 
-Sześć krótkich promptów. Długi prompt nie wchodzi. Jeden prompt nie obejmuje całego projektu. Właściciel sposobu pisania zostaje `technical-director`. Właściciel przeniesienia planu do C++ zostaje `unreal-specialist`. Właściciel śladu zostaje `performance-analyst`.
+Six short prompts. A long prompt does not enter. One prompt does not cover the whole project. The owner of the way of writing stays `technical-director`. The owner of moving a plan into C++ stays `unreal-specialist`. The owner of the trace stays `performance-analyst`.
 
-Każdy prompt da się powtórzyć. Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu.
+Every prompt can be repeated. The next iteration changes one verb or one scope. The effect must agree with `PROJECT_TRUTH.md`. An iteration does not add a fact.
 
-Pola promptu:
+Prompt fields:
 
-1. Miejsce. Jeden plik albo jeden wykres, który już jest.
-2. Kontekst. Jedno zdanie z `PROJECT_TRUTH.md` albo z pliku, który już jest.
-3. Zasada. Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-4. Czasownik. Jeden. Czasownik mówi, co się dzieje.
-5. Zakres. Precyzyjny. Poza zakresem prompt się zatrzymuje.
-6. Duże zadanie. Podział na punkty. Każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka.
+1. Place. One file or one graph that already exists.
+2. Context. One sentence from `PROJECT_TRUTH.md` or from a file that already exists.
+3. Rule. The pins stay Unreal Engine 5.7.4 and 5.8.4. No consent for a script stays no consent.
+4. Verb. One. The verb says what happens.
+5. Scope. Precise. Outside the scope the prompt stops.
+6. Large task. Split into points. Each point has a criterion. A failed point starts over. The next point waits.
 
-Gdy krok pada:
+When a step fails:
 
-1. Odczytaj błąd.
-2. Napraw ten błąd.
-3. Zapamiętaj poprawkę w notatce zespołu (`python tools/team.py note team`).
-4. Popraw zapis, który już jest. Nie zakładaj następnego systemu.
+1. Read the error.
+2. Fix that error.
+3. Remember the fix in a team note (`python tools/team.py note team`).
+4. Correct the record that already exists. Do not assume the next system.
 
-Przeniesienie planu do C++:
+Moving a plan into C++:
 
-- Blueprint zostaje nietknięty.
-- To, czego nie da się przenieść, jest oznaczone.
-- Kompilacja czeka na wybór linii silnika (5.7.4 albo 5.8.4) i na zgodę na skrypt. Zgoda zostaje wyłączona.
+- The Blueprint stays untouched.
+- What cannot be moved is marked.
+- Compilation waits for the choice of engine line (5.7.4 or 5.8.4) and for script consent. Consent stays off.
 
-Ślad:
+Trace:
 
-- Koszt klatki bierze się z `.utrace`. Prompt „zrób profil” nie ustala budżetu. Domyślne 60 klatek nie jest budżetem projektu.
+- Frame cost comes from `.utrace`. A "make a profile" prompt does not set a budget. The default 60 frames is not the project budget.
 
-Potwierdzenie:
+Confirmation:
 
-- Zmiana czeka na potwierdzenie. Krok przeglądu jest przed zapisem, nie po nim.
+- A change waits for confirmation. The review step is before the write, not after it.
 
-the private game:
+The game project:
 
-- P.P. to ta gra. Leży tylko na komputerze użytkownika. Tego projektu nie ma w tym repozytorium. Test na żywo odbywa się tam. Prompt nie dopisuje sektorów, tekstu ani assetów tej gry.
+- The content of a specific game lives in that game's project, not in the kit. A prompt does not add a location, text, or game assets without a source in that game's documents.
 
-## Co idzie do kubła
+## What is left out
 
-Reszta notatek nie wchodzi do zestawu.
+The rest of the notes does not enter the kit.
 
-- Sterowanie całym edytorem jak osoba przy klawiaturze: każdy panel, każde okno, kliknięcie menu, powtórka po całym projekcie.
-- Produkt z czatem głównym, czterema trybami, wzmiankami i indeksem, który raz skanuje projekt.
-- Domalowanie fragmentów, których zdjęcie referencyjne nie pokazało, w tym tego, co jest za aparatem.
-- Poziom Unreal z jednej sceny Blendera, z niebem, słońcem, kolizją, kamerą i punktem startu, w który można wejść od razu.
-- Pakiet zasobów z arkusza sklepu, gotowa siatka, punkt obrotu i poziom pokazowy.
-- Postać na manekinie, ubranie, buty, skórka manekina, animacja ataku, uniku i bezczynności, w tym kij i łysy osiłek.
-- Pełny system kolizji i zniszczeń budynków i samochodów.
-- Generowanie siatek, tekstur, obrazów, efektów, głosu, muzyki i wideo na własnym GPU albo w chmurze. Obraz zostaje w Blenderze 5.2. OpenRouter zostaje poza zestawem.
-- Rozdzielacz siatki na kościach, scalenie siatek modułowych i przeniesienie animacji między szkieletami.
-- Rusztowanie ekwipunku, widżetów BOH i NPC oraz przeciągania w UMG. Wieloosobowość z tych notatek nie jest mechaniką projektu.
-- Maszyna stanów i warstwa animacji „pod postacie”, których ten plik nie nazywa.
-- Jeden prompt na cały projekt: materiał, Niagara, Sequencer, drzewo zachowania, tabela i widżet naraz.
+- Driving the whole editor like a person at the keyboard: every panel, every window, a menu click, a replay across the whole project.
+- A product with a main chat, four modes, mentions, and an index that scans the project once.
+- Painting in fragments the reference photo did not show, including what is behind the camera.
+- An Unreal level from one Blender scene, with sky, sun, collision, a camera, and a start point you can enter at once.
+- An asset pack from a store sheet, a finished mesh, a pivot, and a showcase level.
+- A character on a mannequin, clothing, shoes, a mannequin skin, an attack, dodge, and idle animation, including a stick and a bald bruiser.
+- A full collision and destruction system for buildings and cars.
+- Generating meshes, textures, images, effects, voice, music, and video on a local GPU or in the cloud. The image stays in Blender 5.2. OpenRouter stays outside the kit.
+- A mesh splitter on bones, merging modular meshes, and moving animation between skeletons.
+- Scaffolding for inventory, BOH and NPC widgets, and drag-and-drop in UMG. Multiplayer from these notes is not a project mechanic.
+- A state machine and an animation layer "for characters" that this file does not name.
+- One prompt for the whole project: material, Niagara, Sequencer, behavior tree, table, and widget at once.
 
-To nie zmienia pinu.
+This does not change the pin.
 
-## Gotowe prompty agentów
+## Ready agent prompts
 
-Indeks: [`docs/prompty/INDEX.md`](prompty/INDEX.md) — 200 promptów dla 40 agentów, każdy podpięty pod istniejący skill.
+Index: [`docs/prompty/INDEX.md`](prompty/INDEX.md) — 195 prompts for 39 agents, each tied to an existing skill. The Blender package (Blender 5.2 LTS -> Unreal Engine): [`docs/prompty/blender.md`](prompty/blender.md), 11 prompts.

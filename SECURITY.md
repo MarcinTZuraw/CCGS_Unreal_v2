@@ -9,7 +9,7 @@ not supported.
 
 **Do not report security vulnerabilities through public GitHub issues.**
 
-Report privately to: <set before sale: security contact e-mail or private reporting URL>
+Report privately to: <set before sale: security contact e-mail or private reporting URL>. After the GitHub repository exists, GitHub Security Advisories are preferred over public issues.
 
 Include as much detail as possible:
 - Description of the vulnerability and what it affects

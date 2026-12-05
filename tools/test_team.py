@@ -161,15 +161,15 @@ class TeamTests(unittest.TestCase):
         return rf(os.path.join(self.root, "production", "memory", "previous-day.md"))
 
     def test_unicode_everywhere(self):
-        self.assertEqual(self.t("journal", "producer", "Zażółć gęślą jaźń — „test”", "--kind", "decision", "--date", "2026-03-02")[0], 0)
-        self.assertIn("Zażółć gęślą jaźń", self.journal("2026-03-02"))
-        rc, out, err = self.t("msg", "--from", "producer", "--to", "qa-lead", "--subject", "Zażółć: temat\nz nową linią", "--body", "Treść ąęć")
+        self.assertEqual(self.t("journal", "producer", "naive cafe — \"test\"", "--kind", "decision", "--date", "2026-03-02")[0], 0)
+        self.assertIn("naive cafe", self.journal("2026-03-02"))
+        rc, out, err = self.t("msg", "--from", "producer", "--to", "qa-lead", "--subject", "Cafe: topic\nwith a new line", "--body", "Body ee")
         self.assertEqual(rc, 0, err)
         rc, out, _ = self.t("inbox", "qa-lead")
-        self.assertIn("Treść ąęć", out)
-        self.assertEqual(self.t("gap", "add", "--title", "Brak danych: żółć", "--owner", "qa-lead", "--by", "producer", "--need", "ąę")[0], 0)
-        self.assertEqual(self.t("handoff", "new", "--from", "producer", "--to", "qa-lead", "--slug", "zażółć", "--task", "T-ł", *self.card(**{"--goal": "Zażółć gęślą jaźń", "--hand-to": "producer"}))[0], 0)
-        self.assertEqual(self.t("review", "new", "--from", "qa-tester", "--slug", "żółw", "--subject", "Przegląd ą")[0], 0)
+        self.assertIn("Body ee", out)
+        self.assertEqual(self.t("gap", "add", "--title", "Missing data: cafe", "--owner", "qa-lead", "--by", "producer", "--need", "ee")[0], 0)
+        self.assertEqual(self.t("handoff", "new", "--from", "producer", "--to", "qa-lead", "--slug", "cafe", "--task", "T-e", *self.card(**{"--goal": "naive cafe", "--hand-to": "producer"}))[0], 0)
+        self.assertEqual(self.t("review", "new", "--from", "qa-tester", "--slug", "turtle", "--subject", "Review e")[0], 0)
         for sub in ("handoffs", "reviews", "gaps"):
             for n in os.listdir(os.path.join(self.root, "production", sub)):
                 if not n.startswith("_"):
@@ -342,7 +342,7 @@ class JournalAndValidationTests(unittest.TestCase):
         self.assertEqual(self.t("gap", "add", "--title", "GDD missing: design/gdd/not-written-yet.md", "--owner", "lead-programmer",
                                 "--by", "gameplay-programmer", "--need", "the GDD section")[0], 0)
         fp, hid = self.new_handoff()
-        self.fill(fp, **{"Open_questions_/_Otwarte_pytania": "Rejected: output outside the GDD; gap logged, escalated to lead-programmer."})
+        self.fill(fp, **{"Open_questions": "Rejected: output outside the GDD; gap logged, escalated to lead-programmer."})
         self.assertEqual(self.t("handoff", "set", hid, "rejected", "--by", "gameplay-programmer")[0], 0)
         for ok in ("tests pass with exit 0", "Source/Game/Hero.cpp contains Jump()"):
             self.assertEqual(self.t("handoff", "new", "--from", "lead-programmer", "--to", "gameplay-programmer", "--slug", "y",
@@ -351,11 +351,11 @@ class JournalAndValidationTests(unittest.TestCase):
     def test_task_card_written_in_both_languages_with_level_and_supervisor(self):
         fp, hid = self.new_handoff()
         t = rf(fp)
-        for h in ("Who / Kto", "Supervisor / Nadzorca", "Level / Poziom", "Goal / Cel", "Inputs / Wejście", "Outputs / Wyjście",
-                  "Done when / Gotowe, gdy", "Out of scope / Poza zakresem", "Hand result to / Przekaż wynik do",
-                  "Escalate to / Eskaluj do", "Attempt budget / Budżet prób"):
+        for h in ("Who", "Supervisor", "Level", "Goal", "Inputs", "Outputs",
+                  "Done when", "Out of scope", "Hand result to",
+                  "Escalate to", "Attempt budget"):
             self.assertIn("## " + h + "\n", t)
-        self.assertIn("## Supervisor / Nadzorca\nlead-programmer", t)   # gameplay-programmer reports to lead-programmer
+        self.assertIn("## Supervisor\nlead-programmer", t)   # gameplay-programmer reports to lead-programmer
         self.assertIn("tier 3 - specialist", t)
         self.assertEqual(self.t("handoff", "check", hid)[0], 0)
 
@@ -363,7 +363,7 @@ class JournalAndValidationTests(unittest.TestCase):
         fp, hid = self.new_handoff()
         self.assertEqual(self.t("handoff", "check", hid)[0], 0)
         base = rf(fp)
-        for title in ("Goal / Cel", "Inputs / Wejście", "Done when / Gotowe, gdy", "Attempt budget / Budżet prób"):
+        for title in ("Goal", "Inputs", "Done when", "Attempt budget"):
             wf(fp, base)
             self.fill(fp, **{title.replace(" ", "_"): ""})
             rc, out, err = self.t("handoff", "set", hid, "accepted", "--by", "gameplay-programmer")
@@ -392,7 +392,7 @@ class JournalAndValidationTests(unittest.TestCase):
         fp, hid = self.new_handoff()
         rc, _, err = self.t("handoff", "set", hid, "rejected", "--by", "gameplay-programmer")
         self.assertEqual(rc, 2); self.assertIn("Open questions", err)
-        self.fill(fp, **{"Open_questions_/_Otwarte_pytania": "Rejected: acceptance criteria are not testable."})
+        self.fill(fp, **{"Open_questions": "Rejected: acceptance criteria are not testable."})
         self.assertEqual(self.t("handoff", "set", hid, "rejected", "--by", "gameplay-programmer")[0], 0)
         self.assertEqual(self.t("handoff", "new", "--from", "qa-lead", "--to", "qa-lead", "--slug", "me")[0], 2)
         self.assertEqual(self.t("handoff", "set", "HO-nonexistent", "accepted", "--by", "user")[0], 2)
@@ -740,7 +740,7 @@ class InitTests(unittest.TestCase):
         for x in ("Bash(python tools/ask.py *)", "Bash(py tools/ask.py *)", "PowerShell(python tools/ask.py *)"):
             self.assertIn(x, allow)
         claude = rf(os.path.join(self.root, "CLAUDE.md"))
-        for x in ("Before any task:", "tools/ask.py find|ask", "No invention / Zakaz wymyślania", "production/{team,journal,handoffs,reviews,gaps,questions,memory,locks}/"):
+        for x in ("Before any task:", "tools/ask.py find|ask", "No invention:", "production/{team,journal,handoffs,reviews,gaps,questions,memory,locks}/"):
             self.assertIn(x, claude)
 
     def test_review_fix_malformed_hooks_do_not_crash(self):

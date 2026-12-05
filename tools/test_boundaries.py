@@ -58,7 +58,7 @@ class BoundaryTests(unittest.TestCase):
         board = open(os.path.join(self.root, "production", "impacts", "_BOARD.md"), encoding="utf-8").read()
         self.assertIn("gameplay-programmer", board)
         self.assertIn("forbid", board)
-        self.assertIn("całego projektu", board)
+        self.assertIn("the whole project", board)
         notes = os.listdir(os.path.join(self.root, "production", "team", "technical-director", "inbox"))
         self.assertTrue(any(n.endswith(".md") for n in notes))
         self.assertTrue(any(n.endswith(".md") for n in os.listdir(os.path.join(self.root, "production", "team", "narrative-director", "inbox"))))
@@ -87,10 +87,10 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(run(self.root, "acquire", "src/ai/Npc.cpp", "--owner", "ai-programmer", "--task", "STORY-4")[0], 0)
         self.assertEqual(run(self.root, "acquire", "design/audio/sfx/bark.md", "--owner", "audio-director", "--task", "MIX")[0], 0)
         rc, out, err = team(self.root, "boundary", "request", "--from", "ai-programmer", "--with", "narrative-director",
-                            "--path", "design/audio/sfx/bark.md", "--task", "STORY-4", "--summary", "nie ten właściciel")
+                            "--path", "design/audio/sfx/bark.md", "--task", "STORY-4", "--summary", "not this owner")
         self.assertEqual(rc, 2, err)
         rc, out, err = team(self.root, "boundary", "request", "--from", "ai-programmer", "--with", "audio-director",
-                            "--path", "design/audio/sfx/bark.md", "--task", "STORY-4", "--summary", "NPC potrzebuje cue ataku")
+                            "--path", "design/audio/sfx/bark.md", "--task", "STORY-4", "--summary", "The NPC needs an attack cue")
         self.assertEqual(rc, 0, err)
         self.assertIn("AG-0001", out)
         rc, _, err = team(self.root, "boundary", "grant", "AG-0001", "--by", "ai-programmer")
@@ -112,7 +112,7 @@ class BoundaryTests(unittest.TestCase):
 
     def test_expired_grant_blocks_again(self):
         team(self.root, "boundary", "request", "--from", "ai-programmer", "--with", "audio-director",
-             "--path", "Content/Audio/", "--task", "T", "--summary", "cały bank na czas zadania")
+             "--path", "Content/Audio/", "--task", "T", "--summary", "the whole bank for this task")
         team(self.root, "boundary", "grant", "AG-0001", "--by", "audio-director")
         fp = os.path.join(self.root, "production", "agreements", "AG-0001.json")
         doc = json.load(open(fp, encoding="utf-8"))
@@ -156,7 +156,7 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(rc, 0, err)
         self.assertIn("ui-programmer", out)
         self.assertIn("narrative-director", out)
-        self.assertIn("Kierownik techniczny", out)
+        self.assertIn("technical director", out)
 
     def test_shipped_rules_validate(self):
         rc, out, err = py(TEAM, "--root", KIT, "validate")

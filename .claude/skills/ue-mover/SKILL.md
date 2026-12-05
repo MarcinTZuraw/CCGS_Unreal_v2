@@ -10,8 +10,8 @@ license: "wlasny_PP"
 source: "CCGS original written from Epic documentation (2026-11-16); references/quodsoler-ue-mover.md, mover-recipes.md and mover-reference.md are MIT (quodsoler/unreal-engine-skills)"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** gameplay-programmer, network-programmer
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** gameplay-programmer, network-programmer
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Mover plugin (next-gen character movement)
@@ -89,6 +89,40 @@ The former `ue-cpp-mover` skill (quodsoler/unreal-engine-skills `ue-mover`, MIT,
 - [references/mover-recipes.md](references/mover-recipes.md)
 - [references/mover-reference.md](references/mover-reference.md)
 
+## Execution pack: modules, Blueprint, data, Python, tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `Mover`, `MoverEditor`, `MoverCVDData`, `MoverCVDEditor` | same | `Engine/Plugins/Experimental/Mover/Source/*/*.Build.cs` |
+| Component data (`UMoverComponent`) | `MovementModes`, `StartingMovementMode`, `Transitions`, `InputProducer`, `MovementMixer`, `SmoothingMode` (EditAnywhere); `BackendClass`, `SharedSettings`, `PlanarConstraint`, gravity overrides (EditDefaultsOnly) | same | `Mover/Public/MoverComponent.h` |
+| Blueprint on `UMoverComponent` | mode control (`QueueNextMode`, `AddMovementModeFromClass`, `AddMovementModeFromObject`, `RemoveMovementMode`, `FindMovementMode`, `GetMovementModeName`), moves (`QueueLayeredMoveActivation`, `K2_QueueLayeredMove`, `K2_QueueMovementModifier`, `K2_QueueInstantMovementEffect`, `K2_ScheduleInstantMovementEffect`), state (`GetVelocity`, `GetMovementIntent`, `GetSyncState`, `GetFutureTrajectory`, `GetPredictedTrajectory`, `TryGetFloorCheckHitResult`), tags (`HasGameplayTag`, `AddGameplayTag`, `RemoveGameplayTag`) | same plus `GetGameplayTags`, `GetNextMovementModeName`, `HasFeaturesWithTag`, `IsBackendAsync` | `MoverComponent.h` |
+| Mode data (`UBaseMovementMode`) | `SharedSettingsClasses`, `Transitions`, `GameplayTags`, `bSupportsAsync` | same | `Mover/Public/MovementMode.h` |
+| Engine automation tests | none in `Mover`; the separate plugin `MoverTests` (`Engine/Plugins/Experimental/MoverTests`) has no automation-test macros and is not on the allowlist | same | plugin sources |
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin. It lists Blueprint classes whose native parent is a Mover class (modes, transitions, layered moves), using the Blueprint asset tag `NativeParentClass` (`FBlueprintTags::NativeParentClassPath`, both pins).
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+n = 0
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/Engine", "Blueprint")):
+    parent = str(a.get_tag_value("NativeParentClass") or "")
+    if "/Script/Mover." in parent:
+        n += 1
+        unreal.log("CCGS_MOVER_CLASS pin={} bp={} native_parent={}".format(pin, a.package_name, parent))
+unreal.log("CCGS_MOVER_AUDIT pin={} blueprint_classes={}".format(pin, n))
+```
+
+Tests: the project test is a Functional Test or PIE run that drives input and logs mode changes (`GetMovementModeName`) and velocity for each movement rule in the design; `ue-motion-mover-proof` defines the proof line.
+
+Genre profiles (from `.claude/docs/genres/genres.json`, systems that list this skill):
+
+| Genre | System |
+|---|---|
+| `platformer` | Tuned movement: coyote time, jump buffer, variable jump |
+| `metroidvania` | Side-scrolling movement (2.5D plane), with `PlanarConstraint` |
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -129,6 +163,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Feature changes between 5.7 and 5.8 are recorded
 - [ ] Network tests under latency/packet loss (`/ue-replication-audit`); rollback correctness; unmeasured = `NOT ASSESSED`.
 - [ ] Experimental: many features incomplete; APIs change between 5.7 and 5.8.
+- [ ] The Python audit or editor lists every project movement mode and transition Blueprint with its Mover native parent
+- [ ] The project test logs mode names and velocity for each movement rule the design names
 
 ### 6. Availability per engine pin
 
@@ -144,6 +180,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - Plugin `Mover` (Mover): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: not set; 5.8.4: not set - enable it explicitly when it is not on by default.
 - Plugin `NetworkPrediction` (Network Prediction): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `ChaosMover` (Chaos Mover): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: not set; 5.8.4: not set - enable it explicitly when it is not on by default.
+- 5.7.4: `GetGameplayTags`, `GetNextMovementModeName`, `HasFeaturesWithTag` and `IsBackendAsync` on `UMoverComponent` do not exist.
+- Both pins: treating the `MoverTests` plugin as engine coverage; it has no automation tests and is not on the allowlist.
 
 ### 8. Sources
 
@@ -151,4 +189,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/mover-in-unreal-engine?application_version=5.8
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/mover-in-unreal-engine?application_version=5.7
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#mover:improvedphysics,animation,andnetworking
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Experimental/Mover/Source/Mover/Public/MoverComponent.h`, `MovementMode.h`; `Engine/Source/Runtime/CoreUObject/Private/Blueprint/BlueprintSupport.cpp` (`NativeParentClass` tag); repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

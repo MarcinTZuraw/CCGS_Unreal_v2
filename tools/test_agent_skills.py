@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The seven Agent Skill packages stay loadable and their scripts keep the gates."""
+"""The Agent Skill packages stay loadable and their scripts keep the gates."""
 import os
 import subprocess
 import sys
@@ -13,11 +13,9 @@ PY = sys.executable
 PACKAGES = {
     "ue5-cpp-programmer": "UE5_CPP_PROGRAMMER",
     "ue5-blueprint-specialist": "UE5_BLUEPRINT_SPECIALIST",
-    "blender-city-builder": "BLENDER_CITY_BUILDER",
     "npc-ai-engineer": "NPC_AI_ENGINEER",
     "world-optimization": "WORLD_OPTIMIZATION",
     "lore-guard": "LORE_GUARD",
-    "wugiel-testing-protocol": "WU GIEL_TESTING_PROTOCOL",
 }
 
 
@@ -50,14 +48,6 @@ class AgentSkillTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("false", proc.stdout)
 
-    def test_city_builder_refuses_a_sector_list(self):
-        ok = run(ROOT / ".claude/skills/blender-city-builder/scripts/scope.py")
-        self.assertEqual(ok.returncode, 0, ok.stderr)
-        self.assertIn("Osiem sektorów", ok.stdout)
-        refused = run(ROOT / ".claude/skills/blender-city-builder/scripts/scope.py", "--list-sectors")
-        self.assertEqual(refused.returncode, 1)
-        self.assertNotIn("Sector_01", refused.stdout)
-
     def test_npc_audio_needs_an_agreement_file(self):
         script = ROOT / ".claude/skills/npc-ai-engineer/scripts/audio_path.py"
         outside = run(script, "--path", "src/ai/npc.cpp")
@@ -87,26 +77,13 @@ class AgentSkillTests(unittest.TestCase):
 
     def test_lore_guard_does_not_invent_text(self):
         script = ROOT / ".claude/skills/lore-guard/scripts/guard.py"
-        blocked = run(script, "--path", "design/narrative/kanon.md")
+        blocked = run(script, "--path", "design/narrative/canon.md")
         self.assertEqual(blocked.returncode, 1)
-        self.assertNotIn("Był sobie", blocked.stdout)
-        allowed = run(script, "--path", "design/narrative/kanon.md", "--source", "user")
+        self.assertNotIn("Once upon a time", blocked.stdout)
+        allowed = run(script, "--path", "design/narrative/canon.md", "--source", "user")
         self.assertEqual(allowed.returncode, 0, allowed.stderr)
         other = run(script, "--path", "src/Door.cpp")
         self.assertEqual(other.returncode, 0, other.stderr)
-
-    def test_wugiel_report_needs_four_proposals_and_does_not_write(self):
-        script = ROOT / ".claude/skills/wugiel-testing-protocol/scripts/proposals.py"
-        before = set((ROOT / "production" / "wugiel").glob("WG-*.json"))
-        short = run(script, "--scenario", "scenariusz", "--defect", "defekt", "--proposal", "a", "--proposal", "b", "--proposal", "c")
-        self.assertEqual(short.returncode, 1)
-        four = run(
-            script, "--scenario", "scenariusz", "--defect", "defekt",
-            "--proposal", "a", "--proposal", "b", "--proposal", "c", "--proposal", "d",
-        )
-        self.assertEqual(four.returncode, 0, four.stderr)
-        self.assertIn("not written", four.stdout)
-        self.assertEqual(set((ROOT / "production" / "wugiel").glob("WG-*.json")), before)
 
 
 if __name__ == "__main__":

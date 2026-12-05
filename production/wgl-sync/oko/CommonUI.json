@@ -1,0 +1,1424 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "CommonUI",
+  "function_count": 236,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UCommonInputSubsystem",
+      "function": "IsInputMethodActive",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 2,
+      "class": "UCommonInputSubsystem",
+      "function": "GetCurrentInputType",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 3,
+      "class": "UCommonInputSubsystem",
+      "function": "GetDefaultInputType",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 4,
+      "class": "UCommonInputSubsystem",
+      "function": "SetCurrentInputType",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 5,
+      "class": "UCommonInputSubsystem",
+      "function": "GetCurrentGamepadName",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 6,
+      "class": "UCommonInputSubsystem",
+      "function": "SetGamepadInputType",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 7,
+      "class": "UCommonInputSubsystem",
+      "function": "IsUsingPointerInput",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 8,
+      "class": "UCommonInputSubsystem",
+      "function": "ShouldShowInputKeys",
+      "header": "CommonInputSubsystem.h"
+    },
+    {
+      "n": 9,
+      "class": "UCommonActionWidget",
+      "function": "GetIcon",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 10,
+      "class": "UCommonActionWidget",
+      "function": "GetDisplayText",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 11,
+      "class": "UCommonActionWidget",
+      "function": "GetIconDynamicMaterial",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 12,
+      "class": "UCommonActionWidget",
+      "function": "SetEnhancedInputAction",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 13,
+      "class": "UCommonActionWidget",
+      "function": "GetEnhancedInputAction",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 14,
+      "class": "UCommonActionWidget",
+      "function": "SetInputAction",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 15,
+      "class": "UCommonActionWidget",
+      "function": "SetInputActionBinding",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 16,
+      "class": "UCommonActionWidget",
+      "function": "SetInputActions",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 17,
+      "class": "UCommonActionWidget",
+      "function": "SetIconRimBrush",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 18,
+      "class": "UCommonActionWidget",
+      "function": "IsHeldAction",
+      "header": "CommonActionWidget.h"
+    },
+    {
+      "n": 19,
+      "class": "UCommonActivatableWidget",
+      "function": "ActivateWidget",
+      "header": "CommonActivatableWidget.h"
+    },
+    {
+      "n": 20,
+      "class": "UCommonActivatableWidget",
+      "function": "DeactivateWidget",
+      "header": "CommonActivatableWidget.h"
+    },
+    {
+      "n": 21,
+      "class": "UCommonActivatableWidget",
+      "function": "SetBindVisibilities",
+      "header": "CommonActivatableWidget.h"
+    },
+    {
+      "n": 22,
+      "class": "UCommonActivatableWidget",
+      "function": "BindVisibilityToActivation",
+      "header": "CommonActivatableWidget.h"
+    },
+    {
+      "n": 23,
+      "class": "UCommonActivatableWidget",
+      "function": "GetDesiredFocusTarget",
+      "header": "CommonActivatableWidget.h"
+    },
+    {
+      "n": 24,
+      "class": "UCommonActivatableWidget",
+      "function": "ClearFocusRestorationTarget",
+      "header": "CommonActivatableWidget.h"
+    },
+    {
+      "n": 25,
+      "class": "UCommonActivatableWidget",
+      "function": "RequestRefreshFocus",
+      "header": "CommonActivatableWidget.h"
+    },
+    {
+      "n": 26,
+      "class": "UCommonAnimatedSwitcher",
+      "function": "ActivateNextWidget",
+      "header": "CommonAnimatedSwitcher.h"
+    },
+    {
+      "n": 27,
+      "class": "UCommonAnimatedSwitcher",
+      "function": "ActivatePreviousWidget",
+      "header": "CommonAnimatedSwitcher.h"
+    },
+    {
+      "n": 28,
+      "class": "UCommonAnimatedSwitcher",
+      "function": "HasWidgets",
+      "header": "CommonAnimatedSwitcher.h"
+    },
+    {
+      "n": 29,
+      "class": "UCommonAnimatedSwitcher",
+      "function": "SetDisableTransitionAnimation",
+      "header": "CommonAnimatedSwitcher.h"
+    },
+    {
+      "n": 30,
+      "class": "UCommonAnimatedSwitcher",
+      "function": "IsCurrentlySwitching",
+      "header": "CommonAnimatedSwitcher.h"
+    },
+    {
+      "n": 31,
+      "class": "UCommonAnimatedSwitcher",
+      "function": "IsTransitionPlaying",
+      "header": "CommonAnimatedSwitcher.h"
+    },
+    {
+      "n": 32,
+      "class": "UCommonBorderStyle",
+      "function": "GetBackgroundBrush",
+      "header": "CommonBorder.h"
+    },
+    {
+      "n": 33,
+      "class": "UCommonBorder",
+      "function": "SetStyle",
+      "header": "CommonBorder.h"
+    },
+    {
+      "n": 34,
+      "class": "UCommonButtonStyle",
+      "function": "GetMaterialBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 35,
+      "class": "UCommonButtonStyle",
+      "function": "GetNormalBaseBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 36,
+      "class": "UCommonButtonStyle",
+      "function": "GetNormalHoveredBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 37,
+      "class": "UCommonButtonStyle",
+      "function": "GetNormalPressedBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 38,
+      "class": "UCommonButtonStyle",
+      "function": "GetSelectedBaseBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 39,
+      "class": "UCommonButtonStyle",
+      "function": "GetSelectedHoveredBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 40,
+      "class": "UCommonButtonStyle",
+      "function": "GetSelectedPressedBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 41,
+      "class": "UCommonButtonStyle",
+      "function": "GetDisabledBrush",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 42,
+      "class": "UCommonButtonStyle",
+      "function": "GetButtonPadding",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 43,
+      "class": "UCommonButtonStyle",
+      "function": "GetCustomPadding",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 44,
+      "class": "UCommonButtonStyle",
+      "function": "GetNormalTextStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 45,
+      "class": "UCommonButtonStyle",
+      "function": "GetNormalHoveredTextStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 46,
+      "class": "UCommonButtonStyle",
+      "function": "GetSelectedTextStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 47,
+      "class": "UCommonButtonStyle",
+      "function": "GetSelectedHoveredTextStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 48,
+      "class": "UCommonButtonStyle",
+      "function": "GetDisabledTextStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 49,
+      "class": "UCommonButtonBase",
+      "function": "DisableButtonWithReason",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 50,
+      "class": "UCommonButtonBase",
+      "function": "SetIsInteractionEnabled",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 51,
+      "class": "UCommonButtonBase",
+      "function": "SetHideInputAction",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 52,
+      "class": "UCommonButtonBase",
+      "function": "IsInteractionEnabled",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 53,
+      "class": "UCommonButtonBase",
+      "function": "IsPressed",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 54,
+      "class": "UCommonButtonBase",
+      "function": "SetClickMethod",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 55,
+      "class": "UCommonButtonBase",
+      "function": "SetTouchMethod",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 56,
+      "class": "UCommonButtonBase",
+      "function": "SetPressMethod",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 57,
+      "class": "UCommonButtonBase",
+      "function": "SetIsSelectable",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 58,
+      "class": "UCommonButtonBase",
+      "function": "SetIsInteractableWhenSelected",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 59,
+      "class": "UCommonButtonBase",
+      "function": "SetIsToggleable",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 60,
+      "class": "UCommonButtonBase",
+      "function": "SetShouldUseFallbackDefaultInputAction",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 61,
+      "class": "UCommonButtonBase",
+      "function": "SetIsSelected",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 62,
+      "class": "UCommonButtonBase",
+      "function": "SetIsLocked",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 63,
+      "class": "UCommonButtonBase",
+      "function": "GetSelected",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 64,
+      "class": "UCommonButtonBase",
+      "function": "GetLocked",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 65,
+      "class": "UCommonButtonBase",
+      "function": "ClearSelection",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 66,
+      "class": "UCommonButtonBase",
+      "function": "SetShouldSelectUponReceivingFocus",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 67,
+      "class": "UCommonButtonBase",
+      "function": "GetShouldSelectUponReceivingFocus",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 68,
+      "class": "UCommonButtonBase",
+      "function": "SetStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 69,
+      "class": "UCommonButtonBase",
+      "function": "GetStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 70,
+      "class": "UCommonButtonBase",
+      "function": "GetCurrentButtonPadding",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 71,
+      "class": "UCommonButtonBase",
+      "function": "GetCurrentCustomPadding",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 72,
+      "class": "UCommonButtonBase",
+      "function": "GetCurrentTextStyle",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 73,
+      "class": "UCommonButtonBase",
+      "function": "GetCurrentTextStyleClass",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 74,
+      "class": "UCommonButtonBase",
+      "function": "SetMinDimensions",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 75,
+      "class": "UCommonButtonBase",
+      "function": "SetMaxDimensions",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 76,
+      "class": "UCommonButtonBase",
+      "function": "SetTriggeredInputAction",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 77,
+      "class": "UCommonButtonBase",
+      "function": "SetTriggeringInputAction",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 78,
+      "class": "UCommonButtonBase",
+      "function": "SetTriggeringEnhancedInputAction",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 79,
+      "class": "UCommonButtonBase",
+      "function": "GetInputAction",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 80,
+      "class": "UCommonButtonBase",
+      "function": "GetEnhancedInputAction",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 81,
+      "class": "UCommonButtonBase",
+      "function": "SetRequiresHold",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 82,
+      "class": "UCommonButtonBase",
+      "function": "SetAllowDragDrop",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 83,
+      "class": "UCommonButtonBase",
+      "function": "SetIsFocusable",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 84,
+      "class": "UCommonButtonBase",
+      "function": "GetIsFocusable",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 85,
+      "class": "UCommonButtonBase",
+      "function": "GetSingleMaterialStyleMID",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 86,
+      "class": "UCommonButtonBase",
+      "function": "SetInputActionProgressMaterial",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 87,
+      "class": "UCommonButtonBase",
+      "function": "SetPressedSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 88,
+      "class": "UCommonButtonBase",
+      "function": "SetClickedSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 89,
+      "class": "UCommonButtonBase",
+      "function": "SetHoveredSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 90,
+      "class": "UCommonButtonBase",
+      "function": "SetSelectedPressedSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 91,
+      "class": "UCommonButtonBase",
+      "function": "SetSelectedClickedSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 92,
+      "class": "UCommonButtonBase",
+      "function": "SetSelectedHoveredSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 93,
+      "class": "UCommonButtonBase",
+      "function": "SetLockedPressedSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 94,
+      "class": "UCommonButtonBase",
+      "function": "SetLockedClickedSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 95,
+      "class": "UCommonButtonBase",
+      "function": "SetLockedHoveredSoundOverride",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 96,
+      "class": "UCommonButtonBase",
+      "function": "StopDoubleClickPropagation",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 97,
+      "class": "UCommonButtonBase",
+      "function": "SetSelectedInternal",
+      "header": "CommonButtonBase.h"
+    },
+    {
+      "n": 98,
+      "class": "UCommonDateTimeTextBlock",
+      "function": "SetDateTimeValue",
+      "header": "CommonDateTimeTextBlock.h"
+    },
+    {
+      "n": 99,
+      "class": "UCommonDateTimeTextBlock",
+      "function": "SetTimespanValue",
+      "header": "CommonDateTimeTextBlock.h"
+    },
+    {
+      "n": 100,
+      "class": "UCommonDateTimeTextBlock",
+      "function": "SetCountDownCompletionText",
+      "header": "CommonDateTimeTextBlock.h"
+    },
+    {
+      "n": 101,
+      "class": "UCommonDateTimeTextBlock",
+      "function": "GetDateTime",
+      "header": "CommonDateTimeTextBlock.h"
+    },
+    {
+      "n": 102,
+      "class": "UCommonLazyImage",
+      "function": "SetBrushFromLazyTexture",
+      "header": "CommonLazyImage.h"
+    },
+    {
+      "n": 103,
+      "class": "UCommonLazyImage",
+      "function": "SetBrushFromLazyMaterial",
+      "header": "CommonLazyImage.h"
+    },
+    {
+      "n": 104,
+      "class": "UCommonLazyImage",
+      "function": "SetBrushFromLazyDisplayAsset",
+      "header": "CommonLazyImage.h"
+    },
+    {
+      "n": 105,
+      "class": "UCommonLazyImage",
+      "function": "IsLoading",
+      "header": "CommonLazyImage.h"
+    },
+    {
+      "n": 106,
+      "class": "UCommonLazyImage",
+      "function": "SetMaterialTextureParamName",
+      "header": "CommonLazyImage.h"
+    },
+    {
+      "n": 107,
+      "class": "UCommonLazyWidget",
+      "function": "SetLazyContent",
+      "header": "CommonLazyWidget.h"
+    },
+    {
+      "n": 108,
+      "class": "UCommonLazyWidget",
+      "function": "SetLazyContentWithCallback",
+      "header": "CommonLazyWidget.h"
+    },
+    {
+      "n": 109,
+      "class": "UCommonLazyWidget",
+      "function": "LoadLazyContent",
+      "header": "CommonLazyWidget.h"
+    },
+    {
+      "n": 110,
+      "class": "UCommonLazyWidget",
+      "function": "IsLoading",
+      "header": "CommonLazyWidget.h"
+    },
+    {
+      "n": 111,
+      "class": "UCommonListView",
+      "function": "SetEntrySpacing",
+      "header": "CommonListView.h"
+    },
+    {
+      "n": 112,
+      "class": "ULoadGuardSlot",
+      "function": "SetPadding",
+      "header": "CommonLoadGuard.h"
+    },
+    {
+      "n": 113,
+      "class": "ULoadGuardSlot",
+      "function": "SetHorizontalAlignment",
+      "header": "CommonLoadGuard.h"
+    },
+    {
+      "n": 114,
+      "class": "ULoadGuardSlot",
+      "function": "SetVerticalAlignment",
+      "header": "CommonLoadGuard.h"
+    },
+    {
+      "n": 115,
+      "class": "UCommonLoadGuard",
+      "function": "SetLoadingText",
+      "header": "CommonLoadGuard.h"
+    },
+    {
+      "n": 116,
+      "class": "UCommonLoadGuard",
+      "function": "SetIsLoading",
+      "header": "CommonLoadGuard.h"
+    },
+    {
+      "n": 117,
+      "class": "UCommonLoadGuard",
+      "function": "IsLoading",
+      "header": "CommonLoadGuard.h"
+    },
+    {
+      "n": 118,
+      "class": "UCommonLoadGuard",
+      "function": "BP_GuardAndLoadAsset",
+      "header": "CommonLoadGuard.h"
+    },
+    {
+      "n": 119,
+      "class": "UCommonNumericTextBlock",
+      "function": "GetTargetValue",
+      "header": "CommonNumericTextBlock.h"
+    },
+    {
+      "n": 120,
+      "class": "UCommonNumericTextBlock",
+      "function": "SetCurrentValue",
+      "header": "CommonNumericTextBlock.h"
+    },
+    {
+      "n": 121,
+      "class": "UCommonNumericTextBlock",
+      "function": "InterpolateToValue",
+      "header": "CommonNumericTextBlock.h"
+    },
+    {
+      "n": 122,
+      "class": "UCommonNumericTextBlock",
+      "function": "IsInterpolatingNumericValue",
+      "header": "CommonNumericTextBlock.h"
+    },
+    {
+      "n": 123,
+      "class": "UCommonNumericTextBlock",
+      "function": "SetNumericType",
+      "header": "CommonNumericTextBlock.h"
+    },
+    {
+      "n": 124,
+      "class": "ICommonPoolableWidgetInterface",
+      "function": "OnAcquireFromPool",
+      "header": "CommonPoolableWidgetInterface.h"
+    },
+    {
+      "n": 125,
+      "class": "ICommonPoolableWidgetInterface",
+      "function": "OnReleaseToPool",
+      "header": "CommonPoolableWidgetInterface.h"
+    },
+    {
+      "n": 126,
+      "class": "UCommonRichTextBlock",
+      "function": "SetStyle",
+      "header": "CommonRichTextBlock.h"
+    },
+    {
+      "n": 127,
+      "class": "UCommonRichTextBlock",
+      "function": "SetScrollingEnabled",
+      "header": "CommonRichTextBlock.h"
+    },
+    {
+      "n": 128,
+      "class": "UCommonRotator",
+      "function": "PopulateTextLabels",
+      "header": "CommonRotator.h"
+    },
+    {
+      "n": 129,
+      "class": "UCommonRotator",
+      "function": "GetSelectedText",
+      "header": "CommonRotator.h"
+    },
+    {
+      "n": 130,
+      "class": "UCommonRotator",
+      "function": "SetSelectedItem",
+      "header": "CommonRotator.h"
+    },
+    {
+      "n": 131,
+      "class": "UCommonRotator",
+      "function": "ShiftTextLeft",
+      "header": "CommonRotator.h"
+    },
+    {
+      "n": 132,
+      "class": "UCommonRotator",
+      "function": "ShiftTextRight",
+      "header": "CommonRotator.h"
+    },
+    {
+      "n": 133,
+      "class": "UCommonTabListWidgetBase",
+      "function": "SetLinkedSwitcher",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 134,
+      "class": "UCommonTabListWidgetBase",
+      "function": "GetLinkedSwitcher",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 135,
+      "class": "UCommonTabListWidgetBase",
+      "function": "RegisterTab",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 136,
+      "class": "UCommonTabListWidgetBase",
+      "function": "RemoveTab",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 137,
+      "class": "UCommonTabListWidgetBase",
+      "function": "RemoveAllTabs",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 138,
+      "class": "UCommonTabListWidgetBase",
+      "function": "GetTabCount",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 139,
+      "class": "UCommonTabListWidgetBase",
+      "function": "SelectTabByID",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 140,
+      "class": "UCommonTabListWidgetBase",
+      "function": "GetSelectedTabId",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 141,
+      "class": "UCommonTabListWidgetBase",
+      "function": "GetTabIdAtIndex",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 142,
+      "class": "UCommonTabListWidgetBase",
+      "function": "SetTabVisibility",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 143,
+      "class": "UCommonTabListWidgetBase",
+      "function": "SetTabEnabled",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 144,
+      "class": "UCommonTabListWidgetBase",
+      "function": "SetTabInteractionEnabled",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 145,
+      "class": "UCommonTabListWidgetBase",
+      "function": "DisableTabWithReason",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 146,
+      "class": "UCommonTabListWidgetBase",
+      "function": "SetListeningForInput",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 147,
+      "class": "UCommonTabListWidgetBase",
+      "function": "GetTabButtonBaseByID",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 148,
+      "class": "UCommonTabListWidgetBase",
+      "function": "HasTabContentWidget",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 149,
+      "class": "UCommonTabListWidgetBase",
+      "function": "RegisterTabContentWidget",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 150,
+      "class": "UCommonTabListWidgetBase",
+      "function": "HandleTabCreation",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 151,
+      "class": "UCommonTabListWidgetBase",
+      "function": "HandleTabRemoval",
+      "header": "CommonTabListWidgetBase.h"
+    },
+    {
+      "n": 152,
+      "class": "UCommonTextStyle",
+      "function": "GetFont",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 153,
+      "class": "UCommonTextStyle",
+      "function": "GetColor",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 154,
+      "class": "UCommonTextStyle",
+      "function": "GetMargin",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 155,
+      "class": "UCommonTextStyle",
+      "function": "GetLineHeightPercentage",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 156,
+      "class": "UCommonTextStyle",
+      "function": "GetApplyLineHeightToBottomLine",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 157,
+      "class": "UCommonTextStyle",
+      "function": "GetShadowOffset",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 158,
+      "class": "UCommonTextStyle",
+      "function": "GetShadowColor",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 159,
+      "class": "UCommonTextStyle",
+      "function": "GetStrikeBrush",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 160,
+      "class": "UCommonTextBlock",
+      "function": "SetWrapTextWidth",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 161,
+      "class": "UCommonTextBlock",
+      "function": "SetTextCase",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 162,
+      "class": "UCommonTextBlock",
+      "function": "SetLineHeightPercentage",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 163,
+      "class": "UCommonTextBlock",
+      "function": "SetApplyLineHeightToBottomLine",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 164,
+      "class": "UCommonTextBlock",
+      "function": "SetStyle",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 165,
+      "class": "UCommonTextBlock",
+      "function": "SetScrollOrientation",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 166,
+      "class": "UCommonTextBlock",
+      "function": "GetMargin",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 167,
+      "class": "UCommonTextBlock",
+      "function": "SetMargin",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 168,
+      "class": "UCommonTextBlock",
+      "function": "GetMobileFontSizeMultiplier",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 169,
+      "class": "UCommonTextBlock",
+      "function": "SetMobileFontSizeMultiplier",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 170,
+      "class": "UCommonTextBlock",
+      "function": "ResetScrollState",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 171,
+      "class": "UCommonTextBlock",
+      "function": "SetScrollingEnabled",
+      "header": "CommonTextBlock.h"
+    },
+    {
+      "n": 172,
+      "class": "UCommonUILibrary",
+      "function": "FindParentWidgetOfType",
+      "header": "CommonUILibrary.h"
+    },
+    {
+      "n": 173,
+      "class": "UCommonUISubsystemBase",
+      "function": "GetInputActionButtonIcon",
+      "header": "CommonUISubsystemBase.h"
+    },
+    {
+      "n": 174,
+      "class": "UCommonUISubsystemBase",
+      "function": "GetEnhancedInputActionButtonIcon",
+      "header": "CommonUISubsystemBase.h"
+    },
+    {
+      "n": 175,
+      "class": "UCommonUserWidget",
+      "function": "SetConsumePointerInput",
+      "header": "CommonUserWidget.h"
+    },
+    {
+      "n": 176,
+      "class": "UCommonUserWidget",
+      "function": "RegisterScrollRecipientExternal",
+      "header": "CommonUserWidget.h"
+    },
+    {
+      "n": 177,
+      "class": "UCommonVideoPlayer",
+      "function": "SetVideo",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 178,
+      "class": "UCommonVideoPlayer",
+      "function": "Seek",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 179,
+      "class": "UCommonVideoPlayer",
+      "function": "Close",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 180,
+      "class": "UCommonVideoPlayer",
+      "function": "SetPlaybackRate",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 181,
+      "class": "UCommonVideoPlayer",
+      "function": "SetLooping",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 182,
+      "class": "UCommonVideoPlayer",
+      "function": "SetIsMuted",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 183,
+      "class": "UCommonVideoPlayer",
+      "function": "SetShouldMatchSize",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 184,
+      "class": "UCommonVideoPlayer",
+      "function": "Play",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 185,
+      "class": "UCommonVideoPlayer",
+      "function": "Reverse",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 186,
+      "class": "UCommonVideoPlayer",
+      "function": "Pause",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 187,
+      "class": "UCommonVideoPlayer",
+      "function": "PlayFromStart",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 188,
+      "class": "UCommonVideoPlayer",
+      "function": "GetVideoDuration",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 189,
+      "class": "UCommonVideoPlayer",
+      "function": "GetPlaybackTime",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 190,
+      "class": "UCommonVideoPlayer",
+      "function": "GetPlaybackRate",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 191,
+      "class": "UCommonVideoPlayer",
+      "function": "IsLooping",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 192,
+      "class": "UCommonVideoPlayer",
+      "function": "IsPaused",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 193,
+      "class": "UCommonVideoPlayer",
+      "function": "IsPlaying",
+      "header": "CommonVideoPlayer.h"
+    },
+    {
+      "n": 194,
+      "class": "UCommonVisibilitySwitcher",
+      "function": "SetActiveWidgetIndex",
+      "header": "CommonVisibilitySwitcher.h"
+    },
+    {
+      "n": 195,
+      "class": "UCommonVisibilitySwitcher",
+      "function": "GetActiveWidget",
+      "header": "CommonVisibilitySwitcher.h"
+    },
+    {
+      "n": 196,
+      "class": "UCommonVisibilitySwitcher",
+      "function": "SetActiveWidget",
+      "header": "CommonVisibilitySwitcher.h"
+    },
+    {
+      "n": 197,
+      "class": "UCommonVisibilitySwitcher",
+      "function": "IncrementActiveWidgetIndex",
+      "header": "CommonVisibilitySwitcher.h"
+    },
+    {
+      "n": 198,
+      "class": "UCommonVisibilitySwitcher",
+      "function": "DecrementActiveWidgetIndex",
+      "header": "CommonVisibilitySwitcher.h"
+    },
+    {
+      "n": 199,
+      "class": "UCommonVisibilitySwitcher",
+      "function": "ActivateVisibleSlot",
+      "header": "CommonVisibilitySwitcher.h"
+    },
+    {
+      "n": 200,
+      "class": "UCommonVisibilitySwitcher",
+      "function": "DeactivateVisibleSlot",
+      "header": "CommonVisibilitySwitcher.h"
+    },
+    {
+      "n": 201,
+      "class": "UCommonWidgetCarousel",
+      "function": "GetActiveWidgetIndex",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 202,
+      "class": "UCommonWidgetCarousel",
+      "function": "SetActiveWidgetIndex",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 203,
+      "class": "UCommonWidgetCarousel",
+      "function": "SetActiveWidget",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 204,
+      "class": "UCommonWidgetCarousel",
+      "function": "GetWidgetAtIndex",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 205,
+      "class": "UCommonWidgetCarousel",
+      "function": "BeginAutoScrolling",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 206,
+      "class": "UCommonWidgetCarousel",
+      "function": "EndAutoScrolling",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 207,
+      "class": "UCommonWidgetCarousel",
+      "function": "NextPage",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 208,
+      "class": "UCommonWidgetCarousel",
+      "function": "PreviousPage",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 209,
+      "class": "UCommonWidgetCarousel",
+      "function": "SetMoveSpeed",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 210,
+      "class": "UCommonWidgetCarousel",
+      "function": "GetMoveSpeed",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 211,
+      "class": "UCommonWidgetCarousel",
+      "function": "SetCacheChildren",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 212,
+      "class": "UCommonWidgetCarousel",
+      "function": "GetCacheChildren",
+      "header": "CommonWidgetCarousel.h"
+    },
+    {
+      "n": 213,
+      "class": "UCommonWidgetCarouselNavBar",
+      "function": "SetLinkedCarousel",
+      "header": "CommonWidgetCarouselNavBar.h"
+    },
+    {
+      "n": 214,
+      "class": "UCommonButtonGroupBase",
+      "function": "SetSelectionRequired",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 215,
+      "class": "UCommonButtonGroupBase",
+      "function": "DeselectAll",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 216,
+      "class": "UCommonButtonGroupBase",
+      "function": "SelectNextButton",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 217,
+      "class": "UCommonButtonGroupBase",
+      "function": "SelectPreviousButton",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 218,
+      "class": "UCommonButtonGroupBase",
+      "function": "SelectButtonAtIndex",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 219,
+      "class": "UCommonButtonGroupBase",
+      "function": "GetSelectedButtonIndex",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 220,
+      "class": "UCommonButtonGroupBase",
+      "function": "GetHoveredButtonIndex",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 221,
+      "class": "UCommonButtonGroupBase",
+      "function": "FindButtonIndex",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 222,
+      "class": "UCommonButtonGroupBase",
+      "function": "GetButtonBaseAtIndex",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 223,
+      "class": "UCommonButtonGroupBase",
+      "function": "GetSelectedButtonBase",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 224,
+      "class": "UCommonButtonGroupBase",
+      "function": "HasAnyButtons",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 225,
+      "class": "UCommonButtonGroupBase",
+      "function": "GetButtonCount",
+      "header": "CommonButtonGroupBase.h"
+    },
+    {
+      "n": 226,
+      "class": "UCommonWidgetGroupBase",
+      "function": "AddWidget",
+      "header": "CommonWidgetGroupBase.h"
+    },
+    {
+      "n": 227,
+      "class": "UCommonWidgetGroupBase",
+      "function": "AddWidgets",
+      "header": "CommonWidgetGroupBase.h"
+    },
+    {
+      "n": 228,
+      "class": "UCommonWidgetGroupBase",
+      "function": "RemoveWidget",
+      "header": "CommonWidgetGroupBase.h"
+    },
+    {
+      "n": 229,
+      "class": "UCommonWidgetGroupBase",
+      "function": "RemoveAll",
+      "header": "CommonWidgetGroupBase.h"
+    },
+    {
+      "n": 230,
+      "class": "UCommonBoundActionBar",
+      "function": "SetDisplayOwningPlayerActionsOnly",
+      "header": "CommonBoundActionBar.h"
+    },
+    {
+      "n": 231,
+      "class": "UCommonActivatableWidgetContainerBase",
+      "function": "GetActiveWidget",
+      "header": "CommonActivatableWidgetContainer.h"
+    },
+    {
+      "n": 232,
+      "class": "UCommonActivatableWidgetContainerBase",
+      "function": "ClearWidgets",
+      "header": "CommonActivatableWidgetContainer.h"
+    },
+    {
+      "n": 233,
+      "class": "UCommonActivatableWidgetContainerBase",
+      "function": "SetTransitionDuration",
+      "header": "CommonActivatableWidgetContainer.h"
+    },
+    {
+      "n": 234,
+      "class": "UCommonActivatableWidgetContainerBase",
+      "function": "GetTransitionDuration",
+      "header": "CommonActivatableWidgetContainer.h"
+    },
+    {
+      "n": 235,
+      "class": "UCommonActivatableWidgetContainerBase",
+      "function": "BP_AddWidget",
+      "header": "CommonActivatableWidgetContainer.h"
+    },
+    {
+      "n": 236,
+      "class": "UCommonActivatableWidgetContainerBase",
+      "function": "RemoveWidget",
+      "header": "CommonActivatableWidgetContainer.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

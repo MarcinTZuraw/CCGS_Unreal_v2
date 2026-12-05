@@ -1,85 +1,85 @@
-# Prompty agenta `ue-gas-specialist`
+# Prompts for agent `ue-gas-specialist`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## ue-gas-specialist-01
 
 - **Skill:** `ue-gas-setup`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `docs/GAS-POLECENIA.md`
-- **Kontekst:** Wtyczka GameplayAbilities zostaje wyłączona. Katalog 25 poleceń cfa nie jest zainstalowany i nie tworzy systemu zdrowia, wytrzymałości, wzmocnień ani umiejętności.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko potwierdzenie, że wtyczka GameplayAbilities zostaje wyłączona, oraz spis prawdziwego API nadawania i odpytywania: GiveAbility, K2_GiveAbility, ClearAbility, HasMatchingGameplayTag i UAbilityTask_*. Poza zakresem jest włączanie wtyczki, budowa systemu zdrowia i użycie katalogu cfa.
-- **Wejście:** docs/GAS-POLECENIA.md, docs/engine-reference/unreal/plugins/gameplay-ability-system.md, .claude/skills/ue-gas-setup/SKILL.md i project.yaml.
-- **Kryterium sukcesu:** Raport cytuje wyłączoną wtyczkę, wypisuje tylko potwierdzone nazwy API albo NOT SOURCEABLE i nie włącza GameplayAbilities. Żadna umiejętność nie została nadana.
+- **Verb:** Verify
+- **Place:** `docs/GAS-POLECENIA.md`
+- **Context:** The GameplayAbilities plugin is on the allowed list (engine_plugins) and the AAA template enables it; mechanics come into being only from the game-project document. The 25-command cfa catalog is not installed and does not create a health, stamina, buff, or ability system.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only confirmation that the GameplayAbilities plugin is on the allowed list and that mechanics wait for the game-project document, and a record of the real grant and query API: GiveAbility, K2_GiveAbility, ClearAbility, HasMatchingGameplayTag, and UAbilityTask_*. Out of scope is enabling the plugin, building a health system, and using the cfa catalog.
+- **Input:** docs/GAS-POLECENIA.md, docs/engine-reference/unreal/plugins/gameplay-ability-system.md, .claude/skills/ue-gas-setup/SKILL.md, and project.yaml.
+- **Success criterion:** The report quotes the plugin as staying disabled, lists only confirmed API names or NOT SOURCEABLE, and does not enable GameplayAbilities. No ability was granted.
 
-### Punkty
+### Points
 
-1. Zacytuj stan wtyczki z GAS-POLECENIA.md i z project.yaml. Kryterium: wniosek jest „zostaje wyłączona”, nie „włącz”.
-2. Wypisz GiveAbility, K2_GiveAbility, ClearAbility, HasMatchingGameplayTag i prefiks UAbilityTask_*. Kryterium: każda pozycja ma źródło w dokumentacji pinu albo NOT SOURCEABLE.
+1. Quote the plugin state from GAS-POLECENIA.md and from project.yaml. Criterion: the conclusion is "stays disabled", not "enable".
+2. List GiveAbility, K2_GiveAbility, ClearAbility, HasMatchingGameplayTag, and the prefix UAbilityTask_*. Criterion: every entry has a source in the pin documentation or NOT SOURCEABLE.
 
 ## ue-gas-specialist-02
 
 - **Skill:** `ue-gas-setup`
-- **Czasownik:** Oznacz
-- **Miejsce:** `.claude/skills/ue-gas-setup/SKILL.md`
-- **Kontekst:** Nazwy z przykładów katalogu cfa nie są treścią projektu. Wymyślone nazwy API nie pochodzą z pamięci jako fakt silnika.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie nazw zakazanych jako wymyślonych albo pochodzących z przykładów, których nie wolno używać: GiveGameplayAbility, HasTag, UGameplayAttributeSet, UGameplayTagsLibrary, UGameplayTask_* jako zadania umiejętności oraz UCueHandlerComponent, a także przykłady Character.State.Dead, Ability.Dash i AS_Character. Poza zakresem jest poprawianie tych nazw przez włączanie GAS i tworzenie tagów projektu.
-- **Wejście:** docs/GAS-POLECENIA.md, .claude/skills/ue-gas-setup/SKILL.md i tools/ue_api_anchor_check.py jako opis kotwic, bez startu silnika.
-- **Kryterium sukcesu:** Lista zakazanych nazw jest kompletna względem tego zakresu i żadna z nich nie jest polecona do użycia. Raport nie tworzy tagów ani zestawów atrybutów.
+- **Verb:** Mark
+- **Place:** `.claude/skills/ue-gas-setup/SKILL.md`
+- **Context:** Names from the cfa catalog examples are not project content. Invented API names do not come from memory as an engine fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking names banned as invented or as coming from examples that must not be used: GiveGameplayAbility, HasTag, UGameplayAttributeSet, UGameplayTagsLibrary, UGameplayTask_* as ability tasks, and UCueHandlerComponent, and also the examples Character.State.Dead, Ability.Dash, and AS_Character. Out of scope is fixing those names by enabling GAS and creating project tags.
+- **Input:** docs/GAS-POLECENIA.md, .claude/skills/ue-gas-setup/SKILL.md, and tools/ue_api_anchor_check.py as a description of the anchors, without starting the engine.
+- **Success criterion:** The banned-name list is complete relative to this scope and none of them is recommended for use. The report does not create tags or attribute sets.
 
-### Punkty
+### Points
 
-1. Wyszukaj w skillu i w dokumentacji te nazwy. Kryterium: każda ma status „nie używać” albo „nie występuje, zostaje zakazana”.
-2. Oddziel prawdziwe API (GiveAbility, HasMatchingGameplayTag, UAbilityTask_*) od listy zakazanej. Kryterium: obie listy nie zawierają tych samych nazw.
+1. Search the skill and the documentation for these names. Criterion: each has the status "do not use" or "does not occur, stays banned".
+2. Separate the real API (GiveAbility, HasMatchingGameplayTag, UAbilityTask_*) from the banned list. Criterion: the two lists do not contain the same names.
 
 ## ue-gas-specialist-03
 
 - **Skill:** `ue-gas-setup`
-- **Czasownik:** Porównaj
-- **Miejsce:** `docs/engine-reference/unreal/plugins/gameplay-ability-system.md`
-- **Kontekst:** W 5.8 z efektu rozgrywki usunięto pola oznaczone jako przestarzałe w 5.0 i 5.3. CancelAbilityTagsGameplayEffectComponent jest w 5.7 i 5.8, a nie ma go w 5.6.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko różnice GAS między pinem 5.7.4 a pinem 5.8.4 w dokumentacji zestawu: przestarzały konstruktor FActiveGameplayEffectHandle(int32) na 5.8, usunięte pola efektu oraz obecność CancelAbilityTagsGameplayEffectComponent od 5.7. Poza zakresem jest włączanie wtyczki i budowa efektów w Content/.
-- **Wejście:** docs/GAS-POLECENIA.md, docs/engine-reference/unreal/plugins/gameplay-ability-system.md, docs/engine-reference/unreal/deprecated-apis.md i .claude/skills/ue-gas-setup/SKILL.md.
-- **Kryterium sukcesu:** Tabela różnic ma pin, cytat i werdykt. FActiveGameplayEffectHandle(int32) jest oznaczony jako przestarzały na 5.8. Żaden efekt nie został utworzony.
+- **Verb:** Compare
+- **Place:** `docs/engine-reference/unreal/plugins/gameplay-ability-system.md`
+- **Context:** In 5.8, gameplay-effect fields marked as obsolete in 5.0 and 5.3 were removed. CancelAbilityTagsGameplayEffectComponent is in 5.7 and 5.8, and it is absent in 5.6.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the GAS differences between pin 5.7.4 and pin 5.8.4 in the set documentation: the obsolete constructor FActiveGameplayEffectHandle(int32) on 5.8, the removed effect fields, and the presence of CancelAbilityTagsGameplayEffectComponent from 5.7. Out of scope is enabling the plugin and building effects in Content/.
+- **Input:** docs/GAS-POLECENIA.md, docs/engine-reference/unreal/plugins/gameplay-ability-system.md, docs/engine-reference/unreal/deprecated-apis.md, and .claude/skills/ue-gas-setup/SKILL.md.
+- **Success criterion:** The difference table has a pin, a quote, and a verdict. FActiveGameplayEffectHandle(int32) is marked as obsolete on 5.8. No effect was created.
 
-### Punkty
+### Points
 
-1. Zestaw twierdzenia o 5.7.4 i o 5.8.4 z wymienionych plików. Kryterium: każde twierdzenie ma cytat.
-2. Oznacz konstruktory i pola, których nie wolno polecać na 5.8.4. Kryterium: lista jest skończona i nie pochodzi z pamięci spoza źródeł.
+1. Collate the claims about 5.7.4 and about 5.8.4 from the named files. Criterion: every claim has a quote.
+2. Mark the constructors and fields that must not be recommended on 5.8.4. Criterion: the list is finite and does not come from memory outside the sources.
 
 ## ue-gas-specialist-04
 
 - **Skill:** `ue-behavior-trees`
-- **Czasownik:** Rozdziel
-- **Miejsce:** `.claude/skills/ue-behavior-trees/SKILL.md`
-- **Kontekst:** Wtyczka GameplayAbilities zostaje wyłączona. Mechaniki AI nie są opisane jako zbudowane.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko granica Behavior Tree, Blackboard i EQS wobec GAS: skill ue-behavior-trees nie nadaje umiejętności przez wymyślone API i nie zakłada włączonego GameplayAbilities. Poza zakresem jest budowa drzewa, włączanie obu systemów i łączenie ich w Content/.
-- **Wejście:** .claude/skills/ue-behavior-trees/SKILL.md, .claude/skills/ue-gas-setup/SKILL.md i docs/GAS-POLECENIA.md.
-- **Kryterium sukcesu:** Tabela granicy rozdziela zadania BT od nadawania umiejętności. Po stronie GAS zostają tylko prawdziwe nazwy API, bez ich włączania. Żaden asset nie powstał.
+- **Verb:** Split
+- **Place:** `.claude/skills/ue-behavior-trees/SKILL.md`
+- **Context:** The GameplayAbilities plugin is on the allowed list (engine_plugins) and the AAA template enables it; mechanics come into being only from the game-project document. AI mechanics are not described as built.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the boundary of Behavior Tree, Blackboard, and EQS versus GAS: the skill ue-behavior-trees does not grant abilities through invented APIs and does not assume GameplayAbilities is enabled. Out of scope is building a tree, enabling both systems, and joining them in Content/.
+- **Input:** .claude/skills/ue-behavior-trees/SKILL.md, .claude/skills/ue-gas-setup/SKILL.md, and docs/GAS-POLECENIA.md.
+- **Success criterion:** The boundary table separates BT tasks from granting abilities. On the GAS side only real API names remain, without enabling them. No asset was created.
 
-### Punkty
+### Points
 
-1. Wypisz, co skill BT opisuje jako swoje (drzewo, Blackboard, EQS, AIController). Kryterium: lista ma cytaty.
-2. Oznacz każde miejsce, które wołałoby GiveGameplayAbility albo zakładałoby włączony GAS. Kryterium: takie miejsce jest zablokowane i poprawiona nazwa, jeśli potrzebna, to GiveAbility albo K2_GiveAbility, nadal bez włączania wtyczki.
+1. List what the BT skill describes as its own (tree, Blackboard, EQS, AIController). Criterion: the list has quotes.
+2. Mark every place that would call GiveGameplayAbility or would assume GAS is enabled. Criterion: such a place is blocked, and the corrected name, if one is needed, is GiveAbility or K2_GiveAbility, still without enabling the plugin.
 
 ## ue-gas-specialist-05
 
 - **Skill:** `ue-gas-setup`
-- **Czasownik:** Potwierdź
-- **Miejsce:** `docs/GAS-POLECENIA.md`
-- **Kontekst:** Zestaw atrybutów w Blueprint nie wywoła SetBaseAttributeValueFromReplication: w 5.6, 5.7 i 5.8 ta funkcja nie ma UFUNCTION. Powiadomienie cue zapisuje oba pola, GameplayCueTag i GameplayCueName.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko potwierdzenie tych dwóch faktów silnika oraz wniosku, że przewidywane atrybuty klienta wymagają zestawu w C++, a katalog cfa nie jest zainstalowany. Poza zakresem jest tworzenie zestawu atrybutów i cues oraz włączanie wtyczki.
-- **Wejście:** docs/GAS-POLECENIA.md, docs/engine-reference/unreal/plugins/gameplay-ability-system.md i .claude/skills/ue-gas-setup/SKILL.md.
-- **Kryterium sukcesu:** Raport cytuje brak UFUNCTION przy SetBaseAttributeValueFromReplication, wymóg obu pól cue oraz brak instalacji katalogu cfa. Nic nie zostało utworzone w Content/.
+- **Verb:** Confirm
+- **Place:** `docs/GAS-POLECENIA.md`
+- **Context:** An attribute set in Blueprint will not call SetBaseAttributeValueFromReplication: in 5.6, 5.7, and 5.8 that function has no UFUNCTION. A cue notification writes both fields, GameplayCueTag and GameplayCueName.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only confirmation of these two engine facts and of the conclusion that predicted client attributes need a set in C++, and that the cfa catalog is not installed. Out of scope is creating an attribute set and cues, and enabling the plugin.
+- **Input:** docs/GAS-POLECENIA.md, docs/engine-reference/unreal/plugins/gameplay-ability-system.md, and .claude/skills/ue-gas-setup/SKILL.md.
+- **Success criterion:** The report quotes the lack of a UFUNCTION on SetBaseAttributeValueFromReplication, the requirement of both cue fields, and the lack of a cfa catalog installation. Nothing was created in Content/.
 
-### Punkty
+### Points
 
-1. Zacytuj oba fakty o replikacji atrybutu i o cue. Kryterium: cytaty pochodzą z istniejącego dokumentu.
-2. Potwierdź, że skill nie każe omijać tych ograniczeń w Blueprint. Kryterium: ewentualny rozjazd skillu jest oznaczony, nie poprawiany milcząco w kopii Desktop.
+1. Quote both facts about attribute replication and about the cue. Criterion: the quotes come from an existing document.
+2. Confirm that the skill does not tell anyone to bypass these limits in Blueprint. Criterion: a skill mismatch, if there is one, is marked, not silently fixed in the Desktop copy.

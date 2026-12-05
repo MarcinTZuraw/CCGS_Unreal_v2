@@ -360,7 +360,7 @@ class TestCardBudgetAndQuestions(Base):
         d = os.path.join(self.root, "production", "handoffs")
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "HO-001-x.md"), "w", encoding="utf-8") as f:
-            f.write("---\nid: HO-001-x\nstatus: accepted\n---\n\n## Who / Kto\n%s\n\n## Attempt budget / Budżet prób\n%s\n" % (who, budget))
+            f.write("---\nid: HO-001-x\nstatus: accepted\n---\n\n## Who\n%s\n\n## Attempt budget\n%s\n" % (who, budget))
 
     def test_budget_1_from_card_stops_after_one_failure(self):
         self.card()
@@ -538,7 +538,7 @@ class TestPrechecksInBegin(Base):
         self.assertFalse(os.path.exists(os.path.join(self.root, "production", "checkpoints", "t1.json")))
         rc, out, err = self.st("begin", "t1", "--agent", "technical-artist", "--step", "m", "--category", "modeling")
         self.assertEqual(rc, 3)
-        self.assertIn("BRAK PODPI", err)
+        self.assertIn("NOT HOOKED UP", err)
 
     def test_toolchain_ready_allows_begin(self):
         self.assertEqual(run(TC, "--root", self.root, "assign", "--category", "modeling", "--program", "Blender", "--license", "free", "--agents", "technical-artist")[0], 0)
@@ -583,17 +583,17 @@ class TestDataIntegrity(Base):
             json.dump(cp, f)
         self.assertEqual(self.js("attempt", "t1")[0], 2)
 
-    def test_files_are_utf8_lf_no_bom_and_polish_text_round_trips(self):
-        self.begin("t1", AG, "Zażółć gęślą jaźń \u2013 krok")
-        self.js("fail", "t1", "--note", "błąd kompilacji: ąęłńóśźż")
+    def test_files_are_utf8_lf_no_bom_and_unicode_text_round_trips(self):
+        self.begin("t1", AG, "Café naïve \u2013 step")
+        self.js("fail", "t1", "--note", "compile error: àéîõü")
         raw = rf(os.path.join(self.root, "production", "checkpoints", "t1.json"), "rb")
         self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r", raw)
         txt = raw.decode("utf-8")
-        self.assertIn("Zażółć gęślą jaźń", txt)
-        self.assertIn("błąd kompilacji", txt)
+        self.assertIn("Café naïve", txt)
+        self.assertIn("compile error", txt)
         rc, d = self.js("status", "t1")
-        self.assertEqual(d["data"]["checkpoint"]["steps"][0]["title"], "Zażółć gęślą jaźń \u2013 krok")
+        self.assertEqual(d["data"]["checkpoint"]["steps"][0]["title"], "Café naïve \u2013 step")
 
     def test_no_temp_or_lock_files_left_behind(self):
         self.to_stop()
@@ -601,10 +601,10 @@ class TestDataIntegrity(Base):
         left = [f for f in os.listdir(os.path.join(self.root, "production", "checkpoints")) if f.endswith((".tmp", ".lck"))]
         self.assertEqual(left, [])
 
-    def test_root_with_spaces_and_polish_letters(self):
+    def test_root_with_spaces_and_unicode_letters(self):
         base = tempfile.mkdtemp(prefix="step test ")
         try:
-            r = os.path.join(base, "projekt gry Zażółć")
+            r = os.path.join(base, "game project Café")
             os.makedirs(r)
             make_project(r)
             rc, out, err = run(STEP, "--root", r, "begin", "t1", "--agent", AG, "--step", "s", "--json")

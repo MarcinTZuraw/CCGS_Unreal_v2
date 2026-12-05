@@ -4,115 +4,115 @@ agent: systems-designer
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `systems-designer`
+# Prompts for agent `systems-designer`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-systems-designer-01 — Doprecyzowanie wzorów jednego podsystemu w GDD
-
-- **Agent:** `systems-designer`
-- **Skill:** `design-system` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejąca sekcja jednego podsystemu (na przykład walki, rzemiosła albo statusów) w istniejącym GDD, wskazana w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik GDD.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Doprecyzuj
-- **Zakres:** Tylko wskazany podsystem i jego wzory już obecne albo brakujące w dokumencie. Poza zakresem: inne systemy, kod, nowa mechanika bez źródła.
-- **Kryterium:** Sekcja ma wypisane istniejące wzory i pytania o brakujące pola. Nowe liczby nie wchodzą jako fakt.
-- **Duże zadanie:**
-  1. Wypisz istniejące wzory, zmienne i zależności wskazanego podsystemu. **Kryterium punktu:** Wypis pochodzi z GDD.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Doprecyzuj brakujące pola jako pytania, według układu skilla. **Kryterium punktu:** Pytanie nie jest nową wartością.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż uzupełnienie do przeglądu przed zapisem. **Kryterium punktu:** GDD zostaje nietknięty do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-systems-designer-02 — Poszukiwanie złamanych progresji w istniejących wzorach
+## P-systems-designer-01 — Specification of the formulas of one subsystem in a GDD
 
 - **Agent:** `systems-designer`
-- **Skill:** `balance-check` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejące wzory albo tabele jednego systemu (walka, progresja albo statusy), wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik wzorów albo tabel.
-- **Kontekst:** Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Wskaż
-- **Zakres:** Tylko wskazany zestaw wzorów: odchylenia, martwe końce, zdominowane strategie. Poza zakresem: nowy system, ekonomia całego tytułu, implementacja.
-- **Kryterium:** Raport cytuje konkretne wartości i opisuje problem. Żadna liczba nie zostaje zmieniona.
-- **Duże zadanie:**
-  1. Spisz istniejące wzory i wartości ze wskazanego pliku. **Kryterium punktu:** Każda wartość ma miejsce w pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Wskaż złamane progresje albo zdominowane ścieżki wyłącznie na tej podstawie. **Kryterium punktu:** Każdy zarzut cytuje wartość źródłową.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz wnioski, bez edycji tabel. **Kryterium punktu:** Plik danych zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `design-system` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing section of one subsystem (for example combat, crafting, or statuses) in an existing GDD, indicated in the task.
+- **Place:** An existing GDD file indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Specify
+- **Scope:** Only the indicated subsystem and its formulas already present or missing in the document. Out of scope: other systems, code, a new mechanic without a source.
+- **Criterion:** The section has the existing formulas listed and questions about missing fields. New numbers do not enter as a fact.
+- **Large task:**
+  1. List the existing formulas, variables, and dependencies of the indicated subsystem. **Point criterion:** The list comes from the GDD.
+     A failed point starts over. The next point waits.
+  2. Specify the missing fields as questions, following the skill layout. **Point criterion:** A question is not a new value.
+     A failed point starts over. The next point waits.
+  3. Hand the supplement to review before writing. **Point criterion:** The GDD stays untouched until confirmation.
+     A failed point starts over. The next point waits.
 
-## P-systems-designer-03 — Zmapowanie zależności jednego wycinka systemów
-
-- **Agent:** `systems-designer`
-- **Skill:** `map-systems` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący wycinek koncepcu albo istniejący indeks systemów, wskazany w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik koncepcu albo indeksu systemów.
-- **Kontekst:** Jeden prompt nie obejmuje całego projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Zmapuj
-- **Zakres:** Tylko wskazany wycinek systemów i zależności już nazwane w wejściu. Poza zakresem: pełna mapa produktu, nowe systemy, GDD wszystkich modułów.
-- **Kryterium:** Mapa cytuje tylko nazwy z wejścia i ich zależności. System spoza wycinka nie zostaje dopisany.
-- **Duże zadanie:**
-  1. Wypisz nazwy systemów z wskazanego wycinka. **Kryterium punktu:** Lista pochodzi z pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Zmapuj zależności między tymi nazwami. **Kryterium punktu:** Każda zależność łączy dwie nazwy z listy.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz mapę do przeglądu, bez tworzenia nowych GDD. **Kryterium punktu:** Nie powstaje nowy dokument systemu jako prawda projektu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-systems-designer-04 — Ustalenie, co jeden system ma zapisywać w zapisie gry
+## P-systems-designer-02 — Search for broken progressions in existing formulas
 
 - **Agent:** `systems-designer`
-- **Skill:** `disc-save-systems` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący opis jednego systemu oraz, jeśli jest, istniejący opis zapisu i wczytywania.
-- **Miejsce:** Wskazany w zadaniu istniejący opis systemu albo istniejący opis zapisu.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Ustal
-- **Zakres:** Tylko wskazany system: co już ma być serializowane, sloty i autozapis jeśli są w wejściu, wersjonowanie jeśli jest opisane. Poza zakresem: implementacja, cały stan gry, wymyślanie formatu spoza skilla i dokumentu. Skill jest niezależny od silnika; pinem pozostają 5.7.4 i 5.8.4.
-- **Kryterium:** Lista pól do zapisu pochodzi z opisu systemu. Pole, którego nie ma w opisie, nie zostaje dodane jako fakt. Braki są pytaniami.
-- **Duże zadanie:**
-  1. Wypisz z opisu systemu dane, które już są nazwane jako stan trwały. **Kryterium punktu:** Lista pochodzi z dokumentu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Ustal luki (slot, autozapis, wersja, zapis atomowy) jako pytania według skilla. **Kryterium punktu:** Luka nie jest nowym formatem zapisu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż listę do przeglądu, bez pisania kodu zapisu. **Kryterium punktu:** Żaden plik zapisu nie zostaje utworzony ani zmieniony.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `balance-check` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** Existing formulas or tables of one system (combat, progression, or statuses), indicated in the task.
+- **Place:** An existing formulas or tables file indicated in the task.
+- **Context:** An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Indicate
+- **Scope:** Only the indicated set of formulas: deviations, dead ends, dominated strategies. Out of scope: a new system, the economy of the whole title, implementation.
+- **Criterion:** The report quotes concrete values and describes the problem. No number is changed.
+- **Large task:**
+  1. Record the existing formulas and values from the indicated file. **Point criterion:** Every value has a place in the file.
+     A failed point starts over. The next point waits.
+  2. Indicate broken progressions or dominated paths only on that basis. **Point criterion:** Every charge quotes a source value.
+     A failed point starts over. The next point waits.
+  3. Record the findings, without editing the tables. **Point criterion:** The data file stays untouched.
+     A failed point starts over. The next point waits.
 
-## P-systems-designer-05 — Sprawdzenie nagród i zakończeń epizodu Learning Agents
+## P-systems-designer-03 — Mapping the dependencies of one systems slice
 
 - **Agent:** `systems-designer`
-- **Skill:** `ue-learning-agents-rewards-completions` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący opis nagród albo zakończeń epizodu Learning Agents, albo istniejące środowisko treningowe, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący opis nagród albo istniejąca klasa środowiska.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Nie wymyśla się typów spoza skilla.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazany zestaw nagród i zakończeń opisanych w skillu (`ULearningAgentsTrainingEnvironment`, `GatherAgentReward`, `GatherAgentCompletion`, `ULearningAgentsRewards`, `ELearningAgentsCompletion`). Poza zakresem: nowa polityka, trening na żywo, cały interaktor, wymyślanie API.
-- **Kryterium:** Raport zestawia istniejące nagrody i zakończenia z typami skilla i oznacza braki. Żadna nowa nagroda nie zostaje dopisana jako fakt implementacji.
-- **Duże zadanie:**
-  1. Spisz istniejące nagrody i warunki zakończenia z wejścia. **Kryterium punktu:** Lista pochodzi z opisu albo z klasy.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź je wobec typów i metod skilla, bez dodawania nowych nagród. **Kryterium punktu:** Nazwy typów pochodzą ze skilla albo z istniejącego kodu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz wynik do przeglądu, bez uruchamiania treningu. **Kryterium punktu:** Trening nie startuje. Pliki zostają nietknięte do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `map-systems` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing concept slice or an existing systems index, indicated in the task.
+- **Place:** An existing concept or systems-index file indicated in the task.
+- **Context:** One prompt does not cover the whole project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Map
+- **Scope:** Only the indicated systems slice and the dependencies already named in the input. Out of scope: a full product map, new systems, GDDs of every module.
+- **Criterion:** The map quotes only names from the input and their dependencies. A system outside the slice is not added.
+- **Large task:**
+  1. List the system names from the indicated slice. **Point criterion:** The list comes from the file.
+     A failed point starts over. The next point waits.
+  2. Map the dependencies among those names. **Point criterion:** Every dependency joins two names from the list.
+     A failed point starts over. The next point waits.
+  3. Record the map for review, without creating new GDDs. **Point criterion:** No new system document is created as project truth.
+     A failed point starts over. The next point waits.
+
+## P-systems-designer-04 — Determination of what one system must save in a save game
+
+- **Agent:** `systems-designer`
+- **Skill:** `disc-save-systems` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing description of one system and, if it exists, an existing description of save and load.
+- **Place:** An existing system description indicated in the task, or an existing save description.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Determine
+- **Scope:** Only the indicated system: what is already supposed to be serialized, slots and autosave if they are in the input, versioning if it is described. Out of scope: implementation, the whole game state, inventing a format outside the skill and the document. The skill is engine-independent; the pins remain 5.7.4 and 5.8.4.
+- **Criterion:** The list of fields to save comes from the system description. A field that is not in the description is not added as a fact. Gaps are questions.
+- **Large task:**
+  1. List from the system description the data already named as persistent state. **Point criterion:** The list comes from the document.
+     A failed point starts over. The next point waits.
+  2. Determine the gaps (slot, autosave, version, atomic save) as questions according to the skill. **Point criterion:** A gap is not a new save format.
+     A failed point starts over. The next point waits.
+  3. Hand the list to review, without writing save code. **Point criterion:** No save file is created or changed.
+     A failed point starts over. The next point waits.
+
+## P-systems-designer-05 — Check of rewards and episode completions in Learning Agents
+
+- **Agent:** `systems-designer`
+- **Skill:** `ue-learning-agents-rewards-completions` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing description of Learning Agents rewards or episode completions, or an existing training environment, indicated in the task.
+- **Place:** An existing rewards description indicated in the task, or an existing environment class.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Types outside the skill are not invented.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated set of rewards and completions described in the skill (`ULearningAgentsTrainingEnvironment`, `GatherAgentReward`, `GatherAgentCompletion`, `ULearningAgentsRewards`, `ELearningAgentsCompletion`). Out of scope: a new policy, live training, the whole interactor, inventing APIs.
+- **Criterion:** The report collates the existing rewards and completions with the skill types and marks gaps. No new reward is added as an implementation fact.
+- **Large task:**
+  1. Record the existing rewards and completion conditions from the input. **Point criterion:** The list comes from the description or from the class.
+     A failed point starts over. The next point waits.
+  2. Check them against the types and methods of the skill, without adding new rewards. **Point criterion:** Type names come from the skill or from existing code.
+     A failed point starts over. The next point waits.
+  3. Record the result for review, without starting training. **Point criterion:** Training does not start. The files stay untouched until confirmation.
+     A failed point starts over. The next point waits.

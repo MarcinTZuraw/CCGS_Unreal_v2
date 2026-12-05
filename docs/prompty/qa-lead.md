@@ -1,85 +1,85 @@
-# Prompty agenta `qa-lead`
+# Prompts for agent `qa-lead`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## qa-lead-01
 
 - **Skill:** `ue-headless-tests`
-- **Czasownik:** Zestaw
-- **Miejsce:** `tools/test_ue_headless_tests.py`
-- **Kontekst:** Auto-approve zostaje wyłączone. Skrypty i kompilacja pytają użytkownika.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko słownik werdyktów w tools/test_ue_headless_tests.py i w skillu ue-headless-tests: PASS, FAIL, CRASH, TIMEOUT, NO_TESTS, oraz reguła, że zestaw samych testów pominiętych to NO_TESTS, nie PASS. Poza zakresem jest start edytora i zmiana skryptu w kopii Desktop.
-- **Wejście:** tools/test_ue_headless_tests.py, .claude/skills/ue-headless-tests/SKILL.md i fikstury w .claude/skills/ue-headless-tests/tests/fixtures, bez uruchamiania silnika.
-- **Kryterium sukcesu:** Tabela werdyktów zgadza się z testami jednostkowymi w tools/test_ue_headless_tests.py, w tym all_skipped jako NO_TESTS. Raport nie startuje UnrealEditor. Flagi startu, jeśli wymienione, mają `-RenderOffScreen`, nie `-nullrhi`.
+- **Verb:** Collate
+- **Place:** `tools/test_ue_headless_tests.py`
+- **Context:** A set of only skipped tests is NO_TESTS, not PASS.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only a collation of the verdicts PASS, FAIL, CRASH, TIMEOUT, and NO_TESTS from the skill and from tools/test_ue_headless_tests.py, together with the flags `-RenderOffScreen` and `-muteaudio`. Out of scope is starting the editor without consent and treating all_skipped or cut_off as PASS.
+- **Input:** tools/test_ue_headless_tests.py, .claude/skills/ue-headless-tests/SKILL.md, and the fixtures in .claude/skills/ue-headless-tests/tests/fixtures, if they exist.
+- **Success criterion:** The verdict table quotes the source of each status. NO_TESTS is separate from PASS. The start flags do not contain `-nullrhi` or `-nosound` on a sound test. This prompt does not start the editor.
 
-### Punkty
+### Points
 
-1. Wypisz przypadki z testu jednostkowego i oczekiwane werdykty. Kryterium: każdy przypadek ma cytat asercji.
-2. Potwierdź regułę all_skipped i cut_off. Kryterium: żaden z tych przypadków nie jest opisany jako PASS.
+1. List the verdicts and the conditions all_skipped and cut_off. Criterion: every condition has a quote from the script or from the skill.
+2. Check the flags in the skill description. Criterion: a mismatch with the windowless rule is marked, not hidden.
 
 ## qa-lead-02
 
 - **Skill:** `ue-automation-tests`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/ue-automation-tests/SKILL.md`
-- **Kontekst:** Bramki i testy automatyczne ładują procedurę, gdy zadanie jej dotyczy. Nie dopisują faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko typy testów z skillu ue-automation-tests: Automation Spec, test prosty, CQTest, Functional i Gauntlet, oraz powiązanie z kryterium historyjki. Poza zakresem jest uruchomienie zestawu bez zgody i pisanie testu, który udaje mechanikę niezatwierdzoną w PROJECT_TRUTH.md.
-- **Wejście:** .claude/skills/ue-automation-tests/SKILL.md, docs/engine-reference/unreal/VERSION.md i docs/TASK-CARD.md.
-- **Kryterium sukcesu:** Lista typów ma prawdziwe nazwy ram i warunek dowodu. Uruchomienie zostaje niewykonane bez zgody. W opisie startu jest `-RenderOffScreen`, nie `-nullrhi`.
+- **Verb:** List
+- **Place:** `.claude/skills/ue-automation-tests/SKILL.md`
+- **Context:** The packs UE_QA_TESTER and UE_RELEASE_ENGINEER load the procedure when the task concerns it. They do not add a fact. Pins stay Unreal Engine 5.7.4 and 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only a list of test types from the skill, including Automation Spec, a simple test, CQTest, Functional, and Gauntlet, and the gate conditions. Out of scope is writing tests into the game project and starting the automation without consent.
+- **Input:** .claude/skills/ue-automation-tests/SKILL.md, docs/TASK-CARD.md, and PROJECT_TRUTH.md.
+- **Success criterion:** Every test type has a place and an input. A missing card gives an example of a link, not a fact about the game. Starting a test waits for consent and for the flag `-RenderOffScreen`.
 
-### Punkty
+### Points
 
-1. Wypisz typy testów i kiedy skill każe ich użyć. Kryterium: każdy typ ma cytat.
-2. Przypisz typ do kryterium akceptacji historyjki, bez wymyślania historyjki. Kryterium: brak karty daje przykład powiązania, nie fakt o grze.
+1. List the test types and their artifacts. Criterion: the list comes from the skill.
+2. Mark the start steps as waiting for consent. Criterion: those steps stay unexecuted in this prompt.
 
 ## qa-lead-03
 
 - **Skill:** `test-flakiness`
-- **Czasownik:** Ułóż
-- **Miejsce:** `.claude/skills/test-flakiness/SKILL.md`
-- **Kontekst:** Nieudany punkt startuje od nowa. Następny punkt czeka. Błąd jest odczytany, naprawiony i zapisany w notatce zespołu dopiero gdy naprawa jest w zakresie.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko procedura rozpoznania testu niestabilnego i kwarantanny z skillu test-flakiness, oparta o logi, które już są. Poza zakresem jest oznaczanie nieistniejących testów, zmiana CI bez zgody i kasowanie logów.
-- **Wejście:** .claude/skills/test-flakiness/SKILL.md. Wejściem są istniejące logi, jeśli użytkownik je wskaże; brak logów daje NOT ASSESSED.
-- **Kryterium sukcesu:** Procedura ma próg, krok kwarantanny i warunek braku logów. Ten przebieg nic nie oznacza w CI, gdy logów nie ma.
+- **Verb:** Arrange
+- **Place:** `.claude/skills/test-flakiness/SKILL.md`
+- **Context:** A set of only skipped tests is NO_TESTS, not PASS. Lack of logs gives NOT ASSESSED, not FAIL and not a quarantine of an empty set.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the quarantine procedure for flaky tests described in the skill, based on existing logs. Out of scope is inventing a failure, marking CI in this run, and quarantining tests that have no logs.
+- **Input:** .claude/skills/test-flakiness/SKILL.md and existing test logs in the set repository, if they are there.
+- **Success criterion:** The procedure requires a log or a report. A missing log gives NOT ASSESSED. No test was quarantined in this prompt without a source.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu sposób liczenia niestabilności i rekomendację kwarantanny. Kryterium: próg pochodzi ze skillu, nie z domysłu.
-2. Zapisz werdykt przy braku logów. Kryterium: jest NOT ASSESSED, nie FAIL i nie kwarantanna pustego zestawu.
+1. List the quarantine conditions from the skill. Criterion: every condition requires evidence.
+2. Record the rule for a missing log. Criterion: the verdict is NOT ASSESSED, not FAIL from a guess.
 
 ## qa-lead-04
 
 - **Skill:** `soak-test`
-- **Czasownik:** Oznacz
-- **Miejsce:** `.claude/skills/soak-test/SKILL.md`
-- **Kontekst:** Liczba wymaga istniejącego pomiaru. Brak zatwierdzonego budżetu nie jest uzupełniany domyślnymi 60 klatkami.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko oznaczenie wymaganych wejść skillu soak-test (build, czas, metryki, pin silnika) zanim werdykt będzie inny niż NOT ASSESSED. Poza zakresem jest uruchomienie soak bez zgody i ustalanie budżetu.
-- **Wejście:** .claude/skills/soak-test/SKILL.md i tools/PERF_CSV_CHECK.md.
-- **Kryterium sukcesu:** Lista wejść jest kompletna względem skillu. Brak któregokolwiek wymaganego wejścia daje NOT ASSESSED. Uruchomienie nie nastąpiło.
+- **Verb:** Mark
+- **Place:** `.claude/skills/soak-test/SKILL.md`
+- **Context:** Frame cost comes from a .utrace file. A prompt about a profile does not set a budget.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only marking the soak-test inputs: build, time, metrics, and the engine pin, and the conclusion that a missing approved budget gives NOT ASSESSED. Out of scope is starting a long session without consent and filling a missing budget with the default 60 frames.
+- **Input:** .claude/skills/soak-test/SKILL.md, tools/PERF_CSV_CHECK.md, and PROJECT_TRUTH.md.
+- **Success criterion:** Every metric has a source or the status unapproved. The soak start steps wait for consent and for `-RenderOffScreen`. 60 frames is not recorded as the project budget.
 
-### Punkty
+### Points
 
-1. Wypisz wejścia i minimalny czas albo warunek ze skillu. Kryterium: każda pozycja ma cytat.
-2. Oznacz, które wejścia dziś nie istnieją w repozytorium zestawu. Kryterium: te braki blokują werdykt PASS.
+1. List from the skill the required inputs and the success metrics. Criterion: every metric has a quote.
+2. Mark metrics without an approved value as NOT ASSESSED. Criterion: the report does not invent a number.
 
 ## qa-lead-05
 
 - **Skill:** `qa-plan`
-- **Czasownik:** Sporządź
-- **Miejsce:** `.claude/skills/qa-plan/SKILL.md`
-- **Kontekst:** Dział jakości prowadzi testy, błędy, regresję i stabilność. Test na żywo gry P.P. odbywa się poza tym repozytorium.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko szkielet planu QA dla obu pinów 5.7.4 i 5.8.4 według skillu qa-plan, bez uruchamiania testów na żywo P.P. i bez wpisywania planu jako faktu do PROJECT_TRUTH.md. Poza zakresem jest start edytora i zatwierdzanie prawdy projektu.
-- **Wejście:** .claude/skills/qa-plan/SKILL.md, production/team/departments.json i PROJECT_TRUTH.md.
-- **Kryterium sukcesu:** Szkielet ma sekcje na oba piny, bramkę dymną, regresję, soak i warunek zgody na skrypt. Nie zawiera scenariuszy, które wymagają assetów P.P. Plan nie zostaje wpisany do prawdy projektu.
+- **Verb:** Draft
+- **Place:** `.claude/skills/qa-plan/SKILL.md`
+- **Context:** The quality department owns tests, bugs, regression, and stability.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a skeleton of a quality plan from the skill qa-plan for both pins 5.7.4 and 5.8.4: a smoke gate, regression, soak, and the condition of consent for a script. Out of scope is writing the plan into PROJECT_TRUTH.md, P.P. asset scenarios, and starting tests.
+- **Input:** .claude/skills/qa-plan/SKILL.md, docs/PROMPTY.md, and PROJECT_TRUTH.md.
+- **Success criterion:** The skeleton has gates and criteria, and no new game facts. The plan stays a working document of the skill, not a record in the project truth. No test was started.
 
-### Punkty
+### Points
 
-1. Wypisz sekcje wymagane przez skill. Kryterium: każda sekcja ma właściciela roli QA.
-2. Dodaj wstrzymanie testów bezokienkowych do zgody i do flagi `-RenderOffScreen`. Kryterium: te warunki są w szkielecie.
+1. List the plan sections required by the skill. Criterion: every section has a quote.
+2. Add the condition of consent for a script and both pins. Criterion: a section without a pin or without consent is incomplete.

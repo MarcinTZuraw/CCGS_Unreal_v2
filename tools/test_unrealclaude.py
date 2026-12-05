@@ -30,7 +30,7 @@ class UnrealClaudeTests(unittest.TestCase):
             self.assertIn(pin, version)
             self.assertIn(pin, truth)
         self.assertIn("5.7.0", truth)
-        self.assertIn("nie zmienia pinu", truth)
+        self.assertIn("does not change the pin", truth)
         rc, msg = G.truth_check(ROOT)
         self.assertEqual(rc, 0, msg)
 
@@ -44,7 +44,7 @@ class UnrealClaudeTests(unittest.TestCase):
     def test_geopogo_stays_uninstalled(self):
         note = (ROOT / "docs" / "GEOPOGO.md").read_text(encoding="utf-8")
         gap = (ROOT / "production" / "gaps" / "GAP-003-geopogo-kompatybilnosc.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowane", note)
+        self.assertIn("is not installed", note)
         self.assertIn("5.3", note)
         self.assertIn("Win64", note)
         self.assertIn("status: open", gap)
@@ -54,7 +54,7 @@ class UnrealClaudeTests(unittest.TestCase):
         note = (ROOT / "docs" / "UNREALMCP.md").read_text(encoding="utf-8")
         gap = (ROOT / "production" / "gaps" / "GAP-005-unrealmcp.md").read_text(encoding="utf-8")
         mcp = (ROOT / ".mcp.json").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowane", note)
+        self.assertIn("is not installed", note)
         self.assertIn("5.7", note)
         self.assertIn("unrealmcp", note)
         self.assertIn("execute_python", note)
@@ -66,21 +66,21 @@ class UnrealClaudeTests(unittest.TestCase):
     def test_gas_catalog_stays_out(self):
         note = (ROOT / "docs" / "GAS-POLECENIA.md").read_text(encoding="utf-8")
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
+        self.assertIn("is not installed", note)
         self.assertIn("GameplayAbilities", note)
         self.assertIn("5.8", note)
         self.assertIn("SetBaseAttributeValueFromReplication", note)
-        self.assertIn("nie jest zainstalowany", truth)
+        self.assertIn("is not installed", truth)
         self.assertNotIn("AS_Character", truth)
         self.assertFalse((ROOT / "Content" / "GAS").exists())
 
     def test_blueprint_catalog_stays_out(self):
         note = (ROOT / "docs" / "BLUEPRINT-POLECENIA.md").read_text(encoding="utf-8")
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
+        self.assertIn("is not installed", note)
         self.assertIn("UserDefinedStruct", note)
         self.assertIn("5.8", note)
-        self.assertIn("Katalog planu Blueprint", truth)
+        self.assertIn("Blueprint plan catalog", truth)
         self.assertNotIn("BP_Spawner", truth)
         self.assertNotIn("S_Loot", truth)
         self.assertNotIn("E_MoveMode", truth)
@@ -91,12 +91,12 @@ class UnrealClaudeTests(unittest.TestCase):
     def test_editor_catalog_stays_out(self):
         note = (ROOT / "docs" / "EDYTOR-POLECENIA.md").read_text(encoding="utf-8")
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
+        self.assertIn("is not installed", note)
         self.assertIn("Niagara", note)
         self.assertIn("MetaSound", note)
         self.assertIn("Control Rig", note)
         self.assertIn("5.8", note)
-        self.assertIn("Katalog edytora", truth)
+        self.assertIn("## Editor catalog", truth)
         self.assertIn("audio-director", truth)
         for name in ("M_Glow", "NS_Sparks", "ABP_Hero", "SC_Footstep", "BP_Door"):
             self.assertNotIn(name, truth)
@@ -106,12 +106,12 @@ class UnrealClaudeTests(unittest.TestCase):
     def test_world_data_catalog_stays_out(self):
         note = (ROOT / "docs" / "SWIAT-DANE.md").read_text(encoding="utf-8")
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
+        self.assertIn("is not installed", note)
         self.assertIn("Mutable", note)
         self.assertIn("UUIComponent", note)
         self.assertIn("GrowthCycles", note)
         self.assertIn("5.8", note)
-        self.assertIn("Katalog świata i danych", truth)
+        self.assertIn("World and data catalog", truth)
         for name in ("CO_Hero", "PV_Oak", "River_Main", "IA_Jump", "DT_Items", "WBP_Menu"):
             self.assertNotIn(name, truth)
         for folder in ("Chars", "Wardrobe", "Veg", "Foliage", "Input", "HLOD", "Curves"):
@@ -121,14 +121,14 @@ class UnrealClaudeTests(unittest.TestCase):
         note = (ROOT / "docs" / "CHARACTER-SKILLS.md").read_text(encoding="utf-8")
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
         gap = (ROOT / "production" / "gaps" / "GAP-006-character-skills.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
+        self.assertIn("is not installed", note)
         self.assertIn("UE4", note)
         self.assertIn("Physics Volume", note)
         self.assertIn("5.8", note)
-        self.assertIn("drzewko umiejętności", note)
-        self.assertIn("Pakiet Character Skills", truth)
-        self.assertIn("Konstruktor umiejętności zostaje", truth)
-        self.assertIn("drzewko umiejętności", truth)
+        self.assertIn("skill tree", note)
+        self.assertIn("Character Skills pack", truth)
+        self.assertIn("The ability constructor stays", truth)
+        self.assertIn("ability tree", truth)
         self.assertNotIn("BP_CharacterSkills", truth)
         self.assertNotIn("AnimBP_CS", truth)
         self.assertIn("status: open", gap)
@@ -138,12 +138,12 @@ class UnrealClaudeTests(unittest.TestCase):
     def test_editor_tools_catalog_stays_out(self):
         note = (ROOT / "docs" / "NARZEDZIA-EDYTORA.md").read_text(encoding="utf-8")
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
+        self.assertIn("is not installed", note)
         self.assertIn("IConsoleManager", note)
         self.assertIn("Quit", note)
         self.assertIn("OpenRouter", note)
         self.assertIn("5.8", note)
-        self.assertIn("Katalog narzędzi edytora", truth)
+        self.assertIn("Editor tools catalog", truth)
         for name in ("BP_Miner", "DumpMassMemory", "ScreenPercentage", "ConveyorProcessor"):
             self.assertNotIn(name, truth)
 
@@ -163,42 +163,26 @@ class UnrealClaudeTests(unittest.TestCase):
             "CHARACTER-SKILLS.md",
             "NARZEDZIA-EDYTORA.md",
             "PROMPTY.md",
-            "PLIKI-PC.md",
             "GAP-006-character-skills.md",
         ):
             self.assertIn(name, index)
             self.assertTrue((ROOT / "docs" / name).exists() or (ROOT / "production" / "gaps" / name).exists(), name)
 
-    def test_prompt_notes_stay_short_and_the_game_stays_on_the_pc(self):
+    def test_prompt_notes_stay_short_and_neutral(self):
         note = (ROOT / "docs" / "PROMPTY.md").read_text(encoding="utf-8")
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
-        self.assertIn("the private game", note)
-        self.assertIn("komputerze użytkownika", truth)
-        self.assertIn("Notatki o promptach", truth)
-        self.assertNotIn("Łysy", truth)
-        self.assertNotIn("bejsbol", truth)
-        self.assertNotIn("BOH", truth)
+        self.assertIn("is not installed", note)
+        self.assertNotIn("the private game", note)
+        self.assertIn("## Prompt notes", truth)
 
-    def test_pc_files_stay_on_the_pc(self):
-        note = (ROOT / "docs" / "PLIKI-PC.md").read_text(encoding="utf-8")
+    def test_private_game_stays_outside_the_kit(self):
+        # owner decision 2026-11-28: the owner's private game is not part of the neutral kit
         truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-        self.assertIn("nie jest zainstalowany", note)
-        self.assertIn("the editor product", note)
-        self.assertIn("LOCKDOWN", note)
-        self.assertIn("Pliki z komputera", truth)
-        self.assertIn("Notatki opisują edytor 5.7", truth)  # GAP-001 closed by the owner (pins 5.7.4 + 5.8.4); notes still do not set a pin
-        self.assertIn("To nie zmienia pinu", truth)
-        canon = (ROOT / "design" / "narrative" / "REMOVED.md").read_text(encoding="utf-8")
-        self.assertIn("Ghost i Dziekan to jedna osoba", canon)
-        self.assertIn("dialogi tylko wlasciciel", canon)
-        self.assertIn("Roman i Lech", canon)
-        self.assertIn("bez echa", canon)
-        self.assertIn("Kasowanie z alarmu nie jest wykonywane", canon)
-        self.assertIn("tekst kanonu", truth)
-        self.assertNotIn("nie ma zatwierdzonego tekstu kanonu", truth)
-        self.assertNotIn("taskkill", note)
-        self.assertIn("Cache zapytań Cesium nie wchodzi", note)
+        self.assertFalse((ROOT / "docs" / "PLIKI-PC.md").exists())
+        self.assertEqual(list((ROOT / "design" / "narrative").glob("*-kanon.md")), [])
+        self.assertIn("## Game projects", truth)
+        self.assertIn("Notes on the owner's computer described the 5.7 editor", truth)
+        self.assertIn("does not change the pin", truth)
         self.assertFalse((ROOT / "cesium-request-cache.sqlite").exists())
         gap1 = (ROOT / "production" / "gaps" / "GAP-001-pin-silnika.md").read_text(encoding="utf-8")
         # closed only by the owner's decision (2026-11-16), never by the PC notes

@@ -53,6 +53,48 @@ Records under `production/` (journal, handoffs, reviews, gaps, messages, team wo
 ## Next step
 Recommended next: `/ue-insights-profile`.
 
+## Execution pack: Builder API, data, Python, engine tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Source data (`UMetaSoundSource`) | `OutputFormat`, `BlockRateOverride`, `SampleRateOverride` (EditAnywhere, BlueprintReadOnly), `Category`, `RootMetasoundDocument` | same plus `ChannelAgnosticCustomFormat` | `MetasoundEngine/Public/MetasoundSource.h` |
+| Blueprint in `MetasoundBuilderSubsystem.h` (34 functions: `UMetaSoundBuilderSubsystem` and the source and patch builders) | subsystem: `CreateSourceBuilder`, `CreatePatchBuilder`, `CreateSourcePresetBuilder`, `CreatePatchPresetBuilder`, `FindBuilder`, `FindSourceBuilder`, `FindPatchBuilder`, `RegisterBuilder`, `UnregisterBuilder`, typed `Create...MetaSoundLiteral`, `IsInterfaceRegistered`, `SetTargetPage`; source builder: `Audition`, `SetFormat`, `SetBlockRateOverride`, `SetSampleRateOverride`, `SetQuality`, `GetLiveUpdatesEnabled` | same 34 | `MetasoundEngine/Public/MetasoundBuilderSubsystem.h` |
+| Engine automation tests | 39 `Audio.Metasound.*` (`Generator` 15, `Builder` 7, `Output` 6, `WavePlayer`, `AutomatedNodeTest`, `Nodes`, `Interface`, `Asset`, `PlayMetasoundSource`) | 59: adds `AutoFormat` 9, `Configurator` 6, `GetOrCreateDefault` 2 and 3 more `Builder` tests | `Engine/Plugins/Runtime/Metasound` test sources |
+
+Runtime graph changes from gameplay go through the Builder subsystem (Blueprint or C++); authored graphs stay assets. The project test still plays the source and checks the parameter the design names.
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+srcs = reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/MetasoundEngine", "MetaSoundSource"))
+patches = reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/MetasoundEngine", "MetaSoundPatch"))
+unreal.log("CCGS_METASOUND_AUDIT pin={} sources={} patches={}".format(pin, len(srcs), len(patches)))
+for a in srcs:
+    s = a.get_asset()
+    unreal.log("CCGS_METASOUND_SOURCE pin={} source={} format={} block_rate={} sample_rate={}".format(
+        pin, a.package_name, s.get_editor_property("output_format"),
+        s.get_editor_property("block_rate_override"), s.get_editor_property("sample_rate_override")))
+```
+
+Compare `format=` with the channel layout in the audio design (for example mono for one-shot 3D sounds).
+
+Engine tests on the pin: `python tools/ue_run.py test --filter Audio.Metasound` (39 on 5.7.4, 59 on 5.8.4). The runner passes `-muteaudio`; a test that reports it needs an audio device and is skipped is NOT ASSESSED, not PASS.
+
+Genre profiles (from `.claude/docs/genres/genres.json`, systems that list this skill):
+
+| Genre | System |
+|---|---|
+| `fps` | Impact VFX and weapon audio |
+| `tpp_action` | Combat VFX and audio |
+| `racing` | Engine audio and modulation |
+| `survival_horror` | Tension audio |
+| `sports` | Crowd and stadium audio |
+| `puzzle` | Feedback VFX and audio |
+| `rhythm` | Audio clock and quantisation (with `ue-audio-quartz`) |
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -93,6 +135,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Parameters are exposed for gameplay
 - [ ] CPU cost is measured
 - [ ] Graphs are documented
+- [ ] Engine tests `Audio.Metasound` were run on the active pin and the count matches it (39 on 5.7.4, 59 on 5.8.4)
+- [ ] The Python audit or editor shows the output format of every MetaSound Source against the audio design
 
 ### 6. Availability per engine pin
 
@@ -105,6 +149,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
 - 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
+- 5.7.4: the `Audio.Metasound.AutoFormat.*`, `Configurator.*` and `GetOrCreateDefault.*` tests and `UMetaSoundSource::ChannelAgnosticCustomFormat` do not exist.
+- Both pins: reading the deprecated `Graph` or `AssetClassID` fields of a MetaSound; the document lives in `RootMetasoundDocument` and is changed through the Builder API.
 
 ### 8. Sources
 
@@ -113,4 +159,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine?application_version=5.8
 - Repository: `docs/engine-reference/unreal/VERSION.md`
 - Repository: `tools/team.py`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/Metasound/Source/MetasoundEngine/Public/MetasoundSource.h`, `MetasoundBuilderSubsystem.h`, plugin test sources; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

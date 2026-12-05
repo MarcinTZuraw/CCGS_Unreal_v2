@@ -80,7 +80,7 @@ def check():
         if "openrouter" in (row.get("program") or "").lower():
             errors.append("OpenRouter must not be a toolchain program")
     truth = (ROOT / "PROJECT_TRUTH.md").read_text(encoding="utf-8")
-    if "OpenRouter nie wchodzi w skład zestawu" not in truth:
+    if "OpenRouter is not part of the kit" not in truth:
         errors.append("PROJECT_TRUTH must say OpenRouter is outside the kit")
     return errors
 

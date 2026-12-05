@@ -4,115 +4,115 @@ agent: ui-programmer
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `ui-programmer`
+# Prompts for agent `ui-programmer`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-ui-programmer-01 — Sprawdzenie współdziałania Enhanced Input z jednym ekranem UI
-
-- **Agent:** `ui-programmer`
-- **Skill:** `ue-enhanced-input` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący Mapping Context oraz istniejący ekran UI albo widżet CommonUI, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący Mapping Context oraz istniejący widżet.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazana para: akcje Enhanced Input i ich współdziałanie z tym ekranem (fokus, routing). Poza zakresem: nowe akcje, cały system wejścia, GAS, nowy ekran.
-- **Kryterium:** Raport opisuje istniejące akcje i to, jak wskazany ekran je odbiera. Konflikty mają źródło w kontekście albo w widżecie. Nic nie zostaje dopisane do mapowania.
-- **Duże zadanie:**
-  1. Spisz akcje i wyzwalacze z wskazanego Mapping Context, które dotyczą tego ekranu. **Kryterium punktu:** Lista pochodzi z kontekstu. Brak akcji UI jest jawny.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź współdziałanie z wskazanym widżetem (fokus, przejmowanie wejścia). **Kryterium punktu:** Każdy konflikt wskazuje istniejące miejsce.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz wynik, bez edycji kontekstu i widżetu. **Kryterium punktu:** Oba assety zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-ui-programmer-02 — Kontrola widoku-modelu C++ albo Blueprint jednego ekranu
+## P-ui-programmer-01 — Check of Enhanced Input interaction with one UI screen
 
 - **Agent:** `ui-programmer`
-- **Skill:** `ue-ui-mvvm` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejąca klasa widoku-modelu oraz istniejący widżet UMG wskazanego ekranu.
-- **Miejsce:** Wskazana w zadaniu istniejąca klasa widoku-modelu albo istniejący widżet.
-- **Kontekst:** Oficjalna wtyczka ModelViewViewModel. MVVMTools zostają oznaczone jako TYLKO 5.8.4 i nie wchodzą na pinie 5.7.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Zweryfikuj
-- **Zakres:** Tylko wskazany ekran: pola i pola poleceń widoku-modelu oraz ich wiązania. Poza zakresem: styl wizualny, cały framework UI, interfejs wyłącznie Slate.
-- **Kryterium:** Raport kończy się linią `CCGS_UI MVVM` albo listą pól bez wiązania. Klasa nie jest przepisywana w tym przebiegu.
-- **Duże zadanie:**
-  1. Spisz pola i polecenia istniejącego widoku-modelu. **Kryterium punktu:** Lista pochodzi z klasy.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Zweryfikuj wiązania z wskazanym widżetem. MVVMTools oznacz jako TYLKO 5.8.4, jeśli się pojawią. **Kryterium punktu:** Brak typów spoza oficjalnej wtyczki i skilla.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_UI MVVM` albo braki, bez edycji kodu. **Kryterium punktu:** Kod i widżet zostają nietknięte do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-enhanced-input` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing Mapping Context and an existing UI screen or CommonUI widget, indicated in the task.
+- **Place:** An existing Mapping Context indicated in the task, and an existing widget.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated pair: Enhanced Input actions and their interaction with this screen (focus, routing). Out of scope: new actions, the whole input system, GAS, a new screen.
+- **Criterion:** The report describes the existing actions and how the indicated screen receives them. Conflicts have a source in the context or in the widget. Nothing is added to the mapping.
+- **Large task:**
+  1. Record the actions and triggers from the indicated Mapping Context that concern this screen. **Point criterion:** The list comes from the context. A lack of UI actions is explicit.
+     A failed point starts over. The next point waits.
+  2. Check the interaction with the indicated widget (focus, taking input). **Point criterion:** Every conflict points to an existing place.
+     A failed point starts over. The next point waits.
+  3. Record the result, without editing the context and the widget. **Point criterion:** Both assets stay untouched.
+     A failed point starts over. The next point waits.
 
-## P-ui-programmer-03 — Wydzielenie twardych napisów z jednego ekranu do FText
-
-- **Agent:** `ui-programmer`
-- **Skill:** `ue-ui-string-tables` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący widżet albo plik źródłowy ekranu z tekstem dla gracza.
-- **Miejsce:** Wskazany w zadaniu istniejący widżet albo plik źródłowy.
-- **Kontekst:** Iteracja nie dopisuje faktu. Skill nie służy do uruchamiania GatherText.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Wydziel
-- **Zakres:** Tylko wskazany ekran: twarde napisy kontra `FText` i `UStringTable`. Poza zakresem: tłumaczenia, commandlet zbierania, cały UI.
-- **Kryterium:** Lista twardych napisów ma miejsca w pliku i nadaje się do późniejszego przeniesienia do tabeli po potwierdzeniu. Żaden tekst nie zostaje przetłumaczony ani przeniesiony w tym przebiegu.
-- **Duże zadanie:**
-  1. Wydziel teksty dla gracza ze wskazanego ekranu i oznacz typ. **Kryterium punktu:** Każdy tekst ma miejsce w pliku albo w widżecie.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Wskaż, które powinny być w `FText` albo w `UStringTable`, bez tworzenia nowych kluczy poza listą. **Kryterium punktu:** Propozycja czeka na potwierdzenie. Brak tłumaczeń.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_UI STRINGS` albo listę twardych napisów, bez edycji. **Kryterium punktu:** Pliki zostają nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-ui-programmer-04 — Porównanie jednego ekranu z zapisanym budżetem UI
+## P-ui-programmer-02 — Check of the view-model in C++ or Blueprint of one screen
 
 - **Agent:** `ui-programmer`
-- **Skill:** `ue-ui-perf-budgets` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący zapisany budżet klatki albo liczby widżetów UMG/Slate oraz wskazany istniejący ekran albo istniejący pomiar, jeśli jest.
-- **Miejsce:** Wskazany w zadaniu istniejący zapis budżetu albo istniejący pomiar, wynik w `production/team/ui-programmer/notes.md`.
-- **Kontekst:** Budżetu nie ustala się hasłem „zrób profil”. Domyślne 60 klatek nie jest budżetem projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Porównaj
-- **Zakres:** Tylko wskazany ekran wobec już zapisanego budżetu. Linia `CCGS_UI PERF`. Poza zakresem: wymyślanie `stat UMG`, nowy budżet, invalidacja (inny skill), cały projekt.
-- **Kryterium:** Porównanie używa wyłącznie zapisanego budżetu i istniejącego pomiaru albo stwierdza brak pomiaru / brak zgody. Nowy budżet nie zostaje wymyślony.
-- **Duże zadanie:**
-  1. Odczytaj zapisany budżet. Jeśli go nie ma, zatrzymaj się z werdyktem „brak budżetu”. **Kryterium punktu:** Budżet ma źródło w pliku albo go nie ma. 60 klatek nie zostaje przyjęte jako budżet.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Porównaj istniejący pomiar wskazanego ekranu z tym budżetem, albo oznacz brak pomiaru. **Kryterium punktu:** Brak zgody na skrypt zatrzymuje nowy pomiar.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_UI PERF` albo jawny brak, bez zmiany widżetów. **Kryterium punktu:** UI zostaje nietknięte.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-ui-mvvm` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing view-model class and the existing UMG widget of the indicated screen.
+- **Place:** An existing view-model class indicated in the task, or an existing widget.
+- **Context:** The official ModelViewViewModel plugin. MVVMTools stay marked ONLY 5.8.4 and do not enter on pin 5.7.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Verify
+- **Scope:** Only the indicated screen: view-model fields and command fields, and their bindings. Out of scope: visual style, the whole UI framework, a Slate-only interface.
+- **Criterion:** The report ends with the line `CCGS_UI MVVM` or a list of fields without a binding. The class is not rewritten in this run.
+- **Large task:**
+  1. Record the fields and commands of the existing view-model. **Point criterion:** The list comes from the class.
+     A failed point starts over. The next point waits.
+  2. Verify the bindings with the indicated widget. Mark MVVMTools as ONLY 5.8.4 if they appear. **Point criterion:** No types outside the official plugin and the skill.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_UI MVVM` or the gaps, without editing code. **Point criterion:** The code and the widget stay untouched until confirmation.
+     A failed point starts over. The next point waits.
 
-## P-ui-programmer-05 — Kontrola wyboru FText, FString i FName w jednym pliku UI
+## P-ui-programmer-03 — Extraction of hardcoded strings from one screen into FText
 
 - **Agent:** `ui-programmer`
-- **Skill:** `ue-core-types-and-containers` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący plik C++ albo nagłówek związany z UI, wskazany w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik źródłowy.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Oznacz
-- **Zakres:** Tylko wskazany plik: użycie `FText`, `FString`, `FName` oraz, jeśli występują, kontenerów z skilla. Poza zakresem: refaktor całego UI, nowe typy, zmiana logiki ekranu.
-- **Kryterium:** Raport oznacza każde miejsce, w którym typ ciągu jest niezgodny z zasadami skilla (na przykład twardy `FString` dla tekstu gracza). Plik nie jest edytowany w tym przebiegu.
-- **Duże zadanie:**
-  1. Spisz w pliku użycia `FText`, `FString` i `FName`. **Kryterium punktu:** Lista ma numery miejsc w pliku. Ścieżka jest względna.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz odstępstwa od zasad skilla, zwłaszcza tekst dla gracza poza `FText`. **Kryterium punktu:** Każde odstępstwo cytuje istniejące użycie. Brak wymyślonych typów.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż listę do przeglądu, bez edycji pliku. **Kryterium punktu:** Plik źródłowy zostaje nietknięty do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ue-ui-string-tables` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing widget or screen source file with player-facing text.
+- **Place:** An existing widget or source file indicated in the task.
+- **Context:** An iteration does not add a fact. The skill is not for running GatherText.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Extract
+- **Scope:** Only the indicated screen: hardcoded strings versus `FText` and `UStringTable`. Out of scope: translations, a gather commandlet, the whole UI.
+- **Criterion:** The list of hardcoded strings has places in the file and is suitable for a later move into a table after confirmation. No text is translated or moved in this run.
+- **Large task:**
+  1. Extract the player-facing texts from the indicated screen and mark the type. **Point criterion:** Every text has a place in the file or in the widget.
+     A failed point starts over. The next point waits.
+  2. Indicate which should be in `FText` or in `UStringTable`, without creating new keys beyond the list. **Point criterion:** The proposal waits for confirmation. No translations.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_UI STRINGS` or the list of hardcoded strings, without editing. **Point criterion:** The files stay untouched.
+     A failed point starts over. The next point waits.
+
+## P-ui-programmer-04 — Comparison of one screen with the recorded UI budget
+
+- **Agent:** `ui-programmer`
+- **Skill:** `ue-ui-perf-budgets` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing recorded frame budget or UMG/Slate widget counts, and an indicated existing screen or an existing measurement, if one exists.
+- **Place:** An existing budget record indicated in the task, or an existing measurement; the result in `production/team/ui-programmer/notes.md`.
+- **Context:** A budget is not set by the phrase "make a profile". The default 60 frames is not the project budget.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Compare
+- **Scope:** Only the indicated screen against the budget already recorded. The line `CCGS_UI PERF`. Out of scope: inventing `stat UMG`, a new budget, invalidation (another skill), the whole project.
+- **Criterion:** The comparison uses only the recorded budget and an existing measurement, or states a lack of a measurement or of consent. No new budget is invented.
+- **Large task:**
+  1. Read the recorded budget. If there is none, stop with the verdict "budget missing". **Point criterion:** The budget has a source in a file or it does not exist. 60 frames is not adopted as the budget.
+     A failed point starts over. The next point waits.
+  2. Compare the existing measurement of the indicated screen with that budget, or mark the lack of a measurement. **Point criterion:** Lack of consent for a script stops a new measurement.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_UI PERF` or an explicit gap, without changing widgets. **Point criterion:** The UI stays untouched.
+     A failed point starts over. The next point waits.
+
+## P-ui-programmer-05 — Check of the choice of FText, FString, and FName in one UI file
+
+- **Agent:** `ui-programmer`
+- **Skill:** `ue-core-types-and-containers` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing C++ file or header related to UI, indicated in the task.
+- **Place:** An existing source file indicated in the task.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Mark
+- **Scope:** Only the indicated file: use of `FText`, `FString`, `FName`, and, if they occur, containers from the skill. Out of scope: a refactor of the whole UI, new types, changing screen logic.
+- **Criterion:** The report marks every place where the string type disagrees with the skill rules (for example a hardcoded `FString` for player text). The file is not edited in this run.
+- **Large task:**
+  1. Record the uses of `FText`, `FString`, and `FName` in the file. **Point criterion:** The list has place numbers in the file. The path is relative.
+     A failed point starts over. The next point waits.
+  2. Mark departures from the skill rules, especially player text outside `FText`. **Point criterion:** Every departure quotes an existing use. No invented types.
+     A failed point starts over. The next point waits.
+  3. Hand the list to review, without editing the file. **Point criterion:** The source file stays untouched until confirmation.
+     A failed point starts over. The next point waits.

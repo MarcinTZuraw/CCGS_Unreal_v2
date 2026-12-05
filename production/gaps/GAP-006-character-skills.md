@@ -1,6 +1,6 @@
 ---
 id: GAP-006
-title: Character Skills jest podręcznikiem UE4, a pin projektu to 5.8
+title: Character Skills is a UE4 handbook, and the project pin is 5.8
 level: project
 status: open
 kit: exclude
@@ -9,20 +9,20 @@ reported_by: user
 created: 2026-11-15
 ---
 
-# GAP-006 — Character Skills jest podręcznikiem UE4, a pin projektu to 5.8
+# GAP-006 — Character Skills is a UE4 handbook, and the project pin is 5.8
 
-## Brak
+## Missing
 
-Podręcznik 1.0 pakietu Character Skills oznacza go jako zasób Unreal Engine 4 i prowadzi przez szkielet manekina UE4. Zatwierdzony pin projektu to Unreal Engine 5.8. Pakiet nie został zainstalowany. Nie ma migracji treści, komponentu umiejętności ani animacji z tego podręcznika. Konstruktor zostaje jako dane pod drzewko na pinie 5.8. Brakuje dostosowania, nie kopii zasobu z UE4.
+Handbook 1.0 of the Character Skills pack marks it as an Unreal Engine 4 asset and walks through the UE4 mannequin skeleton. The approved project pin is Unreal Engine 5.8. The pack was not installed. There is no content migration, skill component, or animation from that handbook. The constructor stays as data for the tree on the 5.8 pin. What is missing is the adaptation, not a copy of the UE4 asset.
 
-## Propozycja
+## Proposal
 
-Zostawić pin 5.8. Konstruktor dostosować jako dane drzewka: nazwana umiejętność, włączanie i wyłączanie, kolejne kroki z opóźnieniem. Nie kopiować treści pakietu i nie dodawać `BP_CharacterSkills`. Propozycja nie jest decyzją.
+Keep the 5.8 pin. Adapt the constructor as tree data: a named skill, enable and disable, successive steps with a delay. Do not copy the pack content and do not add `BP_CharacterSkills`. The proposal is not a decision.
 
-## Źródło
+## Source
 
 [docs/CHARACTER-SKILLS.md](../../docs/CHARACTER-SKILLS.md).
 
-## Rozstrzygnięcie
+## Resolution
 
-Puste, dopóki luka nie zostanie zamknięta z `--source`.
+Empty until the gap is closed with `--source`.

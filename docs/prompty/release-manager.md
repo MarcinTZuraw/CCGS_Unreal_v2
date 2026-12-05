@@ -4,115 +4,115 @@ agent: release-manager
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `release-manager`
+# Prompts for agent `release-manager`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-release-manager-01 — Przegląd listy przed wydaniem jednego kandydata
-
-- **Agent:** `release-manager`
-- **Skill:** `release-checklist` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejąca lista przed wydaniem oraz wskazany istniejący kandydat wydania, plus istniejące dowody budowy, certyfikacji albo metadanych sklepu, jeśli są.
-- **Miejsce:** Wskazany w zadaniu istniejący plik listy, na przykład `docs/RELEASE-READINESS.md`, jeśli to on został wskazany.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Oznacz
-- **Zakres:** Tylko wskazany kandydat i istniejąca lista: weryfikacja budowy, wymagania certyfikacji, metadane sklepu, gotowość startu, o ile punkty są na liście. Poza zakresem: samo pakowanie, publikacja, nowa platforma.
-- **Kryterium:** Każdy punkt listy ma stan spełniony / nieudokumentowany / nie dotyczy, ze źródłem. Lista nie jest zmieniana bez potwierdzenia.
-- **Duże zadanie:**
-  1. Wypisz punkty listy dotyczące wskazanego kandydata. **Kryterium punktu:** Wypis pochodzi z listy.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oznacz stan każdego punktu na podstawie istniejących dowodów. **Kryterium punktu:** Brak dowodu daje „nieudokumentowany”.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz oznaczenia do przeglądu, bez zmiany listy i bez publikacji. **Kryterium punktu:** Plik listy zostaje nietknięty. Żaden sklep nie zostaje użyty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-release-manager-02 — Sporządzenie changelogu jednego wydania z istniejących źródeł
+## P-release-manager-01 — Review of the list before releasing one candidate
 
 - **Agent:** `release-manager`
-- **Skill:** `changelog` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejące commity, historie sprintu albo wpisy błędów wskazane dla jednego wydania albo kamienia milowego.
-- **Miejsce:** Wskazany w zadaniu istniejący zapis źródeł changelogu.
-- **Kontekst:** Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Spisz
-- **Zakres:** Tylko wskazane wydanie. Wersja wewnętrzna i, jeśli zadanie tego żąda, szkic dla gracza z tego samego źródła. Poza zakresem: publikacja, noty sklepu, zmiany spoza źródła.
-- **Kryterium:** Changelog zawiera wyłącznie pozycje z wejścia. Szkic czeka na potwierdzenie przed zapisem do pliku wydania.
-- **Duże zadanie:**
-  1. Zbierz pozycje wskazanego wydania z istniejących źródeł. **Kryterium punktu:** Zbiór jest zamknięty na wejściu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Spisz changelog wewnętrzny, a na żądanie także szkic dla gracza, bez nowych faktów. **Kryterium punktu:** Każda pozycja ma źródło.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż szkic do przeglądu, bez publikacji i bez nadpisania pliku bez potwierdzenia. **Kryterium punktu:** Istniejące pliki wydania zostają nietknięte do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `release-checklist` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing pre-release list and an indicated existing release candidate, plus existing evidence of the build, certification, or store metadata, if any exist.
+- **Place:** An existing list file indicated in the task, for example `docs/RELEASE-READINESS.md`, if that is the one indicated.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Mark
+- **Scope:** Only the indicated candidate and the existing list: build verification, certification requirements, store metadata, launch readiness, insofar as the items are on the list. Out of scope: packaging itself, publication, a new platform.
+- **Criterion:** Every list item has a state met / undocumented / does not apply, with a source. The list is not changed without confirmation.
+- **Large task:**
+  1. List the list items that concern the indicated candidate. **Point criterion:** The list comes from the list.
+     A failed point starts over. The next point waits.
+  2. Mark the state of each item from existing evidence. **Point criterion:** A lack of evidence gives "undocumented".
+     A failed point starts over. The next point waits.
+  3. Record the marks for review, without changing the list and without publication. **Point criterion:** The list file stays untouched. No store is used.
+     A failed point starts over. The next point waits.
 
-## P-release-manager-03 — Przygotowanie noty dla gracza z changelogu wydania
-
-- **Agent:** `release-manager`
-- **Skill:** `patch-notes` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący changelog wewnętrzny jednego wydania, wskazany w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący changelog.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Przełóż
-- **Zakres:** Tylko wskazane wydanie, język gracza, fakty z changelogu. Poza zakresem: marketing bez źródła, kryzys, publikacja.
-- **Kryterium:** Każdy punkt noty ma odpowiednik w changelogu. Nota nie jest publikowana w tym przebiegu.
-- **Duże zadanie:**
-  1. Wypisz fakty z changelogu wskazanego wydania. **Kryterium punktu:** Lista pochodzi z changelogu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Przełóż je na język gracza, bez dopisywania korzyści. **Kryterium punktu:** Każde zdanie wraca do wpisu źródłowego.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż szkic do przeglądu, bez publikacji. **Kryterium punktu:** Żaden kanał zewnętrzny nie zostaje użyty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-release-manager-04 — Sprawdzenie istniejącego przebiegu budowy, cooka albo pakietu
+## P-release-manager-02 — Drafting the changelog of one release from existing sources
 
 - **Agent:** `release-manager`
-- **Skill:** `ue-build-package` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący zapis jednego przebiegu budowy, cooka albo pakowania (log, komenda, raport) dla wskazanego pinu 5.7.4 albo 5.8.4, oraz informacja o zgodzie na skrypt.
-- **Miejsce:** Wskazany w zadaniu istniejący log albo zapis komendy UBT / UAT.
-- **Kontekst:** Brak zgody na skrypt zostaje brakiem zgody. Kompilacja czeka na wybór linii silnika i na zgodę na skrypt.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Zweryfikuj
-- **Zakres:** Tylko wskazany przebieg: budowa, Live Coding, cook albo pakiet z linii poleceń opisanych w skillu (UBT, UAT BuildCookRun, pak/IoStore, przyrostowy cook z Zen). Poza zakresem: nowy przebieg bez zgody, publikacja, nowa platforma.
-- **Kryterium:** Werdykt potwierdza wynik istniejącego przebiegu albo stwierdza, że przebiegu nie wolno uruchomić bez zgody albo bez wybranej linii silnika. Żadna nowa komenda nie startuje sama.
-- **Duże zadanie:**
-  1. Odczytaj log albo zapis komendy i ustal pin silnika oraz typ przebiegu. **Kryterium punktu:** Pin jest 5.7.4 albo 5.8.4, albo werdykt to brak wyboru linii.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Zweryfikuj wynik wobec skilla, bez uruchamiania nowej budowy, jeśli nie ma zgody. **Kryterium punktu:** Brak zgody zatrzymuje skrypt. Wynik nie jest zgadywany.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz werdykt i ewentualne błędy z logu, bez poprawiania projektu. **Kryterium punktu:** Projekt i potoki zostają nietknięte w tym przebiegu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `changelog` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** Existing commits, sprint histories, or bug entries indicated for one release or milestone.
+- **Place:** An existing changelog-source record indicated in the task.
+- **Context:** An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Record
+- **Scope:** Only the indicated release. An internal version and, if the task asks for it, a player draft from the same source. Out of scope: publication, store notes, changes outside the source.
+- **Criterion:** The changelog contains only items from the input. The draft waits for confirmation before it is written to the release file.
+- **Large task:**
+  1. Collect the items of the indicated release from the existing sources. **Point criterion:** The set is closed on the input.
+     A failed point starts over. The next point waits.
+  2. Record the internal changelog and, on request, a player draft as well, without new facts. **Point criterion:** Every item has a source.
+     A failed point starts over. The next point waits.
+  3. Hand the draft to review, without publication and without overwriting the file without confirmation. **Point criterion:** Existing release files stay untouched until confirmation.
+     A failed point starts over. The next point waits.
 
-## P-release-manager-05 — Sprawdzenie ustawień jednej platformy docelowej
+## P-release-manager-03 — Preparation of a player note from the release changelog
 
 - **Agent:** `release-manager`
-- **Skill:** `ue-platform-targets` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Wskazana istniejąca platforma albo istniejący profil urządzenia oraz istniejące ustawienia projektu albo zapis SDK, jeśli są.
-- **Miejsce:** Wskazany w zadaniu istniejący plik profilu urządzenia, ustawień platformy albo notatki o SDK.
-- **Kontekst:** Piny zostają Unreal Engine 5.7.4 i 5.8.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazana platforma: profile urządzeń, przedziały pamięci, AutoSDK i `UE_SDKS_ROOT`, o ile są w skillu i w wejściu. Cele Windows ARM64/ARM64EC są oznaczone jako TYLKO 5.8.4 i wchodzą wyłącznie gdy zadanie wskazuje 5.8.4. Poza zakresem: nowa platforma bez zapisu, pakowanie, wymyślanie przewodników spoza skilla.
-- **Kryterium:** Raport potwierdza istniejące ustawienia wskazanej platformy albo oznacza braki. Żadna platforma nie zostaje dodana. ARM64 jest opisany tylko przy pinie 5.8.4.
-- **Duże zadanie:**
-  1. Spisz istniejące ustawienia wskazanej platformy i pin silnika. **Kryterium punktu:** Źródłem jest plik. Brak zapisu jest jawny.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź je wobec skilla. Jeśli pojawia się ARM64, oznacz to jako TYLKO 5.8.4. **Kryterium punktu:** Nie pojawiają się platformy spoza skilla i wejścia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez zmiany ustawień projektu. **Kryterium punktu:** Ustawienia zostają nietknięte do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `patch-notes` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing internal changelog of one release, indicated in the task.
+- **Place:** An existing changelog indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Restate
+- **Scope:** Only the indicated release, player language, facts from the changelog. Out of scope: marketing without a source, a crisis, publication.
+- **Criterion:** Every point of the note has a counterpart in the changelog. The note is not published in this run.
+- **Large task:**
+  1. List the facts from the changelog of the indicated release. **Point criterion:** The list comes from the changelog.
+     A failed point starts over. The next point waits.
+  2. Restate them in player language, without adding benefits. **Point criterion:** Every sentence traces back to a source entry.
+     A failed point starts over. The next point waits.
+  3. Hand the draft to review, without publication. **Point criterion:** No external channel is used.
+     A failed point starts over. The next point waits.
+
+## P-release-manager-04 — Check of an existing build, cook, or package run
+
+- **Agent:** `release-manager`
+- **Skill:** `ue-build-package` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing record of one build, cook, or package run (a log, a command, a report) for the indicated pin 5.7.4 or 5.8.4, and information about consent for a script.
+- **Place:** An existing log indicated in the task, or a record of a UBT / UAT command.
+- **Context:** Lack of consent for a script remains lack of consent. Compilation waits for the choice of an engine line and for consent for a script.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Verify
+- **Scope:** Only the indicated run: a build, Live Coding, a cook, or a package from the command lines described in the skill (UBT, UAT BuildCookRun, pak/IoStore, incremental cook with Zen). Out of scope: a new run without consent, publication, a new platform.
+- **Criterion:** The verdict confirms the result of the existing run, or states that the run must not be started without consent or without a chosen engine line. No new command starts by itself.
+- **Large task:**
+  1. Read the log or the command record and determine the engine pin and the run type. **Point criterion:** The pin is 5.7.4 or 5.8.4, or the verdict is that no line was chosen.
+     A failed point starts over. The next point waits.
+  2. Verify the result against the skill, without starting a new build if there is no consent. **Point criterion:** Lack of consent stops the script. The result is not guessed.
+     A failed point starts over. The next point waits.
+  3. Record the verdict and any errors from the log, without fixing the project. **Point criterion:** The project and the pipelines stay untouched in this run.
+     A failed point starts over. The next point waits.
+
+## P-release-manager-05 — Check of the settings of one target platform
+
+- **Agent:** `release-manager`
+- **Skill:** `ue-platform-targets` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An indicated existing platform or an existing device profile, and existing project settings or an SDK record, if any exist.
+- **Place:** An existing device-profile file, platform-settings file, or SDK note indicated in the task.
+- **Context:** Pins stay Unreal Engine 5.7.4 and 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated platform: device profiles, memory ranges, AutoSDK, and `UE_SDKS_ROOT`, insofar as they are in the skill and in the input. Windows ARM64/ARM64EC targets are marked ONLY 5.8.4 and enter only when the task indicates 5.8.4. Out of scope: a new platform without a record, packaging, inventing guides outside the skill.
+- **Criterion:** The report confirms the existing settings of the indicated platform or marks gaps. No platform is added. ARM64 is described only on pin 5.8.4.
+- **Large task:**
+  1. Record the existing settings of the indicated platform and the engine pin. **Point criterion:** The source is a file. A missing record is explicit.
+     A failed point starts over. The next point waits.
+  2. Check them against the skill. If ARM64 appears, mark it ONLY 5.8.4. **Point criterion:** No platforms appear outside the skill and the input.
+     A failed point starts over. The next point waits.
+  3. Record the report, without changing project settings. **Point criterion:** The settings stay untouched until confirmation.
+     A failed point starts over. The next point waits.

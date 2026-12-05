@@ -8,7 +8,7 @@ Schedule, scope, risks, cross-team coordination and change propagation
 ## Hierarchy
 - Reports to: `user`
 - Also consults: none
-- Direct reports: `community-manager`, `localization-lead`, `qa-lead`, `release-manager`, `wugiel`
+- Direct reports: `community-manager`, `localization-lead`, `qa-lead`, `release-manager`
 - Reviewed by (sign-off): `user`
 - Peer reviewer (lateral supervision): `technical-director`
 - Escalation path: `user`

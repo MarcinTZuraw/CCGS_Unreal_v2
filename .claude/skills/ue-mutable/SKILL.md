@@ -8,8 +8,8 @@ owners: [technical-artist, gameplay-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** technical-artist, gameplay-programmer
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** technical-artist, gameplay-programmer
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Mutable (Customizable Objects)
@@ -75,6 +75,37 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-metahuman-crowds`
 - `ue-chaos-cloth`
 
+## Execution pack: modules, Blueprint, data, Python, validation commandlets (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `CustomizableObject` (runtime API), `MutableRuntime`, `CustomizableObjectEditor`, `MutableTools`, `MutableValidation` | same | `Engine/Plugins/Mutable/Source/*/*.Build.cs` |
+| Blueprint on `UCustomizableObject` | `Compile`, `IsCompiled`, `CreateInstance`, `GetParameterCount`, `GetParameterName`, `GetParameterTypeByName`, `ContainsParameter`, `GetEnumParameterNumValues`, `GetEnumParameterValue`, `GetStateCount`, `GetStateName`, `GetComponentCount`, `GetComponentName`, parameter default getters | same plus `GetVectorParameterDefaultValue` | `CustomizableObject/Public/MuCO/CustomizableObject.h` |
+| Blueprint on `UCustomizableObjectInstance` | `SetObject`, `GetCustomizableObject`, `SetCurrentState`, `UpdateSkeletalMeshAsync`, `UpdateSkeletalMeshAsyncResult`, `SetRandomValues`, `SetDefaultValues`, `Clone`, typed `Get`/`Set...ParameterSelectedOption` for int, enum, float, bool, color, texture, skeletal mesh, material, transform; projector setters | adds `CopyParametersFromInstance`, `SetKeepOwnershipOfGeneratedResources`, external-type, vector and projector option getters and setters; removes `GetSkeletalMesh`, `GetNumComponents`, `ForEachAnimInstance`, `GetExtensionInstanceData` | `MuCO/CustomizableObjectInstance.h` |
+| Component data (`UCustomizableSkeletalComponent`) | `CustomizableObjectInstance`, `ComponentName`, `bSkipSetReferenceSkeletalMesh`, `bSkipSkipSetSkeletalMeshOnAttach` (typo in the engine name) | same, but the flag is `bSkipSetSkeletalMeshOnAttach`; adds `GetInstanceUsage` | `MuCO/CustomizableSkeletalComponent.h` |
+| Object data changed between pins | `bEnableClothing`, `bEnableMeshStreaming`, `bPreserveUserLODsOnFirstGeneration`, `bEnableAssetUserDataMerge` exist | those four are gone; `bUseLegacyLayouts` added | `MuCO/CustomizableObject.h` |
+| Engine automation tests | none | none | plugin sources |
+| Validation commandlets (`MutableValidation`) | `CustomizableObjectValidation` (`-CustomizableObject=`), `CustomizableObjectBulkValidation` (`-CustomizableObjectsSearchPath=`, `-SkipNonRootObjects=`), `COIBakingTest` (`-CustomizableObjectInstance=`), `COIBulkUpdateTest` (`-InstancesPackagePath=`), `CacheAssetRegistry` | same plus `COMultiPluginBulkValidation` (`-PluginsToScanForCOs=`); bulk validation has no `-SkipNonRootObjects=` | `MutableValidation/Private/MuV/*Commandlet.cpp` |
+| Data Validation hooks | `AssetValidator_CustomizableObjects`, `AssetValidator_ReferencedCustomizableObjects` | same | `MutableValidation/Private/MuV` |
+
+Test path: Mutable has no automation tests, so its test evidence is a validation commandlet run plus the project instance update. `tools/ue_run.py` has no commandlet subcommand; run `UnrealEditor-Cmd.exe <Project>.uproject -run=CustomizableObjectValidation -CustomizableObject=<object path> -unattended` from the engine path that `python tools/ue_engine_path.py` reports, and keep the log with its exit code. The asset validators also run inside `DataValidation` (on the allowlist).
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/CustomizableObject", "CustomizableObject")):
+    co = a.get_asset()
+    unreal.log("CCGS_MUTABLE_AUDIT pin={} object={} compiled={} child={} params={} states={} components={}".format(
+        pin, a.package_name, co.is_compiled(), co.is_child_object(), co.get_parameter_count(), co.get_state_count(), co.get_component_count()))
+```
+
+FAIL when a root object used by the game reports `compiled=False` in a cooked or packaged check, or `components=0`.
+
+Genre profiles: `.claude/docs/genres/genres.json` lists no genre system for this skill. The plugin assignment in `docs/WYMAGANIA-CCGS-UE-AAA.md` names `rpg`, `narrative_adventure`, `action_adventure`, `tpp_action` and `fighting` as candidates; a profile is adopted only when the design document of that genre names the character feature.
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -115,6 +146,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Feature status per pin is recorded
 - [ ] Measure generation time and memory per instance on target hardware.
 - [ ] On 5.7.4 dataless is Experimental - sign-off needed.
+- [ ] A Mutable validation commandlet ran on the active pin for every root Customizable Object the task touches, with log and exit code kept
+- [ ] Code and Blueprints use the instance API of the active pin (for example no `GetSkeletalMesh` on 5.8.4)
 
 ### 6. Availability per engine pin
 
@@ -131,10 +164,13 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - Plugin `MutableClothing` (Mutable Clothing): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `MutableDataflow` (Mutable Dataflow Extensions): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `MutableAssetUserData` (Mutable Asset User Data): present in 5.8.4; EnabledByDefault 5.8.4: true - enable it explicitly when it is not on by default.
+- 5.8.4: `UCustomizableObjectInstance::GetSkeletalMesh`, `GetNumComponents`, `ForEachAnimInstance` and `GetExtensionInstanceData` are gone; use the component-based getters.
+- Both pins: the component flag name differs (`bSkipSkipSetSkeletalMeshOnAttach` on 5.7.4, `bSkipSetSkeletalMeshOnAttach` on 5.8.4); set it through `SetSkipSetSkeletalMeshOnAttach`, which exists on both.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); facts are limited to the sources listed here and in the text above.
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#datalessmutable(experimental)
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#mutable
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Mutable/Source/CustomizableObject/Public/MuCO/CustomizableObject.h`, `CustomizableObjectInstance.h`, `CustomizableSkeletalComponent.h`, `Engine/Plugins/Mutable/Source/MutableValidation/Private/MuV/`.
 <!-- skill-contract:end -->

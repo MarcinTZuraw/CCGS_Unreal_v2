@@ -8,8 +8,8 @@ owners: [network-programmer, ue-replication-specialist]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** network-programmer, ue-replication-specialist
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** network-programmer, ue-replication-specialist
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Iris replication system
@@ -82,6 +82,24 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-replication-audit`
 - `ue-mover`
 
+## Execution pack: engine tests, project test, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Plugin module | `Iris` (one module) | same | `Engine/Plugins/Experimental/Iris/Iris.uplugin` |
+| Engine tests for Iris | 1078 test macros, registered as automation tests `Net.<Suite>.<Case>` | 1229 | `Engine/Plugins/Runtime/ReplicationSystemTestPlugin` (`NetworkAutomationTest.h` builds the name `"Net." #TestSuite "." #TestCase`) |
+| Test plugin descriptor | `ReplicationSystemTestPlugin`: `EnabledByDefault` false, module type `UncookedOnly` | same | `ReplicationSystemTestPlugin.uplugin` |
+
+`ReplicationSystemTestPlugin` is not on the `engine_plugins` allowlist. Running the engine tests means enabling it in the `.uproject`, and that is an owner decision: ask it with `python tools/ask.py ask` (section `architecture`) and do not enable the plugin before the answer. Until then the engine tests are NOT ASSESSED and the proof is the project test below.
+
+Project test (PIE, listen server and one client, or a Functional Test with two players): run the same map twice, once with `-UseIrisReplication=1` and once with `-UseIrisReplication=0`. The test reads one replicated property the design names on the server and on the client and logs:
+
+`CCGS_IRIS_TEST pin=<5.7.4|5.8.4> iris=<0|1> property=<name> server=<value> client=<value>`
+
+FAIL when `client` differs from `server` after the replication wait the test defines, or when the run with `iris=1` is missing. Compare bandwidth between the two runs as `Verify` above says.
+
+Genre profiles (from `.claude/docs/genres/genres.json`): `moba`, system "Fog of war and vision"; modifier `multiplayer_online`, system "Replication of genre systems (server authoritative)".
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -127,6 +145,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Run multiplayer automation/PIE with Iris on and off; compare bandwidth; 5.8 adds clearer protocol-mismatch errors and lifecycle warnings.
 - [ ] Status differs between release notes and doc banner on 5.8 - quote both in reviews.
 - [ ] On 5.7.4 it is Beta - sign-off required.
+- [ ] The project test logged `CCGS_IRIS_TEST` with `iris=1` and `iris=0`, and `client` equals `server` in both runs
+- [ ] The `Net.` engine tests were run only after the owner approved enabling `ReplicationSystemTestPlugin`; otherwise they are recorded as NOT ASSESSED
 
 ### 6. Availability per engine pin
 
@@ -140,6 +160,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: only what the 5.7.4 row states is available; a feature described only for 5.8 is NOT available on 5.7.4.
 - 5.8.4: status can differ from 5.7.4 (Experimental -> Beta -> Production Ready); use the 5.8.4 row, not the 5.7 docs.
 - Plugin `Iris` (Iris): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- Both pins: `ReplicationSystemTestPlugin` is not on the allowlist; enabling it to run `Net.*` tests without the owner's answer breaks the plugin rule.
+- Both pins: a `Net.` filter without the test plugin enabled finds no Iris tests; an empty run is NOT ASSESSED, not PASS.
 
 ### 8. Sources
 
@@ -150,4 +172,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/iris-replication-system-in-unreal-engine?application_version=5.7
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#iris(beta)
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#iris:production-readyreplicationsystem
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Experimental/Iris/Iris.uplugin`, `Engine/Plugins/Runtime/ReplicationSystemTestPlugin/ReplicationSystemTestPlugin.uplugin`, `Source/Private/NetworkAutomationTest.h`; repository `.claude/docs/genres/genres.json`, `project.yaml` `engine_plugins`.
 <!-- skill-contract:end -->

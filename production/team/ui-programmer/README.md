@@ -22,7 +22,7 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 
 ## Responsibility boundaries
 
-- **Forbidden** (`cpp-no-story-docs`): do not edit `design/narrative/`. Agent od C++ nie zmienia samodzielnie dokumentacji fabuły. Sens fabuły zostaje u narrative-director. Zmiana w kodzie, która rusza ten sens, idzie jako luka, nie jako edycja dokumentu.
+- **Forbidden** (`cpp-no-story-docs`): do not edit `design/narrative/`. A C++ agent does not change story documentation on their own. The meaning of the story stays with narrative-director. A code change that moves that meaning goes in as a gap, not as a document edit.
 - Effects on the whole project, including a refused write, go to `technical-director` (`production/impacts/_BOARD.md`).
 
 ## Workspace

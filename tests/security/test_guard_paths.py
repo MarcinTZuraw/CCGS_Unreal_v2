@@ -25,7 +25,7 @@ class G(unittest.TestCase):
         self.assertEqual(self.g("Read", file_path="/srv/private/a"), 2)
     def test_default_list_is_empty(self):
         shipped = [l for l in open(ROOT + "/.claude/security/protected-paths.txt", encoding="utf-8") if l.strip() and not l.lstrip().startswith("#")]
-        self.assertEqual(shipped, [], "domyślna lista chronionych lokalizacji musi być pusta (aplikacja bez powiązań z konkretnym komputerem)")
+        self.assertEqual(shipped, [], "the shipped protected-path list must be empty (the kit is not tied to one computer)")
         t = tempfile.mkdtemp()
         try:
             os.makedirs(t + "/.claude/security"); shutil.copy(ROOT + "/.claude/security/protected-paths.txt", t + "/.claude/security/")

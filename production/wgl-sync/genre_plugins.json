@@ -1,0 +1,205 @@
+{
+  "schema": "ccgs.wgl-genre-plugins/1",
+  "note": "Overlay only. CCGS genres.json and the 39-plugin allowlist stay source of truth. GameplayAbilities stays on the allowlist even if WGL leaves GAS off.",
+  "genres": [
+    {
+      "wgl_id": "fps",
+      "ccgs_id": "fps",
+      "in_catalogue": true,
+      "plugins": [
+        "EnhancedInput",
+        "GameplayCameras",
+        "Niagara",
+        "Metasound"
+      ],
+      "skipped_off_allowlist": [
+        "SignificanceManager"
+      ]
+    },
+    {
+      "wgl_id": "rpg",
+      "ccgs_id": "rpg",
+      "in_catalogue": true,
+      "plugins": [
+        "CommonUI",
+        "GameFeatures",
+        "StateTree",
+        "Metasound"
+      ],
+      "skipped_off_allowlist": [
+        "GameplayInteractionsModule",
+        "GameplayBehaviorSmartObjectsModule"
+      ]
+    },
+    {
+      "wgl_id": "platformer",
+      "ccgs_id": "platformer",
+      "in_catalogue": true,
+      "plugins": [
+        "EnhancedInput",
+        "MotionWarping",
+        "GameplayCameras"
+      ],
+      "skipped_off_allowlist": [
+        "AnimationWarpingRuntime"
+      ]
+    },
+    {
+      "wgl_id": "puzzle",
+      "ccgs_id": "puzzle",
+      "in_catalogue": true,
+      "plugins": [
+        "CommonUI"
+      ],
+      "skipped_off_allowlist": [
+        "GameplayInteractionsModule"
+      ]
+    },
+    {
+      "wgl_id": "survival",
+      "ccgs_id": "survival_horror",
+      "in_catalogue": true,
+      "plugins": [
+        "PCG",
+        "Water",
+        "Metasound"
+      ],
+      "skipped_off_allowlist": [
+        "Landmass",
+        "GameplayInteractionsModule"
+      ]
+    },
+    {
+      "wgl_id": "tower-defense",
+      "ccgs_id": null,
+      "in_catalogue": false,
+      "plugins": [
+        "PCG",
+        "Niagara",
+        "StateTree"
+      ],
+      "skipped_off_allowlist": [
+        "SignificanceManager"
+      ]
+    },
+    {
+      "wgl_id": "visual-novel",
+      "ccgs_id": "narrative_adventure",
+      "in_catalogue": true,
+      "plugins": [
+        "CommonUI",
+        "Metasound"
+      ],
+      "skipped_off_allowlist": []
+    },
+    {
+      "wgl_id": "roguelike",
+      "ccgs_id": "roguelike",
+      "in_catalogue": true,
+      "plugins": [
+        "GameFeatures",
+        "ModularGameplay",
+        "Niagara"
+      ],
+      "skipped_off_allowlist": []
+    },
+    {
+      "wgl_id": "card",
+      "ccgs_id": "card_deckbuilder",
+      "in_catalogue": true,
+      "plugins": [
+        "CommonUI",
+        "GameFeatures"
+      ],
+      "skipped_off_allowlist": []
+    }
+  ],
+  "slots": {
+    "EnhancedInput": {
+      "slot": "Content/Input",
+      "prefixes": [
+        "IA_",
+        "IMC_"
+      ]
+    },
+    "CommonUI": {
+      "slot": "Content/UI",
+      "prefixes": [
+        "WBP_",
+        "UI_",
+        "W_"
+      ]
+    },
+    "ModularGameplay": {
+      "slot": "Source",
+      "prefixes": []
+    },
+    "GameFeatures": {
+      "slot": "Plugins",
+      "prefixes": []
+    },
+    "Niagara": {
+      "slot": "Content/VFX",
+      "prefixes": [
+        "NS_"
+      ]
+    },
+    "ControlRig": {
+      "slot": "Content/Characters",
+      "prefixes": [
+        "CR_",
+        "SK_"
+      ]
+    },
+    "MotionWarping": {
+      "slot": "Content/Animations",
+      "prefixes": [
+        "AM_",
+        "A_"
+      ]
+    },
+    "PoseSearch": {
+      "slot": "Content/Animations",
+      "prefixes": [
+        "PSD_",
+        "A_"
+      ]
+    },
+    "GameplayCameras": {
+      "slot": "Content/Blueprints",
+      "prefixes": [
+        "BP_"
+      ]
+    },
+    "StateTree": {
+      "slot": "Content/AI",
+      "prefixes": [
+        "ST_"
+      ]
+    },
+    "Water": {
+      "slot": "Content/Maps",
+      "prefixes": []
+    },
+    "PCG": {
+      "slot": "Content/Maps",
+      "prefixes": [
+        "PCG_"
+      ]
+    },
+    "Metasound": {
+      "slot": "Content/Audio",
+      "prefixes": [
+        "MS_",
+        "S_"
+      ]
+    }
+  },
+  "skipped_off_allowlist": [
+    "AnimationWarpingRuntime",
+    "GameplayBehaviorSmartObjectsModule",
+    "GameplayInteractionsModule",
+    "Landmass",
+    "SignificanceManager"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CCGS: attach VS Code",
+      "type": "shell",
+      "command": "python tools/vsc_attach.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "none"
+    },
+    {
+      "label": "CCGS: generate UE VS Code files",
+      "type": "shell",
+      "command": "python tools/vsc_attach.py --ue --no-open",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CCGS: studio desk",
+      "type": "shell",
+      "command": "python tools/ccgs_desk.py --root . --no-browser",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "CCGS: Unreal chain (dry-run)",
+      "type": "shell",
+      "command": "python tools/ue_run.py --json chain --dry-run",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CCGS: engine path",
+      "type": "shell",
+      "command": "python tools/ue_engine_path.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

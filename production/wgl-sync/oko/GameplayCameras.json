@@ -1,0 +1,710 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "GameplayCameras",
+  "function_count": 117,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UCameraRigInstanceFunctions",
+      "function": "IsValid",
+      "header": "CameraRigInstanceID.h"
+    },
+    {
+      "n": 2,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "ActivateCameraDirector",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 3,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "DeactivateCameraDirector",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 4,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "RunCameraDirector",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 5,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "AddChildEvaluationContext",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 6,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "RemoveChildEvaluationContext",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 7,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "RunChildCameraDirector",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 8,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "ActivatePersistentBaseCameraRig",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 9,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "ActivatePersistentGlobalCameraRig",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 10,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "ActivatePersistentVisualCameraRig",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 11,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "DeactivatePersistentBaseCameraRig",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 12,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "DeactivatePersistentGlobalCameraRig",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 13,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "DeactivatePersistentVisualCameraRig",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 14,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "ActivateCameraRig",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 15,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "ActivateCameraRigViaProxy",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 16,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "ResolveCameraRigProxy",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 17,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "FindEvaluationContextOwnerActor",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 18,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "GetInitialContextResult",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 19,
+      "class": "UBlueprintCameraDirectorEvaluator",
+      "function": "GetConditionalContextResult",
+      "header": "BlueprintCameraDirector.h"
+    },
+    {
+      "n": 20,
+      "class": "UActivateCameraRigFunctions",
+      "function": "ActivatePersistentBaseCameraRig",
+      "header": "ActivateCameraRigFunctions.h"
+    },
+    {
+      "n": 21,
+      "class": "UActivateCameraRigFunctions",
+      "function": "ActivatePersistentGlobalCameraRig",
+      "header": "ActivateCameraRigFunctions.h"
+    },
+    {
+      "n": 22,
+      "class": "UActivateCameraRigFunctions",
+      "function": "ActivatePersistentVisualCameraRig",
+      "header": "ActivateCameraRigFunctions.h"
+    },
+    {
+      "n": 23,
+      "class": "UBlueprintCameraEvaluationDataFunctionLibrary",
+      "function": "MakeCameraEvaluationData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 24,
+      "class": "UBlueprintCameraEvaluationDataFunctionLibrary",
+      "function": "GetCameraPose",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 25,
+      "class": "UBlueprintCameraEvaluationDataFunctionLibrary",
+      "function": "SetCameraPose",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 26,
+      "class": "UBlueprintCameraEvaluationDataFunctionLibrary",
+      "function": "BlendCameraEvaluationData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 27,
+      "class": "UBlueprintCameraEvaluationDataFunctionLibrary",
+      "function": "SetDefaultCameraRigParameters",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 28,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetBooleanCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 29,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetInteger32CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 30,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetFloatCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 31,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetDoubleCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 32,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetVector2CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 33,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetVector3CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 34,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetVector4CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 35,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetRotatorCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 36,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "GetTransformCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 37,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetBooleanCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 38,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetInteger32CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 39,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetFloatCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 40,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetDoubleCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 41,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetVector2CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 42,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetVector3CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 43,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetVector4CameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 44,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetRotatorCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 45,
+      "class": "UBlueprintCameraVariableTableFunctionLibrary",
+      "function": "SetTransformCameraVariable",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 46,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "GetNameData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 47,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "GetStringData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 48,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "GetEnumData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 49,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "GetStructData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 50,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "GetObjectData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 51,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "GetClassData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 52,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "SetNameData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 53,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "SetStringData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 54,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "SetEnumData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 55,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "SetStructData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 56,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "SetObjectData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 57,
+      "class": "UBlueprintCameraContextDataTableFunctionLibrary",
+      "function": "SetClassData",
+      "header": "BlueprintCameraEvaluationDataRef.h"
+    },
+    {
+      "n": 58,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "GetTransform",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 59,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "GetEffectiveFieldOfView",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 60,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "GetSensorAspectRatio",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 61,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "GetAimRay",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 62,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "GetAimDir",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 63,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "GetTarget",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 64,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "GetTargetAtDistance",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 65,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "SetTransform",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 66,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "MakeCameraPoseFromCameraComponent",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 67,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "MakeCameraPoseFromCineCameraComponent",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 68,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "SetLocation",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 69,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "SetRotation",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 70,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "SetTargetDistance",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 71,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "SetFieldOfView",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 72,
+      "class": "UBlueprintCameraPoseFunctionLibrary",
+      "function": "SetFocalLength",
+      "header": "BlueprintCameraPose.h"
+    },
+    {
+      "n": 73,
+      "class": "UCameraRigParameterInterop",
+      "function": "GetCameraParameter",
+      "header": "CameraRigParameterInterop.h"
+    },
+    {
+      "n": 74,
+      "class": "UCameraRigParameterInterop",
+      "function": "SetCameraParameter",
+      "header": "CameraRigParameterInterop.h"
+    },
+    {
+      "n": 75,
+      "class": "UCameraRigParameterInteropLibrary",
+      "function": "MakeLiteralVector",
+      "header": "CameraRigParameterInterop.h"
+    },
+    {
+      "n": 76,
+      "class": "UCameraRigParameterInteropLibrary",
+      "function": "MakeLiteralVector3f",
+      "header": "CameraRigParameterInterop.h"
+    },
+    {
+      "n": 77,
+      "class": "UCameraRigParameterInteropLibrary",
+      "function": "MakeLiteralVector2D",
+      "header": "CameraRigParameterInterop.h"
+    },
+    {
+      "n": 78,
+      "class": "UCameraRigParameterInteropLibrary",
+      "function": "MakeLiteralRotator",
+      "header": "CameraRigParameterInterop.h"
+    },
+    {
+      "n": 79,
+      "class": "UCameraRigParameterInteropLibrary",
+      "function": "MakeLiteralLinearColor",
+      "header": "CameraRigParameterInterop.h"
+    },
+    {
+      "n": 80,
+      "class": "UGameplayCameraComponentBase",
+      "function": "ActivateCameraForPlayerIndex",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 81,
+      "class": "UGameplayCameraComponentBase",
+      "function": "ActivateCameraForPlayerController",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 82,
+      "class": "UGameplayCameraComponentBase",
+      "function": "DeactivateCamera",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 83,
+      "class": "UGameplayCameraComponentBase",
+      "function": "GetInitialResult",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 84,
+      "class": "UGameplayCameraComponentBase",
+      "function": "GetConditionalResult",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 85,
+      "class": "UGameplayCameraComponentBase",
+      "function": "GetEvaluatedCameraRotation",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 86,
+      "class": "UGameplayCameraComponentBase",
+      "function": "ActivatePersistentBaseCameraRig",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 87,
+      "class": "UGameplayCameraComponentBase",
+      "function": "ActivatePersistentGlobalCameraRig",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 88,
+      "class": "UGameplayCameraComponentBase",
+      "function": "ActivatePersistentVisualCameraRig",
+      "header": "GameplayCameraComponentBase.h"
+    },
+    {
+      "n": 89,
+      "class": "UGameplayCameraParameterSetterComponent",
+      "function": "StartParameterSetters",
+      "header": "GameplayCameraParameterSetterComponent.h"
+    },
+    {
+      "n": 90,
+      "class": "UGameplayCameraParameterSetterComponent",
+      "function": "StopParameterSetters",
+      "header": "GameplayCameraParameterSetterComponent.h"
+    },
+    {
+      "n": 91,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "StealPlayerController",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 92,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "ReleasePlayerController",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 93,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "ActivatePersistentBaseCameraRig",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 94,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "ActivatePersistentGlobalCameraRig",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 95,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "ActivatePersistentVisualCameraRig",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 96,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "StartGlobalCameraModifierRig",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 97,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "StartVisualCameraModifierRig",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 98,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "StopCameraModifierRig",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 99,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "StartCameraShakeAsset",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 100,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "IsCameraShakeAssetPlaying",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 101,
+      "class": "AGameplayCamerasPlayerCameraManager",
+      "function": "StopCameraShakeAsset",
+      "header": "GameplayCamerasPlayerCameraManager.h"
+    },
+    {
+      "n": 102,
+      "class": "UGameplayCameraSystemComponent",
+      "function": "ActivateCameraSystemForPlayerIndex",
+      "header": "GameplayCameraSystemComponent.h"
+    },
+    {
+      "n": 103,
+      "class": "UGameplayCameraSystemComponent",
+      "function": "ActivateCameraSystemForPlayerController",
+      "header": "GameplayCameraSystemComponent.h"
+    },
+    {
+      "n": 104,
+      "class": "UGameplayCameraSystemComponent",
+      "function": "IsCameraSystemActiveForPlayController",
+      "header": "GameplayCameraSystemComponent.h"
+    },
+    {
+      "n": 105,
+      "class": "UGameplayCameraSystemComponent",
+      "function": "DeactivateCameraSystem",
+      "header": "GameplayCameraSystemComponent.h"
+    },
+    {
+      "n": 106,
+      "class": "UGameplayCameraSystemComponent",
+      "function": "StartGlobalCameraModifierRig",
+      "header": "GameplayCameraSystemComponent.h"
+    },
+    {
+      "n": 107,
+      "class": "UGameplayCameraSystemComponent",
+      "function": "StartVisualCameraModifierRig",
+      "header": "GameplayCameraSystemComponent.h"
+    },
+    {
+      "n": 108,
+      "class": "UGameplayCameraSystemComponent",
+      "function": "StopCameraModifierRig",
+      "header": "GameplayCameraSystemComponent.h"
+    },
+    {
+      "n": 109,
+      "class": "UGameplayControlRotationComponent",
+      "function": "ActivateControlRotationManagementForPlayerIndex",
+      "header": "GameplayControlRotationComponent.h"
+    },
+    {
+      "n": 110,
+      "class": "UGameplayControlRotationComponent",
+      "function": "ActivateControlRotationManagementForPlayerController",
+      "header": "GameplayControlRotationComponent.h"
+    },
+    {
+      "n": 111,
+      "class": "UGameplayControlRotationComponent",
+      "function": "DeactivateControlRotationManagement",
+      "header": "GameplayControlRotationComponent.h"
+    },
+    {
+      "n": 112,
+      "class": "UBlueprintCameraNodeEvaluator",
+      "function": "FindEvaluationContextOwnerActor",
+      "header": "BlueprintCameraNode.h"
+    },
+    {
+      "n": 113,
+      "class": "UBlueprintCameraNodeEvaluator",
+      "function": "GetCurrentCameraPose",
+      "header": "BlueprintCameraNode.h"
+    },
+    {
+      "n": 114,
+      "class": "UBlueprintCameraNodeEvaluator",
+      "function": "SetCurrentCameraPose",
+      "header": "BlueprintCameraNode.h"
+    },
+    {
+      "n": 115,
+      "class": "UBlueprintCameraNodeEvaluator",
+      "function": "SetDefaultOwningCameraRigParameters",
+      "header": "BlueprintCameraNode.h"
+    },
+    {
+      "n": 116,
+      "class": "UBlueprintCameraNodeEvaluator",
+      "function": "GetPlayerController",
+      "header": "BlueprintCameraNode.h"
+    },
+    {
+      "n": 117,
+      "class": "UBlueprintCameraNodeEvaluator",
+      "function": "GetCameraPose",
+      "header": "BlueprintCameraNode.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

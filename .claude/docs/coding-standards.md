@@ -18,6 +18,16 @@
   per engine: `.claude/docs/run-and-observe.md`. Not waived at
   `qa.level: minimal` — tests are, the look is not.
 
+## Unreal gameplay C++ (5.7.4 and 5.8.4)
+
+Reflected gameplay state uses the engine types. Checked in the installed trees on 2026-11-29. Container choice is the skill `ue-core-types-and-containers`.
+
+- A sequence is a `TArray`, a lookup is a `TMap`, a membership test is a `TSet`. Before a known number of pushes, call `Reserve` (`Engine/Source/Runtime/Core/Public/Containers/Array.h`, 5.7.4 line 3016, 5.8.4 line 3268).
+- A `UObject` member is a `TObjectPtr` (`Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectPtr.h`, 5.7.4 line 475, 5.8.4 line 507). It is not a `std::shared_ptr`.
+- Shared ownership of a non-`UObject` uses `TSharedPtr` or `TSharedRef`. `Engine/Source/Runtime/Core/Public/Templates/SharedPointer.h` says shared pointers are not compatible with UObject classes (5.7.4 line 84, 5.8.4 line 85) and that this type exists instead of `std::shared_ptr` (5.7.4 line 104, 5.8.4 line 105).
+- `std::vector`, `std::string` and `std::shared_ptr` are not the reflected containers. Do not put them on gameplay state the engine has to see.
+- Loading a package on 5.7.4 is refused off the game thread: `UObjectGlobals.cpp` line 1739, `Objects and Packages can only be loaded from the game thread`. That `checkf` is not in the 5.8.4 file. On both pins, saving a transactional object checks `IsInGameThread()` (`SaveToTransactionBuffer`, 5.7.4 line 3374, 5.8.4 line 3220), and reconstructing a `UObject` off the game thread hits `GC lock can only be acquired on the game thread` (5.7.4 line 3766, 5.8.4 line 3644).
+
 # Design Document Standards
 
 - All design docs use Markdown

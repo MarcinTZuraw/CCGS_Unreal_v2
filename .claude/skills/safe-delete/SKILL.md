@@ -1,8 +1,8 @@
 ---
 name: safe-delete
-description: "Bezpieczne „usuwanie” plików i katalogów — PRZENOSI je do _DO_USUNIECIA/ w projekcie (z manifestem), zamiast kasować. Kosz i trwałe usunięcie wykonuje wyłącznie użytkownik. MUST use when files or folders must be removed from the project."
+description: "Safe "deletion" of files and directories — MOVES them into _DO_USUNIECIA/ in the project (with a manifest), instead of deleting. The Recycle Bin and permanent deletion are done only by the user. MUST use when files or folders must be removed from the project."
 owners: [devops-engineer, producer]
-argument-hint: "<ścieżka> [<ścieżka>...] [reason:<powód>]"
+argument-hint: "<path> [<path>...] [reason:<reason>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash(mkdir *), Bash(mv *), Bash(git mv *), Bash(git status *), Bash(python tools/locks.py *), Bash(python3 tools/locks.py *), Bash(py tools/locks.py *)
 model: sonnet
@@ -10,19 +10,19 @@ model: sonnet
 
 # Safe Delete
 
-Zastępuje `rm`, `del`, `Remove-Item`, `rd`, `git clean` (zablokowane przez `.claude/hooks/guard-paths.py` i reguły `deny`). **Nigdy nie kasuje.** Nie opróżnia Kosza, nie dotyka lokalizacji z `.claude/security/protected-paths.txt` (jeśli lista nie jest pusta).
+Replaces `rm`, `del`, `Remove-Item`, `rd`, `git clean` (blocked by `.claude/hooks/guard-paths.py` and the `deny` rules). **It never deletes.** It does not empty the Recycle Bin and does not touch locations in `.claude/security/protected-paths.txt` (if the list is not empty).
 
-## Kroki
-1. **Walidacja.** Każda ścieżka musi: leżeć wewnątrz projektu (po normalizacji, bez `..`, bez dowiązań wychodzących poza projekt), istnieć, nie być `.git/`, `_DO_USUNIECIA/`, `.claude/` ani katalogiem głównym projektu. Naruszenie → odmów i wyjaśnij.
-2. **Blokady.** `python tools/locks.py status <ścieżka>`: jeśli trzyma ją inny agent — nie ruszaj, napisz do właściciela (`team.py msg`).
-3. **Zgoda.** Pokaż listę (ścieżka, rozmiar/liczba plików, czy śledzone przez git) i zapytaj: „May I move these to `_DO_USUNIECIA/<RRRR-MM-DD_HHMM>/`?”. Pominięte pytanie to nie odpowiedź — czekaj.
-4. **Przeniesienie.** `mkdir -p _DO_USUNIECIA/<stamp>/<katalog-względny>` a potem `mv` (lub `git mv` dla plików śledzonych, by historia była czytelna). Zachowaj względną strukturę katalogów.
-5. **Manifest.** Dopisz do `_DO_USUNIECIA/<stamp>/MANIFEST.md`: data, agent, powód, lista „stara ścieżka → nowa ścieżka”, jak cofnąć (`mv` z powrotem).
-6. **Raport.** Co przeniesiono, gdzie, jak cofnąć. Przypomnij: *trwałe usunięcie `_DO_USUNIECIA/` robi wyłącznie użytkownik, ręcznie.*
+## Steps
+1. **Validation.** Every path must: lie inside the project (after normalization, no `..`, no links that leave the project), exist, and not be `.git/`, `_DO_USUNIECIA/`, `.claude/`, or the project root. A violation → refuse and explain.
+2. **Locks.** `python tools/locks.py status <path>`: if another agent holds it — do not touch it, write to the owner (`team.py msg`).
+3. **Consent.** Show the list (path, size/file count, whether git tracks it) and ask: "May I move these to `_DO_USUNIECIA/<YYYY-MM-DD_HHMM>/`?". A skipped question is not an answer — wait.
+4. **Move.** `mkdir -p _DO_USUNIECIA/<stamp>/<relative-directory>` then `mv` (or `git mv` for tracked files, so history stays readable). Keep the relative directory structure.
+5. **Manifest.** Append to `_DO_USUNIECIA/<stamp>/MANIFEST.md`: date, agent, reason, list "old path → new path", how to undo (`mv` back).
+6. **Report.** What was moved, where, how to undo. Remind: *permanent deletion of `_DO_USUNIECIA/` is done only by the user, by hand.*
 
-## Reguły
-- Nigdy nie usuwaj zawartości `_DO_USUNIECIA/`. Nigdy nie wywołuj poleceń z listy deny w obejściu (np. przez `python -c "shutil.rmtree"`, `os.remove`, `find -delete`).
-- Sklejone/zbiorcze żądania (np. „wyczyść projekt”) — odmów i poproś o jawną listę ścieżek.
+## Rules
+- Never delete the contents of `_DO_USUNIECIA/`. Never call commands from the deny list as a bypass (for example through `python -c "shutil.rmtree"`, `os.remove`, `find -delete`).
+- Bundled/bulk requests (for example "clean the project") — refuse and ask for an explicit list of paths.
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -36,12 +36,12 @@ You MUST use this skill when files or folders must be removed from the project.
 ### 2. Mandatory steps (in order)
 
 1. Read the inputs this skill names (project files, GDDs, sprint or team files) from disk; anything missing is logged with `python tools/ask.py` or `/gap-fill`, never guessed.
-2. Walidacja. Każda ścieżka musi: leżeć wewnątrz projektu (po normalizacji, bez `..`, bez dowiązań wychodzących poza projekt), istnieć, nie być `.git/`, ...
-3. Blokady. `python tools/locks.py status <ścieżka>`: jeśli trzyma ją inny agent — nie ruszaj, napisz do właściciela (`team.py msg`).
-4. Zgoda. Pokaż listę (ścieżka, rozmiar/liczba plików, czy śledzone przez git) i zapytaj: „May I move these to `_DO_USUNIECIA/<RRRR-MM-DD_HHMM>/`?”. ...
-5. Przeniesienie. `mkdir -p _DO_USUNIECIA/<stamp>/<katalog-względny>` a potem `mv` (lub `git mv` dla plików śledzonych, by historia była czytelna). ...
-6. Manifest. Dopisz do `_DO_USUNIECIA/<stamp>/MANIFEST.md`: data, agent, powód, lista „stara ścieżka → nowa ścieżka”, jak cofnąć (`mv` z powrotem).
-7. Raport. Co przeniesiono, gdzie, jak cofnąć. Przypomnij: *trwałe usunięcie `_DO_USUNIECIA/` robi wyłącznie użytkownik, ręcznie.*
+2. Validation. Every path must: lie inside the project (after normalization, no `..`, no links that leave the project), exist, and not be `.git/`, ...
+3. Locks. `python tools/locks.py status <path>`: if another agent holds it — do not touch it, write to the owner (`team.py msg`).
+4. Consent. Show the list (path, size/file count, whether git tracks it) and ask: "May I move these to `_DO_USUNIECIA/<YYYY-MM-DD_HHMM>/`?". ...
+5. Move. `mkdir -p _DO_USUNIECIA/<stamp>/<relative-directory>` then `mv` (or `git mv` for tracked files, so history stays readable). ...
+6. Manifest. Append to `_DO_USUNIECIA/<stamp>/MANIFEST.md`: date, agent, reason, list "old path → new path", how to undo (`mv` back).
+7. Report. What was moved, where, how to undo. Remind: *permanent deletion of `_DO_USUNIECIA/` is done only by the user, by hand.*
 8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
 
 You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.

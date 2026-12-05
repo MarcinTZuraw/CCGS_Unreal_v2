@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""PreToolUse guard (Bash|PowerShell|Read|Write|Edit|MultiEdit|Glob|Grep): twarde reguły bezpieczeństwa.
-Blokuje (exit 2, komunikat na stderr):
-  1. odwołania do chronionych lokalizacji (.claude/security/protected-paths.txt; domyślnie PUSTA lista) w ścieżkach i poleceniach,
-     po normalizacji (\\ -> /, .., \\\\?\\, /mnt/<litera>, /<litera>/, %-zmienne nie są rozwijane);
-  2. polecenia kasujące: Remove-Item/ri, del/erase, rd/rmdir, rimraf, Clear-RecycleBin, shell:RecycleBin, $Recycle.Bin,
-     robocopy /MIR|/PURGE, git clean, git checkout -- ., git restore ., git branch -D, rm -r/-f (warianty).
-Zamiast kasować: skill /safe-delete (przenosi do _DO_USUNIECIA/). Blokady logowane do production/session-state/security.log.
-Tryb: CCGS_GUARD=off wyłącza (tylko dla testów). Awaria parsowania payloadu => exit 0 (fail-open), ale zapis w logu."""
+"""PreToolUse guard (Bash|PowerShell|Read|Write|Edit|MultiEdit|Glob|Grep): hard security rules.
+Blocks (exit 2, message on stderr):
+  1. references to protected locations (.claude/security/protected-paths.txt; EMPTY list by default) in paths and commands,
+     after normalization (\\ -> /, .., \\\\?\\, /mnt/<drive>, /<drive>/, %-variables are not expanded);
+  2. destructive commands: Remove-Item/ri, del/erase, rd/rmdir, rimraf, Clear-RecycleBin, shell:RecycleBin, $Recycle.Bin,
+     robocopy /MIR|/PURGE, git clean, git checkout -- ., git restore ., git branch -D, rm -r/-f (variants).
+Instead of deleting: skill /safe-delete (moves into _DO_USUNIECIA/). Blocks are logged to production/session-state/security.log.
+Mode: CCGS_GUARD=off disables it (tests only). Payload parse failure => exit 0 (fail-open), but the failure is written to the log."""
 import json, os, re, sys, time
 
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
@@ -95,10 +95,10 @@ def main():
     for k, v in texts:
         base = v
         if k in ("file_path", "path", "notebook_path") and not re.match(r"^([a-z]:|/|\\\\)", v, re.I):
-            base = os.path.join(ROOT, v)  # relatywna ścieżka: rozwiąż względem projektu
+            base = os.path.join(ROOT, v)  # relative path: resolve against the project
         h = hits_protected(base, plist) or hits_protected(v, plist)
         if h:
-            msg = "ZABLOKOWANE (guard-paths): odwołanie do chronionej lokalizacji '%s' w %s. Zgoda użytkownika wymagana poza sesją agenta." % (h, k)
+            msg = "BLOCKED (guard-paths): reference to protected location '%s' in %s. User consent is required outside the agent session." % (h, k)
             log("BLOCK protected=%s tool=%s %s=%r" % (h, tool, k, v[:200]))
             print(msg, file=sys.stderr)
             return 2
@@ -106,13 +106,13 @@ def main():
     if isinstance(cmd, str):
         if re.search(r"\bgit\b[^;&|]*\bbranch\b[^;&|]*\s(-[a-zA-Z]*D[a-zA-Z]*|-df|-fd|--delete\s+--force|--force\s+--delete|-d\s+-f|-f\s+-d)(\s|$)", cmd):
             log("BLOCK destructive=git branch -D tool=%s cmd=%r" % (tool, cmd[:200]))
-            print("ZABLOKOWANE (guard-paths): git branch -D / wymuszone kasowanie gałęzi. Użyj `git branch -d` (bezpieczne) lub poproś użytkownika.", file=sys.stderr)
+            print("BLOCKED (guard-paths): git branch -D / forced branch deletion. Use `git branch -d` (safe) or ask the user.", file=sys.stderr)
             return 2
         c = norm(cmd)
         for rx, name in DESTRUCTIVE:
             if re.search(rx, c):
                 log("BLOCK destructive=%s tool=%s cmd=%r" % (name, tool, cmd[:200]))
-                print("ZABLOKOWANE (guard-paths): polecenie kasujące/destrukcyjne (%s). Użyj /safe-delete (przeniesienie do _DO_USUNIECIA/); Kosz opróżnia wyłącznie użytkownik." % name, file=sys.stderr)
+                print("BLOCKED (guard-paths): destructive command (%s). Use /safe-delete (move into _DO_USUNIECIA/); only the user empties the Recycle Bin." % name, file=sys.stderr)
                 return 2
     return 0
 

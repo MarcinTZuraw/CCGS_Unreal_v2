@@ -26,13 +26,13 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT_FILES = [
     "tools/locks.py", "tools/team.py", "tools/team-init.py", "tools/test_locks.py", "tools/toolchain.py", "tools/test_toolchain.py",
     "tools/step.py", "tools/gate_precheck.py", "tools/test_step.py", "tools/test_gate_precheck.py", "tools/test_concurrency.py", "tools/ask.py", "tools/test_ask.py",
-    "tools/agent_mech.py", "tools/wgl.py",
+    "tools/agent_mech.py",
     "tools/boundaries.py", "tools/memory_levels.py", "tools/governance.py", "tools/data_order.py",
     "tools/test_boundaries.py", "tools/test_memory_levels.py", "tools/test_governance.py",
     ".claude/rules/responsibility-boundaries.md",
     "production/team/boundaries.json", "production/team/departments.json",
     "production/impacts/README.md", "production/agreements/README.md", "production/memory/README.md",
-    "production/truth/README.md", "production/truth/approval.json", "production/tasks/README.md", "production/wugiel/README.md",
+    "production/truth/README.md", "production/truth/approval.json", "production/tasks/README.md",
     "PROJECT_TRUTH.md",
     ".claude/hooks/lock-guard.sh", ".claude/hooks/team-start.sh", ".claude/rules/team-protocol.md", ".claude/rules/toolchain-protocol.md", "production/toolchain.json",
     "docs/TEAM-SYSTEM.md", "docs/TEAM-SYSTEM-SPEC.md", "docs/TASK-CARD.md",
@@ -64,9 +64,7 @@ ALLOW = ["Bash(python tools/team.py *)", "Bash(python tools/locks.py *)", "Bash(
          # v1.3.0 draft: the question register is called before every question to the producer (no prompt for it)
          "Bash(python tools/ask.py *)", "Bash(py tools/ask.py *)", "PowerShell(python tools/ask.py *)", "PowerShell(py tools/ask.py *)",
          # mechanical agent duties (spec 23): read-only, run before the LLM step
-         "Bash(python tools/agent_mech.py *)", "Bash(py tools/agent_mech.py *)", "PowerShell(python tools/agent_mech.py *)", "PowerShell(py tools/agent_mech.py *)",
-         # local bridge bridge (spec 24): never starts the game
-         "Bash(python tools/wgl.py *)", "Bash(py tools/wgl.py *)", "PowerShell(python tools/wgl.py *)", "PowerShell(py tools/wgl.py *)"]
+         "Bash(python tools/agent_mech.py *)", "Bash(py tools/agent_mech.py *)", "PowerShell(python tools/agent_mech.py *)", "PowerShell(py tools/agent_mech.py *)",]
 
 
 def build_deny():
@@ -113,10 +111,10 @@ Every agent has a workspace `production/team/<agent>/` (role, authority, reports
 `/peer-review`, log missing data with `/gap-fill`, see `/team-status` and `/lock-status`.
 Rules: `.claude/rules/team-protocol.md`. Spec: `docs/TEAM-SYSTEM-SPEC.md`. User doc: `docs/TEAM-SYSTEM.md`.
 **Before any task:** `python tools/step.py status --strict`, `python tools/step.py validate`, `python tools/gate_precheck.py step --agent <you>`; any non-zero exit = stop, report what is missing, log a gap. `step.py ok` needs proof (`--files`, `--evidence` or `--verify "<cmd>"`). Handoffs are task cards (`docs/TASK-CARD.md`).
-**Questions, not guesses / Pytania zamiast zgadywania:** missing or unclear data = one specific question to the producer via `python tools/ask.py find|ask` (register `production/questions/<section>.md`; reuse an existing answer).
-**No invention / Zakaz wymyślania:** create only what the task card and existing design docs/assets define; never invent roles, mechanics, content or assets or bring them from outside the project - log a gap and escalate; refuse a card whose output is outside the project.
+**Questions, not guesses:** missing or unclear data = one specific question to the producer via `python tools/ask.py find|ask` (register `production/questions/<section>.md`; reuse an existing answer).
+**No invention:** create only what the task card and existing design docs/assets define; never invent roles, mechanics, content or assets or bring them from outside the project - log a gap and escalate; refuse a card whose output is outside the project.
 C++ agents do not edit `design/narrative/`. `ai-programmer` does not edit audio paths without a grant from `audio-director` (`python tools/team.py boundary`). `technical-director` reads the effect on the whole project: `python tools/team.py boundary impacts`.
-Approved facts live in `PROJECT_TRUTH.md` (`python tools/team.py truth check`). WuGieL reports to the directorate, not to programmers. Fill a gap only with `--source`.
+Approved facts live in `PROJECT_TRUTH.md` (`python tools/team.py truth check`). Fill a gap only with `--source`.
 Writes under `production/{team,journal,handoffs,reviews,gaps,questions,memory,locks}/` made through these tools need no separate approval prompt.
 """
 AG_START, AG_END = "<!-- team-system:start -->", "<!-- team-system:end -->"

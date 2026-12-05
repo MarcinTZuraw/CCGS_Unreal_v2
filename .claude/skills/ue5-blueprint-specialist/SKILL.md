@@ -21,7 +21,7 @@ source: CCGS_Unreal_v2
 
 > **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
 
-Pakiet procedury dla grafów Blueprint. Nie tworzy zasobu, którego nie ma w projekcie.
+Procedure package for Blueprint graphs. It does not create an asset that is not in the project.
 
 ## Availability per engine pin
 
@@ -30,18 +30,18 @@ Pakiet procedury dla grafów Blueprint. Nie tworzy zasobu, którego nie ma w pro
 | UE 5.7.4 | Epic page "Blueprints Visual Scripting" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.7)). 1 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
 | UE 5.8.4 | Epic page "Blueprints Visual Scripting" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)). 5.8: local variables can no longer reuse a member variable name (5.8 release notes; see references/blueprints-guide.md). 1 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); project/example names excluded, no engine identifier missing. |
 
-## Procedura
+## Procedure
 
-1. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`, jeśli masz Bash. Bez Basha przeczytaj plik i nie traktuj rozjazdu skrótu jako faktu.
-2. Weź wzorzec z [references/blueprints-guide.md](references/blueprints-guide.md) i skilla `ue-bp-cpp-boundary`. Czytaj je, gdy układasz graf. Nie wymyślaj assetu.
-3. Pokaż zmianę grafu i poczekaj na zgodę użytkownika, zanim zapiszesz `Content/Blueprints/`.
-4. Zgodę na skrypt i kompilację sprawdź skryptem `scripts/consent.py`, gdy Bash jest dostępny. Bez Basha przeczytaj `Plugins/UnrealClaude/Source/UnrealClaude/Public/UnrealClaudeSettings.h` i potwierdź `bAutoApproveScripts = false`. Szczegóły: [references/consent.md](references/consent.md).
-5. Kod C++, którego graf potrzebuje, idzie do właściciela C++ (`ue5-cpp-programmer`). Nie dokładaj cichej klasy.
-6. Brak opisu zachowania to luka, nie nowy węzeł.
+1. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check` if you have Bash. Without Bash read the file and do not treat a hash mismatch as a fact.
+2. Take the pattern from [references/blueprints-guide.md](references/blueprints-guide.md) and the skill `ue-bp-cpp-boundary`. Read them when you lay out a graph. Do not invent an asset.
+3. Show the graph change and wait for the user's consent before you write `Content/Blueprints/`.
+4. Check consent for a script and a compile with `scripts/consent.py` when Bash is available. Without Bash read `Plugins/UnrealClaude/Source/UnrealClaude/Public/UnrealClaudeSettings.h` and confirm `bAutoApproveScripts = false`. Details: [references/consent.md](references/consent.md).
+5. C++ the graph needs goes to the C++ owner (`ue5-cpp-programmer`). Do not add a silent class.
+6. A missing behavior description is a gap, not a new node.
 
-## Czego ten pakiet nie robi
+## What this package does not do
 
-Nie włącza auto-approve. Nie odkrywa `execute_script` ani `run_console_command`. Nie zmienia pinów (UE 5.7.4 i UE 5.8.4).
+It does not turn on auto-approve. It does not expose `execute_script` or `run_console_command`. It does not change the pins (UE 5.7.4 and UE 5.8.4).
 
 ## Merged knowledge (2026-11-16)
 
@@ -59,12 +59,12 @@ You MUST use this skill when Blueprint classes, graphs, interfaces or dispatcher
 ### 2. Mandatory steps (in order)
 
 1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
-2. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`, jeśli masz Bash. Bez Basha przeczytaj plik i nie traktuj rozjazdu skrótu ...
-3. Weź wzorzec z [references/blueprints-guide.md](references/blueprints-guide.md) i skilla `ue-bp-cpp-boundary`. Czytaj je, gdy układasz graf. Nie ...
-4. Pokaż zmianę grafu i poczekaj na zgodę użytkownika, zanim zapiszesz `Content/Blueprints/`.
-5. Zgodę na skrypt i kompilację sprawdź skryptem `scripts/consent.py`, gdy Bash jest dostępny. Bez Basha przeczytaj ...
-6. Kod C++, którego graf potrzebuje, idzie do właściciela C++ (`ue5-cpp-programmer`). Nie dokładaj cichej klasy.
-7. Brak opisu zachowania to luka, nie nowy węzeł.
+2. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check` if you have Bash. Without Bash read the file and do not treat a hash mismatch ...
+3. Take the pattern from [references/blueprints-guide.md](references/blueprints-guide.md) and the skill `ue-bp-cpp-boundary`. Read them when you lay out a graph. Do not ...
+4. Show the graph change and wait for the user's consent before you write `Content/Blueprints/`.
+5. Check consent for a script and a compile with `scripts/consent.py` when Bash is available. Without Bash read ...
+6. C++ the graph needs goes to the C++ owner (`ue5-cpp-programmer`). Do not add a silent class.
+7. A missing behavior description is a gap, not a new node.
 8. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
 
 You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.

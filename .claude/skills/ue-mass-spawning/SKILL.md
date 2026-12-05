@@ -8,7 +8,7 @@ owners: [systems-designer, world-builder, tools-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official Mass / ZoneGraph / Smart Objects / StateTree plugin and engine-module trees of the installed 5.7.4 and 5.8.4 engines. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official Mass / ZoneGraph / Smart Objects / StateTree plugin and engine-module trees of the installed 5.7.4 and 5.8.4 engines. No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** Technical Designer (entity configs and spawners). Complements `ue-mass-ai`.
 
@@ -40,6 +40,40 @@ Write a required entity minimum and a cap before launch. Run `UnrealEditor-Cmd` 
 ## Verdict
 
 Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and evidence.
+
+## Execution pack: modules, Blueprint, data, Python, engine tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Plugin modules (`MassGameplay`) | `MassActors`, `MassCommon`, `MassEQS`, `MassGameplayDebug`, `MassGameplayEditor`, `MassGameplayExternalTraits`, `MassGameplayTestSuite`, `MassLOD`, `MassMovement`, `MassMovementEditor`, `MassReplication`, `MassRepresentation`, `MassSimulation`, `MassSmartObjects`, `MassSpawner`, `MassSignals` | same without `MassSignals` (moved to engine module `Engine/Source/Runtime/Mass/MassSignals`), plus `MassCharacterTrajectory` | `Engine/Plugins/Runtime/MassGameplay/Source/*/*.Build.cs` |
+| Config data | `UMassEntityConfigAsset::Config` (`FMassEntityConfig`: `Parent`, `Traits`) | same | `MassSpawner/Public/MassEntityConfigAsset.h` |
+| Spawner data (`AMassSpawner`) | `Count`, `EntityTypes`, `SpawnDataGenerators`, `SpawningCountScale` | same | `MassSpawner/Public/MassSpawner.h` |
+| Blueprint on `AMassSpawner` | `DoSpawning`, `DoDespawning`, `ScaleSpawningCount`, `GetCount`, `GetSpawningCountScale`, `ClearTemplates`, `UnloadConfig`, `DEBUG_Spawn`, `DEBUG_Clear` | same | `MassSpawner.h` |
+| Engine automation tests | 5 `System.Mass.EntityTemplate.*` (`Empty`, `Trivial`, `Composition`, `Modification`, `BatchSetMissingFragment`) | the same plus 11 `System.Mass.CharacterTrajectory.*` | `MassGameplayTestSuite` |
+
+A project `Build.cs` that names `MassSignals` must find it on both pins; on 5.8.4 it is an engine module, so the name stays the same but the plugin no longer provides it.
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/MassSpawner", "MassEntityConfigAsset")):
+    cfg = a.get_asset().get_editor_property("config")
+    parent = cfg.get_editor_property("parent")
+    unreal.log("CCGS_MASS_CONFIG pin={} config={} traits={} parent={}".format(
+        pin, a.package_name, len(cfg.get_editor_property("traits")), parent.get_name() if parent else "NONE"))
+actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+spawners = [x for x in actors if isinstance(x, unreal.MassSpawner)]
+unreal.log("CCGS_MASS_SPAWNERS pin={} spawners={} counts={}".format(pin, len(spawners), [s.get_editor_property("count") for s in spawners]))
+```
+
+FAIL when a config used by a spawner has `traits=0` and no parent.
+
+Engine tests on the pin: `python tools/ue_run.py test --filter System.Mass.EntityTemplate` (5 on both pins) and, on 5.8.4 only, `--filter System.Mass.CharacterTrajectory` (11). The wider filter `System.Mass` also runs the engine suite `MassEntityTestSuite` (`Engine/Source/Developer/MassEntityTestSuite`), so its count is not the plugin's. The project test is a PIE run that spawns the design count and logs it with the spawn time against `ue-mass-perf-budgets`.
+
+Genre profile (from `.claude/docs/genres/genres.json`): `strategy`, system "Units, pathfinding and crowds"; `ue-mass-ai` also serves `sim_management` "Simulated agents with needs".
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -85,6 +119,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Headless used `DoSpawning`, not `DEBUG_Spawn`
 - [ ] Entity min/max were written before launch
 - [ ] 5.7.4 used `-RenderOffScreen`
+- [ ] Engine tests `System.Mass.EntityTemplate` (and `System.Mass.CharacterTrajectory` on 5.8.4) were run on the active pin with the expected counts
+- [ ] Every config used by a spawner shows traits or a parent in the Python audit or editor
 
 ### 6. Availability per engine pin
 
@@ -98,10 +134,13 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: `-nullrhi` can abort before `BeginPlay` spawning. `DEBUG_Spawn` will not exist in a non-editor target.
 - 5.8.4: do not use 5.8-only `UMassCreatedBySpawnerTrait` / `FMassCreatedBySpawner` on a 5.7 config.
 - Both pins: `ScaleSpawningCount` multiplies configured counts; stacking it with `SpawnDensityMultiplier` without writing both values makes `GetCount()` incomparable. A spawner that has not streamed in on a World Partition map reports zero — that is a streaming issue (`ue-mass-world-partition`), not a failed trait.
+- 5.7.4: the `System.Mass.CharacterTrajectory.*` tests and the `MassCharacterTrajectory` module do not exist.
+- 5.8.4: `MassSignals` is no longer a module of the `MassGameplay` plugin; it is an engine module under `Engine/Source/Runtime/Mass`.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 MassGameplay / MassCrowd trees on 2026-11-17.
 - `Engine/Plugins/Runtime/MassGameplay/Source/MassSpawner/Public/MassSpawner.h`
 - Official cvars in Mass AI / Mass Crowd sources: `ai.mass.scalability.SpawnDensityMultiplier`, `ai.mass.ForceSpawn`, `ai.mass.ForceDespawn`, `ai.mass.ResetSpawning`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/MassGameplay/Source/MassSpawner/Public/MassEntityConfigAsset.h`, `MassSpawner.h`, `Source/MassGameplayTestSuite`; 5.8.4 `Engine/Source/Runtime/Mass/MassSignals/MassSignals.Build.cs`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

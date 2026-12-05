@@ -8,7 +8,7 @@ owners: [network-programmer, engine-programmer, gameplay-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (Niagara, Iris, NetworkPrediction, ReplicationGraph, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (Niagara, Iris, NetworkPrediction, ReplicationGraph, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** Networking (official NetworkPrediction plugin; Beta, EnabledByDefault false on both pins). Complements `ue-iris-replication` (Iris enablement), `ue-replication-audit`, and `ue-mover` (movement; may mention prediction).
 
@@ -44,6 +44,23 @@ Fill the bracketed tokens. The contract below still wins: emit the proof line, h
 
 1. `On pin <5.7.4|5.8.4>, attach UNetworkPredictionComponent to <ACTOR> using ENetworkPredictionTickingPolicy <POLICY>. Emit CCGS_NIANET NETPRED components=<int> ticking=<name> and FAIL if components is 0. Do not invent INetworkPredictionModelDef. Do not require UNetworkPredictionPhysicsComponent on 5.8.4.`
 2. `Do not treat FNetworkPredictionData_Client (Character Movement) as this plugin.`
+
+## Execution pack: tests, network emulation, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Plugin module | `NetworkPrediction` (one module) | same | `Engine/Plugins/Runtime/NetworkPrediction` |
+| Engine automation tests | none in `NetworkPrediction` and none in `NetworkPredictionExtras` | none | plugin sources (no `IMPLEMENT_*_AUTOMATION_TEST`, spec or `TEST_CASE_NAMED`) |
+| `NetworkPredictionExtras` | Beta, `EnabledByDefault` false, modules `NetworkPredictionExtras`, `NetworkPredictionExtrasLatentLoad`; not on the allowlist | same | `NetworkPredictionExtras.uplugin` |
+| Network emulation console commands | `NetEmulation.PktEmulationProfile <Off\|Average\|Bad\|BufferBloat>`, `NetEmulation.Off`, `NetEmulation.DropAnyUnreliable` | same | `Engine/Source/Runtime/Engine/Private/Net/NetEmulationHelper.cpp`; profiles in `Engine/Config/BaseEngine.ini` `[PacketSimulationProfile.*]` |
+
+There is no engine test to run. The proof is a project test: PIE with a listen server and one client (or a Functional Test with two players), first without emulation, then after `NetEmulation.PktEmulationProfile Bad`. The test moves the predicted actor along the same input sequence and logs the final server and client positions:
+
+`CCGS_NIANET_TEST pin=<5.7.4|5.8.4> profile=<Off|Bad> components=<int> server_pos=<x,y,z> client_pos=<x,y,z> error_cm=<float>`
+
+FAIL when `components` is 0 or `error_cm` is above the limit the design names. Without a written limit the verdict is NOT ASSESSED. Packet emulation tests in general belong to `ue-rep-network-emulation-tests`.
+
+Genre profiles (from `.claude/docs/genres/genres.json`): `fighting`, system "Online versus with rollback (optional)"; modifier `multiplayer_online`, system "Prediction".
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -92,6 +109,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] CMC `FNetworkPredictionData_Client` was not counted
 - [ ] 5.7.4 editor hosts used `-RenderOffScreen` (no `-nullrhi`)
 - [ ] `CCGS_NIANET NETPRED` is present
+- [ ] The project test logged `CCGS_NIANET_TEST` for profile `Off` and for profile `Bad`, and `error_cm` stays within the limit the design names
+- [ ] The report states that NetworkPrediction has no engine automation tests on either pin, so no engine test count is claimed
 
 ### 6. Availability per engine pin
 
@@ -105,10 +124,12 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: physics component may be used; still do not invent `INetworkPredictionModelDef`.
 - 5.8.4: do not require `UNetworkPredictionPhysicsComponent`.
 - Both pins: enabling Iris (`ue-iris-replication`) is not this proof.
+- Both pins: `NetworkPredictionExtras` is Beta and not on the allowlist; do not enable it to borrow sample code.
+- Both pins: running the prediction test only without emulation proves nothing about correction; the `Bad` profile run is required.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 engine trees on 2026-11-17.
 - `Engine/Plugins/Runtime/NetworkPrediction` headers for `UNetworkPredictionComponent`, `FNetworkPredictionProxy`, `UNetworkPredictionWorldManager`.
-
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/NetworkPrediction`, `Engine/Plugins/Runtime/NetworkPredictionExtras/NetworkPredictionExtras.uplugin`, `Engine/Source/Runtime/Engine/Private/Net/NetEmulationHelper.cpp`, `Engine/Config/BaseEngine.ini`; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

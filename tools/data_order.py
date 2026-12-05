@@ -785,7 +785,7 @@ def stale_artifacts(root, pipe=None):
 # ---------------------------------------------------------------- handoff cards (team.py) and stage gates
 CTX_KEYS = {"stage": "stage", "etap": "stage", "scenario version": "version", "wersja scenariusza": "version",
             "scenario ids": "ids", "id scenariusza": "ids", "artifacts": "artifacts", "artefakty": "artifacts"}
-CTX_RE = re.compile(r"^\s*[-*]?\s*([A-Za-zżźćńółęąśŻŹĆĄŚĘŁÓŃ ]+?)(?:\s*/\s*[A-Za-zżźćńółęąśŻŹĆĄŚĘŁÓŃ ]+?)?\s*:\s*(.+?)\s*$")
+CTX_RE = re.compile(r"^\s*[-*]?\s*([A-Za-z ]+?)(?:\s*/\s*[A-Za-z ]+?)?\s*:\s*(.+?)\s*$")
 
 
 def parse_fm(text):

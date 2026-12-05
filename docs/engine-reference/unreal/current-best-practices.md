@@ -30,11 +30,17 @@ no compiled game module), then run the automation tests with the editor. Epic
 recommends building `<Project>Editor` rather than `UnrealEditor`, so the modules
 the `.uproject` disables stay disabled. Give the project as an absolute path.
 
-| Step | Windows | Linux | macOS |
+Paths are relative to the engine root. The editor path is the one UnrealBuildTool records in `Engine/Source/Programs/UnrealBuildTool/System/HotReload.cs` (5.7.4 lines 379–390, 5.8.4 lines 362–373): Win64 appends `.exe`, Mac is `UnrealEditor.app/Contents/MacOS/UnrealEditor`, Linux is `UnrealEditor` with no extension. A Development editor keeps the base name `UnrealEditor`. Any other configuration inserts `-<Platform>-<Configuration>`.
+
+| Step | Windows | Linux, on a Linux machine | macOS, on a Mac |
 |------|---------|-------|-------|
-| Build the editor target | `Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.exe <Project>Editor Win64 Development -Project="<abs>/<Project>.uproject"` | `Engine/Build/BatchFiles/Linux/Build.sh <Project>Editor Linux Development -Project="<abs>/<Project>.uproject"` | `Engine/Build/BatchFiles/Mac/Build.sh <Project>Editor Mac Development -Project="<abs>/<Project>.uproject"` |
-| Editor executable for a command-line run | `Engine/Binaries/Win64/UnrealEditor-Cmd.exe` | `Engine/Binaries/Linux/UnrealEditor` | **NOT SOURCEABLE** — Epic documents only the `Engine/Binaries/Mac/UnrealEditor.app` bundle, not a command-line editor inside it |
-| Packaged build | `Engine/Binaries/DotNET/AutomationTool/AutomationTool.exe BuildCookRun … -platform=Win64` | `Engine/Build/BatchFiles/RunUAT.sh BuildCookRun … -platform=Linux` | `Engine/Build/BatchFiles/RunUAT.sh BuildCookRun … -platform=Mac` |
+| Build the editor target | `Engine/Build/BatchFiles/Build.bat <Project>Editor Win64 Development -Project="<abs>/<Project>.uproject" -WaitMutex` | `Engine/Build/BatchFiles/Linux/Build.sh <Project>Editor Linux Development -Project="<abs>/<Project>.uproject"` | `Engine/Build/BatchFiles/Mac/Build.sh <Project>Editor Mac Development -Project="<abs>/<Project>.uproject"` |
+| Editor for a command-line run | `Engine/Binaries/Win64/UnrealEditor-Cmd.exe` | `Engine/Binaries/Linux/UnrealEditor` | `Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor` |
+| Packaged build | `Engine/Build/BatchFiles/RunUAT.bat BuildCookRun … -platform=Win64` | `Engine/Build/BatchFiles/RunUAT.sh BuildCookRun … -platform=Linux` | `Engine/Build/BatchFiles/RunUAT.sh BuildCookRun … -platform=Mac` |
+
+A Windows machine cross-compiles a Linux target with `Build.bat <Target> Linux Development`. That does not start the Linux editor. `RunUBT.sh` on a Linux host sources `Engine/Build/BatchFiles/Linux/SetupEnvironment.sh`, and on a Mac host sources `Engine/Build/BatchFiles/Mac/SetupEnvironment.sh`.
+
+Checked on the installed launcher trees, 2026-11-29 (`python tools/ue_desktop_hosts.py`): both 5.7.4 and 5.8.4 contain `Mac/Build.sh`, `RunUAT.sh` and `RunUBT.sh`. The Linux batch directory in both trees contains only `dpkg-query.tps`. `Linux/Build.sh` and `Linux/SetupEnvironment.sh` are not there. Neither tree contains `UnrealEditor.app` or `Binaries/Linux/UnrealEditor`. 5.7.4 has no `Engine/Binaries/Linux` directory. 5.8.4 has that directory and it holds debug symbols, not the editor binary. The editors in the Linux and Mac columns were not launched.
 
 The automation arguments are the same on every platform:
 `"<abs>/<Project>.uproject" -ExecCmds="Automation RunTests <Project>.; Quit" -unattended -RenderOffScreen -muteaudio -stdout -FullStdOutLogOutput`. Never `-nullrhi`: the 5.7.4 editor asserts "Null assigned to TNotNull" under it.
@@ -44,15 +50,14 @@ The automation arguments are the same on every platform:
 Only one `Automation` run request is allowed per `-ExecCmds`, and `-testexit=` is
 legacy.
 
-The Windows column was run on UE 5.7. The Linux and macOS columns come from
-Epic's documentation and forum answers by Epic staff (sources below); Epic never
-prints the full Linux test line, so it is assembled from the executable and the
-platform-neutral arguments.
+The Windows column was run on UE 5.7. The Linux and macOS editor paths are the
+HotReload.cs paths above. Epic's docs name the same binaries and do not print
+the full Linux test line, so the test arguments stay the platform-neutral ones.
 
 Sources:
 - Build.sh on Linux and Mac, platform names — *Create an Installed Build*: https://dev.epicgames.com/documentation/en-us/unreal-engine/create-an-installed-build-of-unreal-engine?application_version=5.7
 - `RunUBT.sh <Target> [Linux|Mac] Development` — *Unreal Insights*: https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.7
-- `Engine/Binaries/Linux/UnrealEditor`, `Engine/Binaries/Mac/UnrealEditor.app` — *Onboarding Licensees*: https://dev.epicgames.com/documentation/en-us/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.7 and *Linux Development Quickstart*: https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-quickstart-for-unreal-engine?application_version=5.7
+- `Engine/Binaries/Linux/UnrealEditor`, `Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor` — HotReload.cs in both installed trees, and *Onboarding Licensees*: https://dev.epicgames.com/documentation/en-us/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.7 and *Linux Development Quickstart*: https://dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-quickstart-for-unreal-engine?application_version=5.7
 - `-nullrhi`, `-unattended`, `-stdout`, `-ExecCmds` — *Command-Line Arguments Reference*: https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-command-line-arguments-reference?application_version=5.7
 - Running tests from the command line — *Run Automation Tests*: https://dev.epicgames.com/documentation/en-us/unreal-engine/run-automation-tests-in-unreal-engine?application_version=5.7 ; result lines and exit code — *Review Test Results*: https://dev.epicgames.com/documentation/en-us/unreal-engine/review-test-results-in-unreal-engine?application_version=5.7
 - `RunUAT.sh` from `Engine/Build/BatchFiles` on Mac/Linux — *Unreal Automation Tool Overview*: https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-automation-tool-overview-for-unreal-engine?application_version=5.7

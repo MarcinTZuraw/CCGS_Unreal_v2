@@ -8,7 +8,7 @@ owners: [ue-umg-specialist, ui-programmer, tools-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (UMG, Slate, SlateCore, CommonUI, ModelViewViewModel, localization commandlets, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, 2026-11-17) written from identifier checks in the official 5.7.4 and 5.8.4 engine trees (UMG, Slate, SlateCore, CommonUI, ModelViewViewModel, localization commandlets, and the official plugins named in the body). No text was copied from unlicensed skill collections. Facts not present on the active pin are left out (`NOT SOURCEABLE`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 > **Role:** UMG specialist (official MVVM view models and widget views). Complements `ue-umg-commonui` (which only asks you to confirm the plugin) and leaves CommonUI activation proofs to `ue-ui-commonui-actions`.
 
@@ -40,6 +40,31 @@ FAIL if the line is missing, if `views` is 0, if `viewmodels` is 0, if `bound` i
 | `UMVVMViewModelBase`, `UMVVMView`, `UMVVMGameSubsystem` | available | available |
 | Plugin `MVVMToolset` | absent | available, experimental |
 
+
+## Execution pack: engine tests, project test, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules | `ModelViewViewModel`, `ModelViewViewModelBlueprint`, `ModelViewViewModelEditor`, `ModelViewViewModelDebugger`, `ModelViewViewModelDebuggerEditor`, `ModelViewViewModelAssetSearch` | same | `Engine/Plugins/Runtime/ModelViewViewModel/Source/*/*.Build.cs` |
+| Engine automation tests | 4: `System.Plugins.MVVM.BindingExecution`, `BindingHelper`, `FieldValueChanged`, `GetNotifyBindingInfoFromFieldPath` | same 4 | plugin test sources; the prefix `System.Plugins.MVVM` exists only in this plugin |
+
+Engine tests on the pin: `python tools/ue_run.py test --filter System.Plugins.MVVM` (4 tests). They prove the binding machinery, not the project's view models.
+
+Project test: an Automation test that creates the project view model, sets each field the widget binds to and checks that the field-changed broadcast fired, then logs:
+
+`CCGS_MVVM_TEST pin=<5.7.4|5.8.4> viewmodel=<class> fields=<int> notified=<int>`
+
+FAIL when `notified` is lower than `fields` (a setter that skips `UE_MVVM_SET_PROPERTY_VALUE` or `UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED` from `MVVMViewModelBase.h` leaves the widget stale).
+
+Genre profiles (from `.claude/docs/genres/genres.json`):
+
+| Genre | System |
+|---|---|
+| `rpg` | Menus: inventory, character, quest log |
+| `sim_management` | Overlays and data UI |
+| `metroidvania` | Map with fog reveal and markers |
+| `card_deckbuilder` | Card UI: drag and target |
+| `moba` | HUD: ability bar, minimap, scoreboard, shop |
 
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
@@ -86,6 +111,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] `MVVMToolset` was not required on 5.7.4
 - [ ] 5.7.4 host used `-RenderOffScreen` (no `-nullrhi`)
 - [ ] `CCGS_UI MVVM` is present and above the written floor
+- [ ] Engine tests `System.Plugins.MVVM` were run on the active pin (4 tests)
+- [ ] The project test logged `CCGS_MVVM_TEST` and `notified` equals `fields` for every view model the widgets use
 
 ### 6. Availability per engine pin
 
@@ -99,10 +126,12 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - 5.7.4: asking for `MVVMToolset` is a pin miss. The runtime plugin is still Beta; write that in the verdict.
 - 5.8.4: `MVVMToolset` remains experimental and off by default; do not silently enable it.
 - Both pins: a comment in `ue-umg-commonui` that MVVM is preferred is not a `CCGS_UI MVVM` proof.
+- Both pins: the 4 engine tests pass even when a project setter never broadcasts; only the project test catches that.
+- Both pins: a filter wider than `System.Plugins.MVVM` (for example `System.Plugins`) runs tests of other plugins and inflates the count.
 
 ### 8. Sources
 
 - CCGS-authored skill (this repository); provenance `wlasny_PP`. Identifier checks in the official 5.7.4 and 5.8.4 engine trees on 2026-11-17.
 - `Engine/Plugins/Runtime/ModelViewViewModel/ModelViewViewModel.uplugin`, `Public/ViewModel/MVVMViewModelBase.h`, `Private/MVVMGameSubsystem.cpp`. 5.8-only: `Engine/Plugins/Experimental/Toolsets/MVVMToolset/`.
-
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Runtime/ModelViewViewModel/Source` (module `Build.cs` files and test sources); repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

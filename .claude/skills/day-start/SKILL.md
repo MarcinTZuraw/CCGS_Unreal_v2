@@ -17,6 +17,10 @@ Identity: `as:<agent>` argument, else your own agent name, else `producer`. Call
 
 ## Steps
 
+0. **Launch gate.** Run `python tools/td_launch.py allow-start`. Then `python tools/ccgs_load.py check --agent ME` (exit 3 = wait; do not stack another agent on Unreal). Non-zero td-launch: if ME is not
+   `technical-director`, STOP and say studio START waits for that post's web research
+   and update. If ME is `technical-director`, WebSearch then `td_launch.py research` and
+   `update` before the rest of this skill.
 1. **Refresh state.** Run `python tools/locks.py gc` (drops expired locks; it does not hand a lock to whoever was waiting), `python tools/team.py memory`
    (rebuilds `production/memory/previous-day.md` from the latest journal before today) and `python tools/team.py briefing ME`
    (writes `production/memory/briefing/ME.md`: personal memory, team memory, project memory).

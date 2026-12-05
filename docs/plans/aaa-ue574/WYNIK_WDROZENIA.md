@@ -1,40 +1,40 @@
-# Wynik wdrożenia: usprawnienia CCGS dla UE 5.7.4
+# Deployment result: CCGS improvements for UE 5.7.4
 
-Stan na 2026-11-07, 08:30 (UTC+1). Repozytorium: gałąź `ccgs-aaa-ue574-20261107`, bez commitów.
+Status on 2026-11-07, 08:30 (UTC+1). Repository: branch `ccgs-aaa-ue574-20261107`, no commits.
 
-**Najważniejsze:** w repo są narzędzia diagnostyczne i kontrolne oraz opisy ich użycia w lokalnych skillach. Nie są to certyfikaty jakości AAA, wydajności, poprawności prawnej ani działania w UE. Żadne narzędzie nie zostało uruchomione razem z Unreal Engine na tym komputerze. Brak danych zawsze oznacza `NOT ASSESSED`, nigdy PASS.
+**The important part:** the repo has diagnostic and check tools, and descriptions of how to use them in local skills. They are not certificates of AAA quality, performance, legal correctness, or behavior in UE. No tool was run together with Unreal Engine on this computer. Missing data always means `NOT ASSESSED`, never PASS.
 
-## Co jest dostępne
+## What is available
 
-| Obszar | Narzędzie (start: `python -B <plik> --help`) | Co faktycznie robi | Czego NIE robi |
+| Area | Tool (start: `python -B <file> --help`) | What it actually does | What it does NOT do |
 |---|---|---|---|
-| 1. Walidacja assetów | `tools/ue_data_validation.py` (`run --dry-run`, `parse --log`, `check-metadata`) | Przygotowuje polecenie commandletu DataValidation, parsuje gotowy log, sprawdza dostarczone metadane meshy (nazwy, sloty materiałów, referencja szkieletu) w zakresie `/Game/CCGSTest` | Nie daje PASS jakości assetów; validator nie jest zarejestrowany w UE; brak kalibracji na prawdziwym projekcie |
-| 1b. Eksport metadanych | `tools/ue_metadata_export.py` (adapter do uruchomienia wewnątrz edytora UE, nie samodzielne CLI), `tools/mesh_metadata.py` | Odczyt metadanych bez zmiany assetów | Prawdziwy eksport z UE niewykonany |
-| 2. Kompilacja BP/ABP | `tools/ue_bp_compile_report.py` (`parse --log --json`, `run --dry-run --json`) | Diagnostyka logu kompilacji | Nigdy nie zwraca „kompilacja PASS”; liczba rekordów ≠ liczba skompilowanych assetów |
-| 3. Wydajność (CSV) | `tools/perf_csv_check.py --csv … --profile …` | Ocena dostarczonej próbki CSV wobec jawnego profilu | Brak zatwierdzonych budżetów projektu; przykładowy profil jest wyłączony; brak integracji z PerfReportTool |
-| 4. Pochodzenie assetów | `tools/asset_provenance.py --root …` lub `tools/third_party_check.py --root … --assets` | Inwentarz `Content/` i `SourceArt/` wobec `docs/ASSET_PROVENANCE.csv` i dowodów | Werdykt prawny zawsze `NOT ASSESSED`; rejestr projektu jest pusty (tylko nagłówek) |
-| 5. Import (Interchange) | `tools/ue_import_manifest.py` (`validate`, `plan`, `diff`); biblioteka `tools/ue_fixture_import.py` i `tools/ue_interchange_adapter.py` (wywoływane z edytora, bez własnego CLI) | Planowanie i porównanie deklaracji importu; eksperymentalny importer wyłącznie dla izolowanego statycznego fixture (jeden mesh glTF, jeden materiał) | Nie importuje meshy szkieletowych, wag, rigów, ABP, animacji ani LOD; nie uruchamia UE; działanie w UE 5.7.4/Windows niezweryfikowane |
+| 1. Asset validation | `tools/ue_data_validation.py` (`run --dry-run`, `parse --log`, `check-metadata`) | Prepares the DataValidation commandlet command, parses a ready log, checks supplied mesh metadata (names, material slots, skeleton reference) in the `/Game/CCGSTest` range | Does not give PASS for asset quality; the validator is not registered in UE; no calibration on a real project |
+| 1b. Metadata export | `tools/ue_metadata_export.py` (an adapter to run inside the UE editor, not a standalone CLI), `tools/mesh_metadata.py` | Reads metadata without changing assets | A real export from UE was not done |
+| 2. BP/ABP compile | `tools/ue_bp_compile_report.py` (`parse --log --json`, `run --dry-run --json`) | Compile-log diagnostics | Never returns "compile PASS"; the record count is not the count of compiled assets |
+| 3. Performance (CSV) | `tools/perf_csv_check.py --csv … --profile …` | Scores a supplied CSV sample against an explicit profile | No approved project budgets; the example profile is off; no PerfReportTool integration |
+| 4. Asset origin | `tools/asset_provenance.py --root …` or `tools/third_party_check.py --root … --assets` | Inventory of `Content/` and `SourceArt/` against `docs/ASSET_PROVENANCE.csv` and evidence | The legal verdict is always `NOT ASSESSED`; the project registry is empty (header only) |
+| 5. Import (Interchange) | `tools/ue_import_manifest.py` (`validate`, `plan`, `diff`); libraries `tools/ue_fixture_import.py` and `tools/ue_interchange_adapter.py` (called from the editor, no CLI of their own) | Plans and compares import declarations; an experimental importer only for an isolated static fixture (one glTF mesh, one material) | Does not import skeletal meshes, weights, rigs, ABPs, animations, or LODs; does not start UE; behavior on UE 5.7.4/Windows is unverified |
 
-Opisy użycia są w: `tools/*.md` (kontrakty narzędzi), skillach `.claude/skills/ue-asset-pipeline`, `smoke-check`, `ue-build-package`, `perf-profile`, `ue-insights-profile`, nowym `ue-import-interchange` oraz w komentarzu w `project.yaml`. Wszystkie te dodatki są opcjonalne i nie tworzą nowych bramek build/release.
+Usage descriptions are in: `tools/*.md` (tool contracts), the skills `.claude/skills/ue-asset-pipeline`, `smoke-check`, `ue-build-package`, `perf-profile`, `ue-insights-profile`, the new `ue-import-interchange`, and a comment in `project.yaml`. All of these additions are optional and do not create new build/release gates.
 
-## Sprawdzone na tym komputerze (tylko CLI na syntetycznych danych testowych)
+## Checked on this computer (CLI only, on synthetic test data)
 
-- `third_party_check.py --assets`: good → 0 PASS (techniczny), unregistered → 1 FAIL, empty → 3 NOT ASSESSED. Działanie bez flagi jest takie samo jak wcześniej.
+- `third_party_check.py --assets`: good → 0 PASS (technical), unregistered → 1 FAIL, empty → 3 NOT ASSESSED. Behavior without the flag is the same as before.
 - `ue_import_manifest.py`:
   - `--help` → 0;
-  - `diff` identycznych list → 0, zmienionych → 1;
-  - `validate` → 0 („DECLARATIONS PREPARED”, nic nie wykonano);
-  - `plan` → 3 NOT ASSESSED. Dane testowe zawierają ścieżkę i czas z innego środowiska, więc wynik jest zgodny z oczekiwaniem. Nie jest to błąd ani PASS.
-- Testy jednostkowe (313) przechodzą w środowisku Linux z atrapą UE. Na tym komputerze nie były uruchamiane i nie stanowią certyfikatu Windows/UE.
+  - `diff` of identical lists → 0, of changed lists → 1;
+  - `validate` → 0 ("DECLARATIONS PREPARED", nothing was executed);
+  - `plan` → 3 NOT ASSESSED. The test data contains a path and a time from another environment, so the result matches the expectation. It is not an error and not PASS.
+- Unit tests (313) pass in a Linux environment with a UE stub. They were not run on this computer and they are not a Windows/UE certificate.
 
-## Pozostałe kroki akceptacji i warunki wykonania
+## Remaining acceptance steps and conditions
 
-Prace techniczne są już objęte zleceniem. Niewykonane testy UE pozostają otwarte z powodu obecnych ograniczeń dostępu do osobnego środowiska testowego; nie zastępujemy ich uruchomieniem na żywym projekcie. Wartości budżetów wymagają zatwierdzenia, a rejestr licencji — potwierdzonych źródeł i dowodów.
+The technical work is already covered by the order. UE tests that were not run stay open because of the current limits on access to a separate test environment; they are not replaced by a run on a live project. Budget values need approval, and the license registry needs confirmed sources and evidence.
 
-1. Izolowany projekt testowy UE 5.7.4: zarejestrować validator i wykonać pozytywny i negatywny przebieg DataValidation, z kalibracją liczby sprawdzonych assetów.
-2. Prawdziwy przebieg CompileAllBlueprints na projekcie testowym (nie na `ABP_ExampleHero`) i porównanie z diagnostyką.
-3. Ustalić i zatwierdzić budżety wydajności (FPS, ms, draw calle, pamięć) oraz mapowanie kolumn CSV z rzeczywistego eksportu.
-4. Wypełnić `docs/ASSET_PROVENANCE.csv` prawdziwymi wpisami i dowodami licencji. Ocenę prawną wykonuje człowiek.
-5. Import: na jednorazowym fixture w UE sprawdzić pierwszy import, powtórkę bez zmian (NOOP), kontrolowany reimport i zachowanie po błędzie. Dopiero potem rozważyć meshe szkieletowe i LOD.
+1. An isolated UE 5.7.4 test project: register the validator and run a positive and a negative DataValidation pass, with a calibration of the count of checked assets.
+2. A real CompileAllBlueprints run on the test project (not on `ABP_ExampleHero`) and a comparison with the diagnostics.
+3. Settle and approve performance budgets (FPS, ms, draw calls, memory) and the CSV column mapping from a real export.
+4. Fill `docs/ASSET_PROVENANCE.csv` with real entries and license evidence. A human makes the legal assessment.
+5. Import: on a one-off fixture in UE, check the first import, a repeat with no changes (NOOP), a controlled reimport, and behavior after an error. Only then consider skeletal meshes and LOD.
 
-Pełny etap 5 i pełne wdrożenie AAA pozostają **NIEUKOŃCZONE**.
+Full stage 5 and a full AAA deployment stay **NOT FINISHED**.

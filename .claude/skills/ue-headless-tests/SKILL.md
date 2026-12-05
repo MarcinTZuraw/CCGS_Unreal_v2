@@ -10,7 +10,7 @@ engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 license: MIT
 ---
 
-> **Źródło / Source:** original CCGS skill (provenance `wlasny_PP`, project-owner contribution, 2026-11-16; repository MIT licence) built from identifiers checked in the installed 5.7.4 and 5.8.4 engine sources (`AutomationCommandline.cpp`, `AutomationControllerManager.cpp/.h`, `AutomationState.h`, `LaunchEngineLoop.cpp`, Gauntlet `UE.Automation.cs` and `UE.BootTest.cs`) and Epic's Automation Test Framework and Gauntlet documentation, which is not quoted. Runner: `scripts/run_tests.py` (stdlib Python; unit tests `tools/test_ue_headless_tests.py`).
+> **Source:** original CCGS skill (provenance `wlasny_PP`, project-owner contribution, 2026-11-16; repository MIT licence) built from identifiers checked in the installed 5.7.4 and 5.8.4 engine sources (`AutomationCommandline.cpp`, `AutomationControllerManager.cpp/.h`, `AutomationState.h`, `LaunchEngineLoop.cpp`, Gauntlet `UE.Automation.cs` and `UE.BootTest.cs`) and Epic's Automation Test Framework and Gauntlet documentation, which is not quoted. Runner: `scripts/run_tests.py` (stdlib Python; unit tests `tools/test_ue_headless_tests.py`).
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Headless test runs (5.7.4 / 5.8.4)

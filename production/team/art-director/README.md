@@ -32,4 +32,4 @@ Editing outside these paths needs an explicit handoff or delegation from the own
 4. `/day-end` - journal, release locks, write previous-day memory
 
 ## Skills for this station
-`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/ue-asset-pipeline`, `/toolchain-check`, `/team-status`, `/disc-create-game-assets`, `/blender-city-builder`
+`/day-start`, `/day-end`, `/handoff`, `/lock-status`, `/peer-review`, `/gap-fill`, `/ue-asset-pipeline`, `/toolchain-check`, `/team-status`, `/disc-create-game-assets`

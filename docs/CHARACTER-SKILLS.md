@@ -1,35 +1,35 @@
 # Character Skills
 
-Sprawdzenie z 15 listopada 2026. Pakiet Character Skills nie jest zainstalowany.
+Checked on 15 November 2026. The Character Skills package is not installed.
 
-Podręcznik 1.0, autor ZzGERTzZ, oznacza produkt jako zasób Unreal Engine 4 i podaje stronę marketplace [character-interaction](https://www.unrealengine.com/marketplace/character-interaction). Pin projektu zostaje Unreal Engine 5.8. Luka: [production/gaps/GAP-006-character-skills.md](../production/gaps/GAP-006-character-skills.md).
+Manual 1.0, author ZzGERTzZ, marks the product as an Unreal Engine 4 asset and gives the marketplace page [character-interaction](https://www.unrealengine.com/marketplace/character-interaction). The project pin stays Unreal Engine 5.8. Gap: [production/gaps/GAP-006-character-skills.md](../production/gaps/GAP-006-character-skills.md).
 
-## Co zostaje
+## What stays
 
-Zostaje konstruktor umiejętności i jedna reguła silnika. Pakiet UE4 ich nie wnosi: dostosowanie idzie na linię 5.8 (UE 5.8.4), a miejscem konstruktora jest drzewko umiejętności. Właściciel wzorca zostaje `gameplay-programmer`.
+The ability constructor and one engine rule stay. The UE4 package does not bring them in: the adaptation is for the 5.8 line (UE 5.8.4), and the constructor's place is the skill tree. The pattern owner is `gameplay-programmer`.
 
-Konstruktor składa nazwaną umiejętność z kolejnych kroków. Między krokami jest opóźnienie. Jedna umiejętność może wywołać konstruktor wiele razy. Każdy krok niesie własny cel i własny skutek.
+The constructor builds a named ability from successive steps. There is a delay between steps. One ability can call the constructor many times. Each step carries its own target and its own effect.
 
-- Umiejętność ma nazwę. W drzewku da się ją włączyć albo wyłączyć.
-- Definicja może przyjść z zewnątrz bazy komponentu, jako struktura. Drzewko trzyma własne wpisy.
-- Cel kroku to postać, która umiejętność wywołała, cel na celowniku albo obszar. Obszar jest pudełkiem albo kulą. Krok może pominąć wywołującego.
-- Krok może obrócić postać do celu, z promieniem szukania, tagiem i czasem obrotu.
-- Skutek kroku to wywołanie nazwanej funkcji na celu przez interfejs, obrażenia z typem i zakresem, cząsteczka, dźwięk, impuls albo dodatkowa funkcja w klasie efektu.
-- Klasa efektu dostaje cztery zdarzenia: start, wynik po opóźnieniu, koniec i start konstruktora.
-- Czas trwania, opóźnienie przerwania, opóźnienie wyniku i możliwość restartu są polami umiejętności. Animacja jest nazwą. Całe ciało, prawa ręka, lewa ręka i blend space są przełącznikami. Klipy z pakietu do tych pól nie wchodzą.
+- An ability has a name. In the tree it can be turned on or off.
+- A definition can come from outside the component base, as a struct. The tree holds its own entries.
+- A step target is the character that called the ability, a target under the crosshair, or an area. The area is a box or a sphere. A step can skip the caller.
+- A step can turn the character toward the target, with a search radius, a tag, and a turn time.
+- A step effect is a call of a named function on the target through an interface, damage with a type and a range, a particle, a sound, an impulse, or an extra function in the effect class.
+- The effect class gets four events: start, result after the delay, end, and constructor start.
+- Duration, interrupt delay, result delay, and whether a restart is allowed are ability fields. Animation is a name. Full body, right hand, left hand, and blend space are switches. Clips from the package do not enter these fields.
 
-Woda dla komponentu Character Movement to Physics Volume z włączonym Water Volume. Podręcznik tylko z tej reguły korzysta, gdy opisuje pływanie.
+Water for the Character Movement component is a Physics Volume with Water Volume enabled. The manual uses only this rule when it describes swimming.
 
-Pola kosztu many i staminy są w konstruktorze. Skale czekają na osobną decyzję. Wtyczka `GameplayAbilities` zostaje wyłączona do czasu wyboru gospodarza na linii 5.8. Zapis: [GAS-POLECENIA.md](GAS-POLECENIA.md).
+Mana-cost and stamina fields are in the constructor. Scales wait for a separate decision. The `GameplayAbilities` plugin is on the allow list (`engine_plugins`); mana and stamina scales wait for the game project's document. Record: [GAS-POLECENIA.md](GAS-POLECENIA.md).
 
-## Co idzie do kubła
+## What is left out
 
-Reszta podręcznika nie wchodzi do zestawu i nie jest mechaniką gry.
+The rest of the manual does not enter the kit and is not game mechanics.
 
-- Migracja całej treści, podmiana szkieletu `UE4_Mannequin_Skeleton`, retarget `AnimBP_CS` i dodanie komponentu `BP_CharacterSkills` do pionka.
-- Klipy animacji, modele postaci, dźwięki, wrogowie i efekty z pakietu. Dźwięk zostaje u `audio-director`.
-- Gotowe umiejętności: sprint, pływanie, latanie, super skok, podwójny skok, unik, teleportacja, magia, telekineza.
-- Przykład strzykawki, potwór, wieżyczka i osobne komponenty zdrowia na typy obrażeń.
-- Interfejs `BI_Telekinesis` oraz przykładowe klawisze z podręcznika.
+- Migration of the whole content, replacement of the `UE4_Mannequin_Skeleton` skeleton, retarget of `AnimBP_CS`, and adding the `BP_CharacterSkills` component to the pawn.
+- Animation clips, character models, sounds, enemies, and effects from the package. Sound stays with `audio-director`.
+- Ready-made abilities: sprint, swimming, flying, super jump, double jump, dodge, teleport, magic, telekinesis.
+- The syringe example, a monster, a turret, and separate health components per damage type.
+- The `BI_Telekinesis` interface and the example keys from the manual.
 
-To nie zmienia pinu.
+This does not change the pin.

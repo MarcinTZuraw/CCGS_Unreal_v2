@@ -8,7 +8,7 @@ allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion
 model: sonnet
 ---
 
-> **Owner decision - local only:** no GitHub, no cloud, no remote. Use local Git only (`git init`, `git add`, `git commit`, branches, tags); never `git remote add`, `git push`, `gh`, pull requests, the GitHub API or GitHub Actions. Run tests locally: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
+> **Owner decision (2026-12-05):** the kit may be published to GitHub. Agents still must not `git remote add`, `git push`, or `gh` unless the owner asks in that session. Tests stay local: `python -m unittest discover -s tools -p "test_*.py"`. See `docs/standards/local-only-vcs.md`.
 
 # Guided Onboarding
 
@@ -43,6 +43,28 @@ of mode. Engine choice is **not** among them — it is deferred to
 If `/start` is re-run on an already-configured project, the resolved mode
 applies per `.claude/docs/automation-modes.md`.
 
+## Phase 0: Technical Director research and optional UPDATE (binding)
+
+CCGS does **not** start until `technical-director` has done **web research** of
+libraries, engine plugins and kit currency for the active pins, then recorded
+an optional structure UPDATE (or `none`).
+
+1. Run `python tools/td_launch.py allow-start`.
+1b. Run `python tools/ccgs_load.py check`. Exit 3: wait — host RAM/CPU or too many live agent steps. Do not spawn more agents onto an Unreal cook.
+2. Exit 0: continue at Phase 1.
+3. Exit non-zero: **do not** ask onboarding questions yet. Tell the user that
+   `technical-director` must WebSearch (Epic docs `?application_version=5.7` and
+   `5.8`, toolchain notes), then:
+
+   `python tools/td_launch.py research --by technical-director --notes "..." --source <URL>`
+   `python tools/td_launch.py update --by technical-director --kind none|applied`
+
+   `applied` re-runs `python tools/ccgs_currency.py --write-status`. Producer and
+   other agents do not invent package or plugin upgrades. Re-check `allow-start`
+   before Phase 1.
+
+---
+
 ## Phase 1: Detect Project State
 
 Before asking anything, silently gather context so you can tailor your guidance. Do NOT show these results unprompted — they inform your recommendations, not the conversation opener.
@@ -54,13 +76,9 @@ Check:
 - **Prototypes exist?** Check for subdirectories in `prototypes/`.
 - **Design docs exist?** Count markdown files in `design/gdd/`.
 - **Production artifacts?** Check for files in `production/sprints/` or `production/milestones/`.
-- **Still wired to the template repo?** Read `.git/config` if it is a file. If its
-  `[remote "origin"]` url contains `donchitos/claude-code-game-studios`, compared
-  case-insensitively, the user cloned the template and `origin` still points at
-  it — so `git push` and `gh pr create` target the CCGS repo, not their game. A
-  fork (the same repo name under another owner) is the user's own and does not
-  count. Note it: it is reported on every path, the returning user's included.
-  Read only; never run git.
+- **A git remote is present?** Read `.git/config` if it is a file. This studio
+  is local. A remote is not part of it and is not used. Do not add one and do
+  not push. Note a remote only to say it stays unused. Read only; never run git.
 
 Store these findings internally to validate the user's self-assessment and tailor recommendations.
 
@@ -383,13 +401,9 @@ multi-year commercial project, or `full` for a weekend jam — apply the "mismat
 trigger in `.claude/docs/settings-guidance.md § 4`: say so once, in one sentence,
 and offer `/settings` to change it. Do not re-ask.
 
-If Phase 1 found `origin` pointing at the template repo, add once, after the path:
-"Your clone's `origin` still points at the Claude Code Game Studios repo, so a push
-or pull request would go there, not to your game. When you're ready:
-`git remote rename origin template` (the name `UPGRADING.md` uses to pull updates),
-then `git remote add origin <your repo URL>`. After the rename, `template` already
-exists, so skip `UPGRADING.md`'s own one-time `git remote add template` step —
-it would fail with `remote template already exists`." Suggest it; do not run it.
+If Phase 1 found a git remote, add once, after the path: "This studio stays on
+this machine. A remote in `.git/config` is not part of it. Do not push and do
+not add a remote." Suggest it; do not run git.
 
 Then use `AskUserQuestion` to ask which step they'd like to take first. Never auto-run the next skill.
 
@@ -412,7 +426,7 @@ Verdict: **COMPLETE** — user oriented and handed off to next step.
 
 - **User picks D but project is empty**: Gently redirect — "It looks like the project is a fresh template with no artifacts yet. Would Path A or B be a better fit?"
 - **User picks A but project has code**: Mention what you found — "I noticed there's already code in `[code root]`. Did you mean to pick D (existing work)?"
-- **User is returning (engine configured, concept exists)**: Skip onboarding entirely — "It looks like you're already set up! Your engine is [X] and you have a game concept at `design/gdd/game-concept.md` (or a game brief at `design/game-brief.md`). Review mode: `[resolve modes.review_mode — an explicit value if set, otherwise it follows modes.rigor: minimal→solo, standard→lean, full→full]`. Want to pick up where you left off? Try `/help` — it reads your tier and progress and names the next step — or just tell me what you'd like to work on." If Phase 1 found `origin` pointing at the template repo, add the Phase 4 note about renaming `origin` here too.
+- **User is returning (engine configured, concept exists)**: Skip onboarding entirely — "It looks like you're already set up! Your engine is [X] and you have a game concept at `design/gdd/game-concept.md` (or a game brief at `design/game-brief.md`). Review mode: `[resolve modes.review_mode — an explicit value if set, otherwise it follows modes.rigor: minimal→solo, standard→lean, full→full]`. Want to pick up where you left off? Try `/help` — it reads your tier and progress and names the next step — or just tell me what you'd like to work on." If Phase 1 found a git remote, add the Phase 4 note that it stays unused.
 - **User doesn't fit any option**: Let them describe their situation in their own words and adapt.
 
 ---
@@ -486,6 +500,6 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 ### 8. Sources
 
-- Adapted from Donchitos/Claude-Code-Game-Studios (MIT, Copyright (c) 2026 Donchitos), https://github.com/Donchitos/Claude-Code-Game-Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- Adapted from Claude Code Game Studios (MIT, Copyright (c) 2026 CCGS), Claude Code Game Studios - see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 - Repository: `docs/standards/local-only-vcs.md`
 <!-- skill-contract:end -->

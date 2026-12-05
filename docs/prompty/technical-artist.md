@@ -1,86 +1,86 @@
-# Prompty agenta `technical-artist`
+# Prompts for agent `technical-artist`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## technical-artist-01
 
 - **Skill:** `ue-movie-render-graph`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `.claude/skills/ue-movie-render-graph/SKILL.md`
-- **Kontekst:** Katalog edytora nie jest zainstalowany i nie tworzy materiałów, efektów, postaci, animacji ani dźwięków. Nazwy z jego przykładów nie są treścią projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko flagi i warunki bezokienkowego renderu Movie Render Graph na pinach 5.7.4 i 5.8.4: `-RenderOffScreen`, zakaz `-nullrhi` (na 5.8.4 przerywa MRQ i MRG), `-AllowCommandletRendering`, a przy dźwięku `-muteaudio` zamiast `-nosound`. Poza zakresem jest start renderu bez zgody, włączanie wtyczki MovieRenderPipeline i tworzenie ujęcia.
-- **Wejście:** .claude/skills/ue-movie-render-graph/SKILL.md, docs/EDYTOR-POLECENIA.md i project.yaml (puste engine_plugins).
-- **Kryterium sukcesu:** Raport zestawia flagi ze skillu z zasadą. Obecność `-nullrhi` albo brak `-RenderOffScreen` jest CONCERNS albo FAIL. Wtyczka nie zostaje włączona. Render nie startuje bez zgody.
+- **Verb:** Verify
+- **Place:** `.claude/skills/ue-movie-render-graph/SKILL.md`
+- **Context:** The editor catalog is not installed and does not create materials, effects, characters, animations, or sounds. Names from its examples are not project content.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only the flags and conditions of a windowless Movie Render Graph render on pins 5.7.4 and 5.8.4: `-RenderOffScreen`, the ban on `-nullrhi` (on 5.8.4 it interrupts MRQ and MRG), `-AllowCommandletRendering`, and for audio `-muteaudio` instead of `-nosound`. Out of scope is starting a render without consent, enabling the MovieRenderPipeline plugin, and creating a shot.
+- **Input:** .claude/skills/ue-movie-render-graph/SKILL.md, docs/EDYTOR-POLECENIA.md, and project.yaml (the engine_plugins list, without MovieRenderPipeline).
+- **Success criterion:** The report collates the flags from the skill with the rule. The presence of `-nullrhi` or the absence of `-RenderOffScreen` is CONCERNS or FAIL. The plugin is not enabled. A render does not start without consent.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu kroki uruchomienia MRG i wymienione flagi. Kryterium: każda flaga ma cytat albo adnotację, że w skillu jej nie ma.
-2. Porównaj je z zasadą `-RenderOffScreen` i zakazem `-nullrhi` na obu pinach. Kryterium: rozjazd jest oznaczony wprost.
-3. Oznacz kroki wymagające wtyczki przy pustej liście engine_plugins. Kryterium: te kroki są zablokowane.
+1. List from the skill the MRG start steps and the flags it names. Criterion: every flag has a quote or a note that it is not in the skill.
+2. Compare them with the `-RenderOffScreen` rule and the ban on `-nullrhi` on both pins. Criterion: a mismatch is marked explicitly.
+3. Mark the steps that require the MovieRenderPipeline plugin, which is not on the engine_plugins list. Criterion: those steps are blocked pending a user decision.
 
 ## technical-artist-02
 
 - **Skill:** `ue-master-material-authoring`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/ue-master-material-authoring/SKILL.md`
-- **Kontekst:** Katalog edytora nie jest zainstalowany i nie tworzy materiałów. Zostają reguły edytora na linii 5.8, bez tworzenia zasobów z tego katalogu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko reguły autorskie materiału nadrzędnego z skillu ue-master-material-authoring na pinach 5.7.4 i 5.8.4. Poza zakresem jest tworzenie materiału, zmiana Content/ i użycie nazw z katalogu edytora jako treści projektu.
-- **Wejście:** .claude/skills/ue-master-material-authoring/SKILL.md, docs/EDYTOR-POLECENIA.md i docs/engine-reference/unreal/modules/rendering.md.
-- **Kryterium sukcesu:** Lista reguł ma źródło albo NOT SOURCEABLE. Żaden materiał nie powstał. Nazwy przykładów katalogu są oznaczone jako niebędące treścią projektu.
+- **Verb:** List
+- **Place:** `.claude/skills/ue-master-material-authoring/SKILL.md`
+- **Context:** The editor catalog is not installed and does not create materials. The editor rules on the 5.8 line stay, without creating assets from that catalog.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the authoring rules for a master material from the skill ue-master-material-authoring on pins 5.7.4 and 5.8.4. Out of scope is creating a material, changing Content/, and using names from the editor catalog as project content.
+- **Input:** .claude/skills/ue-master-material-authoring/SKILL.md, docs/EDYTOR-POLECENIA.md, and docs/engine-reference/unreal/modules/rendering.md.
+- **Success criterion:** The rule list has a source or NOT SOURCEABLE. No material was created. Catalog example names are marked as not project content.
 
-### Punkty
+### Points
 
-1. Wypisz reguły parametrów, instancji i zakazów ze skillu. Kryterium: każda reguła ma cytat.
-2. Oznacz API albo węzły niepotwierdzone na jednym z pinów. Kryterium: nie są polecane do użycia.
+1. List the parameter, instance, and ban rules from the skill. Criterion: every rule has a quote.
+2. Mark APIs or nodes that are unconfirmed on one of the pins. Criterion: they are not recommended for use.
 
 ## technical-artist-03
 
 - **Skill:** `ue-import-interchange`
-- **Czasownik:** Porównaj
-- **Miejsce:** `.claude/skills/ue-import-interchange/SKILL.md`
-- **Kontekst:** Program modelowania to Blender 5.2. OpenRouter nie wchodzi w skład zestawu. Import nie tworzy automatycznie treści projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko różnica ścieżki Interchange opisanej w skillu ue-import-interchange wobec skillu ue-interchange-58, osobno dla pinu 5.7.4 i 5.8.4. Poza zakresem jest import assetu, zapis do Content/ i uruchomienie commandletu bez zgody.
-- **Wejście:** .claude/skills/ue-import-interchange/SKILL.md, .claude/skills/ue-interchange-58/SKILL.md i docs/BLENDER-MCP.md jako granica źródła siatki, bez startu importu.
-- **Kryterium sukcesu:** Tabela różnic przypisuje kroki do pinu. Kroki tylko dla 5.8 nie są polecone na 5.7.4. Żaden plik nie został zaimportowany.
+- **Verb:** Compare
+- **Place:** `.claude/skills/ue-import-interchange/SKILL.md`
+- **Context:** The modeling program is Blender 5.2. OpenRouter is not part of the set. Import does not automatically create project content.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the difference of the Interchange path described in the skill ue-import-interchange versus the skill ue-interchange-58, separately for pin 5.7.4 and 5.8.4. Out of scope is importing an asset, writing to Content/, and starting a commandlet without consent.
+- **Input:** .claude/skills/ue-import-interchange/SKILL.md, .claude/skills/ue-interchange-58/SKILL.md, and docs/BLENDER-MCP.md as the mesh-source boundary, without starting an import.
+- **Success criterion:** The difference table assigns steps to a pin. Steps only for 5.8 are not recommended on 5.7.4. No file was imported.
 
-### Punkty
+### Points
 
-1. Wypisz kroki obu skilli. Kryterium: każdy krok ma pin albo adnotację „oba”.
-2. Oznacz kroki, które startują Interchange albo zapisują Content/. Kryterium: czekają na zgodę i w tym prompcie nie startują.
+1. List the steps of both skills. Criterion: every step has a pin or the note "both".
+2. Mark the steps that start Interchange or write Content/. Criterion: they wait for consent and do not start in this prompt.
 
 ## technical-artist-04
 
 - **Skill:** `asset-audit`
-- **Czasownik:** Ułóż
-- **Miejsce:** `.claude/skills/asset-audit/SKILL.md`
-- **Kontekst:** Treść MetaHuman podlega licencji Epic i nie jest oznaczana jako wlasny_PP. Wtyczki o nieznanej licencji zostają przy licencja_nieznana, tylko do nauki i testów.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko lista kontroli pochodzenia i licencji z skillu asset-audit: wlasny_PP, licencja_nieznana, pochodny_od_producenta, treść MetaHuman. Poza zakresem jest kasowanie assetów, zmiana tagu licencji bez źródła i kopiowanie treści Fab albo MetaHuman jako wlasny_PP.
-- **Wejście:** .claude/skills/asset-audit/SKILL.md, docs/ASSET_PROVENANCE.csv albo tools/ASSET_PROVENANCE.md, jeśli plik jest, oraz THIRD_PARTY_NOTICES.md.
-- **Kryterium sukcesu:** Lista kontroli ma kryterium dla każdego tagu licencji. MetaHuman nie może dostać tagu wlasny_PP. Ten prompt nic nie kasuje i nie przepisuje licencji.
+- **Verb:** Arrange
+- **Place:** `.claude/skills/asset-audit/SKILL.md`
+- **Context:** MetaHuman content is under the Epic licence and is not tagged `wlasny_PP`. Plugins of unknown licence stay at `licencja_nieznana`, for learning and tests only.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the provenance and licence control list from the skill asset-audit: `wlasny_PP`, `licencja_nieznana`, `pochodny_od_producenta`, MetaHuman content. Out of scope is deleting assets, changing a licence tag without a source, and copying Fab or MetaHuman content as `wlasny_PP`.
+- **Input:** .claude/skills/asset-audit/SKILL.md, docs/ASSET_PROVENANCE.csv or tools/ASSET_PROVENANCE.md if the file exists, and THIRD_PARTY_NOTICES.md.
+- **Success criterion:** The control list has a criterion for every licence tag. MetaHuman must not receive the tag `wlasny_PP`. This prompt deletes nothing and does not rewrite a licence.
 
-### Punkty
+### Points
 
-1. Wypisz pola audytu ze skillu i z rejestru pochodzenia, jeśli istnieje. Kryterium: każde pole ma źródło.
-2. Zapisz zakaz tagu wlasny_PP dla treści MetaHuman i zakaz kasowania. Kryterium: oba zakazy są w liście wprost.
+1. List the audit fields from the skill and from the provenance register, if it exists. Criterion: every field has a source.
+2. Record the ban on the tag `wlasny_PP` for MetaHuman content and the ban on deletion. Criterion: both bans are in the list explicitly.
 
 ## technical-artist-05
 
 - **Skill:** `ue-niagara-vfx`
-- **Czasownik:** Oznacz
-- **Miejsce:** `.claude/skills/ue-niagara-vfx/SKILL.md`
-- **Kontekst:** Katalog edytora nie jest zainstalowany i nie tworzy efektów. Nazwy z jego przykładów nie są treścią projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko oznaczenie typów i modułów Niagara w skillu ue-niagara-vfx, które trzeba potwierdzić w dokumentacji pinu albo w nagłówkach silnika; brak potwierdzenia to NOT SOURCEABLE. Poza zakresem jest tworzenie emittera, start Niagara i używanie `-nullrhi` przy podglądzie.
-- **Wejście:** .claude/skills/ue-niagara-vfx/SKILL.md, docs/EDYTOR-POLECENIA.md i docs/engine-reference/unreal/deprecated-apis.md.
-- **Kryterium sukcesu:** Każdy identyfikator ma POTWIERDZONY albo NOT SOURCEABLE na obu pinach. Żaden emitter nie powstał. Jeśli skill wspomina start bezokienkowy, w raporcie jest `-RenderOffScreen`.
+- **Verb:** Mark
+- **Place:** `.claude/skills/ue-niagara-vfx/SKILL.md`
+- **Context:** The editor catalog is not installed and does not create effects. Names from its examples are not project content.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only marking the Niagara types and modules in the skill ue-niagara-vfx that must be confirmed in the pin documentation or in the engine headers; lack of confirmation is NOT SOURCEABLE. Out of scope is creating an emitter, starting Niagara, and using `-nullrhi` for a preview.
+- **Input:** .claude/skills/ue-niagara-vfx/SKILL.md, docs/EDYTOR-POLECENIA.md, and docs/engine-reference/unreal/deprecated-apis.md.
+- **Success criterion:** Every identifier has CONFIRMED or NOT SOURCEABLE on both pins. No emitter was created. If the skill mentions a windowless start, the report has `-RenderOffScreen`.
 
-### Punkty
+### Points
 
-1. Wypisz nazwy typów i modułów ze skillu. Kryterium: lista pochodzi ze skillu, nie z pamięci spoza pliku.
-2. Oznacz nazwy bez kotwicy. Kryterium: nie są polecane do użycia w projekcie.
+1. List the type and module names from the skill. Criterion: the list comes from the skill, not from memory outside the file.
+2. Mark names without an anchor. Criterion: they are not recommended for use in the project.

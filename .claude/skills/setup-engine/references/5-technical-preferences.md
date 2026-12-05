@@ -22,7 +22,7 @@ engine-appropriate defaults. Read the existing template first, then fill in:
 
 ### Naming Conventions (engine defaults)
 
-See `references/godot-language-config.md` (**A2**) for GDScript, C#, and Both variants.
+Naming follows the Unreal Engine pin (5.7.4 or 5.8.4).
 
 ### Input & Platform Section
 
@@ -93,7 +93,7 @@ Example filled section:
 
 Also populate the `## Engine Specialists` section in `technical-preferences.md` with the correct routing for the chosen engine:
 
-**For Godot** — see `references/godot-language-config.md` (**A3**) for the routing table matching the language chosen.
+The Unreal pin does not use a second language routing table.
 
 ### Collaborative Step
 Present the filled-in preferences to the user. For Godot, include the chosen language and note where the full naming conventions and routing tables live:

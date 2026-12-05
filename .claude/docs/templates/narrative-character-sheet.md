@@ -112,18 +112,18 @@ or reference the relevant combat design document.]
 
 ---
 
-# Detailed fill-in fields / Pola do wypełnienia
+# Detailed fill-in fields
 
 The sections above stay as the narrative summary; agents fill the fields below instead of free-writing.
 
-> **Fill rule / Zasada wypełniania (mandatory):**
+> **Fill rule (mandatory):**
 > - Every field starts EMPTY (`—`). The *italic* text is only the instruction; delete nothing, replace `—` with the value.
-> - Empty field = ASK the author: `python tools/ask.py find "<words>"`; if no answer, `python tools/ask.py ask --section narrative --question "..." --by <agent> --why "..."` and leave the field empty until answered. Never invent, never fill from the web or from outside the project (zakaz wymyślania).
+> - Empty field = ASK the author: `python tools/ask.py find "<words>"`; if no answer, `python tools/ask.py ask --section narrative --question "..." --by <agent> --why "..."` and leave the field empty until answered. Never invent, never fill from the web or from outside the project.
 > - Every filled field records who confirmed it: `[confirmed: <author|agent> YYYY-MM-DD, Q-<ID> if any]`. A value without confirmation counts as empty.
 > - Reference sources: only sources the author approved. The author's memory always wins over any web source.
 > - Unknowns go to **Open questions** (with their Q-IDs), not into the fields.
 
-## A. Identity / Tożsamość
+## A. Identity
 
 - **Name and nicknames**: — *(all names used, who uses which)* [confirmed: ]
 - **Age / date of birth**: — *()* [confirmed: ]
@@ -131,7 +131,7 @@ The sections above stay as the narrative summary; agents fill the fields below i
 - **Origin**: — *(place and background)* [confirmed: ]
 - **Occupation / social position**: — *()* [confirmed: ]
 
-## B. Appearance (measurable) / Wygląd (wymiary)
+## B. Appearance (measurable)
 
 - **Height (cm)**: — *()* [confirmed: ]
 - **Build / weight**: — *(body type, kg if known)* [confirmed: ]
@@ -142,65 +142,65 @@ The sections above stay as the narrative summary; agents fill the fields below i
 - **Posture / gait**: — *(how they stand and walk)* [confirmed: ]
 - **Silhouette read**: — *(what identifies them at distance)* [confirmed: ]
 
-## C. Clothing / Ubiór
+## C. Clothing
 
 - **Default outfit**: — *(each piece, material, colour)* [confirmed: ]
 - **Alternate outfits**: — *(when worn)* [confirmed: ]
 - **Condition**: — *(new, worn, repaired)* [confirmed: ]
 
-## D. Voice and speech / Głos i mowa
+## D. Voice and speech
 
 - **Voice**: — *(pitch, timbre, tempo)* [confirmed: ]
 - **Speech register**: — *(formal, slang, dialect)* [confirmed: ]
 - **Catchphrases / tics**: — *()* [confirmed: ]
 - **Words they never use**: — *()* [confirmed: ]
 
-## E. Personality / Osobowość
+## E. Personality
 
 - **Core traits**: — *(3 max)* [confirmed: ]
 - **Values**: — *()* [confirmed: ]
 - **Flaws**: — *()* [confirmed: ]
 - **Under stress**: — *(how they behave)* [confirmed: ]
 
-## F. Motivation and fears / Motywacja i lęki
+## F. Motivation and fears
 
 - **Want (external goal)**: — *()* [confirmed: ]
 - **Need (internal)**: — *()* [confirmed: ]
 - **Fears**: — *()* [confirmed: ]
 - **Secrets**: — *()* [confirmed: ]
 
-## G. Relationships / Relacje
+## G. Relationships
 
 - **Relationship list**: — *(name - relation - attitude, one per line)* [confirmed: ]
 
-## H. History / Historia
+## H. History
 
 - **Key past events**: — *(date - event)* [confirmed: ]
 - **What the player learns, when**: — *()* [confirmed: ]
 
-## I. Gameplay hook / Zaczep gameplayowy
+## I. Gameplay hook
 
 - **Role in gameplay**: — *(playable, NPC, boss, vendor...)* [confirmed: ]
 - **Abilities**: — *(link to GAS/ability design doc)* [confirmed: ]
 - **Stats hook**: — *(attribute set / data asset name, values from design doc only)* [confirmed: ]
 - **AI behaviour notes**: — *(link to AI design)* [confirmed: ]
 
-## J. Items / Przedmioty
+## J. Items
 
 - **Carried items**: — *()* [confirmed: ]
 - **Signature item**: — *()* [confirmed: ]
 
-## K. Arc / Łuk postaci
+## K. Arc
 
 - **Start state**: — *()* [confirmed: ]
 - **Turning points**: — *()* [confirmed: ]
 - **End state**: — *()* [confirmed: ]
 
-## L. Never does / Czego postać nigdy nie robi
+## L. Never does
 
 - — [confirmed: ]
 
-## M. Animation / mocap notes / Animacja i mocap
+## M. Animation / mocap notes
 
 - **Movement style**: — *()* [confirmed: ]
 - **Idle behaviour**: — *()* [confirmed: ]
@@ -208,7 +208,7 @@ The sections above stay as the narrative summary; agents fill the fields below i
 - **Mocap actor / reference**: — *(approved by author only)* [confirmed: ]
 - **Facial animation notes**: — *()* [confirmed: ]
 
-## N. Open questions / Otwarte pytania
+## N. Open questions
 
 | Q-ID | Field | Question | Status |
 |------|-------|----------|--------|

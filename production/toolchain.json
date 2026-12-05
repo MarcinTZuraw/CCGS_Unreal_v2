@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "1.2",
-  "note": "Rejestr podpięć programów do tworzenia zasobów. Edytuj przez tools/toolchain.py; nigdy nie wpisuj haseł.",
+  "note": "Registry of programs hooked up for creating assets. Edit through tools/toolchain.py; never enter passwords.",
   "entries": [
     {
       "id": "modeling",
@@ -16,7 +16,7 @@
         "technical-artist"
       ],
       "path_or_launcher": "uv --directory third_party/blender_mcp/mcp run blender-mcp",
-      "notes": "Oficjalny MCP, localhost:9876. Dodatek tylko w Blenderze 5.2 (nie w 4.10 ani 5.1): python tools/configure_blender_52.py. Logowanie niepotwierdzone.",
+      "notes": "Official MCP, localhost:9876. Add-on only in Blender 5.2 (not in 4.10 or 5.1): python tools/configure_blender_52.py. Login unconfirmed.",
       "last_checked": "2026-11-15"
     },
     {
@@ -31,7 +31,7 @@
         "technical-artist"
       ],
       "path_or_launcher": "%ProgramFiles%\\Krita (x64)\\bin\\krita.exe",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup).",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup).",
       "last_checked": "2026-11-27"
     },
     {
@@ -46,7 +46,7 @@
         "art-director"
       ],
       "path_or_launcher": "%ProgramFiles%\\Cascadeur\\cascadeur.exe",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Plan licencji Cascadeur nieznany.",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup). Cascadeur license plan unknown.",
       "last_checked": "2026-11-27"
     },
     {
@@ -61,7 +61,7 @@
         "audio-director"
       ],
       "path_or_launcher": "%ProgramFiles%\\Image-Line\\FL Studio 2026\\FL64.exe",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Edycja licencji FL Studio nieznana.",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup). FL Studio license edition unknown.",
       "last_checked": "2026-11-27"
     },
     {
@@ -76,7 +76,7 @@
         "sound-designer"
       ],
       "path_or_launcher": "%ProgramFiles%\\Image-Line\\FL Studio 2026\\FL64.exe",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Edycja licencji FL Studio nieznana.",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup). FL Studio license edition unknown.",
       "last_checked": "2026-11-27"
     },
     {
@@ -104,7 +104,7 @@
         "ue-umg-specialist"
       ],
       "path_or_launcher": "%ProgramFiles%\\Krita (x64)\\bin\\krita.exe",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup).",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup).",
       "last_checked": "2026-11-27"
     },
     {
@@ -118,7 +118,7 @@
         "art-director"
       ],
       "path_or_launcher": "uv --directory third_party/blender_mcp/mcp run blender-mcp",
-      "notes": "Zamiast OpenRouter. OpenRouter nie wchodzi w skład zestawu. Obrazy powstają w darmowym Blenderze 5.2. Logowanie niepotwierdzone.",
+      "notes": "Instead of OpenRouter. OpenRouter is not part of the kit. Images are made in free Blender 5.2. Login unconfirmed.",
       "last_checked": "2026-11-15"
     },
     {
@@ -133,7 +133,7 @@
         "art-director"
       ],
       "path_or_launcher": "%ProgramFiles%\\obs-studio\\bin\\64bit\\obs64.exe",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Nagrywanie ekranu i materialow z gry (nie montaz).",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup). Screen recording and game material (not editing).",
       "last_checked": "2026-11-27"
     },
     {
@@ -148,7 +148,7 @@
         "release-manager"
       ],
       "path_or_launcher": "%ProgramFiles%\\Git\\cmd\\git.exe",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Tylko lokalnie, bez zdalnego repo (docs/standards/local-only-vcs.md).",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup). Local only, no remote repo (docs/standards/local-only-vcs.md).",
       "last_checked": "2026-11-27"
     },
     {
@@ -164,13 +164,93 @@
         "art-director"
       ],
       "path_or_launcher": "ComfyUI-master\\main.py (lokalny folder poza repo)",
-      "notes": "Sprawdzone 2026-11-27 (audyt Grok Bot): plik istnieje na PC; logowanie i licencja do potwierdzenia przez producenta (/toolchain-setup). Workflowy CCGS: tools/comfy/workflows/.",
+      "notes": "Checked 2026-11-27 (Grok Bot audit): login and license to be confirmed by the producer (/toolchain-setup). CCGS workflows: tools/comfy/workflows/.",
       "last_checked": "2026-11-27"
     }
   ],
   "engine_plugins": {
-    "note": "Per-engine plugin lists. EMPTY ON PURPOSE: which plugins to enable is an owner decision (pending, 2026-11-16); nothing is invented here. Same lists as project.yaml engine_plugins. Inventory of installed plugins (outside the repo, owner's scratch folder): _SCRATCH_AI/wtyczki_ue_20261116/",
-    "ue_5_7_4": [],
-    "ue_5_8_4": []
+    "note": "Per-engine plugin allowlists, owner decision 2026-11-28 (production/questions/architecture.md, Q-ARCHITECTURE-001; Q-ARCHITECTURE-002 adds PythonScriptPlugin and EditorScriptingUtilities). Same lists as project.yaml engine_plugins. Paths, status and genre mapping: docs/WYMAGANIA-CCGS-UE-AAA.md.",
+    "ue_5_7_4": [
+      "GameplayAbilities",
+      "EnhancedInput",
+      "CommonUI",
+      "ModelViewViewModel",
+      "GameFeatures",
+      "ModularGameplay",
+      "DataValidation",
+      "Interchange",
+      "ControlRig",
+      "IKRig",
+      "PoseSearch",
+      "MotionWarping",
+      "ContextualAnimation",
+      "GameplayCameras",
+      "Mover",
+      "ChaosVehiclesPlugin",
+      "StateTree",
+      "SmartObjects",
+      "MassGameplay",
+      "ZoneGraph",
+      "TargetingSystem",
+      "PCG",
+      "Water",
+      "LandscapePatch",
+      "GeometryCollectionPlugin",
+      "Niagara",
+      "Metasound",
+      "AudioModulation",
+      "Harmonix",
+      "ChaosCloth",
+      "HairStrands",
+      "MetaHumanCharacter",
+      "Mutable",
+      "Iris",
+      "NetworkPrediction",
+      "OnlineServicesEOS",
+      "Gauntlet",
+      "PythonScriptPlugin",
+      "EditorScriptingUtilities"
+    ],
+    "ue_5_8_4": [
+      "GameplayAbilities",
+      "EnhancedInput",
+      "CommonUI",
+      "ModelViewViewModel",
+      "GameFeatures",
+      "ModularGameplay",
+      "DataValidation",
+      "Interchange",
+      "ControlRig",
+      "IKRig",
+      "PoseSearch",
+      "MotionWarping",
+      "ContextualAnimation",
+      "GameplayCameras",
+      "Mover",
+      "ChaosVehiclesPlugin",
+      "StateTree",
+      "SmartObjects",
+      "MassGameplay",
+      "ZoneGraph",
+      "TargetingSystem",
+      "PCG",
+      "Water",
+      "LandscapePatch",
+      "GeometryCollectionPlugin",
+      "Niagara",
+      "Metasound",
+      "AudioModulation",
+      "Harmonix",
+      "ChaosCloth",
+      "HairStrands",
+      "MetaHumanCharacter",
+      "Mutable",
+      "Iris",
+      "NetworkPrediction",
+      "OnlineServicesEOS",
+      "Gauntlet",
+      "PythonScriptPlugin",
+      "EditorScriptingUtilities"
+    ]
   }
 }

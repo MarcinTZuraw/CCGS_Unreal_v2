@@ -1,85 +1,85 @@
-# Prompty agenta `gameplay-programmer`
+# Prompts for agent `gameplay-programmer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## gameplay-programmer-01
 
 - **Skill:** `ue-enhanced-input`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `docs/engine-reference/unreal/modules/input.md`
-- **Kontekst:** Katalog świata i danych nie jest zainstalowany i nie tworzy akcji wejścia ani tabel. Nazwy z jego przykładów nie są treścią projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko nazwy typów Enhanced Input z skillu ue-enhanced-input, w tym UInputAction i UInputMappingContext, porównane z docs/engine-reference/unreal/modules/input.md na obu pinach. Poza zakresem jest tworzenie assetów wejścia, podpinanie CommonUI i zmiana projektu gry.
-- **Wejście:** docs/engine-reference/unreal/modules/input.md, .claude/skills/ue-enhanced-input/SKILL.md i docs/SWIAT-DANE.md jako granica tego, czego katalog nie instaluje.
-- **Kryterium sukcesu:** Każdy identyfikator ma werdykt POTWIERDZONY albo NOT SOURCEABLE na 5.7.4 i 5.8.4. Raport nie tworzy Input Action i nie nazywa przykładów katalogu treścią projektu.
+- **Verb:** Verify
+- **Place:** `docs/engine-reference/unreal/modules/input.md`
+- **Context:** The world-and-data catalog is not installed and does not create input actions or tables. Names from its examples are not project content.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the Enhanced Input type names from the skill ue-enhanced-input, including UInputAction and UInputMappingContext, compared with docs/engine-reference/unreal/modules/input.md on both pins. Out of scope is creating input assets, tying in CommonUI, and changing the game project.
+- **Input:** docs/engine-reference/unreal/modules/input.md, .claude/skills/ue-enhanced-input/SKILL.md, and docs/SWIAT-DANE.md as the boundary of what the catalog does not install.
+- **Success criterion:** Every identifier has a verdict CONFIRMED or NOT SOURCEABLE on 5.7.4 and 5.8.4. The report does not create an Input Action and does not name catalog examples as project content.
 
-### Punkty
+### Points
 
-1. Wypisz typy i API z skillu (akcje, konteksty mapowania, triggery, modyfikatory, bindowanie C++). Kryterium: lista pochodzi ze skillu.
-2. Porównaj je z modules/input.md. Kryterium: nazwa poza dokumentacją kończy się NOT SOURCEABLE, nie domysłem.
+1. List the types and APIs from the skill (actions, mapping contexts, triggers, modifiers, C++ binding). Criterion: the list comes from the skill.
+2. Compare them with modules/input.md. Criterion: a name outside the documentation ends as NOT SOURCEABLE, not as a guess.
 
 ## gameplay-programmer-02
 
 - **Skill:** `ue-cpp-gameplay-tags-messaging`
-- **Czasownik:** Potwierdź
-- **Miejsce:** `docs/GAS-POLECENIA.md`
-- **Kontekst:** GameplayTags jest modułem silnika na linii 5.8 i nie wymaga wtyczki. Wtyczka GameplayAbilities zostaje wyłączona.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko potwierdzenie, że odpytywanie tagów używa prawdziwego API, w tym HasMatchingGameplayTag, FGameplayTag, FGameplayTagContainer i FGameplayTagQuery, a nie wymyślonej nazwy HasTag, oraz że moduł GameplayTags nie wymaga wtyczki. Poza zakresem jest włączanie GameplayAbilities, tworzenie drzewa tagów projektu i użycie przykładów katalogu cfa.
-- **Wejście:** docs/GAS-POLECENIA.md, .claude/skills/ue-cpp-gameplay-tags-messaging/SKILL.md i docs/engine-reference/unreal/plugins/gameplay-ability-system.md.
-- **Kryterium sukcesu:** Raport cytuje, że GameplayTags nie wymaga wtyczki, odrzuca HasTag jako nazwę wymyśloną i nie włącza GameplayAbilities. Żaden tag z przykładów katalogu nie zostaje treścią projektu.
+- **Verb:** Confirm
+- **Place:** `docs/GAS-POLECENIA.md`
+- **Context:** GameplayTags is an engine module on the 5.8 line and does not require a plugin. The GameplayAbilities plugin is on the allowed list (engine_plugins) and the AAA template enables it; mechanics come into being only from the game-project document.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only confirmation that tag queries use a real API, including HasMatchingGameplayTag, FGameplayTag, FGameplayTagContainer, and FGameplayTagQuery, and not the invented name HasTag, and that the GameplayTags module does not require a plugin. Out of scope is enabling GameplayAbilities, creating a project tag tree, and using examples from the cfa catalog.
+- **Input:** docs/GAS-POLECENIA.md, .claude/skills/ue-cpp-gameplay-tags-messaging/SKILL.md, and docs/engine-reference/unreal/plugins/gameplay-ability-system.md.
+- **Success criterion:** The report quotes that GameplayTags does not require a plugin, rejects HasTag as an invented name, and does not enable GameplayAbilities. No tag from the catalog examples becomes project content.
 
-### Punkty
+### Points
 
-1. Zestaw nazwy API tagów ze skillu z zapisem w GAS-POLECENIA.md. Kryterium: HasMatchingGameplayTag jest odróżnione od HasTag.
-2. Potwierdź stan wtyczki GameplayAbilities i niezależność modułu GameplayTags. Kryterium: cytat z istniejącego dokumentu, bez zmiany project.yaml.
+1. Collate the tag API names from the skill with the record in GAS-POLECENIA.md. Criterion: HasMatchingGameplayTag is distinguished from HasTag.
+2. Confirm the state of the GameplayAbilities plugin and the independence of the GameplayTags module. Criterion: a quote from an existing document, without changing project.yaml.
 
 ## gameplay-programmer-03
 
 - **Skill:** `ue-subsystems`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/ue-subsystems/SKILL.md`
-- **Kontekst:** Projekt wybiera jedną linię w project.yaml. Listy wtyczek engine_plugins są puste do decyzji użytkownika.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko żywotności podsystemów Engine, Editor, GameInstance i LocalPlayer oraz zasady dostępu z C++ i Blueprint zapisane w skillu. Poza zakresem jest dodawanie podsystemu do projektu i dostęp z Pythona w edytorze, bo Python w edytorze zostaje wyłączony.
-- **Wejście:** .claude/skills/ue-subsystems/SKILL.md, docs/NARZEDZIA-EDYTORA.md i PROJECT_TRUTH.md (Python w edytorze zostaje wyłączony).
-- **Kryterium sukcesu:** Tabela żywotności ma cztery typy podsystemów ze źródłem. Ścieżka Python jest oznaczona jako zablokowana stanem projektu. Żaden podsystem nie został dodany.
+- **Verb:** List
+- **Place:** `.claude/skills/ue-subsystems/SKILL.md`
+- **Context:** The project chooses one line in project.yaml. The engine_plugins list in project.yaml has, for each engine line, 39 plugins approved by the owner (37 engine plugins and 2 editor tools: PythonScriptPlugin, EditorScriptingUtilities); a plugin outside the list waits for a user decision.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the lifetimes of the Engine, Editor, GameInstance, and LocalPlayer subsystems, and the access rules from C++ and Blueprint recorded in the skill. Out of scope is adding a subsystem to the project and access from Python in the editor, because Python in the editor stays off.
+- **Input:** .claude/skills/ue-subsystems/SKILL.md, docs/NARZEDZIA-EDYTORA.md, and PROJECT_TRUTH.md (remote Python in the editor stays off; scripts from the repository go through tools/ue_run.py python).
+- **Success criterion:** The lifetime table has four subsystem types with a source. The Python path is marked as blocked by the project state. No subsystem was added.
 
-### Punkty
+### Points
 
-1. Wypisz cztery właścicieli podsystemów i ich cykl życia ze skillu. Kryterium: każdy wiersz ma cytat.
-2. Oznacz dostęp z Pythona jako poza zakresem wobec wyłączonego Pythona w edytorze. Kryterium: raport nie proponuje uruchomienia -run=pythonscript.
+1. List the four subsystem owners and their life cycle from the skill. Criterion: every row has a quote.
+2. Mark access from Python as out of scope against Python being off in the editor. Criterion: the report does not propose running -run=pythonscript.
 
 ## gameplay-programmer-04
 
 - **Skill:** `ue-debugging-techniques`
-- **Czasownik:** Zestaw
-- **Miejsce:** `.claude/skills/ue-debugging-techniques/SKILL.md`
-- **Kontekst:** Koszt klatki bierze się z pliku .utrace. Prompt o profilu nie ustala budżetu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody. Uruchomienie bezokienkowe używa `-RenderOffScreen`, nigdy `-nullrhi`. Gdy test dotyczy dźwięku, zostaje `-muteaudio`, nie `-nosound`. Commandlet z obrazem albo dźwiękiem dostaje `-AllowCommandletRendering` i `-AllowCommandletAudio`.
-- **Zakres:** Tylko narzędzia diagnozy z skillu: kategorie Gameplay Debugger, Visual Logger i UE_VLOG, kamera debug oraz polecenia stat, bez ustalania budżetu klatek. Poza zakresem jest start PIE albo edytora bez zgody i używanie śladu do wymyślenia budżetu.
-- **Wejście:** Skill ue-debugging-techniques, docs/PROMPTY.md i docs/NARZEDZIA-EDYTORA.md (budżet klatek pochodzi ze śladu).
-- **Kryterium sukcesu:** Lista narzędzi nie zawiera wymyślonych komend. Każde polecenie, które startuje edytor, jest oznaczone jako czekające na zgodę i na flagę `-RenderOffScreen`. Budżet 60 klatek nie pojawia się jako budżet projektu.
+- **Verb:** Collate
+- **Place:** `.claude/skills/ue-debugging-techniques/SKILL.md`
+- **Context:** Frame cost comes from a .utrace file. A prompt about a profile does not set a budget.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent. A windowless run uses `-RenderOffScreen`, never `-nullrhi`. When a test concerns audio, it stays `-muteaudio`, not `-nosound`. A commandlet with an image or with audio gets `-AllowCommandletRendering` and `-AllowCommandletAudio`.
+- **Scope:** Only the diagnosis tools from the skill: Gameplay Debugger categories, Visual Logger and UE_VLOG, the debug camera, and stat commands, without setting a frame budget. Out of scope is starting PIE or the editor without consent, and using a trace to invent a budget.
+- **Input:** The ue-debugging-techniques skill, docs/PROMPTY.md, and docs/NARZEDZIA-EDYTORA.md (the frame budget comes from a trace).
+- **Success criterion:** The tool list contains no invented commands. Every command that starts the editor is marked as waiting for consent and for the flag `-RenderOffScreen`. A budget of 60 frames does not appear as the project budget.
 
-### Punkty
+### Points
 
-1. Wypisz z skillu kategorie diagnostyki i makra UE_VLOG. Kryterium: każda nazwa ma cytat albo NOT SOURCEABLE.
-2. Oddziel odczyt dokumentacji od uruchomienia. Kryterium: uruchomienie zostaje niewykonane bez zgody.
+1. List from the skill the diagnostic categories and the UE_VLOG macros. Criterion: every name has a quote or NOT SOURCEABLE.
+2. Separate reading the documentation from a run. Criterion: a run stays unexecuted without consent.
 
 ## gameplay-programmer-05
 
 - **Skill:** `ue-cpp-savegames`
-- **Czasownik:** Oznacz
-- **Miejsce:** `.claude/skills/ue-cpp-savegames/SKILL.md`
-- **Kontekst:** Katalog świata i danych nie jest zainstalowany. Nazwy z jego przykładów nie są treścią projektu. Nie ma zatwierdzonego przepisu craftingu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko oznaczenie prawdziwego API zapisu USaveGame, w tym SaveGameToSlot, AsyncSaveGameToSlot, LoadGameFromSlot, DoesSaveGameExist i DeleteGameInSlot, wobec nazw wymyślonych, oraz podkreślenie, że system zapisu postępu nie jest opisany jako zbudowany. Poza zakresem jest implementacja slotów i kasowanie zapisów użytkownika.
-- **Wejście:** .claude/skills/ue-cpp-savegames/SKILL.md i PROJECT_TRUTH.md jako filtr mechanik zatwierdzonych.
-- **Kryterium sukcesu:** Lista API ma tylko nazwy ze skillu z werdyktem źródła. Raport nie twierdzi, że zapis gry istnieje w projekcie. Żaden plik zapisu nie został utworzony ani usunięty.
+- **Verb:** Mark
+- **Place:** `.claude/skills/ue-cpp-savegames/SKILL.md`
+- **Context:** The world-and-data catalog is not installed. Names from its examples are not project content. There is no approved crafting recipe.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only marking the real save API USaveGame, including SaveGameToSlot, AsyncSaveGameToSlot, LoadGameFromSlot, DoesSaveGameExist, and DeleteGameInSlot, against invented names, and stressing that a progress-save system is not described as built. Out of scope is implementing slots and deleting the user's saves.
+- **Input:** .claude/skills/ue-cpp-savegames/SKILL.md and PROJECT_TRUTH.md as a filter of approved mechanics.
+- **Success criterion:** The API list has only names from the skill with a source verdict. The report does not claim that a game save exists in the project. No save file was created or deleted.
 
-### Punkty
+### Points
 
-1. Wypisz identyfikatory z skillu i odrzuć nazwy spoza niego. Kryterium: każda przyjęta nazwa ma cytat.
-2. Zapisz, że mechanika zapisu nie stoi w PROJECT_TRUTH.md jako zbudowana. Kryterium: ten wniosek ma cytat z prawdy projektu albo z dokumentu katalogu, nie z domysłu.
+1. List the identifiers from the skill and reject names outside it. Criterion: every accepted name has a quote.
+2. Record that the save mechanic does not stand in PROJECT_TRUTH.md as built. Criterion: that conclusion has a quote from the project truth or from the catalog document, not from a guess.

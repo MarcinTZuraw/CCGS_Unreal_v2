@@ -8,35 +8,35 @@ Every catalogue entry has `kind`: **genre** (exactly one primary genre per game,
 
 | id | kind | Name | Design skill | Game Feature plugin (proposal) |
 |---|---|---|---|---|
-| `fps` | genre | FPS (strzelanka pierwszoosobowa) | `genre-fps-shooter` | `GenreFps` |
-| `tpp_action` | genre | Akcja TPP (trzecioosobowa) | none (use the system skills) | `GenreTppAction` |
+| `fps` | genre | FPS (first-person shooter) | `genre-fps-shooter` | `GenreFps` |
+| `tpp_action` | genre | TPP action (third-person) | none (use the system skills) | `GenreTppAction` |
 | `rpg` | genre | RPG | `genre-rpg` | `GenreRpg` |
-| `strategy` | genre | Strategia (RTS) | none (use the system skills) | `GenreStrategy` |
-| `racing` | genre | Wyścigi | none (use the system skills) | `GenreRacing` |
-| `platformer` | genre | Platformówka | `genre-platformer` | `GenrePlatformer` |
+| `strategy` | genre | Strategy (RTS) | none (use the system skills) | `GenreStrategy` |
+| `racing` | genre | Racing | none (use the system skills) | `GenreRacing` |
+| `platformer` | genre | Platformer | `genre-platformer` | `GenrePlatformer` |
 | `survival_horror` | genre | Survival / horror | `genre-survival-crafting` | `GenreSurvivalHorror` |
-| `action_adventure` | genre | Przygodowa gra akcji | none (use the system skills) | `GenreActionAdventure` |
-| `fighting` | genre | Bijatyka | none (use the system skills) | `GenreFighting` |
-| `sports` | genre | Gra sportowa | none (use the system skills) | `GenreSports` |
-| `puzzle` | genre | Gra logiczna | `genre-puzzle` | `GenrePuzzle` |
-| `sim_management` | genre | Symulacja / zarządzanie | none (use the system skills) | `GenreSimManagement` |
-| `stealth` | genre | Skradanka | none (use the system skills) | `GenreStealth` |
+| `action_adventure` | genre | Action-adventure | none (use the system skills) | `GenreActionAdventure` |
+| `fighting` | genre | Fighting | none (use the system skills) | `GenreFighting` |
+| `sports` | genre | Sports | none (use the system skills) | `GenreSports` |
+| `puzzle` | genre | Puzzle | `genre-puzzle` | `GenrePuzzle` |
+| `sim_management` | genre | Simulation / management | none (use the system skills) | `GenreSimManagement` |
+| `stealth` | genre | Stealth | none (use the system skills) | `GenreStealth` |
 | `roguelike` | genre | Roguelike / roguelite | `genre-roguelike` | `GenreRoguelike` |
 | `metroidvania` | genre | Metroidvania | `genre-platformer` | `GenreMetroidvania` |
-| `narrative_adventure` | genre | Przygodówka fabularna | `genre-visual-novel` | `GenreNarrativeAdventure` |
-| `rhythm` | genre | Gra rytmiczna | none (use the system skills) | `GenreRhythm` |
-| `sandbox_building` | genre | Sandbox / budowanie | `genre-survival-crafting` | `GenreSandboxBuilding` |
-| `card_deckbuilder` | genre | Karcianka / deckbuilder | `genre-card-game` | `GenreCardDeckbuilder` |
-| `moba` | genre | MOBA (arena bitewna) | none (use the system skills) | `GenreMoba` |
-| `open_world` | modifier | Otwarty świat | none (use the system skills) | `ModOpenWorld` |
+| `narrative_adventure` | genre | Narrative adventure | `genre-visual-novel` | `GenreNarrativeAdventure` |
+| `rhythm` | genre | Rhythm | none (use the system skills) | `GenreRhythm` |
+| `sandbox_building` | genre | Sandbox / building | `genre-survival-crafting` | `GenreSandboxBuilding` |
+| `card_deckbuilder` | genre | Card game / deckbuilder | `genre-card-game` | `GenreCardDeckbuilder` |
+| `moba` | genre | MOBA (battle arena) | none (use the system skills) | `GenreMoba` |
+| `open_world` | modifier | Open world | none (use the system skills) | `ModOpenWorld` |
 | `multiplayer_online` | modifier | Multiplayer online | none (use the system skills) | `ModMultiplayerOnline` |
-| `coop` | modifier | Kooperacja | none (use the system skills) | `ModCoop` |
+| `coop` | modifier | Co-op | none (use the system skills) | `ModCoop` |
 
 Common skills for every entry: `ue-game-bootstrap`, `ue-cpp-game-features`, `ue-cpp-gameplay-framework`, `ue-gameplay-core`, `ue-enhanced-input`, `ue-umg-commonui`, `ue-cpp-savegames`, `ue-automation-tests`, `ue-headless-tests`, `ue-build-package`, `ue-vfx-audio-loop`.
 
 Milestones (same ids for every entry, mapped to the studio milestones in `.claude/docs/scenario/scenario-pipeline.yaml`): M0 Prototype (grey box) (pre_production) - core loop playable in a grey-box test map, one of each core element, no final assets; M1 Vertical slice (vertical_slice) - one area at target quality: final-quality assets for the slice, VFX/SFX pairs for every base event, HUD, save/load; M2 Alpha (feature complete) (alpha) - all systems in, placeholder content allowed, automation tests per system, perf budget measured; M3 Beta (content complete) (beta) - all content in, balancing, accessibility pass, localisation gather, bug burn-down; M4 Release candidate (Win64 package) (release_candidate) - Shipping package Win64 on the pinned engine, packaged launch clean, release checklist signed.
 
-## fps - FPS (strzelanka pierwszoosobowa)
+## fps - FPS (first-person shooter)
 
 **Kind:** genre. **Plugin:** `GenreFps`, README line `genre_id: fps`, tests `Genre.fps.*`.
 
@@ -94,7 +94,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.fps`.
 
-## tpp_action - Akcja TPP (trzecioosobowa)
+## tpp_action - TPP action (third-person)
 
 **Kind:** genre. **Plugin:** `GenreTppAction`, README line `genre_id: tpp_action`, tests `Genre.tpp_action.*`.
 
@@ -102,9 +102,9 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 | System | UE features | CCGS skills |
 |---|---|---|
-| Third-person locomotion | Character, Motion Matching, Motion Warping | `ue-character-locomotion`, `ue-motion-matching`, `ue-motion-warping` |
+| Third-person locomotion | Character, Motion Matching, Motion Warping, IK Rig retarget chains | `ue-character-locomotion`, `ue-motion-matching`, `ue-motion-warping`, `ue-ik-rig-setup` |
 | Third-person camera and lock-on | spring arm, camera modifiers, targeting | `ue-cpp-gameplay-cameras`, `disc-camera-systems`, `ue-aiinp-targeting` |
-| Melee combo, dodge, block/parry | GAS abilities, ability tasks, anim montages | `ue-gas-setup`, `ue-gas-ability-tasks`, `ue-cpp-animation-system` |
+| Melee combo, dodge, block/parry | GAS abilities, ability tasks, anim montages, Contextual Animation scenes | `ue-gas-setup`, `ue-gas-ability-tasks`, `ue-cpp-animation-system`, `ue-motion-contextual-anim` |
 | Hit reactions and ragdoll | Chaos ragdoll, physical animation | `ue-chaos-ragdoll`, `ue-gas-gameplay-cues` |
 | Enemy AI archetypes | StateTree / Behavior Trees, NavMesh | `ue-cpp-state-trees`, `ue-behavior-trees`, `ue-cpp-ai-navigation` |
 | Game feel: hit stop, camera shake | time dilation, camera shakes | `disc-game-feel` |
@@ -212,7 +212,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.rpg`.
 
-## strategy - Strategia (RTS)
+## strategy - Strategy (RTS)
 
 **Kind:** genre. **Plugin:** `GenreStrategy`, README line `genre_id: strategy`, tests `Genre.strategy.*`.
 
@@ -269,7 +269,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.strategy`.
 
-## racing - Wyścigi
+## racing - Racing
 
 **Kind:** genre. **Plugin:** `GenreRacing`, README line `genre_id: racing`, tests `Genre.racing.*`.
 
@@ -326,7 +326,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.racing`.
 
-## platformer - Platformówka
+## platformer - Platformer
 
 **Kind:** genre. **Plugin:** `GenrePlatformer`, README line `genre_id: platformer`, tests `Genre.platformer.*`.
 
@@ -433,7 +433,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.survival_horror`.
 
-## action_adventure - Przygodowa gra akcji
+## action_adventure - Action-adventure
 
 **Kind:** genre. **Plugin:** `GenreActionAdventure`, README line `genre_id: action_adventure`, tests `Genre.action_adventure.*`.
 
@@ -490,7 +490,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.action_adventure`.
 
-## fighting - Bijatyka
+## fighting - Fighting
 
 **Kind:** genre. **Plugin:** `GenreFighting`, README line `genre_id: fighting`, tests `Genre.fighting.*`.
 
@@ -499,7 +499,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 | System | UE features | CCGS skills |
 |---|---|---|
 | Fighter state machine with frame data (startup / active / recovery) | fixed-tick simulation, anim montages, gameplay tags | `ue-cpp-gameplay-tags-messaging`, `ue-cpp-animation-system`, `ue-cpp-state-trees` |
-| Hitboxes / hurtboxes, hit, block and throw resolution | per-frame collision shapes on actor components | `ue-cpp-actor-components`, `ue-physics-chaos` |
+| Hitboxes / hurtboxes, hit, block and throw resolution | per-frame collision shapes on actor components, Contextual Animation scenes | `ue-cpp-actor-components`, `ue-physics-chaos`, `ue-motion-contextual-anim` |
 | Input buffer, motion inputs, negative edge | Enhanced Input with a buffer | `ue-enhanced-input`, `disc-input-systems`, `ue-aiinp-input-devices` |
 | Combos, juggle, damage scaling, meter | GAS attributes and effects | `ue-gas-attribute-sets`, `ue-gas-effect-calculations` |
 | Versus camera and stage bounds | 2.5D camera framing both fighters | `ue-cpp-gameplay-cameras`, `disc-camera-systems` |
@@ -547,7 +547,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.fighting`.
 
-## sports - Gra sportowa
+## sports - Sports
 
 **Kind:** genre. **Plugin:** `GenreSports`, README line `genre_id: sports`, tests `Genre.sports.*`.
 
@@ -560,7 +560,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 | Team AI positioning and pressing | StateTree, NavMesh | `ue-cpp-state-trees`, `disc-game-ai`, `ue-cpp-ai-navigation` |
 | Rules and match state | GameMode / GameState, gameplay tags | `ue-cpp-gameplay-framework`, `ue-cpp-gameplay-tags-messaging` |
 | Broadcast camera | camera rigs following the ball | `ue-cpp-gameplay-cameras`, `ue-cine-camera-rigs` |
-| Athlete animation | Motion Matching | `ue-motion-matching`, `ue-character-locomotion` |
+| Athlete animation | Motion Matching, IK Rig retarget chains | `ue-motion-matching`, `ue-character-locomotion`, `ue-ik-rig-setup` |
 | Crowd and stadium audio | crowds, MetaSounds, audio volumes | `ue-metahuman-crowds`, `ue-metasounds`, `ue-audio-gameplay-volumes` |
 | Scoreboard HUD | CommonUI / UMG | `ue-umg-commonui` |
 
@@ -604,7 +604,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.sports`.
 
-## puzzle - Gra logiczna
+## puzzle - Puzzle
 
 **Kind:** genre. **Plugin:** `GenrePuzzle`, README line `genre_id: puzzle`, tests `Genre.puzzle.*`.
 
@@ -658,7 +658,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.puzzle`.
 
-## sim_management - Symulacja / zarządzanie
+## sim_management - Simulation / management
 
 **Kind:** genre. **Plugin:** `GenreSimManagement`, README line `genre_id: sim_management`, tests `Genre.sim_management.*`.
 
@@ -714,7 +714,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.sim_management`.
 
-## stealth - Skradanka
+## stealth - Stealth
 
 **Kind:** genre. **Plugin:** `GenreStealth`, README line `genre_id: stealth`, tests `Genre.stealth.*`.
 
@@ -726,7 +726,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 | Guard AI states (patrol, suspicious, search, alert) | StateTree / Behavior Trees, NavMesh | `ue-cpp-state-trees`, `ue-behavior-trees`, `ue-cpp-ai-navigation` |
 | Stealth movement: crouch, cover, lean | CharacterMovement, locomotion, Motion Warping | `ue-cpp-character-movement`, `ue-character-locomotion`, `ue-motion-warping` |
 | Noise and distraction | gameplay tags messaging, audio volumes | `ue-cpp-gameplay-tags-messaging`, `ue-audio-gameplay-volumes` |
-| Takedowns | GAS abilities, anim warping | `ue-gas-setup`, `ue-motion-anim-warping` |
+| Takedowns | GAS abilities, anim warping, Contextual Animation scenes | `ue-gas-setup`, `ue-motion-anim-warping`, `ue-motion-contextual-anim` |
 | Light and shadow readability | Lumen, MegaLights | `ue-lumen-gi`, `ue-megalights` |
 | Detection HUD | CommonUI, accessible HUD | `ue-umg-commonui`, `ue-ui-accessibility-hud` |
 | Routes in level design | level design rules | `disc-level-design` |
@@ -881,7 +881,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.metroidvania`.
 
-## narrative_adventure - Przygodówka fabularna
+## narrative_adventure - Narrative adventure
 
 **Kind:** genre. **Plugin:** `GenreNarrativeAdventure`, README line `genre_id: narrative_adventure`, tests `Genre.narrative_adventure.*`.
 
@@ -936,7 +936,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.narrative_adventure`.
 
-## rhythm - Gra rytmiczna
+## rhythm - Rhythm
 
 **Kind:** genre. **Plugin:** `GenreRhythm`, README line `genre_id: rhythm`, tests `Genre.rhythm.*`.
 
@@ -944,7 +944,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 | System | UE features | CCGS skills |
 |---|---|---|
-| Audio clock and quantisation | Quartz, MetaSounds | `ue-audio-quartz`, `ue-metasounds` |
+| Audio clock and quantisation | Quartz, MetaSounds, Harmonix music clock | `ue-audio-quartz`, `ue-metasounds`, `ue-harmonix-music-clock` |
 | Note charts and chart editor | data assets, editor utility widgets | `ue-cpp-data-assets-tables`, `ue-riged-editor-utility-widget` |
 | Judgement windows and latency calibration | Enhanced Input, input devices | `ue-enhanced-input`, `ue-aiinp-input-devices` |
 | Score and combo | GameMode / GameState | `ue-cpp-gameplay-framework` |
@@ -989,7 +989,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.rhythm`.
 
-## sandbox_building - Sandbox / budowanie
+## sandbox_building - Sandbox / building
 
 **Kind:** genre. **Plugin:** `GenreSandboxBuilding`, README line `genre_id: sandbox_building`, tests `Genre.sandbox_building.*`.
 
@@ -1045,7 +1045,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.sandbox_building`.
 
-## card_deckbuilder - Karcianka / deckbuilder
+## card_deckbuilder - Card game / deckbuilder
 
 **Kind:** genre. **Plugin:** `GenreCardDeckbuilder`, README line `genre_id: card_deckbuilder`, tests `Genre.card_deckbuilder.*`.
 
@@ -1098,7 +1098,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `genres.card_deckbuilder`.
 
-## moba - MOBA (arena bitewna)
+## moba - MOBA (battle arena)
 
 **Kind:** genre. **Plugin:** `GenreMoba`, README line `genre_id: moba`, tests `Genre.moba.*`.
 
@@ -1162,7 +1162,7 @@ Milestones (same ids for every entry, mapped to the studio milestones in `.claud
 
 A modifier adds an outer loop or a mode to any genre; the genre pawn, camera and input stay. a game has exactly one primary genre, optionally further genres in precedence order, and any number of modifiers (open_world, multiplayer_online, coop); a set without a genre is invalid.
 
-## open_world - Otwarty świat
+## open_world - Open world
 
 **Kind:** modifier. **Plugin:** `ModOpenWorld`, README line `modifier_id: open_world`, tests `Mod.open_world.*`.
 
@@ -1263,7 +1263,7 @@ A modifier adds an outer loop or a mode to any genre; the genre pawn, camera and
 
 **Acceptance (technical template):** see `genre-acceptance.json` -> `modifiers.multiplayer_online`.
 
-## coop - Kooperacja
+## coop - Co-op
 
 **Kind:** modifier. **Plugin:** `ModCoop`, README line `modifier_id: coop`, tests `Mod.coop.*`.
 
@@ -1319,15 +1319,15 @@ A preset is a named starting combination built only from catalogue ids: one main
 
 | id | Label | main_genre | Alternatives | Other genres | Modifiers | Scope |
 |---|---|---|---|---|---|---|
-| `online_shooter` | Strzelanka sieciowa | `fps` | `tpp_action` | - | `multiplayer_online` | session-based PvP matches; tpp_action for a third-person shooter |
+| `online_shooter` | Online shooter | `fps` | `tpp_action` | - | `multiplayer_online` | session-based PvP matches; tpp_action for a third-person shooter |
 | `battle_royale` | Battle royale | `fps` | `tpp_action` | - | `multiplayer_online`, `open_world` | shrinking zone from skill plugin-das-shrinking-zone; 100-player server scale is a project risk |
-| `moba_online` | MOBA sieciowa | `moba` | - | - | `multiplayer_online` | 5v5 on a dedicated server; matchmaking and ranked need an external backend |
-| `coop_shooter` | Strzelanka kooperacyjna | `fps` | `tpp_action` | - | `coop` | PvE against AI; online co-op also adds multiplayer_online |
-| `coop_survival` | Przetrwanie w kooperacji | `sandbox_building` | `survival_horror` | - | `open_world`, `coop` | crafting survival in a shared world for a small group |
-| `open_world_rpg` | RPG z otwartym światem | `rpg` | - | - | `open_world` | single-player by default |
-| `open_world_action_adventure` | Przygodowa gra akcji w otwartym świecie | `action_adventure` | `tpp_action` | - | `open_world` | single-player by default |
-| `roguelite_coop` | Roguelite w kooperacji | `roguelike` | - | - | `coop` | seeded runs shared by 2-4 players |
-| `mmo_lite` | Wspólny świat sesyjny (nie MMO) | `rpg` | - | - | `open_world`, `multiplayer_online`, `coop` | session-based shared world for a few dozen players on one server; persistent shards, MMO backend and live economy stay outside the template |
+| `moba_online` | Online MOBA | `moba` | - | - | `multiplayer_online` | 5v5 on a dedicated server; matchmaking and ranked need an external backend |
+| `coop_shooter` | Co-op shooter | `fps` | `tpp_action` | - | `coop` | PvE against AI; online co-op also adds multiplayer_online |
+| `coop_survival` | Co-op survival | `sandbox_building` | `survival_horror` | - | `open_world`, `coop` | crafting survival in a shared world for a small group |
+| `open_world_rpg` | Open-world RPG | `rpg` | - | - | `open_world` | single-player by default |
+| `open_world_action_adventure` | Open-world action-adventure | `action_adventure` | `tpp_action` | - | `open_world` | single-player by default |
+| `roguelite_coop` | Co-op roguelite | `roguelike` | - | - | `coop` | seeded runs shared by 2-4 players |
+| `mmo_lite` | Session shared world (not an MMO) | `rpg` | - | - | `open_world`, `multiplayer_online`, `coop` | session-based shared world for a few dozen players on one server; persistent shards, MMO backend and live economy stay outside the template |
 
 # Market coverage
 

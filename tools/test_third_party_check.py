@@ -51,7 +51,7 @@ class T(unittest.TestCase):
 
     def test_thirdparty_source_scanned_and_utf8_inventory(self):
         wf(os.path.join(self.r, "Source", "ThirdParty", "zlib-ng", "COPYING"), "x")
-        wf(os.path.join(self.r, "docs", "THIRD_PARTY_INVENTORY.md"), "| zlib-ng | Zażółć | licencja zlib |\n")
+        wf(os.path.join(self.r, "docs", "THIRD_PARTY_INVENTORY.md"), "| zlib-ng | Café | zlib licence |\n")
         self.assertEqual(run(self.r)[0], 0)
 
     def test_hidden_dirs_ignored_and_bad_args(self):

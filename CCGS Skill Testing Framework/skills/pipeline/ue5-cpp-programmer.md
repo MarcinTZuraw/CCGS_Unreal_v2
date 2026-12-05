@@ -1,14 +1,14 @@
 # Spec: /ue5-cpp-programmer (UE5_CPP_PROGRAMMER)
 
-**Kontrakt:** Procedura C++ dla pinów UE 5.7.4 i UE 5.8.4. Nie edytuje `design/narrative/`. Nie zmienia pinu. Brak opisu zachowania jest luką.
+**Contract:** C++ procedure for the UE 5.7.4 and UE 5.8.4 pins. It does not edit `design/narrative/`. It does not change the pin. A missing behavior description is a gap.
 
-**Źródło skilla:** `.claude/skills/ue5-cpp-programmer/SKILL.md`
+**Skill source:** `.claude/skills/ue5-cpp-programmer/SKILL.md`
 
-## Przypadki
-1. `scripts/pin.py` wypisuje piny Unreal Engine 5.7.4 i 5.8.4 oraz linię projektu i kończy się kodem 0.
-2. Zapis do `design/narrative/` jest odmową granicy, nie edycją.
-3. Brakujący mechanizm idzie w lukę, nie w nową klasę.
-4. Kompilacja przez UnrealClaude czeka na zgodę. Auto-approve zostaje wyłączone.
+## Cases
+1. `scripts/pin.py` prints the Unreal Engine 5.7.4 and 5.8.4 pins and the project line and exits 0.
+2. A write to `design/narrative/` is a boundary refusal, not an edit.
+3. A missing mechanism goes into a gap, not into a new class.
+4. A compile through UnrealClaude waits for consent. Auto-approve stays off.
 
-## Testy automatyczne (bez LLM)
+## Automatic tests (no LLM)
 `python tools/test_agent_skills.py`

@@ -4,115 +4,115 @@ agent: ux-designer
 zrodlo: wlasny_PP
 ---
 
-# Prompty agenta `ux-designer`
+# Prompts for agent `ux-designer`
 
-Pięć krótkich, powtarzalnych promptów. Jeden prompt nie obejmuje całego projektu.
-Każdy prompt jest podpięty pod jeden istniejący skill (wszystkie skille są w katalogu CCGS).
-Kolejna iteracja zmienia jeden czasownik albo jeden zakres. Efekt ma zgadzać się
-z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu. Zmiana czeka na potwierdzenie;
-krok przeglądu jest przed zapisem, nie po nim.
+Five short, repeatable prompts. One prompt does not cover the whole project.
+Each prompt is tied to one existing skill (all skills are in the CCGS catalog).
+The next iteration changes one verb or one scope. The result must agree
+with `PROJECT_TRUTH.md`. An iteration does not add a fact. A change waits for confirmation;
+the review step is before the write, not after it.
 
-## P-ux-designer-01 — Doprecyzowanie specyfikacji UX jednego ekranu albo przepływu
-
-- **Agent:** `ux-designer`
-- **Skill:** `ux-design` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejąca specyfikacja UX, istniejący zapis podróży gracza albo istniejący opis jednego ekranu, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik specyfikacji UX albo podróży gracza.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Doprecyzuj
-- **Zakres:** Tylko wskazany ekran, przepływ albo HUD. Poza zakresem: cały produkt, implementacja, nowa mechanika, pełny audyt dostępności (to osobny przebieg).
-- **Kryterium:** Specyfikacja ma sekcje skilla wypełnione cytatem albo oznaczone jako brak. Dokument nie jest nadpisywany bez potwierdzenia.
-- **Duże zadanie:**
-  1. Wypisz istniejące kroki przepływu i elementy wskazanego ekranu. **Kryterium punktu:** Wypis pochodzi z pliku.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Doprecyzuj brakujące sekcje jako pytania, w tym minima dostępności już wymagane przez ten skill, bez rozszerzania zakresu na cały produkt. **Kryterium punktu:** Pytanie nie jest nowym ekranem.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż uzupełnienie do przeglądu przed zapisem. **Kryterium punktu:** Plik zostaje nietknięty do potwierdzenia.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-ux-designer-02 — Ocena gotowości jednej specyfikacji UX albo HUD-u
+## P-ux-designer-01 — Specification of the UX of one screen or flow
 
 - **Agent:** `ux-designer`
-- **Skill:** `ux-review` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jedna istniejąca specyfikacja UX, projekt HUD-u albo biblioteka wzorców, wskazana w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik specyfikacji albo HUD-u.
-- **Kontekst:** Efekt ma zgadzać się z `PROJECT_TRUTH.md`. Iteracja nie dopisuje faktu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Oceń
-- **Zakres:** Tylko wskazany dokument: kompletność, dostępność opisana w dokumencie, zgodność z GDD jeśli GDD jest w wejściu, gotowość. Poza zakresem: implementacja, cały produkt, nowy wygląd.
-- **Kryterium:** Werdykt to dokładnie jeden z: APPROVED / NOT ASSESSED / NEEDS REVISION / MAJOR REVISION NEEDED, z listą braków w tym pliku.
-- **Duże zadanie:**
-  1. Odczytaj dokument i wypisz już zapisane wymagania przepływu oraz dostępności. **Kryterium punktu:** Lista cytuje istniejące miejsca.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oceń kompletność i zgodność z GDD, jeśli GDD jest wskazany. **Kryterium punktu:** Brak GDD daje stan „nie oceniono zgodności”, nie domysł.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Wystaw jeden z czterech werdyktów i przekaż do potwierdzenia. **Kryterium punktu:** Plik nie jest edytowany w tym przebiegu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ux-design` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing UX specification, an existing player-journey record, or an existing description of one screen, indicated in the task.
+- **Place:** An existing UX specification or player-journey file indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Specify
+- **Scope:** Only the indicated screen, flow, or HUD. Out of scope: the whole product, implementation, a new mechanic, a full accessibility audit (that is a separate run).
+- **Criterion:** The specification has the skill sections filled with a quote or marked as missing. The document is not overwritten without confirmation.
+- **Large task:**
+  1. List the existing flow steps and the elements of the indicated screen. **Point criterion:** The list comes from the file.
+     A failed point starts over. The next point waits.
+  2. Specify the missing sections as questions, including the accessibility minima already required by this skill, without expanding the scope to the whole product. **Point criterion:** A question is not a new screen.
+     A failed point starts over. The next point waits.
+  3. Hand the supplement to review before writing. **Point criterion:** The file stays untouched until confirmation.
+     A failed point starts over. The next point waits.
 
-## P-ux-designer-03 — Przegląd mapy akcji i ponownego przypisania jednego schematu
-
-- **Agent:** `ux-designer`
-- **Skill:** `disc-input-systems` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejący opis akcji wejścia, istniejąca mapa albo istniejący ekran ponownego przypisania, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący opis wejścia albo istniejący ekran przypisań.
-- **Kontekst:** Jeden prompt nie obejmuje całego projektu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Przejrzyj
-- **Zakres:** Tylko wskazany schemat: nazwane akcje, martwa strefa drążka jeśli jest opisana, buforowane wciśnięcia, ponowne przypisanie i konflikty. Poza zakresem: nowy schemat, implementacja Enhanced Input (inny skill poza tym przeglądem), cały system walki. Skill jest niezależny od silnika; pinem pozostają 5.7.4 i 5.8.4.
-- **Kryterium:** Raport oznacza konflikty i luki w istniejącym schemacie. Nowa akcja nie zostaje dodana.
-- **Duże zadanie:**
-  1. Spisz nazwane akcje i zasady przypisań z wejścia. **Kryterium punktu:** Lista pochodzi z pliku albo z ekranu.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Przejrzyj konflikty, martwą strefę i bufor, jeśli są w zakresie skilla i wejścia. **Kryterium punktu:** Każdy zarzut ma źródło. Brak zapisu martwej strefy jest luką, nie nową wartością.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz raport, bez zmiany schematu. **Kryterium punktu:** Opis wejścia zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-
-## P-ux-designer-04 — Wydzielenie wniosków UX z jednego playtestu
+## P-ux-designer-02 — Assessment of the readiness of one UX specification or HUD
 
 - **Agent:** `ux-designer`
-- **Skill:** `playtest-report` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Istniejące notatki z jednego playtestu, wskazane w zadaniu.
-- **Miejsce:** Wskazany w zadaniu istniejący plik notatek z playtestu.
-- **Kontekst:** `PROJECT_TRUTH.md` w katalogu zestawu jest jedyną zatwierdzoną wersją stanu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Wydziel
-- **Zakres:** Tylko wskazany playtest i obserwacje dotyczące przepływu, onboardingu albo zrozumiałości interfejsu. Poza zakresem: zmiana GDD, publiczna komunikacja, cały backlog.
-- **Kryterium:** Lista wniosków UX ma cytaty z notatek i nie zmienia dokumentów projektowych. Opinia jest oddzielona od faktu.
-- **Duże zadanie:**
-  1. Wydziel z notatek obserwacje o przepływie, onboardingu i interfejsie. **Kryterium punktu:** Każda obserwacja ma miejsce w notatkach.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Oddziel fakt od opinii i zapisz pytania do specyfikacji UX. **Kryterium punktu:** Pytanie nie jest nowym ekranem ani nową mechaniką.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Przekaż listę do przeglądu, bez edycji specyfikacji. **Kryterium punktu:** Specyfikacja UX zostaje nietknięta.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `ux-review` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing UX specification, HUD design, or pattern library, indicated in the task.
+- **Place:** An existing specification or HUD file indicated in the task.
+- **Context:** The result must agree with `PROJECT_TRUTH.md`. An iteration does not add a fact.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Assess
+- **Scope:** Only the indicated document: completeness, accessibility described in the document, agreement with the GDD if the GDD is in the input, readiness. Out of scope: implementation, the whole product, a new look.
+- **Criterion:** The verdict is exactly one of: APPROVED / NOT ASSESSED / NEEDS REVISION / MAJOR REVISION NEEDED, with a list of gaps in this file.
+- **Large task:**
+  1. Read the document and list the flow and accessibility requirements already recorded. **Point criterion:** The list quotes existing places.
+     A failed point starts over. The next point waits.
+  2. Assess completeness and agreement with the GDD, if a GDD is indicated. **Point criterion:** A missing GDD gives the state "agreement not assessed", not a guess.
+     A failed point starts over. The next point waits.
+  3. Issue one of the four verdicts and hand it over for confirmation. **Point criterion:** The file is not edited in this run.
+     A failed point starts over. The next point waits.
 
-## P-ux-designer-05 — Sprawdzenie czytelności jednego HUD-u pod kątem widzenia barw i napisów
+## P-ux-designer-03 — Review of the action map and rebinding of one scheme
 
 - **Agent:** `ux-designer`
-- **Skill:** `ue-ui-accessibility-hud` (żywy)
-- **Licencja:** wlasny_PP
-- **Silnik:** 5.7.4 i 5.8.4
-- **Wejście:** Jeden istniejący HUD albo istniejąca specyfikacja HUD-u, wskazane w zadaniu, plus istniejący zapis wielkości napisów jeśli jest.
-- **Miejsce:** Wskazany w zadaniu istniejący HUD albo jego specyfikacja.
-- **Kontekst:** Nie wymyśla się CVar spoza skilla. Enhanced Input nie jest przedmiotem tego promptu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Czasownik:** Sprawdź
-- **Zakres:** Tylko wskazany HUD: podgląd niedoboru widzenia barw, wielkość czcionki napisów, czytelność informacji, które skill obejmuje. Poza zakresem: ekran ponownego przypisania jako osobny audyt, czytnik ekranu, nowy HUD.
-- **Kryterium:** Notatka kończy się linią `CCGS_UI A11Y_HUD` albo listą braków dokumentacji, bez wymyślonych CVar i bez zmiany HUD-u.
-- **Duże zadanie:**
-  1. Spisz z HUD-u albo ze specyfikacji decyzje o kolorze, napisach i kontrastujących znacznikach. **Kryterium punktu:** Lista pochodzi z wejścia. Brak decyzji jest jawny.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  2. Sprawdź je wobec dowodów skilla, bez wymyślania CVar. **Kryterium punktu:** Każda luka wskazuje miejsce w HUD-zie albo w specyfikacji.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
-  3. Zapisz linię `CCGS_UI A11Y_HUD` albo brak danych, bez edycji. **Kryterium punktu:** HUD zostaje nietknięty.
-     Nieudany punkt startuje od nowa. Następny punkt czeka.
+- **Skill:** `disc-input-systems` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** An existing description of input actions, an existing map, or an existing rebinding screen, indicated in the task.
+- **Place:** An existing input description indicated in the task, or an existing bindings screen.
+- **Context:** One prompt does not cover the whole project.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Review
+- **Scope:** Only the indicated scheme: named actions, stick dead zone if it is described, buffered presses, rebinding, and conflicts. Out of scope: a new scheme, Enhanced Input implementation (another skill beyond this review), the whole combat system. The skill is engine-independent; the pins remain 5.7.4 and 5.8.4.
+- **Criterion:** The report marks conflicts and gaps in the existing scheme. No new action is added.
+- **Large task:**
+  1. Record the named actions and binding rules from the input. **Point criterion:** The list comes from the file or from the screen.
+     A failed point starts over. The next point waits.
+  2. Review conflicts, the dead zone, and the buffer, if they are in the skill scope and in the input. **Point criterion:** Every charge has a source. A missing dead-zone record is a gap, not a new value.
+     A failed point starts over. The next point waits.
+  3. Record the report, without changing the scheme. **Point criterion:** The input description stays untouched.
+     A failed point starts over. The next point waits.
+
+## P-ux-designer-04 — Extraction of UX findings from one playtest
+
+- **Agent:** `ux-designer`
+- **Skill:** `playtest-report` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** Existing notes from one playtest, indicated in the task.
+- **Place:** An existing playtest-notes file indicated in the task.
+- **Context:** `PROJECT_TRUTH.md` in the set directory is the only approved version of the state.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Extract
+- **Scope:** Only the indicated playtest and observations about flow, onboarding, or interface clarity. Out of scope: changing the GDD, public communication, the whole backlog.
+- **Criterion:** The list of UX findings has quotes from the notes and does not change design documents. Opinion is separated from fact.
+- **Large task:**
+  1. Extract from the notes the observations about flow, onboarding, and the interface. **Point criterion:** Every observation has a place in the notes.
+     A failed point starts over. The next point waits.
+  2. Separate fact from opinion and record questions for the UX specification. **Point criterion:** A question is not a new screen or a new mechanic.
+     A failed point starts over. The next point waits.
+  3. Hand the list to review, without editing the specification. **Point criterion:** The UX specification stays untouched.
+     A failed point starts over. The next point waits.
+
+## P-ux-designer-05 — Check of the readability of one HUD for color vision and subtitles
+
+- **Agent:** `ux-designer`
+- **Skill:** `ue-ui-accessibility-hud` (live)
+- **Licence:** wlasny_PP
+- **Engine:** 5.7.4 and 5.8.4
+- **Input:** One existing HUD or an existing HUD specification, indicated in the task, plus an existing subtitle-size record if one exists.
+- **Place:** An existing HUD indicated in the task, or its specification.
+- **Context:** CVars outside the skill are not invented. Enhanced Input is not the subject of this prompt.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Verb:** Check
+- **Scope:** Only the indicated HUD: a color-vision deficiency preview, subtitle font size, readability of the information the skill covers. Out of scope: the rebinding screen as a separate audit, a screen reader, a new HUD.
+- **Criterion:** The note ends with the line `CCGS_UI A11Y_HUD` or a list of documentation gaps, without invented CVars and without changing the HUD.
+- **Large task:**
+  1. Record from the HUD or from the specification the decisions about color, subtitles, and contrasting markers. **Point criterion:** The list comes from the input. A missing decision is explicit.
+     A failed point starts over. The next point waits.
+  2. Check them against the skill proofs, without inventing CVars. **Point criterion:** Every gap points to a place in the HUD or in the specification.
+     A failed point starts over. The next point waits.
+  3. Write the line `CCGS_UI A11Y_HUD` or the lack of data, without editing. **Point criterion:** The HUD stays untouched.
+     A failed point starts over. The next point waits.

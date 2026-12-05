@@ -1,7 +1,7 @@
-# Chronione lokalizacje (opcjonalne; domyślnie pusta lista = brak chronionych lokalizacji).
-# guard-paths blokuje KAŻDE polecenie/narzędzie, które odwołuje się do wpisanej tu lokalizacji (odczyt też).
-# Jedna pozycja na linię: litera dysku z dwukropkiem albo prefiks ścieżki. Linie z # to komentarze.
-# Przykłady (odkomentuj i dostosuj do swojego komputera):
+# Protected locations (optional; an empty list by default = no protected locations).
+# guard-paths blocks EVERY command/tool that refers to a location listed here (reads too).
+# One entry per line: a drive letter with a colon, or a path prefix. Lines with # are comments.
+# Examples (uncomment and adjust to your computer):
 # X:
 # /srv/private
-# Zmiana tej listy to decyzja użytkownika (agent nie powinien jej edytować).
+# Changing this list is the user's decision (an agent should not edit it).

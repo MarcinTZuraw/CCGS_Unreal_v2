@@ -25,7 +25,7 @@ source: CCGS_Unreal_v2
 
 > **Runner:** `python tools/ue_run.py` wraps these engine commands (`new`, `build`, `python`, `test`, `package`, `launch`, `shot`, `mcp`) with the pin from `project.yaml`, `-RenderOffScreen -muteaudio` (never `-nullrhi`), a timeout and a PASS/FAIL/ENV_BLOCKED verdict. Use it first; the raw commands below are the reference it runs.
 
-Pakiet procedury. Ładuje się przy pracy w C++. Nie jest nową mechaniką i nie zmienia pinu silnika.
+Procedure package. It loads when working in C++. It is not a new mechanic and it does not change the engine pin.
 
 ## Availability per engine pin
 
@@ -34,20 +34,20 @@ Pakiet procedury. Ładuje się przy pracy w C++. Nie jest nową mechaniką i nie
 | UE 5.7.4 | Epic page "Programming with C++" exists for 5.7 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.7)). Toolchain VS 2022 v17.14+ (MSVC 14.44). 27 identifier tokens from this skill and its references checked in the 5.7.4 tree (2026-11-16); not found there: `ACharacterBase`, `APickup`, `FScoreAddsTest`, `FScoreBoard`, `FWeaponStats` (example/project names or absent on this pin) - never use them as engine API here. |
 | UE 5.8.4 | Epic page "Programming with C++" exists for 5.8 ([link](https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.8)). Toolchain per 5.8 release notes: VS 2026 / MSVC 14.50 recommended, minimum MSVC 14.38. 27 identifier tokens from this skill and its references checked in the 5.8.4 tree (2026-11-16); not found there: `ACharacterBase`, `APickup`, `FScoreAddsTest`, `FScoreBoard`, `FWeaponStats` (example/project names or absent on this pin) - never use them as engine API here. |
 
-## Procedura
+## Procedure
 
-1. Uruchom `scripts/pin.py`. Zatwierdzone piny to Unreal Engine 5.7.4 i Unreal Engine 5.8.4, a `project.yaml` wybiera jedną linię ("5.7" albo "5.8"). Inny wynik: przerwij. UE 5.7.4 i `EngineVersion` 5.7.0 we wtyczce UnrealClaude to otwarte luki, nie pin.
-2. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`. Niezgodny skrót oznacza, że plik nie jest zatwierdzonym stanem.
-3. Przeczytaj dokument, który już opisuje to zachowanie. Brak opisu to luka (`python tools/team.py gap add` albo `gap propose`), nie nowa klasa.
-4. Zablokuj plik przed edycją: `python tools/locks.py acquire`.
-5. Nie edytuj `design/narrative/`. Taki zapis jest odmową. Lukę dostaje `narrative-director`. Szczegóły: [references/boundary.md](references/boundary.md), dopiero gdy zapis ma ruszyć dokument albo fabułę.
-6. Konwencje nazw i modułów bierz z istniejących skilli `ue-cpp-conventions` i [references/cpp-gameplay-guide.md](references/cpp-gameplay-guide.md). Nie wymyślaj typu, którego nie ma w źródle.
-7. Kompilacja przez UnrealClaude czeka na zgodę użytkownika. Auto-approve zostaje wyłączone.
-8. Pokaż diff i poczekaj na zgodę, zanim zapiszesz `Source/` albo `src/`.
+1. Run `scripts/pin.py`. The approved pins are Unreal Engine 5.7.4 and Unreal Engine 5.8.4, and `project.yaml` picks one line ("5.7" or "5.8"). Any other result: stop. UE 5.7.4 and `EngineVersion` 5.7.0 in the UnrealClaude plugin are open gaps, not the pin.
+2. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check`. A mismatched hash means the file is not the approved state.
+3. Read the document that already describes this behavior. A missing description is a gap (`python tools/team.py gap add` or `gap propose`), not a new class.
+4. Lock the file before editing: `python tools/locks.py acquire`.
+5. Do not edit `design/narrative/`. That write is a refusal. The gap goes to `narrative-director`. Details: [references/boundary.md](references/boundary.md), only when the write would touch a document or the plot.
+6. Take naming and module conventions from the existing skills `ue-cpp-conventions` and [references/cpp-gameplay-guide.md](references/cpp-gameplay-guide.md). Do not invent a type that is not in the source.
+7. A compile through UnrealClaude waits for the user's consent. Auto-approve stays off.
+8. Show the diff and wait for consent before you write `Source/` or `src/`.
 
-## Czego ten pakiet nie robi
+## What this package does not do
 
-Nie tworzy plików gry, meshy, animacji ani pinu. Nie zamyka luki bez `--source`.
+It does not create game files, meshes, animations, or a pin. It does not close a gap without `--source`.
 
 ## Merged knowledge (2026-11-16)
 
@@ -65,14 +65,14 @@ You MUST use this skill when UE C++ gameplay code (reflection, framework classes
 ### 2. Mandatory steps (in order)
 
 1. Resolve the pin: read `project.yaml` `engine.version` (5.7 -> 5.7.4, 5.8 -> 5.8.4) and the `.uproject` `EngineAssociation`; run `python tools/ue_engine_path.py` and stop with NOT ASSESSED unless it reports CONSISTENT.
-2. Uruchom `scripts/pin.py`. Zatwierdzone piny to Unreal Engine 5.7.4 i Unreal Engine 5.8.4, a `project.yaml` wybiera jedną linię ("5.7" albo "5.8"). ...
-3. Przeczytaj `PROJECT_TRUTH.md` i uruchom `python tools/team.py truth check`. Niezgodny skrót oznacza, że plik nie jest zatwierdzonym stanem.
-4. Przeczytaj dokument, który już opisuje to zachowanie. Brak opisu to luka (`python tools/team.py gap add` albo `gap propose`), nie nowa klasa.
-5. Zablokuj plik przed edycją: `python tools/locks.py acquire`.
-6. Nie edytuj `design/narrative/`. Taki zapis jest odmową. Lukę dostaje `narrative-director`. Szczegóły: ...
-7. Konwencje nazw i modułów bierz z istniejących skilli `ue-cpp-conventions` i [references/cpp-gameplay-guide.md](references/cpp-gameplay-guide.md). Nie ...
-8. Kompilacja przez UnrealClaude czeka na zgodę użytkownika. Auto-approve zostaje wyłączone.
-9. Pokaż diff i poczekaj na zgodę, zanim zapiszesz `Source/` albo `src/`.
+2. Run `scripts/pin.py`. The approved pins are Unreal Engine 5.7.4 and Unreal Engine 5.8.4, and `project.yaml` picks one line ("5.7" or "5.8"). ...
+3. Read `PROJECT_TRUTH.md` and run `python tools/team.py truth check`. A mismatched hash means the file is not the approved state.
+4. Read the document that already describes this behavior. A missing description is a gap (`python tools/team.py gap add` or `gap propose`), not a new class.
+5. Lock the file before editing: `python tools/locks.py acquire`.
+6. Do not edit `design/narrative/`. That write is a refusal. The gap goes to `narrative-director`. Details: ...
+7. Take naming and module conventions from the existing skills `ue-cpp-conventions` and [references/cpp-gameplay-guide.md](references/cpp-gameplay-guide.md). Do not ...
+8. A compile through UnrealClaude waits for the user's consent. Auto-approve stays off.
+9. Show the diff and wait for consent before you write `Source/` or `src/`.
 10. Produce every Definition-of-Done item in section 4 and report the verdict with the active pin.
 
 You MUST NOT skip, reorder or merge these steps; a step that does not apply is written down as "not applicable" with the reason, and a silently skipped step makes the result NOT ASSESSED.

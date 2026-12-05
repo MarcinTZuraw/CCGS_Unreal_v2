@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for departments, tasks, gaps-as-proposals, WuGieL, and PROJECT_TRUTH. Temp sandboxes. Usage: python tools/test_governance.py"""
+"""Tests for departments, tasks, gaps-as-proposals, and PROJECT_TRUTH. Temp sandboxes. Usage: python tools/test_governance.py"""
 import json
 import os
 import shutil
@@ -99,25 +99,25 @@ class GovernanceTests(unittest.TestCase):
         self.assertIn("TK-0003 ready", self.t("task", "list")[1])
 
     def test_finish_refuses_while_dependency_open(self):
-        self.t("task", "new", "--owner", "ai-programmer", "--reviewer", "lead-programmer", "--title", "pierwsze", "--acceptance", "jest")
-        self.t("task", "new", "--owner", "ai-programmer", "--reviewer", "lead-programmer", "--title", "drugie", "--acceptance", "czeka", "--depends", "TK-0001")
+        self.t("task", "new", "--owner", "ai-programmer", "--reviewer", "lead-programmer", "--title", "first", "--acceptance", "done")
+        self.t("task", "new", "--owner", "ai-programmer", "--reviewer", "lead-programmer", "--title", "second", "--acceptance", "waiting", "--depends", "TK-0001")
         self.assertEqual(self.t("task", "accept", "TK-0002", "--by", "lead-programmer")[0], 1)
         self.assertIn("blocked", self.t("task", "list")[1])
 
     def card(self):
         # ours' handoff requires a full task card (TEAM-SYSTEM-SPEC v1.3 task cards)
         os.makedirs(os.path.join(self.root, "design", "gdd"), exist_ok=True)
-        with open(os.path.join(self.root, "design", "gdd", "brama.md"), "w", encoding="utf-8") as f:
-            f.write("# Brama\n")
-        return ["--goal", "Przejść bramę zadania.", "--inputs", "design/gdd/brama.md", "--outputs", "Source/Game/Brama.cpp",
-                "--done-when", "`python tools/team.py task list` pokazuje TK-0001 done",
-                "--out-of-scope", "nic poza design/gdd/brama.md", "--hand-to", "lead-programmer", "--budget", "2"]
+        with open(os.path.join(self.root, "design", "gdd", "gate.md"), "w", encoding="utf-8") as f:
+            f.write("# Gate\n")
+        return ["--goal", "Pass the task gate.", "--inputs", "design/gdd/gate.md", "--outputs", "Source/Game/Gate.cpp",
+                "--done-when", "`python tools/team.py task list` shows TK-0001 done",
+                "--out-of-scope", "nothing beyond design/gdd/gate.md", "--hand-to", "lead-programmer", "--budget", "2"]
 
     def test_handoff_done_uses_the_task_gate(self):
         self.assertEqual(self.t("task", "new", "--owner", "gameplay-programmer", "--reviewer", "lead-programmer",
-                                "--title", "przez handoff", "--acceptance", "odbior")[0], 0)
+                                "--title", "through a handoff", "--acceptance", "received")[0], 0)
         rc, out, err = self.t("handoff", "new", "--from", "gameplay-programmer", "--to", "lead-programmer",
-                              "--slug", "brama", "--task", "TK-0001", *self.card())
+                              "--slug", "gate", "--task", "TK-0001", *self.card())
         self.assertEqual(rc, 0, err)
         hid = out.split("production/handoffs/", 1)[1].split(".md", 1)[0]
         rc, _out, err = self.t("handoff", "set", hid, "done", "--by", "lead-programmer")
@@ -144,39 +144,11 @@ class GovernanceTests(unittest.TestCase):
         self.assertIn("source: evidence.txt", read(os.path.join(self.root, "production", "gaps", [n for n in os.listdir(os.path.join(self.root, "production", "gaps")) if n.startswith("GAP-")][0])))
         self.assertEqual(self.t("gap", "propose", "GAP-001", "--text", "za pozno")[0], 1)
 
-    def test_wugiel_reports_to_the_directorate(self):
-        props = ["--proposal", "a", "--proposal", "b", "--proposal", "c"]
-        rc, _out, err = self.t("wugiel", "report", "--scenario", "drzwi", "--defect", "nie otwieraja sie", *props)
-        self.assertEqual(rc, 1, err)
-        self.assertFalse(os.path.isdir(os.path.join(self.root, "production", "wugiel")) and any(n.startswith("WG-") for n in os.listdir(os.path.join(self.root, "production", "wugiel"))))
-        rc, out, err = self.t("wugiel", "report", "--scenario", "drzwi", "--defect", "nie otwieraja sie",
-                              "--proposal", "sprawdzic zamek", "--proposal", "sprawdzic kolizje",
-                              "--proposal", "sprawdzic stan questa", "--proposal", "zostawic decyzje dyrekcji")
-        self.assertEqual(rc, 0, err)
-        self.assertIn("WG-0001", out)
-        doc = load(os.path.join(self.root, "production", "wugiel", "WG-0001.json"))
-        self.assertEqual(doc["to"], ["creative-director", "technical-director", "producer"])
-        self.assertNotIn("lead-programmer", doc["to"])
-        self.assertEqual(len(doc["proposals"]), 4)
-        self.assertTrue(os.path.isdir(os.path.join(self.root, "production", "team", "producer", "inbox")))
-        mail = os.listdir(os.path.join(self.root, "production", "team", "producer", "inbox"))
-        self.assertTrue(any("WuGieL" in read(os.path.join(self.root, "production", "team", "producer", "inbox", n)) or "WG-0001" in n for n in mail))
-        lead_inbox = os.path.join(self.root, "production", "team", "lead-programmer", "inbox")
-        self.assertFalse(os.path.isdir(lead_inbox))
-        agents = load(os.path.join(KIT, "production", "team", "hierarchy.json"))["agents"]
-        self.assertEqual(agents["wugiel"]["reports_to"], ["producer"])
-        self.assertNotIn(agents["wugiel"]["reports_to"][0], ("lead-programmer", "gameplay-programmer", "ai-programmer", "qa-lead"))
-
     def test_compliance_and_truth_hash(self):
         rc, out, err = self.t("comply", "lead-programmer", "PROJECT_TRUTH.md")
         self.assertEqual(rc, 1, err)
         self.assertIn("truth-directorate-only", out)
-        rc, out, _err = self.t("comply", "wugiel", "Source/Door.cpp")
-        self.assertEqual(rc, 1)
-        self.assertIn("wugiel-does-not-patch", out)
         self.assertEqual(self.t("comply", "producer", "PROJECT_TRUTH.md")[0], 0)
-        self.assertEqual(self.t("comply", "wugiel", "production/wugiel/WG-0001.md")[0], 0)
-        self.assertEqual(self.t("comply", "lead-programmer", "production/wugiel/WG-0001.md")[0], 1)
         rc, _out, err = self.lk("acquire", "PROJECT_TRUTH.md", "--owner", "lead-programmer", "--task", "T")
         self.assertEqual(rc, 1, err)
         self.assertIn("FORBID", err)
@@ -185,12 +157,9 @@ class GovernanceTests(unittest.TestCase):
             self.assertEqual([n for n in os.listdir(locks) if n.endswith(".lock")], [])
         self.assertEqual(self.lk("acquire", "PROJECT_TRUTH.md", "--owner", "producer", "--task", "T")[0], 0)
         self.assertEqual(self.lk("release", "PROJECT_TRUTH.md", "--owner", "producer")[0], 0)
-        rc, _out, err = self.lk("acquire", "Source/Door.cpp", "--owner", "wugiel", "--task", "T")
-        self.assertEqual(rc, 1, err)
-        self.assertIn("wugiel-does-not-patch", err)
         off = self.lk("acquire", "PROJECT_TRUTH.md", "--owner", "lead-programmer", "--task", "T", env={"CCGS_TRUTH_MODE": "off"})
         self.assertEqual(off[0], 0, off[2])
-        ev = json.dumps({"tool_input": {"file_path": os.path.join(self.root, "Source", "Door.cpp")}, "agent_type": "wugiel"})
+        ev = json.dumps({"tool_input": {"file_path": os.path.join(self.root, "PROJECT_TRUTH.md")}, "agent_type": "lead-programmer"})
         rc, _out, err = self.lk("guard", stdin=ev)
         self.assertEqual(rc, 2, err)
         self.assertIn("FORBID", err)
@@ -219,7 +188,7 @@ class GovernanceTests(unittest.TestCase):
         for pin in ("5.7.4", "5.8.4"):
             self.assertIn(pin, version)
             self.assertIn(pin, truth)
-        self.assertIn("OBA SILNIKI", truth)
+        self.assertIn("both engines", truth)
         gap = read(os.path.join(KIT, "production", "gaps", "GAP-001-pin-silnika.md"))
         self.assertIn("status: filled", gap)
         self.assertIn("source: user", gap)
@@ -232,7 +201,6 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(len(seen), len(set(seen)))
         self.assertEqual(set(org["directorate"]), {"creative-director", "technical-director", "producer"})
         self.assertEqual(org["departments"]["audio"]["members"], ["audio-director", "sound-designer"])
-        self.assertEqual(agents["wugiel"]["reports_to"], ["producer"])
 
 
 if __name__ == "__main__":

@@ -10,10 +10,10 @@
 
 ## Engine & Language
 
-- **Engine**: Godot 4.6 (pinned; see docs/engine-reference/godot/VERSION.md)
-- **Language**: [TO BE CONFIGURED]
+- **Engine**: Unreal Engine 5.7.4 or 5.8.4 (pin: `project.yaml` `engine.version`; see docs/engine-reference/unreal/VERSION.md)
+- **Language**: C++
 - **Rendering**: [TO BE CONFIGURED]
-- **Physics**: [TO BE CONFIGURED]
+- **Physics**: Chaos
 
 ## Input & Platform
 
@@ -70,12 +70,12 @@
 <!-- Read by /code-review, /architecture-decision, /architecture-review, and team skills -->
 <!-- to know which specialist to spawn for engine-specific validation. -->
 
-- **Primary**: godot-specialist
-- **Language/Code Specialist**: [TO BE CONFIGURED]
-- **Shader Specialist**: [TO BE CONFIGURED]
-- **UI Specialist**: [TO BE CONFIGURED]
-- **Additional Specialists**: [TO BE CONFIGURED]
-- **Routing Notes**: [TO BE CONFIGURED]
+- **Primary**: unreal-specialist
+- **Language/Code Specialist**: unreal-specialist
+- **Shader Specialist**: unreal-specialist
+- **UI Specialist**: ue-umg-specialist
+- **Additional Specialists**: ue-gas-specialist, ue-blueprint-specialist, ue-replication-specialist
+- **Routing Notes**: Same seats as `project.yaml` `specialists`. This edition does not spawn a separate engine-specialist roster.
 
 ### File Extension Routing
 
@@ -84,9 +84,9 @@
 
 | File Extension / Type | Specialist to Spawn |
 |-----------------------|---------------------|
-| Game code (primary language) | [TO BE CONFIGURED] |
-| Shader / material files | [TO BE CONFIGURED] |
-| UI / screen files | [TO BE CONFIGURED] |
-| Scene / prefab / level files | [TO BE CONFIGURED] |
-| Native extension / plugin files | [TO BE CONFIGURED] |
-| General architecture review | Primary |
+| Game code (primary language) | unreal-specialist |
+| Shader / material files | unreal-specialist |
+| UI / screen files | ue-umg-specialist |
+| Scene / prefab / level files | unreal-specialist |
+| Native extension / plugin files | engine-programmer |
+| General architecture review | unreal-specialist |

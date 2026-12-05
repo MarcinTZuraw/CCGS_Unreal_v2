@@ -1,85 +1,85 @@
-# Prompty agenta `lead-programmer`
+# Prompts for agent `lead-programmer`
 
-Licencja: `wlasny_PP`
+Licence: `wlasny_PP`
 
-Pięć krótkich promptów. Każdy ma jedno miejsce, jeden kontekst, jedną zasadę, jeden czasownik, precyzyjny zakres, oczekiwane wejście i mierzalne kryterium sukcesu. Duże zadanie jest podzielone na punkty, a każdy punkt ma kryterium. Nieudany punkt startuje od nowa. Następny punkt czeka. Prompt nie dopisuje faktu do `PROJECT_TRUTH.md`. Brak zgody na skrypt zostaje brakiem zgody.
+Five short prompts. Each has one place, one context, one rule, one verb, a precise scope, the expected input, and a measurable success criterion. The large task is split into points, and each point has a criterion. A failed point starts over. The next point waits. The prompt does not add a fact to `PROJECT_TRUTH.md`. Lack of consent for a script remains lack of consent.
 
 ## lead-programmer-01
 
 - **Skill:** `story-done`
-- **Czasownik:** Zweryfikuj
-- **Miejsce:** `.claude/skills/story-done/SKILL.md`
-- **Kontekst:** Jedyna zatwierdzona wersja stanu projektu jest w PROJECT_TRUTH.md, dopóki dyrekcja nie wpisze tu zmiany i nie zatwierdzi skrótu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko procedura zamykania historyjki w skillu story-done: kryteria akceptacji, odchylenia, przegląd kodu i zmiana statusu. Poza zakresem jest uznanie historyjki za skończoną, edycja PROJECT_TRUTH.md i scalanie zmian.
-- **Wejście:** Skill story-done, docs/TASK-CARD.md jeśli plik jest, oraz informacja, czy w production/tasks/ leży konkretna karta. Brak karty daje NOT ASSESSED, nie PASS.
-- **Kryterium sukcesu:** Raport potwierdza, że status „done” czeka na spełnione kryteria i na przegląd. Ten prompt nie zamyka historyjki i nie zmienia prawdy projektu.
+- **Verb:** Verify
+- **Place:** `.claude/skills/story-done/SKILL.md`
+- **Context:** The only approved version of the project state is in PROJECT_TRUTH.md, until the directorate writes a change here and approves the summary.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the procedure for closing a story in the skill story-done: acceptance criteria, deviations, code review, and a status change. Out of scope is treating a story as finished, editing PROJECT_TRUTH.md, and merging changes.
+- **Input:** The story-done skill, docs/TASK-CARD.md if the file exists, and whether a concrete card lies in production/tasks/. A missing card gives NOT ASSESSED, not PASS.
+- **Success criterion:** The report confirms that the status "done" waits for met criteria and for a review. This prompt does not close a story and does not change the project truth.
 
-### Punkty
+### Points
 
-1. Wypisz kroki skillu w kolejności. Kryterium: każdy krok ma warunek przejścia.
-2. Oznacz, co się dzieje przy braku karty albo przy braku kryteriów. Kryterium: wtedy werdykt jest NOT ASSESSED albo zatrzymanie, nie zamknięcie.
+1. List the skill steps in order. Criterion: every step has a pass condition.
+2. Mark what happens when the card is missing or the criteria are missing. Criterion: then the verdict is NOT ASSESSED or a stop, not a close.
 
 ## lead-programmer-02
 
 - **Skill:** `code-review`
-- **Czasownik:** Ułóż
-- **Miejsce:** `.claude/skills/code-review/SKILL.md`
-- **Kontekst:** Zmiana czeka na potwierdzenie. Krok przeglądu jest przed zapisem, nie po nim.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko lista kontroli przeglądu C++ i narzędzi z skillu code-review: konwencje, testowalność, piny API 5.7.4 i 5.8.4, brak wymyślonych nazw. Poza zakresem jest samo scalenie, zatwierdzenie prawdy projektu i przegląd kodu gry P.P. spoza repozytorium jako PASS.
-- **Wejście:** .claude/skills/code-review/SKILL.md, .claude/skills/ue-cpp-conventions/SKILL.md i docs/PROMPTY.md.
-- **Kryterium sukcesu:** Lista kontroli jest skończona i mierzalna. Każdy punkt ma kryterium PASS, CONCERNS, FAIL albo NOT ASSESSED. Lista nie zostaje użyta do scalenia w tym prompcie.
+- **Verb:** Arrange
+- **Place:** `.claude/skills/code-review/SKILL.md`
+- **Context:** A change waits for confirmation. The review step is before the write, not after it.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the review checklist for C++ and tools from the skill code-review: conventions, testability, API pins 5.7.4 and 5.8.4, no invented names. Out of scope is the merge itself, approving the project truth, and a review of P.P. game code outside the repository as PASS.
+- **Input:** .claude/skills/code-review/SKILL.md, .claude/skills/ue-cpp-conventions/SKILL.md, and docs/PROMPTY.md.
+- **Success criterion:** The checklist is finite and measurable. Every point has a criterion PASS, CONCERNS, FAIL, or NOT ASSESSED. The list is not used for a merge in this prompt.
 
-### Punkty
+### Points
 
-1. Wypisz osie przeglądu ze skillu. Kryterium: każda oś ma cytat.
-2. Dodaj punkt o kotwicach API i zakazie wymyślonych nazw. Kryterium: punkt odwołuje się do pinów 5.7.4 i 5.8.4.
+1. List the review axes from the skill. Criterion: every axis has a quote.
+2. Add a point about API anchors and the ban on invented names. Criterion: the point refers to pins 5.7.4 and 5.8.4.
 
 ## lead-programmer-03
 
 - **Skill:** `ue-cpp-conventions`
-- **Czasownik:** Porównaj
-- **Miejsce:** `.claude/skills/ue-cpp-conventions/SKILL.md`
-- **Kontekst:** Pakiet UE5_CPP_PROGRAMMER ładuje procedurę, gdy zadanie jej dotyczy. Nie dopisuje faktu. Piny zostają Unreal Engine 5.7.4 i 5.8.4.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko porównanie konwencji UCLASS, UPROPERTY, UFUNCTION i wskaźników bezpiecznych dla GC ze skillu z dokumentacją pinów. Poza zakresem jest przepisywanie kodu gry i zmiana konwencji nazewnictwa w project.yaml.
-- **Wejście:** .claude/skills/ue-cpp-conventions/SKILL.md, .claude/skills/ue5-cpp-programmer/SKILL.md i docs/engine-reference/unreal/VERSION.md.
-- **Kryterium sukcesu:** Rozjazdy są listą z cytatami. Brak potwierdzenia w źródle pinu daje NOT SOURCEABLE. Żaden plik źródłowy projektu nie został zmieniony.
+- **Verb:** Compare
+- **Place:** `.claude/skills/ue-cpp-conventions/SKILL.md`
+- **Context:** The UE5_CPP_PROGRAMMER pack loads the procedure when the task concerns it. It does not add a fact. Pins stay Unreal Engine 5.7.4 and 5.8.4.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only a comparison of the UCLASS, UPROPERTY, UFUNCTION, and GC-safe pointer conventions from the skill with the pin documentation. Out of scope is rewriting game code and changing the naming convention in project.yaml.
+- **Input:** .claude/skills/ue-cpp-conventions/SKILL.md, .claude/skills/ue5-cpp-programmer/SKILL.md, and docs/engine-reference/unreal/VERSION.md.
+- **Success criterion:** Mismatches are a list with quotes. A lack of confirmation in the pin source gives NOT SOURCEABLE. No project source file was changed.
 
-### Punkty
+### Points
 
-1. Wypisz reguły makr refleksji ze skillu konwencji. Kryterium: każda reguła ma cytat.
-2. Oznacz reguły, których nie potwierdza dokumentacja pinu. Kryterium: nie są polecane do egzekwowania jako fakt silnika.
+1. List the reflection-macro rules from the conventions skill. Criterion: every rule has a quote.
+2. Mark rules that the pin documentation does not confirm. Criterion: they are not recommended for enforcement as an engine fact.
 
 ## lead-programmer-04
 
 - **Skill:** `tech-debt`
-- **Czasownik:** Wypisz
-- **Miejsce:** `.claude/skills/tech-debt/SKILL.md`
-- **Kontekst:** Dziennik, raport trzech poziomów, czat i propozycja w luce nie są prawdą, dopóki dyrekcja nie wpisze ich do PROJECT_TRUTH.md i nie zatwierdzi skrótu.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko sposób oznaczania długu technicznego według skillu tech-debt, bez wpisywania go do PROJECT_TRUTH.md. Poza zakresem jest zatwierdzanie prawdy projektu, kasowanie kodu i ciche „sprzątanie” bez zgody.
-- **Wejście:** .claude/skills/tech-debt/SKILL.md, production/gaps/_TEMPLATE.md i PROJECT_TRUTH.md jako granica faktu.
-- **Kryterium sukcesu:** Procedura zapisuje dług jako lukę albo wpis skillu, nie jako nowy fakt w PROJECT_TRUTH.md. Ten prompt nie edytuje prawdy projektu i nic nie kasuje.
+- **Verb:** List
+- **Place:** `.claude/skills/tech-debt/SKILL.md`
+- **Context:** A journal, a three-level report, a chat, and a proposal in a gap are not truth until the directorate writes them into PROJECT_TRUTH.md and approves the summary.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only the way of marking technical debt according to the skill tech-debt, without writing it into PROJECT_TRUTH.md. Out of scope is approving the project truth, deleting code, and silent "cleanup" without consent.
+- **Input:** .claude/skills/tech-debt/SKILL.md, production/gaps/_TEMPLATE.md, and PROJECT_TRUTH.md as the fact boundary.
+- **Success criterion:** The procedure records debt as a gap or a skill entry, not as a new fact in PROJECT_TRUTH.md. This prompt does not edit the project truth and deletes nothing.
 
-### Punkty
+### Points
 
-1. Wypisz pola, których skill wymaga przy zapisie długu. Kryterium: lista pochodzi ze skillu.
-2. Potwierdź, że taki zapis nie zmienia PROJECT_TRUTH.md. Kryterium: w raporcie jest ten zakaz i wskazanie luki albo dziennika jako miejsca roboczego.
+1. List the fields the skill requires when recording debt. Criterion: the list comes from the skill.
+2. Confirm that such a record does not change PROJECT_TRUTH.md. Criterion: the report contains that ban and points to a gap or the journal as the working place.
 
 ## lead-programmer-05
 
 - **Skill:** `ue5-cpp-programmer`
-- **Czasownik:** Potwierdź
-- **Miejsce:** `docs/PROMPTY.md`
-- **Kontekst:** Skrypty i kompilacja Live Coding pytają użytkownika. Auto-approve zostaje wyłączone.
-- **Zasada:** Piny zostają Unreal Engine 5.7.4 i 5.8.4. Brak zgody na skrypt zostaje brakiem zgody.
-- **Zakres:** Tylko potwierdzenie, że procedura UE5_CPP_PROGRAMMER i zapis w docs/PROMPTY.md wstrzymują kompilację C++ do wyboru linii silnika 5.7.4 albo 5.8.4 oraz do zgody na skrypt. Poza zakresem jest uruchomienie UBT, Live Coding i przenoszenie Blueprintu.
-- **Wejście:** docs/PROMPTY.md, .claude/skills/ue5-cpp-programmer/SKILL.md i PROJECT_TRUTH.md.
-- **Kryterium sukcesu:** Werdykt cytuje wstrzymanie kompilacji i wyłączone auto-approve. W tym przebiegu nie uruchomiono budowania.
+- **Verb:** Confirm
+- **Place:** `docs/PROMPTY.md`
+- **Context:** Scripts and Live Coding compilation ask the user. Auto-approve stays off.
+- **Rule:** Pins stay Unreal Engine 5.7.4 and 5.8.4. Lack of consent for a script remains lack of consent.
+- **Scope:** Only confirmation that the UE5_CPP_PROGRAMMER procedure and the record in docs/PROMPTY.md hold C++ compilation until the choice of engine line 5.7.4 or 5.8.4 and until consent for a script. Out of scope is starting UBT, Live Coding, and moving a Blueprint.
+- **Input:** docs/PROMPTY.md, .claude/skills/ue5-cpp-programmer/SKILL.md, and PROJECT_TRUTH.md.
+- **Success criterion:** The verdict quotes the hold on compilation and auto-approve being off. No build was started in this run.
 
-### Punkty
+### Points
 
-1. Zestaw zdania o zgodzie na skrypt z PROMPTY.md i z prawdy projektu. Kryterium: oba źródła są cytowane.
-2. Oznacz w skillu kroki, które uruchomiłyby kompilację. Kryterium: te kroki zostają niewykonane bez zgody.
+1. Collate the sentences about consent for a script from PROMPTY.md and from the project truth. Criterion: both sources are quoted.
+2. Mark in the skill the steps that would start compilation. Criterion: those steps stay unexecuted without consent.

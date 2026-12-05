@@ -1,12 +1,12 @@
-# Uzgodnienia między agentami
+# Agreements between agents
 
-Agent AI NPC nie zapisuje ścieżek audio, dopóki `audio-director` nie przyzna uzgodnienia.
+The NPC AI agent does not write audio paths until `audio-director` grants an agreement.
 
 ```bash
-python tools/team.py boundary request --from ai-programmer --with audio-director --path design/audio/sfx/bark.md --task STORY-4 --summary "NPC potrzebuje nowego cue"
+python tools/team.py boundary request --from ai-programmer --with audio-director --path design/audio/sfx/bark.md --task STORY-4 --summary "NPC needs a new cue"
 python tools/team.py boundary grant AG-0001 --by audio-director
-python tools/team.py boundary refuse AG-0001 --by audio-director --reason "cue jest już w banku"
+python tools/team.py boundary refuse AG-0001 --by audio-director --reason "the cue is already in the bank"
 ```
 
-Pliki `AG-*.json` są stanem roboczym i nie wchodzą do gita. Skutek każdego wniosku widzi `technical-director` w `production/impacts/_BOARD.md`.
-Uzgodnienie wygasa po 72 godzinach.
+`AG-*.json` files are working state and do not enter git. `technical-director` sees the effect of every request in `production/impacts/_BOARD.md`.
+An agreement expires after 72 hours.

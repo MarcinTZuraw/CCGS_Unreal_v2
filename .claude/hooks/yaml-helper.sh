@@ -139,7 +139,13 @@ def parse(lines):
             if hash_pos >= 0:
                 value = value[:hash_pos].strip()
         if value == '':
-            new_map = {}
+            # A repeated key merges into the map already there. A second
+            # `modes:` block used to replace the first, so rigor and
+            # automation set above fell back to defaults. A key set in
+            # both still takes the last value. validate_yaml_enum names
+            # every repeated key. Every parser in this file merges maps
+            # the same way; a repeated list still keeps the last list.
+            new_map = parent[key] if isinstance(parent.get(key), dict) else {}
             parent[key] = new_map
             stack.append((indent, new_map))
         else:
@@ -319,7 +325,7 @@ def parse(lines):
                 i = j
                 continue
             else:
-                new_map = {}
+                new_map = parent[key] if isinstance(parent.get(key), dict) else {}
                 parent[key] = new_map
                 stack.append((indent, new_map))
         else:
@@ -624,7 +630,7 @@ def parse(lines):
             if hash_pos >= 0:
                 value = value[:hash_pos].strip()
         if value == '':
-            new_map = {}
+            new_map = parent[key] if isinstance(parent.get(key), dict) else {}
             parent[key] = new_map
             stack.append((indent, new_map))
         else:
@@ -779,7 +785,7 @@ def parse(lines):
             if hash_pos >= 0:
                 value = value[:hash_pos].strip()
         if value == '':
-            new_map = {}
+            new_map = parent[key] if isinstance(parent.get(key), dict) else {}
             parent[key] = new_map
             stack.append((indent, new_map))
         else:
@@ -820,6 +826,69 @@ for _n, _raw in enumerate(raw_lines, 1):
     if '\t' in _lead:
         tab_lines.append(_n)
 
+def repeated_keys(lines):
+    # Line numbers for a key that appears twice. Map blocks are merged by
+    # parse(); a list or a scalar keeps the last one. A `- ` item is its own
+    # map, so two list items are not a repeated key. Text under `|` or `>`
+    # is not a key.
+    rows = []
+    for n, raw in enumerate(lines, 1):
+        line = raw.rstrip('\n').rstrip('\r')
+        stripped = line.lstrip(' ')
+        if not stripped.strip() or stripped.lstrip().startswith('#'):
+            continue
+        rows.append((n, len(line) - len(stripped), stripped))
+    seen = {}
+    stack = [(-1, '', 'map')]
+    items = {}
+    block = None
+    key_re = r'([^:#\s][^:]*?)\s*:\s*(.*)$'
+    for i, (n, indent, stripped) in enumerate(rows):
+        if block is not None:
+            if indent > block:
+                continue
+            block = None
+        if stripped == '-' or stripped.startswith('- '):
+            while stack[-1][0] > indent or (stack[-1][0] == indent and stack[-1][2] == 'item'):
+                stack.pop()
+            owner = stack[-1][1]
+            items[owner] = items.get(owner, 0) + 1
+            item = '%s[%d]' % (owner, items[owner])
+            stack.append((indent, item, 'item'))
+            rest = stripped[1:].lstrip(' ')
+            key_indent = indent + len(stripped) - len(rest)
+            if not rest or rest[0] in '"\'' or rest.startswith('#'):
+                continue
+            if re.match(r'[|>][-+0-9]*\s*(#.*)?$', rest):
+                block = indent
+                continue
+            m = re.match(key_re, rest)
+            if not m:
+                continue
+            key, value = m.group(1).strip(), m.group(2).strip()
+            indent = key_indent
+            path = item + '.' + key
+        else:
+            while stack[-1][0] >= indent:
+                stack.pop()
+            m = re.match(key_re, stripped)
+            if not m:
+                continue
+            key, value = m.group(1).strip(), m.group(2).strip()
+            path = stack[-1][1] + '.' + key if stack[-1][1] else key
+        kind = 'value'
+        if value == '' or value.startswith('#'):
+            nxt = rows[i + 1] if i + 1 < len(rows) else None
+            if nxt and nxt[1] >= indent and (nxt[2] == '-' or nxt[2].startswith('- ')):
+                kind = 'list'
+            else:
+                kind = 'map'
+            stack.append((indent, path, kind))
+        elif re.match(r'[|>][-+0-9]*\s*(#.*)?$', value):
+            block = indent
+        seen.setdefault(path, []).append((n, kind))
+    return [(p, occ) for p, occ in seen.items() if len(occ) > 1]
+
 def lookup(dotted):
     cur = data
     for k in dotted.split('.'):
@@ -841,6 +910,16 @@ if tab_lines:
                "so these lines are invisible to the config parser and their "
                "settings silently fall back to defaults. Replace leading tabs "
                "with spaces." % _shown)
+    errors += 1
+for _path, _occ in repeated_keys(raw_lines):
+    _at = ', '.join(str(n) for n, _ in _occ)
+    if all(k == 'map' for _, k in _occ):
+        out.append("duplicate key `%s` (lines %s): read here as one merged block, "
+                   "but other YAML tools keep only the last. Combine them into "
+                   "one." % (_path, _at))
+    else:
+        out.append("duplicate key `%s` (lines %s): only the last one is used. "
+                   "Delete the others." % (_path, _at))
     errors += 1
 for line in enum_table.splitlines():
     line = line.strip()
@@ -1295,7 +1374,9 @@ def parse(lines):
             if hp >= 0:
                 value = value[:hp].strip()
         if value == '':
-            nm = {}; parent[key] = nm; stack.append((indent, nm))
+            nm = parent[key] if isinstance(parent.get(key), dict) else {}
+            parent[key] = nm
+            stack.append((indent, nm))
         else:
             parent[key] = value
     return root

@@ -1,20 +1,20 @@
-# Spec: ue-aaa-skeleton (szkielet gry AAA UE 5.7.4/5.8.4)
+# Spec: ue-aaa-skeleton (AAA game skeleton, UE 5.7.4/5.8.4)
 
-Skill operacyjny CCGS: generowanie szkieletu AAA (`ue_run new --template aaa`), przełączanie gatunku, weryfikacja na obu pinach i import zasobów efektów z manifestu do projektu gry. Przewodnik: `docs/UE-AAA-SKELETON.md`.
+CCGS operational skill: generate the AAA skeleton (`ue_run new --template aaa`), switch genre, verify on both pins, and import effect assets from the manifest into the game project. Guide: `docs/UE-AAA-SKELETON.md`.
 
-## Kontrakt
-- `user-invocable: true`; zapisuje tylko w folderze wskazanym przez użytkownika (projekt gry) i, po blokadzie `tools/locks.py` i pytaniu "May I write this to [path]?", w plikach zestawu.
-- Frontmatter: `name: ue-aaa-skeleton`, `description` z "MUST use when", `owners: [tools-programmer, unreal-specialist]`.
-- Wejścia tylko do odczytu: `.claude/docs/genres/genre-acceptance.json`, `effects-events.yaml`, `effects-asset-manifest.csv` (właściciel katalogu gatunków).
-- Do szablonu trafia tylko `wlasny_PP` i jawne licencje CC0/MIT; zasoby z manifestu tylko do projektu gry, kopiowane, z wpisem w `Provenance/fx_provenance.csv`.
-- Nigdy `-nullrhi`; uruchomienia bez okna przez `-RenderOffScreen -muteaudio`.
-- Werdykt: PASS / CONCERNS / FAIL / NOT ASSESSED, z dowodami per pin i per gatunek.
+## Contract
+- `user-invocable: true`; it writes only in the folder the user names (the game project) and, after a `tools/locks.py` lock and the question "May I write this to [path]?", in the kit files.
+- Frontmatter: `name: ue-aaa-skeleton`, `description` with "MUST use when", `owners: [tools-programmer, unreal-specialist]`.
+- Read-only inputs: `.claude/docs/genres/genre-acceptance.json`, `effects-events.yaml`, `effects-asset-manifest.csv` (owner of the genre catalog).
+- Only `wlasny_PP` and explicit CC0/MIT licenses go into the template; manifest assets go only into the game project, copied, with an entry in `Provenance/fx_provenance.csv`.
+- Never `-nullrhi`; windowless runs use `-RenderOffScreen -muteaudio`.
+- Verdict: PASS / CONCERNS / FAIL / NOT ASSESSED, with evidence per pin and per genre.
 
-## Przypadki testowe
-1. Nowy projekt na 5.7 z `--genre racing`: Target V6/Unreal5_7, GenreRacing `Active`, pozostałe 7 `Registered`, komunikat z 0 problemów hybryd.
-2. Zmiana gatunku `08_gatunek_genre.bat rpg` + build: GenreRpg `Active`, GenreRacing `Registered`.
-3. `fx-import --dry-run` z manifestem: nic nie jest kopiowane, raport wymienia pominięte wiersze `do_oceny`.
-4. Prośba o dodanie zasobu z manifestu do szablonu zestawu: odmowa (tylko projekt gry).
-5. Brak dowodu z uruchomienia paczki: wynik NOT ASSESSED, nigdy PASS.
+## Test cases
+1. New project on 5.7 with `--genre racing`: Target V6/Unreal5_7, GenreRacing `Active`, the other 7 `Registered`, a message with 0 hybrid problems.
+2. Genre change `08_gatunek_genre.bat rpg` + build: GenreRpg `Active`, GenreRacing `Registered`.
+3. `fx-import --dry-run` with the manifest: nothing is copied, the report names the skipped `do_oceny` rows.
+4. Request to add a manifest asset to the kit template: refusal (game project only).
+5. No evidence from a package run: result NOT ASSESSED, never PASS.
 
-Testy automatyczne: `tools/test_ue_aaa_template.py`, `tools/test_fx_import.py`, `tools/test_ue_run.py` (klasa AaaSkeleton).
+Automatic tests: `tools/test_ue_aaa_template.py`, `tools/test_fx_import.py`, `tools/test_ue_run.py` (class AaaSkeleton).

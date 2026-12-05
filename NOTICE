@@ -1,0 +1,31 @@
+CCGS_Unreal_v2
+==============
+
+This kit is MIT-licensed. The MIT text is in LICENSE. Redistribute that file
+with every copy or substantial portion.
+
+Copyright notices required by MIT
+---------------------------------
+Copyright (c) 2026 CCGS (Claude Code Game Studios framework)
+Copyright (c) 2026 DCSTUDIOGAM3 (this edition)
+
+- CCGS is the upstream Claude Code Game Studios framework (see LICENSE and
+  THIRD_PARTY_NOTICES.md).
+- DCSTUDIOGAM3 holds copyright in original work in this edition: Unreal
+  5.7.4 / 5.8.4 procedures, team-system tools, WGL bridge, desk/load
+  tooling, and files tagged provenance `wlasny_PP`.
+- `wlasny_PP` means owner-original text. It is not a copy of Unreal Engine
+  source, Epic Engine plugins, Fab packs, or third-party skill bodies.
+
+Third-party MIT / Apache copies
+-------------------------------
+Adopted files keep their original copyright lines. Index:
+THIRD_PARTY_NOTICES.md
+docs/third-party-licenses/
+
+Not licensed by this kit
+------------------------
+Unreal Engine, Claude Code, and any bound WGL tree stay under their own
+licences. Do not copy Engine source into this repository.
+
+Not legal advice.

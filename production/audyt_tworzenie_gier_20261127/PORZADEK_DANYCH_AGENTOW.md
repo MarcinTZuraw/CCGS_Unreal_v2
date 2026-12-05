@@ -1,161 +1,160 @@
-# Porządek danych agentów — audyt i egzekwowanie techniczne (2026-11-27)
+# Agent data order — audit and technical enforcement (2026-11-27)
 
-Cel (polecenia autora gry): agenci mają mieć poukładane dane tak, żeby nie pogmatwali sobie pracy, tylko pracowali
-sukcesywnie, zgodnie ze scenariuszem podanym przez autora gry. Uzupełnienie: scenariusz jako pierwszy — bez całości
-scenariusza praca nie rusza; agenci pracują w systemie, nie chaotycznie.
+Goal (the game author's orders): agents are to have their data arranged so they do not tangle their own work, and instead work
+successively, following the scenario given by the game author. Addition: the scenario first — without the whole
+scenario, work does not start; agents work inside the system, not chaotically.
 
-Podział: strona projektowa (game-designer) dostarczyła dane projektowe — `.claude/docs/scenario/scenario-pipeline.yaml`
-(33 etapy w kolejności, 84 artefakty z jednym właścicielem, format `scenario_version`, szablon przekazania, specyfikacja
-egzekwowania), regułę `.claude/rules/author-scenario.md` i test statyczny `tools/test_scenario_pipeline.py`.
-Strona techniczna (ten dokument) dostarczyła egzekwowanie w czasie pracy: `tools/data_order.py` oraz wpięcie w
-`tools/team.py`, `tools/locks.py`, `tools/step.py`, hook `.claude/hooks/data-order-brief.sh`.
+Split: the design side (game-designer) delivered the design data — `.claude/docs/scenario/scenario-pipeline.yaml`
+(33 stages in order, 84 artifacts with one owner, the `scenario_version` format, a handoff template, an enforcement
+specification), the rule `.claude/rules/author-scenario.md`, and the static test `tools/test_scenario_pipeline.py`.
+The technical side (this document) delivered enforcement at work time: `tools/data_order.py` and the wiring into
+`tools/team.py`, `tools/locks.py`, `tools/step.py`, and the hook `.claude/hooks/data-order-brief.sh`.
 
-## 1. Audyt — stan przed zmianą
+## 1. Audit — state before the change
 
-### 1.1 Źródła prawdy
+### 1.1 Sources of truth
 
-| Dane | Plik | Kto zatwierdza | Uwagi |
+| Data | File | Who approves | Notes |
 |---|---|---|---|
-| Prawda projektu | `PROJECT_TRUTH.md` + `production/truth/approval.json` (sha256) | autor; `governance.can_approve` dopuszcza też agentów dyrekcji | obecnie niezatwierdzona (hash się nie zgadza) |
-| Scenariusz autora | brak przed zmianą; teraz `design/scenario/scenario.md` + `production/truth/scenario-approval.json` | autor | pliku scenariusza jeszcze nie ma |
-| Kolejność etapów | `production/stage.txt`, `set-stage.sh`, `/gate-check` | — | tylko doradczo („nothing stops the user working”) |
-| Własność ścieżek | `production/team/hierarchy.json` → `owns` | — | używane tylko do wyświetlania tablicy, bez blokady zapisu |
-| Granice działów | `production/team/boundaries.json` (`boundaries.py`) | — | egzekwowane w `locks.py` dla działów, nie dla pojedynczych plików |
-| Przekazania | `production/handoffs/HO-*.md` (`team.py handoff`) | odbiorca | niepowiązane z etapem ani wersją scenariusza |
+| Project truth | `PROJECT_TRUTH.md` + `production/truth/approval.json` (sha256) | the author; `governance.can_approve` also allows directorate agents | currently unapproved (the hash does not match) |
+| Author scenario | absent before the change; now `design/scenario/scenario.md` + `production/truth/scenario-approval.json` | the author | the scenario file does not exist yet |
+| Stage order | `production/stage.txt`, `set-stage.sh`, `/gate-check` | — | advisory only ("nothing stops the user working") |
+| Path ownership | `production/team/hierarchy.json` → `owns` | — | used only to display the board, with no write block |
+| Department boundaries | `production/team/boundaries.json` (`boundaries.py`) | — | enforced in `locks.py` for departments, not for individual files |
+| Handoffs | `production/handoffs/HO-*.md` (`team.py handoff`) | the receiver | not tied to a stage or a scenario version |
 
-### 1.2 Najważniejsze ustalenia
+### 1.2 Main findings
 
-1. **Nakładająca się własność.** 13 identycznych wzorców w `owns` miało po dwóch lub trzech właścicieli:
+1. **Overlapping ownership.** 13 identical patterns in `owns` had two or three owners each:
    `design/gdd/` (×3), `design/narrative/` (×3), `Source/`, `Source/*/Net/`, `Content/UI/`, `SourceArt/`, `design/art/`,
    `design/audio/`, `design/balance/`, `docs/architecture/`, `production/qa/`, `tests/`, `Source/*/Private/Tests/`.
-   Dwóch agentów mogło legalnie pisać ten sam plik.
-2. **Brak egzekwowania własności.** `owns` służyło tylko do tablicy (`board`) i README zespołu; blokady (`locks.py`)
-   sprawdzały konflikt blokad i granice działów, ale nie to, czy agent jest właścicielem pliku.
-3. **Etapy tylko doradcze.** `set-stage.sh` i `/gate-check` niczego nie blokowały; `step.py begin` sprawdzał STOP,
-   narzędzia i blokady, ale nie kolejność etapów. Agent mógł zacząć etap, zanim powstało jego wejście.
-4. **Bramki dyrektorów tylko w poleceniach.** Zatwierdzenia dyrekcji istniały jako tekst w promptach agentów.
-5. **Przekazania bez etapu i wersji.** Karta przekazania nie mówiła, jaki etap zamyka, na jakiej wersji scenariusza
-   powstała ani jakie artefakty przekazuje; po zmianie scenariusza nic nie wskazywało nieaktualnych kart.
-6. **Brak scenariusza i znaczników wersji.** Nie było pliku scenariusza, wersji, historii zmian ani znaczników w
-   artefaktach. Zmiana scenariusza nie miała jak dotrzeć do agentów.
-7. **Agenci nie czytają scenariusza najpierw.** Tylko jeden plik agenta wspominał `PROJECT_TRUTH.md`; żaden z 40 nie
-   kazał czytać scenariusza przed pracą.
-8. **Prawda projektu zatwierdzalna przez agentów dyrekcji.** `governance.can_approve` dopuszcza dyrekcję — to stoi w
-   sprzeczności z zasadą „agenci nigdy nie zatwierdzają prawdy projektu”. Nie zmieniono (decyzja autora, p. 4).
-9. **Propagacja zmian tylko opisowa.** `coordination-rules.md`: „producer koordynuje” — bez mechanizmu.
-10. **`production/**` w całości u producenta** w nowej mapie (łącznie z folderami audytu). Zespołowe rejestry
-    (`production/team`, `handoffs`, `journal`, `locks` itd.) są pisane narzędziami kitu i są wyłączone ze sprawdzania.
+   Two agents could legally write the same file.
+2. **No ownership enforcement.** `owns` served only the board (`board`) and the team README; locks (`locks.py`)
+   checked lock conflicts and department boundaries, but not whether the agent owns the file.
+3. **Stages advisory only.** `set-stage.sh` and `/gate-check` blocked nothing; `step.py begin` checked STOP,
+   tools, and locks, but not stage order. An agent could start a stage before its input existed.
+4. **Director gates only in the prompts.** Directorate approvals existed as text in the agent prompts.
+5. **Handoffs without a stage and a version.** The handoff card did not say which stage it closes, on which scenario version
+   it was made, or which artifacts it hands over; after a scenario change nothing marked stale cards.
+6. **No scenario and no version stamps.** There was no scenario file, version, change history, or stamps in
+   artifacts. A scenario change had no way to reach the agents.
+7. **Agents do not read the scenario first.** Only one agent file mentioned `PROJECT_TRUTH.md`; none of the 40
+   told them to read the scenario before work.
+8. **Project truth approvable by directorate agents.** `governance.can_approve` allows the directorate — that stands in
+   contradiction to the rule "agents never approve project truth". Not changed (author decision, section 4).
+9. **Change propagation descriptive only.** `coordination-rules.md`: "the producer coordinates" — with no mechanism.
+10. **`production/**` entirely with the producer** in the new map (including the audit folders). Team registries
+    (`production/team`, `handoffs`, `journal`, `locks`, and so on) are written by kit tools and are excluded from the check.
 
-## 2. Co jest teraz egzekwowane i jak
+## 2. What is enforced now, and how
 
-Źródło: `.claude/docs/scenario/scenario-pipeline.yaml` (tylko odczyt; właściciel — strona projektowa).
-Gdy plik i `owns` z `hierarchy.json` się różnią, wygrywa plik projektowy; pozostałe różnice wypisuje
-`python tools/team.py owner reconcile` i `team.py validate` (WARN).
+Source: `.claude/docs/scenario/scenario-pipeline.yaml` (read only; the owner is the design side).
+When the file and `owns` from `hierarchy.json` differ, the design file wins; the other differences are printed by
+`python tools/team.py owner reconcile` and `team.py validate` (WARN).
 
-| Sprawdzenie | Gdzie | Odmowa |
+| Check | Where | Refusal |
 |---|---|---|
-| Zapis do ścieżki danych gry tylko przez właściciela artefaktu | `locks.py acquire`, `guard`, `guard-bash` (hook `lock-guard.sh`) | `OWNERSHIP not-owner` / `unowned-path` / `ownership-conflict` |
-| Żaden agent nie pisze `design/scenario/**` ani `production/truth/scenario-approval.json` | j.w. | `OWNERSHIP scenario-author-only` |
-| Scenariusz jako pierwszy: żaden zapis danych gry przez agenta przed zatwierdzeniem całego scenariusza (poza własnym folderem i propozycjami; żaden tryb tego nie wyłącza) | j.w. | `OWNERSHIP scenario-first` |
-| Zapis do artefaktu etapu, który jest zamknięty | j.w. | `OWNERSHIP stage-gate` |
-| Każdy krok przed zatwierdzeniem całego scenariusza — każdy agent, każdy etap po `author.scenario`; przechodzą tylko kroki z `--paths` wyłącznie poza danymi gry (utrzymanie kitu) | `step.py begin` | exit 1, `stage_scenario_*` |
-| Krok zamkniętego etapu (`--stage S` lub etap wynikający z `--paths`) | `step.py begin` | exit 1, `stage_<powód>` |
-| Etap kolejnego kamienia milowego przed spełnieniem i podpisaniem kryteriów wyjścia poprzednich | `step.py begin`, guard | `milestone_exit` |
-| Plik w dwóch artefaktach, plik danych gry bez właściciela, nieznany właściciel, etap bez jednego właściciela, wejście z późniejszego etapu, autor jako agent | `team.py validate` | ERROR |
-| Przekazanie etapu na starszej wersji scenariusza, której id się zmieniły | `team.py handoff set … accepted/done` | exit 2 |
-| Nieczytelny plik projektowy | wszystkie powyższe | odmowa (fail-closed) |
+| A write to a game-data path only by the artifact owner | `locks.py acquire`, `guard`, `guard-bash` (hook `lock-guard.sh`) | `OWNERSHIP not-owner` / `unowned-path` / `ownership-conflict` |
+| No agent writes `design/scenario/**` or `production/truth/scenario-approval.json` | same | `OWNERSHIP scenario-author-only` |
+| Scenario first: no game-data write by an agent before the whole scenario is approved (outside their own folder and proposals; no mode turns this off) | same | `OWNERSHIP scenario-first` |
+| A write to an artifact of a stage that is closed | same | `OWNERSHIP stage-gate` |
+| Every step before the whole scenario is approved — every agent, every stage after `author.scenario`; only steps with `--paths` entirely outside game data pass (kit maintenance) | `step.py begin` | exit 1, `stage_scenario_*` |
+| A step of a closed stage (`--stage S` or the stage implied by `--paths`) | `step.py begin` | exit 1, `stage_<cause>` |
+| A stage of the next milestone before the previous milestone's exit criteria are met and signed | `step.py begin`, guard | `milestone_exit` |
+| A file in two artifacts, a game-data file with no owner, an unknown owner, a stage without one owner, an input from a later stage, the author as an agent | `team.py validate` | ERROR |
+| A stage handoff on an older scenario version whose ids changed | `team.py handoff set … accepted/done` | exit 2 |
+| An unreadable design file | all of the above | refusal (fail-closed) |
 
-Etap jest otwarty, gdy: wywołujący jest właścicielem etapu (lub jego artefaktu wyjściowego); scenariusz zgadza się z
-rekordem zatwierdzenia autora (sha256, `scenario_version` w formacie `SV-RRRRMMDD-NN`, zatwierdził autor, nigdy agent);
-prawda projektu jest zatwierdzona; każde wejście z wcześniejszego etapu ma kartę przekazania w stanie `done`, z czterema
-polami (`Stage`, `Scenario version`, `Scenario ids`, `Artifacts`) na zatwierdzonej wersji — albo na starszej, jeśli
-żadna późniejsza zmiana nie dotknęła jej id (`A01` obejmuje `A01.C02.S03`, `whole` obejmuje wszystko).
+A stage is open when: the caller owns the stage (or its output artifact); the scenario matches the
+author's approval record (sha256, `scenario_version` in the format `SV-YYYYMMDD-NN`, approved by the author, never by an agent);
+project truth is approved; every input from an earlier stage has a handoff card in state `done`, with the four
+fields (`Stage`, `Scenario version`, `Scenario ids`, `Artifacts`) on the approved version — or on an older one, if
+no later change touched its ids (`A01` covers `A01.C02.S03`, `whole` covers everything).
 
-Całość scenariusza (`team.py scenario check`): kontrole SCN-01..SCN-11 z bloku `scenario_completeness` pliku
-projektowego (tekst znormalizowany do LF; te same werdykty co implementacja referencyjna strony projektowej — pilnuje
-tego test zgodności), SCN-12 = zatwierdzenie (sha256 znormalizowanego tekstu, wersja = znacznik, zatwierdził autor).
-Jedna nieudana kontrola = blokada; nie ma startu od pojedynczej sceny ani aktu. `scenario approve` odmawia przy
-niekompletnym scenariuszu, wpisuje nową wersję do znacznika i do `SC-META`, sprawdza całość ponownie i dopiero liczy
-sha256. Brak przełącznika: `CCGS_STAGE_MODE` usunięto, a `CCGS_OWNERSHIP_MODE` nie zdejmuje reguły scenariusza.
-Zmiana scenariusza po zatwierdzeniu zamyka wszystkie etapy do ponownego zatwierdzenia; `changed_ids` oznaczają
-nieaktualne artefakty i karty, a etapy zależne czekają na świeże przekazanie.
+The whole scenario (`team.py scenario check`): checks SCN-01..SCN-11 from the `scenario_completeness` block of the design
+file (text normalized to LF; the same verdicts as the design side's reference implementation — a conformance
+test guards that), SCN-12 = approval (sha256 of the normalized text, version = the stamp, approved by the author).
+One failed check = a block; there is no start from a single scene or act. `scenario approve` refuses an
+incomplete scenario, writes the new version into the stamp and into `SC-META`, checks the whole again, and only then computes
+sha256. No switch: `CCGS_STAGE_MODE` was removed, and `CCGS_OWNERSHIP_MODE` does not lift the scenario rule.
+A scenario change after approval closes every stage until approval again; `changed_ids` mark
+stale artifacts and cards, and dependent stages wait for a fresh handoff.
 
-Kamienie milowe (koncepcja, preprodukcja, vertical slice, alfa, beta, release candidate, gold) i dziewięć działów z
-pliku projektowego: etap kamienia N rusza dopiero, gdy spełnione są kryteria wejścia N i wszystkie kryteria wyjścia
-kamienia poprzedniego. Sprawdzane typy: `stage_done`, `scenario_gate`, `exit_review` (plik przeglądu + zatwierdzenia
-po kolei według `approval_chain`, najpierw szef działu), `author_signoff` (zapis tylko na polecenie autora),
-`file_glob`, `glob_none_with`, `milestone_exit`. Polecenia: `team.py milestone list|check|approve|skip|signoff`.
-Zatwierdzenia i podpisy są związane z wersją scenariusza — po zmianie scenariusza trzeba je powtórzyć.
+Milestones (concept, pre-production, vertical slice, alpha, beta, release candidate, gold) and the nine departments from
+the design file: milestone stage N starts only when entry criteria N are met and every exit criterion of the
+previous milestone is met. Checked types: `stage_done`, `scenario_gate`, `exit_review` (a review file + approvals
+in order according to `approval_chain`, the department head first), `author_signoff` (a write only on the author's order),
+`file_glob`, `glob_none_with`, `milestone_exit`. Commands: `team.py milestone list|check|approve|skip|signoff`.
+Approvals and signatures are tied to the scenario version — after a scenario change they must be repeated.
 
-Wersja scenariusza i zmiany: `team.py scenario approve --by <autor> --changed-ids …` dopisuje historię
-(`production/truth/scenario-history.jsonl`), a właściciele nieaktualnych artefaktów i kart dostają wiadomość w skrzynce.
-`team.py scenario stamp` zapisuje znacznik (komentarz w pierwszej linii `.md`, klucz `scenario_version` w YAML/JSON,
-plik `<plik>.scenario.json` dla reszty); `team.py scenario stale [--strict]` pokazuje, co jest nieaktualne.
+Scenario version and changes: `team.py scenario approve --by <author> --changed-ids …` appends history
+(`production/truth/scenario-history.jsonl`), and the owners of stale artifacts and cards get a message in the inbox.
+`team.py scenario stamp` writes the stamp (a comment on the first line of `.md`, the key `scenario_version` in YAML/JSON,
+a file `<file>.scenario.json` for the rest); `team.py scenario stale [--strict]` shows what is stale.
 
-Na starcie każdego agenta hook `data-order-brief.sh` (SubagentStart) podaje: co czytać najpierw (scenariusz i jego
-wersja, prawda projektu), własne ścieżki i stan własnych etapów. Nigdy nie blokuje.
+At the start of every agent the hook `data-order-brief.sh` (SubagentStart) states: what to read first (the scenario and its
+version, project truth), their own paths, and the state of their own stages. It never blocks.
 
-Wyłączenia: wywołania bez tożsamości agenta (brak `agent_type`/`CCGS_AGENT`) i autor przechodzą; ścieżki kitu
-(`tools/`, `.claude/`, `docs/` poza `docs/architecture/`) są sprawdzane tylko tam, gdzie mapuje je artefakt.
-Brak `tools/data_order.py` w skopiowanym kicie: bez pliku projektowego narzędzia działają jak dawniej, z plikiem —
-zapisy agentów są odrzucane; `team-init.py` kopiuje już `data_order.py`.
-Tryby: `CCGS_OWNERSHIP_MODE=enforce|warn|off`, `CCGS_STAGE_MODE=off`, `CCGS_PIPELINE_FILE=<ścieżka>`.
-Ścieżki porównywane bez rozróżniania wielkości liter (Windows), te same reguły globów co w teście projektowym
-(test zgodności to pilnuje).
+Exclusions: calls with no agent identity (no `agent_type`/`CCGS_AGENT`) and the author pass; kit paths
+(`tools/`, `.claude/`, `docs/` outside `docs/architecture/`) are checked only where an artifact maps them.
+No `tools/data_order.py` in a copied kit: without the design file the tools work as before, with the file —
+agent writes are rejected; `team-init.py` already copies `data_order.py`.
+Modes: `CCGS_OWNERSHIP_MODE=enforce|warn|off`, `CCGS_STAGE_MODE=off`, `CCGS_PIPELINE_FILE=<path>`.
+Paths are compared case-insensitively (Windows), the same glob rules as in the design test
+(the conformance test guards that).
 
-### 2.1 Symulacje konfliktów (testy `tools/test_data_order.py`)
+### 2.1 Conflict simulations (tests `tools/test_data_order.py`)
 
-| Symulacja | Wynik |
+| Simulation | Result |
 |---|---|
-| Dwóch agentów na jednym artefakcie | `validate` ERROR; zapis drugiego agenta odrzucony |
-| Ścieżka bez właściciela | `validate` ERROR; zapis odrzucony (`unowned-path`) |
-| Etap przed swoim wejściem | `step.py begin`, `guard` i `stage check` odmawiają |
-| Agent piszący scenariusz lub rekord zatwierdzenia | odmowa w `acquire`, `guard`, `guard-bash` |
-| Ręcznie zmieniony rekord zatwierdzenia | `approval_invalid`, wszystkie etapy zamknięte |
-| Zmiana scenariusza | nieaktualne tylko artefakty/karty z dotkniętymi id; starej karty nie da się oznaczyć `done` |
+| Two agents on one artifact | `validate` ERROR; the second agent's write rejected |
+| A path with no owner | `validate` ERROR; the write rejected (`unowned-path`) |
+| A stage before its input | `step.py begin`, `guard`, and `stage check` refuse |
+| An agent writing the scenario or the approval record | refusal in `acquire`, `guard`, `guard-bash` |
+| An approval record changed by hand | `approval_invalid`, every stage closed |
+| A scenario change | only artifacts/cards with touched ids go stale; an old card cannot be marked `done` |
 
-## 3. Pozostałe różnice `hierarchy.json` ↔ plik projektowy (15, WARN)
+## 3. Remaining differences `hierarchy.json` ↔ the design file (15, WARN)
 
 creative-director: `design/gdd/**`, `design/narrative/**`, `design/art/**`; game-designer: `design/balance/**`;
 gameplay-programmer: `Source/*/Private/Tests/**`; lead-programmer: `docs/architecture/**`; qa-tester: `production/qa/**`,
 `tests/**`; sound-designer: `design/audio/**`; systems-designer: `design/gdd/**`; technical-artist: `SourceArt/**`;
 ue-replication-specialist: `Source/*/Net/**`; ui-programmer: `Content/UI/**`; unreal-specialist: `Source/**`;
-writer: `design/narrative/**`. Wygrywa plik projektowy; poprawienie `owns` lub mapy należy do strony projektowej
-i autora.
+writer: `design/narrative/**`. The design file wins; fixing `owns` or the map belongs to the design side
+and the author.
 
-## 3a. Braki w danych projektowych (do uzupełnienia przez stronę projektową, nie wymyślane technicznie)
+## 3a. Gaps in the design data (to be filled by the design side, not invented on the technical side)
 
-1. `story_status` (kryteria MS-VERTICAL_SLICE-EX-04, MS-ALPHA-EX-02, MS-BETA-EX-03): zakres opisany prozą — potrzebny
-   zakres maszynowy (glob historyjek albo lista id scen). Do tego czasu kryterium nigdy nie jest spełnione.
-2. `coverage` (MS-PRE_PRODUCTION-EX-23, MS-ALPHA-EX-03): reguła prozą — potrzebne wskazanie, które pole którego pliku
-   niesie id scen.
-3. `command` (MS-VERTICAL_SLICE-EX-05, MS-RELEASE_CANDIDATE-EX-02, -EX-03): brak formatu pliku dowodu (ścieżka, kod
-   wyjścia, liczniki); bramka sama nie uruchamia buildów.
-4. `exit_review`: definicja mówi o zapisie przez `team.py review`, ale przegląd w kicie ma jednego recenzenta z
-   hierarchii; łańcuch zatwierdzeń zapisuje `team.py milestone approve` (production/milestones/approvals.jsonl).
-   Do potwierdzenia przez stronę projektową.
-5. Pominięcie kryterium opcjonalnego: „rekord producenta” zapisuje `team.py milestone skip … --by producer`.
+1. `story_status` (criteria MS-VERTICAL_SLICE-EX-04, MS-ALPHA-EX-02, MS-BETA-EX-03): the scope is described in prose — a
+   machine-readable scope is needed (a glob of stories or a list of scene ids). Until then the criterion is never met.
+2. `coverage` (MS-PRE_PRODUCTION-EX-23, MS-ALPHA-EX-03): the rule is in prose — a pointer is needed to which field of which file
+   carries the scene ids.
+3. `command` (MS-VERTICAL_SLICE-EX-05, MS-RELEASE_CANDIDATE-EX-02, -EX-03): no evidence-file format (path, exit
+   code, counters); the gate does not run builds itself.
+4. `exit_review`: the definition speaks of a write through `team.py review`, but a review in the kit has one reviewer from
+   the hierarchy; the approval chain is written by `team.py milestone approve` (production/milestones/approvals.jsonl).
+   To be confirmed by the design side.
+5. Skipping an optional criterion: the "producer record" is written by `team.py milestone skip … --by producer`.
 
-## 4. Decyzje autora gry (nie podjęte przez agentów)
+## 4. Game-author decisions (not taken by agents)
 
+1. Approving project truth: `python tools/team.py truth approve --by user` (until then every stage is closed).
+2. Creating `design/scenario/scenario.md` from the template (`.claude/docs/scenario/example/scenario.example.md`) and approving it:
+   `python tools/team.py scenario approve --by user`; later changes: `… --changed-ids A01.C02,A03 --proposals SP-0001`.
+3. The author role stays `user` (field `scenario_spec.owner`).
+4. Whether directorate agents may approve project truth (`governance.can_approve`) — currently yes.
+5. Open decisions from the design file (`open_decisions_for_author`, now six): departments in `departments.json` versus
+   the studio's nine departments; the author's signature at concept and gold, or only gold;
+   the owner and stage of `project.yaml`; ownership of stories; the scenario approval record as a separate file or a section
+   of project truth.
+6. The audit folder is in `production/**`, that is with the producer; this report was written under a lock from the technical task
+   taken before the new rules were wired in — the next change to the report needs the producer or the author.
+7. Until the scenario is approved, the producer also writes nothing in `production/**` outside the team registries
+   (`production/team`, `handoffs`, `journal`, and so on) — that is how the "scenario first" rule works; whether it should stay that way.
+8. `CCGS_OWNERSHIP_MODE=warn|off` and `CCGS_LOCK_MODE=off` still soften the ownership and lock rules (not the scenario);
+   whether agents should have that switch.
 
-1. Zatwierdzenie prawdy projektu: `python tools/team.py truth approve --by user` (do tego czasu wszystkie etapy są zamknięte).
-2. Utworzenie `design/scenario/scenario.md` z szablonu (`.claude/docs/scenario/example/scenario.example.md`) i zatwierdzenie:
-   `python tools/team.py scenario approve --by user`; kolejne zmiany: `… --changed-ids A01.C02,A03 --proposals SP-0001`.
-3. Rola autora pozostaje `user` (pole `scenario_spec.owner`).
-4. Czy agenci dyrekcji mogą zatwierdzać prawdę projektu (`governance.can_approve`) — obecnie tak.
-5. Otwarte decyzje z pliku projektowego (`open_decisions_for_author`, teraz sześć): działy w `departments.json` vs
-   dziewięć działów studia; WuGieL w QA czy jako dziesiąty dział; podpis autora przy koncepcji i gold czy tylko gold;
-   właściciel i etap `project.yaml`; własność historyjek; rekord zatwierdzenia scenariusza jako osobny plik czy sekcja
-   prawdy projektu.
-6. Folder audytu jest w `production/**`, czyli u producenta; ten raport zapisano pod blokadą z zadania technicznego
-   wziętą przed wpięciem nowych reguł — kolejna zmiana raportu wymaga producenta albo autora.
-7. Do zatwierdzenia scenariusza także producent nie zapisze nic w `production/**` poza rejestrami zespołu
-   (`production/team`, `handoffs`, `journal` itd.) — tak działa reguła „scenariusz jako pierwszy”; czy tak ma zostać.
-8. `CCGS_OWNERSHIP_MODE=warn|off` i `CCGS_LOCK_MODE=off` nadal łagodzą reguły własności i blokad (nie scenariusza);
-   czy agenci mają mieć ten przełącznik.
+## 5. Missing agent wiring (outside the technical scope)
 
-## 5. Brakujące wpięcie agentów (poza zakresem technicznym)
-
-Pliki `.claude/agents/*` nie były zmieniane. Potrzebna jedna linia „czytaj najpierw”: `python tools/team.py owner brief
-<id>` i `.claude/rules/author-scenario.md` — do wykonania przez stronę projektową.
+The files `.claude/agents/*` were not changed. One "read first" line is needed: `python tools/team.py owner brief
+<id>` and `.claude/rules/author-scenario.md` — to be done by the design side.

@@ -15,6 +15,7 @@
            (--selftest: AAA skeleton -CcgsSelfTest, also requires "CCGS_SELFTEST PASS")
   shot     [--map /Game/Maps/X] [--copy-to PNG]    open the map in -game mode off screen, HighResShot, copy the PNG
   mcp      [--port N] [--write FILE]               .mcp.json entry for the UE 5.8 Model Context Protocol server (5.8.4 only)
+  chain    [--steps kit,build,test,shot,package]  same commands as a release week; stop at first non-zero
   fx-import --manifest FILE [--uproject P]         copy VFX/SFX candidates of the effects asset manifest into a GAME project
            with provenance records (tools/fx_import.py; never into the kit, never moves the source files)
 
@@ -456,6 +457,11 @@ def cmd_python(a):
         script = Path(up).parent / script  # project-relative, e.g. Scripts/ccgs_make_start_level.py from `new`
     if not a.dry_run and not script.is_file():
         raise Stop(2, "USAGE", "script not found: %s" % script)
+    if not a.dry_run:
+        import ue_api_truth as truth
+        pin = truth.check_pin(script)
+        if not pin.get("ok"):
+            raise Stop(3, "ENV_BLOCKED", truth.pin_owner_hint(pin), pin=pin)
     od = out_dir(up, version, "python")
     log = od / "editor.log"
     argv = [editor_cmd(root), str(up), "-ExecutePythonScript=%s" % script.resolve()] + EDITOR_FLAGS + ["-abslog=%s" % log]
@@ -628,6 +634,70 @@ def cmd_mcp(a):
         "mcp": data, "editor_flags": ["-ModelContextProtocolStartServer", "-ModelContextProtocolPort=%d" % port]}
 
 
+def cmd_chain(a):
+    raw = (getattr(a, "steps", None) or "").strip()
+    if raw:
+        names = [x.strip() for x in raw.split(",") if x.strip()]
+    else:
+        names = ["kit", "build", "test"]
+        if getattr(a, "map", None):
+            names.append("shot")
+        if getattr(a, "out", None):
+            names.append("package")
+    results = []
+    code, verdict, msg = 0, "PASS", "chain ok"
+    for name in names:
+        if name == "kit":
+            if a.dry_run:
+                sc, sv, sm = 0, "DRY_RUN", "unittest discover not run"
+            else:
+                r = subprocess.run(
+                    [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tools"), "-p", "test_*.py", "-q"],
+                    cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                )
+                sc, sv, sm = r.returncode, ("PASS" if r.returncode == 0 else "FAIL"), "kit unittest"
+        elif name == "build":
+            try:
+                sc, sv, sm, _d = cmd_build(a)
+            except Stop as s:
+                sc, sv, sm = s.code, s.verdict, s.message
+        elif name == "test":
+            try:
+                sc, sv, sm, _d = cmd_test(a)
+            except Stop as s:
+                sc, sv, sm = s.code, s.verdict, s.message
+        elif name == "shot":
+            try:
+                sc, sv, sm, _d = cmd_shot(a)
+            except Stop as s:
+                sc, sv, sm = s.code, s.verdict, s.message
+        elif name == "package":
+            if not getattr(a, "out", None):
+                sc, sv, sm = 2, "USAGE", "package needs --out"
+            else:
+                try:
+                    sc, sv, sm, _d = cmd_package(a)
+                except Stop as s:
+                    sc, sv, sm = s.code, s.verdict, s.message
+        else:
+            return 2, "USAGE", "unknown chain step %s" % name, {"steps": results}
+        results.append({"name": name, "code": sc, "verdict": sv, "message": sm})
+        if sc != 0:
+            code, verdict, msg = sc, sv, "%s: %s" % (name, sm)
+            break
+        if getattr(a, "baseline", False) and name == "shot":
+            # compare only after shot; missing baseline is NOT ASSESSED and does not greenwash
+            import shot_baseline as SB
+            png = getattr(a, "copy_to", None)
+            if png:
+                cc = SB.main(["compare", "--file", png, "--root", str(ROOT), "--json"])
+                if cc == 1:
+                    code, verdict, msg = 1, "REGRESSION_DETECTED", "shot baseline mismatch"
+                    results.append({"name": "baseline", "code": 1, "verdict": verdict, "message": msg})
+                    break
+    return code, verdict, msg, {"steps": results}
+
+
 def cmd_fx_import(a):
     import fx_import
     up = a.uproject or local_value("project_" + (a.engine or "5.7").replace(".", "_"))
@@ -685,6 +755,15 @@ def parser():
     p.add_argument("--width", type=int, default=1280); p.add_argument("--height", type=int, default=720)
     p.add_argument("--seconds", type=int, default=180)
     p.add_argument("--copy-to", help="e.g. production/qa/evidence/<story>/01-<what>.png (relative to the current folder, the kit root)")
+    p = sub.add_parser("chain"); common_args(p)
+    p.add_argument("--steps", help="comma list: kit,build,test,shot,package")
+    p.add_argument("--map"); p.add_argument("--copy-to"); p.add_argument("--out")
+    p.add_argument("--baseline", action="store_true")
+    p.add_argument("--target", choices=["editor", "game"], default="editor")
+    p.add_argument("--config", choices=["Development", "DebugGame", "Shipping"], default="Development")
+    p.add_argument("--filter"); p.add_argument("--mode", choices=["automation", "functional", "boot"], default="automation")
+    p.add_argument("--width", type=int, default=1280); p.add_argument("--height", type=int, default=720)
+    p.add_argument("--seconds", type=int, default=180)
     p = sub.add_parser("mcp"); common_args(p, project=False)
     p.add_argument("--port", type=int); p.add_argument("--write")
     p = sub.add_parser("fx-import"); common_args(p)
@@ -701,7 +780,7 @@ def main(argv=None):
         return 2 if e.code else 0
     fn = {"new": cmd_new, "build": cmd_build, "python": cmd_python, "test": cmd_test,
           "package": cmd_package, "launch": cmd_launch, "shot": cmd_shot, "mcp": cmd_mcp, "fx-import": cmd_fx_import,
-          "genres": cmd_genres}[a.cmd]
+          "genres": cmd_genres, "chain": cmd_chain}[a.cmd]
     try:
         code, verdict, msg, data = fn(a)
     except Stop as s:

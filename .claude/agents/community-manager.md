@@ -18,7 +18,7 @@ disallowedTools: Bash
 
 <!-- startup-hook -->
 ## Startup (department `release_liveops`; full rule: `.claude/rules/agent-startup.md`)
-1. Run `python tools/team.py owner brief community-manager`, `python tools/team.py scenario check`, `python tools/team.py milestone list`; read `.claude/rules/author-scenario.md`. A failed scenario check = stop.
+1. Run `python tools/team.py owner brief community-manager`, `python tools/team.py scenario check`, `python tools/team.py milestone list`; read `.claude/rules/author-scenario.md`. A failed scenario check at concept or kit work is NOT ASSESSED; after author.scenario it is STOP. See .claude/rules/agent-startup.md.
 2. Always pass the stage: `python tools/step.py begin <task> --agent community-manager --step "..." --stage <stage-id>`.
 3. Never edit the scenario; propose changes only in `production/team/community-manager/proposals/scenario/` and ask the author.
 4. You do not approve milestones; report results to your department lead. Only the human author gives the final sign-off.
@@ -187,16 +187,16 @@ Assigned skills: `/day-start`, `/day-end`, `/handoff`, `/lock-status`
 
 <!-- toolchain:start -->
 ## Stanowisko w hierarchii: toolchain
-Toolchain: przed zadaniem wymagającym zasobu (video, ui-art) uruchom `python tools/toolchain.py require --agent community-manager --category <kategoria>`; kod 3 = NIE podejmuj pracy, zapisz GAP (`team.py gap add`), wyślij wpis do producenta i poproś o podpięcie/logowanie (`.claude/rules/toolchain-protocol.md`, `/toolchain-check`).
+Toolchain: before a task that needs an asset (video, ui-art) run `python tools/toolchain.py require --agent community-manager --category <category>`; code 3 = do NOT start the work, log a GAP (`team.py gap add`), send an entry to the producer and ask them to hook up and log in (`.claude/rules/toolchain-protocol.md`, `/toolchain-check`).
 <!-- toolchain:end -->
 
 <!-- comfy:start -->
 ## ComfyUI (lokalnie)
 
-Najpierw `python tools/toolchain.py require --agent community-manager --category video`; kod 3 = nie generuj, zapisz GAP. Potem `python tools/comfy.py check` (kod 3 = ComfyUI nie dziala: popros wlasciciela o uruchomienie, sam go NIE startuj). Uruchomienie: `python tools/comfy.py run <workflow> --set <wezel>.<wejscie>=<wartosc>`; raport podaje sciezki wzgledem katalogu output ComfyUI. Tylko 127.0.0.1, bez wezlow chmurowych i bez Tripo.
+First `python tools/toolchain.py require --agent community-manager --category video`; code 3 = do not generate, log a GAP. Then `python tools/comfy.py check` (code 3 = ComfyUI is not running: ask the owner to start it, do NOT start it yourself). Run: `python tools/comfy.py run <workflow> --set <node>.<input>=<value>`; the report gives paths relative to the ComfyUI output directory. 127.0.0.1 only, no cloud nodes and no Tripo.
 
 Workflowy (`tools/comfy/workflows/`):
-- `wan22_ti2v_5b`: krotkie wideo z opisu (Apache-2.0); parametry: `6.text`, `55.width/height/length`, `57.fps`. Material promocyjny zawsze do akceptacji wlasciciela przed publikacja.
+- `wan22_ti2v_5b`: short video from a description (Apache-2.0); parameters: `6.text`, `55.width/height/length`, `57.fps`. Promo material always needs the owner's acceptance before publication.
 
 <!-- comfy:end -->
 
@@ -205,9 +205,9 @@ Workflowy (`tools/comfy/workflows/`):
 
 Owner of a skill = you run it and answer for its result; "also uses" = read it when the task touches that topic. Read the SKILL.md before acting. Knowledge skills list per-pin availability; check `project.yaml` `engine.version` first. Feature map: `docs/engine-reference/unreal/UE57-58-FEATURE-COVERAGE.md`.
 
-**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8>` (fields plugin, role, engine, content_kind and keywords in the catalog) and read only the SKILL.md files it returns plus the ones listed below; do not read the whole skills folder.
+**Skill index first:** before opening skills, run `python tools/skill_index.py "<task>" --pin <5.7|5.8> --top 2 --allowlist`. Read only those two SKILL.md files. Do not read the skills folder and do not open the rest of the lists below.
 
-**Load rule (binding):** every skill under "Owner of" and "Also uses" below is assigned to you. When the index returns one of them, or the task touches its topic, you MUST Read that SKILL.md before your first edit or answer, and list it in your report as `Skills loaded: <names>`. A skill you were assigned but did not load is reported as NOT ASSESSED for that topic. Old names of merged skills resolve with `python tools/skill_index.py <old-name> --canonical`.
+**Load rule (binding):** "Owner of" and "Also uses" are a catalog, not a read list. Read at most the two skills the index returns. List them as `Skills loaded: <names>`. A topic whose skill was not one of those two is NOT ASSESSED for that topic only. Old names resolve with `python tools/skill_index.py <old-name> --canonical`. Pass `--allowlist` so a skill whose catalog plugin is not none is returned only when that plugin is on `engine_plugins` for the pin, or is a required dependency of one of those plugins (`tools/engine_plugin_deps.json`). Pass `--uproject <file>` to also drop plugins that file sets to `Enabled: false`. A plugin the file does not mention stays.
 
 **Owner of:** `patch-notes`, `ue-designops-crisis-comms`, `ue-designops-feedback-triage`, `ue-designops-moderation`, `ue-designops-social-calendar`
 

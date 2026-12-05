@@ -1,11 +1,11 @@
-# Skutki zmian przekraczających granice
+# Effects of changes that cross boundaries
 
-Kierownik techniczny (`technical-director`) czyta tu efekt dla całego projektu, gdy:
+The technical director (`technical-director`) reads the effect on the whole project here when:
 
-- agent od C++ sięga po `design/narrative/` — zapis jest zabroniony, próba i tak zostaje;
-- agent AI NPC sięga po system audio — zapis czeka na uzgodnienie `audio-director`.
+- a C++ agent reaches for `design/narrative/` — the write is forbidden, and the attempt stays anyway;
+- an NPC AI agent reaches for the audio system — the write waits for an agreement from `audio-director`.
 
-Wygenerowana tablica: `_BOARD.md` (powstaje przy pierwszym zdarzeniu, nie jest w gicie).
-Podgląd: `python tools/team.py boundary impacts`.
+Generated board: `_BOARD.md` (created at the first event, not in git).
+Preview: `python tools/team.py boundary impacts`.
 
-Pojedyncze zdarzenia `IM-*.json` są stanem roboczym i też nie wchodzą do gita.
+Individual `IM-*.json` events are working state and also do not enter git.

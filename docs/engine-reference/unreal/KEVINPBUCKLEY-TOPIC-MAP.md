@@ -4,14 +4,14 @@ Checked 2026-11-16: https://github.com/kevinpbuckley/unreal-engine-skills (commi
 
 Rule from the owner (2026-11-16): never copy text or code from unlicensed repos or proprietary plugins; original CCGS skills on the same topics are allowed, labelled provenance `wlasny_PP`, with the topic source named but not quoted.
 
-Owner decision still open (the owner): ask the author for a licence (e.g. MIT) before any import, or keep topics-only.
+Owner decision still open: ask the author for a licence (e.g. MIT) before any import, or keep topics-only.
 
 | Upstream topic | CCGS coverage | Note |
 |---|---|---|
 | `ue-gameplay-architecture-planning` | ue-cpp-project-context, /create-architecture |  |
 | `ue-navigating-engine-source` | ue-navigating-engine-source (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 | `ue-coding-standards` | ue-cpp-conventions |  |
-| `ue-ai-toolsets` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
+| `ue-ai-toolsets` | - | 5.9 only / unavailable in the pins (per upstream README; not a 5.7.4/5.8.4 feature) |
 | `ue-cpp-fundamentals` | ue5-cpp-programmer |  |
 | `ue-module-and-build-system` | ue-cpp-module-build-system |  |
 | `ue-project-structure` | ue-cpp-project-context |  |
@@ -43,7 +43,7 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-animation-authoring` | ue-sequencer-anim-tools |  |
 | `ue-skin-weights` | ue-skeletal-editor-blendshapes |  |
 | `ue-sequencer-and-cinematics` | ue-cpp-sequencer-cinematics, ue-movie-render-graph |  |
-| `ue-sequencer-python` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
+| `ue-sequencer-python` | - | 5.9 only / unavailable in the pins (per upstream README; not a 5.7.4/5.8.4 feature) |
 | `ue-metahuman-creator` | ue-metahuman-creator (same name) |  |
 | `ue-metahuman-animator` | ue-metahuman-animator (same name) |  |
 | `ue-metahuman-runtime` | ue-metahuman-runtime (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
@@ -74,7 +74,7 @@ Owner decision still open (the owner): ask the author for a licence (e.g. MIT) b
 | `ue-profiling-and-optimization` | ue-insights-profile |  |
 | `ue-game-thread-performance` | ue-insights-profile (partial) |  |
 | `ue-packaging-and-deployment` | ue-build-package, ue-build-package, ue-build-package |  |
-| `ue-web-wasm-webgpu` | - | tylko 5.9 / niedostępne w pinach (per upstream README; not a 5.7.4/5.8.4 feature) |
+| `ue-web-wasm-webgpu` | - | 5.9 only / unavailable in the pins (per upstream README; not a 5.7.4/5.8.4 feature) |
 | `ue-debugging-techniques` | ue-debugging-techniques (own, `wlasny_PP`) | written 2026-11-16 from Epic 5.7/5.8 docs only |
 
 Marketplace asset pack topics (Ultra Dynamic Sky / Weather - a paid third-party pack, not part of Unreal Engine and not installed here). No skill for the pack itself. On the owner's request (2026-11-16) the topic areas were covered by own native-engine skills (provenance `wlasny_PP`; no pack documentation, code, text or naming read or copied; SkyAtmosphere, Volumetric Cloud, Sky Light Real Time Capture, Exponential Height Fog, Directional Light, Niagara, Material Parameter Collections, MetaSounds only):

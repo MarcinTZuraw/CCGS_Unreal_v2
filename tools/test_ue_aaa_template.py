@@ -86,7 +86,7 @@ class Catalogue(unittest.TestCase):
 
 SYN_GENRES = {"schema": "test", "genre_order": ["fps", "puzzle"],
               "genres": [{"id": "fps", "label_en": "First-person shooter"},
-                         {"id": "puzzle", "label_en": "Puzzle", "label_pl": "Logiczna"},
+                         {"id": "puzzle", "label_en": "Puzzle", "label_pl": "Puzzle"},
                          {"id": "open_world", "kind": "modifier", "label_en": "Open world"}],
               "modifiers_catalogue": [{"id": "coop", "label_en": "Co-op"}],
               "presets": [{"id": "coop_puzzle", "genre": "puzzle", "modifiers": ["coop", "open_world"]}]}
@@ -159,7 +159,7 @@ class SyntheticCatalogue(unittest.TestCase):
         self.assertLessEqual({"GenreFps", "GenrePuzzle", "ModCoop", "ModOpenWorld"}, set(names))
         readme = self.read("README.md")
         self.assertIn("| `puzzle` | `GenrePuzzle` |", readme)
-        self.assertIn("| `coop` | `ModCoop` | tak |", readme)
+        self.assertIn("| `coop` | `ModCoop` | yes |", readme)
         self.assertNotIn("__GENRE_COUNT__", readme)
         cfg = json.loads(self.read("Scripts/ccgs_aaa_config.json"))
         self.assertEqual(cfg["mod_components"]["coop"], "/Script/ModCoop.ModCoopComponent")
@@ -509,12 +509,11 @@ class Rendered(unittest.TestCase):
 
     def test_localisation(self):
         self.assertEqual(T.missing_translations(), [])
-        pl = self.read("Content/Localization/Game/pl/Game.po")
-        self.assertIn('msgstr "Wybierz rodzaj gry"', pl)
-        self.assertIn('msgctxt "CcgsGenres,racing"', pl)
-        self.assertIn('msgstr "Wyścigi"', pl)
         en = self.read("Content/Localization/Game/en/Game.po")
         self.assertIn('msgstr "Choose a game type"', en)
+        self.assertIn('msgctxt "CcgsGenres,racing"', en)
+        self.assertIn('msgstr "Racing"', en)
+        self.assertFalse((self.dest / "Content/Localization/Game/pl/Game.po").exists())
 
     def test_setup_scripts_compile(self):
         for s in ("ccgs_aaa_setup.py", "ccgs_verify_content.py", "ccgs_genre.py", "ccgs_licence_check.py"):

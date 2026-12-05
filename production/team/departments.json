@@ -1,68 +1,111 @@
 {
   "version": 1,
-  "directorate": ["creative-director", "technical-director", "producer"],
+  "directorate": [
+    "creative-director",
+    "technical-director",
+    "producer"
+  ],
   "chair": "producer",
-  "wugiel_reports_to": "producer",
-  "independent_of": ["technical", "gameplay", "quality"],
+  "independent_of": [
+    "technical",
+    "gameplay",
+    "quality"
+  ],
   "departments": {
     "directorate": {
-      "name": "Dyrekcja projektu",
-      "mission": "Nadzór nad całością, priorytety, decyzje i zgodność z wizją gry",
+      "name": "Project directorate",
+      "mission": "Oversight of the whole, priorities, decisions, and alignment with the game vision",
       "lead": "producer",
-      "members": ["creative-director", "technical-director", "producer"]
+      "members": [
+        "creative-director",
+        "technical-director",
+        "producer"
+      ]
     },
     "technical": {
-      "name": "Dział techniczny",
-      "mission": "C++, architektura, wydajność. Pin silnika bierze się z PROJECT_TRUTH.md, nie z pamięci agenta.",
+      "name": "Technical department",
+      "mission": "C++, architecture, performance. The engine pin comes from PROJECT_TRUTH.md, not from an agent's memory.",
       "lead": "lead-programmer",
       "members": [
-        "lead-programmer", "engine-programmer", "network-programmer", "tools-programmer",
-        "ui-programmer", "unreal-specialist", "ue-blueprint-specialist", "ue-gas-specialist",
-        "ue-replication-specialist", "ue-umg-specialist", "performance-analyst", "devops-engineer",
-        "analytics-engineer", "security-engineer", "prototyper"
+        "lead-programmer",
+        "engine-programmer",
+        "network-programmer",
+        "tools-programmer",
+        "ui-programmer",
+        "unreal-specialist",
+        "ue-blueprint-specialist",
+        "ue-gas-specialist",
+        "ue-replication-specialist",
+        "ue-umg-specialist",
+        "performance-analyst",
+        "devops-engineer",
+        "analytics-engineer",
+        "security-engineer",
+        "prototyper"
       ]
     },
     "world": {
-      "name": "Dział świata",
-      "mission": "Blender, mapa, lokacje. Osiem sektorów jest zakresem działu, nie zatwierdzonym faktem, dopóki nie ma go w PROJECT_TRUTH.md.",
+      "name": "World department",
+      "mission": "Blender, map, locations. The location list is the department's scope, not an approved fact, until it is in PROJECT_TRUTH.md.",
       "lead": "art-director",
-      "members": ["art-director", "level-designer", "technical-artist", "ux-designer"]
+      "members": [
+        "art-director",
+        "level-designer",
+        "technical-artist",
+        "ux-designer"
+      ]
     },
     "gameplay": {
-      "name": "Dział rozgrywki",
-      "mission": "Crafting, NPC, AI, ekonomia. Mechaniki wchodzą do prawdy projektu dopiero po decyzji dyrekcji.",
+      "name": "Gameplay department",
+      "mission": "Crafting, NPCs, AI, economy. Mechanics enter project truth only after a directorate decision.",
       "lead": "game-designer",
-      "members": ["game-designer", "systems-designer", "economy-designer", "gameplay-programmer", "ai-programmer"]
+      "members": [
+        "game-designer",
+        "systems-designer",
+        "economy-designer",
+        "gameplay-programmer",
+        "ai-programmer"
+      ]
     },
     "narrative": {
-      "name": "Dział narracji",
-      "mission": "Fabuła, dialogi, lore, kanon. Tekst lore jest faktem tylko wtedy, gdy leży w design/narrative/ i jest wpisany do PROJECT_TRUTH.md.",
+      "name": "Narrative department",
+      "mission": "Story, dialogue, lore. Lore text is a fact only when it lies in the canon design/narrative/canon.md and is entered in PROJECT_TRUTH.md.",
       "lead": "narrative-director",
-      "members": ["narrative-director", "writer", "world-builder"]
+      "members": [
+        "narrative-director",
+        "writer",
+        "world-builder"
+      ]
     },
     "audio": {
-      "name": "Dział audio",
-      "mission": "Dźwięk i muzyka. Zostaje z dotychczasowej hierarchii. Nie przejmuje fabuły ani testów WuGieL.",
+      "name": "Audio department",
+      "mission": "Sound and music. It stays with the existing hierarchy. It does not take over the story.",
       "lead": "audio-director",
-      "members": ["audio-director", "sound-designer"]
+      "members": [
+        "audio-director",
+        "sound-designer"
+      ]
     },
     "production": {
-      "name": "Dział produkcji",
-      "mission": "Zadania, harmonogram, dokumentacja operacyjna. Nie zastępuje dyrekcji w decyzjach o wizji.",
+      "name": "Production department",
+      "mission": "Tasks, schedule, operational documentation. It does not replace the directorate in vision decisions.",
       "lead": "release-manager",
-      "members": ["release-manager", "localization-lead", "live-ops-designer", "community-manager"]
+      "members": [
+        "release-manager",
+        "localization-lead",
+        "live-ops-designer",
+        "community-manager"
+      ]
     },
     "quality": {
-      "name": "Dział jakości",
-      "mission": "Testy, błędy, regresja, stabilność procesu QA. WuGieL nie jest podwładnym tego działu.",
+      "name": "Quality department",
+      "mission": "Tests, bugs, regression, stability of the QA process.",
       "lead": "qa-lead",
-      "members": ["qa-lead", "qa-tester", "accessibility-specialist"]
-    },
-    "wugiel": {
-      "name": "WuGieL",
-      "mission": "Niezależny zespół testowy. Wirtualny gracz logiczny, kontrola scenariuszy, wykrywanie błędów i dokładnie cztery propozycje naprawy. Wynik idzie do dyrekcji.",
-      "lead": "wugiel",
-      "members": ["wugiel"]
+      "members": [
+        "qa-lead",
+        "qa-tester",
+        "accessibility-specialist"
+      ]
     }
   }
 }

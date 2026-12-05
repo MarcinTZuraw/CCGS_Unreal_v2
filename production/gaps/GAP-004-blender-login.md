@@ -1,6 +1,6 @@
 ---
 id: GAP-004
-title: Blender 5.2 nie jest otwarty, więc logowanie MCP nie jest potwierdzone
+title: Blender 5.2 is not open, so MCP login is not confirmed
 level: project
 status: open
 kit: exclude
@@ -9,20 +9,20 @@ reported_by: user
 created: 2026-11-15
 ---
 
-# GAP-004 — Blender 5.2 nie jest otwarty, więc logowanie MCP nie jest potwierdzone
+# GAP-004 — Blender 5.2 is not open, so MCP login is not confirmed
 
-## Brak
+## Missing
 
-Most MCP jest przypięty, a kategoria `modeling` ma program Blender 5.2. Na maszynie, na której pin powstał, nie było binarki `blender` ani `uv`. Dodatek nie był włączony w otwartym Blenderze. `login_confirmed` zostaje fałszem. Bez tego agenci nie tworzą meshu.
+The MCP bridge is pinned, and the `modeling` category has the program Blender 5.2. On the machine where the pin was made there was no `blender` or `uv` binary. The add-on was not enabled in an open Blender. `login_confirmed` stays false. Without that, agents do not create a mesh.
 
-## Propozycja
+## Proposal
 
-Na komputerze, gdzie stoją Blender 4.10, 5.1 i 5.2, uruchomić `python tools/configure_blender_52.py`. Skrypt zostawia 4.10 i 5.1, a w 5.2 włącza dodatek MCP na `localhost:9876`. Potem, przy otwartym Blenderze 5.2, `python tools/toolchain.py login-confirm --id modeling --by producer`. Propozycja nie jest decyzją i nie zmienia pinu Unreal Engine.
+On the computer where Blender 4.10, 5.1, and 5.2 are installed, run `python tools/configure_blender_52.py`. The script leaves 4.10 and 5.1, and in 5.2 enables the MCP add-on on `localhost:9876`. Then, with Blender 5.2 open, `python tools/toolchain.py login-confirm --id modeling --by producer`. The proposal is not a decision and does not change the Unreal Engine pin.
 
-## Źródło
+## Source
 
 [docs/BLENDER-MCP.md](../../docs/BLENDER-MCP.md).
 
-## Rozstrzygnięcie
+## Resolution
 
-Puste, dopóki luka nie zostanie zamknięta z `--source`.
+Empty until the gap is closed with `--source`.

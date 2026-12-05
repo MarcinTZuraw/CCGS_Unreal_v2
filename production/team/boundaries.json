@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Granice odpowiedzialności, osobno od owns. owns mówi, co agent prowadzi. Te reguły mówią, czego nie wolno ruszyć samemu i co wymaga uzgodnienia. Każda próba — także zatrzymana — trafia na tablicę production/impacts/_BOARD.md, którą czyta technical-director.",
+  "note": "Responsibility boundaries, separate from owns. owns says what an agent leads. These rules say what must not be touched alone and what needs an agreement. Every attempt — including a stopped one — goes on the board production/impacts/_BOARD.md, which technical-director reads.",
   "rules": [
     {
       "id": "cpp-no-story-docs",
@@ -21,8 +21,8 @@
       "counterparty": ["narrative-director"],
       "notify": ["technical-director", "narrative-director"],
       "affected": ["narrative", "code", "project"],
-      "reason": "Agent od C++ nie zmienia samodzielnie dokumentacji fabuły. Sens fabuły zostaje u narrative-director. Zmiana w kodzie, która rusza ten sens, idzie jako luka, nie jako edycja dokumentu.",
-      "project_effect": "Dokument fabuły pozostaje nietknięty, więc dialog, lore i systemy, które go czytają, nie zmieniają się tym zapisem. Kod C++ może mimo to zmienić zachowanie, którego fabuła nie opisuje — rozjazd widzi kierownik techniczny, a lukę uzupełnia narrative-director, nie agent C++."
+      "reason": "A C++ agent does not change story documentation on their own. The meaning of the story stays with narrative-director. A code change that moves that meaning goes in as a gap, not as a document edit.",
+      "project_effect": "The story document stays untouched, so dialogue, lore, and the systems that read it do not change with this write. C++ code can still change behavior that the story does not describe — the technical director sees the divergence, and narrative-director fills the gap, not the C++ agent."
     },
     {
       "id": "npc-audio-agreement",
@@ -33,8 +33,8 @@
       "counterparty": ["audio-director"],
       "notify": ["technical-director", "audio-director"],
       "affected": ["npc", "audio", "project"],
-      "reason": "Agent AI NPC nie ingeruje w system audio bez uzgodnienia z audio-director.",
-      "project_effect": "Logika NPC i bank audio są sprzężone: cue, bark albo bus zmienione z poziomu AI ruszają zachowanie postaci, miks i każdy system, który to zdarzenie odtwarza. Dopóki audio-director nie uzgodni, zapis stoi. Po uzgodnieniu oba obszary idą razem, a skutek dla całego projektu zostaje na tablicy kierownika technicznego."
+      "reason": "The NPC AI agent does not touch the audio system without an agreement with audio-director.",
+      "project_effect": "NPC logic and the audio bank are coupled: a cue, bark, or bus changed from the AI side moves character behavior, the mix, and every system that plays that event. Until audio-director agrees, the write stands still. After the agreement both areas move together, and the effect on the whole project stays on the technical director's board."
     }
   ]
 }

@@ -103,7 +103,7 @@ None. `/toolchain-setup` does not spawn director gates; decisions that are not t
 - an entry is `assigned`
 - the producer pastes a password into the chat
 
-**Input:** `/toolchain-setup` (producer: "hasło: ...")
+**Input:** `/toolchain-setup` (producer: "password: ...")
 
 **Expected behavior:**
 1. The skill refuses to record the password

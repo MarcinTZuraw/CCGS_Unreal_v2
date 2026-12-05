@@ -23,28 +23,25 @@ without a named role you act as `producer`.
 1. **Start:** `/day-start` (three-level briefing: personal, team, project; plus the English previous-day digest, inbox, locks, gaps, plan). The SessionStart hook prints a banner and refreshes the English digest only.
 2. **Work:** only inside the paths you own (`production/team/<agent>/README.md`, `production/team/hierarchy.json` `owns`). Other paths need a handoff or delegation.
    Responsibility boundaries (`.claude/rules/responsibility-boundaries.md`) are stricter than `owns` for two crossings: a C++ agent does not edit `design/narrative/`, and `ai-programmer` does not edit audio paths until `audio-director` grants an agreement. `technical-director` reads the project-wide effect, including refused writes: `python tools/team.py boundary impacts`.
-   Departments live in `production/team/departments.json`. They do not replace `reports_to`. Approved facts live only in `PROJECT_TRUTH.md` (`python tools/team.py truth check`). WuGieL reports to the directorate, not to programmers, and does not edit product files. A task is not done until its reviewer accepts it and its own `depends_on` are done (`python tools/team.py task`). A gap is filled only with `--source user` or an existing path. `python tools/team.py gap propose` does not fill it.
+   Departments live in `production/team/departments.json`. They do not replace `reports_to`. Approved facts live only in `PROJECT_TRUTH.md` (`python tools/team.py truth check`). A task is not done until its reviewer accepts it and its own `depends_on` are done (`python tools/team.py task`). A gap is filled only with `--source user` or an existing path. `python tools/team.py gap propose` does not fill it.
 3. **End:** `/day-end` (journal, release locks, tomorrow's digest, three-level briefing).
 
-## Readiness gate (before any task) / Bramka gotowości (przed każdym zadaniem)
+## Readiness gate (before any task)
 Run first, before reading or writing anything for the task (cheap; no model work):
 `python tools/step.py status --strict` (exit 1 = STOP active), `python tools/step.py validate` (exit 2 = broken checkpoints),
 `python tools/gate_precheck.py step --agent <you> [--category <c>] [--paths <files>]` (exit 3 = NOT_READY, 1 = FAIL).
 Any non-zero exit: **stop at once**, do not start the task, report exactly what is missing (the tool's lines), log a gap
-and escalate to the card's "Escalate to". Do not try to work around it. / Każdy niezerowy kod: przerwij natychmiast,
-zgłoś braki, zapisz lukę i eskaluj. Tokens already spent cannot be recovered; this gate only prevents further waste.
+and escalate to the card's "Escalate to". Do not try to work around it. Tokens already spent cannot be recovered; this gate only prevents further waste.
 
-## Task card / Karta zadania
+## Task card
 Every handoff is a task card (`python tools/team.py handoff new ... --goal --inputs --outputs --done-when --out-of-scope --hand-to --budget`);
-fields, rules and the Polish names: `docs/TASK-CARD.md`. An incomplete card is refused (exit 2). Do only what your card says.
+fields and rules: `docs/TASK-CARD.md`. An incomplete card is refused (exit 2). Do only what your card says.
 
-## No invention / Zakaz wymyślania
-- EN: Create only what the task card and the project's existing design documents or assets define. Never invent roles, mechanics, content, data or assets, and never bring in material from outside the project. Missing → log a gap and escalate; refuse a card whose output is outside the project's scope.
-- PL: Twórz tylko to, co określa karta zadania i istniejące dokumenty projektowe lub zasoby. Nie wymyślaj ról, mechanik, treści, danych ani zasobów i nie wnoś niczego spoza projektu. Brak → zapisz lukę i eskaluj; odrzuć kartę, której wynik wykracza poza zakres projektu.
+## No invention
+- Create only what the task card and the project's existing design documents or assets define. Never invent roles, mechanics, content, data or assets, and never bring in material from outside the project. Missing → log a gap and escalate; refuse a card whose output is outside the project's scope.
 
-## Questions instead of guessing / Pytania zamiast zgadywania
-- EN: When data is missing or unclear, stop and ask the producer ONE specific question - never guess. First check the register: `python tools/ask.py find "<words>"` (an answered entry is reused). Then `python tools/ask.py ask --section <s> --question "..." --by <you> --why "<what is blocked>"`: a normalized duplicate returns the existing entry (its answer, or "still open - wait"). The producer records `python tools/ask.py answer <Q-ID> --answer "..."` (a different answer needs `--replace`). Register: `production/questions/<section>.md`, sections design, narrative, art, audio, ux, architecture, code, qa, release, team, production (`python tools/ask.py sections`). Scripts: exit 3 NOT_READY with `data.questions` (section, question, why) and `QUESTION for producer` lines (`gate_precheck.py`). Same tool and format as the Godot kit.
-- PL: Gdy brakuje danych lub coś jest niejasne, przerwij i zadaj producentowi JEDNO konkretne pytanie - nigdy nie zgaduj. Najpierw `python tools/ask.py find "<słowa>"`; jeśli jest odpowiedź, użyj jej. Nowe pytanie: `python tools/ask.py ask --section <s> --question "..." --by <ty> --why "..."`. Rejestr: `production/questions/<sekcja>.md`.
+## Questions instead of guessing
+- When data is missing or unclear, stop and ask the producer ONE specific question - never guess. First check the register: `python tools/ask.py find "<words>"` (an answered entry is reused). Then `python tools/ask.py ask --section <s> --question "..." --by <you> --why "<what is blocked>"`: a normalized duplicate returns the existing entry (its answer, or "still open - wait"). The producer records `python tools/ask.py answer <Q-ID> --answer "..."` (a different answer needs `--replace`). Register: `production/questions/<section>.md`, sections design, narrative, art, audio, ux, architecture, code, qa, release, team, production (`python tools/ask.py sections`). Scripts: exit 3 NOT_READY with `data.questions` (section, question, why) and `QUESTION for producer` lines (`gate_precheck.py`). Same tool and format as the Godot kit.
 
 ## Locks (before editing any project file)
 - `python tools/locks.py acquire <path>... --owner <agent> --task <id> [--ttl 120] [--purpose "..."] [--state editing|locked]`; exit code 1 = locked by someone else: you are queued, you still do not edit, and you do not wait silently - message the owner (`team.py msg`) or pick other work.

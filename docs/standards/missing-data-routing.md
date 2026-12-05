@@ -1,31 +1,31 @@
-# Obsługa braków danych: kierowanie przez producenta — standard PRO
+# Handling missing data: routing through the producer — PRO standard
 
-Zasada: **brak danych nigdy nie jest zgadywany.** Agent, który napotka brak, zapisuje lukę (`/gap-fill` → `production/gaps/GAP-NNN-*`), a `producer` kieruje ją do właściciela i wskazuje następny krok. Mechanika: `docs/TEAM-SYSTEM-SPEC.md` (gaps, sekcja 11; toolchain, sekcja 17). Decyzja o uzupełnieniu należy do użytkownika; niczego nie generuj „z powietrza”.
+Rule: **missing data is never guessed.** An agent that hits a gap logs it (`/gap-fill` → `production/gaps/GAP-NNN-*`), and the `producer` routes it to the owner and names the next step. Mechanics: `docs/TEAM-SYSTEM-SPEC.md` (gaps, section 11; toolchain, section 17). The decision to fill it belongs to the user; do not generate anything "out of thin air".
 
-## Brak programu do tworzenia zasobu → toolchain
-Jeśli brakuje **programu** (Blender, Substance, Maya, Reaper, Krita...) albo logowania w nim, agent uruchamia `python tools/toolchain.py require --agent <agent> --category <kategoria> --notify`: kod 3 = nie podejmuje pracy, GAP + wpis w inboxie producenta. Producent wykonuje `/toolchain-setup` (wybór programu — płatny czy darmowy bez znaczenia — przypisanie agentów, zalogowanie i potwierdzenie `login-confirm`). Reguła: `.claude/rules/toolchain-protocol.md`.
+## Missing program for creating an asset → toolchain
+If a **program** is missing (Blender, Substance, Maya, Reaper, Krita...) or a login to it, the agent runs `python tools/toolchain.py require --agent <agent> --category <category> --notify`: code 3 = it does not take up the work, a GAP plus an entry in the producer's inbox. The producer runs `/toolchain-setup` (choice of program — paid or free does not matter — agent assignment, login, and `login-confirm`). Rule: `.claude/rules/toolchain-protocol.md`.
 
-## Tabela kierowania
-| Czego brakuje | Właściciel | Następny krok (producent wskazuje użytkownikowi) |
+## Routing table
+| What is missing | Owner | Next step (the producer points the user to it) |
 |---|---|---|
-| Program/logowanie do tworzenia zasobów | `producer` | `/toolchain-setup`, `toolchain.py report` |
-| Model/animacja 3D, tekstura, ikona | `art-director` → `technical-artist` | `toolchain.py require` → specyfikacja (`/asset-spec`) → użytkownik dostarcza źródło → eksport z DCC wg sekcji poniżej → `/ue-asset-pipeline` → `/asset-audit` |
-| Dźwięk / muzyka | `audio-director` → `sound-designer` | `toolchain.py require` (audio/music); `/asset-spec` dla audio; `/ue-metasounds`; źródło i licencja od użytkownika |
-| Tekst, dialog, lokalizacja | `writer` / `localization-lead` | źródło tekstu od użytkownika; `/localize` |
-| Wartości balansu, ekonomia | `economy-designer` / `systems-designer` | `/balance-check`; dane z playtestów (`/playtest-report`) |
-| Budżety wydajności | `technical-director` | `/setup-engine` (ustawienie `performance.*`), `docs/standards/performance-budgets.md` |
-| Specyfikacja systemu (GDD) | `game-designer` | `/design-system` lub `/quick-design` |
-| Licencja pluginu/zasobu nieznana | `security-engineer` | nie używać; ustalić licencję; wpis w `docs/THIRD_PARTY_INVENTORY.md` |
-| Konfiguracja pakowania, certyfikaty, klucze platform | `release-manager` / `devops-engineer` | użytkownik ustawia Project Settings → Packaging i konta platform; sekretów nie commitujemy; `/ue-build-package` |
-| Dane telemetryczne / live-ops | `analytics-engineer` | definicja zdarzeń w `design/`; zgoda i prywatność przed wdrożeniem |
+| Program/login for creating assets | `producer` | `/toolchain-setup`, `toolchain.py report` |
+| 3D model/animation, texture, icon | `art-director` → `technical-artist` | `toolchain.py require` → specification (`/asset-spec`) → the user supplies the source → export from DCC per the section below → `/ue-asset-pipeline` → `/asset-audit` |
+| Sound / music | `audio-director` → `sound-designer` | `toolchain.py require` (audio/music); `/asset-spec` for audio; `/ue-metasounds`; source and license from the user |
+| Text, dialogue, localization | `writer` / `localization-lead` | text source from the user; `/localize` |
+| Balance values, economy | `economy-designer` / `systems-designer` | `/balance-check`; data from playtests (`/playtest-report`) |
+| Performance budgets | `technical-director` | `/setup-engine` (setting `performance.*`), `docs/standards/performance-budgets.md` |
+| System specification (GDD) | `game-designer` | `/design-system` or `/quick-design` |
+| Unknown plugin/asset license | `security-engineer` | do not use; establish the license; an entry in `docs/THIRD_PARTY_INVENTORY.md` |
+| Packaging configuration, certificates, platform keys | `release-manager` / `devops-engineer` | the user sets Project Settings → Packaging and platform accounts; we do not commit secrets; `/ue-build-package` |
+| Telemetry / live-ops data | `analytics-engineer` | event definitions in `design/`; consent and privacy before deployment |
 
-## Blender / Maya → Unreal (kroki, gdy brakuje poprawnego zasobu 3D)
-Weryfikacja: opcje importu i formaty sprawdź w dokumentacji UE 5.7 i w edytorze (Interchange / FBX import dialog); poniższa lista to kolejność kroków, nie wartości liczbowe. Producent przekazuje ją autorowi zasobu.
-1. Eksportuj z programu DCC do **FBX** (najbardziej rozpowszechniony format dla UE) albo **glTF 2.0** (import przez Interchange — potwierdź dostępność formatu w edytorze 5.7).
-2. Ustal z `technical-artist` jednostki i skalę (UE: centymetry), oś w górę i konwencję nazw (prefiksy `SM_`, `SK_`, `T_`, `M_` itd. wg `/asset-spec`).
-3. Szkielet i animacje: jeden szkielet na rodzinę postaci; animacje jako osobne klipy.
-4. Tekstury: rozdzielczość potęgi dwójki, kanały PBR wg przyjętej konwencji (np. ORM) — z `/asset-spec`.
-5. Importuj do `Content/` w katalogu przewidzianym w specyfikacji (kopia robocza w `SourceArt/`, źródła nie nadpisuj), sprawdź skalę, kolizje, LOD/Nanite, materiały; potem `/asset-audit`.
-6. Zapisz proweniencję (źródło, narzędzie, wersja, licencja) i blokadę VCS dla `.uasset` (`/ue-source-control`).
+## Blender / Maya → Unreal (steps, when a correct 3D asset is missing)
+Verification: check import options and formats in the UE 5.7 documentation and in the editor (Interchange / FBX import dialog); the list below is the order of steps, not numeric values. The producer passes it to the asset author.
+1. Export from the DCC program to **FBX** (the most widespread format for UE) or **glTF 2.0** (import through Interchange — confirm the format is available in the 5.7 editor).
+2. Settle units and scale with `technical-artist` (UE: centimetres), the up axis, and the naming convention (prefixes `SM_`, `SK_`, `T_`, `M_`, and so on, per `/asset-spec`).
+3. Skeleton and animations: one skeleton per character family; animations as separate clips.
+4. Textures: power-of-two resolution, PBR channels per the adopted convention (for example ORM) — from `/asset-spec`.
+5. Import into `Content/` in the directory named in the specification (a working copy in `SourceArt/`, do not overwrite sources), check scale, collision, LOD/Nanite, materials; then `/asset-audit`.
+6. Record provenance (source, tool, version, license) and a VCS lock for the `.uasset` (`/ue-source-control`).
 
-Narzędzia DCC/generatory/MCP używaj wyłącznie po jawnej zgodzie użytkownika i po `toolchain.py require` = 0.
+Use DCC tools/generators/MCP only after explicit user consent and after `toolchain.py require` = 0.

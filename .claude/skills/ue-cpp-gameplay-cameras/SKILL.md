@@ -12,8 +12,8 @@ upstream-name: ue-gameplay-cameras
 engine-pin: "Unreal Engine 5.8.4 (upstream target); 5.7.4 differences listed below"
 ---
 
-> **Źródło / Source:** `ue-gameplay-cameras` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-gameplay-cameras`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header and the availability section; the upstream body below is unchanged. Upstream says its APIs were checked against UE 5.8 headers; CCGS did not re-verify behaviour.
-> **Właściciele / owners:** gameplay-programmer
+> **Source:** `ue-gameplay-cameras` from https://github.com/quodsoler/unreal-engine-skills (commit `f3742d7b688690810df369802b90430324e380b9`) - **MIT**, Copyright (c) 2025 quodsoler. Licence text: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`; notice: `THIRD_PARTY_NOTICES.md`. Changes for CCGS: name `ue-cpp-gameplay-cameras`, CCGS frontmatter (`owners`, `source`, `license`, `engine-pin`), line endings normalised, this header and the availability section; the upstream body below is unchanged. Upstream says its APIs were checked against UE 5.8 headers; CCGS did not re-verify behaviour.
+> **Owners:** gameplay-programmer
 
 ## CCGS: availability per engine pin (5.7.4 / 5.8.4)
 
@@ -463,6 +463,52 @@ Gameplay Cameras CVars worth knowing: `GameplayCameras.Debug.Enable`, `GameplayC
 - `ue-ui-umg-slate` — viewport-space UI, reticles and letterboxing that sit on top of the camera
 - `ue-state-trees` — State Trees, the schema behind `UStateTreeCameraDirector`
 
+## CCGS execution pack: modules, Blueprint, data, Python, engine tests, genres (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Plugin status | Experimental | Experimental | `Engine/Plugins/Cameras/GameplayCameras/GameplayCameras.uplugin` |
+| Modules (`Build.cs`) | `GameplayCameras`, `GameplayCamerasEditor`, `GameplayCamerasUncookedOnly` | same | plugin `Source/*/*.Build.cs` |
+| Blueprint libraries | `UActivateCameraRigFunctions`, `UCameraRigParameterInterop`, `UCameraRigParameterInteropLibrary`, `UBlueprintCameraPoseFunctionLibrary`, `UBlueprintCameraVariableTableFunctionLibrary`, `UBlueprintCameraContextDataTableFunctionLibrary`, `UBlueprintCameraEvaluationDataFunctionLibrary` | same plus `UBlueprintPostProcessSettingsCollectionFunctionLibrary` | `GameplayCameras/Public/**` |
+| Component data | `UGameplayCameraComponent::CameraReference` (EditAnywhere, BlueprintReadWrite); `Camera_DEPRECATED` | same | `GameFramework/GameplayCameraComponent.h` |
+| Asset data | `UCameraAsset` (`CameraDirector`, transitions, parameters; `CameraRigs_DEPRECATED`), `UCameraRigAsset` (`GameplayTags`, `InitialOrientation` editable) | `UCameraAsset` adds `Interface`; `CameraRigs_DEPRECATED` removed | `Core/CameraAsset.h`, `Core/CameraRigAsset.h` |
+| Engine automation tests | 8: `System.Engine.GameplayCameras.` `CameraAssetBuilder.DefaultParameters`, `CameraAssetBuilder.DefaultParametersCollision`, `CameraRigAssetBuilder.DrivenOverrides`, `CameraRigAssetBuilder.Null`, `CameraRigAssetBuilder.SimpleAllocation`, `CameraRigAssetBuilder.SimpleParameter`, `CameraSystem.FrameFlags`, `CriticalDamper` | 12: the same plus `CameraAction.Cloning`, `CameraAction.Simple`, `CameraAction.StartAndActivateOnSameFrame`, `Prefab.Defaults` | plugin test sources |
+
+Most asset fields have no editor or Blueprint flag and are edited only in the camera asset editors; scripts list assets and rig tags, they do not rewrite rig graphs.
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+cams = reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/GameplayCameras", "CameraAsset"))
+rigs = reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/GameplayCameras", "CameraRigAsset"))
+unreal.log("CCGS_CAMERA_AUDIT pin={} camera_assets={} rigs={}".format(pin, len(cams), len(rigs)))
+for a in rigs:
+    tags = a.get_asset().get_editor_property("gameplay_tags")
+    unreal.log("CCGS_CAMERA_RIG pin={} rig={} tags={}".format(pin, a.package_name, tags))
+```
+
+Engine tests on the pin: `python tools/ue_run.py test --filter System.Engine.GameplayCameras` (8 on 5.7.4, 12 on 5.8.4). The project proof is a PIE log of the camera rig activation for each camera the genre profile names.
+
+Genre profiles (from `.claude/docs/genres/genres.json`, systems that list this skill):
+
+| Genre | System |
+|---|---|
+| `fps` | First-person camera and ADS |
+| `tpp_action` | Third-person camera and lock-on |
+| `strategy` | RTS camera pawn: pan, zoom, rotate, bounds |
+| `racing` | Chase and bumper cameras |
+| `platformer` | Camera: 2.5D side or 3D follow with dead zone |
+| `action_adventure` | Camera with context offsets |
+| `fighting` | Versus camera and stage bounds |
+| `sports` | Broadcast camera |
+| `sim_management` | Management camera |
+| `moba` | Top-down camera with edge scroll and camera lock |
+
+The classic `APlayerCameraManager` path above serves the same systems when the Experimental plugin is not accepted for Shipping.
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -507,6 +553,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Camera blending is tested
 - [ ] Collision and comfort are handled
 - [ ] 5.8-only camera identifiers are avoided on 5.7
+- [ ] Engine tests `System.Engine.GameplayCameras` were run on the active pin and the count matches it (8 on 5.7.4, 12 on 5.8.4)
+- [ ] The Experimental risk acceptance is recorded before a Shipping build uses this plugin, or the classic camera path is used
 
 ### 6. Availability per engine pin
 
@@ -519,10 +567,13 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 
 - 5.7.4: NEVER use the identifiers listed as "Only in 5.8.4" above (`FCameraActionEvaluator`, `FCameraActionInstanceID`, `FCameraActionService`, `FCameraBuildContext`, `UCameraAction`, `UEasingBlendCameraNode`, `UFirstPersonCameraNode`); the upstream text targets 5.8.
 - 5.8.4: identifiers only in 5.7.4 (removed or renamed): `AMyCharacter`. Respect the upstream "Deprecated - do not use" table on both pins.
+- 5.7.4: the `CameraAction.*` and `Prefab.Defaults` tests and `UBlueprintPostProcessSettingsCollectionFunctionLibrary` do not exist.
+- 5.8.4: `UCameraAsset::CameraRigs_DEPRECATED` is gone; code that still touches it compiles only on 5.7.4.
 
 ### 8. Sources
 
 - quodsoler/unreal-engine-skills `ue-gameplay-cameras` (MIT, Copyright (c) 2025 quodsoler), https://github.com/quodsoler/unreal-engine-skills - licence: `docs/third-party-licenses/LICENSE-quodsoler-unreal-engine-skills-MIT.txt`.
 - https://github.com/quodsoler/unreal-engine-skills
 - Repository: `docs/UE_SKILLS_IMPORTED.md`
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/Cameras/GameplayCameras/Source/GameplayCameras/Public/Core/CameraAsset.h`, `Core/CameraRigAsset.h`, `GameFramework/GameplayCameraComponent.h`, plugin test sources; repository `.claude/docs/genres/genres.json`.
 <!-- skill-contract:end -->

@@ -1,0 +1,32 @@
+In my view, what CCGS lacks most is these five. Each closes a gap between writing code and a working game:
+
+1. **Headless engine tests:** running Automation, Functional Tests, and Gauntlet on 5.7.4 and 5.8.4, and reading the result from the log. Without that, agents have no proof that something works.
+2. **Asset import:** Interchange, FBX, and glTF, reimport, LOD, collisions, naming, preservation of weights and materials. Today this is only an experimental version.
+3. **Blueprint compilation and checking:** CompileAllBlueprints, Data Validation, detection of broken references.
+4. **Profiling and budgets:** Unreal Insights, CSV Profiler, `stat`, and frame, memory, and draw-call thresholds with evidence from a real measurement.
+5. **Cook and packaging:** BuildCookRun for both versions, shaders, DDC, a Shipping build, and a check that the game launches.
+
+If you want, I will do them next, right after the current batch.
+
+23:49Grok Bot
+
+Our lists overlap on three points: headless engine tests, asset import, and cook and packaging. Those three are certain. We differ on two: I propose an editor bridge on 5.7.4 and character animation, and the owner proposes Blueprint checking and profiling. Pick two of those four.
+
+23:49 owner
+
+Our lists overlap on three points. The shared five:
+
+1. **Editor bridge through Python:** it works on 5.7.4 and 5.8.4, without waiting for MCP from 5.8.
+2. **Headless engine tests,** with the log as evidence.
+3. **Asset import through Interchange** with a license and source tag.
+4. **Blueprint compilation and checking,** and Data Validation.
+
+(PCG, Lyra, and UnrealMLAgents)
+
+Importing Assets Using Interchange
+Interchange Import Reference
+Importing glTF Files
+FBX Import Options Reference
+Creating Levels of Detail in Blueprints and Python
+Setting up Collisions with Static Meshes in Blueprints and Python
+fbx-skeletal-mesh-pipeline-in-unreal-engine

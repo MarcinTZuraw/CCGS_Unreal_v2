@@ -1,0 +1,80 @@
+{
+  "schema": "ccgs.wgl-oko/1",
+  "plugin": "StateTree",
+  "function_count": 12,
+  "functions": [
+    {
+      "n": 1,
+      "class": "UStateTreeEditorData",
+      "function": "K2_GetExtension",
+      "header": "StateTreeEditorData.h"
+    },
+    {
+      "n": 2,
+      "class": "UStateTree",
+      "function": "K2_GetExtension",
+      "header": "StateTree.h"
+    },
+    {
+      "n": 3,
+      "class": "UStateTreeFunctionLibrary",
+      "function": "SetStateTree",
+      "header": "StateTreeFunctionLibrary.h"
+    },
+    {
+      "n": 4,
+      "class": "UStateTreeFunctionLibrary",
+      "function": "MakeStateTreeReference",
+      "header": "StateTreeFunctionLibrary.h"
+    },
+    {
+      "n": 5,
+      "class": "UStateTreeFunctionLibrary",
+      "function": "K2_SetParametersProperty",
+      "header": "StateTreeFunctionLibrary.h"
+    },
+    {
+      "n": 6,
+      "class": "UStateTreeFunctionLibrary",
+      "function": "K2_GetParametersProperty",
+      "header": "StateTreeFunctionLibrary.h"
+    },
+    {
+      "n": 7,
+      "class": "UStateTreeNodeBlueprintBase",
+      "function": "SendEvent",
+      "header": "StateTreeNodeBlueprintBase.h"
+    },
+    {
+      "n": 8,
+      "class": "UStateTreeNodeBlueprintBase",
+      "function": "RequestTransition",
+      "header": "StateTreeNodeBlueprintBase.h"
+    },
+    {
+      "n": 9,
+      "class": "UStateTreeNodeBlueprintBase",
+      "function": "GetPropertyDescriptionByPropertyName",
+      "header": "StateTreeNodeBlueprintBase.h"
+    },
+    {
+      "n": 10,
+      "class": "UStateTreeTaskBlueprintBase",
+      "function": "FinishTask",
+      "header": "StateTreeTaskBlueprintBase.h"
+    },
+    {
+      "n": 11,
+      "class": "UStateTreeTaskBlueprintBase",
+      "function": "BroadcastDelegate",
+      "header": "StateTreeTaskBlueprintBase.h"
+    },
+    {
+      "n": 12,
+      "class": "UStateTreeTaskBlueprintBase",
+      "function": "BindDelegate",
+      "header": "StateTreeTaskBlueprintBase.h"
+    }
+  ],
+  "source": "WGL Oko (identifiers only; Polish prompts not copied)"
+}

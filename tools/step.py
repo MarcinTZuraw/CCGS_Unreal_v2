@@ -487,10 +487,10 @@ def card_budget(root, card, agent):
     if hit is None:
         raise Bad("no single task card %r in production/handoffs/" % card)
     secs = T.md_sections(hit[2])
-    who = T.real_content(secs.get("Who / Kto", "")).strip().strip("`")
+    who = T.real_content(secs.get("Who", "")).strip().strip("`")
     if who != agent:
         raise Bad("task card %s is for %r, not %r" % (hit[0][:-3], who, agent))
-    raw = T.real_content(secs.get("Attempt budget / Budżet prób", "")).strip()
+    raw = T.real_content(secs.get("Attempt budget", "")).strip()
     if raw not in [str(i) for i in range(1, MAX_ATTEMPTS + 1)]:
         raise Bad("task card %s: Attempt budget must be 1..%d (found %r)" % (hit[0][:-3], MAX_ATTEMPTS, raw))
     return int(raw)
@@ -544,6 +544,20 @@ def cmd_begin(a, root):
     stop = read_stop(root)
     if stop:
         return stop_refusal(stop)
+    if os.environ.get("CCGS_LOAD_GUARD", "1") != "0":
+        try:
+            import ccgs_load as CL
+            held = [x for x in CL.live_steps(root) if x.get("id") != cid]
+            if len(held) >= CL.MAX_LIVE:
+                return refuse(
+                    "host_busy",
+                    "REFUSED: %s agent steps already in progress (cap %s). Finish one before starting another so Unreal and the desk stay responsive."
+                    % (len(held), CL.MAX_LIVE),
+                    {"live_steps": held, "max_live_steps": CL.MAX_LIVE},
+                    code=EXIT_NOT_READY,
+                )
+        except Exception:
+            pass
     r = stage_order_refusal(root, cid, agent, getattr(a, "stage", None), paths)
     if r:
         return r

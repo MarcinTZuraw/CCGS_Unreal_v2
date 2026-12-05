@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""governance.py - departments, tasks, gaps-as-proposals, WuGieL reports, PROJECT_TRUTH.
+"""governance.py - departments, tasks, gaps-as-proposals, PROJECT_TRUTH.
 
 Stdlib only. Does not import team.py or locks.py.
 
@@ -17,7 +17,6 @@ NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 TASK_RE = re.compile(r"^TK-\d{4}$")
 TRUTH_FILE = "PROJECT_TRUTH.md"
 TRUTH_DIR = "production/truth/"
-WUGIEL_HOME = "production/wugiel/"
 PRODUCT_PREFIXES = (
     "Source/", "src/", "Content/", "design/", "Config/", "docs/architecture/",
 )
@@ -102,21 +101,10 @@ def decide(root, agent, rel):
     if not org:
         return {"verdict": "allow", "rule": None, "path": rel, "reason": "no-org"}
     directorate = set(org.get("directorate") or [])
-    dept = department_of(org, agent)
     if is_truth(rel) and agent not in directorate and agent != "user":
         return {
             "verdict": "forbid", "rule": "truth-directorate-only", "path": rel,
             "detail": "PROJECT_TRUTH.md and production/truth/ are edited by the project directorate",
-        }
-    if rel.startswith(WUGIEL_HOME) and dept != "wugiel":
-        return {
-            "verdict": "forbid", "rule": "wugiel-reports-are-wugiels", "path": rel,
-            "detail": "WuGieL reports are written by wugiel and read by the directorate",
-        }
-    if dept == "wugiel" and is_product(rel):
-        return {
-            "verdict": "forbid", "rule": "wugiel-does-not-patch", "path": rel,
-            "detail": "WuGieL checks results and reports to the directorate. It does not edit product, design, or architecture files",
         }
     return {"verdict": "allow", "rule": None, "path": rel, "reason": "ok"}
 
@@ -146,8 +134,6 @@ def validate_org(root, agents):
     chair = org.get("chair")
     if chair not in directorate:
         err.append("departments.json: chair must be a directorate member")
-    if org.get("wugiel_reports_to") != chair:
-        err.append("departments.json: wugiel_reports_to must be the chair")
     seen = {}
     departments = org.get("departments") or {}
     for key, dep in departments.items():
@@ -177,22 +163,6 @@ def validate_org(root, agents):
     for key in independent:
         if key not in departments:
             err.append("departments.json: independent_of names unknown department %s" % key)
-    w = agents.get("wugiel")
-    if not isinstance(w, dict):
-        err.append("wugiel: missing from hierarchy")
-    else:
-        boss = (w.get("reports_to") or [None])[0]
-        if boss != org.get("wugiel_reports_to"):
-            err.append("wugiel: reports_to must be the directorate chair (%s)" % org.get("wugiel_reports_to"))
-        if seen.get(boss) in independent or seen.get(boss) in ("technical", "gameplay", "quality"):
-            err.append("wugiel: reports_to %s is a programmer, gameplay, or quality lead" % boss)
-        if w.get("reviewer") not in (directorate or []):
-            err.append("wugiel: reviewer must be a directorate member")
-        if seen.get("wugiel") != "wugiel":
-            err.append("wugiel: must sit in the wugiel department, not under programmers")
-        members = (departments.get("wugiel") or {}).get("members") or []
-        if members != ["wugiel"]:
-            err.append("wugiel: the department has one member, wugiel")
     for must in ("audio-director", "sound-designer"):
         if must in agents and seen.get(must) != "audio":
             err.append("%s stays in the audio department" % must)
@@ -591,7 +561,7 @@ def truth_approve(root, who):
         "sha256": file_hash(doc),
         "approved_by": who,
         "approved_at": iso(utcnow()),
-        "note": "Jedyna zatwierdzona wersja. Propozycja, luka i dziennik nie są prawdą, dopóki ten skrót się zgadza.",
+        "note": "The only approved version. A proposal, a gap, and the journal are not truth until this hash matches.",
     }
     tmp = dest + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
@@ -608,76 +578,3 @@ def truth_line(root):
         return "unreadable (%s)" % e
     return "approved" if rc == 0 else msg
 
-
-def write_report(root, scenario, defect, proposals):
-    try:
-        org = load_org(root)
-    except ValueError as e:
-        return 2, str(e), None
-    if not org:
-        return 2, "production/team/departments.json is missing", None
-    recipients = list(org.get("directorate") or [])
-    if not recipients:
-        return 2, "directorate is empty", None
-    scenario = " ".join((scenario or "").split())
-    defect = " ".join((defect or "").split())
-    if not scenario or not defect:
-        return 2, "wugiel report needs --scenario and --defect", None
-    clean = []
-    for raw in proposals or []:
-        text = " ".join(str(raw).split())
-        if text:
-            clean.append(text)
-    if len(clean) != 4:
-        return 1, "WuGieL report needs exactly 4 proposals (got %d)" % len(clean), None
-    for text in clean:
-        if len(text) > 500:
-            return 2, "each proposal must be at most 500 characters", None
-    d = os.path.join(root, "production", "wugiel")
-    os.makedirs(d, exist_ok=True)
-    n = 1
-    for name in os.listdir(d):
-        m = re.match(r"WG-(\d{4})\.json$", name)
-        if m:
-            n = max(n, int(m.group(1)) + 1)
-    ident = "WG-%04d" % n
-    doc = {
-        "id": ident,
-        "from": "wugiel",
-        "to": recipients,
-        "scenario": scenario,
-        "defect": defect,
-        "proposals": clean,
-        "created": iso(utcnow()),
-        "note": "Cztery propozycje naprawy. Nie są faktami i nie są łatami.",
-    }
-    fp = os.path.join(d, ident + ".json")
-    fd = os.open(fp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(doc, f, indent=2, ensure_ascii=False)
-        f.write("\n")
-    lines = [
-        "# %s" % ident,
-        "",
-        "Od: wugiel",
-        "Do: " + ", ".join(recipients),
-        "",
-        "Wynik idzie do dyrekcji projektu. Nie do programisty, którego rezultat był sprawdzany.",
-        "",
-        "## Scenariusz",
-        "",
-        scenario,
-        "",
-        "## Defekt",
-        "",
-        defect,
-        "",
-        "## Cztery propozycje naprawy",
-        "",
-    ]
-    for i, text in enumerate(clean, 1):
-        lines.append("%d. %s" % (i, text))
-    lines += ["", "Propozycje nie są faktami i nie wchodzą do PROJECT_TRUTH.md.", ""]
-    with open(os.path.join(d, ident + ".md"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(lines))
-    return 0, ident, doc

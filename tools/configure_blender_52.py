@@ -136,12 +136,12 @@ def install(exe, config_dir=None):
         try:
             proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=180)
         except (OSError, subprocess.TimeoutExpired) as exc:
-            print("konfiguracja Blendera 5.2 nie doszła do skutku: %s" % exc, file=sys.stderr)
+            print("Blender 5.2 configuration did not finish: %s" % exc, file=sys.stderr)
             return 2
     sys.stdout.write(proc.stdout or "")
     sys.stderr.write(proc.stderr or "")
     if proc.returncode != 0 or "CCGS_BLENDER_CONFIGURED" not in (proc.stdout or ""):
-        print("konfiguracja Blendera 5.2 nie doszła do skutku.", file=sys.stderr)
+        print("Blender 5.2 configuration did not finish.", file=sys.stderr)
         return 2
     RECORD.parent.mkdir(parents=True, exist_ok=True)
     RECORD.write_text(json.dumps({
@@ -156,23 +156,23 @@ def install(exe, config_dir=None):
          "--by", "producer", "--category", "modeling", "--program", "Blender 5.2",
          "--license", "free", "--agents", "art-director,level-designer,technical-artist",
          "--path", str(exe),
-         "--notes", "Blender 5.2 z dodatkiem MCP, localhost:9876, autostart. 4.10 i 5.1 nietknięte. Logowanie niepotwierdzone."],
+         "--notes", "Blender 5.2 with the MCP add-on, localhost:9876, autostart. 4.10 and 5.1 left untouched. Login not confirmed."],
         cwd=str(ROOT), text=True,
     )
     if assigned.returncode != 0:
         print(assigned.stdout)
         print(assigned.stderr, file=sys.stderr)
         return 2
-    print("Dodatek MCP jest w Blenderze 5.2. Logowanie CCGS nadal nie jest potwierdzone.")
-    print("Gdy ten Blender jest otwarty: python tools/toolchain.py login-confirm --id modeling --by producer")
+    print("The MCP add-on is in Blender 5.2. CCGS login is still not confirmed.")
+    print("When that Blender is open: python tools/toolchain.py login-confirm --id modeling --by producer")
     return 0
 
 
 def main(argv=None, install_fn=install):
-    parser = argparse.ArgumentParser(description="Włącz dodatek MCP tylko w Blenderze 5.2.")
-    parser.add_argument("--blender", help="Ścieżka blender.exe. Wersja musi mieć 5.2.")
-    parser.add_argument("--config-dir", help="BLENDER_USER_CONFIG. Puste znaczy zwykły profil tej wersji.")
-    parser.add_argument("--dry-run", action="store_true", help="Wypisz wybór i nie uruchamiaj instalacji.")
+    parser = argparse.ArgumentParser(description="Enable the MCP add-on only in Blender 5.2.")
+    parser.add_argument("--blender", help="Path to blender.exe. The version must be 5.2.")
+    parser.add_argument("--config-dir", help="BLENDER_USER_CONFIG. Empty means that version's normal profile.")
+    parser.add_argument("--dry-run", action="store_true", help="Print the choice and do not run the install.")
     args = parser.parse_args(argv)
     candidates = [Path(args.blender)] if args.blender else default_candidates()
     found = []
@@ -181,21 +181,21 @@ def main(argv=None, install_fn=install):
         found.append({"path": path, "version": version})
     targets, skipped, unread = partition(found)
     for item in skipped:
-        print("zostawiam Blender %s: %s" % (format_version(item["version"]), item["path"]))
+        print("leaving Blender %s alone: %s" % (format_version(item["version"]), item["path"]))
     for item in unread:
-        print("pomijam nieczytelną binarkę: %s" % item["path"])
+        print("skipping an unreadable binary: %s" % item["path"])
     if not targets:
-        print("nie znaleziono Blendera 5.2. Blender 4.10 i 5.1 nie dostają dodatku.", file=sys.stderr)
+        print("Blender 5.2 was not found. Blender 4.10 and 5.1 do not get the add-on.", file=sys.stderr)
         return 1
     if len(targets) > 1 and not args.blender:
-        print("jest więcej niż jeden Blender 5.2. Wskaż jeden przez --blender.", file=sys.stderr)
+        print("More than one Blender 5.2 was found. Pick one with --blender.", file=sys.stderr)
         for item in targets:
-            print("kandydat %s: %s" % (format_version(item["version"]), item["path"]), file=sys.stderr)
+            print("candidate %s: %s" % (format_version(item["version"]), item["path"]), file=sys.stderr)
         return 2
     target = targets[0]
     print("Blender %s: %s" % (format_version(target["version"]), target["path"]))
     if args.dry_run:
-        print("konfigurowałbym tylko tę binarkę")
+        print("would configure only this binary")
         return 0
     return install_fn(target["path"], config_dir=args.config_dir)
 

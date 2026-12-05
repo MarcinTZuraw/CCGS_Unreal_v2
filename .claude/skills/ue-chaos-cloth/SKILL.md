@@ -8,8 +8,8 @@ owners: [technical-artist, gameplay-programmer]
 engine-pin: "Unreal Engine 5.7.4 and 5.8.4"
 ---
 
-> **Źródło / Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
-> **Właściciele / owners:** technical-artist, gameplay-programmer
+> **Source:** original CCGS skill (2026-11-16) written from Epic's official Unreal Engine documentation and release notes only - every fact links to a versioned page under References. Facts Epic does not document are left out; report them as `NOT SOURCEABLE`, never guess an API or console variable.
+> **Owners:** technical-artist, gameplay-programmer
 > **Pin:** Unreal Engine 5.7.4 and 5.8.4
 
 # Chaos Cloth (panel cloth editor, outfits)
@@ -81,6 +81,39 @@ Report `PASS`, `CONCERNS`, `FAIL` or `NOT ASSESSED` with the active pin and the 
 - `ue-mutable`
 - `ue-metahuman-creator`
 
+## Execution pack: C++, Blueprint, data, Python, engine tests (checked 2026-11-28)
+
+| Item | 5.7.4 | 5.8.4 | Source (installed tree) |
+|---|---|---|---|
+| Modules (`Build.cs`) | `ChaosCloth` (runtime), `ChaosClothEditor` | same | `Engine/Plugins/ChaosCloth/Source/*/*.Build.cs` |
+| C++ project setup | add `"ChaosCloth"` to `PublicDependencyModuleNames` only when project code calls the interactor; cloth set up on a skeletal mesh needs no project module | same | `ChaosCloth.Build.cs` |
+| Runtime control | `USkeletalMeshComponent::GetClothingSimulationInteractor` (BlueprintCallable), cast to `UChaosClothingInteractor` | same | `Engine/Classes/Components/SkeletalMeshComponent.h` |
+| Blueprint on `UChaosClothingInteractor` | `SetMaterial`, `SetMaterialLinear`, `SetMaterialBuckling`, `SetLongRangeAttachment`, `SetLongRangeAttachmentLinear`, `SetCollision`, `SetBackstop`, `SetDamping`, `SetAerodynamics`, `SetWind`, `SetPressure`, `SetGravity`, `SetAnimDrive`, `SetAnimDriveLinear`, `SetVelocityScale`, `SetVelocityClamps`, `ResetAndTeleport` | same | `ChaosCloth/ChaosClothingSimulationInteractor.h` |
+| Config data (`UChaosClothConfig`) | mass (`MassMode`, `UniformMass`, `TotalMass`, `Density`), stiffness (`EdgeStiffnessWeighted`, `BendingStiffnessWeighted`, `AreaStiffnessWeighted`, `TetherStiffness`), collision (`CollisionThickness`, `FrictionCoefficient`, `bUseCCD`, `bUseSelfCollisions`), damping, aerodynamics, gravity, `AnimDriveStiffness` | same plus `FictitiousForcesModel` | `ChaosCloth/ChaosClothConfig.h` |
+| Mesh data | `USkeletalMesh::MeshClothingAssets` (EditAnywhere) and `UClothingAssetCommon::ClothConfigs` | `MeshClothingAssets` is VisibleAnywhere | `SkeletalMesh.h`, `ClothingSystemRuntimeCommon/Public/ClothingAsset.h` |
+| Engine automation tests | 2: `Ispc.Physics.ChaosClothingSimulationSolver.AABB`, `Ispc.Physics.ChaosClothingSimulationSolver.PreSimulation` (ISPC against C++ results) | same 2 | plugin sources |
+
+Python audit (read-only). This needs `PythonScriptPlugin`, which is on the `engine_plugins` allowlist for both pins (`Q-ARCHITECTURE-002`) but must be enabled in the project `.uproject`; without it the step is "not applicable" and the same values are read in the editor. Run through `python tools/ue_run.py python --script <file>`; confirm every property name with `dir()` on the pin. Only meshes under the path from the task card are loaded.
+
+```python
+import unreal
+pin = unreal.SystemLibrary.get_engine_version()
+ROOT = "/Game/Characters"  # path from the task card
+reg = unreal.AssetRegistryHelpers.get_asset_registry()
+for a in reg.get_assets_by_class(unreal.TopLevelAssetPath("/Script/Engine", "SkeletalMesh")):
+    if not str(a.package_name).startswith(ROOT):
+        continue
+    for ca in a.get_asset().get_editor_property("mesh_clothing_assets"):
+        for name, cfg in ca.get_editor_property("cloth_configs").items():
+            if isinstance(cfg, unreal.ChaosClothConfig):
+                unreal.log("CCGS_CLOTH_AUDIT pin={} mesh={} cloth={} config={} collision_thickness={} ccd={}".format(
+                    pin, a.package_name, ca.get_name(), name, cfg.get_editor_property("collision_thickness"), cfg.get_editor_property("use_ccd")))
+```
+
+Engine tests on the pin: `python tools/ue_run.py test --filter Ispc.Physics.ChaosClothingSimulationSolver` (2 on both pins); they check the solver build, not the project garment. The project test is the PIE or capture proof in this skill, with the garment, the character move and the cloth state logged.
+
+Genre profiles: `.claude/docs/genres/genres.json` lists no genre system for this skill. The plugin assignment in `docs/WYMAGANIA-CCGS-UE-AAA.md` names `rpg`, `narrative_adventure`, `action_adventure`, `tpp_action` and `fighting` as candidates; a profile is adopted only when the design document of that genre names the character feature.
+
 <!-- skill-contract:begin (enforced by tools/test_skill_contract.py) -->
 ## Skill contract (enforced)
 
@@ -123,6 +156,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - [ ] Simulate in the editor and in PIE on the target character at target framerate; unmeasured = `NOT ASSESSED`.
 - [ ] 5.7 Cloth Editor is Beta - sign-off required.
 - [ ] Garments need provenance tags like any imported asset.
+- [ ] The Python audit or editor lists every clothed mesh with its Chaos cloth config and collision settings
+- [ ] Runtime cloth changes go through `GetClothingSimulationInteractor` and `UChaosClothingInteractor`, not by editing the config at runtime
 
 ### 6. Availability per engine pin
 
@@ -139,6 +174,8 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - Plugin `ChaosClothAsset` (Chaos Cloth Asset): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `ChaosClothEditor` (Chaos Cloth Editor): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
 - Plugin `ChaosOutfitAsset` (Chaos Outfit Asset): present in 5.7.4 and 5.8.4; EnabledByDefault 5.7.4: false; 5.8.4: false - enable it explicitly when it is not on by default.
+- 5.7.4: `UChaosClothConfig::FictitiousForcesModel` does not exist.
+- Both pins: the two engine cloth tests only compare ISPC and C++ solver results; they are not proof of a project garment.
 
 ### 8. Sources
 
@@ -147,4 +184,5 @@ You MUST NOT skip, reorder or merge these steps; a step that does not apply is w
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/panel-cloth-editor-overview?application_version=5.7
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7#chaoscloth
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8#chaoscloth
+- Installed trees 5.7.4 and 5.8.4: `Engine/Plugins/ChaosCloth/Source/ChaosCloth/Public/ChaosCloth/ChaosClothConfig.h`, `ChaosClothingSimulationInteractor.h`; `Engine/Source/Runtime/Engine/Classes/Components/SkeletalMeshComponent.h`, `Engine/Classes/Engine/SkeletalMesh.h`, `Engine/Source/Runtime/ClothingSystemRuntimeCommon/Public/ClothingAsset.h`.
 <!-- skill-contract:end -->

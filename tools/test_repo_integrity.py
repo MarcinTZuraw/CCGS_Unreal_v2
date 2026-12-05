@@ -213,22 +213,9 @@ class FilesAndEncoding(unittest.TestCase):
 
 
 class Hygiene(unittest.TestCase):
-    PERSONAL = re.compile(r"(?-i:\bE:[\\/])|\bWGL\b|\bPROTEUSZ\b|\\Desktop\\|\b[A-Za-z]:\\Users\\(?![<%{$]|Public\\|Default\\)[\w.-]+\\|(?<![\w.])/Users/(?![<%{$]|Shared/)[\w.-]+/", re.I)  # any real user profile path
-
-    # The local bridge integration (spec 24, approved by the owner) may name local bridge; wgl.py and its test may also name the refused project.
-    WGL_FILES = {"tools/wgl.py", "tools/test_wgl.py", "tools/fx_import.py", "tools/test_fx_import.py", "tools/gate_precheck.py", "tools/team-init.py", "tools/test_gate_precheck.py",
-                 ".claude/settings.json", "production/toolchain.json", "docs/TEAM-SYSTEM-SPEC.md", "CHANGELOG.md", ".github/workflows/ci.yml"} | \
-        {".claude/agents/%s.md" % a for a in ("qa-lead", "qa-tester", "performance-analyst", "lead-programmer", "gameplay-programmer",
-                                              "technical-artist", "narrative-director", "devops-engineer", "release-manager")} | \
-        {".claude/skills/%s/SKILL.md" % s for s in ("smoke-check", "playtest-report", "regression-suite", "soak-test", "test-flakiness",
-                                                    "bug-triage", "asset-audit", "content-audit", "code-review", "gate-check", "release-checklist")}
-    WGL_NAME_FILES = {"tools/wgl.py", "tools/test_wgl.py"}
+    PERSONAL = re.compile(r"(?-i:\bE:[\\/])|\\Desktop\\|\b[A-Za-z]:\\Users\\(?![<%{$]|Public\\|Default\\)[\w.-]+\\|(?<![\w.])/Users/(?![<%{$]|Shared/)[\w.-]+/", re.I)  # any real user profile path or the E: drive
 
     def personal_hit(self, rel, line):
-        if rel in self.WGL_FILES:
-            line = re.sub(r"(?i)\bWGL\b", "", line)
-            if rel in self.WGL_NAME_FILES:
-                line = re.sub(r"(?i)\bPROTEUSZ\b", "", line)
         return self.PERSONAL.search(line)
 
     def test_no_personal_paths_projects_or_drives(self):
@@ -670,26 +657,26 @@ class StudioTemplates(unittest.TestCase):
     """Studia (Postaci, Map, Terenowe, Grip): templates exist, keep the fill rule, stay offline and are linked from agents."""
     T = os.path.join(ROOT, ".claude", "docs", "templates")
     NEEDLES = {
-        "studio-postaci.md": ["## 1. Wprowadzenie i koncept", "## 2. Model wizualny", "## 3. Anatomia i geometria", "## 4. Ekspresja",
-                              "## 5. Pozy i ruch", "## 6. Kolor", "## 7. Stroje i warianty", "MetaHuman", "ARKit", "Daz Interactive License"],
-        "studio-map.md": ["Spawn drużyny A", "Odrodzenie drużyny B", "Strefa neutralna", "Strefa Bossa", "trasa_główna",
-                          "trasa_alternatywna", "Otwarty świat", "Zamknięta arena", "Mapa bitewna", "Liniowy świat", "Lochy", "Specjalne",
+        "studio-postaci.md": ["## 1. Introduction and concept", "## 2. Visual model", "## 3. Anatomy and geometry", "## 4. Expression",
+                              "## 5. Poses and motion", "## 6. Color", "## 7. Outfits and variants", "MetaHuman", "ARKit", "Daz Interactive License"],
+        "studio-map.md": ["Team A spawn", "Team B respawn", "Neutral zone", "Boss zone", "main_route",
+                          "alt_route", "Open world", "Closed arena", "Battle map", "Linear world", "Dungeon", "Special",
                           "World Partition", "Data Layers", "HLOD", "PCG"],
-        "studio-terenowe.md": ["Landmass", "PCG", "Material Maker", "Krita", "Gaea", "licencja do sprawdzenia przed użyciem komercyjnym",
-                               "PureRef", "darmowy tylko do użycia w Unrealu"],
-        "studio-grip.md": ["Core loop", "Rejestr licencji", "NDA", "lokalny Git", "Definition of Done"],
+        "studio-terenowe.md": ["Landmass", "PCG", "Material Maker", "Krita", "Gaea", "licence to be checked before commercial use",
+                               "PureRef", "free only for use inside Unreal"],
+        "studio-grip.md": ["Core loop", "Licence register", "NDA", "local Git", "Definition of Done"],
     }
 
     def test_templates_have_required_sections_and_fill_rule(self):
         for name, needles in self.NEEDLES.items():
             t = rd(os.path.join(self.T, name))
-            for n in needles + ["Zasada wypełniania", "tools/ask.py", "5.7.4", "5.8.4"]:
+            for n in needles + ["Fill rule (mandatory)", "tools/ask.py", "5.7.4", "5.8.4"]:
                 self.assertIn(n, t, "%s lacks %r" % (name, n))
 
     def test_templates_stay_offline_and_owner_neutral(self):
         for name in self.NEEDLES:
             t = rd(os.path.join(self.T, name))
-            self.assertNotRegex(t, r"(?i)marcin|github\.com|perforce cloud|helix core cloud", name)
+            self.assertNotRegex(t, r"(?i)github\.com|perforce cloud|helix core cloud", name)
             self.assertNotIn("Terrain Studio", t, name)
         self.assertNotRegex(rd(os.path.join(self.T, "studio-terenowe.md")), r"\|\s*(World Creator|World Machine|SpeedTree|Substance|Miro)\s*\|")
 
@@ -703,11 +690,10 @@ class StudioTemplates(unittest.TestCase):
 
     def test_studio_map_recipes_and_excluded_tools_only_in_excluded_lists(self):
         t = rd(os.path.join(self.T, "studio-map.md"))
-        for h in ("## 7. Przepis: mapa terenowa", "## 8. Przepis: miasto kamieniczne (generator idealnych kamienic)",
-                  "### 7.1 Sign-off: mapa terenowa", "### 8.1 Sign-off: miasto kamieniczne", "NIE lokacja kanoniczna"):
+        for h in ("## 7. Recipe: terrain map", "### 7.1 Sign-off: terrain map"):
             self.assertIn(h, t)
         paid = re.compile(r"World Machine|Houdini|Firefly|Polycam|Substance|CityEngine")
-        bad = [l for l in t.splitlines() if paid.search(l) and "wykluczone" not in l.lower()]
+        bad = [l for l in t.splitlines() if paid.search(l) and "excluded" not in l.lower()]
         self.assertEqual(bad, [])
 
 if __name__ == "__main__":

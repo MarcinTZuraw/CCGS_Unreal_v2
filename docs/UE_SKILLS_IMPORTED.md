@@ -1,6 +1,6 @@
-# Skille zaimportowane do CCGS_Unreal_v2
-Źródło: gamedev-skills/awesome-gamedev-agent-skills **v2.0.0** (Apache-2.0), skille pisane upstream pod **UE 5.8**. Piny projektu: **UE 5.7.4** i **UE 5.8.4** (`docs/engine-reference/unreal/VERSION.md`); na 5.7.4 twierdzenie tylko-5.8 sprawdź w `ENGINE-COMPATIBILITY.md`.
-| Skill CCGS | Upstream | Kategoria | Owners |
+# Skills imported into CCGS_Unreal_v2
+Source: gamedev-skills/awesome-gamedev-agent-skills **v2.0.0** (Apache-2.0), skills written upstream for **UE 5.8**. Project pins: **UE 5.7.4** and **UE 5.8.4** (`docs/engine-reference/unreal/VERSION.md`); on 5.7.4 check a 5.8-only claim in `ENGINE-COMPATIBILITY.md`.
+| Skill CCGS | Upstream | Category | Owners |
 |---|---|---|---|
 | `ue-behavior-trees` | `unreal-behavior-trees` | unreal | ai-programmer, ue-gas-specialist |
 | `ue5-blueprint-specialist` → `references/blueprints-guide.md` (was `ue-blueprints`, merged 2026-11-16) | `unreal-blueprints` | unreal | ue-blueprint-specialist, gameplay-programmer |

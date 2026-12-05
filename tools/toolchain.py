@@ -42,9 +42,9 @@ ENTRY_KEYS = ("id", "category", "program", "license", "status", "login_confirmed
               "path_or_launcher", "notes", "last_checked")
 EXIT_NOT_READY = 3
 
-CAT_PL = {"modeling": "modelowanie 3D", "texturing": "teksturowanie", "animation": "animacja", "audio": "dźwięk / SFX",
-          "music": "muzyka", "vfx": "efekty wizualne (VFX)", "ui-art": "grafika UI", "concept-art": "concept art",
-          "video": "wideo / trailery", "version-control": "kontrola wersji", "other": "inne"}
+CAT_EN = {"modeling": "3D modeling", "texturing": "texturing", "animation": "animation", "audio": "sound / SFX",
+          "music": "music", "vfx": "visual effects (VFX)", "ui-art": "UI art", "concept-art": "concept art",
+          "video": "video / trailers", "version-control": "version control", "other": "other"}
 
 
 def today():
@@ -57,7 +57,7 @@ def fp_of(root):
 
 def template_data():
     return {"version": 1, "spec": "1.2",
-            "note": "Rejestr podpięć programów do tworzenia zasobów. Edytuj przez tools/toolchain.py; nigdy nie wpisuj haseł.",
+            "note": "Registry of programs hooked up for creating assets. Edit through tools/toolchain.py; never enter passwords.",
             "entries": [{"id": c, "category": c, "program": "", "license": "unknown", "status": "unassigned",
                          "login_confirmed": False, "owner_agents": [], "path_or_launcher": "", "notes": "",
                          "last_checked": ""} for c in CATEGORIES]}
@@ -131,14 +131,14 @@ def covers(entry, agent):
 def producer_only(by):
     by = by or os.environ.get("CCGS_AGENT") or "producer"
     if by not in PRODUCER_ROLES:
-        raise PermissionError("Tę operację wykonuje tylko producent (lub użytkownik); '%s' nie może jej wykonać. "
-                              "Wyślij producentowi wpis: python tools/team.py msg --from %s --to producer --subject \"Podpięcie programu\" --body \"...\"" % (by, by))
+        raise PermissionError("Only the producer (or the user) may do this; '%s' may not. "
+                              "Send the producer a note: python tools/team.py msg --from %s --to producer --subject \"Hook up a program\" --body \"...\"" % (by, by))
     return by
 
 
 def paid_note(entry):
     if entry.get("license") in ("paid", "subscription"):
-        return "Przypomnienie (nie blokada): program '%s' jest płatny/w subskrypcji - upewnij się, że licencja/płatność jest aktualna." % entry.get("program")
+        return "Reminder (not a block): program '%s' is paid or a subscription - make sure the licence or payment is current." % entry.get("program")
     return ""
 
 
@@ -166,49 +166,49 @@ def evaluate(data, agent, category):
 
 
 def block_message(agent, category, reason, e):
-    cp = CAT_PL.get(category, category)
-    head = "BRAK PODPIĘCIA (kod 3): agent '%s' nie może podjąć pracy w kategorii '%s' (%s)." % (agent, category, cp)
+    cp = CAT_EN.get(category, category)
+    head = "NOT HOOKED UP (code 3): agent '%s' cannot start work in category '%s' (%s)." % (agent, category, cp)
     eid = (e or {}).get("id", category)
     prog = (e or {}).get("program") or "<program>"
     if reason == "no_file":
-        why = "Nie ma pliku production/toolchain.json."
-        todo = ["python tools/toolchain.py init   (tworzy szablon: wszystkie kategorie 'unassigned')",
-                "uruchom /toolchain-setup i podpnij program dla kategorii '%s'" % category]
+        why = "production/toolchain.json is missing."
+        todo = ["python tools/toolchain.py init   (creates the template: every category is 'unassigned')",
+                "run /toolchain-setup and hook up a program for category '%s'" % category]
     elif reason == "no_entry":
-        why = "W rejestrze nie ma wpisu dla tej kategorii."
+        why = "The registry has no entry for this category."
         todo = ["python tools/toolchain.py assign --category %s --program <Program> --license free|paid|subscription --agents %s" % (category, agent),
-                "zaloguj się w programie i potwierdź: python tools/toolchain.py login-confirm --category %s" % category]
+                "log in to the program and confirm: python tools/toolchain.py login-confirm --category %s" % category]
     elif reason == "unassigned":
-        why = "Producent nie podpiął jeszcze żadnego programu dla tej kategorii."
-        todo = ["wybierz program (płatny lub darmowy - to bez znaczenia dla agentów; np. Blender, Krita, Audacity, Reaper, Substance, Maya)",
+        why = "The producer has not hooked up a program for this category yet."
+        todo = ["pick a program (paid or free - that does not matter to agents; for example Blender, Krita, Audacity, Reaper, Substance, Maya)",
                 "python tools/toolchain.py assign --category %s --program <Program> --license free|paid|subscription --agents %s" % (category, agent),
-                "zaloguj się w programie i potwierdź: python tools/toolchain.py login-confirm --id %s" % eid,
-                "albo wykonaj /toolchain-setup, które poprowadzi Cię krok po kroku"]
+                "log in to the program and confirm: python tools/toolchain.py login-confirm --id %s" % eid,
+                "or run /toolchain-setup, which walks through it"]
     elif reason == "declined":
-        why = "Producent odrzucił podpięcie programu dla tej kategorii (declined-by-producer)."
-        todo = ["jeśli zmienił zdanie: python tools/toolchain.py assign --category %s --program <Program> --agents %s" % (category, agent),
-                "w przeciwnym razie zasoby tej kategorii muszą dostarczyć ludzie lub gotowe pliki - agent ich nie wytworzy"]
+        why = "The producer declined a program for this category (declined-by-producer)."
+        todo = ["if that changed: python tools/toolchain.py assign --category %s --program <Program> --agents %s" % (category, agent),
+                "otherwise people or finished files have to supply this category - the agent will not make it"]
     elif reason == "not_owner":
-        why = "Program '%s' jest podpięty, ale agent '%s' nie jest na liście owner_agents." % (prog, agent)
+        why = "Program '%s' is hooked up, but agent '%s' is not on owner_agents." % (prog, agent)
         todo = ["python tools/toolchain.py assign --id %s --add %s" % (eid, agent)]
     else:  # login
-        why = "Program '%s' jest podpięty, ale producent nie potwierdził zalogowania (login_confirmed=false)." % prog
-        todo = ["zaloguj się w programie '%s' na tym komputerze (hasła nigdzie nie zapisuj - ani w repozytorium, ani w czacie)" % prog,
-                "potwierdź: python tools/toolchain.py login-confirm --id %s" % eid]
-    out = [head, "Powód: " + why, "Co ma zrobić producent:"]
+        why = "Program '%s' is hooked up, but the producer has not confirmed login (login_confirmed=false)." % prog
+        todo = ["log in to '%s' on this computer (do not write the password anywhere - not in the repository, not in chat)" % prog,
+                "confirm: python tools/toolchain.py login-confirm --id %s" % eid]
+    out = [head, "Reason: " + why, "What the producer should do:"]
     out += ["  %d. %s" % (i, t) for i, t in enumerate(todo, 1)]
     pn = paid_note(e or {})
     if pn:
         out.append(pn)
-    out.append("Agent: NIE podejmuj pracy, nie obchodź blokady i nie generuj zastępczo. Zapisz GAP i powiadom producenta "
-               "(.claude/rules/toolchain-protocol.md): dodaj --notify do tego polecenia.")
+    out.append("Agent: do NOT start the work, do not bypass the block, and do not invent a stand-in. Log a GAP and tell the producer "
+               "(.claude/rules/toolchain-protocol.md): add --notify to this command.")
     return "\n".join(out)
 
 
 def cmd_require(a, root):
     T.check_name(a.agent)
     if a.category not in CATEGORIES:
-        print("ERROR: nieznana kategoria %r (dozwolone: %s)" % (a.category, ", ".join(CATEGORIES)), file=sys.stderr)
+        print("ERROR: unknown category %r (allowed: %s)" % (a.category, ", ".join(CATEGORIES)), file=sys.stderr)
         return 2
     data = load(root)
     ok, reason, e = evaluate(data, a.agent, a.category)
@@ -222,17 +222,17 @@ def cmd_require(a, root):
     print(block_message(a.agent, a.category, reason, e))
     if a.notify:
         title = "Brak podpiecia programu: %s (agent %s)" % (a.category, a.agent)
-        need = ("Producent: podepnij program dla kategorii %s i zaloguj sie w nim: python tools/toolchain.py assign ... ; "
-                "python tools/toolchain.py login-confirm ... (powod: %s). Szczegoly: /toolchain-setup" % (a.category, reason))
+        need = ("Producer: hook up a program for category %s and log in to it: python tools/toolchain.py assign ... ; "
+                "python tools/toolchain.py login-confirm ... (reason: %s). Details: /toolchain-setup" % (a.category, reason))
         gid = T.gap_add(root, "project", "producer", a.agent if a.agent in T.agent_names(root) else "user", title, need, quiet=True, dedupe=True)
         if gid:
-            print("Zapisano GAP %s i powiadomiono producenta (inbox)." % gid)
+            print("Saved GAP %s and notified the producer (inbox)." % gid)
             if a.agent in T.agent_names(root):
-                T.send(root, a.agent, "producer", "Prosba o podpiecie programu: %s" % a.category,
-                       "Agent %s zatrzymal prace: brak gotowego podpiecia kategorii %s (powod: %s). GAP: %s. "
-                       "Prosze o /toolchain-setup (wybor programu i zalogowanie)." % (a.agent, a.category, reason, gid), kind="gap", ref=gid)
+                T.send(root, a.agent, "producer", "Please hook up a program: %s" % a.category,
+                       "Agent %s stopped work: category %s has no ready program (reason: %s). GAP: %s. "
+                       "Please run /toolchain-setup (pick a program and log in)." % (a.agent, a.category, reason, gid), kind="gap", ref=gid)
         else:
-            print("GAP dla tej kategorii i agenta jest już otwarty (bez duplikatu).")
+            print("A GAP for this category and agent is already open (no duplicate).")
     return EXIT_NOT_READY
 
 
@@ -242,7 +242,7 @@ def validate_data(data, root=None):
     if data is None:
         return ["production/toolchain.json nie istnieje (python tools/toolchain.py init)"], warn
     if data.get("version") != 1:
-        err.append("version musi wynosić 1")
+        err.append("version must be 1")
     names = None
     if root and os.path.isdir(os.path.join(root, ".claude", "agents")):
         names = set(T.agent_names(root))
@@ -250,11 +250,11 @@ def validate_data(data, root=None):
     for i, e in enumerate(data.get("entries", [])):
         p = "entries[%d]" % i
         if not isinstance(e, dict):
-            err.append("%s: wpis musi być obiektem" % p)
+            err.append("%s: entry must be an object" % p)
             continue
         eid = e.get("id")
         if not isinstance(eid, str) or not NAME_RE.match(eid):
-            err.append("%s: id %r niepoprawne (^[a-z0-9][a-z0-9-]{0,63}$)" % (p, eid))
+            err.append("%s: id %r is invalid (^[a-z0-9][a-z0-9-]{0,63}$)" % (p, eid))
         elif eid in seen:
             err.append("%s: duplikat id %s" % (p, eid))
         if isinstance(eid, str):  # a list/dict id is unhashable: it was reported above, it must not crash validate
@@ -262,7 +262,7 @@ def validate_data(data, root=None):
         p = "entry %s" % (eid if isinstance(eid, str) else i)
         for k in e:
             if SECRET_KEY_RE.search(str(k)):
-                err.append("%s: pole %r wygląda na sekret - haseł i tokenów NIE zapisujemy" % (p, k))
+                err.append("%s: field %r looks like a secret - passwords and tokens are NOT stored" % (p, k))
             elif k not in ENTRY_KEYS:
                 warn.append("%s: nieznane pole %r" % (p, k))
         for k in ENTRY_KEYS:
@@ -277,10 +277,10 @@ def validate_data(data, root=None):
             err.append("%s: status %r spoza listy" % (p, st))
         lc = e.get("login_confirmed")
         if not isinstance(lc, bool):
-            err.append("%s: login_confirmed musi być bool" % p)
+            err.append("%s: login_confirmed must be a bool" % p)
         oa = e.get("owner_agents")
         if not isinstance(oa, list):
-            err.append("%s: owner_agents musi być listą" % p)
+            err.append("%s: owner_agents must be a list" % p)
             oa = []
         for n in oa:
             if n != "*" and not (isinstance(n, str) and NAME_RE.match(n)):
@@ -289,10 +289,10 @@ def validate_data(data, root=None):
                 warn.append("%s: agent %s nie ma pliku w .claude/agents" % (p, n))
         for k in ("program", "path_or_launcher", "notes", "last_checked"):
             if k in e and not isinstance(e[k], str):
-                err.append("%s: %s musi być tekstem" % (p, k))
+                err.append("%s: %s must be text" % (p, k))
         lcd = e.get("last_checked")
         if isinstance(lcd, str) and lcd and not re.match(r"^\d{4}-\d{2}-\d{2}([T ][0-9:]+Z?)?$", lcd):
-            err.append("%s: last_checked %r - użyj YYYY-MM-DD lub ISO" % (p, lcd))
+            err.append("%s: last_checked %r - use YYYY-MM-DD or ISO" % (p, lcd))
         if st in ("assigned", "login-required", "ready") and not (e.get("program") or "").strip():
             err.append("%s: status %s wymaga niepustego program" % (p, st))
         if st == "ready":
@@ -303,7 +303,7 @@ def validate_data(data, root=None):
         elif lc is True:
             err.append("%s: login_confirmed=true tylko przy statusie ready (jest %s)" % (p, st))
         if st == "assigned" and not oa:
-            warn.append("%s: assigned bez owner_agents - nikt nie może użyć programu" % p)
+            warn.append("%s: assigned without owner_agents - nobody can use the program" % p)
     present = {e.get("category") for e in data.get("entries", []) if isinstance(e, dict)}
     for c in CATEGORIES:
         if c not in present:
@@ -358,7 +358,7 @@ def summary(root):
     return data, st
 
 
-CORRUPT = "Rejestr podpięć production/toolchain.json jest USZKODZONY (%s) - napraw go (python tools/toolchain.py validate); do tego czasu żaden agent nie jest gotowy."
+CORRUPT = "The program registry production/toolchain.json is DAMAGED (%s) - repair it (python tools/toolchain.py validate); until then no agent is ready."
 
 
 def agent_needs(root):
@@ -381,15 +381,15 @@ def cmd_status(a, root):
         print(CORRUPT % bad)
         return 2
     if data is None:
-        print("Rejestr podpięć: BRAK pliku production/toolchain.json (python tools/toolchain.py init)")
+        print("Program registry: MISSING production/toolchain.json (python tools/toolchain.py init)")
         return 0
-    lab = {"ready": "GOTOWE", "login": "czeka na logowanie", "pending": "NIEPODPIĘTE", "declined": "odrzucone przez producenta"}
-    print("Podpięcia programów (%s)" % today())
+    lab = {"ready": "READY", "login": "waiting for login", "pending": "NOT HOOKED UP", "declined": "declined by the producer"}
+    print("Program hooks (%s)" % today())
     for c in CATEGORIES:
         es = [e for e in data["entries"] if isinstance(e, dict) and e.get("category") == c]
         progs = ", ".join("%s[%s,%s]" % (e.get("program") or "-", e.get("license"), e.get("status")) for e in es if e.get("program"))
         print("  %-16s %-26s %s" % (c, lab[st[c]], progs))
-    print("Razem: gotowe %d, czeka na logowanie %d, niepodpięte %d, odrzucone %d" % tuple(
+    print("Total: ready %d, waiting for login %d, not hooked up %d, declined %d" % tuple(
         sum(1 for v in st.values() if v == k) for k in ("ready", "login", "pending", "declined")))
     return 0
 
@@ -418,21 +418,21 @@ def cmd_report(a, root):
                           "blocked_agents": {k: [{"category": c, "reason": r} for c, r in v] for k, v in needs.items()}},
                          indent=2, ensure_ascii=False))
     else:
-        print("RAPORT PODPIĘĆ PROGRAMÓW")
+        print("PROGRAM HOOKS REPORT")
         if bad:
             print("! " + CORRUPT % bad)
         elif data is None:
-            print("! Brak production/toolchain.json - uruchom: python tools/toolchain.py init, potem /toolchain-setup")
-        print("Niepodpięte kategorie (%d): %s" % (len(miss), ", ".join(miss) or "brak"))
-        print("Podpięte, ale bez potwierdzonego logowania (%d): %s" % (len(login), ", ".join(login) or "brak"))
+            print("! Missing production/toolchain.json - run: python tools/toolchain.py init, then /toolchain-setup")
+        print("Categories not hooked up (%d): %s" % (len(miss), ", ".join(miss) or "none"))
+        print("Hooked up, but login not confirmed (%d): %s" % (len(login), ", ".join(login) or "none"))
         if needs:
-            print("Agenci, którzy wg hierarchy.json potrzebują programów, a nie mogą pracować:")
+            print("Agents who need a program according to hierarchy.json and cannot work:")
             for n, v in sorted(needs.items()):
                 print("  %s: %s" % (n, ", ".join("%s (%s)" % x for x in v)))
         if miss or login:
-            print("Co zrobić: /toolchain-setup (albo python tools/toolchain.py assign / login-confirm).")
+            print("What to do: /toolchain-setup (or python tools/toolchain.py assign / login-confirm).")
         else:
-            print("Wszystkie kategorie rozstrzygnięte.")
+            print("Every category is settled.")
     return EXIT_NOT_READY if (a.strict and (bad or miss or login or needs)) else 0
 
 
@@ -449,7 +449,7 @@ def cmd_brief(a, root):
     n = sum(1 for v in st.values() if v == "pending")
     w = sum(1 for v in st.values() if v == "login")
     if n or w:
-        print("Podpięcia programów: niepodpięte kategorie: %d, czeka na logowanie: %d. Producent: /toolchain-setup (podgląd: python tools/toolchain.py report)." % (n, w))
+        print("Program hooks: categories not hooked up: %d, waiting for login: %d. Producer: /toolchain-setup (view: python tools/toolchain.py report)." % (n, w))
     return 0
 
 
@@ -468,7 +468,7 @@ def pick(data, a, prefer=None):
         if prefer:
             hit = [e for e in hit if prefer(e)] or hit
     if len(hit) != 1:
-        raise ValueError("wskaż jednoznacznie wpis przez --id (dopasowano %d)" % len(hit))
+        raise ValueError("name exactly one entry with --id (matched %d)" % len(hit))
     return hit[0]
 
 
@@ -485,9 +485,9 @@ def parse_agents(s):
 def cmd_assign(a, root):
     by = producer_only(a.by)
     if a.category and a.category not in CATEGORIES:
-        raise ValueError("nieznana kategoria %r (dozwolone: %s)" % (a.category, ", ".join(CATEGORIES)))
+        raise ValueError("unknown category %r (allowed: %s)" % (a.category, ", ".join(CATEGORIES)))
     if a.license and a.license not in LICENSES:
-        raise ValueError("license musi być jedną z: %s" % ", ".join(LICENSES))
+        raise ValueError("license must be one of: %s" % ", ".join(LICENSES))
     agents = parse_agents(a.agents)
     add = parse_agents(a.add)
     out = {}
@@ -500,7 +500,7 @@ def cmd_assign(a, root):
             e = next((x for x in ents if x.get("id") == a.id), None)
         else:
             if not a.category:
-                raise ValueError("podaj --category albo --id")
+                raise ValueError("pass --category or --id")
             e = next((x for x in ents if x.get("id") == a.category and x.get("status") in ("unassigned", "declined-by-producer")), None)
             if e is None and a.program:
                 e = next((x for x in ents if x.get("category") == a.category and (x.get("program") or "").lower() == a.program.lower()), None)
@@ -532,7 +532,7 @@ def cmd_assign(a, root):
             if x not in e["owner_agents"]:
                 e["owner_agents"].append(x)
         if not (e.get("program") or "").strip():
-            raise ValueError("brak nazwy programu (--program)")
+            raise ValueError("missing program name (--program)")
         if e.get("status") != "ready" or changed_program:
             e["status"] = "assigned"
             e["login_confirmed"] = False
@@ -541,10 +541,10 @@ def cmd_assign(a, root):
 
     mutate(root, fn)
     e = out["e"]
-    print("assign: %s -> %s (%s, %s), agenci: %s, status: %s" % (e["id"], e["program"], e["category"], e["license"],
+    print("assign: %s -> %s (%s, %s), agents: %s, status: %s" % (e["id"], e["program"], e["category"], e["license"],
                                                                    ",".join(e["owner_agents"]) or "-", e["status"]))
     if e["status"] != "ready":
-        print("Następny krok producenta: zaloguj się w programie, potem: python tools/toolchain.py login-confirm --id %s" % e["id"])
+        print("Producer's next step: log in to the program, then: python tools/toolchain.py login-confirm --id %s" % e["id"])
     pn = paid_note(e)
     if pn:
         print(pn)
@@ -572,9 +572,9 @@ def _set_state(a, root, label, apply, prefer=None):
 def cmd_login_confirm(a, root):
     def ap(e):
         if e.get("status") not in ("assigned", "login-required", "ready"):
-            raise ValueError("wpis %s ma status %s - najpierw assign" % (e.get("id"), e.get("status")))
+            raise ValueError("entry %s has status %s - assign first" % (e.get("id"), e.get("status")))
         if not e.get("owner_agents"):
-            raise ValueError("wpis %s nie ma owner_agents - najpierw assign --agents" % e.get("id"))
+            raise ValueError("entry %s has no owner_agents - assign --agents first" % e.get("id"))
         e["login_confirmed"] = True
         e["status"] = "ready"
     return _set_state(a, root, "login-confirm", ap, prefer=lambda e: e.get("status") in HOOKED and not (e.get("status") == "ready" and e.get("login_confirmed") is True))
@@ -586,7 +586,7 @@ def cmd_login_reset(a, root):
             e["login_confirmed"] = False
             e["status"] = "login-required"
         else:
-            raise ValueError("wpis %s nie jest podpięty" % e.get("id"))
+            raise ValueError("entry %s is not hooked up" % e.get("id"))
     return _set_state(a, root, "login-reset", ap, prefer=lambda e: e.get("status") in HOOKED)
 
 
@@ -597,19 +597,19 @@ def cmd_decline(a, root):
         if a.reason:
             e["notes"] = a.reason
     if not a.id and not a.category:
-        raise ValueError("podaj --category albo --id")
+        raise ValueError("pass --category or --id")
     return _set_state(a, root, "decline", ap)
 
 
 def cmd_init(a, root):
     fp = fp_of(root)
     if os.path.exists(fp):
-        print("init: production/toolchain.json już istnieje (bez zmian)")
+        print("init: production/toolchain.json already exists (unchanged)")
         return 0
     with T.mutex(fp, wait=30.0):
         if not os.path.exists(fp):
             save(root, template_data())
-    print("init: utworzono production/toolchain.json (wszystkie kategorie unassigned)")
+    print("init: created production/toolchain.json (every category unassigned)")
     return 0
 
 
