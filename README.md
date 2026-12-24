@@ -191,6 +191,12 @@ clutter, not evidence.
 
 Hooks fail gracefully if optional tools are missing — you just lose validation — with one deliberate exception: a commit that stages data JSON is blocked when there is no Python to validate it.
 
+**External plugins and programs are not bundled.** Every new user connects them personally, according to the programs and plugins they have on their own PC. `.mcp.json` is a template to adapt to your setup, and pinned third-party tools (for example UnrealClaude in `Plugins/unrealclaude-pin.json`) are installed by you, in the version you choose to run.
+
+Thank you to everyone interested in this project. This edition is open source for people who want to create games — take it, build on it, and extend it as you wish and as you need. Good luck with your games!
+
+— DCSTUDIOGAM3
+
 ### Setup
 
 1. **Clone or use as template**:
